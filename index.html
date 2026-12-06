@@ -206,28 +206,13 @@
     </section>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div class="contact-copy reveal">
+      <div class="container contact-grid" style="grid-template-columns: minmax(0, 1fr);">
+        <div class="contact-copy reveal" style="width: 100%; max-width: 850px; margin-inline: auto;">
           <p class="eyebrow">Start a conversation</p>
-          <h2 id="contact-title">Let's build<br>something valuable.</h2>
-          <p>아이디어가 아직 구체적이지 않아도 괜찮습니다.<br>필요한 서비스와 목표를 알려주세요.</p>
+          <h2 id="contact-title">Let's build<br>something<br>valuable.</h2>
+          <p>프로젝트 아이디어가 아직 구체적이지 않아도 괜찮습니다.<br>필요한 서비스와 희망 일정, 프로젝트 목표 및 예산 등을<br>아래 이메일로 편하게 알려주세요.</p>
           <a class="contact-email" href="mailto:contact@azc.kr">contact@azc.kr <span aria-hidden="true">↗</span></a>
         </div>
-        <form class="contact-form reveal" id="contact-form" novalidate>
-          <div class="form-row">
-            <label>이름<input type="text" name="name" autocomplete="name" required></label>
-            <label>이메일<input type="email" name="email" autocomplete="email" required></label>
-          </div>
-          <label>관심 서비스
-            <select name="service" required>
-              <option value="">선택해 주세요</option>
-              <option>AZC I — Website</option><option>AZC I — Web App</option><option>AZC I — AI Automation</option><option>AZC X — Beta</option><option>Partnership / Other</option>
-            </select>
-          </label>
-          <label>프로젝트 이야기<textarea name="message" rows="5" placeholder="원하는 기능, 일정, 예산 등을 자유롭게 적어 주세요." required></textarea></label>
-          <button class="button button-primary" type="submit">문의 보내기 <span aria-hidden="true">→</span></button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
   </main>

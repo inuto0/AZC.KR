@@ -61,16 +61,4 @@
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  const contactForm = document.getElementById('contact-form');
-  contactForm?.addEventListener('submit', event => {
-    event.preventDefault();
-    const status = contactForm.querySelector('.form-status');
-    if (!contactForm.checkValidity()) {
-      contactForm.reportValidity();
-      status.textContent = '필수 항목을 확인해 주세요.';
-      return;
-    }
-    status.textContent = '문의 내용이 확인되었습니다. 실제 운영 전 Formspree 또는 Google Forms 연결이 필요합니다.';
-  });
 })();
