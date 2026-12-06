@@ -27,6 +27,15 @@
     if (window.innerWidth > 980) closeMenu();
   });
 
+  // #top is on the fixed header, which cannot act as a scroll destination.
+  document.querySelectorAll('a[href="#top"]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+    });
+  });
+
   const updateHeader = () => header?.classList.toggle('scrolled', window.scrollY > 12);
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
