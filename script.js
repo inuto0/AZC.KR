@@ -73,42 +73,4 @@
     }
     status.textContent = '문의 내용이 확인되었습니다. 실제 운영 전 Formspree 또는 Google Forms 연결이 필요합니다.';
   });
-
-  const modal = document.getElementById('beta-modal');
-  const openButtons = document.querySelectorAll('.beta-open');
-  const closeButton = modal?.querySelector('.modal-close');
-  let lastFocused = null;
-
-  const openModal = () => {
-    lastFocused = document.activeElement;
-    if (typeof modal.showModal === 'function') modal.showModal();
-    else modal.setAttribute('open', '');
-    body.classList.add('modal-open');
-  };
-  const closeModal = () => {
-    if (typeof modal.close === 'function') modal.close();
-    else modal.removeAttribute('open');
-    body.classList.remove('modal-open');
-    lastFocused?.focus();
-  };
-
-  openButtons.forEach(button => button.addEventListener('click', openModal));
-  closeButton?.addEventListener('click', closeModal);
-  modal?.addEventListener('click', event => {
-    const rect = modal.getBoundingClientRect();
-    const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
-    if (!inside) closeModal();
-  });
-  modal?.addEventListener('close', () => body.classList.remove('modal-open'));
-
-  const betaForm = document.getElementById('beta-form');
-  betaForm?.addEventListener('submit', event => {
-    event.preventDefault();
-    const status = betaForm.querySelector('.form-status');
-    if (!betaForm.checkValidity()) {
-      betaForm.reportValidity();
-      return;
-    }
-    status.textContent = 'Beta 참여 의사가 확인되었습니다. 실제 운영 전 신청 데이터 저장 서비스를 연결해 주세요.';
-  });
 })();
