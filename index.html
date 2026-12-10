@@ -9,6 +9,16 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .service-x-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
+    .azc-x-guide { padding-top: 0; background: #fff; }
+    .azc-x-guide-card { max-width: 900px; margin-inline: auto; padding: clamp(28px, 5vw, 52px); border: 1px solid #dbe4ee; border-left: 4px solid #cf1515; border-radius: 22px; background: #f7f9fc; box-shadow: 0 8px 28px rgba(7,53,104,.08); }
+    .azc-x-guide-card h2 { margin: 0 0 20px; color: #031a33; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; }
+    .azc-x-guide-card p { margin: 10px 0; color: #5d7185; }
+    .azc-x-guide-card .google-signup { display: inline-flex; margin-top: 10px; color: #0f5ec9; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+    .azc-x-guide-card .guide-note { margin-top: 18px; font-size: .9rem; }
+    @media (max-width: 680px) { .service-x-links { align-items: flex-start; flex-direction: column; gap: 16px; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -105,8 +115,23 @@
               <li>Monthly TOP 5 Ranking</li>
               <li>AZC X Report</li>
             </ul>
-            <a class="text-link beta-open" href="https://forms.gle/kddr9tcTj5XL6eQT7" target="_blank" rel="noopener noreferrer">무료 Beta 참여 <span aria-hidden="true">→</span></a>
+            <div class="service-x-links">
+              <a class="text-link beta-open" href="https://forms.gle/kddr9tcTj5XL6eQT7" target="_blank" rel="noopener noreferrer">무료 Beta 참여 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#azc-x-guide">AZC X 서비스 이용 안내 <span aria-hidden="true">→</span></a>
+            </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section azc-x-guide" id="azc-x-guide" aria-labelledby="azc-x-guide-title">
+      <div class="container">
+        <div class="azc-x-guide-card reveal">
+          <h2 id="azc-x-guide-title">🔐 AZC X 서비스 이용 안내</h2>
+          <p>AZC X AI 분석 서비스는 Google 계정이 필요합니다.</p>
+          <p>네이버·다음 이메일 등도 Google 계정으로 등록하여 이용할 수 있습니다.</p>
+          <a class="google-signup" href="https://accounts.google.com/signup" target="_blank" rel="noopener noreferrer">👉 Google 계정 무료 만들기</a>
+          <p class="guide-note">※ 별도의 Gmail 주소는 필요하지 않습니다.</p>
         </div>
       </div>
     </section>
@@ -210,7 +235,7 @@
         <div class="contact-copy reveal" style="width: 100%; max-width: 850px; margin-inline: auto;">
           <p class="eyebrow">Start a conversation</p>
           <h2 id="contact-title">Let's build<br>something<br>valuable.</h2>
-          <p>프로젝트 아이디어가 아직 구체적이지 않아도 괜찮습니다.<br>필요한 서비스와 희망 일정, 프로젝트 목표 및 예산 등을<br>아래 이메일로 편하게 알려주세요.</p>
+          <p>프로젝트 아이디어가 아직 구체적이지 않아도 괜찮습니다.<br>필요한 서비스와 희망 일정, 프로젝트 목표 및 예산 등을<br>아래 이메일로 편하게 문의해 주세요.</p>
           <a class="contact-email" href="mailto:contact@azc.kr">contact@azc.kr <span aria-hidden="true">↗</span></a>
         </div>
       </div>
