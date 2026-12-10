@@ -141,6 +141,7 @@ button { color: inherit; }
 .price-card ul { min-height: 175px; margin: 25px 0; padding: 24px 0 0; border-top: 1px solid var(--line); list-style: none; }
 .price-card li { padding: 6px 0; color: #40586e; font-size: .88rem; }
 .price-card li::before { content: "✓"; margin-right: 10px; color: var(--blue-600); font-weight: 800; }
+.price-card li small { display: block; margin: 4px 0 0 20px; color: var(--muted); font-size: .76rem; line-height: 1.5; }
 .pricing-note { margin: 28px 0 0; color: #7a8da0; text-align: center; font-size: .76rem; }
 
 /* Portfolio */
