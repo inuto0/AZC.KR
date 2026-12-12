@@ -148,6 +148,9 @@ button { color: inherit; }
 .portfolio { background: #fff; }
 .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .work-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--background); }
+.work-card-link { display: block; }
+.work-card-link:focus-visible { outline: 3px solid var(--blue-600); outline-offset: -4px; }
+.work-card-image { display: block; width: 100%; height: auto; }
 .work-visual { aspect-ratio: 16 / 10; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; color: #fff; }
 .work-visual::before, .work-visual::after { content: ""; position: absolute; border-radius: 50%; }
 .work-garden .work-visual { background: linear-gradient(145deg, #173b32, #54725d); }
