@@ -1,57 +1,105 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+// AZC X BETA 100 Google Form 자동 생성 스크립트
+// 사용 전 운영자 정보와 실제 개인정보 보유기간을 반드시 확정하세요.
+const AZC_CONFIG = {
+  operator: '운영자명 입력',
+  privacyContact: '개인정보 문의 이메일 입력',
+  retention: '실제 개인정보 보유기간 입력',
+  capacity: 100
+};
 
-  <title>AZC X BETA 100 | 무료 베타 신청</title>
+function createAZCXBeta100Form() {
+  const c = AZC_CONFIG;
+  if (c.operator === '운영자명 입력' ||
+      c.privacyContact === '개인정보 문의 이메일 입력' ||
+      c.retention === '실제 개인정보 보유기간 입력') {
+    throw new Error('AZC_CONFIG의 운영자명, 개인정보 문의 이메일, 보유기간을 먼저 입력하세요.');
+  }
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
+  const props = PropertiesService.getScriptProperties();
+  const existingId = props.getProperty('AZCX_FORM_ID');
+  if (existingId) {
+    const existing = FormApp.openById(existingId);
+    Logger.log('이미 생성된 폼 — 편집: ' + existing.getEditUrl());
+    Logger.log('응답: ' + existing.getPublishedUrl());
+    return;
+  }
+
+  const form = FormApp.create('AZC X BETA 100 | 무료 베타회원 신청');
+  form.setDescription(
+    '감이 아닌 데이터로, 더 체계적인 투자 판단을 시작하세요.\n\n' +
+    'AZC X는 가치평가(Value)와 모멘텀(Momentum)을 결합해 주식과 ETF를 분석하는 프로젝트입니다. ' +
+    '첫 100명의 무료 베타 신청자를 모집합니다.\n\n' +
+    '베타 기간에 제공 예정인 내용: 월간 주식·ETF TOP 5 분석, AZCx 종합점수 및 분석 정보, ' +
+    '가치·모멘텀 분석, 신규 기능 시범 체험. 세부 제공 범위와 일정은 운영 상황에 따라 변경될 수 있습니다.\n\n' +
+    '참가 비용: 무료 | 모집 정원: 100명\n' +
+    'AZC X는 투자정보 분석을 위한 프로젝트이며 수익을 보장하지 않습니다. 최종 투자 판단과 책임은 투자자 본인에게 있습니다.'
+  );
+  form.setCollectEmail(false); // 이메일은 아래 문항에서 별도로 수집
+  form.setLimitOneResponsePerUser(false); // 구글 계정 로그인 필수 제한 없음
+  form.setProgressBar(false);
+  form.setConfirmationMessage(
+    'AZC X BETA 100 신청이 접수되었습니다. 감사합니다! ' +
+    '베타 운영 관련 안내는 입력하신 이메일로 전달할 예정입니다. ' +
+    '모집 정원 초과 등으로 참여가 확정되지 않을 수 있습니다.'
+  );
+  form.setCustomClosedFormMessage('AZC X BETA 100 모집이 마감되었거나 접수가 일시 중지되었습니다.');
+
+  form.addTextItem()
+    .setTitle('1. 이메일 주소')
+    .setHelpText('베타 신청 접수 및 서비스 운영 안내에 사용할 이메일을 입력해 주세요.')
+    .setValidation(FormApp.createTextValidation()
+      .requireTextIsEmail().setHelpText('올바른 이메일 형식으로 입력해 주세요.').build())
+    .setRequired(true);
+
+  form.addCheckboxItem()
+    .setTitle('2. 관심 투자 분야 (선택)')
+    .setHelpText('관심 있는 항목을 모두 선택해 주세요.')
+    .setChoiceValues(['한국 주식', '한국 ETF', '미국 주식', '미국 ETF'])
+    .setRequired(false);
+
+  const policy =
+    '수집 항목: 이메일 주소, 선택한 관심 투자 분야(선택한 경우)\n' +
+    '이용 목적: 무료 베타 신청 접수, 베타 서비스 운영 및 관련 안내, 분석 정보 제공\n' +
+    '보유·이용 기간: ' + c.retention + '\n' +
+    '개인정보 처리자: ' + c.operator + '\n' +
+    '문의 및 동의 철회: ' + c.privacyContact + '\n' +
+    '동의를 거부할 수 있으나, 필수 항목의 처리에 동의하지 않으면 신청 접수가 어렵습니다.';
+
+  form.addMultipleChoiceItem()
+    .setTitle('3. [필수] 개인정보 수집·이용 동의')
+    .setHelpText(policy)
+    .setChoiceValues(['위 내용을 확인하였으며 동의합니다.'])
+    .setRequired(true);
+
+  form.addCheckboxItem()
+    .setTitle('4. [선택] 마케팅 정보 이메일 수신 동의')
+    .setHelpText('AZC X 신규 유료 서비스, 구독 출시, 이벤트 및 프로모션 정보를 이메일로 받는 데 동의합니다. ' +
+      '동의하지 않아도 무료 베타 신청이 가능합니다. 언제든 ' + c.privacyContact + '로 철회할 수 있습니다.')
+    .setChoiceValues(['동의합니다.'])
+    .setRequired(false);
+
+  const sheet = SpreadsheetApp.create('AZC X BETA 100 | 신청 응답');
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
+  // 오픈 전 안내 문구와 개인정보 처리 내용을 직접 검토하도록 기본 상태는 '응답 받지 않음'입니다.
+  form.setAcceptingResponses(false);
+
+  ScriptApp.newTrigger('closeAZCXAtCapacity').forForm(form).onFormSubmit().create();
+  props.setProperty('AZCX_FORM_ID', form.getId());
+  Logger.log('폼 편집 링크: ' + form.getEditUrl());
+  Logger.log('응답자 링크: ' + form.getPublishedUrl());
+  Logger.log('응답 스프레드시트: ' + sheet.getUrl());
+  Logger.log('검토 완료 후 구글폼 편집 화면에서 "응답 받기"를 켜세요.');
+}
+
+function closeAZCXAtCapacity(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const form = e.source;
+    if (form.getResponses().length >= AZC_CONFIG.capacity) {
+      form.setAcceptingResponses(false);
     }
-
-    .container {
-      max-width: 850px;
-      margin: auto;
-      background: white;
-      padding: 30px;
-      border-radius: 16px;
-    }
-
-    h1 {
-      color: #173b78;
-    }
-
-    iframe {
-      width: 100%;
-      height: 1100px;
-      border: none;
-    }
-  </style>
-</head>
-
-<body>
-
-  <div class="container">
-
-    <h1>🚀 AZC X BETA 100</h1>
-
-    <h2>무료 베타회원 모집</h2>
-
-    <p>
-      감이 아닌 데이터로,
-      더 체계적인 투자 판단을 시작하세요.
-    </p>
-
-    <!-- 아래에 Google Forms 삽입 코드를 넣으세요 -->
-
-  </div>
-
-</body>
-</html>
+  } finally {
+    lock.releaseLock();
+  }
+}
