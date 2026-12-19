@@ -23,6 +23,15 @@
   });
 
   navLinks.forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav?.classList.contains('open')) {
+      closeMenu();
+      toggle?.focus();
+    }
+  });
+  document.addEventListener('pointerdown', event => {
+    if (nav?.classList.contains('open') && !header?.contains(event.target)) closeMenu();
+  });
   window.addEventListener('resize', () => {
     if (window.innerWidth > 980) closeMenu();
   });
@@ -51,7 +60,10 @@
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (!visible) return;
       navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${visible.target.id}`);
+        const active = link.getAttribute('href') === `#${visible.target.id}`;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
     }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, .2, .5] });
     sections.forEach(section => activeObserver.observe(section));
