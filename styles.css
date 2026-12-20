@@ -78,6 +78,7 @@ button { color: inherit; }
 .hero h1 { margin: 0; color: var(--navy-950); font-size: clamp(3.7rem, 7.2vw, 6.4rem); line-height: .96; letter-spacing: -.072em; }
 .hero h1 span { color: transparent; background: linear-gradient(90deg, var(--blue-700), var(--blue-500) 52%, var(--red-600)); -webkit-background-clip: text; background-clip: text; }
 .hero-lead { margin: 28px 0; color: #425d73; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.8; }
+.hero-lead .mobile-break { display: none; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-proof { margin-top: 42px; display: flex; flex-wrap: wrap; align-items: center; gap: 11px; color: #667b8f; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .hero-proof i { width: 3px; height: 3px; border-radius: 50%; background: var(--red-600); }
@@ -245,6 +246,7 @@ button { color: inherit; }
 
 @media (max-width: 980px) {
   :root { --header-height: 70px; }
+  .section { padding: 92px 0; }
   .site-nav { position: fixed; inset: var(--header-height) 0 auto; padding: 26px 20px 32px; flex-direction: column; align-items: stretch; gap: 5px; background: rgba(255,255,255,.98); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transform: translateY(-12px); transition: .25s ease; }
   .site-nav.open { opacity: 1; visibility: visible; transform: none; }
   .site-nav a { padding: 12px 16px; font-size: 1rem; }
@@ -258,12 +260,18 @@ button { color: inherit; }
   .service-grid > .service-card.reveal { opacity: 1; transform: none; }
   .hero { min-height: auto; padding-top: calc(var(--header-height) + 60px); }
   .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
-  .hero-grid { gap: 52px; }
+  .hero-grid { gap: 40px; }
   .hero-copy { text-align: center; }
   .hero-actions, .hero-proof { justify-content: center; }
-  .logo-stage { min-height: 430px; }
-  .service-card { min-height: 650px; }
-  .pricing-grid { grid-template-columns: 1fr; max-width: 650px; margin-inline: auto; }
+  .logo-stage { min-height: clamp(360px, 48vw, 430px); }
+  .service-card { min-height: 0; padding: 34px; }
+  .service-icon { margin: 44px 0 24px; }
+  .feature-list { gap: 12px 14px; }
+  .feature-list li { font-size: .9rem; line-height: 1.5; }
+  .service-card .text-link { min-height: 44px; padding: 8px 0; }
+  .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin-inline: auto; }
+  .price-card { padding: 30px; }
+  .price-card:last-child { grid-column: 1 / -1; width: min(100%, calc((100% - 20px) / 2)); justify-self: center; }
   .price-card.featured { transform: none; }
   .price-card ul { min-height: auto; }
   .section-heading.split { grid-template-columns: 1fr; gap: 12px; }
@@ -280,11 +288,12 @@ button { color: inherit; }
 @media (max-width: 680px) {
   .container { width: min(calc(100% - 28px), var(--container)); }
   .service-x-links { align-items: flex-start; flex-direction: column; gap: 16px; }
-  .section { padding: 88px 0; }
+  .section { padding: 72px 0; }
   .brand { width: 118px; }
   .hero { padding-bottom: 74px; }
   .hero h1 { font-size: clamp(3rem, 16vw, 4.7rem); }
-  .hero-lead br { display: none; }
+  .hero-lead { word-break: keep-all; }
+  .hero-lead .mobile-break { display: initial; }
   .hero-actions { flex-direction: column; }
   .hero-actions .button { width: 100%; }
   .hero-proof { display: none; }
@@ -297,11 +306,13 @@ button { color: inherit; }
   .section-heading { margin-bottom: 38px; }
   .section-heading h2 { font-size: 2.45rem; }
   .service-grid, .work-grid { grid-template-columns: 1fr; }
-  .service-card { min-height: 0; padding: 28px; }
-  .service-icon { margin-top: 42px; }
+  .service-card { min-height: 0; padding: 24px; }
+  .service-icon { margin: 34px 0 22px; }
+  .service-card h3 { font-size: clamp(1.7rem, 7.5vw, 2rem); }
   .feature-list { grid-template-columns: 1fr; }
-  .pricing-grid { gap: 14px; }
-  .price-card { padding: 30px 26px; }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 440px; gap: 14px; }
+  .price-card { padding: 28px 24px; }
+  .price-card:last-child { grid-column: auto; width: auto; }
   .work-visual { padding: 26px; }
   .work-copy { padding: 24px; }
   .process-grid { grid-template-columns: 1fr; }
