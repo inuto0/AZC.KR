@@ -110,3 +110,63 @@ py -m http.server 8765 --bind 127.0.0.1
 ---
 
 Please verify that the generated content or code is accurate and double-check it before saving or finalized output.
+
+---
+
+## 2026-12-21 — SEO 최적화 작업 (AZC.KR 홈페이지)
+
+### 목표
+기존 디자인·모바일 반응형·JavaScript 기능은 변경하지 않고, 검색엔진 노출을 위한 SEO 설정만 추가한다.
+
+### 완료한 작업
+
+| 순서 | 작업 | 결과 |
+|---|---|---|
+| 1 | 홈페이지 1차 SEO 진단 | Title이 브랜드 문구 중심(`AZC — Analyze. Build. Connect.`)이고 canonical, Open Graph, Twitter Card가 없음을 확인 |
+| 2 | `index.html` `<head>` 메타태그 개선 | Title, Description, robots, canonical, Open Graph, Twitter Card 적용 (Commit `2f6f180`) |
+| 3 | `sitemap.xml`, `robots.txt` 추가 | 저장소 최상위 폴더에 추가. 업로드 시 파일명이 `... 다운로드.xml/txt`로 저장되어 정상 이름으로 수정 |
+| 4 | Google Search Console 등록 | `azc.kr` 도메인 속성 등록 및 소유권 확인 |
+| 5 | Sitemap 제출 | `https://www.azc.kr/sitemap.xml` 상태 "성공", 발견된 페이지 1개 |
+| 6 | URL 검사 및 색인 요청 | `https://www.azc.kr/` Google 등록 확인, 색인 생성 요청 완료 |
+| 7 | JSON-LD 구조화 데이터 추가 | Organization, WebSite, WebPage, Service(AZC I), Service(AZC X) 5개 블록 (Commit `5834fd2`) |
+| 8 | Schema.org Validator 검증 | 오류 0개, 경고 0개, 최상위 항목 3개(WebPage 1, Service 2) |
+
+### 적용 값
+
+- **Title**: `AZC | AI 자동화·웹사이트 제작·주식 및 ETF 분석`
+- **Canonical**: `https://www.azc.kr/`
+- **Open Graph / Twitter 이미지**: `https://www.azc.kr/assets/azc-logo-full.png`
+- **Sitemap**: 홈페이지(`https://www.azc.kr/`) 1개 URL만 포함
+- **robots.txt**: 전체 허용 + Sitemap 위치 안내
+- **JSON-LD**: AZC X의 내부 알고리즘·계산식은 포함하지 않음
+
+### 작업 중 발생한 문제와 교훈
+
+1. **`<head>` / `<body>` 중복**: 기존 코드를 교체하지 않고 새 코드를 아래에 추가해 `<head>`가 두 번 생김. 교체 시 기존 범위를 먼저 삭제할 것.
+2. **`<body>` 및 Header 누락**: 중복을 정리하다가 `<body>`와 Header가 빠짐. 저장 전에 `<head>`, `</head>`, `<body>` 개수를 확인할 것.
+3. **JSON-LD 구문 오류**: 복사하는 과정에서 대괄호 `[`가 사라지거나 `"[https://...`로 변형됨. 이후 `index.html` 전체를 다시 만들어 교체하는 방식으로 해결.
+4. **파일 업로드 이름 오류**: 다운로드한 파일명에 `다운로드`가 붙음. 업로드 후 GitHub에서 이름 확인 필요.
+5. **Validator 표시 방식**: Organization과 WebSite는 다른 항목이 `@id`로 참조하므로 최상위에 별도로 나타나지 않음. 오류·경고 0개면 정상.
+
+### 작업 원칙 (유지)
+
+- 기존 디자인과 기능을 변경하지 않는다.
+- GitHub 수정 시 **저장(Commit) 전에 화면 또는 전체 코드를 확인**한다.
+- 큰 수정은 전체 파일을 다시 만들어 통째로 붙여넣는 방식을 우선한다.
+- AZC X의 알고리즘·소스 데이터·수식·내부 프롬프트는 공개하지 않는다.
+
+### 다음 작업 후보
+
+- [ ] JSON-LD 반영 후 Search Console에서 `https://www.azc.kr/` 색인 재요청 (아직 확인되지 않음)
+- [ ] 며칠 후 Search Console에서 색인 상태와 검색 실적(노출·클릭) 확인
+- [ ] AZC I / AZC X 질문·답변(FAQ) 콘텐츠 추가 (GEO 대응)
+- [ ] AZC I, AZC X 별도 페이지 구성 검토 (페이지 추가 시 sitemap.xml 갱신)
+- [ ] 소셜 공유 이미지(1200x630 권장) 별도 제작 검토
+
+### 참고
+
+- 구조화 데이터와 SEO 설정이 검색 순위 상승이나 특별한 검색 결과 표시를 보장하지는 않는다.
+- 이 기록은 대화에서 확인된 내용만 포함한다. 실제 배포 화면과 모바일 표시는 사용자가 확인한 범위만 반영했다.
+
+Please verify that the generated content or code is accurate and double-check it before saving or finalized output.
+
