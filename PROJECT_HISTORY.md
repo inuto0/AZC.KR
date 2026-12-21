@@ -157,7 +157,7 @@ Please verify that the generated content or code is accurate and double-check it
 
 ### 다음 작업 후보
 
-- [ ] JSON-LD 반영 후 Search Console에서 `https://www.azc.kr/` 색인 재요청 (아직 확인되지 않음)
+- [x] JSON-LD 반영 후 Search Console에서 `https://www.azc.kr/` 색인 재요청 (2026-12-21 완료)
 - [ ] 며칠 후 Search Console에서 색인 상태와 검색 실적(노출·클릭) 확인
 - [ ] AZC I / AZC X 질문·답변(FAQ) 콘텐츠 추가 (GEO 대응)
 - [ ] AZC I, AZC X 별도 페이지 구성 검토 (페이지 추가 시 sitemap.xml 갱신)
