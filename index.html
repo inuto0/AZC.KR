@@ -1,10 +1,8 @@
 <!doctype html>
 <html lang="ko">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
 
   <!-- Primary SEO -->
   <title>AZC | AI 자동화·웹사이트 제작·주식 및 ETF 분석</title>
@@ -39,6 +37,64 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js');</script>
+
+  <!-- AZC structured data: SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.azc.kr/#organization",
+    "name": "AZC",
+    "url": "https://www.azc.kr/",
+    "logo": "https://www.azc.kr/assets/azc-logo-full.png",
+    "email": "contact@azc.kr"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://www.azc.kr/#website",
+    "url": "https://www.azc.kr/",
+    "name": "AZC",
+    "inLanguage": "ko-KR",
+    "publisher": { "@id": "https://www.azc.kr/#organization" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://www.azc.kr/#webpage",
+    "url": "https://www.azc.kr/",
+    "name": "AZC | AI 자동화·웹사이트 제작·주식 및 ETF 분석",
+    "inLanguage": "ko-KR",
+    "isPartOf": { "@id": "https://www.azc.kr/#website" },
+    "about": { "@id": "https://www.azc.kr/#organization" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.azc.kr/#azc-i-service",
+    "name": "AZC I",
+    "serviceType": "웹사이트 제작, 웹앱 개발 및 AI 업무 자동화",
+    "provider": { "@id": "https://www.azc.kr/#organization" },
+    "url": "https://www.azc.kr/#azc-i"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.azc.kr/#azc-x-service",
+    "name": "AZC X",
+    "serviceType": "주식 및 ETF 정량 분석 리서치 도구",
+    "provider": { "@id": "https://www.azc.kr/#organization" },
+    "url": "https://www.azc.kr/#azc-x"
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -64,6 +120,7 @@
       <a class="button button-primary header-cta" href="#contact">Get Started</a>
     </div>
   </header>
+
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-orb hero-orb-blue" aria-hidden="true"></div>
