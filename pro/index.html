@@ -1783,6 +1783,25 @@
 #azcxLogoutPill.show{display:inline-flex;}
 </style>
 
+<style id="azcx-install-style">
+#azcxInstallPill{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9000;display:none;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.28);color:#e2e8f0;font-size:11.5px;font-weight:600;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.3);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;}
+#azcxInstallPill.show{display:inline-flex;}
+#azcxInstallPill:active,#azcxAuthInstallBtn:active,#azcxInstallGuideClose:active{transform:scale(0.97);}
+#azcxAuthInstallBtn{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:10px 12px;border-radius:11px;border:1px solid rgba(96,165,250,0.35);background:rgba(22,112,232,0.12);color:#bfdbfe;font-size:13px;font-weight:700;cursor:pointer;}
+#azcxAuthInstallBtn:hover{background:rgba(22,112,232,0.22);}
+#azcxAuthInstallBtn[hidden]{display:none!important;}
+#azcxInstallGuide{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,18,0.72);backdrop-filter:blur(4px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;}
+#azcxInstallGuide.open{display:flex;}
+.azcx-install-card{width:100%;max-width:390px;max-height:85vh;overflow-y:auto;box-sizing:border-box;padding:22px 20px calc(18px + env(safe-area-inset-bottom));border-radius:20px;background:#111c30;border:1px solid rgba(120,165,255,0.22);box-shadow:0 24px 60px rgba(0,0,0,0.45);color:#e8eef8;text-align:left;}
+.azcx-install-card h3{margin:0 0 4px;font-size:17px;font-weight:800;color:#fff;}
+.azcx-install-sub{margin:0 0 14px;font-size:12.5px;line-height:1.5;color:#a9bbd6;}
+.azcx-install-step{margin:0 0 12px;padding:12px 13px;border-radius:13px;background:#0b1426;border:1px solid rgba(148,163,184,0.18);font-size:13px;line-height:1.55;color:#dbe6f5;}
+.azcx-install-step strong{display:block;margin-bottom:4px;font-size:12.5px;color:#93c5fd;}
+.azcx-install-step code{display:inline-block;padding:1px 6px;border-radius:6px;background:rgba(148,163,184,0.16);color:#f8fafc;font-size:12px;font-family:inherit;}
+.azcx-install-tip{margin:0 0 14px;font-size:11.5px;line-height:1.5;color:#7e93b0;}
+#azcxInstallGuideClose{display:block;width:100%;padding:11px;border:none;border-radius:11px;background:linear-gradient(135deg,#1670e8 0%,#2563eb 100%);color:#fff;font-size:14px;font-weight:800;cursor:pointer;}
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -6115,6 +6134,7 @@
     </form>
     <div class="azcx-auth-divider"></div>
     <a class="azcx-auth-join" href="https://www.azc.kr/beta100.html">🎁 아직 회원이 아니신가요? 무료 Beta 신청하기 ↗</a>
+    <button id="azcxAuthInstallBtn" type="button">📲 홈 화면에 아이콘으로 추가하기</button>
     <p class="azcx-auth-foot">
       기존 기기에 저장하신 종목·메모는 로그인하면 그대로 유지됩니다.<br>
       <a href="https://www.azc.kr/">← AZC.KR 홈으로</a>
@@ -6122,6 +6142,7 @@
   </div>
 </div>
 <button id="azcxLogoutPill" type="button" title="로그아웃">🔓 <span id="azcxMemberTag">회원</span> · 로그아웃</button>
+<button id="azcxInstallPill" type="button" title="홈 화면에 앱 설치">📲 앱 설치</button>
 
 
 <script id="azcx-auth-gate-js">
@@ -6237,6 +6258,114 @@
       btnEl.textContent = "로그인하고 시작하기";
     });
   });
+})();
+</script>
+
+<div id="azcxInstallGuide" role="dialog" aria-modal="true" aria-labelledby="azcxInstallGuideTitle">
+  <div class="azcx-install-card">
+    <h3 id="azcxInstallGuideTitle">📲 홈 화면에 앱 설치</h3>
+    <p class="azcx-install-sub">AZC X Pro를 홈 화면 아이콘으로 추가하면 앱처럼 전체 화면으로 바로 열 수 있습니다.</p>
+    <div class="azcx-install-step">
+      <strong>Android · Chrome</strong>
+      오른쪽 위 <code>⋮</code> 메뉴 → <code>홈 화면에 추가</code> 또는 <code>앱 설치</code>를 눌러 주세요.
+    </div>
+    <div class="azcx-install-step">
+      <strong>iPhone · Safari</strong>
+      아래 <code>공유 □↑</code> 버튼 → <code>홈 화면에 추가</code> → <code>추가</code>를 눌러 주세요.
+    </div>
+    <p class="azcx-install-tip">설치한 뒤에는 이 버튼이 자동으로 사라집니다.</p>
+    <button id="azcxInstallGuideClose" type="button">닫기</button>
+  </div>
+</div>
+
+<script id="azcx-install-js">
+(function() {
+  var deferredPrompt = null;
+  var installed = false;
+  var pill = document.getElementById("azcxInstallPill");
+  var gateBtn = document.getElementById("azcxAuthInstallBtn");
+  var gate = document.getElementById("azcxAuthGate");
+  var guide = document.getElementById("azcxInstallGuide");
+  var guideClose = document.getElementById("azcxInstallGuideClose");
+  var KEY = "azcx_member_session_v1";
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function hasSession() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return false;
+      var s = JSON.parse(raw);
+      return !!(s && s.email && s.myCode);
+    } catch (e) { return false; }
+  }
+  function isLoggedIn() {
+    return !!gate && gate.classList.contains("hidden") && hasSession();
+  }
+  function sync() {
+    var standalone = isStandalone();
+    var showPill = !standalone && !installed && isLoggedIn();
+    if (pill) pill.classList.toggle("show", showPill);
+    if (gateBtn) gateBtn.hidden = standalone || installed;
+  }
+  function openGuide() {
+    if (!guide) return;
+    guide.classList.add("open");
+    if (guideClose) guideClose.focus();
+  }
+  function closeGuide() {
+    if (guide) guide.classList.remove("open");
+  }
+  function hideAll() {
+    installed = true;
+    deferredPrompt = null;
+    if (pill) pill.classList.remove("show");
+    if (gateBtn) gateBtn.hidden = true;
+    closeGuide();
+  }
+  function installClick() {
+    if (deferredPrompt) {
+      var evt = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        evt.prompt();
+        if (evt.userChoice && evt.userChoice.then) {
+          evt.userChoice.then(function(choice) {
+            if (choice && choice.outcome === "accepted") hideAll();
+          }).catch(function() {});
+        }
+      } catch (e) { openGuide(); }
+      return;
+    }
+    openGuide();
+  }
+
+  window.addEventListener("beforeinstallprompt", function(ev) {
+    ev.preventDefault();
+    deferredPrompt = ev;
+  });
+  window.addEventListener("appinstalled", hideAll);
+  if (pill) pill.addEventListener("click", installClick);
+  if (gateBtn) gateBtn.addEventListener("click", installClick);
+  if (guideClose) guideClose.addEventListener("click", closeGuide);
+  if (guide) {
+    guide.addEventListener("click", function(ev) {
+      if (ev.target === guide) closeGuide();
+    });
+  }
+  document.addEventListener("keydown", function(ev) {
+    if (ev.key === "Escape" && guide && guide.classList.contains("open")) closeGuide();
+  });
+
+  if (gate && typeof MutationObserver !== "undefined") {
+    var obs = new MutationObserver(sync);
+    obs.observe(gate, { attributes: true, attributeFilter: ["class"] });
+  }
+  window.addEventListener("storage", sync);
+  sync();
 })();
 </script>
 
