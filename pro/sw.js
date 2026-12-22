@@ -1,12 +1,12 @@
-/* AZC X PRO service worker — network-first with cache fallback (offline shell). */
-const CACHE_NAME = "azcx-pro-v1";
+/* AZC X PRO v3.0.0 service worker — network-first with cache fallback (offline shell). */
+const CACHE_NAME = "azc-x-pro-v3.0.0-live";
 const PRECACHE = [
-  "/pro/",
-  "/pro/index.html",
-  "/pro/manifest.json",
-  "/pro/azc-logo.jpg",
-  "/pro/icon-192.png",
-  "/pro/icon-512.png"
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./azc-logo.jpg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin) return; // live API calls go straight to the network
 
   // Network first: always try fresh content, then fall back to the cached shell.
   event.respondWith(
@@ -53,7 +53,7 @@ self.addEventListener("fetch", (event) => {
         caches.match(req).then((cached) => {
           if (cached) return cached;
           if (req.mode === "navigate") {
-            return caches.match("/pro/index.html");
+            return caches.match("./index.html");
           }
           return undefined;
         })
