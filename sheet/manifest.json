@@ -1,0 +1,25 @@
+{
+  "name": "AZC 악보집",
+  "short_name": "AZC 악보집",
+  "description": "피아노 악보 24곡을 검색·난이도 필터·연습 기록·전자악보 연습 모드로 관리하는 악보집",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0B2149",
+  "background_color": "#0B2149",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B2149">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AZC 악보집">
+  <title>AZC 악보집</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --amber: #B4690E;
+      --amber-bg: rgba(180, 105, 14, 0.11);
+      --green: #177E49;
+      --green-bg: rgba(23, 126, 73, 0.11);
+      --blue: #1D63D8;
+      --blue-bg: rgba(29, 99, 216, 0.10);
+      --red: #D9383A;
+      --red-bg: rgba(217, 56, 58, 0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, 0.07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --amber: #F5A623;
+        --amber-bg: rgba(245, 166, 35, 0.16);
+        --green: #3DD68C;
+        --green-bg: rgba(61, 214, 140, 0.16);
+        --blue: #6EA8FF;
+        --blue-bg: rgba(110, 168, 255, 0.16);
+        --red: #FF6B6D;
+        --red-bg: rgba(255, 107, 109, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .glyph {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0B2149 0%, #14181F 58%, #1D3B6E 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .hero-pic {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-wrap: balance;
+      color: #FFFFFF;
+    }
+    .hero-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .hero-add {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #111214;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease-out;
+    }
+    .hero-add:active { transform: scale(0.97); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat-box {
+      appearance: none;
+      border: 0;
+      text-align: left;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-width: 0;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .stat-box:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.2); }
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .stat-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      margin-left: 2px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .card-cap {
+      font-size: 13px;
+      color: var(--quiet);
+      line-height: 1.4;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box .glyph {
+      position: absolute;
+      left: 14px;
+      color: var(--quiet);
+      pointer-events: none;
+    }
+    .input, .select, .textarea {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 11px 14px;
+      min-height: 44px;
+      outline: none;
+    }
+    .search-box .input { padding-left: 40px; }
+    .input:focus, .select:focus, .textarea:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 0 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease-out;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    /* Song list */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .row-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-radius: 14px;
+      padding: 6px 6px 6px 10px;
+      transition: background 120ms ease-out;
+    }
+    .row-wrap:hover { background: var(--fill); }
+    .row-main-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .row-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .row-meta {
+      font-size: 12px;
+      color: var(--quiet);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .badge {
+      appearance: none;
+      border: 0;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      min-height: 34px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .st-todo { color: var(--quiet); background: var(--fill); }
+    .st-practicing { color: var(--blue); background: var(--blue-bg); }
+    .st-mastered { color: var(--green); background: var(--green-bg); }
+    .open-pdf {
+      appearance: none;
+      border: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: transform 120ms ease-out;
+    }
+    .open-pdf:active { transform: scale(0.95); }
+
+    /* Sheet */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .backdrop.open { display: flex; }
+    @media (min-width: 680px) {
+      .backdrop { align-items: center; padding: 20px; }
+    }
+    .sheet {
+      background: var(--card);
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .sheet { border-radius: 24px; padding-bottom: 22px; }
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .icon-btn {
+      appearance: none;
+      border: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+    }
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .status-pill {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      min-height: 42px;
+      background: var(--fill);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status-pill.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .practice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .count-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 48px;
+      padding: 0 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+    }
+    .btn-ghost {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-danger {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--red-bg);
+      color: var(--red);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 48px;
+      padding: 0 16px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sheet-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--key);
+      color: var(--on-key);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease-out, transform 150ms ease-out;
+      z-index: 80;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .lv-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .lv-beginner {
+      background: rgba(25, 195, 125, 0.14);
+      color: #0E8A57;
+    }
+    .lv-intermediate {
+      background: rgba(59, 130, 246, 0.14);
+      color: #1D4ED8;
+    }
+    .lv-advanced {
+      background: rgba(239, 68, 68, 0.14);
+      color: #B91C1C;
+    }
+    @media (prefers-color-scheme: dark) {
+      .lv-beginner { color: #4ADE80; background: rgba(74, 222, 128, 0.16); }
+      .lv-intermediate { color: #93C5FD; background: rgba(96, 165, 250, 0.18); }
+      .lv-advanced { color: #FCA5A5; background: rgba(248, 113, 113, 0.18); }
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .hero-icon-btn {
+      appearance: none;
+      border: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .hero-icon-btn .glyph { width: 20px; height: 20px; }
+    .hero-azc-link {
+      height: 32px;
+      width: 68px;
+      padding: 2px 4px;
+      border-radius: 9px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.96);
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .hero-azc-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .tr-menu-list { display: flex; flex-direction: column; gap: 8px; }
+    .tr-menu-item {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 14px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      text-decoration: none;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tr-menu-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .tr-menu-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .tr-menu-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+    .tr-menu-val { font-size: 12px; font-weight: 700; color: var(--blue); flex-shrink: 0; }
+    .tr-sub-box {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tr-sub-box.open { display: flex; }
+    .tr-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .tr-seg-btn {
+      appearance: none;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      min-height: 38px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tr-seg-btn.active {
+      background: var(--key);
+      color: var(--on-key);
+      border-color: var(--key);
+    }
+    .guide-banner {
+      appearance: none;
+      border: 1px solid rgba(25, 195, 125, 0.35);
+      width: 100%;
+      background: rgba(25, 195, 125, 0.12);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 14px;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .guide-banner-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .guide-dot { width: 10px; height: 10px; border-radius: 999px; background: #19C37D; flex-shrink: 0; }
+    .guide-banner-title { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .guide-banner-cta { font-size: 13px; font-weight: 700; color: #0F9D63; white-space: nowrap; flex-shrink: 0; }
+    @media (prefers-color-scheme: dark) {
+      .guide-banner { background: rgba(25, 195, 125, 0.16); border-color: rgba(52, 211, 153, 0.35); }
+      .guide-banner-cta { color: #4ADE80; }
+    }
+    .guide-sheet { max-height: 90vh; display: flex; flex-direction: column; gap: 12px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+    .guide-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; border-bottom: 1px solid rgba(128, 128, 128, 0.18); scrollbar-width: none; flex-shrink: 0; }
+    .guide-tabs::-webkit-scrollbar { display: none; }
+    .guide-tab { appearance: none; border: 0; background: transparent; color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 10px 10px; white-space: nowrap; cursor: pointer; position: relative; flex-shrink: 0; }
+    .guide-tab.active { color: var(--text); font-weight: 800; }
+    .guide-tab.active::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -4px; height: 2.5px; border-radius: 999px; background: var(--text); }
+    .guide-body { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .guide-card { background: var(--fill); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5; }
+    .guide-card-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .sheet-title-chev { font-size: 18px; color: var(--quiet); font-weight: 600; flex-shrink: 0; }
+    .pr-sheet { max-height: 92vh; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .pr-seg-bar { display: grid; gap: 4px; width: 100%; }
+    .pr-seg-cell {
+      height: 22px;
+      border-radius: 6px;
+      border: 0;
+      padding: 0;
+      background: rgba(128, 128, 128, 0.22);
+      cursor: pointer;
+      transition: transform 100ms ease, background 120ms ease;
+    }
+    .pr-seg-cell.active { outline: 2.5px solid var(--key); transform: scale(1.08); }
+    .pr-seg-cell.ok { background: #2563EB; }
+    .pr-seg-cell.err { background: #DC2626; }
+    .pr-viewer {
+      position: relative;
+      width: 100%;
+      max-height: 220px;
+      overflow: auto;
+      border-radius: 12px;
+      background: var(--fill);
+      border: 1px solid rgba(128, 128, 128, 0.18);
+      display: none;
+    }
+    .pr-viewer.has-img { display: block; }
+    .pr-viewer img { width: 145%; max-width: none; display: block; transform-origin: top left; }
+    .pr-btn-miss {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pr-btn-miss:active { transform: scale(0.985); }
+    .pr-result {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pr-result.show { display: flex; }
+    .pr-result-icon { font-size: 36px; line-height: 1.1; }
+    .pr-result-grade { font-size: 18px; font-weight: 800; color: var(--text); }
+    .pr-result-stats { font-size: 14px; font-weight: 700; color: var(--text); }
+    .pr-result-msg { font-size: 13px; color: var(--quiet); }
+    #dStaticLinkSlot a,
+    #dOpenLink {
+      background: #1D63D8 !important;
+      color: #FFFFFF !important;
+      border-radius: 12px;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      width: 100%;
+    }
+    .ps-stage {
+      position: relative;
+      width: 100%;
+      min-height: 196px;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .ps-stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #4B5563;
+      background: #FFFFFF;
+      z-index: 2;
+    }
+    .ps-score-wrap {
+      position: relative;
+      width: 100%;
+      height: 156px;
+      overflow: auto;
+      background: #FFFFFF;
+    }
+    .ps-staff-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 16px 10px;
+      box-sizing: border-box;
+    }
+    .ps-staff-line-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ps-staff-line { height: 1.2px; background: #1F2937; opacity: 0.72; width: 100%; }
+    .ps-score-wrap img { width: 145%; max-width: none; display: block; transform-origin: top left; }
+    .ps-loop-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(249, 115, 22, 0.18);
+      border-left: 2px solid #F97316;
+      border-right: 2px solid #F97316;
+      pointer-events: none;
+      display: none;
+      z-index: 3;
+    }
+    .ps-loop-band.on { display: block; }
+    .ps-cursor {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: #EF4444;
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.55);
+      pointer-events: none;
+      left: 0%;
+      transition: left 180ms linear;
+      z-index: 4;
+    }
+    .ps-toolbar {
+      background: #1F2227;
+      border-radius: 12px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .ps-tool-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #D1D5DB;
+      border-radius: 8px;
+      min-height: 46px;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ps-tool-btn.active { background: rgba(249, 115, 22, 0.28); color: #FDBA74; }
+    .ps-piano-keys {
+      display: none;
+      position: relative;
+      height: 58px;
+      background: #111827;
+      border-radius: 8px;
+      padding: 4px;
+      gap: 2px;
+    }
+    .ps-piano-keys.show { display: grid; grid-template-columns: repeat(8, 1fr); }
+    .ps-wkey {
+      background: #FFFFFF;
+      border-radius: 0 0 4px 4px;
+      border: 1px solid #D1D5DB;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #6B7280;
+    }
+    .ps-wkey:active { background: #BFDBFE; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="glyph-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11 6.1"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0L5 13.1a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6"/></symbol>
+  </svg>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-brand" style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <a class="hero-azc-link" href="https://www.azc.kr" target="_blank" rel="noopener noreferrer" aria-label="www.azc.kr 열기">
+            <img src="azc-logo.jpg" alt="AZC X">
+          </a>
+          <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
+        </div>
+        <div class="hero-actions">
+          <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          </button>
+          <button class="hero-icon-btn" id="btnMoreMenu" type="button" aria-label="언어 및 설정">
+            <svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="12" cy="18.5" r="2"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <button class="stat-box" id="boxAll" type="button">
+          <div class="stat-label">전체 악보</div>
+          <div class="stat-val" id="statAll">24<span class="stat-unit">곡</span></div>
+        </button>
+        <button class="stat-box" id="boxPracticing" type="button">
+          <div class="stat-label">연습중</div>
+          <div class="stat-val" id="statPracticing">0<span class="stat-unit">곡</span></div>
+        </button>
+        <button class="stat-box" id="boxMastered" type="button">
+          <div class="stat-label">완곡</div>
+          <div class="stat-val" id="statMastered">0<span class="stat-unit">곡</span></div>
+        </button>
+      </div>
+    </section>
+
+    <div class="card">
+      <div class="controls">
+        <div class="search-box">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+          <input class="input" id="searchInput" type="search" placeholder="곡명, 아티스트, 장르 검색">
+        </div>
+        <div class="chips" id="filterChips">
+          <button class="chip active" data-filter="all" type="button">전체</button>
+          <button class="chip" data-filter="practicing" type="button">연습중</button>
+          <button class="chip" data-filter="mastered" type="button">완곡</button>
+          <button class="chip" data-filter="kpop" type="button">가요·발라드</button>
+          <button class="chip" data-filter="ost" type="button">OST·뉴에이지</button>
+          <button class="chip" data-filter="classic" type="button">클래식·재즈·팝</button>
+          <button class="chip" data-filter="lv-beginner" type="button">초급</button>
+          <button class="chip" data-filter="lv-intermediate" type="button">중급</button>
+          <button class="chip" data-filter="lv-advanced" type="button">고급</button>
+        </div>
+      </div>
+      <div class="list" id="songList"></div>
+    </div>
+  </div>
+
+  <!-- Detail Sheet -->
+  <div class="backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="dTitle">곡명</h2>
+          <div class="card-cap" id="dSub">아티스트 · 장르</div>
+        </div>
+        <button class="icon-btn" id="btnCloseDetail" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <div id="dOpenLinkWrap" style="display:flex;flex-direction:column;gap:8px;">
+        <div id="dStaticLinkSlot"></div>
+        <a class="btn-ghost" id="dOpenLink" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" style="display:none;">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>
+          Google Drive에서 악보 열기
+        </a>
+        <div id="dUrlFallback" style="display:none;font-size:12px;color:var(--quiet);background:var(--fill);padding:8px 10px;border-radius:10px;word-break:break-all;user-select:text;-webkit-user-select:text;"></div>
+        <button class="btn-ghost" id="btnOpenPracticeMode" type="button" style="width:100%;background:var(--fill);color:var(--text);">연습 진행 모드 (속도 · 채점)</button>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">연습 상태</span>
+        <div class="status-pills" id="statusPills">
+          <button class="status-pill" data-st="todo" type="button">미연습</button>
+          <button class="status-pill" data-st="practicing" type="button">연습중</button>
+          <button class="status-pill" data-st="mastered" type="button">완곡</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">난이도</span>
+        <div class="status-pills" id="levelPills">
+          <button class="status-pill" data-lv="beginner" type="button">초급</button>
+          <button class="status-pill" data-lv="intermediate" type="button">중급</button>
+          <button class="status-pill" data-lv="advanced" type="button">고급</button>
+        </div>
+      </div>
+
+      <div class="practice-bar">
+        <div>
+          <div class="field-label">누적 연습</div>
+          <div style="font-size: 16px; font-weight: 700;" id="dCountText">0회</div>
+        </div>
+        <button class="count-btn" id="btnPlusCount" type="button">+1 오늘 연습</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="dMemo">연습 메모 (BPM · 어려운 마디 · 페달)</label>
+        <textarea class="textarea" id="dMemo" placeholder="예: 88 BPM, 2페이지 왼손 아르페지오 집중"></textarea>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn-danger" id="btnDeleteSong" type="button">삭제</button>
+        <button class="btn-primary" id="btnSaveDetail" type="button">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Sheet -->
+  <div class="backdrop" id="addBackdrop" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="addTitle">새 악보 추가</h2>
+        <button class="icon-btn" id="btnCloseAdd" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="aTitle">곡명 *</label>
+        <input class="input" id="aTitle" type="text" placeholder="예: Chopsticks / 인생의 회전목마">
+      </div>
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label" for="aArtist">아티스트 / 작곡가</label>
+          <input class="input" id="aArtist" type="text" placeholder="예: 히사이시 조">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="aCat">분류</label>
+          <select class="select" id="aCat">
+            <option value="kpop">가요·발라드</option>
+            <option value="ost">OST·뉴에이지</option>
+            <option value="classic">클래식·재즈·팝</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="aLevel">난이도</label>
+        <select class="select" id="aLevel">
+          <option value="beginner">초급</option>
+          <option value="intermediate" selected>중급</option>
+          <option value="advanced">고급</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="aUrl">악보 링크 (선택)</label>
+        <input class="input" id="aUrl" type="url" placeholder="https://drive.google.com/...">
+      </div>
+      <button class="btn-primary" id="btnSubmitAdd" type="button">목록에 추가하기</button>
+    </div>
+  </div>
+
+  <!-- Globe Menu Sheet -->
+  <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="menuTitle">언어 · 악보장 관리</h2>
+        <button class="icon-btn" id="btnCloseMenu" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="tr-menu-list">
+        <div class="tr-sub-box open" style="gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div class="tr-menu-title" id="menuLangTitle">언어 / Language / 言語</div>
+            <span class="tr-menu-val" id="menuLangVal">한국어</span>
+          </div>
+          <div class="tr-seg" id="langSeg">
+            <button class="tr-seg-btn" type="button" data-lang="ko">한국어</button>
+            <button class="tr-seg-btn" type="button" data-lang="en">English</button>
+            <button class="tr-seg-btn" type="button" data-lang="ja">日本語</button>
+          </div>
+        </div>
+
+        <button class="guide-banner" id="btnOpenGuide" type="button">
+          <div class="guide-banner-left">
+            <span class="guide-dot" aria-hidden="true"></span>
+            <span class="guide-banner-title" id="guideBannerTitle">한눈에 보는 피아노 연습장</span>
+          </div>
+          <span class="guide-banner-cta" id="guideBannerCta">사용 가이드 ›</span>
+        </button>
+
+        <button class="tr-menu-item" id="btnMenuTitle" type="button">
+          <div class="tr-menu-left">
+            <div>
+              <div class="tr-menu-title" id="menuTitleEditLabel">악보장 이름 수정</div>
+              <div class="tr-menu-sub" id="menuTitleEditSub">상단 제목 변경</div>
+            </div>
+          </div>
+          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        </button>
+        <div class="tr-sub-box" id="menuTitleBox">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input class="input" id="menuTitleInput" type="text" maxlength="24" placeholder="예: AZC 악보집" style="flex:1;min-width:0;">
+            <button class="btn-primary" id="btnSaveTitle" type="button" style="width:auto;flex:0 0 auto;min-height:44px;padding:0 18px;white-space:nowrap;">저장</button>
+          </div>
+        </div>
+
+        <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
+          <div class="tr-menu-title" id="menuQuickLabel">빠른 연결</div>
+          <div class="card-cap" id="menuQuickNote">악보 24곡은 앱에 기본으로 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.</div>
+          <a class="btn-ghost" id="menuDriveLink" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Google Drive 열기</a>
+        </div>
+
+        <div id="menuSupportLabel" style="margin:12px 4px 2px;font-size:16px;font-weight:800;color:var(--text);">문의</div>
+
+        <a class="tr-menu-item" id="btnMenuFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfM_v6Cu_JvhgTyYeOC6Qn8uEtcAeplsPSJvBedGWiibVkPXw/viewform" target="_blank" rel="noopener noreferrer">
+          <div class="tr-menu-left">
+            <div class="tr-menu-title" id="menuFeedbackTitle">피드백 보내기</div>
+          </div>
+          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        </a>
+
+        <a class="tr-menu-item" id="btnMenuPartner" href="https://docs.google.com/forms/d/e/1FAIpQLSc12VIsqlkV5MXnt4mGY0XUDlSIqzg7vjysI50oyAoQrShamg/viewform" target="_blank" rel="noopener noreferrer">
+          <div class="tr-menu-left">
+            <div class="tr-menu-title" id="menuPartnerTitle">제휴 문의</div>
+          </div>
+          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        </a>
+
+        <button class="tr-menu-item" id="btnMenuCopyInfo" type="button">
+          <div class="tr-menu-left">
+            <div class="tr-menu-title" id="menuCopyInfoTitle">앱 정보 복사</div>
+          </div>
+          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        </button>
+        <div class="tr-sub-box" id="menuCopyInfoBox">
+          <textarea class="input" id="menuCopyInfoText" rows="5" readonly style="min-height:106px;padding:10px 12px;font-size:12px;user-select:text;-webkit-user-select:text;"></textarea>
+          <div class="card-cap" id="menuCopyInfoHint">위 내용을 길게 눌러 복사하세요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Usage Guide Sheet -->
+  <div class="backdrop" id="guideBackdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="sheet guide-sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="guideTitle">AZC 악보집 사용 가이드</h2>
+        <button class="icon-btn" id="btnCloseGuide" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="guide-tabs" id="guideTabs">
+        <button class="guide-tab active" type="button" data-gtab="list">악보 목록</button>
+        <button class="guide-tab" type="button" data-gtab="practice">연습·난이도</button>
+        <button class="guide-tab" type="button" data-gtab="add">추가·링크</button>
+        <button class="guide-tab" type="button" data-gtab="settings">설정·문의</button>
+      </div>
+      <div class="guide-body" id="guideBody"></div>
+    </div>
+  </div>
+
+  <!-- Piano School Style Practice Mode Sheet -->
+  <div class="backdrop" id="practiceBackdrop" role="dialog" aria-modal="true" aria-labelledby="prTitle">
+    <div class="sheet pr-sheet">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="prTitle">반응형 전자악보 연습</h2>
+          <div class="card-cap" id="prSongName">곡명</div>
+        </div>
+        <button class="icon-btn" id="btnClosePractice" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="ps-stage">
+        <div class="ps-stage-head">
+          <span id="prTempoLabel">♩ = 90 · 양손</span>
+          <span id="prLiveCounts">파랑 0 · 빨강 0</span>
+        </div>
+        <div class="ps-score-wrap" id="prViewer">
+          <div class="ps-staff-bg" id="psStaffBg">
+            <div class="ps-staff-line-group">
+              <div class="ps-staff-line"></div><div class="ps-staff-line"></div><div class="ps-staff-line"></div><div class="ps-staff-line"></div><div class="ps-staff-line"></div>
+            </div>
+            <div class="ps-staff-line-group">
+              <div class="ps-staff-line"></div><div class="ps-staff-line"></div><div class="ps-staff-line"></div><div class="ps-staff-line"></div><div class="ps-staff-line"></div>
+            </div>
+          </div>
+          <img id="prViewerImg" alt="악보 미리보기" style="display:none;">
+          <div class="ps-loop-band" id="psLoopBand" style="left:25%;width:31.25%;"></div>
+          <div class="ps-cursor" id="psCursor"></div>
+        </div>
+      </div>
+
+      <div class="ps-toolbar">
+        <button class="ps-tool-btn" id="btnPsMetro" type="button"><span style="font-size:15px;">♩</span><span>메트로놈</span></button>
+        <button class="ps-tool-btn" id="btnPrToggle" type="button"><span style="font-size:15px;">▶</span><span>재생</span></button>
+        <button class="ps-tool-btn" id="btnPsHand" type="button"><span style="font-size:15px;">🙌</span><span id="psHandText">양손</span></button>
+        <button class="ps-tool-btn" id="btnPsLoop" type="button"><span style="font-size:15px;">🔁</span><span>A-B</span></button>
+        <button class="ps-tool-btn" id="btnPsTempo" type="button"><span style="font-size:13px;" id="psTempoNum">90</span><span>BPM</span></button>
+        <button class="ps-tool-btn" id="btnPsKeys" type="button"><span style="font-size:15px;">🎹</span><span>건반</span></button>
+      </div>
+
+      <div class="ps-piano-keys" id="psPianoKeys">
+        <div class="ps-wkey">도</div><div class="ps-wkey">레</div><div class="ps-wkey">미</div><div class="ps-wkey">파</div>
+        <div class="ps-wkey">솔</div><div class="ps-wkey">라</div><div class="ps-wkey">시</div><div class="ps-wkey">도</div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--quiet);">
+        <span id="prProgressText">준비 (0 / 16)</span>
+        <label style="color:var(--blue);cursor:pointer;">
+          악보 사진 불러오기
+          <input id="prPhotoInput" type="file" accept="image/*" style="display:none;">
+        </label>
+      </div>
+
+      <div class="pr-seg-bar" id="prBar"></div>
+
+      <button class="pr-btn-miss" id="btnPrMiss" type="button">음이탈 · 지연 표시 (빨강)</button>
+
+      <div class="sheet-actions">
+        <button class="btn-ghost" id="btnPrReset" type="button">초기화</button>
+        <button class="btn-ghost" id="btnPrFinish" type="button">채점 · 성적표</button>
+      </div>
+
+      <div class="pr-result" id="prResult">
+        <div class="pr-result-icon" id="prResIcon">🏆</div>
+        <div class="pr-result-grade" id="prResGrade">참 잘했어요!</div>
+        <div class="pr-result-stats" id="prResStats">파랑 15개 · 빨강 1개 · 94%</div>
+        <div class="pr-result-msg" id="prResMsg">거의 완벽! 무대 올라가도 되겠어요.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="staticDriveLinks" style="display:none;" aria-hidden="true">
+    <a data-id="1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx" href="https://drive.google.com/file/d/1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx/view" target="_blank" rel="noopener noreferrer">별빛 등대의 섬</a>
+    <a data-id="1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK" href="https://drive.google.com/file/d/1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK/view" target="_blank" rel="noopener noreferrer">Merry Christmas, Mr. Lawrence</a>
+    <a data-id="15SK92BcK284VIEC91qt1_NeNhk_BEnv4" href="https://drive.google.com/file/d/15SK92BcK284VIEC91qt1_NeNhk_BEnv4/view" target="_blank" rel="noopener noreferrer">Just Want to Look at You</a>
+    <a data-id="1ksgbImSzsGSu9zNBDMLuJ8o1p5xcfW15" href="https://drive.google.com/file/d/1ksgbImSzsGSu9zNBDMLuJ8o1p5xcfW15/view" target="_blank" rel="noopener noreferrer">Meditation</a>
+    <a data-id="1MBX85_4M15tqw5j4zvtqBS_8u7nlbfuB" href="https://drive.google.com/file/d/1MBX85_4M15tqw5j4zvtqBS_8u7nlbfuB/view" target="_blank" rel="noopener noreferrer">나는 반딧불</a>
+    <a data-id="1z2APucY2TVm6f_l75CCGnq9lacOUPU5A" href="https://drive.google.com/file/d/1z2APucY2TVm6f_l75CCGnq9lacOUPU5A/view" target="_blank" rel="noopener noreferrer">나는 반딧불 (미디음원 D장조)</a>
+    <a data-id="11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9" href="https://drive.google.com/file/d/11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9/view" target="_blank" rel="noopener noreferrer">걱정하지 말아요</a>
+    <a data-id="17ZLYwpaehSflUIV01pO9_1V5j0FJkUoU" href="https://drive.google.com/file/d/17ZLYwpaehSflUIV01pO9_1V5j0FJkUoU/view" target="_blank" rel="noopener noreferrer">흰수염고래</a>
+    <a data-id="1LWMPFOL_bZZDzvuc0vNFe0I8t64AcDMd" href="https://drive.google.com/file/d/1LWMPFOL_bZZDzvuc0vNFe0I8t64AcDMd/view" target="_blank" rel="noopener noreferrer">Desperado</a>
+    <a data-id="1qdPx1UgWhHy6Uzhu0vyLYFp4jVczeXVD" href="https://drive.google.com/file/d/1qdPx1UgWhHy6Uzhu0vyLYFp4jVczeXVD/view" target="_blank" rel="noopener noreferrer">Kiss The Rain</a>
+    <a data-id="1_2fDK1IcKA9gxtOQkt5cL1_9P_aN1mwZ" href="https://drive.google.com/file/d/1_2fDK1IcKA9gxtOQkt5cL1_9P_aN1mwZ/view" target="_blank" rel="noopener noreferrer">Turkish March</a>
+    <a data-id="1NvPpUzyqgMmz1ltFvrYaKyjEWcZSvhUd" href="https://drive.google.com/file/d/1NvPpUzyqgMmz1ltFvrYaKyjEWcZSvhUd/view" target="_blank" rel="noopener noreferrer">My Heart Will Go On</a>
+    <a data-id="1fpTFD_ImR5V5DuJnNwO11kVdLZn5T6LW" href="https://drive.google.com/file/d/1fpTFD_ImR5V5DuJnNwO11kVdLZn5T6LW/view" target="_blank" rel="noopener noreferrer">섬집아기 편곡</a>
+    <a data-id="1Khd-WTi0zXmeci71nzonl0eZQicIduJE" href="https://drive.google.com/file/d/1Khd-WTi0zXmeci71nzonl0eZQicIduJE/view" target="_blank" rel="noopener noreferrer">비익련리</a>
+    <a data-id="1L3UrlX-qHSKdEGI8acDZ6aVij9nvOIxJ" href="https://drive.google.com/file/d/1L3UrlX-qHSKdEGI8acDZ6aVij9nvOIxJ/view" target="_blank" rel="noopener noreferrer">Autumn Leaves</a>
+    <a data-id="19jUduKaDIbxecKcRaZY-TgfniPzOH4oy" href="https://drive.google.com/file/d/19jUduKaDIbxecKcRaZY-TgfniPzOH4oy/view" target="_blank" rel="noopener noreferrer">꿈</a>
+    <a data-id="1We0sk1UHiuqBsZWLEq7GqNRB6V4Cj0s4" href="https://drive.google.com/file/d/1We0sk1UHiuqBsZWLEq7GqNRB6V4Cj0s4/view" target="_blank" rel="noopener noreferrer">Game of Thrones Main Theme</a>
+    <a data-id="1IqbnZph4Ymc_kgGuG405QjLSQZaVFHMP" href="https://drive.google.com/file/d/1IqbnZph4Ymc_kgGuG405QjLSQZaVFHMP/view" target="_blank" rel="noopener noreferrer">Tears In Heaven</a>
+    <a data-id="1a9uVDqgd36UQm_tyPmJaabzUBvLAq8VR" href="https://drive.google.com/file/d/1a9uVDqgd36UQm_tyPmJaabzUBvLAq8VR/view" target="_blank" rel="noopener noreferrer">Variation on the Canon</a>
+    <a data-id="1alZj3zhpmavqHOU0bsN61ZrgpButHaXm" href="https://drive.google.com/file/d/1alZj3zhpmavqHOU0bsN61ZrgpButHaXm/view" target="_blank" rel="noopener noreferrer">Moonlight Sonata</a>
+    <a data-id="14ju1LBGi-0xchiU2I9wVF8IgJvb4E3wu" href="https://drive.google.com/file/d/14ju1LBGi-0xchiU2I9wVF8IgJvb4E3wu/view" target="_blank" rel="noopener noreferrer">River Flows In You</a>
+    <a data-id="119MOqN-YiwmfxlClvMaKcyvj9titiZBE" href="https://drive.google.com/file/d/119MOqN-YiwmfxlClvMaKcyvj9titiZBE/view" target="_blank" rel="noopener noreferrer">아리랑</a>
+    <a data-id="1zp4t9zmzf-1-pmrmMNQ0UyDqT_48G4Hw" href="https://drive.google.com/file/d/1zp4t9zmzf-1-pmrmMNQ0UyDqT_48G4Hw/view" target="_blank" rel="noopener noreferrer">Mia &amp; Sebastian's Theme</a>
+    <a data-id="1VrsZAdPhWnzqeLpJtAZ_EAvbTjHJVnrL" href="https://drive.google.com/file/d/1VrsZAdPhWnzqeLpJtAZ_EAvbTjHJVnrL/view" target="_blank" rel="noopener noreferrer">City of Stars</a>
+  </div>
+  <script>
+    const SEED_SONGS = [
+      { id: "1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx", title: "별빛 등대의 섬", artist: "악보 PDF", cat: "kpop", date: "2026-11-24", url: "https://drive.google.com/file/d/1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx/view", status: "practicing" },
+      { id: "1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK", title: "Merry Christmas, Mr. Lawrence", artist: "Ryuichi Sakamoto", cat: "ost", date: "2026-11-24", url: "https://drive.google.com/file/d/1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK/view", status: "practicing" },
+      { id: "15SK92BcK284VIEC91qt1_NeNhk_BEnv4", title: "Just Want to Look at You", artist: "악보 PDF", cat: "ost", date: "2026-11-24", url: "https://drive.google.com/file/d/15SK92BcK284VIEC91qt1_NeNhk_BEnv4/view", status: "todo" },
+      { id: "1ksgbImSzsGSu9zNBDMLuJ8o1p5xcfW15", title: "Meditation", artist: "악보 PDF", cat: "classic", date: "2026-11-24", url: "https://drive.google.com/file/d/1ksgbImSzsGSu9zNBDMLuJ8o1p5xcfW15/view", status: "todo" },
+      { id: "1MBX85_4M15tqw5j4zvtqBS_8u7nlbfuB", title: "나는 반딧불", artist: "황가람 (정중식)", cat: "kpop", date: "2025-06-14", url: "https://drive.google.com/file/d/1MBX85_4M15tqw5j4zvtqBS_8u7nlbfuB/view", status: "practicing" },
+      { id: "1z2APucY2TVm6f_l75CCGnq9lacOUPU5A", title: "나는 반딧불 (미디음원 D장조)", artist: "황가람 · MP3", cat: "kpop", date: "2025-06-14", url: "https://drive.google.com/file/d/1z2APucY2TVm6f_l75CCGnq9lacOUPU5A/view", status: "todo" },
+      { id: "11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9", title: "걱정하지 말아요", artist: "악보 이미지", cat: "kpop", date: "2025-05-03", url: "https://drive.google.com/file/d/11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9/view", status: "todo" },
+      { id: "17ZLYwpaehSflUIV01pO9_1V5j0FJkUoU", title: "흰수염고래", artist: "윤도현", cat: "kpop", date: "2025-05-01", url: "https://drive.google.com/file/d/17ZLYwpaehSflUIV01pO9_1V5j0FJkUoU/view", status: "todo" },
+      { id: "1LWMPFOL_bZZDzvuc0vNFe0I8t64AcDMd", title: "Desperado", artist: "Eagles", cat: "classic", date: "2025-05-01", url: "https://drive.google.com/file/d/1LWMPFOL_bZZDzvuc0vNFe0I8t64AcDMd/view", status: "todo" },
+      { id: "1qdPx1UgWhHy6Uzhu0vyLYFp4jVczeXVD", title: "Kiss The Rain", artist: "이루마 (Yiruma)", cat: "ost", date: "2025-01-07", url: "https://drive.google.com/file/d/1qdPx1UgWhHy6Uzhu0vyLYFp4jVczeXVD/view", status: "mastered" },
+      { id: "1_2fDK1IcKA9gxtOQkt5cL1_9P_aN1mwZ", title: "Turkish March (터키 행진곡)", artist: "Mozart", cat: "classic", date: "2024-12-21", url: "https://drive.google.com/file/d/1_2fDK1IcKA9gxtOQkt5cL1_9P_aN1mwZ/view", status: "todo" },
+      { id: "1NvPpUzyqgMmz1ltFvrYaKyjEWcZSvhUd", title: "My Heart Will Go On (Titanic)", artist: "PianoFX Cover", cat: "ost", date: "2023-12-19", url: "https://drive.google.com/file/d/1NvPpUzyqgMmz1ltFvrYaKyjEWcZSvhUd/view", status: "todo" },
+      { id: "1fpTFD_ImR5V5DuJnNwO11kVdLZn5T6LW", title: "섬집아기 편곡 (그리고 돌아오지 않았다)", artist: "편곡 악보", cat: "kpop", date: "2023-12-19", url: "https://drive.google.com/file/d/1fpTFD_ImR5V5DuJnNwO11kVdLZn5T6LW/view", status: "todo" },
+      { id: "1Khd-WTi0zXmeci71nzonl0eZQicIduJE", title: "비익련리", artist: "악보 PDF", cat: "ost", date: "2023-12-19", url: "https://drive.google.com/file/d/1Khd-WTi0zXmeci71nzonl0eZQicIduJE/view", status: "todo" },
+      { id: "1L3UrlX-qHSKdEGI8acDZ6aVij9nvOIxJ", title: "Autumn Leaves", artist: "Jazz Standard", cat: "classic", date: "2023-09-27", url: "https://drive.google.com/file/d/1L3UrlX-qHSKdEGI8acDZ6aVij9nvOIxJ/view", status: "practicing" },
+      { id: "19jUduKaDIbxecKcRaZY-TgfniPzOH4oy", title: "꿈", artist: "조용필", cat: "kpop", date: "2023-09-12", url: "https://drive.google.com/file/d/19jUduKaDIbxecKcRaZY-TgfniPzOH4oy/view", status: "todo" },
+      { id: "1We0sk1UHiuqBsZWLEq7GqNRB6V4Cj0s4", title: "Game of Thrones Main Theme", artist: "Ramin Djawadi", cat: "ost", date: "2023-09-08", url: "https://drive.google.com/file/d/1We0sk1UHiuqBsZWLEq7GqNRB6V4Cj0s4/view", status: "todo" },
+      { id: "1IqbnZph4Ymc_kgGuG405QjLSQZaVFHMP", title: "Tears In Heaven", artist: "Eric Clapton", cat: "classic", date: "2023-07-18", url: "https://drive.google.com/file/d/1IqbnZph4Ymc_kgGuG405QjLSQZaVFHMP/view", status: "todo" },
+      { id: "1a9uVDqgd36UQm_tyPmJaabzUBvLAq8VR", title: "Variation on the Canon", artist: "George Winston", cat: "ost", date: "2023-06-16", url: "https://drive.google.com/file/d/1a9uVDqgd36UQm_tyPmJaabzUBvLAq8VR/view", status: "todo" },
+      { id: "1alZj3zhpmavqHOU0bsN61ZrgpButHaXm", title: "Moonlight Sonata (월광 소나타)", artist: "Beethoven", cat: "classic", date: "2022-11-21", url: "https://drive.google.com/file/d/1alZj3zhpmavqHOU0bsN61ZrgpButHaXm/view", status: "todo" },
+      { id: "14ju1LBGi-0xchiU2I9wVF8IgJvb4E3wu", title: "River Flows In You", artist: "이루마 (Yiruma)", cat: "ost", date: "2022-11-12", url: "https://drive.google.com/file/d/14ju1LBGi-0xchiU2I9wVF8IgJvb4E3wu/view", status: "mastered" },
+      { id: "119MOqN-YiwmfxlClvMaKcyvj9titiZBE", title: "아리랑", artist: "한국 민요 편곡", cat: "kpop", date: "2022-10-10", url: "https://drive.google.com/file/d/119MOqN-YiwmfxlClvMaKcyvj9titiZBE/view", status: "todo" },
+      { id: "1zp4t9zmzf-1-pmrmMNQ0UyDqT_48G4Hw", title: "Mia & Sebastian's Theme (La La Land)", artist: "Justin Hurwitz", cat: "ost", date: "2022-08-01", url: "https://drive.google.com/file/d/1zp4t9zmzf-1-pmrmMNQ0UyDqT_48G4Hw/view", status: "todo" },
+      { id: "1VrsZAdPhWnzqeLpJtAZ_EAvbTjHJVnrL", title: "City of Stars (La La Land)", artist: "Justin Hurwitz", cat: "ost", date: "2022-02-20", url: "https://drive.google.com/file/d/1VrsZAdPhWnzqeLpJtAZ_EAvbTjHJVnrL/view", status: "todo" }
+    ];
+
+    const CAT_LABEL = { kpop: "가요·발라드", ost: "OST·뉴에이지", classic: "클래식·재즈·팝" };
+    const ST_LABEL = { todo: "미연습", practicing: "연습중", mastered: "완곡" };
+    const ST_CLASS = { todo: "st-todo", practicing: "st-practicing", mastered: "st-mastered" };
+    const LV_LABEL = { beginner: "초급", intermediate: "중급", advanced: "고급" };
+    const LV_CLASS = { beginner: "lv-beginner", intermediate: "lv-intermediate", advanced: "lv-advanced" };
+    const DEFAULT_LEVEL = {
+      "119MOqN-YiwmfxlClvMaKcyvj9titiZBE": "beginner",
+      "11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9": "beginner",
+      "1VrsZAdPhWnzqeLpJtAZ_EAvbTjHJVnrL": "beginner",
+      "1MBX85_4M15tqw5j4zvtqBS_8u7nlbfuB": "beginner",
+      "1z2APucY2TVm6f_l75CCGnq9lacOUPU5A": "beginner",
+      "1_2fDK1IcKA9gxtOQkt5cL1_9P_aN1mwZ": "advanced",
+      "1a9uVDqgd36UQm_tyPmJaabzUBvLAq8VR": "advanced",
+      "1alZj3zhpmavqHOU0bsN61ZrgpButHaXm": "advanced",
+      "1L3UrlX-qHSKdEGI8acDZ6aVij9nvOIxJ": "advanced",
+      "1zp4t9zmzf-1-pmrmMNQ0UyDqT_48G4Hw": "advanced"
+    };
+    function getSongLevel(s) {
+      return (s && s.level && LV_LABEL[s.level]) ? s.level : (DEFAULT_LEVEL[s.id] || "intermediate");
+    }
+    let activeLevel = "intermediate";
+    const NEXT_ST = { todo: "practicing", practicing: "mastered", mastered: "todo" };
+
+    let currentFilter = "all";
+    let activeId = null;
+    let activeStatus = "todo";
+    let activeCount = 0;
+    let pendingDeleteId = null;
+
+    function getCustomIds() {
+      try {
+        const raw = localStorage.getItem("ps_custom_ids");
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function loadSongs() {
+      const list = [];
+      for (const s of SEED_SONGS) {
+        if (localStorage.getItem("ps_deleted_" + s.id) === "1") continue;
+        const saved = localStorage.getItem("ps_item_" + s.id);
+        if (saved) {
+          try { list.push({ ...s, ...JSON.parse(saved) }); } catch { list.push(s); }
+        } else {
+          list.push(s);
+        }
+      }
+      for (const cid of getCustomIds()) {
+        if (localStorage.getItem("ps_deleted_" + cid) === "1") continue;
+        const saved = localStorage.getItem("ps_item_" + cid);
+        if (saved) {
+          try { list.push(JSON.parse(saved)); } catch {}
+        }
+      }
+      return list;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function renderSongs() {
+      const all = loadSongs();
+      document.getElementById("statAll").innerHTML = `${all.length}<span class="stat-unit">곡</span>`;
+      document.getElementById("statPracticing").innerHTML = `${all.filter(x => x.status === "practicing").length}<span class="stat-unit">곡</span>`;
+      document.getElementById("statMastered").innerHTML = `${all.filter(x => x.status === "mastered").length}<span class="stat-unit">곡</span>`;
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = all.filter(s => {
+        if (currentFilter === "practicing" && s.status !== "practicing") return false;
+        if (currentFilter === "mastered" && s.status !== "mastered") return false;
+        if (["kpop", "ost", "classic"].includes(currentFilter) && s.cat !== currentFilter) return false;
+        if (currentFilter.startsWith("lv-") && getSongLevel(s) !== currentFilter.slice(3)) return false;
+        if (!q) return true;
+        return [s.title, s.artist, CAT_LABEL[s.cat] || "", LV_LABEL[getSongLevel(s)] || "", s.memo || ""].join(" ").toLowerCase().includes(q);
+      });
+
+      const listEl = document.getElementById("songList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card-cap" style="padding: 18px 8px;">조건에 맞는 악보가 없어요.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(s => `
+        <div class="row-wrap">
+          <button class="row-main-btn" data-id="${escapeHtml(s.id)}" type="button">
+            <div class="row-title">${escapeHtml(s.title)}</div>
+            <div class="row-meta">
+              <span>${escapeHtml(s.artist || "")}</span>
+              <span>· ${CAT_LABEL[s.cat] || "기타"}</span>
+              <span class="lv-badge ${LV_CLASS[getSongLevel(s)]}">${LV_LABEL[getSongLevel(s)]}</span>
+              ${s.count ? `<span>· 연습 ${s.count}회</span>` : ""}
+            </div>
+          </button>
+          <div class="row-actions">
+            <button class="badge ${ST_CLASS[s.status || "todo"]} st-toggle" data-id="${escapeHtml(s.id)}" type="button">${ST_LABEL[s.status || "todo"]}</button>
+            ${s.url ? `<a class="open-pdf" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="악보 열기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg></a>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".row-main-btn").forEach(btn => {
+        btn.addEventListener("click", () => openDetail(btn.dataset.id));
+      });
+      listEl.querySelectorAll(".st-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const song = loadSongs().find(x => x.id === id);
+          if (!song) return;
+          const next = NEXT_ST[song.status || "todo"];
+          saveSongPatch(id, { ...song, status: next });
+          renderSongs();
+          showToast(`${ST_LABEL[next]}으로 바꿨어요`);
+        });
+      });
+    }
+
+    function saveSongPatch(id, obj) {
+      localStorage.setItem("ps_item_" + id, JSON.stringify(obj));
+    }
+
+    function openDetail(id) {
+      const s = loadSongs().find(x => x.id === id);
+      if (!s) return;
+      activeId = id;
+      activeStatus = s.status || "todo";
+      activeLevel = getSongLevel(s);
+      activeCount = Number(s.count || 0);
+      pendingDeleteId = null;
+      document.getElementById("btnDeleteSong").textContent = "삭제";
+      document.getElementById("dTitle").textContent = s.title;
+      document.getElementById("dSub").textContent = `${s.artist || ""} · ${CAT_LABEL[s.cat] || ""}`;
+      document.getElementById("dCountText").textContent = `${activeCount}회`;
+      document.getElementById("dMemo").value = s.memo || "";
+      const linkWrap = document.getElementById("dOpenLinkWrap");
+      const slot = document.getElementById("dStaticLinkSlot");
+      const linkEl = document.getElementById("dOpenLink");
+      const urlFb = document.getElementById("dUrlFallback");
+      const hiddenStore = document.getElementById("staticDriveLinks");
+      while (slot.firstChild) {
+        const old = slot.firstChild;
+        old.style.display = "none";
+        hiddenStore.appendChild(old);
+      }
+      if (s.url) {
+        linkWrap.style.display = "flex";
+        const staticEl = hiddenStore.querySelector(`a[data-id="${CSS.escape(s.id)}"]`);
+        if (staticEl) {
+          staticEl.className = "btn-ghost";
+          staticEl.style.display = "inline-flex";
+          staticEl.textContent = "Google Drive에서 악보 열기";
+          slot.appendChild(staticEl);
+          linkEl.style.display = "none";
+        } else {
+          linkEl.href = s.url;
+          linkEl.style.display = "inline-flex";
+        }
+        urlFb.textContent = s.url;
+        urlFb.style.display = "block";
+      } else {
+        linkWrap.style.display = "none";
+        urlFb.style.display = "none";
+      }
+      syncStatusPills();
+      syncLevelPills();
+      document.getElementById("detailBackdrop").classList.add("open");
+    }
+
+    function syncStatusPills() {
+      document.querySelectorAll("#statusPills .status-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.st === activeStatus);
+      });
+    }
+
+    function applyFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === f));
+      renderSongs();
+    }
+
+    document.querySelectorAll("#filterChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => applyFilter(chip.dataset.filter));
+    });
+    document.getElementById("boxAll").addEventListener("click", () => applyFilter("all"));
+    document.getElementById("boxPracticing").addEventListener("click", () => applyFilter("practicing"));
+    document.getElementById("boxMastered").addEventListener("click", () => applyFilter("mastered"));
+
+    document.getElementById("searchInput").addEventListener("input", renderSongs);
+    document.getElementById("btnCloseDetail").addEventListener("click", () => document.getElementById("detailBackdrop").classList.remove("open"));
+    document.getElementById("detailBackdrop").addEventListener("click", e => {
+      if (e.target.id === "detailBackdrop") document.getElementById("detailBackdrop").classList.remove("open");
+    });
+
+    document.querySelectorAll("#statusPills .status-pill").forEach(p => {
+      p.addEventListener("click", () => {
+        activeStatus = p.dataset.st;
+        syncStatusPills();
+      });
+    });
+
+    document.getElementById("btnPlusCount").addEventListener("click", () => {
+      activeCount += 1;
+      document.getElementById("dCountText").textContent = `${activeCount}회`;
+    });
+
+    function syncLevelPills() {
+      document.querySelectorAll("#levelPills .status-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.lv === activeLevel);
+      });
+    }
+
+    document.querySelectorAll("#levelPills .status-pill").forEach(p => {
+      p.addEventListener("click", () => {
+        activeLevel = p.dataset.lv;
+        syncLevelPills();
+      });
+    });
+
+    document.getElementById("btnSaveDetail").addEventListener("click", () => {
+      if (!activeId) return;
+      const song = loadSongs().find(x => x.id === activeId);
+      if (!song) return;
+      saveSongPatch(activeId, {
+        ...song,
+        status: activeStatus,
+        level: activeLevel,
+        count: activeCount,
+        memo: document.getElementById("dMemo").value.trim()
+      });
+      document.getElementById("detailBackdrop").classList.remove("open");
+      renderSongs();
+      showToast("저장했어요");
+    });
+
+    document.getElementById("btnDeleteSong").addEventListener("click", () => {
+      if (!activeId) return;
+      const btn = document.getElementById("btnDeleteSong");
+      if (pendingDeleteId !== activeId) {
+        pendingDeleteId = activeId;
+        btn.textContent = "한 번 더 누르면 삭제";
+        return;
+      }
+      localStorage.setItem("ps_deleted_" + activeId, "1");
+      document.getElementById("detailBackdrop").classList.remove("open");
+      renderSongs();
+      showToast("삭제했어요");
+    });
+
+    document.getElementById("btnAdd").addEventListener("click", () => {
+      document.getElementById("aTitle").value = "";
+      document.getElementById("aArtist").value = "";
+      document.getElementById("aCat").value = "kpop";
+      document.getElementById("aLevel").value = "intermediate";
+      document.getElementById("aUrl").value = "";
+      document.getElementById("addBackdrop").classList.add("open");
+    });
+    document.getElementById("btnCloseAdd").addEventListener("click", () => document.getElementById("addBackdrop").classList.remove("open"));
+    document.getElementById("addBackdrop").addEventListener("click", e => {
+      if (e.target.id === "addBackdrop") document.getElementById("addBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("btnSubmitAdd").addEventListener("click", () => {
+      const title = document.getElementById("aTitle").value.trim();
+      if (!title) { showToast("곡명을 입력해 주세요"); return; }
+      const id = "custom-" + Date.now();
+      const obj = {
+        id,
+        title,
+        artist: document.getElementById("aArtist").value.trim() || "직접 추가",
+        cat: document.getElementById("aCat").value,
+        level: document.getElementById("aLevel").value,
+        date: new Date().toISOString().slice(0, 10),
+        url: document.getElementById("aUrl").value.trim(),
+        status: "practicing",
+        count: 0,
+        memo: ""
+      };
+      saveSongPatch(id, obj);
+      const ids = getCustomIds();
+      ids.unshift(id);
+      localStorage.setItem("ps_custom_ids", JSON.stringify(ids));
+      document.getElementById("addBackdrop").classList.remove("open");
+      renderSongs();
+      showToast("추가했어요");
+    });
+
+    const UI_LANG = {
+      ko: {
+        langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "언어 · 악보장 관리",
+        guideBanner: "한눈에 보는 AZC 악보집", guideCta: "사용 가이드 ›", guideTitle: "AZC 악보집 사용 가이드",
+        titleEdit: "악보장 이름 수정", titleSub: "상단 제목 변경", save: "저장",
+        quickLabel: "빠른 연결", quickNote: "악보 24곡은 앱에 기본으로 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
+        fbTitle: "피드백 보내기", fbSub: "구글 폼으로 기능 제안·오류 제보하기",
+        ptTitle: "제휴 문의", ptSub: "구글 폼으로 제휴·협업 문의하기",
+        cpTitle: "앱 정보 복사", cpSub: "언어·악보 수·연습 현황 확인",
+        cpHint: "위 내용을 길게 눌러 복사하세요.",
+        guides: {
+          list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 박스(전체·연습중·완곡)를 눌러 상태별로 바로 모아보고, 검색창과 장르·난이도(초급·중급·고급) 칩으로 원하는 곡을 찾아요.</div>`,
+          practice: `<div class="guide-card"><div class="guide-card-title">2. 연습 횟수·난이도·메모</div>곡을 눌러 상세창에서 상태(미연습·연습중·완곡), 난이도(초급·중급·고급), <b>+1 오늘 연습</b> 버튼과 BPM·마디 메모를 저장할 수 있어요.</div><div class="guide-card"><div class="guide-card-title">연습 진행 모드 (속도 · 채점)</div>상세창의 <b>연습 진행 모드</b>에서 느리게(60)·보통(90)·빠르게(120)와 16·24·32구간을 고르세요.<br>• <b>악보 사진</b>을 불러오면 왼쪽 위부터 145% 줌인해 진행에 맞춰 자동 스크롤돼요.<br>• 지나간 구간은 <b>파랑</b>, <b>음이탈·지연 표시</b> 버튼이나 칸 터치로 <b>빨강</b> 표시!<br>• 완료 시 <b>파랑/빨강 개수 · %</b>와 5등급(🏆 마에스트로 · 🌟 참 잘했어요 · 👏 좋아요 · 💪 노력이 필요해요 · 🐢 천천히 다시 도전)이 표시돼요.</div>`,
+          add: `<div class="guide-card"><div class="guide-card-title">3. 새 악보 추가·Drive 열기</div>오른쪽 위 <b>+</b> 버튼으로 곡명·아티스트·분류·난이도·URL을 등록하세요. 상세창의 Google Drive 버튼이나 아래 원본 주소로 악보를 열 수 있어요.</div>`,
+          settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>⋮</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 피드백 보내기, 제휴 문의, 앱 정보 복사를 이용할 수 있어요.</div>`
+        }
+      },
+      en: {
+        langName: "English", sub: "Google Drive Sheet Music Library", menuTitle: "Language & Settings",
+        guideBanner: "Piano Library Overview", guideCta: "Guide ›", guideTitle: "Piano Library Usage Guide",
+        titleEdit: "Rename Library", titleSub: "Change the header title", save: "Save",
+        quickLabel: "Quick Actions", quickNote: "24 songs come built in. Add new sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
+        fbTitle: "Send Feedback", fbSub: "Suggest features or report issues via Google Form",
+        ptTitle: "Partnership Inquiry", ptSub: "Contact for collaboration via Google Form",
+        cpTitle: "Copy App Info", cpSub: "View language, song count & progress",
+        cpHint: "Press and hold the text above to copy.",
+        guides: {
+          list: `<div class="guide-card"><div class="guide-card-title">1. Summary & Filters</div>Tap top boxes (All, Practicing, Mastered) or filter chips (genre & level: Beginner / Intermediate / Advanced) to narrow your list.</div>`,
+          practice: `<div class="guide-card"><div class="guide-card-title">2. Practice & Difficulty</div>Open any song to update its status, level, tap <b>+1 Practice</b>, and save BPM/bar notes.</div><div class="guide-card"><div class="guide-card-title">Practice Progress Mode</div>Pick Slow(60) / Normal(90) / Fast(120) and 16/24/32 segments.<br>• Attach a sheet photo to zoom in from top-left and auto-scroll.<br>• Passed bars turn <b>blue</b>; tap <b>Miss/Delay</b> (or any bar) to mark <b>red</b>.<br>• Finish to see counts, %, and a witty 5-tier grade (🏆 🌟 👏 💪 🐢).</div>`,
+          add: `<div class="guide-card"><div class="guide-card-title">3. Add Sheets & Drive Links</div>Tap <b>+</b> at the top right to add new sheet music with a Drive URL. Open files via the Drive button or URL box in the detail sheet.</div>`,
+          settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, send feedback, or copy app info from the globe menu.</div>`
+        }
+      },
+      ja: {
+        langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "言語・楽譜帳管理",
+        guideBanner: "ピアノ練習帳ガイド", guideCta: "ガイド ›", guideTitle: "ピアノ楽譜・練習帳 ガイド",
+        titleEdit: "タイトル編集", titleSub: "上部のタイトルを変更", save: "保存",
+        quickLabel: "クイック操作", quickNote: "24曲はアプリに収録済みです。右上の+ボタンで楽譜を追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
+        fbTitle: "フィードバック送信", fbSub: "Googleフォームで改善提案・不具合報告",
+        ptTitle: "提携のお問い合わせ", ptSub: "Googleフォームでコラボ相談",
+        cpTitle: "アプリ情報をコピー", cpSub: "言語・楽譜数・練習状況を確認",
+        cpHint: "上のテキストを長押ししてコピーしてください。",
+        guides: {
+          list: `<div class="guide-card"><div class="guide-card-title">1. 絞り込み・検索</div>上部のカード（全体・練習中・完奏）やジャンル・難易度（初級・中級・上級）チップで素早く検索できます。</div>`,
+          practice: `<div class="guide-card"><div class="guide-card-title">2. 練習回数・難易度・メモ</div>曲を開いて状態・難易度・<b>+1 今日の練習</b>・BPMメモを保存できます。</div><div class="guide-card"><div class="guide-card-title">練習進行モード（速度・採点）</div>ゆっくり(60)・ふつう(90)・はやい(120)と16/24/32区間を選択できます。<br>• 楽譜写真を読み込むと左上から145%ズームで自動スクロール。<br>• 通過した区間は<b>青</b>、ミス・遅れボタンやマスをタッチで<b>赤</b>に記録！<br>• 終了時に<b>青/赤の数・%</b>と5段階評価（🏆 🌟 👏 💪 🐢）が表示されます。</div>`,
+          add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜追加・Driveリンク</div>右上の<b>+</b>ボタンから曲を追加できます。詳細画面のGoogle DriveボタンまたはURLから楽譜を開けます。</div>`,
+          settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>地球儀メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、フィードバック送信、アプリ情報のコピーができます。</div>`
+        }
+      }
+    };
+    let currentLang = localStorage.getItem("ps_lang") || "ko";
+    if (!UI_LANG[currentLang]) currentLang = "ko";
+    let currentGuideTab = "list";
+
+    function applyLang(lang) {
+      currentLang = UI_LANG[lang] ? lang : "ko";
+      localStorage.setItem("ps_lang", currentLang);
+      const t = UI_LANG[currentLang];
+      const customTitle = localStorage.getItem("ps_custom_title");
+      document.getElementById("heroTitleText").textContent = customTitle || "AZC 악보집";
+      const subEl = document.getElementById("heroSubText");
+      if (subEl) subEl.textContent = t.sub;
+      document.getElementById("menuTitle").textContent = t.menuTitle;
+      document.getElementById("menuLangVal").textContent = t.langName;
+      document.getElementById("guideBannerTitle").textContent = t.guideBanner;
+      document.getElementById("guideBannerCta").textContent = t.guideCta;
+      document.getElementById("guideTitle").textContent = t.guideTitle;
+      document.getElementById("menuTitleEditLabel").textContent = t.titleEdit;
+      document.getElementById("menuTitleEditSub").textContent = t.titleSub;
+      document.getElementById("btnSaveTitle").textContent = t.save;
+      document.getElementById("menuQuickLabel").textContent = t.quickLabel;
+      document.getElementById("menuQuickNote").textContent = t.quickNote;
+      document.getElementById("menuDriveLink").textContent = t.quickBtn;
+      document.getElementById("menuSupportLabel").textContent = t.support;
+      document.getElementById("menuFeedbackTitle").textContent = t.fbTitle;
+      document.getElementById("menuPartnerTitle").textContent = t.ptTitle;
+      document.getElementById("menuCopyInfoTitle").textContent = t.cpTitle;
+      document.getElementById("menuCopyInfoHint").textContent = t.cpHint;
+      document.querySelectorAll("#langSeg .tr-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
+      document.getElementById("guideBody").innerHTML = t.guides[currentGuideTab] || t.guides.list;
+    }
+
+    document.getElementById("btnMoreMenu").addEventListener("click", () => {
+      document.getElementById("menuBackdrop").classList.add("open");
+    });
+    document.getElementById("btnCloseMenu").addEventListener("click", () => document.getElementById("menuBackdrop").classList.remove("open"));
+    document.getElementById("menuBackdrop").addEventListener("click", e => {
+      if (e.target.id === "menuBackdrop") document.getElementById("menuBackdrop").classList.remove("open");
+    });
+    document.querySelectorAll("#langSeg .tr-seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+    document.getElementById("btnMenuTitle").addEventListener("click", () => {
+      const box = document.getElementById("menuTitleBox");
+      document.getElementById("menuTitleInput").value = document.getElementById("heroTitleText").textContent;
+      box.classList.toggle("open");
+    });
+    document.getElementById("btnSaveTitle").addEventListener("click", () => {
+      const val = document.getElementById("menuTitleInput").value.trim();
+      if (!val) { showToast("제목을 입력해 주세요"); return; }
+      localStorage.setItem("ps_custom_title", val);
+      document.getElementById("heroTitleText").textContent = val;
+      document.getElementById("menuTitleBox").classList.remove("open");
+      showToast("제목을 변경했어요");
+    });
+    document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
+      const box = document.getElementById("menuCopyInfoBox");
+      const songs = loadSongs();
+      const info = [
+        "App: " + document.getElementById("heroTitleText").textContent,
+        "Language: " + UI_LANG[currentLang].langName,
+        "Total: " + songs.length,
+        "Practicing: " + songs.filter(s => s.status === "practicing").length,
+        "Mastered: " + songs.filter(s => s.status === "mastered").length
+      ].join("\n");
+      document.getElementById("menuCopyInfoText").value = info;
+      box.classList.toggle("open");
+    });
+    document.getElementById("btnOpenGuide").addEventListener("click", () => {
+      document.getElementById("menuBackdrop").classList.remove("open");
+      document.getElementById("guideBody").innerHTML = UI_LANG[currentLang].guides[currentGuideTab] || UI_LANG[currentLang].guides.list;
+      document.getElementById("guideBackdrop").classList.add("open");
+    });
+    document.getElementById("btnCloseGuide").addEventListener("click", () => document.getElementById("guideBackdrop").classList.remove("open"));
+    document.getElementById("guideBackdrop").addEventListener("click", e => {
+      if (e.target.id === "guideBackdrop") document.getElementById("guideBackdrop").classList.remove("open");
+    });
+    document.querySelectorAll("#guideTabs .guide-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentGuideTab = tab.dataset.gtab;
+        document.querySelectorAll("#guideTabs .guide-tab").forEach(t => t.classList.toggle("active", t === tab));
+        document.getElementById("guideBody").innerHTML = UI_LANG[currentLang].guides[currentGuideTab] || UI_LANG[currentLang].guides.list;
+      });
+    });
+
+    let prBpm = 90;
+    let prBars = 16;
+    let prIdx = 0;
+    let prMarks = [];
+    let prTimer = null;
+    let psMetroOn = false;
+    let psLoopOn = false;
+    let psHandIdx = 0;
+    const PS_HANDS = ["양손", "오른손", "왼손"];
+    const PS_TEMPOS = [60, 75, 90, 105, 120];
+    let psAudio = null;
+
+    function playClick() {
+      if (!psMetroOn || typeof window.AudioContext === "undefined") return;
+      try {
+        if (!psAudio) psAudio = new window.AudioContext();
+        const o = psAudio.createOscillator();
+        const g = psAudio.createGain();
+        o.frequency.value = prIdx % 4 === 0 ? 1050 : 780;
+        g.gain.value = 0.08;
+        o.connect(g); g.connect(psAudio.destination);
+        o.start(); o.stop(psAudio.currentTime + 0.045);
+      } catch {}
+    }
+
+    function buildPrBar() {
+      const bar = document.getElementById("prBar");
+      bar.style.gridTemplateColumns = `repeat(8, minmax(0, 1fr))`;
+      prMarks = Array(prBars).fill("");
+      prIdx = 0;
+      bar.innerHTML = prMarks.map((_, i) => `<button class="pr-seg-cell" data-i="${i}" type="button" aria-label="${i + 1}구간"></button>`).join("");
+      bar.querySelectorAll(".pr-seg-cell").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.i);
+          prMarks[i] = prMarks[i] === "err" ? "ok" : "err";
+          syncPrUI();
+        });
+      });
+      document.getElementById("prResult").classList.remove("show");
+      syncPrUI();
+    }
+
+    function syncPrUI() {
+      document.querySelectorAll("#prBar .pr-seg-cell").forEach((c, i) => {
+        c.classList.toggle("active", Boolean(prTimer) && i === prIdx);
+        c.classList.toggle("ok", prMarks[i] === "ok");
+        c.classList.toggle("err", prMarks[i] === "err");
+      });
+      const okCount = prMarks.filter(x => x === "ok").length;
+      const errCount = prMarks.filter(x => x === "err").length;
+      document.getElementById("prProgressText").textContent = `${prTimer ? "재생 중" : "준비/정지"} (${Math.min(prIdx, prBars)} / ${prBars})`;
+      document.getElementById("prLiveCounts").textContent = `파랑 ${okCount} · 빨강 ${errCount}`;
+      document.getElementById("prTempoLabel").textContent = `♩ = ${prBpm} · ${PS_HANDS[psHandIdx]}${psLoopOn ? " · A-B 반복" : ""}`;
+      document.getElementById("psTempoNum").textContent = String(prBpm);
+      document.getElementById("psHandText").textContent = PS_HANDS[psHandIdx];
+      document.getElementById("psLoopBand").classList.toggle("on", psLoopOn);
+      const colRatio = prIdx < 8 ? (prIdx / 8) : ((prIdx - 8) / 8);
+      document.getElementById("psCursor").style.left = `${Math.min(98, Math.round(colRatio * 100))}%`;
+      const viewer = document.getElementById("prViewer");
+      if (document.getElementById("prViewerImg").style.display === "block") {
+        const lineRatio = prIdx < 8 ? 0 : 0.6;
+        viewer.scrollTop = Math.round((viewer.scrollHeight - viewer.clientHeight) * lineRatio);
+      }
+    }
+
+    function stopPrTimer() {
+      if (prTimer) { clearInterval(prTimer); prTimer = null; }
+      const btn = document.getElementById("btnPrToggle");
+      btn.classList.remove("active");
+      btn.innerHTML = `<span style="font-size:15px;">▶</span><span>재생</span>`;
+    }
+
+    function finishPr() {
+      stopPrTimer();
+      for (let i = 0; i < prBars; i++) {
+        if (!prMarks[i]) prMarks[i] = "ok";
+      }
+      syncPrUI();
+      const ok = prMarks.filter(x => x === "ok").length;
+      const err = prMarks.filter(x => x === "err").length;
+      const pct = Math.round((ok / prBars) * 100);
+      let tier = { icon: "🐢", grade: "천천히 다시 도전!", msg: "느리게 모드로 한 마디씩 익혀 보세요." };
+      if (pct >= 95) tier = { icon: "🏆", grade: "마에스트로!", msg: "완벽해요! 박수 갈채 받을 연주였어요." };
+      else if (pct >= 85) tier = { icon: "🌟", grade: "참 잘했어요!", msg: "거의 완벽! 무대 올라가도 되겠어요." };
+      else if (pct >= 70) tier = { icon: "👏", grade: "좋아요!", msg: "빨간 마디만 살짝 다듬으면 끝이에요." };
+      else if (pct >= 50) tier = { icon: "💪", grade: "노력이 필요해요!", msg: "아쉬운 구간을 느리게로 다시 쳐 봐요." };
+      document.getElementById("prResIcon").textContent = tier.icon;
+      document.getElementById("prResGrade").textContent = tier.grade;
+      document.getElementById("prResStats").textContent = `파랑 ${ok}개 · 빨강 ${err}개 · ${pct}%`;
+      document.getElementById("prResMsg").textContent = tier.msg;
+      document.getElementById("prResult").classList.add("show");
+      if (activeId) {
+        const prev = localStorage.getItem("ps_best_" + activeId);
+        if (!prev || pct > Number(prev)) localStorage.setItem("ps_best_" + activeId, String(pct));
+      }
+    }
+
+    document.getElementById("btnOpenPracticeMode").addEventListener("click", () => {
+      stopPrTimer();
+      document.getElementById("prSongName").textContent = document.getElementById("dTitle").textContent;
+      document.getElementById("practiceBackdrop").classList.add("open");
+      buildPrBar();
+    });
+    document.getElementById("btnClosePractice").addEventListener("click", () => {
+      stopPrTimer();
+      document.getElementById("practiceBackdrop").classList.remove("open");
+    });
+    document.getElementById("practiceBackdrop").addEventListener("click", e => {
+      if (e.target.id === "practiceBackdrop") { stopPrTimer(); document.getElementById("practiceBackdrop").classList.remove("open"); }
+    });
+    document.getElementById("btnPsMetro").addEventListener("click", e => {
+      psMetroOn = !psMetroOn;
+      e.currentTarget.classList.toggle("active", psMetroOn);
+    });
+    document.getElementById("btnPsLoop").addEventListener("click", e => {
+      psLoopOn = !psLoopOn;
+      e.currentTarget.classList.toggle("active", psLoopOn);
+      syncPrUI();
+    });
+    document.getElementById("btnPsHand").addEventListener("click", () => {
+      psHandIdx = (psHandIdx + 1) % PS_HANDS.length;
+      syncPrUI();
+    });
+    document.getElementById("btnPsTempo").addEventListener("click", () => {
+      const idx = (PS_TEMPOS.indexOf(prBpm) + 1) % PS_TEMPOS.length;
+      prBpm = PS_TEMPOS[idx];
+      syncPrUI();
+      if (prTimer) { stopPrTimer(); document.getElementById("btnPrToggle").click(); }
+    });
+    document.getElementById("btnPsKeys").addEventListener("click", e => {
+      const keys = document.getElementById("psPianoKeys");
+      keys.classList.toggle("show");
+      e.currentTarget.classList.toggle("active", keys.classList.contains("show"));
+    });
+    document.getElementById("prPhotoInput").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const img = document.getElementById("prViewerImg");
+        img.src = r.result;
+        img.style.display = "block";
+        document.getElementById("psStaffBg").style.display = "none";
+        const v = document.getElementById("prViewer");
+        v.scrollTop = 0; v.scrollLeft = 0;
+      };
+      r.readAsDataURL(f);
+    });
+    document.getElementById("btnPrMiss").addEventListener("click", () => {
+      const target = prTimer ? prIdx : Math.max(0, prIdx - 1);
+      if (target < prBars) { prMarks[target] = "err"; syncPrUI(); }
+    });
+    document.getElementById("btnPrReset").addEventListener("click", () => { stopPrTimer(); buildPrBar(); });
+    document.getElementById("btnPrFinish").addEventListener("click", finishPr);
+    document.getElementById("btnPrToggle").addEventListener("click", () => {
+      if (prTimer) { stopPrTimer(); syncPrUI(); return; }
+      if (prIdx >= prBars) buildPrBar();
+      const btn = document.getElementById("btnPrToggle");
+      btn.classList.add("active");
+      btn.innerHTML = `<span style="font-size:15px;">❚❚</span><span>정지</span>`;
+      const intervalMs = Math.max(400, Math.round((60000 / prBpm) * 2));
+      syncPrUI();
+      prTimer = setInterval(() => {
+        playClick();
+        if (prMarks[prIdx] !== "err") prMarks[prIdx] = "ok";
+        prIdx += 1;
+        if (psLoopOn && prIdx >= 9) prIdx = 4;
+        syncPrUI();
+        if (!psLoopOn && prIdx >= prBars) finishPr();
+      }, intervalMs);
+    });
+
+    applyLang(currentLang);
+    renderSongs();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
