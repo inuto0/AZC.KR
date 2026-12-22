@@ -36,6 +36,200 @@
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
 
+  <!-- AZC Renewal 2026-12 — scoped inline styles (single-file drop-in) -->
+  <style id="azc-renewal-styles">
+/* ============================================================
+   AZC.KR Renewal 2026-12 — additive, scoped styles
+   Single-file drop-in: works with existing /styles.css & /script.js
+   ============================================================ */
+
+/* ---------- Hero: 2-path entry ---------- */
+.azc-hero-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 580px;
+  margin-top: 4px;
+}
+.azc-hero-paths .azc-path {
+  min-height: 74px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  text-align: left;
+  white-space: normal;
+}
+.azc-hero-paths .azc-path-text { display: grid; gap: 3px; min-width: 0; }
+.azc-hero-paths .azc-path-text strong { font-size: .98rem; font-weight: 800; line-height: 1.35; letter-spacing: -.025em; word-break: keep-all; }
+.azc-hero-paths .azc-path-text small { color: var(--muted); font-size: .72rem; font-weight: 600; line-height: 1.4; word-break: keep-all; }
+.azc-hero-paths .azc-path-arrow { flex: 0 0 auto; font-size: 1.05rem; line-height: 1; transition: transform .2s ease; }
+.azc-hero-paths .azc-path:hover .azc-path-arrow { transform: translateX(4px); }
+.azc-hero-paths .azc-path-pro { background: linear-gradient(135deg, #08356b 0%, #0f5ec9 100%); box-shadow: 0 12px 28px rgba(15, 94, 201, .26); }
+.azc-hero-paths .azc-path-pro:hover { background: linear-gradient(135deg, #0b477f 0%, #1670e8 100%); box-shadow: 0 16px 32px rgba(15, 94, 201, .3); }
+.azc-hero-paths .azc-path-pro .azc-path-text small { color: rgba(255, 255, 255, .76); }
+.azc-hero-paths .azc-path-build { background: rgba(255, 255, 255, .78); }
+.hero-lead strong { color: var(--navy-950); font-weight: 800; }
+
+/* ---------- AZC X · SEXY Profiles (guide section) ---------- */
+.azc-profiles { background: #fff; }
+.azc-profiles .section-heading { margin-bottom: 40px; }
+.azc-profile-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.azc-profile-card {
+  --azc-c: var(--blue-600);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--azc-c);
+  border-radius: 20px;
+  background: var(--background);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.azc-profile-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-sm); border-color: var(--azc-c); }
+.azc-profile-ps { --azc-c: #44607c; }
+.azc-profile-p3 { --azc-c: #1670e8; }
+.azc-profile-px { --azc-c: #0d9488; }
+.azc-profile-py { --azc-c: #f32020; }
+.azc-profile-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.azc-profile-code { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 30px; padding: 0 10px; border-radius: 9px; color: #fff; background: var(--azc-c); font-size: .82rem; font-weight: 800; letter-spacing: .04em; }
+.azc-profile-tag { color: var(--azc-c); font-size: .66rem; font-weight: 800; letter-spacing: .1em; }
+.azc-profile-card h3 { margin: 0 0 8px; color: var(--navy-950); font-size: 1.08rem; line-height: 1.4; letter-spacing: -.03em; word-break: keep-all; }
+.azc-profile-card p { margin: 0 0 18px; color: var(--muted); font-size: .86rem; line-height: 1.55; word-break: keep-all; }
+.azc-profile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 0; list-style: none; }
+.azc-profile-tags li { padding: 4px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: #3f556b; font-size: .7rem; font-weight: 700; white-space: nowrap; }
+
+/* AZC X Pro preview panel */
+.azc-pro-panel {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1.06fr .94fr;
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  padding: clamp(22px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #f3f8ff 0%, #f7f9fc 52%, #fff5f5 100%);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.azc-pro-preview {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 20px;
+  background: #0b1524;
+  color: #e6eef8;
+  box-shadow: 0 24px 60px rgba(3, 26, 51, .28);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.azc-pro-preview:hover { transform: translateY(-4px); box-shadow: 0 30px 70px rgba(3, 26, 51, .34); }
+.azc-pv-chrome { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #0f1c2e; border-bottom: 1px solid rgba(255, 255, 255, .07); font-size: .68rem; font-weight: 700; color: #8ea6c2; }
+.azc-pv-dots { display: flex; gap: 5px; margin-right: 4px; }
+.azc-pv-dots i { width: 8px; height: 8px; border-radius: 50%; background: #2f4664; }
+.azc-pv-dots i:nth-child(1) { background: #f32020; }
+.azc-pv-dots i:nth-child(2) { background: #f5b942; }
+.azc-pv-dots i:nth-child(3) { background: #3ddc84; }
+.azc-pv-live { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; color: #7ee2a8; font-size: .62rem; font-weight: 800; white-space: nowrap; }
+.azc-pv-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #3ddc84; }
+.azc-pv-body { padding: 16px 16px 18px; display: grid; gap: 10px; }
+.azc-pv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.azc-pv-head strong { font-size: 1rem; color: #fff; letter-spacing: -.02em; }
+.azc-pv-head span { font-size: .64rem; color: #8ea6c2; font-weight: 700; }
+.azc-pv-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.azc-pv-tabs span { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, .06); font-size: .6rem; font-weight: 700; color: #a9bdd4; }
+.azc-pv-tabs span.on { background: var(--blue-600); color: #fff; }
+.azc-pv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .06); }
+.azc-pv-name { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.azc-pv-name b { font-size: .78rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.azc-pv-name small { font-size: .6rem; color: #7f96b0; white-space: nowrap; }
+.azc-pv-score { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 800; color: #fff; }
+.azc-pv-score em { font-style: normal; padding: 2px 6px; border-radius: 6px; background: #1c4e8f; color: #cfe3ff; font-size: .6rem; }
+.azc-pv-meter { grid-column: 1 / -1; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.azc-pv-meter i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1670e8, #54a8ff); }
+.azc-pv-py .azc-pv-meter i { background: linear-gradient(90deg, #f32020, #ff6b6b); }
+.azc-pv-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; font-size: .66rem; color: #8ea6c2; font-weight: 700; }
+.azc-pv-foot b { color: #8ab9ff; white-space: nowrap; }
+
+.azc-pro-copy .eyebrow { margin-bottom: 10px; }
+.azc-pro-copy h3 { margin: 0 0 14px; color: var(--navy-950); font-size: clamp(1.5rem, 2.6vw, 2.05rem); line-height: 1.25; letter-spacing: -.045em; word-break: keep-all; }
+.azc-pro-lead { margin: 0 0 18px; color: var(--muted); font-size: .95rem; line-height: 1.7; word-break: keep-all; }
+.azc-pro-points { margin: 0 0 24px; padding: 0; display: grid; gap: 8px; list-style: none; }
+.azc-pro-points li { position: relative; padding-left: 22px; color: #34506a; font-size: .9rem; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+.azc-pro-points li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--blue-600); font-weight: 800; }
+.azc-pro-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 16px; }
+.azc-pro-cta .button { min-height: 50px; }
+.azc-pro-cta .text-link { color: var(--navy-900); }
+.azc-pro-note { margin: 0 0 12px; color: #7a8da0; font-size: .78rem; line-height: 1.6; word-break: keep-all; }
+.azc-pro-note a { color: var(--blue-700); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.azc-pro-disclaimer { margin: 0; padding-top: 12px; border-top: 1px dashed var(--line); color: #8496a8; font-size: .76rem; line-height: 1.55; word-break: keep-all; }
+
+.azc-terms { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.azc-terms > div { padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.azc-terms strong { display: block; margin-bottom: 3px; color: var(--navy-900); font-size: .82rem; }
+.azc-terms span { display: block; color: var(--muted); font-size: .8rem; line-height: 1.5; word-break: keep-all; }
+.azc-guide-links { margin: 20px 0 0; text-align: center; }
+.azc-guide-links .text-link { color: var(--navy-900); font-size: .9rem; }
+
+/* ---------- Research · Community (dark trust section) ---------- */
+.azc-research { background: var(--navy-950); color: #fff; overflow: hidden; }
+.azc-research::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 88% 12%, rgba(22, 112, 232, .28), transparent 34%), radial-gradient(circle at 4% 92%, rgba(243, 32, 32, .16), transparent 28%); }
+.azc-research .container { position: relative; z-index: 1; }
+.azc-research .eyebrow { color: #80b7ff; }
+.azc-research .section-heading h2 { color: #fff; }
+.azc-research .section-heading p:last-child { color: #9fb2c5; }
+.azc-post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.azc-post-card { display: flex; flex-direction: column; min-height: 200px; padding: 26px 24px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 20px; background: rgba(255, 255, 255, .055); transition: transform .25s ease, background .25s ease, border-color .25s ease; }
+.azc-post-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, .09); border-color: rgba(128, 183, 255, .5); }
+.azc-post-badge { align-self: flex-start; margin-bottom: 16px; padding: 4px 10px; border-radius: 999px; color: #9cc6ff; background: rgba(22, 112, 232, .2); border: 1px solid rgba(128, 183, 255, .25); font-size: .68rem; font-weight: 800; letter-spacing: .04em; }
+.azc-post-card:nth-child(2) .azc-post-badge { color: #ffb3b3; background: rgba(243, 32, 32, .16); border-color: rgba(255, 120, 120, .3); }
+.azc-post-card:nth-child(3) .azc-post-badge { color: #8ce3d2; background: rgba(13, 148, 136, .18); border-color: rgba(95, 214, 196, .3); }
+.azc-post-card h3 { margin: 0 0 10px; color: #fff; font-size: 1.14rem; line-height: 1.45; letter-spacing: -.025em; word-break: keep-all; }
+.azc-post-meta { color: #8ea3b8; font-size: .74rem; font-weight: 600; }
+.azc-post-go { margin-top: auto; padding-top: 18px; color: #80b7ff; font-size: .8rem; font-weight: 800; }
+.azc-community-links { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.azc-community-link { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border: 1px solid rgba(255, 255, 255, .13); border-radius: 18px; background: rgba(255, 255, 255, .04); transition: background .2s ease, border-color .2s ease; }
+.azc-community-link:hover { background: rgba(255, 255, 255, .08); border-color: rgba(128, 183, 255, .45); }
+.azc-community-icon { flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: #03c75a; color: #fff; font-size: .95rem; font-weight: 800; }
+.azc-community-link.azc-youtube .azc-community-icon { background: #f32020; font-size: .78rem; }
+.azc-community-text { display: grid; gap: 2px; min-width: 0; }
+.azc-community-text strong { color: #fff; font-size: .92rem; }
+.azc-community-text small { color: #9fb2c5; font-size: .76rem; line-height: 1.45; word-break: keep-all; }
+.azc-community-arrow { margin-left: auto; color: #80b7ff; font-weight: 800; }
+.azc-research-disclaimer { margin: 22px 0 0; color: #7c90a5; font-size: .74rem; text-align: center; }
+
+/* Footer small addition */
+.site-footer .footer-links { flex-wrap: wrap; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .azc-hero-paths { margin-inline: auto; }
+  .azc-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .azc-pro-panel { grid-template-columns: 1fr; gap: 30px; }
+  .azc-pro-preview { width: 100%; max-width: 560px; margin-inline: auto; }
+  .azc-post-grid, .azc-community-links { grid-template-columns: 1fr; }
+  .azc-post-card { min-height: 0; }
+}
+@media (max-width: 680px) {
+  .azc-hero-paths { grid-template-columns: 1fr; width: 100%; max-width: 420px; }
+  .azc-hero-paths .azc-path { min-height: 68px; padding: 12px 16px; border-radius: 16px; }
+  .azc-profile-grid { gap: 10px; }
+  .azc-profile-card { padding: 20px 16px 18px; border-radius: 16px; }
+  .azc-profile-top { margin-bottom: 14px; }
+  .azc-profile-card h3 { font-size: .98rem; margin-bottom: 6px; }
+  .azc-profile-card p { margin-bottom: 14px; font-size: .8rem; }
+  .azc-pro-panel { padding: 18px 14px 22px; border-radius: 24px; }
+  .azc-pro-cta { flex-direction: column; align-items: stretch; gap: 12px; }
+  .azc-pro-cta .button { width: 100%; }
+  .azc-pro-cta .text-link { align-self: center; }
+  .azc-terms { grid-template-columns: 1fr; }
+  .azc-post-card { padding: 22px 20px; }
+  .azc-community-link { padding: 16px; }
+  .azc-research .section-heading { margin-bottom: 28px; }
+}
+  </style>
+
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- AZC structured data: SEO -->
@@ -112,6 +306,7 @@
       <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
         <a href="#azc-i">AZC I</a>
         <a href="#azc-x">AZC X</a>
+        <a href="#research">Research</a>
         <a href="#azc-apps">Apps</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#about">About</a>
@@ -130,10 +325,16 @@
         <div class="hero-copy reveal">
           <p class="eyebrow"><span class="eyebrow-mark"></span> Digital solutions & data intelligence</p>
           <h1 id="hero-title">Analyze. Build.<br><span>Connect.</span></h1>
-          <p class="hero-lead">시장을 분석하고, <br>비즈니스를 AI로 연결하고,<br>데이터를 가치 있는 <br class="mobile-break">인사이트로 만듭니다.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#azc-i">Explore AZC I <span aria-hidden="true">→</span></a>
-            <a class="button button-outline" href="#azc-x">Discover AZC X <span aria-hidden="true">↗</span></a>
+          <p class="hero-lead">홈페이지 · AI 자동화는 <strong>AZC I</strong>,<br>주식 · ETF 데이터 분석은 <strong>AZC X</strong>.<br>두 엔진으로 아이디어와 데이터를 <br class="mobile-break">실행 가능한 가치로.</p>
+          <div class="hero-actions azc-hero-paths">
+            <a class="button button-primary azc-path azc-path-pro" href="/pro/">
+              <span class="azc-path-text"><strong>AZC X Pro 바로 열기</strong><small>주식 · ETF AZC X 점수와 리포트</small></span>
+              <span class="azc-path-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="button button-outline azc-path azc-path-build" href="#contact">
+              <span class="azc-path-text"><strong>홈페이지 · AI 제작 문의</strong><small>웹사이트 · 웹앱 · AI 자동화</small></span>
+              <span class="azc-path-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
           <div class="hero-proof" aria-label="AZC 핵심 서비스">
             <span>Website</span><i></i><span>Web App</span><i></i><span>AI Automation</span><i></i><span>Analytics</span>
@@ -195,7 +396,7 @@
               <li>AZC X Report</li>
             </ul>
             <div class="service-x-links">
-              <a class="text-link" href="/pro/">AZC X PRO 열기 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="/pro/">AZC X Pro 열기 <span aria-hidden="true">→</span></a>
               <a class="text-link beta-open" href="/beta100.html">무료 회원 가입 <span aria-hidden="true">→</span></a>
               <a class="text-link" href="#azc-x-guide">AZC X 서비스 이용 안내 <span aria-hidden="true">→</span></a>
             </div>
@@ -204,29 +405,145 @@
       </div>
     </section>
 
-    <section class="section azc-x-guide" id="azc-x-guide" aria-labelledby="azc-x-guide-title">
+    <section class="section azc-x-guide azc-profiles" id="azc-x-guide" aria-labelledby="azc-x-guide-title">
       <div class="container">
-        <div class="azc-x-guide-card reveal">
-          <h2 id="azc-x-guide-title">🔐 AZC X 서비스 이용 안내</h2>
-          <ul class="profile-list">
-            <li><strong>SEXY Profiles 은 아래와 같은 프로파일 이름과 특성을 가집니다. 사용자의 성향에 맞는 상품을 선정할 수 있도록 지원합니다.</strong>
-              <ul>
-                <li><strong>PS</strong>: 현금관리·안정성 중심</li>
-                <li><strong>P3</strong>: 지수 장기투자·코어 중심</li>
-                <li><strong>PX</strong>: 배당·현금흐름 중심</li>
-                <li><strong>PY</strong>: 성장·텐배거 가능성 중심</li>
-              </ul>
-            </li>
-            <li><strong>Value + Momentum</strong>: 저평가 여부와 주가 추세를 함께 분석</li>
-            <li><strong>Monthly TOP 5</strong>: 월간 평가 누적 평균을 기반으로 업종, 지수, ETF등의 상위 5개 종목</li>
-            <li><strong>AZC X Report</strong>: AZC.KR에서 제공하는 종목의 재무·가치·추세·위험을 종합한 분석 보고서</li>
-          </ul>
-          <p>AZC X AI 분석 서비스는 Google 계정이 필요합니다.</p>
-          <p>네이버·다음 이메일 등도 Google 계정으로 등록하여 이용할 수 있습니다.</p>
-          <a class="google-signup" href="https://accounts.google.com/signup" target="_blank" rel="noopener noreferrer">👉 Google 계정 만들기</a>
-          <p class="investment-disclaimer">본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.</p>
-          <p class="guide-note"><a class="text-link" href="https://www.youtube.com/@AZC-kr" target="_blank" rel="noopener noreferrer">AZC X 소개·샘플·가이드 영상 보기 <span aria-hidden="true">↗</span></a></p>
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">AZC X · SEXY Profiles</p>
+          <h2 id="azc-x-guide-title">내 투자 성향에 맞는<br>4가지 프로파일.</h2>
+          <p>PS · P3 · PX · PY — 같은 시장도 성향에 따라 골라야 할 종목이 다릅니다.</p>
         </div>
+
+        <div class="azc-profile-grid">
+          <article class="azc-profile-card azc-profile-ps reveal">
+            <div class="azc-profile-top"><span class="azc-profile-code">PS</span><span class="azc-profile-tag">SAFE</span></div>
+            <h3>현금관리 · 안정성 중심</h3>
+            <p>수익보다 ‘잃지 않는 것’이 먼저인 사람.</p>
+            <ul class="azc-profile-tags"><li>현금 비중</li><li>저변동</li><li>방어</li></ul>
+          </article>
+          <article class="azc-profile-card azc-profile-p3 reveal">
+            <div class="azc-profile-top"><span class="azc-profile-code">P3</span><span class="azc-profile-tag">CORE</span></div>
+            <h3>지수 장기투자 · 코어 중심</h3>
+            <p>시장 전체를 오래 들고 가는 코어 투자자.</p>
+            <ul class="azc-profile-tags"><li>지수 ETF</li><li>장기 보유</li><li>코어</li></ul>
+          </article>
+          <article class="azc-profile-card azc-profile-px reveal">
+            <div class="azc-profile-top"><span class="azc-profile-code">PX</span><span class="azc-profile-tag">INCOME</span></div>
+            <h3>배당 · 현금흐름 중심</h3>
+            <p>매달 들어오는 현금이 필요한 사람.</p>
+            <ul class="azc-profile-tags"><li>배당</li><li>배당성장</li><li>현금흐름</li></ul>
+          </article>
+          <article class="azc-profile-card azc-profile-py reveal">
+            <div class="azc-profile-top"><span class="azc-profile-code">PY</span><span class="azc-profile-tag">GROWTH</span></div>
+            <h3>성장 · 텐배거 가능성 중심</h3>
+            <p>큰 성장을 찾아 리스크를 감수하는 사람.</p>
+            <ul class="azc-profile-tags"><li>성장주</li><li>모멘텀</li><li>텐배거</li></ul>
+          </article>
+        </div>
+
+        <div class="azc-pro-panel reveal">
+          <a class="azc-pro-preview" href="https://www.azc.kr/pro/" aria-label="AZC X Pro v3.0.0 미리보기 — AZC X Pro 열기">
+            <div class="azc-pv-chrome" aria-hidden="true">
+              <span class="azc-pv-dots"><i></i><i></i><i></i></span>
+              <span>AZC X Pro v3.0.0</span>
+              <span class="azc-pv-live">AZCx_Master 실시간</span>
+            </div>
+            <div class="azc-pv-body" aria-hidden="true">
+              <div class="azc-pv-head"><strong>보유종목</strong><span>샘플 미리보기</span></div>
+              <div class="azc-pv-tabs"><span class="on">종합</span><span>위험요인</span><span>2027 플랜</span><span>자산</span><span>배당</span><span>추이</span><span>비중</span></div>
+              <div class="azc-pv-row">
+                <span class="azc-pv-name"><b>삼성전자</b><small>005930.KS</small></span>
+                <span class="azc-pv-score">82 <em>A</em></span>
+                <span class="azc-pv-meter"><i style="width:82%"></i></span>
+              </div>
+              <div class="azc-pv-row">
+                <span class="azc-pv-name"><b>VZ</b><small>NYSE</small></span>
+                <span class="azc-pv-score">74 <em>B+</em></span>
+                <span class="azc-pv-meter"><i style="width:74%"></i></span>
+              </div>
+              <div class="azc-pv-row azc-pv-py">
+                <span class="azc-pv-name"><b>ARCC</b><small>NASDAQ</small></span>
+                <span class="azc-pv-score">69 <em>B+</em></span>
+                <span class="azc-pv-meter"><i style="width:69%"></i></span>
+              </div>
+              <div class="azc-pv-foot"><span>점수 · 공정가 · 배당 · 위험요인</span><b>열어보기 →</b></div>
+            </div>
+          </a>
+
+          <div class="azc-pro-copy">
+            <p class="eyebrow">AZC X Pro · v3.0.0</p>
+            <h3>점수 · 공정가 · 배당 · 위험요인까지<br>한 화면에서.</h3>
+            <p class="azc-pro-lead">한·미·일 주식과 ETF를 실시간 AZCx_Master 데이터로 분석하는 투자 대시보드입니다. 설치 없이 브라우저에서 바로 열고, 홈 화면에 추가해 앱처럼 쓸 수 있습니다.</p>
+            <ul class="azc-pro-points">
+              <li>AZCx_Master 실시간 연동 — 229종목 자동 조회</li>
+              <li>AZC X 점수 · 등급 · 공정가 · 배당 · 모멘텀</li>
+              <li>위험요인 · 2027 플랜 · 자산 · 추이 · 비중</li>
+              <li>한국어 · English · 日本語 · PWA 홈 화면 설치</li>
+            </ul>
+            <div class="azc-pro-cta">
+              <a class="button button-primary" href="https://www.azc.kr/pro/">AZC X Pro 바로 열기 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="/beta100.html">무료 회원 가입 <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="azc-pro-note">Google 계정이 필요합니다. 네이버·다음 이메일도 Google 계정으로 등록해 이용할 수 있습니다. <a href="https://accounts.google.com/signup" target="_blank" rel="noopener noreferrer">Google 계정 만들기 ↗</a></p>
+            <p class="azc-pro-disclaimer">본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="azc-terms reveal">
+          <div><strong>Value + Momentum</strong><span>저평가 여부와 주가 추세를 함께 분석</span></div>
+          <div><strong>Monthly TOP 5</strong><span>월간 평가 누적 평균으로 고르는 업종·지수·ETF 상위 5종목</span></div>
+          <div><strong>AZC X Report</strong><span>재무·가치·추세·위험을 종합한 종목 분석 보고서</span></div>
+        </div>
+        <p class="azc-guide-links reveal">
+          <a class="text-link" href="https://www.youtube.com/@AZC-kr" target="_blank" rel="noopener noreferrer">AZC X 소개·샘플·가이드 영상 보기 <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section azc-research" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-heading split reveal">
+          <div>
+            <p class="eyebrow">Latest research · Community</p>
+            <h2 id="research-title">매달 쌓이는<br>실전 리서치.</h2>
+          </div>
+          <p>AZC X가 매일 계산한 점수와 리포트를 네이버 카페와 YouTube에서 계속 공개합니다.</p>
+        </div>
+
+        <div class="azc-post-grid">
+          <a class="azc-post-card reveal" href="https://cafe.naver.com/f-e/cafes/31244729/menus/14?viewType=L" target="_blank" rel="noopener noreferrer">
+            <span class="azc-post-badge">월간 TOP 5</span>
+            <h3>한국 증권주 TOP 5 순위 (2026년 12월)</h3>
+            <span class="azc-post-meta">2026.12.04 · AZC X 카페</span>
+            <span class="azc-post-go" aria-hidden="true">카페에서 보기 ↗</span>
+          </a>
+          <a class="azc-post-card reveal" href="https://cafe.naver.com/f-e/cafes/31244729/menus/14?viewType=L" target="_blank" rel="noopener noreferrer">
+            <span class="azc-post-badge">보험주 TOP 5</span>
+            <h3>AZC X 보험주 TOP 5 (2026.12.11 종가 기준)</h3>
+            <span class="azc-post-meta">2026.12.14 · AZC X 카페</span>
+            <span class="azc-post-go" aria-hidden="true">카페에서 보기 ↗</span>
+          </a>
+          <a class="azc-post-card reveal" href="https://cafe.naver.com/f-e/cafes/31244729/menus/14?viewType=L" target="_blank" rel="noopener noreferrer">
+            <span class="azc-post-badge">SEXY AZC 비교</span>
+            <h3>DB손해보험 · 하나금융지주 SEXY AZC 비교</h3>
+            <span class="azc-post-meta">2026.10.21 · AZC X 카페</span>
+            <span class="azc-post-go" aria-hidden="true">카페에서 보기 ↗</span>
+          </a>
+        </div>
+
+        <div class="azc-community-links">
+          <a class="azc-community-link reveal" href="https://cafe.naver.com/f-e/cafes/31244729/menus/14?viewType=L" target="_blank" rel="noopener noreferrer">
+            <span class="azc-community-icon" aria-hidden="true">N</span>
+            <span class="azc-community-text"><strong>네이버 카페 — AZC X</strong><small>주식·ETF·저축 투자분석 게시판 전체 보기</small></span>
+            <span class="azc-community-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="azc-community-link azc-youtube reveal" href="https://www.youtube.com/@AZC-kr" target="_blank" rel="noopener noreferrer">
+            <span class="azc-community-icon" aria-hidden="true">▶</span>
+            <span class="azc-community-text"><strong>YouTube — @AZC-kr</strong><small>AZC X 소개 · 샘플 · 사용 가이드 영상</small></span>
+            <span class="azc-community-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <p class="azc-research-disclaimer">본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.</p>
       </div>
     </section>
 
@@ -290,16 +607,16 @@
 
         <div class="service-grid">
           <article class="service-card service-x reveal">
-            <div class="card-topline"><span>APP 01</span><b>AZC X PRO</b></div>
+            <div class="card-topline"><span>APP 01</span><b>AZC X Pro <em>v3.0.0</em></b></div>
             <p class="service-kicker">Investment Analytics PWA</p>
-            <h3>AZC X PRO</h3>
+            <h3>AZC X Pro</h3>
             <p>한·미·일 주식과 ETF의 AZC X 점수, 공정가, 배당·모멘텀, 위험요인과 2027 플랜을 한 화면에서 관리하는 대시보드 웹앱입니다.</p>
             <ul class="feature-list">
-              <li>샘플 20종목 즉시 체험 · 개인 종목 추가/삭제</li>
-              <li>한국어 · English · 日本語 3개국어 지원</li>
-              <li>홈 화면 설치 지원 (Android · iPhone · PC)</li>
+              <li>AZCx_Master 실시간 연동 · 229종목 자동 조회</li>
+              <li>샘플 20종목 즉시 체험 · 내 종목 추가/삭제</li>
+              <li>한국어 · English · 日本語 · 홈 화면 설치(PWA)</li>
             </ul>
-            <a class="text-link" href="/pro/">AZC X PRO 열기 <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/pro/">AZC X Pro 열기 <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="service-card service-i reveal">
@@ -388,8 +705,9 @@
       <a class="footer-brand" href="#top" aria-label="AZC 맨 위로 이동"><img src="assets/azc-logo-full.png" alt="AZC — www.azc.kr" width="948" height="397" loading="lazy" decoding="async"></a>
       <div class="footer-tagline"><strong>Analyze. Build. Connect.</strong><span>Digital solutions and data-driven intelligence.</span></div>
       <div class="footer-links">
-        <div><strong>Services</strong><a href="#azc-i">AZC I</a><a href="#azc-x">AZC X</a><a href="#pricing">Pricing</a><a href="/pro/">AZC X PRO</a><a href="/sheet/">AZC 악보집</a></div>
+        <div><strong>Services</strong><a href="#azc-i">AZC I</a><a href="#azc-x">AZC X</a><a href="#pricing">Pricing</a><a href="/pro/">AZC X Pro</a><a href="/sheet/">AZC 악보집</a></div>
         <div><strong>Company</strong><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+        <div><strong>Community</strong><a href="#research">Research</a><a href="https://cafe.naver.com/f-e/cafes/31244729/menus/14?viewType=L" target="_blank" rel="noopener noreferrer">네이버 카페</a><a href="https://www.youtube.com/@AZC-kr" target="_blank" rel="noopener noreferrer">YouTube</a></div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -551,14 +869,14 @@
       <p class="azc-pop-lead">브라우저에서 바로 열고, 홈 화면에 추가해 앱처럼 사용할 수 있어요.</p>
 
       <div class="azc-pop-item">
-        <h3>1. AZC X PRO — 주식 · ETF 분석 대시보드</h3>
+        <h3>1. AZC X Pro v3.0.0 — 주식 · ETF 분석 대시보드</h3>
         <ul>
-          <li>한·미·일 종목 점수, 공정가, 배당·모멘텀 한눈에 확인</li>
-          <li>샘플 20종목 즉시 체험 · 개인 종목 추가/삭제 지원</li>
-          <li>한국어 · English · 日本語 3개국어 · 위험요인 · 2027 플랜</li>
+          <li>AZCx_Master 실시간 연동 · 229종목 자동 조회</li>
+          <li>샘플 20종목 즉시 체험 · 내 종목 추가/삭제</li>
+          <li>한국어 · English · 日本語 · 위험요인 · 2027 플랜</li>
         </ul>
         <p class="azc-pop-note">* 본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.</p>
-        <a class="azc-pop-btn azc-pop-btn-blue" href="/pro/">AZC X PRO 열기 →</a>
+        <a class="azc-pop-btn azc-pop-btn-blue" href="/pro/">AZC X Pro 열기 →</a>
       </div>
 
       <div class="azc-pop-item">
