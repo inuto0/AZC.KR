@@ -1757,6 +1757,32 @@
       line-height: 1.5;
     }
   </style>
+
+<style id="azcx-auth-gate-style">
+#azcxAuthGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#142544 0%,#0b1324 55%,#070c18 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;color:#e8eef8;}
+#azcxAuthGate.hidden{display:none!important;}
+.azcx-auth-card{width:100%;max-width:410px;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:30px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}
+.azcx-auth-logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:800;font-size:21px;letter-spacing:-0.02em;color:#ffffff;}
+.azcx-auth-logo img{width:46px;height:46px;border-radius:12px;object-fit:cover;background:#fff;}
+.azcx-auth-badge{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(22,112,232,0.18);border:1px solid rgba(96,165,250,0.35);color:#93c5fd;font-size:12px;font-weight:700;}
+.azcx-auth-card h2{margin:0 0 8px;font-size:20px;color:#fff;font-weight:800;}
+.azcx-auth-desc{margin:0 0 20px;font-size:13.5px;line-height:1.55;color:#a9bbd6;}
+.azcx-auth-field{text-align:left;margin-bottom:12px;}
+.azcx-auth-field label{display:block;font-size:12.5px;font-weight:700;color:#cbd5e1;margin-bottom:6px;}
+.azcx-auth-field input{width:100%;box-sizing:border-box;padding:12px 13px;border-radius:11px;border:1px solid rgba(148,163,184,0.3);background:#0b1426;color:#f8fafc;font-size:15px;outline:none;transition:border-color .15s;}
+.azcx-auth-field input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,0.2);}
+.azcx-auth-btn{width:100%;margin-top:6px;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#1670e8 0%,#2563eb 100%);color:#fff;font-size:15px;font-weight:800;cursor:pointer;}
+.azcx-auth-btn:disabled{opacity:0.65;cursor:wait;}
+.azcx-auth-err{min-height:20px;margin:10px 0 4px;font-size:13px;color:#fca5a5;line-height:1.45;}
+.azcx-auth-divider{margin:16px 0 12px;border-top:1px solid rgba(148,163,184,0.18);}
+.azcx-auth-join{display:block;width:100%;box-sizing:border-box;padding:11px 12px;border-radius:11px;border:1px solid rgba(244,63,94,0.45);background:rgba(244,63,94,0.12);color:#fda4af;font-size:13.5px;font-weight:700;text-decoration:none;}
+.azcx-auth-join:hover{background:rgba(244,63,94,0.2);}
+.azcx-auth-foot{margin-top:12px;font-size:11.5px;color:#7e93b0;line-height:1.45;}
+.azcx-auth-foot a{color:#93c5fd;text-decoration:none;}
+#azcxLogoutPill{position:fixed;right:12px;bottom:12px;z-index:9000;display:none;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.28);color:#e2e8f0;font-size:11.5px;font-weight:600;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+#azcxLogoutPill.show{display:inline-flex;}
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -6062,5 +6088,157 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   </script>
+
+<div id="azcxAuthGate" role="dialog" aria-modal="true" aria-labelledby="azcxAuthTitle">
+  <div class="azcx-auth-card">
+    <div class="azcx-auth-logo">
+      <img src="azc-logo.jpg" alt="AZC" onerror="this.style.display='none'">
+      <span>AZC X Pro</span>
+    </div>
+    <div><span class="azcx-auth-badge">회원 전용</span></div>
+    <h2 id="azcxAuthTitle">이메일 · 개인 코드 로그인</h2>
+    <p class="azcx-auth-desc">
+      AZC X Beta 신청 후 발급받으신 이메일과<br>
+      개인 코드(<strong>AZC-XXXX</strong>)를 입력해 주세요.
+    </p>
+    <form id="azcxAuthForm" autocomplete="on">
+      <div class="azcx-auth-field">
+        <label for="azcxAuthEmail">이메일 주소</label>
+        <input id="azcxAuthEmail" type="email" inputmode="email" placeholder="example@gmail.com" autocomplete="email" required>
+      </div>
+      <div class="azcx-auth-field">
+        <label for="azcxAuthCode">개인 코드</label>
+        <input id="azcxAuthCode" type="text" placeholder="AZC-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+      </div>
+      <button id="azcxAuthSubmit" class="azcx-auth-btn" type="submit">로그인하고 시작하기</button>
+      <div id="azcxAuthErr" class="azcx-auth-err" role="alert"></div>
+    </form>
+    <div class="azcx-auth-divider"></div>
+    <a class="azcx-auth-join" href="https://www.azc.kr/beta100.html">🎁 아직 회원이 아니신가요? 무료 Beta 신청하기 ↗</a>
+    <p class="azcx-auth-foot">
+      기존 기기에 저장하신 종목·메모는 로그인하면 그대로 유지됩니다.<br>
+      <a href="https://www.azc.kr/">← AZC.KR 홈으로</a>
+    </p>
+  </div>
+</div>
+<button id="azcxLogoutPill" type="button" title="로그아웃">🔓 <span id="azcxMemberTag">회원</span> · 로그아웃</button>
+
+
+<script id="azcx-auth-gate-js">
+(function() {
+  var AUTH_URL = "https://script.google.com/macros/s/AKfycbyCmxXGVtlFRzcWdGWhv8YFZqtefNt_nz9AVogaXmLGvfVC2LLVMmpuIUrBg5PBsaJJXg/exec";
+  var KEY = "azcx_member_session_v1";
+  var gate = document.getElementById("azcxAuthGate");
+  var form = document.getElementById("azcxAuthForm");
+  var emailEl = document.getElementById("azcxAuthEmail");
+  var codeEl = document.getElementById("azcxAuthCode");
+  var btnEl = document.getElementById("azcxAuthSubmit");
+  var errEl = document.getElementById("azcxAuthErr");
+  var pill = document.getElementById("azcxLogoutPill");
+  var tagEl = document.getElementById("azcxMemberTag");
+
+  function showGate() {
+    gate.classList.remove("hidden");
+    pill.classList.remove("show");
+  }
+  function hideGate(sess) {
+    gate.classList.add("hidden");
+    if (sess && sess.email) {
+      var label = sess.name || sess.email.split("@")[0];
+      tagEl.textContent = label + (sess.isPro ? " · Pro" : "");
+      pill.classList.add("show");
+    }
+  }
+  function loadSession() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      return (s && s.email && s.myCode) ? s : null;
+    } catch (e) { return null; }
+  }
+  function saveSession(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function clearSession() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function verify(email, code) {
+    var url = AUTH_URL + "?action=verify&email=" + encodeURIComponent(email) + "&code=" + encodeURIComponent(code);
+    return fetch(url, { method: "GET", redirect: "follow" }).then(function(r) {
+      return r.json();
+    });
+  }
+
+  codeEl.addEventListener("input", function() {
+    var v = codeEl.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    if (codeEl.value !== v) codeEl.value = v;
+  });
+
+  pill.addEventListener("click", function() {
+    if (confirm("AZC X Pro에서 로그아웃하시겠습니까?\n(저장하신 종목·메모는 기기에 그대로 남습니다.)")) {
+      clearSession();
+      errEl.textContent = "";
+      codeEl.value = "";
+      showGate();
+    }
+  });
+
+  var existing = loadSession();
+  if (existing) {
+    hideGate(existing);
+    verify(existing.email, existing.myCode).then(function(res) {
+      if (res && res.ok && res.valid) {
+        existing.name = res.name || existing.name || "";
+        existing.proUntil = res.proUntil || "";
+        existing.isPro = !!res.isPro;
+        saveSession(existing);
+        hideGate(existing);
+      } else if (res && res.ok && res.valid === false) {
+        clearSession();
+        errEl.textContent = res.reason || "세션이 만료되었습니다. 다시 로그인해 주세요.";
+        showGate();
+      }
+    }).catch(function() {});
+  } else {
+    showGate();
+  }
+
+  form.addEventListener("submit", function(ev) {
+    ev.preventDefault();
+    var email = (emailEl.value || "").trim().toLowerCase();
+    var code = (codeEl.value || "").trim().toUpperCase();
+    errEl.textContent = "";
+    if (!email || !code) {
+      errEl.textContent = "이메일과 개인 코드를 모두 입력해 주세요.";
+      return;
+    }
+    btnEl.disabled = true;
+    btnEl.textContent = "확인 중…";
+    verify(email, code).then(function(res) {
+      if (res && res.ok && res.valid) {
+        var sess = {
+          email: email,
+          myCode: res.myCode || code,
+          name: res.name || "",
+          proUntil: res.proUntil || "",
+          isPro: !!res.isPro,
+          verifiedAt: new Date().toISOString()
+        };
+        saveSession(sess);
+        hideGate(sess);
+      } else {
+        errEl.textContent = (res && res.reason) ? res.reason : "인증에 실패했습니다. 이메일과 코드를 다시 확인해 주세요.";
+      }
+    }).catch(function() {
+      errEl.textContent = "서버 확인 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+    }).finally(function() {
+      btnEl.disabled = false;
+      btnEl.textContent = "로그인하고 시작하기";
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
