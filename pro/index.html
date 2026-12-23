@@ -5162,7 +5162,7 @@
               <div class="guide-kv-row"><span class="guide-kv-k">총 자산 · 기준일</span><span class="guide-kv-v">평가액 합계와 원금 대비 손익(원 / %) · 총 자산 옆 <strong>기준일</strong> 배지로 평가 기준일 표시</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">+ 매매 입력</span><span class="guide-kv-v">상단 우측 버튼으로 바로 매수·매도 기록 열기</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">자산/배당 구성</span><span class="guide-kv-v">상위 9종목 + 기타 도넛 · 배당 구성은 비중 × 시가배당률 가중 계산</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">배당 · 섹터 막대</span><span class="guide-kv-v">월별 예상 배당 막대와 섹터 비중 요약</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">섹터 막대</span><span class="guide-kv-v">섹터 비중 요약</span></div>
             </div>
           </div>
           <div class="guide-card">
@@ -5848,8 +5848,6 @@
     // === Analytics Panels: 배당 · 추이 · 비중 (The Rich Dark Style) ===
     const AN_KEY = "dash_analytics_data";
     let anAssetsMode = "asset";
-    let anAssetsMonth = 12;
-    let anAssetsTaxApplied = true;
     let anDivYear = "2026";
     let anDivStatus = "mixed";
     let anDivMonth = 12;
@@ -6143,7 +6141,7 @@
       if (!wrap) return;
       const data = loadAnalyticsData();
       if (!data || !data.assets) {
-        wrap.innerHTML = `<div class="an-empty">아직 자산 요약 데이터가 등록되지 않았어요.<br>보유 현황 스냅샷을 저장하면 총 자산·도넛·월별 배당·섹터 비중이 표시됩니다.</div>`;
+        wrap.innerHTML = `<div class="an-empty">아직 자산 요약 데이터가 등록되지 않았어요.<br>보유 현황 스냅샷을 저장하면 총 자산·도넛·섹터 비중이 표시됩니다.</div>`;
         return;
       }
       const as = data.assets;
@@ -6183,21 +6181,6 @@
           </span>
           <span style="color:#F9FAFB;font-weight:700;flex-shrink:0;">${Number(it.pct || 0).toFixed(1)}%</span>
         </div>`;
-      }).join("");
-
-      const mult = anAssetsTaxApplied ? 1 : (1 / 0.846);
-      const monthly = (as.monthlyDividend || []).map(v => v * mult);
-      const maxBar = Math.max(1, ...monthly);
-      const barsHtml = Array.from({ length: 12 }, (_, i) => {
-        const m = i + 1;
-        const val = monthly[i] || 0;
-        const hPct = Math.max(6, Math.round((val / maxBar) * 100));
-        const active = m === anAssetsMonth;
-        return `<button class="an-bar-col ${active ? "active" : ""}" data-am="${m}" type="button">
-          <span class="an-bar-top" style="color:${active ? "#FBBF24" : "#9CA3AF"};">${fmtShortKrw(val)}</span>
-          <span class="an-bar-fill" style="height:${hPct}%;background:${active ? "#F5B942" : "#2B3242"};border-radius:3px 3px 0 0;"></span>
-          <span class="an-bar-lbl" style="font-size:10px;color:${active ? "#FFFFFF" : "#9CA3AF"};">${m}월</span>
-        </button>`;
       }).join("");
 
       const sectors = as.sectors || [];
@@ -6258,13 +6241,6 @@
             </div>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px;margin-bottom:6px;flex-wrap:wrap;">
-            <div style="font-size:13.5px;font-weight:700;color:#F3F4F6;">예상 배당금 (단위: KRW)</div>
-            <button id="btnAsTax" type="button" style="padding:4px 10px;border-radius:999px;border:1px solid #374151;background:#232938;color:${anAssetsTaxApplied ? "#FBBF24" : "#9CA3AF"};font-size:11px;font-weight:700;cursor:pointer;">${anAssetsTaxApplied ? "세금 부분 적용 ›" : "세전 기준 ›"}</button>
-          </div>
-
-          <div class="an-bars" style="height:122px;margin-top:8px;">${barsHtml}</div>
-
           <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;gap:1px;margin:14px 0 10px;">${sectorBarHtml}</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px 12px;">${sectorLegendHtml}</div>
         </div>
@@ -6280,10 +6256,6 @@
       });
       wrap.querySelector("#btnAsAsset").addEventListener("click", () => { anAssetsMode = "asset"; renderAssetsPanel(); });
       wrap.querySelector("#btnAsDiv").addEventListener("click", () => { anAssetsMode = "dividend"; renderAssetsPanel(); });
-      wrap.querySelector("#btnAsTax").addEventListener("click", () => { anAssetsTaxApplied = !anAssetsTaxApplied; renderAssetsPanel(); });
-      wrap.querySelectorAll(".an-bar-col").forEach(btn => {
-        btn.addEventListener("click", () => { anAssetsMonth = Number(btn.dataset.am); renderAssetsPanel(); });
-      });
     }
 
     function renderDividendPanel() {
