@@ -547,23 +547,95 @@
       font-weight: 700;
       margin-left: 4px;
     }
-    .lv-beginner {
-      background: rgba(25, 195, 125, 0.14);
-      color: #0E8A57;
-    }
-    .lv-intermediate {
-      background: rgba(59, 130, 246, 0.14);
-      color: #1D4ED8;
-    }
-    .lv-advanced {
-      background: rgba(239, 68, 68, 0.14);
-      color: #B91C1C;
-    }
+    .lv-intro { background: rgba(22, 163, 74, 0.12); color: #15803D; }
+    .lv-beginner { background: rgba(37, 99, 235, 0.12); color: #1D4ED8; }
+    .lv-intermediate { background: rgba(217, 119, 6, 0.13); color: #B45309; }
+    .lv-advanced { background: rgba(220, 38, 38, 0.12); color: #B91C1C; }
     @media (prefers-color-scheme: dark) {
-      .lv-beginner { color: #4ADE80; background: rgba(74, 222, 128, 0.16); }
-      .lv-intermediate { color: #93C5FD; background: rgba(96, 165, 250, 0.18); }
+      .lv-intro { color: #4ADE80; background: rgba(74, 222, 128, 0.16); }
+      .lv-beginner { color: #93C5FD; background: rgba(96, 165, 250, 0.18); }
+      .lv-intermediate { color: #FBBF24; background: rgba(251, 191, 36, 0.18); }
       .lv-advanced { color: #FCA5A5; background: rgba(248, 113, 113, 0.18); }
     }
+    .source-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 5px;
+      min-width: 0;
+    }
+    .source-tab {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 0 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+    }
+    .source-tab:active { transform: scale(0.98); }
+    .source-tab.active { background: var(--key); color: var(--on-key); }
+    .status-pills.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .status-pills.four .status-pill { font-size: 12px; padding: 0 2px; }
+    .pd-note {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--quiet);
+      background: var(--fill);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .pd-note a { color: var(--blue); font-weight: 700; text-decoration: none; }
+    .pd-no {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--faint);
+      min-width: 24px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .pd-en { font-size: 11.5px; line-height: 1.3; color: var(--quiet); }
+    .pd-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .pd-top .lv-badge { margin-left: 0; font-size: 12px; padding: 4px 10px; }
+    .pd-info { background: var(--fill); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
+    .chip .chip-n { opacity: 0.72; font-weight: 600; }
+    .tm-card { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .tm-card-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .tm-bpm-row { display: flex; align-items: center; gap: 6px; }
+    .tm-step { appearance: none; border: 0; border-radius: 10px; background: var(--card); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700; min-height: 44px; padding: 0 10px; cursor: pointer; flex-shrink: 0; }
+    .tm-step:active, .tm-btn:active, .tm-sig:active, .tm-note:active { transform: scale(0.97); }
+    .tm-bpm-val { flex: 1; text-align: center; font-size: 26px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .tm-unit { font-size: 12px; font-weight: 600; color: var(--quiet); margin-left: 3px; }
+    .tm-range { width: 100%; accent-color: var(--key); min-height: 28px; }
+    .tm-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tm-btn, .tm-sig { appearance: none; border: 0; border-radius: 10px; background: var(--card); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; min-height: 44px; padding: 0 12px; cursor: pointer; flex: 1; white-space: nowrap; }
+    .tm-sig { flex: 0 1 auto; min-width: 54px; }
+    .tm-btn.active, .tm-sig.active { background: var(--key); color: var(--on-key); }
+    .tm-dots { display: flex; justify-content: center; gap: 10px; padding: 4px 0; min-height: 30px; align-items: center; }
+    .tm-dot { width: 16px; height: 16px; border-radius: 999px; background: var(--card); border: 2px solid var(--faint); transition: transform 80ms ease-out, background 80ms ease-out; }
+    .tm-dot.on { background: var(--blue); border-color: var(--blue); transform: scale(1.25); }
+    .tm-dot.accent.on { background: var(--red); border-color: var(--red); }
+    .tm-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .tm-note { appearance: none; border: 0; border-radius: 10px; background: var(--card); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 800; min-height: 52px; padding: 6px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .tm-note .tm-freq { font-size: 11px; font-weight: 600; color: var(--quiet); }
+    .tm-note.active { background: var(--key); color: var(--on-key); }
+    .tm-note.active .tm-freq { color: var(--on-key); opacity: 0.8; }
+    .tm-main { background: var(--key); color: var(--on-key); }
+    .tm-locked { cursor: pointer; border: 1px dashed var(--faint); }
+    .tm-lock-preview { opacity: 0.45; filter: grayscale(1); pointer-events: none; }
+    .pro-badge { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--amber-bg); color: var(--amber); font-size: 11px; font-weight: 800; vertical-align: 1px; }
     .hero-actions {
       display: flex;
       align-items: center;
@@ -923,6 +995,11 @@
       </div>
     </section>
 
+    <div class="source-switch" id="sourceSwitch" role="tablist" aria-label="악보 보기 전환">
+      <button class="source-tab active" id="tabMine" data-src="mine" type="button" role="tab" aria-selected="true">내 악보 (<span id="myCount">24</span>)</button>
+      <button class="source-tab" id="tabPd" data-src="pd" type="button" role="tab" aria-selected="false">PD 100곡</button>
+    </div>
+
     <div class="card">
       <div class="controls">
         <div class="search-box">
@@ -936,12 +1013,22 @@
           <button class="chip" data-filter="kpop" type="button">가요·발라드</button>
           <button class="chip" data-filter="ost" type="button">OST·뉴에이지</button>
           <button class="chip" data-filter="classic" type="button">클래식·재즈·팝</button>
-          <button class="chip" data-filter="lv-beginner" type="button">초급</button>
-          <button class="chip" data-filter="lv-intermediate" type="button">중급</button>
-          <button class="chip" data-filter="lv-advanced" type="button">고급</button>
+          <button class="chip" data-filter="lv-intro" type="button">🌱 입문</button>
+          <button class="chip" data-filter="lv-beginner" type="button">📘 초급</button>
+          <button class="chip" data-filter="lv-intermediate" type="button">🔥 중급</button>
+          <button class="chip" data-filter="lv-advanced" type="button">👑 고급</button>
+        </div>
+        <div class="chips" id="pdChips" style="display:none;">
+          <button class="chip active" data-pdlv="all" type="button">전체<span class="chip-n" id="pdCountAll"></span></button>
+          <button class="chip" data-pdlv="1" type="button">🌱 입문<span class="chip-n" id="pdCount1"></span></button>
+          <button class="chip" data-pdlv="2" type="button">📘 초급<span class="chip-n" id="pdCount2"></span></button>
+          <button class="chip" data-pdlv="3" type="button">🔥 중급<span class="chip-n" id="pdCount3"></span></button>
+          <button class="chip" data-pdlv="4" type="button">👑 고급<span class="chip-n" id="pdCount4"></span></button>
         </div>
       </div>
+      <div class="pd-note" id="pdNote" style="display:none;">저작권 프리(Public Domain) 100곡 · Lv.1 입문 25 · Lv.2 초급 25 · Lv.3 중급 25 · Lv.4 고급 25. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.</div>
       <div class="list" id="songList"></div>
+      <div class="list" id="pdList" style="display:none;"></div>
     </div>
   </div>
 
@@ -966,6 +1053,7 @@
         </a>
         <div id="dUrlFallback" style="display:none;font-size:12px;color:var(--quiet);background:var(--fill);padding:8px 10px;border-radius:10px;word-break:break-all;user-select:text;-webkit-user-select:text;"></div>
         <button class="btn-ghost" id="btnOpenPracticeMode" type="button" style="width:100%;background:var(--fill);color:var(--text);">연습 진행 모드 (속도 · 채점)</button>
+        <button class="btn-ghost" id="btnOpenTm" type="button" style="width:100%;background:var(--fill);color:var(--text);">🥁 메트로놈 · 🎹 조율 (A키)</button>
       </div>
 
       <div class="field-group">
@@ -979,10 +1067,11 @@
 
       <div class="field-group">
         <span class="field-label">난이도</span>
-        <div class="status-pills" id="levelPills">
-          <button class="status-pill" data-lv="beginner" type="button">초급</button>
-          <button class="status-pill" data-lv="intermediate" type="button">중급</button>
-          <button class="status-pill" data-lv="advanced" type="button">고급</button>
+        <div class="status-pills four" id="levelPills">
+          <button class="status-pill" data-lv="intro" type="button">🌱 입문</button>
+          <button class="status-pill" data-lv="beginner" type="button">📘 초급</button>
+          <button class="status-pill" data-lv="intermediate" type="button">🔥 중급</button>
+          <button class="status-pill" data-lv="advanced" type="button">👑 고급</button>
         </div>
       </div>
 
@@ -1037,9 +1126,10 @@
       <div class="field-group">
         <label class="field-label" for="aLevel">난이도</label>
         <select class="select" id="aLevel">
-          <option value="beginner">초급</option>
-          <option value="intermediate" selected>중급</option>
-          <option value="advanced">고급</option>
+          <option value="intro">🌱 입문</option>
+          <option value="beginner">📘 초급</option>
+          <option value="intermediate" selected>🔥 중급</option>
+          <option value="advanced">👑 고급</option>
         </select>
       </div>
       <div class="field-group">
@@ -1098,7 +1188,7 @@
 
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div class="tr-menu-title" id="menuQuickLabel">빠른 연결</div>
-          <div class="card-cap" id="menuQuickNote">악보 24곡은 앱에 기본으로 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.</div>
+          <div class="card-cap" id="menuQuickNote">내 악보 24곡 + 퍼블릭 도메인 100곡(PD 100곡)이 앱에 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.</div>
           <a class="btn-ghost" id="menuDriveLink" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Google Drive 열기</a>
         </div>
 
@@ -1224,6 +1314,91 @@
     </div>
   </div>
 
+  <!-- PD Song Detail Sheet -->
+  <div class="backdrop" id="pdBackdrop" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="pdTitle">곡명</h2>
+          <div class="card-cap" id="pdSub">작곡가 · 사망 연도</div>
+        </div>
+        <button class="icon-btn" id="btnClosePd" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="pd-top">
+        <span class="lv-badge" id="pdLevelBadge">🌱 입문</span>
+        <span class="card-cap" id="pdEnTitle"></span>
+      </div>
+      <div class="pd-info">
+        <div class="card-cap" id="pdSourceLine"></div>
+        <div class="card-cap" id="pdLicNote"></div>
+      </div>
+      <div id="pdLinks" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <button class="btn-primary" id="btnClosePd2" type="button">닫기</button>
+    </div>
+  </div>
+
+  <!-- Metronome & Tuner Sheet -->
+  <div class="backdrop" id="tmBackdrop" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="tmTitle">메트로놈 · 조율 기준음</h2>
+        <button class="icon-btn" id="btnCloseTm" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+      </div>
+      <div class="tm-card">
+        <div class="tm-card-title">🥁 메트로놈</div>
+        <div class="tm-bpm-row">
+          <button class="tm-step" id="tmMinus5" type="button">−5</button>
+          <button class="tm-step" id="tmMinus1" type="button">−1</button>
+          <div class="tm-bpm-val"><span id="tmBpmNum">90</span><span class="tm-unit">BPM</span></div>
+          <button class="tm-step" id="tmPlus1" type="button">+1</button>
+          <button class="tm-step" id="tmPlus5" type="button">+5</button>
+        </div>
+        <input class="tm-range" id="tmBpmRange" type="range" min="30" max="240" step="1" value="90" aria-label="BPM">
+        <div class="tm-row">
+          <button class="tm-btn tm-main" id="tmToggle" type="button">▶ 시작</button>
+          <button class="tm-btn" id="tmTap" type="button">탭 템포</button>
+          <button class="tm-btn active" id="tmAccentBtn" type="button">첫 박 강세 켜짐</button>
+        </div>
+        <div class="tm-row" id="tmSigRow">
+          <button class="tm-sig" data-sig="2/4" type="button">2/4</button>
+          <button class="tm-sig" data-sig="3/4" type="button">3/4</button>
+          <button class="tm-sig active" data-sig="4/4" type="button">4/4</button>
+          <button class="tm-sig" data-sig="6/8" type="button">6/8</button>
+        </div>
+        <div class="tm-dots" id="tmDots"></div>
+      </div>
+            <div class="tm-card">
+        <div class="tm-card-title">🎹 조율 기준음 · A키</div>
+        <div class="tm-row" id="tnRefRow">
+          <button class="tm-sig active" data-ref="440" type="button">440Hz</button>
+          <button class="tm-sig" data-ref="442" type="button">442Hz</button>
+          <button class="tm-sig" data-ref="432" type="button">432Hz</button>
+          <button class="tm-sig" data-ref="415" type="button">415Hz</button>
+        </div>
+        <div class="tm-bpm-row">
+          <button class="tm-step" id="tnDown" type="button">−1Hz</button>
+          <div class="tm-bpm-val"><span id="tnRefNum">440</span><span class="tm-unit">Hz</span></div>
+          <button class="tm-step" id="tnUp" type="button">+1Hz</button>
+        </div>
+        <div class="tm-notes" id="tnNotes">
+          <button class="tm-note" data-note="A2" type="button">A2<span class="tm-freq" data-f="A2"></span></button>
+          <button class="tm-note" data-note="A3" type="button">A3<span class="tm-freq" data-f="A3"></span></button>
+          <button class="tm-note" data-note="A4" type="button">A4 (기준)<span class="tm-freq" data-f="A4"></span></button>
+          <button class="tm-note" data-note="A5" type="button">A5<span class="tm-freq" data-f="A5"></span></button>
+          <button class="tm-note" data-note="C4" type="button">C4 (도)<span class="tm-freq" data-f="C4"></span></button>
+        </div>
+        <div class="tm-row">
+          <button class="tm-btn" id="tnStop" type="button">■ 정지</button>
+          <button class="tm-btn" id="tnAutoBtn" type="button">자동 정지: 계속</button>
+        </div>
+        <div class="card-cap" id="tnStatus">기준음을 누르면 소리가 나고, 다시 누르면 멈춰요. 정지하면 서서히 사라져요.</div>
+      </div>
+
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <div id="staticDriveLinks" style="display:none;" aria-hidden="true">
@@ -1283,8 +1458,8 @@
     const CAT_LABEL = { kpop: "가요·발라드", ost: "OST·뉴에이지", classic: "클래식·재즈·팝" };
     const ST_LABEL = { todo: "미연습", practicing: "연습중", mastered: "완곡" };
     const ST_CLASS = { todo: "st-todo", practicing: "st-practicing", mastered: "st-mastered" };
-    const LV_LABEL = { beginner: "초급", intermediate: "중급", advanced: "고급" };
-    const LV_CLASS = { beginner: "lv-beginner", intermediate: "lv-intermediate", advanced: "lv-advanced" };
+    const LV_LABEL = { intro: "🌱 입문", beginner: "📘 초급", intermediate: "🔥 중급", advanced: "👑 고급" };
+    const LV_CLASS = { intro: "lv-intro", beginner: "lv-beginner", intermediate: "lv-intermediate", advanced: "lv-advanced" };
     const DEFAULT_LEVEL = {
       "119MOqN-YiwmfxlClvMaKcyvj9titiZBE": "beginner",
       "11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9": "beginner",
@@ -1358,6 +1533,8 @@
       document.getElementById("statAll").innerHTML = `${all.length}<span class="stat-unit">곡</span>`;
       document.getElementById("statPracticing").innerHTML = `${all.filter(x => x.status === "practicing").length}<span class="stat-unit">곡</span>`;
       document.getElementById("statMastered").innerHTML = `${all.filter(x => x.status === "mastered").length}<span class="stat-unit">곡</span>`;
+      const myCountEl = document.getElementById("myCount");
+      if (myCountEl) myCountEl.textContent = all.length;
 
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const filtered = all.filter(s => {
@@ -1479,7 +1656,7 @@
     document.getElementById("boxPracticing").addEventListener("click", () => applyFilter("practicing"));
     document.getElementById("boxMastered").addEventListener("click", () => applyFilter("mastered"));
 
-    document.getElementById("searchInput").addEventListener("input", renderSongs);
+    document.getElementById("searchInput").addEventListener("input", renderCurrent);
     document.getElementById("btnCloseDetail").addEventListener("click", () => document.getElementById("detailBackdrop").classList.remove("open"));
     document.getElementById("detailBackdrop").addEventListener("click", e => {
       if (e.target.id === "detailBackdrop") document.getElementById("detailBackdrop").classList.remove("open");
@@ -1583,13 +1760,13 @@
         langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "언어 · 악보장 관리",
         guideBanner: "한눈에 보는 AZC 악보집", guideCta: "사용 가이드 ›", guideTitle: "AZC 악보집 사용 가이드",
         titleEdit: "악보장 이름 수정", titleSub: "상단 제목 변경", save: "저장",
-        quickLabel: "빠른 연결", quickNote: "악보 24곡은 앱에 기본으로 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
+        quickLabel: "빠른 연결", quickNote: "내 악보 24곡 + 퍼블릭 도메인 100곡(PD 100곡)이 앱에 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
         fbTitle: "피드백 보내기", fbSub: "구글 폼으로 기능 제안·오류 제보하기",
         ptTitle: "제휴 문의", ptSub: "구글 폼으로 제휴·협업 문의하기",
         cpTitle: "앱 정보 복사", cpSub: "언어·악보 수·연습 현황 확인",
         cpHint: "위 내용을 길게 눌러 복사하세요.",
         guides: {
-          list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 박스(전체·연습중·완곡)를 눌러 상태별로 바로 모아보고, 검색창과 장르·난이도(초급·중급·고급) 칩으로 원하는 곡을 찾아요.</div>`,
+          list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 <b>내 악보 | PD 100곡</b> 탭으로 오가고, 박스(전체·연습중·완곡)와 장르·난이도(🌱 입문·📘 초급·🔥 중급·👑 고급) 칩, 검색창으로 원하는 곡을 찾아요.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 연습 횟수·난이도·메모</div>곡을 눌러 상세창에서 상태(미연습·연습중·완곡), 난이도(초급·중급·고급), <b>+1 오늘 연습</b> 버튼과 BPM·마디 메모를 저장할 수 있어요.</div><div class="guide-card"><div class="guide-card-title">연습 진행 모드 (속도 · 채점)</div>상세창의 <b>연습 진행 모드</b>에서 느리게(60)·보통(90)·빠르게(120)와 16·24·32구간을 고르세요.<br>• <b>악보 사진</b>을 불러오면 왼쪽 위부터 145% 줌인해 진행에 맞춰 자동 스크롤돼요.<br>• 지나간 구간은 <b>파랑</b>, <b>음이탈·지연 표시</b> 버튼이나 칸 터치로 <b>빨강</b> 표시!<br>• 완료 시 <b>파랑/빨강 개수 · %</b>와 5등급(🏆 마에스트로 · 🌟 참 잘했어요 · 👏 좋아요 · 💪 노력이 필요해요 · 🐢 천천히 다시 도전)이 표시돼요.</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 새 악보 추가·Drive 열기</div>오른쪽 위 <b>+</b> 버튼으로 곡명·아티스트·분류·난이도·URL을 등록하세요. 상세창의 Google Drive 버튼이나 아래 원본 주소로 악보를 열 수 있어요.</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>⋮</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 피드백 보내기, 제휴 문의, 앱 정보 복사를 이용할 수 있어요.</div>`
@@ -1599,13 +1776,13 @@
         langName: "English", sub: "Google Drive Sheet Music Library", menuTitle: "Language & Settings",
         guideBanner: "Piano Library Overview", guideCta: "Guide ›", guideTitle: "Piano Library Usage Guide",
         titleEdit: "Rename Library", titleSub: "Change the header title", save: "Save",
-        quickLabel: "Quick Actions", quickNote: "24 songs come built in. Add new sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
+        quickLabel: "Quick Actions", quickNote: "24 personal sheets + 100 public-domain songs (PD 100) are built in. Add new sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
         fbTitle: "Send Feedback", fbSub: "Suggest features or report issues via Google Form",
         ptTitle: "Partnership Inquiry", ptSub: "Contact for collaboration via Google Form",
         cpTitle: "Copy App Info", cpSub: "View language, song count & progress",
         cpHint: "Press and hold the text above to copy.",
         guides: {
-          list: `<div class="guide-card"><div class="guide-card-title">1. Summary & Filters</div>Tap top boxes (All, Practicing, Mastered) or filter chips (genre & level: Beginner / Intermediate / Advanced) to narrow your list.</div>`,
+          list: `<div class="guide-card"><div class="guide-card-title">1. Summary & Filters</div>Switch between the top <b>My Sheets</b> and <b>PD</b> tabs; tap the boxes (All / Practicing / Mastered) or filter chips (genre & level: 🌱 입문 / 📘 초급 / 🔥 중급 / 👑 고급) to narrow your list.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. Practice & Difficulty</div>Open any song to update its status, level, tap <b>+1 Practice</b>, and save BPM/bar notes.</div><div class="guide-card"><div class="guide-card-title">Practice Progress Mode</div>Pick Slow(60) / Normal(90) / Fast(120) and 16/24/32 segments.<br>• Attach a sheet photo to zoom in from top-left and auto-scroll.<br>• Passed bars turn <b>blue</b>; tap <b>Miss/Delay</b> (or any bar) to mark <b>red</b>.<br>• Finish to see counts, %, and a witty 5-tier grade (🏆 🌟 👏 💪 🐢).</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. Add Sheets & Drive Links</div>Tap <b>+</b> at the top right to add new sheet music with a Drive URL. Open files via the Drive button or URL box in the detail sheet.</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, send feedback, or copy app info from the globe menu.</div>`
@@ -1615,13 +1792,13 @@
         langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "言語・楽譜帳管理",
         guideBanner: "ピアノ練習帳ガイド", guideCta: "ガイド ›", guideTitle: "ピアノ楽譜・練習帳 ガイド",
         titleEdit: "タイトル編集", titleSub: "上部のタイトルを変更", save: "保存",
-        quickLabel: "クイック操作", quickNote: "24曲はアプリに収録済みです。右上の+ボタンで楽譜を追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
+        quickLabel: "クイック操作", quickNote: "내 악보 24曲＋パブリックドメイン100曲（PD 100曲）が収録済みです。右上の+ボタンで楽譜を追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
         fbTitle: "フィードバック送信", fbSub: "Googleフォームで改善提案・不具合報告",
         ptTitle: "提携のお問い合わせ", ptSub: "Googleフォームでコラボ相談",
         cpTitle: "アプリ情報をコピー", cpSub: "言語・楽譜数・練習状況を確認",
         cpHint: "上のテキストを長押ししてコピーしてください。",
         guides: {
-          list: `<div class="guide-card"><div class="guide-card-title">1. 絞り込み・検索</div>上部のカード（全体・練習中・完奏）やジャンル・難易度（初級・中級・上級）チップで素早く検索できます。</div>`,
+          list: `<div class="guide-card"><div class="guide-card-title">1. 絞り込み・検索</div>上部の<b>내 악보 | PD</b>タブで切り替え、カード（全体・練習中・完奏）やジャンル・難易度（🌱 입문・📘 초급・🔥 중급・👑 고급）チップで素早く検索できます。</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 練習回数・難易度・メモ</div>曲を開いて状態・難易度・<b>+1 今日の練習</b>・BPMメモを保存できます。</div><div class="guide-card"><div class="guide-card-title">練習進行モード（速度・採点）</div>ゆっくり(60)・ふつう(90)・はやい(120)と16/24/32区間を選択できます。<br>• 楽譜写真を読み込むと左上から145%ズームで自動スクロール。<br>• 通過した区間は<b>青</b>、ミス・遅れボタンやマスをタッチで<b>赤</b>に記録！<br>• 終了時に<b>青/赤の数・%</b>と5段階評価（🏆 🌟 👏 💪 🐢）が表示されます。</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜追加・Driveリンク</div>右上の<b>+</b>ボタンから曲を追加できます。詳細画面のGoogle DriveボタンまたはURLから楽譜を開けます。</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>地球儀メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、フィードバック送信、アプリ情報のコピーができます。</div>`
@@ -1691,7 +1868,8 @@
         "Language: " + UI_LANG[currentLang].langName,
         "Total: " + songs.length,
         "Practicing: " + songs.filter(s => s.status === "practicing").length,
-        "Mastered: " + songs.filter(s => s.status === "mastered").length
+        "Mastered: " + songs.filter(s => s.status === "mastered").length,
+        "PD: " + PD_SONGS.length
       ].join("\n");
       document.getElementById("menuCopyInfoText").value = info;
       box.classList.toggle("open");
@@ -1726,9 +1904,12 @@
     let psAudio = null;
 
     function playClick() {
-      if (!psMetroOn || typeof window.AudioContext === "undefined") return;
+      if (!psMetroOn) return;
       try {
-        if (!psAudio) psAudio = new window.AudioContext();
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!C) return;
+        if (!psAudio) psAudio = new C();
+        if (psAudio.state === "suspended" && psAudio.resume) psAudio.resume();
         const o = psAudio.createOscillator();
         const g = psAudio.createGain();
         o.frequency.value = prIdx % 4 === 0 ? 1050 : 780;
@@ -1885,8 +2066,449 @@
       }, intervalMs);
     });
 
+
+    /* ===== PD catalog (Public Domain) ===== */
+    const PD_SONGS = [
+      {"no": 1, "lv": 1, "kr": "아리랑", "en": "Arirang", "ck": "한국 전래 민요", "dy": "—", "mu": null, "ml": null, "iu": null, "s": "자체 악보"},
+      {"no": 2, "lv": 1, "kr": "도라지타령", "en": "Doraji Taryeong", "ck": "한국 전래 민요", "dy": "—", "mu": null, "ml": null, "iu": null, "s": "자체 악보"},
+      {"no": 3, "lv": 1, "kr": "봉선화", "en": "Bongseonhwa", "ck": "홍난파", "dy": "1941", "mu": null, "ml": null, "iu": null, "s": "자체 악보"},
+      {"no": 4, "lv": 1, "kr": "고요한 밤 거룩한 밤", "en": "Silent Night", "ck": "프란츠 크사버 그루버", "dy": "1863", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Stille_Nacht%2C_heilige_Nacht%2C_H.145_%28Gruber%2C_Franz_Xaver%29", "s": "IMSLP"},
+      {"no": 5, "lv": 1, "kr": "미뉴에트 G장조 BWV Anh. 114", "en": "Minuet in G Major, BWV Anh. 114", "ck": "크리스티안 페첼트", "dy": "1733", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75", "ml": "CC0", "iu": "https://imslp.org/wiki/Minuet_in_G_major%2C_BWV_Anh.114_%28Pezold%2C_Christian%29", "s": "Mutopia CC0"},
+      {"no": 6, "lv": 1, "kr": "미뉴에트 G단조 BWV Anh. 115", "en": "Minuet in G Minor, BWV Anh. 115", "ck": "크리스티안 페첼트", "dy": "1733", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=76", "ml": "CC0", "iu": "https://imslp.org/wiki/Minuet_in_G_minor%2C_BWV_Anh.115_%28Pezold%2C_Christian%29", "s": "Mutopia CC0"},
+      {"no": 7, "lv": 1, "kr": "뮤제트 D장조 BWV Anh. 126", "en": "Musette in D Major, BWV Anh. 126", "ck": "작곡가 미상 (Anna Magdalena Notebook)", "dy": "—", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=79", "ml": "CC0", "iu": "https://imslp.org/wiki/Musette_in_D_major%2C_BWV_Anh.126_%28Bach%2C_Johann_Sebastian%29", "s": "Mutopia CC0"},
+      {"no": 8, "lv": 1, "kr": "행진곡 D장조 BWV Anh. 122", "en": "March in D Major, BWV Anh. 122", "ck": "카를 필리프 에마누엘 바흐", "dy": "1788", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/March_in_D_major%2C_BWV_Anh.122_%28Bach%2C_Johann_Sebastian%29", "s": "IMSLP"},
+      {"no": 9, "lv": 1, "kr": "미뉴에트 A단조 Z. 649", "en": "Minuet in A Minor, Z. 649", "ck": "헨리 퍼셀", "dy": "1695", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Minuet_in_A_minor%2C_Z.649_%28Purcell%2C_Henry%29", "s": "IMSLP"},
+      {"no": 10, "lv": 1, "kr": "미뉴에트 F장조 K. 2", "en": "Minuet in F Major, K. 2", "ck": "볼프강 아마데우스 모차르트", "dy": "1791", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1770", "ml": "CC0", "iu": "https://imslp.org/wiki/Minuet_in_F_major%2C_K.2_%28Mozart%2C_Wolfgang_Amadeus%29", "s": "Mutopia CC0"},
+      {"no": 11, "lv": 1, "kr": "미뉴에트 G장조 WoO 10 No. 2", "en": "Minuet in G Major, WoO 10 No. 2", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/6_Minuets%2C_WoO_10_%28Beethoven%2C_Ludwig_van%29", "s": "IMSLP"},
+      {"no": 12, "lv": 1, "kr": "즐거운 농부 Op. 68 No. 10", "en": "The Happy Farmer, Op. 68 No. 10", "ck": "로베르트 슈만", "dy": "1856", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=659", "ml": "CC-BY-SA 4.0", "iu": "https://imslp.org/wiki/Album_f%C3%BCr_die_Jugend%2C_Op.68_%28Schumann%2C_Robert%29", "s": "Mutopia CC-BY-SA 4.0"},
+      {"no": 13, "lv": 1, "kr": "용감한 기사 Op. 68 No. 8", "en": "The Wild Horseman, Op. 68 No. 8", "ck": "로베르트 슈만", "dy": "1856", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=655", "ml": "CC-BY-SA 4.0", "iu": "https://imslp.org/wiki/Album_f%C3%BCr_die_Jugend%2C_Op.68_%28Schumann%2C_Robert%29", "s": "Mutopia CC-BY-SA 4.0"},
+      {"no": 14, "lv": 1, "kr": "병사들의 행진 Op. 68 No. 2", "en": "Soldier's March, Op. 68 No. 2", "ck": "로베르트 슈만", "dy": "1856", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=650", "ml": "CC-BY-SA 4.0", "iu": "https://imslp.org/wiki/Album_f%C3%BCr_die_Jugend%2C_Op.68_%28Schumann%2C_Robert%29", "s": "Mutopia CC-BY-SA 4.0"},
+      {"no": 15, "lv": 1, "kr": "멜로디 Op. 68 No. 1", "en": "Melody, Op. 68 No. 1", "ck": "로베르트 슈만", "dy": "1856", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=647", "ml": "CC-BY-SA 4.0", "iu": "https://imslp.org/wiki/Album_f%C3%BCr_die_Jugend%2C_Op.68_%28Schumann%2C_Robert%29", "s": "Mutopia CC-BY-SA 4.0"},
+      {"no": 16, "lv": 1, "kr": "아픈 인형 Op. 39 No. 6", "en": "The Sick Doll, Op. 39 No. 6", "ck": "표트르 일리치 차이콥스키", "dy": "1893", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Children%27s_Album%2C_Op.39_%28Tchaikovsky%2C_Pyotr_Ilyich%29", "s": "IMSLP"},
+      {"no": 17, "lv": 1, "kr": "아침 기도 Op. 39 No. 1", "en": "Morning Prayer, Op. 39 No. 1", "ck": "표트르 일리치 차이콥스키", "dy": "1893", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2032", "ml": "CC0", "iu": "https://imslp.org/wiki/Children%27s_Album%2C_Op.39_%28Tchaikovsky%2C_Pyotr_Ilyich%29", "s": "Mutopia CC0"},
+      {"no": 18, "lv": 1, "kr": "엄마 Op. 39 No. 4", "en": "Mama, Op. 39 No. 4", "ck": "표트르 일리치 차이콥스키", "dy": "1893", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Children%27s_Album%2C_Op.39_%28Tchaikovsky%2C_Pyotr_Ilyich%29", "s": "IMSLP"},
+      {"no": 19, "lv": 1, "kr": "왈츠 Op. 12 No. 2", "en": "Waltz, Op. 12 No. 2", "ck": "에드바르 그리그", "dy": "1907", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Lyric_Pieces%2C_Op.12_%28Grieg%2C_Edvard%29", "s": "IMSLP"},
+      {"no": 20, "lv": 1, "kr": "아리에타 Op. 12 No. 1", "en": "Arietta, Op. 12 No. 1", "ck": "에드바르 그리그", "dy": "1907", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Lyric_Pieces%2C_Op.12_%28Grieg%2C_Edvard%29", "s": "IMSLP"},
+      {"no": 21, "lv": 1, "kr": "바이엘 Op. 101 No. 1", "en": "Beyer Op. 101 No. 1", "ck": "페르디난트 바이엘", "dy": "1863", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Vorschule_im_Klavierspiel%2C_Op.101_%28Beyer%2C_Ferdinand%29", "s": "IMSLP"},
+      {"no": 22, "lv": 1, "kr": "체르니 Op. 599 No. 1", "en": "Czerny Op. 599 No. 1", "ck": "카를 체르니", "dy": "1857", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Practical_Exercises_for_Beginners%2C_Op.599_%28Czerny%2C_Carl%29", "s": "IMSLP"},
+      {"no": 23, "lv": 1, "kr": "소나티네 F장조 Op. 168 No. 1 (1악장)", "en": "Sonatina in F Major, Op. 168 No. 1 (1st mvt)", "ck": "안톤 디아벨리", "dy": "1858", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Piano_Sonatina_in_F_major%2C_Op.168_No.1_%28Diabelli%2C_Anton%29", "s": "IMSLP"},
+      {"no": 24, "lv": 1, "kr": "환희의 송가 (교향곡 9번 주제)", "en": "Ode to Joy (Symphony No. 9 theme)", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Symphony_No.9%2C_Op.125_%28Beethoven%2C_Ludwig_van%29", "s": "자체 악보 · IMSLP"},
+      {"no": 25, "lv": 1, "kr": "그린슬리브즈", "en": "Greensleeves", "ck": "영국 전래 민요", "dy": "—", "mu": null, "ml": null, "iu": null, "s": "자체 악보"},
+      {"no": 26, "lv": 2, "kr": "엘리제를 위하여 WoO 59", "en": "Für Elise, WoO 59", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931", "ml": "CC0", "iu": "https://imslp.org/wiki/F%C3%BCr_Elise%2C_WoO_59_%28Beethoven%2C_Ludwig_van%29", "s": "Mutopia CC0"},
+      {"no": 27, "lv": 2, "kr": "짐노페디 1번", "en": "Gymnopédie No. 1", "ck": "에리크 사티", "dy": "1925", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37", "ml": "CC0", "iu": "https://imslp.org/wiki/Gymnop%C3%A9die_No.1_%28Satie%2C_%C3%89ric%29", "s": "Mutopia CC0"},
+      {"no": 28, "lv": 2, "kr": "그노시엔 1번", "en": "Gnossienne No. 1", "ck": "에리크 사티", "dy": "1925", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2035", "ml": "CC-BY-SA 4.0", "iu": "https://imslp.org/wiki/Gnossiennes_%28Satie%2C_Erik%29", "s": "Mutopia CC-BY-SA 4.0"},
+      {"no": 29, "lv": 2, "kr": "소나티네 C장조 Op. 36 No. 1 (1악장)", "en": "Sonatina in C Major, Op. 36 No. 1 (1st mvt)", "ck": "무치오 클레멘티", "dy": "1832", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=804", "ml": "CC0", "iu": "https://imslp.org/wiki/6_Piano_Sonatinas%2C_Op.36_%28Clementi%2C_Muzio%29", "s": "Mutopia CC0"},
+      {"no": 30, "lv": 2, "kr": "프렐류드 C장조 BWV 846", "en": "Prelude in C Major, BWV 846", "ck": "요한 제바스티안 바흐", "dy": "1750", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5", "ml": "CC0", "iu": "https://imslp.org/wiki/Prelude_and_Fugue_in_C_major%2C_BWV_846_%28Bach%2C_Johann_Sebastian%29", "s": "Mutopia CC0"},
+      {"no": 31, "lv": 2, "kr": "인벤션 1번 C장조 BWV 772", "en": "Invention No. 1 in C Major, BWV 772", "ck": "요한 제바스티안 바흐", "dy": "1750", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=40", "ml": "CC-BY-SA 4.0", "iu": "https://imslp.org/wiki/15_Inventions%2C_BWV_772-786_%28Bach%2C_Johann_Sebastian%29", "s": "Mutopia CC-BY-SA 4.0"},
+      {"no": 32, "lv": 2, "kr": "인벤션 8번 F장조 BWV 779", "en": "Invention No. 8 in F Major, BWV 779", "ck": "요한 제바스티안 바흐", "dy": "1750", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=61", "ml": "CC0", "iu": "https://imslp.org/wiki/Invention_in_F_major%2C_BWV_779_%28Bach%2C_Johann_Sebastian%29", "s": "Mutopia CC0"},
+      {"no": 33, "lv": 2, "kr": "네 곁에 있으면 BWV 508", "en": "Bist du bei mir, BWV 508", "ck": "고트프리트 하인리히 슈퇼첼", "dy": "1749", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Bist_du_bei_mir%2C_BWV_508_%28Bach%2C_Johann_Sebastian%29", "s": "IMSLP"},
+      {"no": 34, "lv": 2, "kr": "아라베스크 Op. 100 No. 2", "en": "L'Arabesque, Op. 100 No. 2", "ck": "프리드리히 부르크뮐러", "dy": "1874", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=203", "ml": "CC0", "iu": "https://imslp.org/wiki/25_Etudes_Faciles%2C_Op.100_%28Burgmuller%2C_Johann_Friedrich%29", "s": "Mutopia CC0"},
+      {"no": 35, "lv": 2, "kr": "파스토랄 Op. 100 No. 3", "en": "La Pastorale, Op. 100 No. 3", "ck": "프리드리히 부르크뮐러", "dy": "1874", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=218", "ml": "CC0", "iu": "https://imslp.org/wiki/25_Etudes_Faciles%2C_Op.100_%28Burgmuller%2C_Johann_Friedrich%29", "s": "Mutopia CC0"},
+      {"no": 36, "lv": 2, "kr": "발라드 Op. 100 No. 15", "en": "Ballade, Op. 100 No. 15", "ck": "프리드리히 부르크뮐러", "dy": "1874", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=227", "ml": "CC0", "iu": "https://imslp.org/wiki/25_Etudes_Faciles%2C_Op.100_%28Burgmuller%2C_Johann_Friedrich%29", "s": "Mutopia CC0"},
+      {"no": 37, "lv": 2, "kr": "라 슈발레레스크 Op. 100 No. 25", "en": "La chevaleresque, Op. 100 No. 25", "ck": "프리드리히 부르크뮐러", "dy": "1874", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/25_Etudes_Faciles%2C_Op.100_%28Burgmuller%2C_Johann_Friedrich%29", "s": "IMSLP"},
+      {"no": 38, "lv": 2, "kr": "트로이메라이 (꿈) Op. 15 No. 7", "en": "Träumerei, Op. 15 No. 7", "ck": "로베르트 슈만", "dy": "1856", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504", "ml": "CC0", "iu": "https://imslp.org/wiki/Kinderszenen%2C_Op.15_%28Schumann%2C_Robert%29", "s": "Mutopia CC0"},
+      {"no": 39, "lv": 2, "kr": "낯선 나라와 사람들 Op. 15 No. 1", "en": "Von fremden Ländern und Menschen, Op. 15 No. 1", "ck": "로베르트 슈만", "dy": "1856", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=354", "ml": "CC0", "iu": "https://imslp.org/wiki/Kinderszenen%2C_Op.15_%28Schumann%2C_Robert%29", "s": "Mutopia CC0"},
+      {"no": 40, "lv": 2, "kr": "피아노 소나타 20번 G장조 Op. 49 No. 2 (1악장)", "en": "Piano Sonata No. 20 in G Major, Op. 49 No. 2 (1st mvt)", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=776", "ml": "CC0", "iu": "https://imslp.org/wiki/Piano_Sonata_No.20%2C_Op.49_No.2_%28Beethoven%2C_Ludwig_van%29", "s": "Mutopia CC0"},
+      {"no": 41, "lv": 2, "kr": "달콤한 꿈 Op. 39 No. 21", "en": "Sweet Dream (Rêverie), Op. 39 No. 21", "ck": "표트르 일리치 차이콥스키", "dy": "1893", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Children%27s_Album%2C_Op.39_%28Tchaikovsky%2C_Pyotr_Ilyich%29", "s": "IMSLP"},
+      {"no": 42, "lv": 2, "kr": "새 인형 Op. 39 No. 9", "en": "The New Doll, Op. 39 No. 9", "ck": "표트르 일리치 차이콥스키", "dy": "1893", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Children%27s_Album%2C_Op.39_%28Tchaikovsky%2C_Pyotr_Ilyich%29", "s": "IMSLP"},
+      {"no": 43, "lv": 2, "kr": "왈츠 B단조 Op. 69 No. 2", "en": "Waltz in B Minor, Op. 69 No. 2", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Waltzes%2C_Op.69_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 44, "lv": 2, "kr": "프렐류드 A장조 Op. 28 No. 7", "en": "Prelude in A Major, Op. 28 No. 7", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=470", "ml": "CC0", "iu": "https://imslp.org/wiki/Preludes%2C_Op.28_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "Mutopia CC0"},
+      {"no": 45, "lv": 2, "kr": "프렐류드 C단조 Op. 28 No. 20", "en": "Prelude in C Minor, Op. 28 No. 20", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=472", "ml": "CC0", "iu": "https://imslp.org/wiki/Preludes%2C_Op.28_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "Mutopia CC0"},
+      {"no": 46, "lv": 2, "kr": "왈츠 A-flat장조 Op. 39 No. 15", "en": "Waltz in A-flat Major, Op. 39 No. 15", "ck": "요하네스 브람스", "dy": "1897", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=794", "ml": "CC0", "iu": "https://imslp.org/wiki/16_Waltzes%2C_Op.39_%28Brahms%2C_Johannes%29", "s": "Mutopia CC0"},
+      {"no": 47, "lv": 2, "kr": "사라반드 D단조 HWV 437", "en": "Sarabande in D Minor, HWV 437", "ck": "게오르크 프리드리히 헨델", "dy": "1759", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Suite_in_D_minor%2C_HWV_437_%28Handel%2C_George_Frideric%29", "s": "IMSLP"},
+      {"no": 48, "lv": 2, "kr": "베네치아 뱃노래 Op. 30 No. 6", "en": "Venetian Boat Song (Gondoliera), Op. 30 No. 6", "ck": "펠릭스 멘델스존", "dy": "1847", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Lieder_ohne_Worte%2C_Op.30_%28Mendelssohn%2C_Felix%29", "s": "IMSLP"},
+      {"no": 49, "lv": 2, "kr": "엔터테이너", "en": "The Entertainer", "ck": "스콧 조플린", "dy": "1917", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263", "ml": "CC0", "iu": "https://imslp.org/wiki/The_Entertainer_%28Joplin%2C_Scott%29", "s": "Mutopia CC0"},
+      {"no": 50, "lv": 2, "kr": "캐논 D장조", "en": "Canon in D", "ck": "요한 파헬벨", "dy": "1706", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Canon_and_Gigue_in_D_major%2C_P.37_%28Pachelbel%2C_Johann%29", "s": "IMSLP"},
+      {"no": 51, "lv": 3, "kr": "피아노 소나타 16번 C장조 K. 545 (1악장)", "en": "Piano Sonata No. 16 in C Major, K. 545 (1st mvt)", "ck": "볼프강 아마데우스 모차르트", "dy": "1791", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=998", "ml": "CC-BY-SA 4.0", "iu": "https://imslp.org/wiki/Piano_Sonata_No.16_in_C_major%2C_K.545_%28Mozart%2C_Wolfgang_Amadeus%29", "s": "Mutopia CC-BY-SA 4.0"},
+      {"no": 52, "lv": 3, "kr": "터키 행진곡 (K. 331 3악장)", "en": "Rondo alla Turca (Sonata No. 11, K. 331, 3rd mvt)", "ck": "볼프강 아마데우스 모차르트", "dy": "1791", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108", "ml": "CC0", "iu": "https://imslp.org/wiki/Piano_Sonata_No.11_in_A_major%2C_K.331/300i_%28Mozart%2C_Wolfgang_Amadeus%29", "s": "Mutopia CC0"},
+      {"no": 53, "lv": 3, "kr": "판타지아 D단조 K. 397", "en": "Fantasia in D Minor, K. 397", "ck": "볼프강 아마데우스 모차르트", "dy": "1791", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2034", "ml": "CC0", "iu": "https://imslp.org/wiki/Fantasia_in_D_minor%2C_K.397/385g_%28Mozart%2C_Wolfgang_Amadeus%29", "s": "Mutopia CC0"},
+      {"no": 54, "lv": 3, "kr": "신포니아 1번 C장조 BWV 787", "en": "Sinfonia No. 1 in C Major, BWV 787", "ck": "요한 제바스티안 바흐", "dy": "1750", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=142", "ml": "CC0", "iu": "https://imslp.org/wiki/Sinfonia_in_C_major%2C_BWV_787_%28Bach%2C_Johann_Sebastian%29", "s": "Mutopia CC0"},
+      {"no": 55, "lv": 3, "kr": "신포니아 11번 G단조 BWV 797", "en": "Sinfonia No. 11 in G Minor, BWV 797", "ck": "요한 제바스티안 바흐", "dy": "1750", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=200", "ml": "CC0", "iu": "https://imslp.org/wiki/Sinfonia_in_G_minor%2C_BWV_797_%28Bach%2C_Johann_Sebastian%29", "s": "Mutopia CC0"},
+      {"no": 56, "lv": 3, "kr": "인벤션 13번 A단조 BWV 784", "en": "Invention No. 13 in A Minor, BWV 784", "ck": "요한 제바스티안 바흐", "dy": "1750", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=59", "ml": "CC0", "iu": "https://imslp.org/wiki/Invention_in_A_minor%2C_BWV_784_%28Bach%2C_Johann_Sebastian%29", "s": "Mutopia CC0"},
+      {"no": 57, "lv": 3, "kr": "프렐류드 C단조 BWV 847", "en": "Prelude in C Minor, BWV 847 (WTC I)", "ck": "요한 제바스티안 바흐", "dy": "1750", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=550", "ml": "CC0", "iu": "https://imslp.org/wiki/Prelude_and_Fugue_in_C_minor%2C_BWV_847_%28Bach%2C_Johann_Sebastian%29", "s": "Mutopia CC0"},
+      {"no": 58, "lv": 3, "kr": "피아노 소나타 8번 C단조 Op. 13 '비창' (1악장)", "en": "Piano Sonata No. 8 in C Minor, Op. 13 'Pathétique' (1st mvt)", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=299", "ml": "CC0", "iu": "https://imslp.org/wiki/Piano_Sonata_No.8%2C_Op.13_%28Beethoven%2C_Ludwig_van%29", "s": "Mutopia CC0"},
+      {"no": 59, "lv": 3, "kr": "피아노 소나타 14번 C#단조 Op. 27 No. 2 '월광' (1악장)", "en": "Piano Sonata No. 14 in C-sharp Minor, Op. 27 No. 2 'Moonlight' (1st mvt)", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=276", "ml": "CC-BY-SA 2.5", "iu": "https://imslp.org/wiki/Piano_Sonata_No.14%2C_Op.27_No.2_%28Beethoven%2C_Ludwig_van%29", "s": "Mutopia CC-BY-SA 2.5"},
+      {"no": 60, "lv": 3, "kr": "녹턴 E-flat장조 Op. 9 No. 2", "en": "Nocturne in E-flat Major, Op. 9 No. 2", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Nocturnes%2C_Op.9_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 61, "lv": 3, "kr": "프렐류드 D-flat장조 Op. 28 No. 15 '빗방울'", "en": "Prelude in D-flat Major, Op. 28 No. 15 'Raindrop'", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=471", "ml": "CC0", "iu": "https://imslp.org/wiki/Preludes%2C_Op.28_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "Mutopia CC0"},
+      {"no": 62, "lv": 3, "kr": "프렐류드 E단조 Op. 28 No. 4", "en": "Prelude in E Minor, Op. 28 No. 4", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=468", "ml": "CC0", "iu": "https://imslp.org/wiki/Preludes%2C_Op.28_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "Mutopia CC0"},
+      {"no": 63, "lv": 3, "kr": "왈츠 D-flat장조 Op. 64 No. 1 '분왈츠'", "en": "Waltz in D-flat Major, Op. 64 No. 1 'Minute'", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Waltzes%2C_Op.64_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 64, "lv": 3, "kr": "왈츠 C#단조 Op. 64 No. 2", "en": "Waltz in C-sharp Minor, Op. 64 No. 2", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Waltzes%2C_Op.64_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 65, "lv": 3, "kr": "아라베스크 1번 E장조", "en": "Arabesque No. 1 in E Major", "ck": "클로드 드뷔시", "dy": "1918", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1777", "ml": "CC0", "iu": "https://imslp.org/wiki/2_Arabesques%2C_CD_74_%28Debussy%2C_Claude%29", "s": "Mutopia CC0"},
+      {"no": 66, "lv": 3, "kr": "달빛", "en": "Clair de Lune (Suite bergamasque, 3rd mvt)", "ck": "클로드 드뷔시", "dy": "1918", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1778", "ml": "CC0", "iu": "https://imslp.org/wiki/Suite_bergamasque%2C_CD_82_%28Debussy%2C_Claude%29", "s": "Mutopia CC0"},
+      {"no": 67, "lv": 3, "kr": "아마빛 머리카락의 소녀", "en": "La fille aux cheveux de lin (Préludes I, No. 8)", "ck": "클로드 드뷔시", "dy": "1918", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Preludes_%28Book_1%29_%28Debussy%2C_Claude%29", "s": "IMSLP"},
+      {"no": 68, "lv": 3, "kr": "방직의 노래 Op. 67 No. 4", "en": "Spinning Song (Spinnlied), Op. 67 No. 4", "ck": "펠릭스 멘델스존", "dy": "1847", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Lieder_ohne_Worte%2C_Op.67_%28Mendelssohn%2C_Felix%29", "s": "IMSLP"},
+      {"no": 69, "lv": 3, "kr": "아라베스크 C장조 Op. 18", "en": "Arabeske in C Major, Op. 18", "ck": "로베르트 슈만", "dy": "1856", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Arabeske%2C_Op.18_%28Schumann%2C_Robert%29", "s": "IMSLP"},
+      {"no": 70, "lv": 3, "kr": "즉흥곡 E-flat장조 Op. 90 No. 2", "en": "Impromptu in E-flat Major, Op. 90 No. 2 (D. 899)", "ck": "프란츠 슈베르트", "dy": "1828", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1551", "ml": "CC0", "iu": "https://imslp.org/wiki/4_Impromptus%2C_D.899_%28Schubert%2C_Franz%29", "s": "Mutopia CC0"},
+      {"no": 71, "lv": 3, "kr": "악흥의 순간 F단조 Op. 94 No. 3", "en": "Moment Musical in F Minor, Op. 94 No. 3 (D. 780)", "ck": "프란츠 슈베르트", "dy": "1828", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1023", "ml": "CC0", "iu": "https://imslp.org/wiki/6_Moments_musicaux%2C_D.780_%28Op.94%29_%28Schubert%2C_Franz%29", "s": "Mutopia CC0"},
+      {"no": 72, "lv": 3, "kr": "트롤하우겐의 결혼식날 Op. 65 No. 6", "en": "Wedding Day at Troldhaugen, Op. 65 No. 6", "ck": "에드바르 그리그", "dy": "1907", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=781", "ml": "CC0", "iu": "https://imslp.org/wiki/Lyric_Pieces%2C_Op.65_%28Grieg%2C_Edvard%29", "s": "Mutopia CC0"},
+      {"no": 73, "lv": 3, "kr": "인터메초 A장조 Op. 118 No. 2", "en": "Intermezzo in A Major, Op. 118 No. 2", "ck": "요하네스 브람스", "dy": "1897", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=535", "ml": "CC0", "iu": "https://imslp.org/wiki/6_Klavierst%C3%BCcke%2C_Op.118_%28Brahms%2C_Johannes%29", "s": "Mutopia CC0"},
+      {"no": 74, "lv": 3, "kr": "6월: 뱃노래 Op. 37a No. 6", "en": "June: Barcarolle, Op. 37a No. 6", "ck": "표트르 일리치 차이콥스키", "dy": "1893", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/The_Seasons%2C_Op.37a_%28Tchaikovsky%2C_Pyotr_Ilyich%29", "s": "IMSLP"},
+      {"no": 75, "lv": 3, "kr": "위로 3번 D-flat장조 S. 172", "en": "Consolation No. 3 in D-flat Major, S. 172", "ck": "프란츠 리스트", "dy": "1886", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1647", "ml": "CC-BY 4.0", "iu": "https://imslp.org/wiki/Consolations%2C_S.172_%28Liszt%2C_Franz%29", "s": "Mutopia CC-BY 4.0"},
+      {"no": 76, "lv": 4, "kr": "발라드 1번 G단조 Op. 23", "en": "Ballade No. 1 in G Minor, Op. 23", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Ballade_No.1%2C_Op.23_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 77, "lv": 4, "kr": "스케르초 2번 B-flat단조 Op. 31", "en": "Scherzo No. 2 in B-flat Minor, Op. 31", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Scherzo_No.2%2C_Op.31_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 78, "lv": 4, "kr": "에튀드 E장조 Op. 10 No. 3 '이별'", "en": "Étude in E Major, Op. 10 No. 3 'Tristesse'", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/%C3%89tudes%2C_Op.10_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 79, "lv": 4, "kr": "에튀드 C단조 Op. 10 No. 12 '혁명'", "en": "Étude in C Minor, Op. 10 No. 12 'Revolutionary'", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/%C3%89tudes%2C_Op.10_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 80, "lv": 4, "kr": "에튀드 A단조 Op. 25 No. 11 '겨울 바람'", "en": "Étude in A Minor, Op. 25 No. 11 'Winter Wind'", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/%C3%89tudes%2C_Op.25_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 81, "lv": 4, "kr": "즉흥환상곡 C#단조 Op. 66", "en": "Fantaisie-Impromptu in C-sharp Minor, Op. 66", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Fantaisie-impromptu%2C_Op.66_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 82, "lv": 4, "kr": "폴로네즈 A-flat장조 Op. 53 '영웅'", "en": "Polonaise in A-flat Major, Op. 53 'Heroic'", "ck": "프레데리크 쇼팽", "dy": "1849", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Polonaise_in_A-flat_major%2C_Op.53_%28Chopin%2C_Fr%C3%A9d%C3%A9ric%29", "s": "IMSLP"},
+      {"no": 83, "lv": 4, "kr": "사랑의 꿈 3번 A-flat장조 S. 541", "en": "Liebestraum No. 3 in A-flat Major, S. 541", "ck": "프란츠 리스트", "dy": "1886", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Liebestr%C3%A4ume%2C_S.541_%28Liszt%2C_Franz%29", "s": "IMSLP"},
+      {"no": 84, "lv": 4, "kr": "라 캄파넬라 S. 141 No. 3", "en": "La Campanella, S. 141 No. 3", "ck": "프란츠 리스트", "dy": "1886", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Grandes_%C3%A9tudes_de_Paganini%2C_S.141_%28Liszt%2C_Franz%29", "s": "IMSLP"},
+      {"no": 85, "lv": 4, "kr": "한숨 (Un Sospiro) S. 144 No. 3", "en": "Un Sospiro, S. 144 No. 3", "ck": "프란츠 리스트", "dy": "1886", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Trois_%C3%89tudes_de_Concert%2C_S.144_%28Liszt%2C_Franz%29", "s": "IMSLP"},
+      {"no": 86, "lv": 4, "kr": "헝가리 광시곡 2번 S. 244", "en": "Hungarian Rhapsody No. 2 in C-sharp Minor, S. 244", "ck": "프란츠 리스트", "dy": "1886", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Hungarian_Rhapsody_No.2%2C_S.244/2_%28Liszt%2C_Franz%29", "s": "IMSLP"},
+      {"no": 87, "lv": 4, "kr": "피아노 소나타 23번 F단조 Op. 57 '열정' (1악장)", "en": "Piano Sonata No. 23 in F Minor, Op. 57 'Appassionata' (1st mvt)", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Piano_Sonata_No.23%2C_Op.57_%28Beethoven%2C_Ludwig_van%29", "s": "IMSLP"},
+      {"no": 88, "lv": 4, "kr": "피아노 소나타 21번 C장조 Op. 53 '발트슈타인' (1악장)", "en": "Piano Sonata No. 21 in C Major, Op. 53 'Waldstein' (1st mvt)", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Piano_Sonata_No.21%2C_Op.53_%28Beethoven%2C_Ludwig_van%29", "s": "IMSLP"},
+      {"no": 89, "lv": 4, "kr": "프렐류드 C#단조 Op. 3 No. 2", "en": "Prelude in C-sharp Minor, Op. 3 No. 2", "ck": "세르게이 라흐마니노프", "dy": "1943", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Morceaux_de_fantaisie%2C_Op.3_%28Rachmaninoff%2C_Sergei%29", "s": "IMSLP"},
+      {"no": 90, "lv": 4, "kr": "프렐류드 G단조 Op. 23 No. 5", "en": "Prelude in G Minor, Op. 23 No. 5", "ck": "세르게이 라흐마니노프", "dy": "1943", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2001", "ml": "CC-BY-SA 4.0", "iu": "https://imslp.org/wiki/10_Preludes%2C_Op.23_%28Rachmaninoff%2C_Sergei%29", "s": "Mutopia CC-BY-SA 4.0"},
+      {"no": 91, "lv": 4, "kr": "악흥의 순간 E단조 Op. 16 No. 4", "en": "Moment Musical in E Minor, Op. 16 No. 4", "ck": "세르게이 라흐마니노프", "dy": "1943", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Moments_musicaux%2C_Op.16_%28Rachmaninoff%2C_Sergei%29", "s": "IMSLP"},
+      {"no": 92, "lv": 4, "kr": "물의 반영 (Images I, No. 1)", "en": "Reflets dans l'eau (Images I, No. 1)", "ck": "클로드 드뷔시", "dy": "1918", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Images%2C_1re_s%C3%A9rie%2C_CD_105_%28Debussy%2C_Claude%29", "s": "IMSLP"},
+      {"no": 93, "lv": 4, "kr": "기쁨의 섬", "en": "L'isle joyeuse", "ck": "클로드 드뷔시", "dy": "1918", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/L%27isle_joyeuse%2C_CD_109_%28Debussy%2C_Claude%29", "s": "IMSLP"},
+      {"no": 94, "lv": 4, "kr": "가라앉은 대성당 (Préludes I, No. 10)", "en": "La cathédrale engloutie (Préludes I, No. 10)", "ck": "클로드 드뷔시", "dy": "1918", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Preludes_%28Book_1%29_%28Debussy%2C_Claude%29", "s": "IMSLP"},
+      {"no": 95, "lv": 4, "kr": "물의 유희", "en": "Jeux d'eau", "ck": "모리스 라벨", "dy": "1937", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Jeux_d%27eau%2C_M.30_%28Ravel%2C_Maurice%29", "s": "IMSLP"},
+      {"no": 96, "lv": 4, "kr": "죽은 왕녀를 위한 파반느", "en": "Pavane pour une infante défunte", "ck": "모리스 라벨", "dy": "1937", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Pavane_pour_une_infante_d%C3%A9funte%2C_M.19_%28Ravel%2C_Maurice%29", "s": "IMSLP"},
+      {"no": 97, "lv": 4, "kr": "광대의 아침 노래 (Miroirs No. 4)", "en": "Alborada del gracioso (Miroirs, No. 4)", "ck": "모리스 라벨", "dy": "1937", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Miroirs%2C_M.43_%28Ravel%2C_Maurice%29", "s": "IMSLP"},
+      {"no": 98, "lv": 4, "kr": "토카타 Op. 11", "en": "Toccata, Op. 11", "ck": "세르게이 프로코피예프", "dy": "1953", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Toccata%2C_Op.11_%28Prokofiev%2C_Sergey%29", "s": "IMSLP"},
+      {"no": 99, "lv": 4, "kr": "에튀드 D#단조 Op. 8 No. 12", "en": "Étude in D-sharp Minor, Op. 8 No. 12", "ck": "알렉산드르 스크랴빈", "dy": "1915", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/12_Etudes%2C_Op.8_%28Scriabin%2C_Aleksandr%29", "s": "IMSLP"},
+      {"no": 100, "lv": 4, "kr": "아스투리아스 (전설)", "en": "Asturias (Leyenda), Suite española No. 1, Op. 47", "ck": "이사크 알베니스", "dy": "1909", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Suite_espa%C3%B1ola_No.1%2C_Op.47_%28Alb%C3%A9niz%2C_Isaac%29", "s": "IMSLP"}
+    ];
+    const PD_LV = {
+      1: { key: "intro", label: "🌱 입문", cls: "lv-intro" },
+      2: { key: "beginner", label: "📘 초급", cls: "lv-beginner" },
+      3: { key: "intermediate", label: "🔥 중급", cls: "lv-intermediate" },
+      4: { key: "advanced", label: "👑 고급", cls: "lv-advanced" }
+    };
+    let currentSource = "mine";
+    let pdLevel = "all";
+    let pdActiveNo = null;
+
+    function pdLicenseNote(p) {
+      if (p.mu) {
+        if (p.ml === "CC0") return "퍼블릭 도메인 원곡 · Mutopia CC0 조판이라 출처 표기 없이 자유롭게 쓸 수 있어요.";
+        return "퍼블릭 도메인 원곡 · Mutopia " + p.ml + " 조판이라 사용할 때 출처 표기를 함께 남겨요.";
+      }
+      if (p.s === "IMSLP") return "퍼블릭 도메인 원곡 · IMSLP 원전 페이지(1929년 이전 출판 스캔 참고용)로 연결돼요.";
+      if (p.s === "자체 악보 · IMSLP") return "퍼블릭 도메인 원곡 · AZC 자체 편곡 악보이며, 원곡은 IMSLP 페이지에서 볼 수 있어요.";
+      return "퍼블릭 도메인 원곡 · 전래 민요를 AZC가 새로 편곡한 자체 악보예요.";
+    }
+
+    function renderPdCounts() {
+      document.getElementById("pdCountAll").textContent = " (" + PD_SONGS.length + ")";
+      for (let lv = 1; lv <= 4; lv++) {
+        document.getElementById("pdCount" + lv).textContent = " (" + PD_SONGS.filter(p => p.lv === lv).length + ")";
+      }
+    }
+
+    function renderPdSongs() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = PD_SONGS.filter(p => {
+        if (pdLevel !== "all" && String(p.lv) !== String(pdLevel)) return false;
+        if (!q) return true;
+        return [p.kr, p.en, p.ck, p.s, PD_LV[p.lv].label, p.dy].join(" ").toLowerCase().includes(q);
+      });
+      const listEl = document.getElementById("pdList");
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="card-cap" style="padding: 18px 8px;">조건에 맞는 곡이 없어요.</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(p => {
+        const lv = PD_LV[p.lv];
+        const link = p.mu || p.iu || "";
+        return `
+        <div class="row-wrap">
+          <span class="pd-no">${p.no}</span>
+          <button class="row-main-btn pd-open" data-no="${p.no}" type="button">
+            <div class="row-title">${escapeHtml(p.kr)}</div>
+            <div class="row-meta">
+              <span class="lv-badge ${lv.cls}">${lv.label}</span>
+              <span>${escapeHtml(p.ck)}</span>
+              <span>· ${p.dy && p.dy !== "—" ? "사망 " + escapeHtml(p.dy) : "작곡가 미상"}</span>
+              <span>· ${escapeHtml(p.s)}</span>
+            </div>
+            <div class="pd-en">${escapeHtml(p.en)}</div>
+          </button>
+          <div class="row-actions">
+            ${link ? `<a class="open-pdf" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" aria-label="악보 링크 열기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg></a>` : ""}
+          </div>
+        </div>`;
+      }).join("");
+      listEl.querySelectorAll(".pd-open").forEach(btn => {
+        btn.addEventListener("click", () => openPd(Number(btn.dataset.no)));
+      });
+    }
+
+    function openPd(no) {
+      const p = PD_SONGS.find(x => x.no === no);
+      if (!p) return;
+      pdActiveNo = no;
+      const lv = PD_LV[p.lv];
+      document.getElementById("pdTitle").textContent = p.kr;
+      document.getElementById("pdSub").textContent = p.ck + (p.dy && p.dy !== "—" ? " · " + p.dy + "년 사망" : " · 작곡가 미상");
+      const badge = document.getElementById("pdLevelBadge");
+      badge.className = "lv-badge " + lv.cls;
+      badge.textContent = lv.label;
+      document.getElementById("pdEnTitle").textContent = p.en + " · No." + p.no;
+      document.getElementById("pdSourceLine").textContent = "출처: " + p.s;
+      document.getElementById("pdLicNote").textContent = pdLicenseNote(p);
+      const links = [];
+      if (p.mu) links.push(`<a class="btn-ghost" href="${escapeHtml(p.mu)}" target="_blank" rel="noopener noreferrer">Mutopia에서 악보 열기</a>`);
+      if (p.iu) links.push(`<a class="btn-ghost" href="${escapeHtml(p.iu)}" target="_blank" rel="noopener noreferrer">IMSLP 원곡 페이지 열기</a>`);
+      if (!links.length) links.push('<div class="card-cap" style="text-align:center;padding:6px 0;">자체 편곡 악보라 외부 링크는 없어요. 조판 파일은 azc.kr에서 준비 중이에요.</div>');
+      document.getElementById("pdLinks").innerHTML = links.join("");
+      document.getElementById("pdBackdrop").classList.add("open");
+    }
+
+    function applySource(src) {
+      currentSource = (src === "pd") ? "pd" : "mine";
+      try { sessionStorage.setItem("ps_source", currentSource); } catch {}
+      const isPd = currentSource === "pd";
+      document.getElementById("tabMine").classList.toggle("active", !isPd);
+      document.getElementById("tabPd").classList.toggle("active", isPd);
+      document.getElementById("tabMine").setAttribute("aria-selected", String(!isPd));
+      document.getElementById("tabPd").setAttribute("aria-selected", String(isPd));
+      document.querySelector(".hero-stats").style.display = isPd ? "none" : "";
+      document.getElementById("filterChips").style.display = isPd ? "none" : "";
+      document.getElementById("pdChips").style.display = isPd ? "" : "none";
+      document.getElementById("pdNote").style.display = isPd ? "" : "none";
+      document.getElementById("songList").style.display = isPd ? "none" : "";
+      document.getElementById("pdList").style.display = isPd ? "" : "none";
+      document.getElementById("searchInput").placeholder = isPd ? "곡명, 작곡가, 영문 제목 검색" : "곡명, 아티스트, 장르 검색";
+      renderCurrent();
+    }
+
+    function renderCurrent() {
+      if (currentSource === "pd") renderPdSongs(); else renderSongs();
+    }
+
+    function initPdSource() {
+      renderPdCounts();
+      let saved = "mine";
+      try { saved = sessionStorage.getItem("ps_source") || "mine"; } catch {}
+      applySource(saved);
+    }
+
+    document.querySelectorAll("#sourceSwitch .source-tab").forEach(tab => {
+      tab.addEventListener("click", () => applySource(tab.dataset.src));
+    });
+    document.querySelectorAll("#pdChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        pdLevel = chip.dataset.pdlv;
+        document.querySelectorAll("#pdChips .chip").forEach(c => c.classList.toggle("active", c === chip));
+        renderPdSongs();
+      });
+    });
+    document.getElementById("btnClosePd").addEventListener("click", () => document.getElementById("pdBackdrop").classList.remove("open"));
+    document.getElementById("btnClosePd2").addEventListener("click", () => document.getElementById("pdBackdrop").classList.remove("open"));
+    document.getElementById("pdBackdrop").addEventListener("click", e => {
+      if (e.target.id === "pdBackdrop") document.getElementById("pdBackdrop").classList.remove("open");
+    });
+
+    /* ===== Metronome (shared) ===== */
+    let tmCtx = null;
+    function getAudioCtx() {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try {
+        if (!tmCtx) tmCtx = new C();
+        if (tmCtx.state === "suspended" && tmCtx.resume) tmCtx.resume();
+        return tmCtx;
+      } catch { return null; }
+    }
+
+    let tmOn = false, tmBpm = 90, tmSig = "4/4", tmAccent = true, tmBeat = 0, tmTimer = null, tmTaps = [];
+    const TM_SIGS = { "2/4": 2, "3/4": 3, "4/4": 4, "6/8": 6 };
+
+    function tmBuildDots() {
+      const n = TM_SIGS[tmSig];
+      const dots = document.getElementById("tmDots");
+      dots.innerHTML = Array.from({ length: n }, (_, i) => `<span class="tm-dot${i === 0 ? " accent" : ""}" data-i="${i}"></span>`).join("");
+    }
+    function tmFlash(idx, accent) {
+      document.querySelectorAll("#tmDots .tm-dot").forEach((d, i) => {
+        d.classList.toggle("on", i === idx);
+      });
+    }
+    function tmClick(accent) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const t = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "square";
+        o.frequency.value = accent ? 1400 : 950;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(accent ? 0.16 : 0.085, t + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.07);
+      } catch {}
+    }
+    function tmStop() {
+      tmOn = false;
+      if (tmTimer) { clearTimeout(tmTimer); tmTimer = null; }
+      const btn = document.getElementById("tmToggle");
+      btn.textContent = "▶ 시작";
+      btn.classList.remove("active");
+      document.querySelectorAll("#tmDots .tm-dot").forEach(d => d.classList.remove("on"));
+    }
+    function tmStep() {
+      if (!tmOn) return;
+      const accent = tmAccent && tmBeat === 0;
+      tmClick(accent);
+      tmFlash(tmBeat, accent);
+      tmBeat = (tmBeat + 1) % TM_SIGS[tmSig];
+      tmTimer = setTimeout(tmStep, 60000 / tmBpm);
+    }
+    function tmSyncBpm() {
+      document.getElementById("tmBpmNum").textContent = String(tmBpm);
+      document.getElementById("tmBpmRange").value = String(tmBpm);
+    }
+    function tmSetBpm(v) {
+      tmBpm = Math.max(30, Math.min(240, Math.round(v)));
+      tmSyncBpm();
+      if (tmOn) { if (tmTimer) clearTimeout(tmTimer); tmBeat = 0; tmStep(); }
+    }
+
+    document.getElementById("tmBpmRange").addEventListener("input", e => tmSetBpm(Number(e.target.value)));
+    document.getElementById("tmMinus5").addEventListener("click", () => tmSetBpm(tmBpm - 5));
+    document.getElementById("tmMinus1").addEventListener("click", () => tmSetBpm(tmBpm - 1));
+    document.getElementById("tmPlus1").addEventListener("click", () => tmSetBpm(tmBpm + 1));
+    document.getElementById("tmPlus5").addEventListener("click", () => tmSetBpm(tmBpm + 5));
+    document.getElementById("tmToggle").addEventListener("click", () => {
+      if (tmOn) { tmStop(); return; }
+      getAudioCtx();
+      tmOn = true;
+      tmBeat = 0;
+      const btn = document.getElementById("tmToggle");
+      btn.textContent = "■ 정지";
+      btn.classList.add("active");
+      tmStep();
+    });
+    document.getElementById("tmTap").addEventListener("click", () => {
+      const now = performance.now();
+      tmTaps = tmTaps.filter(t => now - t < 2500);
+      tmTaps.push(now);
+      if (tmTaps.length >= 2) {
+        const gaps = [];
+        for (let i = 1; i < tmTaps.length; i++) gaps.push(tmTaps[i] - tmTaps[i - 1]);
+        const avg = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+        if (avg > 0) tmSetBpm(60000 / avg);
+      }
+    });
+    document.getElementById("tmAccentBtn").addEventListener("click", e => {
+      tmAccent = !tmAccent;
+      e.currentTarget.classList.toggle("active", tmAccent);
+      e.currentTarget.textContent = tmAccent ? "첫 박 강세 켜짐" : "첫 박 강세 꺼짐";
+    });
+    document.querySelectorAll("#tmSigRow .tm-sig").forEach(b => {
+      b.addEventListener("click", () => {
+        tmSig = b.dataset.sig;
+        document.querySelectorAll("#tmSigRow .tm-sig").forEach(x => x.classList.toggle("active", x === b));
+        tmBeat = 0;
+        tmBuildDots();
+      });
+    });
+
+    function closeTmSheet() {
+      tmStop();
+      if (typeof tnStopTone === "function") tnStopTone(true);
+      document.getElementById("tmBackdrop").classList.remove("open");
+    }
+    document.getElementById("btnOpenTm").addEventListener("click", () => {
+      tmBuildDots();
+      document.getElementById("tmBackdrop").classList.add("open");
+    });
+    document.getElementById("btnCloseTm").addEventListener("click", closeTmSheet);
+    document.getElementById("tmBackdrop").addEventListener("click", e => {
+      if (e.target.id === "tmBackdrop") closeTmSheet();
+    });
+    tmSyncBpm();
+    tmBuildDots();
+    
+    /* ===== Tuner: A-key reference tones (Pro) ===== */
+    const TN_BASE = { A2: 110, A3: 220, A4: 440, A5: 880, C4: 261.6256 };
+    let tnRef = 440, tnAutoSec = 0, tnOsc = null, tnGain = null, tnCur = null, tnTimer = null;
+    function tnFreq(note) { return TN_BASE[note] * (tnRef / 440); }
+    function tnStatus(msg) { document.getElementById("tnStatus").textContent = msg; }
+    function tnStopTone(silent) {
+      if (tnTimer) { clearTimeout(tnTimer); tnTimer = null; }
+      const o = tnOsc, g = tnGain, ctx = tmCtx;
+      tnOsc = null; tnGain = null; tnCur = null;
+      if (g && ctx) {
+        try {
+          const t = ctx.currentTime;
+          g.gain.cancelScheduledValues(t);
+          g.gain.setTargetAtTime(0.0001, t, 0.04);
+        } catch {}
+      }
+      if (o) {
+        try { o.stop((ctx ? ctx.currentTime : 0) + 0.22); } catch {}
+      }
+      document.querySelectorAll("#tnNotes .tm-note").forEach(b => b.classList.remove("active"));
+      if (!silent) tnStatus("정지했어요. 기준음을 누르면 다시 울려요.");
+    }
+    function tnRefresh() {
+      document.getElementById("tnRefNum").textContent = String(tnRef);
+      document.querySelectorAll("#tnRefRow .tm-sig").forEach(b => b.classList.toggle("active", Number(b.dataset.ref) === tnRef));
+      document.querySelectorAll("#tnNotes .tm-freq").forEach(el => {
+        el.textContent = tnFreq(el.dataset.f).toFixed(1) + "Hz";
+      });
+      if (tnCur) tnPlay(tnCur);
+    }
+    function tnPlay(note) {
+      if (tnOsc) tnStopTone(true);
+      const ctx = getAudioCtx();
+      if (!ctx) {
+        tnStatus(note + " = " + tnFreq(note).toFixed(1) + " Hz (이 기기에서는 소리 출력을 지원하지 않아요)");
+        return;
+      }
+      const freq = tnFreq(note);
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle";
+      o.frequency.value = freq;
+      const t = ctx.currentTime;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.24, t + 0.08);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t);
+      tnOsc = o; tnGain = g; tnCur = note;
+      document.querySelectorAll("#tnNotes .tm-note").forEach(b => b.classList.toggle("active", b.dataset.note === note));
+      tnStatus(note + " = " + freq.toFixed(1) + " Hz 재생 중" + (tnAutoSec ? " · " + tnAutoSec + "초 후 정지" : ""));
+      if (tnAutoSec) {
+        tnTimer = setTimeout(() => { tnStopTone(false); }, tnAutoSec * 1000);
+      }
+    }
+    document.querySelectorAll("#tnRefRow .tm-sig").forEach(b => {
+      b.addEventListener("click", () => {
+        tnRef = Math.max(400, Math.min(460, Number(b.dataset.ref)));
+        tnRefresh();
+      });
+    });
+    document.getElementById("tnDown").addEventListener("click", () => {
+      tnRef = Math.max(400, tnRef - 1);
+      tnRefresh();
+    });
+    document.getElementById("tnUp").addEventListener("click", () => {
+      tnRef = Math.min(460, tnRef + 1);
+      tnRefresh();
+    });
+    document.querySelectorAll("#tnNotes .tm-note").forEach(b => {
+      b.addEventListener("click", () => {
+        const note = b.dataset.note;
+        if (tnCur === note) { tnStopTone(false); return; }
+        tnPlay(note);
+      });
+    });
+    document.getElementById("tnStop").addEventListener("click", () => tnStopTone(false));
+    document.getElementById("tnAutoBtn").addEventListener("click", e => {
+      tnAutoSec = tnAutoSec ? 0 : 30;
+      e.currentTarget.textContent = "자동 정지: " + (tnAutoSec ? "30초" : "계속");
+      e.currentTarget.classList.toggle("active", tnAutoSec > 0);
+      if (tnCur) tnPlay(tnCur);
+    });
+    tnRefresh();
+
+
     applyLang(currentLang);
-    renderSongs();
+    initPdSource();
   </script>
   <script>
     if ('serviceWorker' in navigator) {
