@@ -3223,10 +3223,9 @@
         btn.textContent = `${pf} (${pCounts[pf] || 0})`;
         btn.classList.toggle("active", currentProfileFilter === pf);
       });
-      if (typeof setTabLabel === "function") {
-        const langNow = (typeof currentLang === "string" && I18N[currentLang]) ? currentLang : "ko";
-        setTabLabel("holdings", `${I18N[langNow].tabHoldings} (${holdingCount})`);
-      }
+      const langNow = (typeof getLang === "function") ? getLang() : "ko";
+      const tabHoldingsLabel = (I18N[langNow] && I18N[langNow].tabHoldings) ? I18N[langNow].tabHoldings : I18N.ko.tabHoldings;
+      setTabLabel("holdings", `${tabHoldingsLabel} (${holdingCount})`);
       document.getElementById("statAvgLabel").textContent = `${allStocks.length}종목 평균`;
       const scored = allStocks.filter(s => Number(s.score) > 0);
       const avg = scored.length ? (scored.reduce((acc, s) => acc + Number(s.score), 0) / scored.length).toFixed(1) : "0.0";
@@ -4346,6 +4345,15 @@
       return (l === "en" || l === "ja") ? l : "ko";
     }
 
+    function setTabLabel(tab, label) {
+      const el = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+      if (!el) return;
+      const svg = el.querySelector("svg");
+      el.textContent = "";
+      if (svg) el.appendChild(svg);
+      el.appendChild(document.createTextNode(" " + label));
+    }
+
     function applyLang() {
       const lang = getLang();
       const d = I18N[lang];
@@ -4357,14 +4365,6 @@
       const ss = document.querySelector("#statBoxStrong .stat-label");
       if (ss) ss.textContent = d.statStrong;
 
-      const setTabLabel = (tab, label) => {
-        const el = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
-        if (!el) return;
-        const svg = el.querySelector("svg");
-        el.textContent = "";
-        if (svg) el.appendChild(svg);
-        el.appendChild(document.createTextNode(" " + label));
-      };
       const hCount = loadActiveStocks().filter(s => s.holding === true).length;
       setTabLabel("holdings", `${d.tabHoldings} (${hCount})`);
       setTabLabel("risk", d.tabRisk);
