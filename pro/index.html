@@ -2249,6 +2249,7 @@
     .pickle-helper-invite-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px; border-radius: 12px; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center; }
     .pickle-helper-invite-btn:active { transform: scale(0.98); }
     .pickle-helper-invite-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+    .pickle-helper-invite-tip { font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--text); }
     /* Hide floating account / install pills while a sheet or modal is open */
     body:has(.backdrop.open) #azcxLogoutPill,
     body:has(.backdrop.open) #azcxInstallPill,
@@ -3193,6 +3194,7 @@
       </div>
       <div class="pickle-helper-body" id="pickleHelperBody"></div>
     <div class="pickle-helper-invite" id="pickleHelperInvite">
+      <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">좀 더 세부적인 설명은 피클에게 물어보세요. 자세히 설명해 줍니다.</div>
       <div class="pickle-helper-invite-title" id="pickleHelperInviteTitle">아직 피클을 안 쓰시나요?</div>
       <a class="pickle-helper-invite-btn" id="pickleHelperInviteBtn" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer">🎁 피클 무료 시작하기 (전체 초기화 티켓)</a>
       <div class="pickle-helper-invite-note" id="pickleHelperInviteNote">초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!</div>
@@ -5181,6 +5183,7 @@
         btnCsv: "CSV 업로드 열기",
         btnSync: "☁️ 동기화",
         btnGuide: "전체 가이드",
+        inviteTip: "좀 더 세부적인 설명은 피클에게 물어보세요. 자세히 설명해 줍니다.",
         inviteTitle: "아직 피클을 안 쓰시나요?",
         inviteBtn: "🎁 피클 무료 시작하기 (전체 초기화 티켓)",
         inviteNote: "초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
@@ -5221,6 +5224,7 @@
         btnCsv: "Open CSV upload",
         btnSync: "☁️ Sync",
         btnGuide: "Full guide",
+        inviteTip: "Ask Pickle for more detailed explanations — it will walk you through everything.",
         inviteTitle: "New to Pickle?",
         inviteBtn: "🎁 Start Pickle Free (Reset Ticket)",
         inviteNote: "If you sign up through the invite link, both of you get a full reset ticket. Already using Pickle? Just close this and enjoy!"
@@ -5261,6 +5265,7 @@
         btnCsv: "CSV アップロードを開く",
         btnSync: "☁️ 同期",
         btnGuide: "全体ガイド",
+        inviteTip: "もっと詳しい説明はPickleに聞いてみてください。ていねいに説明してくれます。",
         inviteTitle: "Pickleをまだお使いでない方へ",
         inviteBtn: "🎁 Pickleを無料で始める（リセット券）",
         inviteNote: "招待リンクから登録を完了すると、お二人ともリセット券がもらえます。すでにPickleをお使いの方は閉じてそのままご利用ください。"
@@ -5310,6 +5315,7 @@
       if (bSync) { bSync.style.display = isWeb ? "" : "none"; bSync.textContent = d.btnSync; }
       const bGuide = el("btnPickleHelperGuide");
       if (bGuide) bGuide.textContent = d.btnGuide;
+      const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = d.inviteTip;
       const invT = el("pickleHelperInviteTitle"); if (invT) invT.textContent = d.inviteTitle;
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
       const invN = el("pickleHelperInviteNote"); if (invN) invN.textContent = d.inviteNote;
