@@ -1,5 +1,5 @@
-/* AZC X PRO v3.1.3 service worker — network-first with cache fallback (offline shell). */
-const CACHE_NAME = "azc-x-pro-v3.1.3-live";
+/* AZC X PRO v3.1.4 service worker — network-first with cache fallback (offline shell). */
+const CACHE_NAME = "azc-x-pro-v3.1.4-live";
 const PRECACHE = [
   "./",
   "./index.html",

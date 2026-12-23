@@ -2289,7 +2289,6 @@
     .pickle-helper-actions .btn-primary { flex: 1 1 100%; min-height: 44px; font-size: 13.5px; }
     .pickle-helper-actions .btn-ghost { flex: 1 1 0; min-width: 110px; min-height: 44px; justify-content: center; font-size: 13px; }
     .pickle-helper-invite { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid #E0B34C; background: var(--fill); border-radius: 14px; padding: 11px 12px; }
-    .pickle-helper-invite-title { font-size: 13px; font-weight: 800; color: var(--text); }
     .pickle-helper-invite-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px; border-radius: 12px; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center; }
     .pickle-helper-invite-btn:active { transform: scale(0.98); }
     .pickle-helper-invite-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
@@ -2385,7 +2384,7 @@
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.1.3</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.1.4</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3128,7 +3127,7 @@
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.1.3 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.1.4 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -3277,7 +3276,6 @@
       <div class="pickle-helper-body" id="pickleHelperBody"></div>
     <div class="pickle-helper-invite" id="pickleHelperInvite">
       <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">좀 더 세부적인 설명은 피클에게 물어보세요. 자세히 설명해 줍니다.</div>
-      <div class="pickle-helper-invite-title" id="pickleHelperInviteTitle">아직 피클을 안 쓰시나요?</div>
       <a class="pickle-helper-invite-btn" id="pickleHelperInviteBtn" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer">🎁 피클 무료 시작하기 (전체 초기화 티켓)</a>
       <div class="pickle-helper-invite-note" id="pickleHelperInviteNote">초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!</div>
     </div>
@@ -3331,7 +3329,7 @@
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.1.3) ===
+    // === AZC X Live API (Google Apps Script, v3.1.4) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -3486,7 +3484,7 @@
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.1.3 · ${cat.count || cat.stocks.length}종목` : "v3.1.3 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.1.4 · ${cat.count || cat.stocks.length}종목` : "v3.1.4 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -5069,7 +5067,7 @@
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.1.3 Live API",
+        refreshSub: "v3.1.4 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -5128,7 +5126,7 @@
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.1.3 Live API",
+        refreshSub: "v3.1.4 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -5187,7 +5185,7 @@
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.1.3 Live API",
+        refreshSub: "v3.1.4 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -5278,7 +5276,6 @@
         inviteTipUpload: "어려우시죠? 피클을 활용하시면 쉽게 CSV 등의 복잡한 업무도 해결할 수 있어요.",
         inviteTipSecurity: "아이고, 머리야. 어려운 보안 용어. 피클에게 물어보시면 친절하게 설명해 줍니다.",
         inviteTipMore: "다른 기능들도 궁금하시면 피클을 사용해 보세요! 친절하게 안내해 줍니다.",
-        inviteTitle: "아직 피클을 안 쓰시나요?",
         inviteBtn: "🎁 피클 무료 시작하기 (전체 초기화 티켓)",
         inviteNote: "초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
       },
@@ -5331,7 +5328,6 @@
         inviteTipUpload: "Feeling tricky? With Pickle, you can easily handle CSV uploads and other complex tasks.",
         inviteTipSecurity: "Confusing security terms? Ask Pickle and it will explain them kindly and clearly.",
         inviteTipMore: "Curious about other features? Try Pickle — it will gladly guide you through everything.",
-        inviteTitle: "New to Pickle?",
         inviteBtn: "🎁 Start Pickle Free (Reset Ticket)",
         inviteNote: "If you sign up through the invite link, both of you get a full reset ticket. Already using Pickle? Just close this and enjoy!"
       },
@@ -5384,7 +5380,6 @@
         inviteTipUpload: "難しく感じますか？Pickleを使えば、CSVなどの複雑な作業もかんたんに解決できます。",
         inviteTipSecurity: "むずかしいセキュリティ用語も、Pickleに聞けばやさしく説明してくれます。",
         inviteTipMore: "ほかの機能も気になる方はPickleを使ってみてください。ていねいに案内してくれます。",
-        inviteTitle: "Pickleをまだお使いでない方へ",
         inviteBtn: "🎁 Pickleを無料で始める（リセット券）",
         inviteNote: "招待リンクから登録を完了すると、お二人ともリセット券がもらえます。すでにPickleをお使いの方は閉じてそのままご利用ください。"
       }
@@ -5438,7 +5433,6 @@
       const bGuide = el("btnPickleHelperGuide");
       if (bGuide) bGuide.textContent = d.btnGuide;
       const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = (pickleHelperTab === "upload" ? d.inviteTipUpload : (pickleHelperTab === "security" ? d.inviteTipSecurity : (pickleHelperTab === "more" ? d.inviteTipMore : d.inviteTip)));
-      const invT = el("pickleHelperInviteTitle"); if (invT) invT.textContent = d.inviteTitle;
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
       const invN = el("pickleHelperInviteNote"); if (invN) invN.textContent = d.inviteNote;
     }
@@ -5895,7 +5889,7 @@
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.1.3`,
+        `App: AZC X PRO v3.1.4`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -6062,7 +6056,7 @@
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.3), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.4), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
