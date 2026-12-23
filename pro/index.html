@@ -2793,6 +2793,7 @@
     }
 
     function refreshVisiblePanelsAfterLiveUpdate() {
+      try { autoFillAnalyticsFromHoldings({ forceDividend: false, updateTrendPoint: false }); } catch (e) {}
       try { renderStocks(); } catch (e) {}
       try {
         const active = document.querySelector(".panel.active");
@@ -4760,7 +4761,14 @@
             <div class="guide-step"><span class="guide-num">2</span><div><strong>새 종목 분석 요청</strong>: 목록에 없는 종목을 추가하면 자동으로 분석 요청이 접수되어 다음 화요일 정기 업데이트에 반영됩니다.</div></div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">3. 문의 (피드백 · 제휴 · 정보 복사)</div>
+            <div class="guide-card-title">4. 데이터 관리 및 기기 이전</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>저장 위치와 보안</strong>: 보유 종목·수량·평단가·평가금액·CSV 내용·메모는 서버·구글 시트·GitHub 어디에도 전송되지 않고 <strong>사용 중인 브라우저의 저장소(localStorage)</strong>에만 저장됩니다. 다른 회원이나 운영자도 내 자산 내역을 볼 수 없습니다.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>서버로 오가는 정보</strong>: 로그인 확인(이메일 + 개인 코드), 시세·점수 조회용 <strong>티커명만</strong>(수량·금액 없음), 미등록 종목 추가 시 요청 티커명뿐입니다.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>기기 이전 방법</strong>: 기기·브라우저 간 자동 동기화는 되지 않습니다. 새 기기에서 <code>https://www.azc.kr/pro/</code> 로그인 후 <strong>+ 메뉴 → 보유 자산 일괄 등록 (표 · CSV)</strong>로 같은 CSV/표를 다시 올리면 <strong>자산·배당(공시/전년)·비중·추이</strong>가 바로 복원됩니다.</div></div>
+            <div class="guide-tip"><strong>주의</strong> 공용 PC·같은 브라우저 프로필에서는 보일 수 있으며, 브라우저의 사이트 데이터·캐시를 삭제하면 등록한 자산이 초기화됩니다. 등록한 CSV 원본을 구글 드라이브나 본인 메모장에 보관해 두면 기기 변경·초기화 시 10초 만에 복구할 수 있습니다.</div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">5. 문의 (피드백 · 제휴 · 정보 복사)</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">피드백 보내기</span><span class="guide-kv-v">구글 폼으로 기능 제안·오류 제보</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">제휴 문의</span><span class="guide-kv-v">구글 폼으로 협업·제휴 문의 접수</span></div>
@@ -4852,6 +4860,13 @@
               <div class="guide-kv-row"><span class="guide-kv-k">Support</span><span class="guide-kv-v">Feedback Form · Partnership Form · Copy App Info</span></div>
             </div>
           </div>
+          <div class="guide-card">
+            <div class="guide-card-title">Data Storage & Moving Devices</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>Stored only in this browser</strong>: holdings, quantities, average cost, valuation, CSV contents and notes never go to the server, Google Sheets or GitHub — they stay in this browser's <code>localStorage</code>. Other members and the operator cannot see your portfolio.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>What the server sees</strong>: login verification (email + personal code), ticker names only for quotes and scores (no quantities or amounts), and the requested ticker when adding an unlisted stock.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>Moving devices</strong>: there is no automatic sync between devices or browsers. On the new device, sign in at <code>https://www.azc.kr/pro/</code> and upload the same CSV/table again via <strong>+ → Bulk Import Holdings (Table · CSV)</strong> to restore assets, dividends (filed/prior year), weights and trend.</div></div>
+            <div class="guide-tip"><strong>Note</strong> A shared PC or browser profile may show your data. Clearing site data or cache resets your holdings. Keep the original CSV in Drive or a note to restore in 10 seconds.</div>
+          </div>
         `
       },
       ja: {
@@ -4929,6 +4944,13 @@
               <div class="guide-kv-row"><span class="guide-kv-k">通貨設定</span><span class="guide-kv-v">KRW / USD</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">お問い合わせ</span><span class="guide-kv-v">フィードバック・提携フォーム・情報コピー</span></div>
             </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">データ管理と端末の移行</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>保存場所と保護</strong>: 保有銘柄・数量・平均単価・評価額・CSV内容・メモはサーバー・Googleシート・GitHubへ送信されず、<strong>お使いのブラウザの保存領域(localStorage)</strong>にのみ保存されます。他の会員や運営者もあなたの資産内容は見られません。</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>サーバーとの通信</strong>: ログイン確認(メール + 個人コード)、相場・スコア取得用の<strong>ティッカー名のみ</strong>(数量・金額なし)、未登録銘柄追加時のリクエスト銘柄名だけです。</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>端末の移行</strong>: 端末・ブラウザ間の自動同期はありません。新しい端末で <code>https://www.azc.kr/pro/</code> にログインし、<strong>+ メニュー → 保有資産一括登録（表・CSV）</strong>から同じCSV/表を再度アップロードすると、<strong>資産・配当(公表/前年)・比重・推移</strong>がすぐ復元されます。</div></div>
+            <div class="guide-tip"><strong>ご注意</strong> 共有PCや同じブラウザプロフィールでは見える場合があり、サイトデータ・キャッシュを削除すると登録資産は初期化されます。CSV原本をGoogleドライブ等に保管しておくと安心です。</div>
           </div>
         `
       }
@@ -5252,6 +5274,261 @@
       if (!usdMode) return fmtKrw(krw);
       const r = rate || 1400;
       return "$" + (Number(krw || 0) / r).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // === Public Dividend Payout Calendar (공개 메타데이터만: 지급월·예정일·출처·주기. 개인 수량·금액·평단 없음) ===
+    // months: { "<지급월>": ["<예정일>", "공시" | "전년"] }
+    const DIVIDEND_PAYOUT_CALENDAR = {
+      "498400": { name: "KODEX 200타겟위클리커버드콜", tag: "월배당", months: {
+        "1": ["01/19", "전년"], "2": ["02/19", "전년"], "3": ["03/17", "전년"], "4": ["04/17", "전년"],
+        "5": ["05/19", "전년"], "6": ["06/17", "전년"], "7": ["07/20", "공시"], "8": ["08/19", "공시"],
+        "9": ["09/17", "공시"], "10": ["10/19", "공시"], "11": ["11/17", "공시"], "12": ["12/17", "공시"]
+      } },
+      "379810": { name: "KODEX 미국나스닥100", tag: "분기배당", months: {
+        "1": ["02/03", "공시"], "4": ["05/06", "공시"], "7": ["08/04", "공시"], "10": ["11/03", "공시"]
+      } },
+      "161510": { name: "PLUS 고배당주", tag: "월배당", months: {
+        "1": ["01/05", "공시"], "2": ["02/03", "공시"], "3": ["03/04", "공시"], "4": ["04/02", "공시"],
+        "5": ["05/06", "공시"], "6": ["06/02", "공시"], "7": ["07/02", "공시"], "8": ["08/04", "공시"],
+        "9": ["09/02", "공시"], "10": ["10/02", "공시"], "11": ["11/03", "공시"], "12": ["12/02", "공시"]
+      } },
+      "ARCC": { name: "Ares Capital (ARCC)", tag: "분기배당", months: {
+        "3": ["03/31", "전년"], "6": ["06/30", "공시"], "9": ["09/30", "공시"], "12": ["12/29", "공시"]
+      } },
+      "SCHD": { name: "SCHD", tag: "분기배당", months: {
+        "3": ["03/30", "전년"], "6": ["06/29", "전년"], "9": ["09/28", "공시"], "12": ["12/14", "공시"]
+      } },
+      "000660": { name: "SK하이닉스", tag: "분기배당", months: {
+        "3": ["04/24", "공시"], "6": ["06/30", "공시"], "9": ["09/30", "공시"], "12": ["12/29", "공시"]
+      } },
+      "GOOGL": { name: "알파벳 Class A", tag: "분기배당", months: {
+        "3": ["03/16", "전년"], "6": ["06/15", "공시"], "9": ["09/14", "공시"], "12": ["12/14", "공시"]
+      } },
+      "NVDA": { name: "엔비디아", tag: "분기배당", months: {
+        "3": ["04/02", "전년"], "6": ["07/02", "전년"], "9": ["10/01", "공시"], "12": ["12/23", "공시"]
+      } },
+      "316140": { name: "우리금융지주", tag: "분기배당", months: {
+        "3": ["05/29", "공시"], "6": ["08/31", "공시"], "9": ["11/30", "공시"], "12": ["말경", "전년"]
+      } },
+      "086790": { name: "하나금융지주", tag: "분기배당", months: {
+        "3": ["05월경", "전년"], "6": ["08월경", "전년"], "9": ["11/20", "공시"], "12": ["말경", "전년"]
+      } },
+      "005830": { name: "DB손해보험", tag: "연배당", months: {
+        "4": ["04월중", "전년"]
+      } },
+      "003540": { name: "대신증권", tag: "연배당", months: {
+        "4": ["04월중", "전년"]
+      } },
+      "016360": { name: "삼성증권", tag: "연배당", months: {
+        "4": ["04/10", "공시"]
+      } }
+    };
+
+    function _normDivName(v) {
+      return String(v || "").toLowerCase().replace(/[\s()·\-_,.]+/g, "");
+    }
+
+    function findDividendPayoutCalendar(holdingKey, holding, stock) {
+      const tkCands = [holding && holding.ticker, stock && stock.ticker, holdingKey]
+        .map(v => String(v || "").trim().toUpperCase()).filter(Boolean);
+      for (let i = 0; i < tkCands.length; i++) {
+        const tk = tkCands[i];
+        if (DIVIDEND_PAYOUT_CALENDAR[tk]) return DIVIDEND_PAYOUT_CALENDAR[tk];
+        if (/^\d{1,5}$/.test(tk)) {
+          const pad = tk.padStart(6, "0");
+          if (DIVIDEND_PAYOUT_CALENDAR[pad]) return DIVIDEND_PAYOUT_CALENDAR[pad];
+        }
+      }
+      const names = [holding && holding.name, stock && stock.name].map(_normDivName).filter(Boolean);
+      if (names.length) {
+        const keys = Object.keys(DIVIDEND_PAYOUT_CALENDAR);
+        for (let i = 0; i < keys.length; i++) {
+          const cn = _normDivName(DIVIDEND_PAYOUT_CALENDAR[keys[i]].name);
+          for (let j = 0; j < names.length; j++) {
+            const nm = names[j];
+            if (cn && nm && (nm === cn || nm.indexOf(cn) >= 0 || cn.indexOf(nm) >= 0)) return DIVIDEND_PAYOUT_CALENDAR[keys[i]];
+          }
+        }
+      }
+      return null;
+    }
+
+    // 보유종목(dash_holding_* + 매칭 dash_stock_*)에서 배당·추이를 자동 계산해 저장.
+    // forceDividend:true / updateTrendPoint:true 는 CSV 일괄 등록 직후 강제 재계산, 기본은 비어 있을 때만 채움.
+    function autoFillAnalyticsFromHoldings(opts) {
+      const options = opts || {};
+      const forceDividend = options.forceDividend === true;
+      const updateTrendPoint = options.updateTrendPoint === true;
+
+      const entries = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || key.indexOf("dash_holding_") !== 0) continue;
+        try {
+          const h = JSON.parse(localStorage.getItem(key) || "null");
+          if (h && typeof h === "object") entries.push({ holdingKey: key.slice("dash_holding_".length), holding: h });
+        } catch (_) {}
+      }
+      if (!entries.length) return false;
+
+      let analytics = null;
+      try { analytics = JSON.parse(localStorage.getItem(AN_KEY) || "null"); } catch (_) { analytics = null; }
+      if (!analytics || typeof analytics !== "object") analytics = { fxRate: 1400, assets: {}, dividend: {}, trend: {}, weight: {} };
+
+      const toNum = (v) => {
+        if (typeof v === "string") v = v.replace(/[^0-9.\-]/g, "");
+        const n = Number(v);
+        return Number.isFinite(n) ? n : NaN;
+      };
+
+      let totalAsset = 0, totalCost = 0;
+      const rows = entries.map(entry => {
+        const h = entry.holding;
+        const tk = String(h.ticker || entry.holdingKey || "").trim();
+        let stock = null;
+        const stockKeys = ["dash_stock_" + entry.holdingKey, "dash_stock_" + tk, "dash_stock_" + tk.toUpperCase()];
+        for (let i = 0; i < stockKeys.length && !stock; i++) {
+          try {
+            const raw = localStorage.getItem(stockKeys[i]);
+            if (raw) stock = JSON.parse(raw);
+          } catch (_) {}
+        }
+        let value = toNum(h.value);
+        if (!Number.isFinite(value)) value = toNum(h.valKrw);
+        if (!Number.isFinite(value)) value = 0;
+        let cost = toNum(h.cost);
+        if (!Number.isFinite(cost)) cost = toNum(h.costKrw);
+        if (!Number.isFinite(cost)) {
+          const qty = toNum(h.qty);
+          const avg = toNum(h.avgCost !== undefined ? h.avgCost : h.avg);
+          cost = (Number.isFinite(qty) && Number.isFinite(avg)) ? qty * avg : value;
+        }
+        totalAsset += value;
+        totalCost += cost;
+
+        let yieldNum = stock ? toNum(stock.yieldNum) : 0;
+        if (!Number.isFinite(yieldNum) || yieldNum <= 0) {
+          const ys = stock ? String(stock.yieldStr || "").replace(/[^0-9.]/g, "") : "";
+          yieldNum = ys ? parseFloat(ys) : 0;
+          if (!Number.isFinite(yieldNum)) yieldNum = 0;
+        }
+        return { entry, holding: h, stock, tk, value, cost, yieldNum };
+      });
+
+      let changed = false;
+
+      // 1) 배당: 공시/전년 지급일 캘린더 기준 월별 분배 (표에 없는 종목은 1~12월 균등·추정)
+      const curDiv = analytics.dividend && typeof analytics.dividend === "object" ? analytics.dividend : null;
+      const curDivTotal = curDiv ? Number(curDiv.totalYear || 0) : 0;
+      const needDividend = forceDividend || !curDiv || !(curDivTotal > 0);
+      if (needDividend) {
+        const itemsByMonth = {};
+        for (let m = 1; m <= 12; m++) itemsByMonth[String(m)] = [];
+        const monthly = new Array(12).fill(0);
+        let totalYear = 0;
+
+        rows.forEach(r => {
+          if (!(r.value > 0 && r.yieldNum > 0)) return;
+          const annual = Math.round(r.value * (r.yieldNum / 100));
+          if (!(annual > 0)) return;
+          totalYear += annual;
+          const yStr = (Math.round(r.yieldNum * 100) / 100) + "%";
+          const cal = findDividendPayoutCalendar(r.entry.holdingKey, r.holding, r.stock);
+          const calMonths = cal ? Object.keys(cal.months).map(Number).filter(n => n >= 1 && n <= 12).sort((a, b) => a - b) : [];
+          if (cal && calMonths.length) {
+            const n = calMonths.length;
+            const base = Math.floor(annual / n);
+            let allocated = 0;
+            calMonths.forEach((m, idx) => {
+              const amt = idx === n - 1 ? annual - allocated : base;
+              allocated += amt;
+              const meta = cal.months[String(m)] || ["-", "전년"];
+              itemsByMonth[String(m)].push({
+                day: "예정",
+                name: cal.name,
+                detail: "연 " + yStr + " (" + cal.tag + ")",
+                tag: cal.tag,
+                amount: amt,
+                payDate: meta[0],
+                dateSrc: meta[1]
+              });
+              monthly[m - 1] += amt;
+            });
+          } else {
+            const n = 12;
+            const base = Math.floor(annual / n);
+            let allocated = 0;
+            for (let m = 1; m <= 12; m++) {
+              const amt = m === 12 ? annual - allocated : base;
+              allocated += amt;
+              itemsByMonth[String(m)].push({
+                day: "예정",
+                name: r.holding.name || (r.stock && r.stock.name) || r.tk || "배당종목",
+                detail: "연 " + yStr + " (예상)",
+                tag: "예상",
+                amount: amt,
+                payDate: "-",
+                dateSrc: "추정"
+              });
+              monthly[m - 1] += amt;
+            }
+          }
+        });
+
+        Object.keys(itemsByMonth).forEach(k => itemsByMonth[k].sort((a, b) => b.amount - a.amount));
+        analytics.dividend = {
+          year: "2026년",
+          totalYear: totalYear,
+          yieldPct: totalCost > 0 ? Number(((totalYear / totalCost) * 100).toFixed(2)) : 0,
+          monthly: monthly,
+          itemsByMonth: itemsByMonth,
+          note: "보유종목 평가액 × AZCx_Master 연 배당수익률 기준 자동 계산 · 지급일은 공시(초록) / 전년·추정(회색)"
+        };
+        changed = true;
+      }
+
+      // 2) 추이: 보유종목 평가액·원금으로 오늘 포인트 추가 (같은 날짜면 갱신)
+      const curTrend = analytics.trend && typeof analytics.trend === "object" ? analytics.trend : null;
+      const hasCurrent = !!(curTrend && Number(curTrend.currentAsset || 0) > 0);
+      const curSeries = curTrend && curTrend.series && typeof curTrend.series === "object" ? curTrend.series : null;
+      const hasSeries = !!(curSeries && Object.keys(curSeries).some(k => Array.isArray(curSeries[k]) && curSeries[k].length > 0));
+      const needTrend = updateTrendPoint || !curTrend || !hasCurrent || !hasSeries;
+      if (needTrend) {
+        const kst = new Date(Date.now() + 9 * 3600 * 1000);
+        const y = kst.getUTCFullYear(), mo = kst.getUTCMonth() + 1, d = kst.getUTCDate();
+        const p2 = n => (n < 10 ? "0" + n : String(n));
+        const today = y + "-" + p2(mo) + "-" + p2(d);
+        const dayLabel = p2(mo) + "." + p2(d) + ".";
+        const monthLabel = String(y).slice(-2) + "." + p2(mo);
+        const yearLabel = String(y);
+        const series = curSeries ? Object.assign({}, curSeries) : {};
+        const putPoint = (key, label) => {
+          const arr = Array.isArray(series[key]) ? series[key].slice() : [];
+          let hit = -1;
+          for (let i = 0; i < arr.length; i++) {
+            if (arr[i] && (arr[i].label === label || arr[i].date === today)) { hit = i; break; }
+          }
+          const point = { label: label, asset: totalAsset, cost: totalCost, date: today };
+          if (hit >= 0) arr[hit] = Object.assign({}, arr[hit], point);
+          else arr.push(point);
+          series[key] = arr;
+        };
+        ["ytd", "mtd", "1m", "6m"].forEach(k => putPoint(k, dayLabel));
+        putPoint("1y", monthLabel);
+        putPoint("5y", yearLabel);
+        analytics.trend = Object.assign({}, curTrend || {}, {
+          currentAsset: totalAsset,
+          currentCost: totalCost,
+          series: series,
+          note: "보유종목 평가액·원금 기준 자동 기록 (" + today + " 기준)"
+        });
+        changed = true;
+      }
+
+      if (changed) {
+        try { localStorage.setItem(AN_KEY, JSON.stringify(analytics)); } catch (_) {}
+      }
+      return changed;
     }
 
     function renderAssetsPanel() {
@@ -6120,6 +6397,7 @@
         localStorage.setItem("dash_analytics_data", JSON.stringify(analytics));
 
         backdrop.classList.remove("open");
+        autoFillAnalyticsFromHoldings({ forceDividend: true, updateTrendPoint: true });
         renderStocks();
         renderAssetsPanel();
         renderDividendPanel();
@@ -6285,6 +6563,7 @@
       });
     }
 
+    autoFillAnalyticsFromHoldings({ forceDividend: false, updateTrendPoint: false });
     renderStocks();
     renderPlanPanel();
     renderAssetsPanel();
