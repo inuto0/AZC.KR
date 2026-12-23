@@ -3489,6 +3489,20 @@
       const first = s.match(/\b(PY|PS|PX|P3)\b/);
       return first ? first[1] : "";
     }
+    function pendingAnalysisLabel() {
+      const lang = typeof getLang === "function" ? getLang() : "ko";
+      if (lang === "en") return "Pending Analysis (Scheduled)";
+      if (lang === "ja") return "分析待ち（更新予定）";
+      return "분석 대기 (업데이트 예정)";
+    }
+    function isPendingProfile(profileStr) {
+      const p = String(profileStr || "").trim();
+      if (!p || p === "-" || p === "미분류") return true;
+      return !getPrimaryProfile(p);
+    }
+    function displayProfileLabel(profileStr) {
+      return isPendingProfile(profileStr) ? pendingAnalysisLabel() : profileStr;
+    }
     let activeTicker = null;
     let pendingDeleteTicker = null;
 
@@ -3689,14 +3703,14 @@
             </div>
             <div class="row-sub">${escapeHtml(s.price || "-")} → ${escapeHtml(s.fair || "-")} · 배당 ${escapeHtml(s.yieldStr || "-")}</div>
             <div class="tag-row">
-              <span class="tag-pill">${highlightProfiles(s.profile || "-")}</span>
+              <span class="tag-pill">${highlightProfiles(displayProfileLabel(s.profile))}</span>
               <span class="tag-pill">${escapeHtml(s.momentum || "-")}</span>
               <span class="tag-pill tag-verdict">${highlightDca(s.verdict || "-")}</span>
               ${isStale29(s) ? `<span class="tag-pill" style="background:var(--amber-bg);color:var(--amber);font-weight:700;">29일 경과 · 재산출 필요</span>` : ""}
             </div>
           </div>
           <div class="row-right">
-            <span class="score-pill ${scoreClass(s.grade || "B")}">${s.score ? s.score + "점" : "미산출"} ${escapeHtml(s.grade || "")}</span>
+            <span class="score-pill ${scoreClass(s.grade || "B")}">${s.score ? s.score + "점" : escapeHtml(pendingAnalysisLabel())} ${escapeHtml(s.grade || "")}</span>
             ${deltaText(s.delta, s)}
           </div>
         </button>
@@ -3741,7 +3755,7 @@
       const dTrigger = `<span class="delta-line ${dCls} delta-trigger" role="button" tabindex="0" data-delta-ticker="${escapeHtml(s.ticker || "")}" title="점수 변동(Δ) 설명 보기">${dTxt}</span>`;
       const dLabel = hasDelta ? `${dTrigger}, 20~30일 평균 대비 (${escapeHtml(s.prevDate || "-")})` : `${dTrigger} (20~30일 데이터 없음)`;
       const scoreEl = document.getElementById("sScore");
-      scoreEl.innerHTML = s.score ? `${escapeHtml(String(s.score))}점 ${escapeHtml(s.grade || "")} (${dLabel})` : "미산출";
+      scoreEl.innerHTML = s.score ? `${escapeHtml(String(s.score))}점 ${escapeHtml(s.grade || "")} (${dLabel})` : escapeHtml(pendingAnalysisLabel());
       scoreEl.querySelectorAll(".delta-trigger").forEach(el => {
         el.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -3751,7 +3765,7 @@
       document.getElementById("sPrice").textContent = `${s.price || "-"} / ${s.fair || "-"}`;
       document.getElementById("sYield").textContent = s.yieldStr || "-";
       const profileEl = document.getElementById("sProfile");
-      profileEl.innerHTML = highlightProfiles(s.profile || "-");
+      profileEl.innerHTML = highlightProfiles(displayProfileLabel(s.profile));
       profileEl.querySelectorAll(".pf-trigger").forEach(el => {
         el.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -5181,7 +5195,7 @@
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">추이</span><span class="guide-kv-v">올해·이달·1달·6달·1년·5년 기간별 평가액 vs 원금 선형 그래프 · CSV 등록/갱신 시 오늘 평가액·원금 포인트가 자동 생성되어 누적</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">종목별 · 유형별</span><span class="guide-kv-v">상위 9종목+기타 도넛 / ETF·해외주식·국내주식 비중</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">프로파일별</span><span class="guide-kv-v">대시보드 대표 프로파일(★) 기준 PS · P3 · PX · PY · 미분류 실시간 자동 집계</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">프로파일별</span><span class="guide-kv-v">대시보드 대표 프로파일(★) 기준 PS · P3 · PX · PY · 분석 대기 (업데이트 예정) 실시간 자동 집계</span></div>
             </div>
           </div>
           <div class="guide-card">
@@ -5787,7 +5801,7 @@
           const pc = Number(stock.prevCount || 0);
           const rows = [];
           rows.push(`<strong>${escapeHtml(stock.name || "-")} (${escapeHtml(stock.ticker || "-")})</strong>`);
-          rows.push(`최신 점수 ${stock.score ? escapeHtml(String(stock.score)) + "점" : "미산출"} ${escapeHtml(stock.grade || "")}`);
+          rows.push(`최신 점수 ${stock.score ? escapeHtml(String(stock.score)) + "점" : escapeHtml(pendingAnalysisLabel())} ${escapeHtml(stock.grade || "")}`);
           rows.push(`<span class="delta-line ${dCls}" style="font-weight:800;">${dTxt}</span>`);
           if (ps !== null) rows.push(`직전 비교 구간 평균 ${Number.isInteger(ps) ? ps : ps.toFixed(1)}점${pc > 0 ? ` (${pc}회 평균)` : ""}`);
           if (stock.prevDate) rows.push(`기준일 ${escapeHtml(stock.prevDate)}`);
@@ -5968,7 +5982,7 @@
       const ETF_BRANDS = ["KODEX", "TIGER", "SOL", "TIME", "ACE", "RISE", "PLUS", "HANARO", "ARIRANG", "KBSTAR", "KOSEF", "ETN", "ETF", "KOACT", "BNK", "마이티", "히어로즈", "에셋플러스", "TRUSTON"];
       const US_ETFS = { SCHD: 1, JEPI: 1, JEPQ: 1, QQQ: 1, SPY: 1, VOO: 1, VTI: 1, TLT: 1, SGOV: 1, BIL: 1, QYLD: 1, XYLD: 1 };
       const TYPE_COLORS = { "국내 ETF": "#2563EB", "미국 ETF": "#8B5CF6", "국내 주식": "#2DD4BF", "미국 주식": "#F472B6", "일본 주식": "#F59E0B", "현금·기타": "#6B7280" };
-      const PROF_META = { PS: ["PS (파킹·현금관리)", "#14B8A6"], P3: ["P3 (지수·코어 분산)", "#3B82F6"], PX: ["PX (배당·현금흐름)", "#F59E0B"], PY: ["PY (고성장·텐배거)", "#F472B6"], "미분류": ["미분류 (대시보드 미등록)", "#6B7280"] };
+      const PROF_META = { PS: ["PS (파킹·현금관리)", "#14B8A6"], P3: ["P3 (지수·코어 분산)", "#3B82F6"], PX: ["PX (배당·현금흐름)", "#F59E0B"], PY: ["PY (고성장·텐배거)", "#F472B6"], "미분류": [pendingAnalysisLabel(), "#6B7280"] };
       const normNmW = (s) => String(s || "").replace(/[\s()·\-_,.]+/g, "").toUpperCase();
       const stockByTk = {}, stockByNm = {};
       try {
@@ -6963,7 +6977,7 @@
           P3: ["P3 (지수·코어 분산)", "#3B82F6"],
           PX: ["PX (배당·현금흐름)", "#F59E0B"],
           PY: ["PY (고성장·텐배거)", "#F472B6"],
-          "미분류": ["미분류 (대시보드 미등록)", "#6B7280"]
+          "미분류": [pendingAnalysisLabel(), "#6B7280"]
         };
         items = ["PS", "P3", "PX", "PY", "미분류"]
           .filter(k => buckets[k] > 0)
@@ -7222,7 +7236,7 @@
               name: r.name, ticker: r.ticker, market: /^[A-Z.\-]+$/.test(r.ticker) ? "US" : "KR",
               score: 0, grade: "-", price: r.avgCost ? String(r.avgCost) : "-", fair: "-",
               yieldStr: "-", yieldNum: 0, profile: "미분류", date: today,
-              verdict: "신규 일괄 등록 (점수 산출 대기)", holding: true
+              verdict: "신규 일괄 등록 · " + pendingAnalysisLabel(), holding: true
             }));
           }
           idSet.add(r.ticker);
@@ -7250,12 +7264,12 @@
         if (!analytics) analytics = { fxRate: 1400, assets: {}, dividend: { year: "2026년", totalYear: 0, yieldPct: 0, monthly: Array(12).fill(0), itemsByMonth: {} }, trend: { currentAsset: 0, currentCost: 0, series: {} }, weight: {} };
         analytics.assets = Object.assign({}, analytics.assets || {}, {
           totalAsset, totalGain, totalGainPct, composition: comp, asOf: today,
-          note: `일괄 등록 ${parsedRows.length}종목 기준 (${today})`
+          note: `일괄 등록 ${parsedRows.length}종목 기준 (${today}) · 자산·비중·유형·배당·추이 즉시 반영, 미분석 종목은 ${pendingAnalysisLabel()}`
         });
         const wAutoApply = computeWeightAutoFromHoldings();
         const wNextApply = Object.assign({}, analytics.weight || {}, {
           stock: weightStock,
-          note: `일괄 등록 ${parsedRows.length}종목 평가액 기준 (${today})`
+          note: `일괄 등록 ${parsedRows.length}종목 평가액 기준 (${today}) · 자산·비중·유형·배당·추이 즉시 반영, 미분석 종목은 ${pendingAnalysisLabel()}`
         });
         if (wAutoApply) {
           wNextApply.type = wAutoApply.type || [];
@@ -7271,7 +7285,7 @@
         renderDividendPanel();
         renderTrendPanel();
         renderWeightPanel();
-        showToast(`${parsedRows.length}종목 일괄 등록 완료`);
+        showToast(`${parsedRows.length}종목 일괄 등록 완료 · 미분석 종목은 ${pendingAnalysisLabel()}`);
         if (typeof window.azcxShowSyncNudge === "function") window.azcxShowSyncNudge();
       });
     })();
