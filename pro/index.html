@@ -4826,20 +4826,22 @@
             <div class="guide-card-title">1. 상단 요약 카드 활용법</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">평균 점수</span><span class="guide-kv-v">누르면 전체 종목 보기로 이동</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">±5점 변동</span><span class="guide-kv-v">직전 대비 상승·하락 ±5점 종목 필터</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">±5점 변동</span><span class="guide-kv-v">전월비(Δ)가 ±5점 이상인 상승·하락 종목 필터</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">강력매수</span><span class="guide-kv-v">AI 판정이 강력매수인 종목만 모아보기</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">AZC 로고</span><span class="guide-kv-v">탭하면 www.azc.kr 공식 사이트 이동</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">↻ Refresh</span><span class="guide-kv-v">우측 상단(+와 ⋮ 사이) · 정책 확인 및 갱신 요청</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">기준일</span><span class="guide-kv-v">자산 탭 총 자산 옆 <strong>기준일</strong> 배지로 평가 기준일 확인</span></div>
             </div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. 종목 카드와 상세 시트</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>종목 줄 탭</strong>: 상세 시트에서 Base 공정가, 모멘텀, KIND 신호, 배당수익률, 대표 프로파일(<strong>PS · P3 · PX · PY</strong>), 메모와 관심 별표를 확인·저장합니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>보유 구분 토글</strong>: 상세창 <strong>내 매매 메모</strong> 위의 <strong>[ 보유 종목 ] / [ 관심 종목 ]</strong> 버튼으로 언제든 전환할 수 있어요. 목록의 파란 <strong>보유</strong> 배지와 상단 <strong>보유 종목 (N)</strong> · <strong>보유 (N)</strong> 숫자가 즉시 바뀝니다.</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div><strong>원탭 설명 풍선 (DCA · SEXY)</strong>: 목록 배지나 상세창에서 파란 밑줄의 <strong>DCA</strong> 또는 <strong>PS · P3 · PX · PY</strong>를 누르면 상세창을 열지 않고 바로 설명 풍선이 뜹니다.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>원탭 설명 풍선 (DCA · SEXY · 전월비)</strong>: 목록 배지나 상세창에서 파란 밑줄의 <strong>DCA</strong> · <strong>PS · P3 · PX · PY</strong> · <strong>전월비(Δ)</strong>를 누르면 상세창을 열지 않고 바로 설명 풍선이 뜹니다. 풍선은 위 <strong>×</strong> 닫기와 아래 <strong>확인</strong> 버튼이 항상 고정돼 있고 내용은 세로로 스크롤됩니다.</div></div>
             <div class="guide-step"><span class="guide-num">4</span><div><strong>상세창 맨 위 종목명 탭</strong>: 어두운 테마의 <strong>보유 현황 · 거래 내역</strong> 화면이 열립니다. 평가금액, 원금, 총 수익(률), 연간 예상 배당금, 투자 배당률을 확인하고 매수·매도 내역을 추가·삭제할 수 있어요.</div></div>
             <div class="guide-step"><span class="guide-num">5</span><div><strong>종목 삭제</strong>: 상세창 맨 아래 삭제 버튼을 두 번 연속 누르면 목록에서 안전하게 빠집니다.</div></div>
           </div>
+          <div class="guide-tip"><strong>기준일 배지</strong> 자산 탭 총 자산 옆 <strong>기준일</strong> 배지에 CSV 등록·갱신 기준일이 표시됩니다.</div>
           <div class="guide-tip"><strong>안내</strong> 상단 파란 박스의 노란 안내 문구처럼, 모든 점수·공정가·AI 판정은 투자 참고 자료이며 최종 투자 판단과 책임은 사용자 본인에게 있습니다.</div>
         `,
         add: `
@@ -4864,7 +4866,7 @@
             <div class="guide-card-title">3. 보유 자산 일괄 등록 (표 · CSV)</div>
             <div class="guide-step"><span class="guide-num">1</span><div>우측 상단 <strong>+</strong> 버튼 → <strong>보유 자산 일괄 등록 (표 · CSV)</strong>를 누릅니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div>네이버·토스·키움·엑셀의 잔고 표를 그대로 복사해 붙여넣거나 <strong>CSV / TXT 파일</strong>을 선택합니다. (권장 열: <code>종목명 · 티커 · 수량 · 평단가 · 평가금액 · 매입원금</code>)</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div><strong>미리보기</strong>로 종목 수·평가액·손익을 확인한 뒤 <strong>일괄 등록</strong>을 누르면 <strong>보유 · 자산 · 비중</strong> 탭과 상세창 잔고에 한 번에 반영됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>미리보기</strong>로 종목 수·평가액·손익을 확인한 뒤 <strong>일괄 등록</strong>을 누르면 <strong>보유 · 자산 · 비중 · 배당 · 추이</strong>가 한 번에 채워집니다. <strong>배당</strong>은 13종목의 <code>공시</code>/<code>전년</code> 지급일 기준 + 기타 배당주 12개월 분배 <code>추정</code>으로 자동 계산되고, <strong>추이</strong>는 오늘 평가액·원금 포인트를 만든 뒤 등록·갱신할 때마다 누적됩니다.</div></div>
           </div>
         `,
         filter: `
@@ -4878,8 +4880,9 @@
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">검색창</span><span class="guide-kv-v">종목명 · 티커 · 프로파일 · AI 판정 검색</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">점수 높은순</span><span class="guide-kv-v">기본 정렬 · AZC X 총점 내림차순</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">변동 큰순</span><span class="guide-kv-v">직전 대비 ±점수 변화폭 큰 순</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">변동 큰순</span><span class="guide-kv-v">전월비(Δ) 절대값이 큰 순</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">배당 높은순</span><span class="guide-kv-v">시가배당수익률 높은 순</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">전월비 배지</span><span class="guide-kv-v">종목 카드 배지가 <strong>전월비 0</strong> · <strong>전월비 +7.5</strong> · <strong>전월비 -2</strong>로 표시 (EN MoM · JA 前月比) · 탭하면 상세창 없이 <strong>점수 변동(Δ) 안내</strong> 풍선이 열림</span></div>
             </div>
           </div>
           <div class="guide-card">
@@ -4888,7 +4891,7 @@
               <div class="guide-kv-row"><span class="guide-kv-k">전체</span><span class="guide-kv-v">등록된 모든 보유·관심 종목</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">보유 (N)</span><span class="guide-kv-v">보유 종목으로 표시한 종목만 모아보기</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">강력매수</span><span class="guide-kv-v">AI 판정이 강력매수인 종목</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">±5점</span><span class="guide-kv-v">최신일(T) − [T−30~T−20일] 평균값 ≥ ±5점 (구간 기록 없으면 —·제외)</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">±5점</span><span class="guide-kv-v">최신 점수 − 직전 20~30일 평균(전월비 Δ)이 ±5점 이상인 종목만 모아보기 (구간 기록 없으면 —·제외)</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">A등급↑</span><span class="guide-kv-v">누를 때마다 <strong>A등급↑ → B등급 → C등급 → D/F등급</strong> 순으로 전환</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">미국 / 한국·ETF</span><span class="guide-kv-v">국가·상품군별 분리 조회</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">관심체크</span><span class="guide-kv-v">상세창에서 별표(★) 누른 종목</span></div>
@@ -4904,13 +4907,14 @@
             </div>
             <div style="margin-top:8px;font-size:12px;color:var(--muted);">선택한 프로파일 칩을 한 번 더 누르면 필터가 해제됩니다.</div>
           </div>
+          <div class="guide-tip"><strong>점수 변동(Δ)</strong> 전월비는 최신 AZC X 점수에서 직전 20~30일 전 평균 점수를 뺀 값입니다. 카드의 전월비 배지를 누르면 그 종목의 최신 점수·직전 평균·기준일이 담긴 <strong>점수 변동(Δ) 안내</strong> 풍선이 상세창을 열지 않고 바로 뜹니다.</div>
           <div class="guide-tip"><strong>29일 경과 배지</strong> 기준일이 조회일로부터 29일을 넘으면 <code>29일 경과 · 재산출 필요</code> 배지와 재계산 요청 버튼이 자동으로 표시됩니다.</div>
         `,
         plan: `
           <div class="guide-hero-box">
-            <div class="guide-hero-sub">상단 탭 · 위험요인 / 2027 플랜 / 자산 / 배당 / 추이 / 비중</div>
+            <div class="guide-hero-sub">상단 탭 · 위험요인 / 2027 플랜 / 자산 / 배당 / 추이 / 비중 / 계좌추천</div>
             <div class="guide-hero-title">쏠림 위험 · 자산 분석 · 배당 일정 한눈에</div>
-            <div class="guide-hero-desc">리밸런싱 점검부터 연간 배당 일정(공시 기준)·프로파일별 비중까지 한 화면에서 관리하세요.</div>
+            <div class="guide-hero-desc">리밸런싱 점검부터 연간 배당 일정(공시·전년·추정 기준)·프로파일별 비중·계좌별 추천 후보까지 한 화면에서 관리하세요.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. 위험요인 · 2027 플랜 탭</div>
@@ -4920,7 +4924,7 @@
           <div class="guide-card">
             <div class="guide-card-title">2. 자산 탭</div>
             <div class="guide-kv">
-              <div class="guide-kv-row"><span class="guide-kv-k">총 자산 · 수익</span><span class="guide-kv-v">평가액 합계와 원금 대비 손익(원 / %)</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">총 자산 · 기준일</span><span class="guide-kv-v">평가액 합계와 원금 대비 손익(원 / %) · 총 자산 옆 <strong>기준일</strong> 배지로 평가 기준일 표시</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">+ 매매 입력</span><span class="guide-kv-v">상단 우측 버튼으로 바로 매수·매도 기록 열기</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">자산/배당 구성</span><span class="guide-kv-v">상위 9종목 + 기타 도넛 · 배당 구성은 비중 × 시가배당률 가중 계산</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">배당 · 섹터 막대</span><span class="guide-kv-v">월별 예상 배당 막대와 섹터 비중 요약</span></div>
@@ -4933,16 +4937,22 @@
               <div class="guide-kv-row"><span class="guide-kv-k">예상·실적+예상·실적</span><span class="guide-kv-v">총액 옆 배지 및 우측 3단 버튼으로 모드 즉시 전환</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">막대 연동</span><span class="guide-kv-v">2026년 1~11월(초록)=실적, 12월·2027년=예상 · 막대 클릭 시 상단 배지 자동 연동</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">실수령액 · 외화보기</span><span class="guide-kv-v">TAX 설정 배당세율(기본 15.4%) 차감 및 KRW ↔ USD 즉시 환산</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">예정일 · 지급일</span><span class="guide-kv-v">각 종목 왼쪽에 실제 지급일과 출처 배지(<strong>공시</strong> 초록 / <strong>전년</strong> 회색) 표시</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">예정일 · 지급일</span><span class="guide-kv-v">각 종목 왼쪽에 지급일과 출처 배지 표시 · <strong>공시</strong> 초록 / <strong>전년</strong>·<strong>추정</strong> 회색 · 2027년 탭은 <strong>전년</strong> 기준으로 표시</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">추정</span><span class="guide-kv-v">지급일 표에 없는 기타 배당주는 12개월 분배로 <strong>추정</strong> 계산 (회색 배지)</span></div>
             </div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">4. 추이 · 비중 탭</div>
             <div class="guide-kv">
-              <div class="guide-kv-row"><span class="guide-kv-k">추이</span><span class="guide-kv-v">올해·이달·1달·6달·1년·5년 기간별 평가액 vs 원금 선형 그래프</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">추이</span><span class="guide-kv-v">올해·이달·1달·6달·1년·5년 기간별 평가액 vs 원금 선형 그래프 · CSV 등록/갱신 시 오늘 평가액·원금 포인트가 자동 생성되어 누적</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">종목별 · 유형별</span><span class="guide-kv-v">상위 9종목+기타 도넛 / ETF·해외주식·국내주식 비중</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">프로파일별</span><span class="guide-kv-v">대시보드 대표 프로파일(★) 기준 PS · P3 · PX · PY · 미분류 실시간 자동 집계</span></div>
             </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">5. 계좌추천 탭</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>계좌 전환</strong>: <strong>연금저축 · IRP · ISA · 일반계좌</strong> 버튼으로 계좌별 화면을 바꿉니다.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>세제 포인트와 우선 후보</strong>: 계좌별 세금 특징과 AZCx_Master 최신 기준 추천 후보를 <strong>점수 높은순</strong>으로 보여줍니다(점수·등급·프로파일·배당·추천 사유). 내 종목 목록에 있는 후보는 이름 옆 <strong>›</strong> 표시가 있고 누르면 상세창이 열립니다.</div></div>
           </div>
           <div class="guide-tip"><strong>자동 업데이트</strong> 매주 화요일 08:30 전체 종목(D·F 포함)을 <code>AZCx_Master</code>와 대시보드에 정기 반영합니다.</div>
         `,
@@ -4950,7 +4960,7 @@
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.1), 피드백·제휴 문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.1), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -4959,6 +4969,7 @@
               <div class="guide-kv-row"><span class="guide-kv-k">Pro (유료)</span><span class="guide-kv-v">매일 1회 (다음 날 초기화)</span></div>
             </div>
             <div style="margin-top:8px;font-size:12px;color:var(--muted);">현재는 화면 정책 미리보기이며, 실제 서버 권한 제한은 Supabase Auth / Edge Functions 연동 후 적용됩니다.</div>
+            <div class="guide-tip" style="margin-top:8px;"><strong>모바일 새로고침 팁</strong> Chrome·삼성 인터넷은 화면을 아래로 당겨 새로고침, 카카오톡 인앱 브라우저는 오른쪽 위 <code>↻</code>, 홈 화면에 설치한 앱은 최근 앱에서 밀어 닫고 아이콘으로 다시 열면 최신 화면을 불러옵니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. 언어 및 표시 설정</div>
@@ -4975,14 +4986,20 @@
             <div class="guide-step"><span class="guide-num">2</span><div><strong>새 종목 분석 요청</strong>: 목록에 없는 종목을 추가하면 자동으로 분석 요청이 접수되어 다음 화요일 정기 업데이트에 반영됩니다.</div></div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">4. 데이터 관리 및 기기 이전</div>
+            <div class="guide-card-title">4. 무료 회원 가입 · 홈 화면 앱 설치 · ⋮ 메뉴 스크롤</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>⋮ 메뉴 스크롤</strong>: PC나 화면이 작을 때는 <strong>⋮</strong> 메뉴 하단의 고정된 <strong>▲ / ▼ 스크롤 버튼</strong> 또는 얇은 스크롤바로 내려가 <strong>피드백 보내기 · 제휴 문의 · 계정 정보 복사</strong>까지 닿을 수 있습니다.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>무료 회원 가입 (Beta 신청)</strong>: 로그인 화면에서 이메일과 개인 코드(<code>AZC-XXXX</code>)를 입력해 시작합니다. 아직 회원이 아니면 로그인 화면 아래 <strong>무료 회원 가입 (Beta 신청)</strong> 링크로 신청하세요 — 같은 단계에서 이메일과 <code>AZC-XXXX</code> 코드가 발급됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>📲 홈 화면 앱 설치</strong>: <strong>📲 앱 설치</strong> 버튼(로그인 화면에도 있음)을 누르면 설치 방법이 뜹니다. Android Chrome은 오른쪽 위 <code>⋮</code> → <code>홈 화면에 추가</code> 또는 <code>앱 설치</code>, iPhone Safari는 아래 <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>. 설치 후에는 설치 버튼이 사라지고 앱처럼 전체 화면으로 열립니다.</div></div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">5. 데이터 관리 및 기기 이전</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>저장 위치와 보안</strong>: 보유 종목·수량·평단가·평가금액·CSV 내용·메모는 서버·구글 시트·GitHub 어디에도 전송되지 않고 <strong>사용 중인 브라우저의 저장소(localStorage)</strong>에만 저장됩니다. 다른 회원이나 운영자도 내 자산 내역을 볼 수 없습니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>서버로 오가는 정보</strong>: 로그인 확인(이메일 + 개인 코드), 시세·점수 조회용 <strong>티커명만</strong>(수량·금액 없음), 미등록 종목 추가 시 요청 티커명뿐입니다.</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div><strong>기기 이전 방법</strong>: 기기·브라우저 간 자동 동기화는 되지 않습니다. 새 기기에서 <code>https://www.azc.kr/pro/</code> 로그인 후 <strong>+ 메뉴 → 보유 자산 일괄 등록 (표 · CSV)</strong>로 같은 CSV/표를 다시 올리면 <strong>자산·배당(공시/전년)·비중·추이</strong>가 바로 복원됩니다.</div></div>
             <div class="guide-tip"><strong>주의</strong> 공용 PC·같은 브라우저 프로필에서는 보일 수 있으며, 브라우저의 사이트 데이터·캐시를 삭제하면 등록한 자산이 초기화됩니다. 등록한 CSV 원본을 구글 드라이브나 본인 메모장에 보관해 두면 기기 변경·초기화 시 10초 만에 복구할 수 있습니다.</div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">5. 문의 (피드백 · 제휴 · 정보 복사)</div>
+            <div class="guide-card-title">6. 문의 (피드백 · 제휴 · 정보 복사)</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">피드백 보내기</span><span class="guide-kv-v">구글 폼으로 기능 제안·오류 제보</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">제휴 문의</span><span class="guide-kv-v">구글 폼으로 협업·제휴 문의 접수</span></div>
@@ -5002,16 +5019,21 @@
             <div class="guide-card-title">1. Top Summary Card</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">Avg Score</span><span class="guide-kv-v">Tap to view all stocks</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">±5pt Move</span><span class="guide-kv-v">Filter stocks that moved ±5pt+</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">±5pt Move</span><span class="guide-kv-v">Filter stocks whose MoM (Δ) moved ±5pt or more</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">Strong Buy</span><span class="guide-kv-v">Show Strong Buy verdicts only</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">AZC Logo</span><span class="guide-kv-v">Opens www.azc.kr</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">↻ Refresh</span><span class="guide-kv-v">Top right (between + and ⋮) · policy & refresh request</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">As-of date</span><span class="guide-kv-v"><strong>기준일</strong> badge beside Total Assets in the Assets tab shows the valuation date</span></div>
             </div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. Detail & Portfolio Sheet</div>
             <div class="guide-step"><span class="guide-num">1</span><div>Tap any stock row to see Base fair value, momentum, yield, profile (PX·PY·P3), notes, and watchlist star.</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div>Tap the stock title inside the detail sheet to open the dark <strong>Holdings & Trade History</strong> view with valuation, P/L, annual dividend, yield on cost, and buy/sell entry.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>Holdings toggle</strong>: use <strong>[ 보유 종목 ] / [ 관심 종목 ]</strong> above My Trade Note in the detail sheet to switch anytime; the blue <strong>보유</strong> badge and counts update right away.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>One-tap explanation bubbles (DCA · SEXY · MoM)</strong>: tap the blue-underlined <strong>DCA</strong> · <strong>PS · P3 · PX · PY</strong> · <strong>MoM (Δ)</strong> in the list or detail sheet to open its bubble without opening the stock detail sheet. Every bubble keeps a pinned <strong>×</strong> close button at top, a pinned <strong>OK (확인)</strong> button at bottom, and scrolls vertically.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div>Tap the stock title inside the detail sheet to open the dark <strong>Holdings & Trade History</strong> view with valuation, P/L, annual dividend, yield on cost, and buy/sell entry.</div></div>
           </div>
+          <div class="guide-tip"><strong>As-of date</strong> The 기준일 badge beside Total Assets in the Assets tab shows when the valuation was saved.</div>
           <div class="guide-tip"><strong>Note:</strong> All scores and AI verdicts are for reference only. Investment decisions and risks remain your own responsibility.</div>
         `,
         add: `
@@ -5030,6 +5052,12 @@
             <div class="guide-card-title">2. Log Trade</div>
             <div class="guide-step"><span class="guide-num">1</span><div>Tap <strong>+</strong> → <strong>Log Trade</strong>, pick the stock, BUY/SELL, date, quantity, and price to auto-update your average cost and return.</div></div>
           </div>
+          <div class="guide-card">
+            <div class="guide-card-title">3. Bulk Import Holdings (Table · CSV)</div>
+            <div class="guide-step"><span class="guide-num">1</span><div>Tap <strong>+</strong> → <strong>Bulk Import Holdings (Table · CSV)</strong>.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div>Paste a balance table copied from a broker or Excel, or choose a <strong>CSV / TXT file</strong>. Recommended columns: <code>Name · Ticker · Quantity · Avg Price · Valuation · Cost</code>.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div>Check the preview and tap <strong>Import All</strong>: <strong>Holdings · Assets · Weights · Dividends · Trend</strong> are filled at once. <strong>Dividends</strong> use the 13-stock <code>공시</code>/<code>전년</code> payout calendar plus a 12-month <code>추정</code> split for other dividend payers, and <strong>Trend</strong> creates today's valuation and cost point on import, then accumulates on every import or refresh.</div></div>
+          </div>
         `,
         filter: `
           <div class="guide-hero-box">
@@ -5041,41 +5069,72 @@
             <div class="guide-card-title">Sort & Filter Options</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">Sort</span><span class="guide-kv-v">Highest Score (default) · Biggest Move · Highest Yield</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">MoM badge</span><span class="guide-kv-v">Stock cards show <strong>MoM 0</strong> · <strong>MoM +7.5</strong> · <strong>MoM -2</strong> (KO 전월비 · JA 前月比) = latest score minus the 20–30 day prior average · tap it to open the <strong>Score change (Δ)</strong> bubble without opening the stock detail sheet</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">Grade A↑</span><span class="guide-kv-v">Score &gt; 80 or S / A+ / A grade</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">±5pt</span><span class="guide-kv-v">Moved 5+ points up or down</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">±5pt</span><span class="guide-kv-v">Collects stocks whose MoM (Δ) is ±5 points or more from the 20–30 day prior average (—·excluded if no prior record)</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">29-day Badge</span><span class="guide-kv-v">Flags scores older than 29 days for refresh</span></div>
             </div>
           </div>
+          <div class="guide-tip"><strong>Score change (Δ)</strong> The card badge (MoM + / - / 0) opens a bubble showing the stock's latest score, prior-period average and as-of date, without opening the stock detail sheet.</div>
         `,
         plan: `
           <div class="guide-hero-box">
-            <div class="guide-hero-sub">Risk & 2027 Plan Tabs</div>
-            <div class="guide-hero-title">Monitor Concentration & Actions</div>
-            <div class="guide-hero-desc">Two dedicated tabs separate portfolio risk bars from your checklist.</div>
+            <div class="guide-hero-sub">Risk · 2027 Plan · Assets · Dividends · Trend · Weights · Accounts</div>
+            <div class="guide-hero-title">Monitor Concentration, Income & Actions</div>
+            <div class="guide-hero-desc">Review risk bars, the annual dividend calendar (filed / prior year / estimated), trend and account-based candidates in one place.</div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">Risk & Plan</div>
+            <div class="guide-card-title">1. Risk & 2027 Plan Tabs</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>Risk tab</strong> auto-computes USD/JPY exposure, dividend/covered-call/BDC share, AI/tech concentration and D/F grade warnings from your own stocks and holdings.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>2027 Plan tab</strong> is an editable checklist you add to and tick yourself; it is saved only in this browser.</div></div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">2. Assets & Dividend Tabs (2026 · 2027)</div>
+            <div class="guide-kv">
+              <div class="guide-kv-row"><span class="guide-kv-k">Total assets</span><span class="guide-kv-v">Valuation total, P/L vs cost, and the <strong>기준일</strong> badge beside Total Assets</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Pay-date badge</span><span class="guide-kv-v">Each stock shows its pay date with a source badge: <strong>공시</strong> (green) · <strong>전년</strong> / <strong>추정</strong> (gray)</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">추정 (estimated)</span><span class="guide-kv-v">Stocks outside the published calendar use a 12-month equal split marked <code>추정</code></span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">2027 tab</span><span class="guide-kv-v">Shown on a prior-year (<strong>전년</strong>) basis</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">2026 / 2027 · modes</span><span class="guide-kv-v">Switch year at top left · switch Estimated / Actual+Estimated / Actual with the toggle</span></div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">3. Trend & Weights Tabs</div>
+            <div class="guide-kv">
+              <div class="guide-kv-row"><span class="guide-kv-k">Trend</span><span class="guide-kv-v">Valuation vs cost chart by period (YTD · This month · 1M · 6M · 1Y · 5Y) · today's valuation and cost points are added automatically on CSV import/refresh and accumulate over time</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Weights</span><span class="guide-kv-v">Top 9 + others donut · ETF / overseas / domestic share · by representative profile (★)</span></div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">4. Accounts Tab (계좌추천)</div>
+            <div class="guide-step"><span class="guide-num">1</span><div>Pick <strong>연금저축 · IRP · ISA · 일반계좌</strong> with the pill buttons.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div>Each account shows its tax note and priority candidates sorted by <strong>highest score first</strong>, with score, grade, profile, yield and reason. Candidates already in your list open their detail sheet.</div></div>
           </div>
         `,
         settings: `
           <div class="guide-hero-box">
-            <div class="guide-hero-sub">Top-right Globe Menu</div>
+            <div class="guide-hero-sub">Top-right ⋮ Menu · ↻ Refresh</div>
             <div class="guide-hero-title">Language, Tax, Updates & Support</div>
-            <div class="guide-hero-desc">All preferences and Google Form links live inside the globe menu.</div>
+            <div class="guide-hero-desc">All preferences, sign-up, app install and Google Form links live inside the ⋮ menu.</div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">Settings & Support</div>
+            <div class="guide-card-title">1. Settings & Support</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">Language</span><span class="guide-kv-v">한국어 · English · 日本語</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">TAX</span><span class="guide-kv-v">0% / 15.4% / Custom % (updates dividend math)</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">Currency</span><span class="guide-kv-v">Switch KRW / USD</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">Support</span><span class="guide-kv-v">Feedback Form · Partnership Form · Copy App Info</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">⋮ menu scroll</span><span class="guide-kv-v">On PC or small screens, use the pinned <strong>▲ / ▼</strong> scroll buttons at the bottom of the ⋮ menu or its thin scrollbar to reach <strong>피드백 보내기 · 제휴 문의 · 계정 정보 복사</strong></span></div>
             </div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">Data Storage & Moving Devices</div>
+            <div class="guide-card-title">2. Sign-up · Home-screen Install · Mobile Refresh</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>무료 회원 가입 (Beta 신청)</strong> (Free sign-up): sign in with your email and personal code (<code>AZC-XXXX</code>). Not a member yet? Tap the same <strong>무료 회원 가입 (Beta 신청)</strong> link below the login form — that step issues your email and <code>AZC-XXXX</code> code.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>📲 홈 화면 앱 설치</strong> (Home-screen install): tap <strong>📲 앱 설치</strong> (also on the login screen) to see the steps. Android Chrome: ⋮ → <code>홈 화면에 추가</code> or <code>앱 설치</code>; iPhone Safari: <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>. Once installed, the install button disappears and the app opens full screen.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>Mobile refresh tip</strong>: pull down in Chrome / Samsung Internet, tap <code>↻</code> in the KakaoTalk in-app browser, or swipe-close the installed app and reopen its icon to load the latest screen.</div></div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">3. Data Storage & Moving Devices</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>Stored only in this browser</strong>: holdings, quantities, average cost, valuation, CSV contents and notes never go to the server, Google Sheets or GitHub — they stay in this browser's <code>localStorage</code>. Other members and the operator cannot see your portfolio.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>What the server sees</strong>: login verification (email + personal code), ticker names only for quotes and scores (no quantities or amounts), and the requested ticker when adding an unlisted stock.</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div><strong>Moving devices</strong>: there is no automatic sync between devices or browsers. On the new device, sign in at <code>https://www.azc.kr/pro/</code> and upload the same CSV/table again via <strong>+ → Bulk Import Holdings (Table · CSV)</strong> to restore assets, dividends (filed/prior year), weights and trend.</div></div>
@@ -5094,16 +5153,21 @@
             <div class="guide-card-title">1. 上部サマリーカード</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">平均スコア</span><span class="guide-kv-v">タップで全銘柄表示へ</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">±5点 変動</span><span class="guide-kv-v">前回比±5点以上の銘柄を抽出</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">±5点 変動</span><span class="guide-kv-v">前月比(Δ)が±5点以上の上昇・下落銘柄を抽出</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">強力買い</span><span class="guide-kv-v">強力買い判定のみ表示</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">AZCロゴ</span><span class="guide-kv-v">www.azc.kr を開く</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">↻ Refresh</span><span class="guide-kv-v">右上（+ と ⋮ の間）・方針確認と更新リクエスト</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">基準日</span><span class="guide-kv-v">資産タブの総資産横にある <strong>기준일</strong> バッジで評価基準日を確認</span></div>
             </div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. 詳細・保有状況シート</div>
             <div class="guide-step"><span class="guide-num">1</span><div>銘柄行をタップすると適正価格・モメンタム・配当・メモ・お気に入りを表示します。</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div>詳細上部の銘柄名をタップするとダークテーマの<strong>保有状況・売買履歴</strong>画面が開きます。</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>保有／関心トグル</strong>：詳細シートの <strong>[ 보유 종목 ] / [ 관심 종목 ]</strong> ボタンでいつでも切替でき、青い <strong>보유</strong> バッジと件数がすぐに変わります。</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>ワンタップ説明バブル（DCA・SEXY・前月比）</strong>：一覧や詳細の青い下線 <strong>DCA</strong>・<strong>PS · P3 · PX · PY</strong>・<strong>前月比(Δ)</strong> をタップすると、詳細シートを開かずに説明バブルが表示されます。上部の <strong>×</strong> と下部の <strong>확인</strong> ボタンは固定で、内容は縦スクロールできます。</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div>詳細上部の銘柄名をタップするとダークテーマの<strong>保有状況・売買履歴</strong>画面が開きます。</div></div>
           </div>
+          <div class="guide-tip"><strong>基準日</strong> 資産タブの総資産横の <strong>기준일</strong> バッジに評価基準日が表示されます。</div>
         `,
         add: `
           <div class="guide-hero-box">
@@ -5112,9 +5176,15 @@
             <div class="guide-hero-desc">銘柄名かティッカーを入力するだけで候補が自動表示されます。</div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">追加と記録</div>
+            <div class="guide-card-title">1. 銘柄追加・売買記録</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>銘柄を直接追加</strong>：銘柄名・ティッカーの2欄のみで検索・追加できます。</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>売買履歴を記録</strong>：買付/売却・日付・数量・単価を入力すると平均取得単価と損益を自動計算します。</div></div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">2. 保有資産の一括登録（表・CSV）</div>
+            <div class="guide-step"><span class="guide-num">1</span><div>右上の <strong>+</strong> → <strong>保有資産の一括登録（表・CSV）</strong> をタップします。</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div>証券会社やExcelの残高表をそのまま貼り付けるか、<strong>CSV / TXT ファイル</strong>を選択します。（推奨列：<code>銘柄名 · ティッカー · 数量 · 平均単価 · 評価額 · 取得原価</code>）</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>プレビュー</strong>で銘柄数・評価額・損益を確認して<strong>一括登録</strong>を押すと、<strong>保有・資産・比重・配当・推移</strong>が一括で反映されます。<strong>配当</strong>は13銘柄の <code>공시</code>/<code>전년</code> 支払日カレンダー＋その他配当銘柄は12か月按分の <code>추정</code> で自動計算され、<strong>推移</strong>は本日の評価額・原価ポイントを作成し、登録・更新のたびに累積されます。</div></div>
           </div>
         `,
         filter: `
@@ -5127,40 +5197,72 @@
             <div class="guide-card-title">並び替え・フィルター</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">並び替え</span><span class="guide-kv-v">スコア高い順（標準）・変動大きい順・配当高い順</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">前月比バッジ</span><span class="guide-kv-v">銘柄カードに <strong>前月比 0</strong>・<strong>前月比 +7.5</strong>・<strong>前月比 -2</strong> と表示（KO 전월비・EN MoM）＝最新スコアから20〜30日前の平均を引いた値。タップすると詳細シートを開かずに<strong>スコア変動(Δ)</strong> バブルが開きます</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">A評価↑</span><span class="guide-kv-v">80点超または S / A+ / A</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">±5点</span><span class="guide-kv-v">前月比(Δ)が±5点以上の銘柄をまとめて表示（比較期間の記録がなければ —・除外）</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">29日経過バッジ</span><span class="guide-kv-v">29日を超えたスコアに再計算表示</span></div>
             </div>
           </div>
+          <div class="guide-tip"><strong>スコア変動(Δ)</strong> 前月比は、最新のAZC Xスコアから直前20〜30日の平均スコアを引いた値です。カードの前月比バッジをタップすると、最新スコア・直前平均・基準日が入った <strong>スコア変動(Δ)</strong> バブルが詳細シートを開かずに表示されます。</div>
         `,
         plan: `
           <div class="guide-hero-box">
-            <div class="guide-hero-sub">リスク・2027 プラン</div>
+            <div class="guide-hero-sub">リスク・2027プラン・資産・配当・推移・比重・口座推薦</div>
             <div class="guide-hero-title">偏りと実行計画を管理</div>
-            <div class="guide-hero-desc">2つの専用タブでリスク要因とチェックリストを確認できます。</div>
+            <div class="guide-hero-desc">リスク要因から年間配当カレンダー（공시・전년・추정 基準）、推移、口座別候補までまとめて確認できます。</div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">使い方</div>
+            <div class="guide-card-title">1. リスク要因・2027プラン</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>リスク要因タブ</strong>で為替・セクター偏重をバーで確認。</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>2027プランタブ</strong>で実行チェックリストを管理（自動保存）。</div></div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">2. 資産・配当タブ（2026・2027年）</div>
+            <div class="guide-kv">
+              <div class="guide-kv-row"><span class="guide-kv-k">総資産・基準日</span><span class="guide-kv-v">評価額合計・原価比損益と、総資産横の <strong>기준일</strong> バッジ</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">支払日バッジ</span><span class="guide-kv-v">各銘柄の左に支払日と出典バッジ：<strong>공시</strong>（緑）／<strong>전년</strong>・<strong>추정</strong>（グレー）</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">추정（推定）</span><span class="guide-kv-v">支払日表にないその他配当銘柄は12か月按分の <code>추정</code> で計算</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">2027年タブ</span><span class="guide-kv-v">全銘柄 <strong>전년</strong> 基準で表示</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">2026 / 2027 · モード</span><span class="guide-kv-v">左上のトグルで年を切替・推定／実績+推定／実績の3段切替</span></div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">3. 推移・比重タブ</div>
+            <div class="guide-kv">
+              <div class="guide-kv-row"><span class="guide-kv-k">推移</span><span class="guide-kv-v">今年・今月・1か月・6か月・1年・5年の評価額 vs 原価グラフ・CSV登録/更新時に本日の評価額・原価ポイントが自動で作成され累積</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">比重</span><span class="guide-kv-v">上位9銘柄+その他ドーナツ・ETF／海外株／国内株・代表プロファイル(★)別</span></div>
+            </div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">4. 口座推薦（계좌추천）タブ</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>연금저축 · IRP · ISA · 일반계좌</strong> ボタンで口座別に切替えます。</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div>口座ごとの税制ポイントと AZCx_Master 最新基準の優先候補を<strong>スコア高い順</strong>に表示（スコア・評価・プロファイル・配当・理由）。自分のリストにある候補は <strong>›</strong> が付き、タップで詳細シートが開きます。</div></div>
           </div>
         `,
         settings: `
           <div class="guide-hero-box">
-            <div class="guide-hero-sub">右上 地球アイコン</div>
+            <div class="guide-hero-sub">右上 ⋮ メニュー・↻ Refresh</div>
             <div class="guide-hero-title">言語・配当税・更新・お問合</div>
-            <div class="guide-hero-desc">設定とGoogleフォームのお問い合わせをひとつにまとめました。</div>
+            <div class="guide-hero-desc">設定とGoogleフォームのお問い合わせ、会員登録・アプリインストールをまとめました。</div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">設定項目</div>
+            <div class="guide-card-title">1. 設定項目</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">言語切替</span><span class="guide-kv-v">한국어 · English · 日本語</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">TAX設定</span><span class="guide-kv-v">税引前 0% / 税引後 15.4% / 任意入力</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">通貨設定</span><span class="guide-kv-v">KRW / USD</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">お問い合わせ</span><span class="guide-kv-v">フィードバック・提携フォーム・情報コピー</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">⋮ メニュースクロール</span><span class="guide-kv-v">PCや小さい画面では、⋮ メニュー下端の固定 <strong>▲ / ▼</strong> スクロールボタンまたは細いスクロールバーで <strong>피드백 보내기 · 제휴 문의 · 계정 정보 복사</strong> まで移動できます</span></div>
             </div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">データ管理と端末の移行</div>
+            <div class="guide-card-title">2. 会員登録・ホーム画面インストール・モバイル更新</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>무료 회원 가입 (Beta 신청)</strong>：ログイン画面でメールアドレスと個人コード（<code>AZC-XXXX</code>）を入力して開始します。未登録の方はログイン画面下の <strong>무료 회원 가입 (Beta 신청)</strong> から申し込み — 同じ手順でメールアドレスと <code>AZC-XXXX</code> コードが発行されます。</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>📲 ホーム画面にアプリをインストール</strong>：<strong>📲 앱 설치</strong> ボタン（ログイン画面にもあり）を押すと手順が表示されます。Android Chrome は右上 <code>⋮</code> → <code>홈 화면에 추가</code> または <code>앱 설치</code>、iPhone Safari は下の <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>。インストール後はボタンが消え、アプリのように全画面で開きます。</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>モバイル更新のヒント</strong>：Chrome・Samsung Internet は画面を下に引っぱって更新、KakaoTalk アプリ内ブラウザは右上の <code>↻</code>、ホーム画面アプリは最近使ったアプリからスワイプで閉じてアイコンを再度開くと最新画面を読み込みます。</div></div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">3. データ管理と端末の移行</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>保存場所と保護</strong>: 保有銘柄・数量・平均単価・評価額・CSV内容・メモはサーバー・Googleシート・GitHubへ送信されず、<strong>お使いのブラウザの保存領域(localStorage)</strong>にのみ保存されます。他の会員や運営者もあなたの資産内容は見られません。</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>サーバーとの通信</strong>: ログイン確認(メール + 個人コード)、相場・スコア取得用の<strong>ティッカー名のみ</strong>(数量・金額なし)、未登録銘柄追加時のリクエスト銘柄名だけです。</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div><strong>端末の移行</strong>: 端末・ブラウザ間の自動同期はありません。新しい端末で <code>https://www.azc.kr/pro/</code> にログインし、<strong>+ メニュー → 保有資産一括登録（表・CSV）</strong>から同じCSV/表を再度アップロードすると、<strong>資産・配当(公表/前年)・比重・推移</strong>がすぐ復元されます。</div></div>
@@ -6674,8 +6776,8 @@
             items: [
               { ticker: "360750", name: "TIGER 미국S&P500", score: 82, grade: "A", profile: "P3 ★ / PY", yld: "1.04%", date: "12/22", delta: "+4", reason: "코어 1순위. ACE·KODEX S&P500(77 B)보다 점수·최신성 모두 우위, 낮은 분배율로 세후 효율 최상." },
               { ticker: "379810", name: "KODEX 미국나스닥100", score: 80, grade: "A", profile: "P3 ★ / PY", yld: "1.23%", date: "12/21", delta: "", reason: "AI·빅테크 성장률을 유지하면서 단일 액티브 ETF 집중 리스크를 낮추는 분산 대안." },
-              { ticker: "381180", name: "TIGER 미국필라델피아반도체", score: 77, grade: "B+", profile: "PY ★ / P3", yld: "0.50%", date: "12/22", delta: "", reason: "분배율 0.50%로 과세이연 극대화. 반도체 변동성 고려해 분할 접근 권장." },
-              { ticker: "458730", name: "TIGER 미국배당다우존스", score: 80, grade: "A", profile: "PX ★ / P3", yld: "2.98%", date: "12/22", delta: "", reason: "성장형과 섞는 배당·방어 보조 코어." }
+              { ticker: "458730", name: "TIGER 미국배당다우존스", score: 80, grade: "A", profile: "PX ★ / P3", yld: "2.98%", date: "12/22", delta: "", reason: "성장형과 섞는 배당·방어 보조 코어." },
+              { ticker: "381180", name: "TIGER 미국필라델피아반도체", score: 77, grade: "B+", profile: "PY ★ / P3", yld: "0.50%", date: "12/22", delta: "", reason: "분배율 0.50%로 과세이연 극대화. 반도체 변동성 고려해 분할 접근 권장." }
             ]
           }
         ],
@@ -6766,9 +6868,17 @@
       let groupsHtml = '';
       active.groups.forEach(g => {
         groupsHtml += `<div class="ar-sec-title">${g.title}</div><div class="ar-list">`;
-        g.items.forEach(it => {
+        const arRows = g.items.map((it, idx) => {
           const live = liveMap[String(it.ticker).toUpperCase()];
           const sc = live && live.score != null ? live.score : it.score;
+          return { it, live, sc, scn: Number(sc), idx };
+        }).sort((a, b) => {
+          const aOk = Number.isFinite(a.scn), bOk = Number.isFinite(b.scn);
+          if (aOk && bOk && a.scn !== b.scn) return b.scn - a.scn;
+          if (aOk !== bOk) return aOk ? -1 : 1;
+          return a.idx - b.idx;
+        });
+        arRows.forEach(({ it, live, sc }) => {
           const gr = live && live.grade ? live.grade : it.grade;
           const clsBadge = String(gr).startsWith("B") ? "ar-score g-b" : "ar-score";
           const deltaTxt = it.delta ? `<span class="ar-delta">${it.delta}</span>` : "";
@@ -6789,7 +6899,7 @@
       });
 
       wrap.innerHTML = `<div class="ar-head">
-          <div class="ar-title">계좌별 AZC X 추천</div>
+          <div class="ar-title">계좌별 AZC X 추천 <span style="font-size:11px;font-weight:600;color:#94a3b8;margin-left:4px;">(점수 높은순)</span></div>
           <div class="ar-updated">AZCx_Master 최신 기준</div>
         </div>
         ${pillsHtml}
