@@ -5958,6 +5958,114 @@
       return null;
     }
 
+    // 보유종목 평가액으로 유형별(국내 ETF·국내 주식·미국 주식·미국 ETF·일본 주식·현금·기타)·프로파일별 비중 자동 계산
+    function computeWeightAutoFromHoldings(data) {
+      const toNumW = (v) => {
+        if (typeof v === "string") v = v.replace(/[^0-9.\-]/g, "");
+        const n = Number(v);
+        return Number.isFinite(n) ? n : NaN;
+      };
+      const ETF_BRANDS = ["KODEX", "TIGER", "SOL", "TIME", "ACE", "RISE", "PLUS", "HANARO", "ARIRANG", "KBSTAR", "KOSEF", "ETN", "ETF", "KOACT", "BNK", "마이티", "히어로즈", "에셋플러스", "TRUSTON"];
+      const US_ETFS = { SCHD: 1, JEPI: 1, JEPQ: 1, QQQ: 1, SPY: 1, VOO: 1, VTI: 1, TLT: 1, SGOV: 1, BIL: 1, QYLD: 1, XYLD: 1 };
+      const TYPE_COLORS = { "국내 ETF": "#2563EB", "미국 ETF": "#8B5CF6", "국내 주식": "#2DD4BF", "미국 주식": "#F472B6", "일본 주식": "#F59E0B", "현금·기타": "#6B7280" };
+      const PROF_META = { PS: ["PS (파킹·현금관리)", "#14B8A6"], P3: ["P3 (지수·코어 분산)", "#3B82F6"], PX: ["PX (배당·현금흐름)", "#F59E0B"], PY: ["PY (고성장·텐배거)", "#F472B6"], "미분류": ["미분류 (대시보드 미등록)", "#6B7280"] };
+      const normNmW = (s) => String(s || "").replace(/[\s()·\-_,.]+/g, "").toUpperCase();
+      const stockByTk = {}, stockByNm = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const sk = localStorage.key(i);
+          if (!sk || sk.indexOf("dash_stock_") !== 0) continue;
+          try {
+            const st = JSON.parse(localStorage.getItem(sk) || "null");
+            if (!st || typeof st !== "object") continue;
+            const hkKey = sk.slice("dash_stock_".length).toUpperCase();
+            if (hkKey && !stockByTk[hkKey]) stockByTk[hkKey] = st;
+            const tkKey = String(st.ticker || "").trim().toUpperCase();
+            if (tkKey) stockByTk[tkKey] = st;
+            const nmKey = normNmW(st.name);
+            if (nmKey) stockByNm[nmKey] = st;
+          } catch (_) {}
+        }
+      } catch (_) {}
+      const findStockW = (tk, name) => stockByTk[String(tk || "").trim().toUpperCase()] || stockByNm[normNmW(name)] || null;
+
+      const rows = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || key.indexOf("dash_holding_") !== 0) continue;
+          try {
+            const h = JSON.parse(localStorage.getItem(key) || "null");
+            if (!h || typeof h !== "object") continue;
+            const hk = key.slice("dash_holding_".length);
+            const tk = String(h.ticker || hk || "").trim();
+            const nm = String(h.name || (findStockW(tk, "") && findStockW(tk, "").name) || tk || "종목");
+            let value = toNumW(h.value);
+            if (!Number.isFinite(value)) value = toNumW(h.valKrw);
+            if (!Number.isFinite(value)) value = 0;
+            let stock = findStockW(hk, "") || findStockW(tk, nm);
+            rows.push({ holding: h, stock: stock, tk: tk, value: value, name: nm });
+          } catch (_) {}
+        }
+      } catch (_) {}
+      if (!rows.length && data && data.assets && Array.isArray(data.assets.composition)) {
+        data.assets.composition.forEach(c => {
+          if (!c || typeof c !== "object") return;
+          const tk = String(c.ticker || "").trim();
+          const nm = String(c.name || tk || "종목");
+          let value = toNumW(c.value);
+          if (!Number.isFinite(value) || value <= 0) value = 0;
+          rows.push({ holding: null, stock: findStockW(tk, nm), tk: tk, value: value, name: nm });
+        });
+      }
+      const total = rows.reduce((s, r) => s + (r.value > 0 ? r.value : 0), 0);
+      if (!(total > 0)) return null;
+
+      const classifyType = (r) => {
+        const tkU = String(r.tk || "").trim().toUpperCase();
+        const nmU = String(r.name || (r.stock && r.stock.name) || "").toUpperCase();
+        const market = String((r.stock && r.stock.market) || "").toLowerCase();
+        const sectorU = String((r.stock && (r.stock.sector || r.stock.type)) || "").toUpperCase();
+        if (/\.(T|JP)$/.test(tkU)) return "일본 주식";
+        const isKrCode = /^\d{4}[0-9A-Z]\d$/.test(tkU) || /^\d{6}$/.test(tkU);
+        const hasEtfBrand = ETF_BRANDS.some(b => nmU.indexOf(b) >= 0);
+        const sectorEtf = sectorU.indexOf("ETF") >= 0 || sectorU.indexOf("ETN") >= 0;
+        if (isKrCode) return (hasEtfBrand || sectorEtf) ? "국내 ETF" : "국내 주식";
+        if (/^[A-Z][A-Z0-9.\-]*$/.test(tkU)) {
+          return (US_ETFS[tkU] || nmU.indexOf("ETF") >= 0 || sectorEtf) ? "미국 ETF" : "미국 주식";
+        }
+        if (market === "kr") return (hasEtfBrand || sectorEtf) ? "국내 ETF" : "국내 주식";
+        if (market === "us") return (nmU.indexOf("ETF") >= 0 || sectorEtf) ? "미국 ETF" : "미국 주식";
+        return "현금·기타";
+      };
+      const primaryProfileW = (stock) => {
+        const pf = String((stock && stock.profile) || "").toUpperCase();
+        const m = pf.match(/(PS|P3|PX|PY)\s*★/) || pf.match(/(PS|P3|PX|PY)/);
+        return m ? m[1] : "미분류";
+      };
+
+      const tBuckets = {}, tCounts = {};
+      const pBuckets = {}, pCounts = {};
+      rows.forEach(r => {
+        const v = r.value > 0 ? r.value : 0;
+        const t = classifyType(r);
+        tBuckets[t] = (tBuckets[t] || 0) + v;
+        tCounts[t] = (tCounts[t] || 0) + 1;
+        const p = primaryProfileW(r.stock);
+        pBuckets[p] = (pBuckets[p] || 0) + v;
+        pCounts[p] = (pCounts[p] || 0) + 1;
+      });
+      const typeItems = Object.keys(tBuckets).filter(k => tBuckets[k] > 0)
+        .map(k => ({ name: k, pct: Number(((tBuckets[k] / total) * 100).toFixed(2)), value: tBuckets[k], color: TYPE_COLORS[k] || "#6B7280" }))
+        .sort((a, b) => b.value - a.value);
+      const profileItems = ["PS", "P3", "PX", "PY", "미분류"].filter(k => pBuckets[k] > 0)
+        .map(k => ({ name: `${PROF_META[k][0]} · ${pCounts[k]}종목`, pct: Number(((pBuckets[k] / total) * 100).toFixed(2)), value: pBuckets[k], color: PROF_META[k][1] }));
+      const stockItems = rows.filter(r => r.value > 0)
+        .map(r => ({ name: r.name, ticker: r.tk, value: r.value, pct: Number(((r.value / total) * 100).toFixed(2)) }))
+        .sort((a, b) => b.value - a.value);
+      return { type: typeItems, profile: profileItems, stock: stockItems, total: total };
+    }
+
     // 보유종목(dash_holding_* + 매칭 dash_stock_*)에서 배당·추이를 자동 계산해 저장.
     // forceDividend:true / updateTrendPoint:true 는 CSV 일괄 등록 직후 강제 재계산, 기본은 비어 있을 때만 채움.
     function autoFillAnalyticsFromHoldings(opts) {
@@ -6089,6 +6197,27 @@
           itemsByMonth: itemsByMonth,
           note: "보유종목 평가액 × AZCx_Master 연 배당수익률 기준 자동 계산 · 지급일은 공시(초록) / 전년·추정(회색)"
         };
+        // 자산 탭 배당 요약·배당 구성도 같은 값으로 동기화
+        const divCompRows = [];
+        rows.forEach(r => {
+          if (!(r.value > 0 && r.yieldNum > 0)) return;
+          const amt = Math.round(r.value * (r.yieldNum / 100));
+          if (!(amt > 0)) return;
+          divCompRows.push({
+            name: String(r.holding.name || (r.stock && r.stock.name) || r.tk || "배당종목"),
+            ticker: r.tk,
+            pct: totalYear > 0 ? Number(((amt / totalYear) * 100).toFixed(2)) : 0,
+            yield: r.yieldNum,
+            amount: amt
+          });
+        });
+        divCompRows.sort((a, b) => b.amount - a.amount);
+        analytics.assets = Object.assign({}, analytics.assets || {}, {
+          annualDividend: totalYear,
+          yieldOnCost: totalCost > 0 ? Number(((totalYear / totalCost) * 100).toFixed(2)) : 0,
+          marketYield: totalAsset > 0 ? Number(((totalYear / totalAsset) * 100).toFixed(2)) : 0,
+          dividendComposition: divCompRows
+        });
         changed = true;
       }
 
@@ -6128,6 +6257,26 @@
           note: "보유종목 평가액·원금 기준 자동 기록 (" + today + " 기준)"
         });
         changed = true;
+      }
+
+      // 3) 비중(유형별·프로파일별): 저장된 값이 없거나 모두 0일 때만 보유종목에서 자동 계산
+      const curWeight = analytics.weight && typeof analytics.weight === "object" ? analytics.weight : null;
+      const hasWeightList = (arr) => Array.isArray(arr) && arr.some(x => x && Number(x.value) > 0 && Number(x.pct) > 0);
+      const needWType = !curWeight || !hasWeightList(curWeight.type);
+      const needWProf = !curWeight || !hasWeightList(curWeight.profile);
+      if (needWType || needWProf) {
+        const wAuto = computeWeightAutoFromHoldings();
+        if (wAuto) {
+          const wNext = Object.assign({}, curWeight || {});
+          let wChanged = false;
+          if (needWType && wAuto.type && wAuto.type.length) { wNext.type = wAuto.type; wChanged = true; }
+          if (needWProf && wAuto.profile && wAuto.profile.length) { wNext.profile = wAuto.profile; wChanged = true; }
+          if (wChanged) {
+            if (!wNext.note) wNext.note = "보유종목 평가액 기준 유형·프로파일 자동 분류";
+            analytics.weight = wNext;
+            changed = true;
+          }
+        }
       }
 
       if (changed) {
@@ -6782,7 +6931,8 @@
       }
       const w = data.weight;
       if (anWeightMode === "account") anWeightMode = "profile";
-      let items = w[anWeightMode] || [];
+      const isValidWeightList = (arr) => Array.isArray(arr) && arr.some(x => x && Number(x.value) > 0 && Number(x.pct) > 0);
+      let items = [];
       if (anWeightMode === "profile") {
         // Dynamically group assets.composition by live AZC X primary profile (PS/P3/PX/PY)
         const stocksNow = typeof loadActiveStocks === "function" ? loadActiveStocks() : [];
@@ -6823,6 +6973,28 @@
             value: buckets[k],
             color: meta[k][1]
           }));
+        if (!items.length && isValidWeightList(w.profile)) items = w.profile.slice();
+        if (!items.length) {
+          const wAuto = computeWeightAutoFromHoldings(data);
+          if (wAuto && wAuto.profile && wAuto.profile.length) items = wAuto.profile;
+        }
+      } else if (anWeightMode === "type") {
+        // 저장된 유형별 비중이 유효하면 그대로, 없거나 모두 0이면 보유종목에서 자동 분류
+        if (isValidWeightList(w.type)) items = w.type.slice();
+        if (!items.length) {
+          const wAuto = computeWeightAutoFromHoldings(data);
+          if (wAuto && wAuto.type && wAuto.type.length) items = wAuto.type;
+        }
+      } else {
+        if (Array.isArray(w.stock) && w.stock.length) items = w.stock.slice();
+        if (!items.length) {
+          const wAuto = computeWeightAutoFromHoldings(data);
+          if (wAuto && wAuto.stock && wAuto.stock.length) items = wAuto.stock;
+        }
+        if (!items.length) {
+          const comp = (data.assets && data.assets.composition) || [];
+          items = comp.slice();
+        }
       }
       if (anWeightSel >= items.length) anWeightSel = 0;
       const sel = items[anWeightSel] || { name: "-", pct: 0, value: 0, color: "#2563EB" };
@@ -7080,10 +7252,16 @@
           totalAsset, totalGain, totalGainPct, composition: comp, asOf: today,
           note: `일괄 등록 ${parsedRows.length}종목 기준 (${today})`
         });
-        analytics.weight = Object.assign({}, analytics.weight || {}, {
+        const wAutoApply = computeWeightAutoFromHoldings();
+        const wNextApply = Object.assign({}, analytics.weight || {}, {
           stock: weightStock,
           note: `일괄 등록 ${parsedRows.length}종목 평가액 기준 (${today})`
         });
+        if (wAutoApply) {
+          wNextApply.type = wAutoApply.type || [];
+          wNextApply.profile = wAutoApply.profile || [];
+        }
+        analytics.weight = wNextApply;
         localStorage.setItem("dash_analytics_data", JSON.stringify(analytics));
 
         backdrop.classList.remove("open");
