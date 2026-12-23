@@ -5143,6 +5143,225 @@
       return (l === "en" || l === "ja") ? l : "ko";
     }
 
+    // ---- Pickle Helper: floating button + 3-tab guide modal (KO/EN/JA) ----
+    const PICKLE_HELPER_I18N = {
+      ko: {
+        title: "피클 도우미",
+        close: "닫기",
+        tabs: { about: "AZC X 소개", upload: "CSV 업로드", security: "보안·동기화" },
+        aboutTitle: "피클이 알려주는 AZC X",
+        aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
+        aboutCards: [
+          { t: "점수 (0~100) · 등급 (A+~F)", d: "점수가 높을수록 매수 매력이 커요. 90점대는 A+·A, 70~80점대는 B+·B, 60점 이하는 C~F로 표시되고, 점수 옆에 AI 판정(강력매수·분할매수·관망 등)이 붙어요." },
+          { t: "SEXY 프로파일 (PS · P3 · PX · PY)", d: "PS는 현금·단기자금, P3는 지수·코어, PX는 배당·인컴, PY는 성장·텐배거 스타일이에요. 목록의 PS·P3·PX·PY를 누르면 설명 풍선이 열려요." },
+          { t: "전월비 (Δ)", d: "약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승) · 파란 −(하락)이며, ±5점 필터로 크게 바뀐 종목만 모아볼 수 있어요." },
+          { t: "DCA", d: "달러 비용 평균법(분할매수). 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 투자하는 방법이에요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
+          { t: "Refresh 정책 (Free · Beta · Pro)", d: "최신 점수 갱신 횟수는 회원 등급에 따라 달라요. Free는 가입 1회 + 매월 1회, Beta는 매주 1회, Pro는 매일 1회예요." }
+        ],
+        uploadTitle: "파일(CSV) 업로드 사용법",
+        uploadIntro: "증권사·네이버 증권 잔고 표를 복사해 붙여넣거나 CSV 파일을 올리면 보유 자산이 한 번에 채워져요.",
+        uploadSteps: [
+          "상단 + 버튼 → 보유 자산 일괄 등록 (표 · CSV) 선택",
+          "잔고 표를 그대로 붙여넣거나 CSV / TXT 파일 선택 (권장 열: 종목명 · 티커 · 수량 · 평단가 · 평가금액 · 매입원금)",
+          "미리보기로 매칭된 종목을 확인한 뒤 일괄 등록 누르기",
+          "자산 · 배당 · 추이 · 비중 · 유형별 탭에 즉시 반영 — 미분석 종목은 분석 대기 (업데이트 예정)으로 표시돼요"
+        ],
+        uploadNote: "수량·평단가는 종목 카드나 상세 화면에서 직접 입력·수정할 수도 있어요.",
+        secTitle: "보안 & PC↔폰 동기화",
+        secIntro: "내 투자 데이터는 안전하게 보관돼요.",
+        secWeb: [
+          { t: "내 데이터는 내 브라우저에만", d: "자산·수량·CSV로 올린 내용은 이 브라우저의 localStorage에만 저장되고 외부로 평문 전송되지 않아요." },
+          { t: "☁️ PC↔폰 암호화 동기화", d: "우측 상단 ☁️ → 같은 이메일·개인 코드로 로그인 → 두 기기에 같은 암호를 입력하면 PC와 폰이 암호화된 상태로 오가요. (AES-256-GCM, 암호는 서버로 전송되지 않음)" },
+          { t: "JSON 백업", d: "⋮ 메뉴 → 데이터 백업 · 기기 동기화에서 JSON 내보내기 / 가져오기로 안전하게 백업할 수 있어요." }
+        ],
+        secMini: [
+          { t: "내 데이터", d: "이 미니앱의 저장값은 Pickle 미니앱 저장소에 보관되어, 어느 기기에서 열어도 그대로 이어져요." },
+          { t: "PC↔폰 암호화 동기화", d: "☁️ PC↔폰 암호화 동기화와 JSON 백업은 azc.kr/pro 웹 버전에서 제공돼요." }
+        ],
+        btnCsv: "CSV 업로드 열기",
+        btnSync: "☁️ 동기화",
+        btnGuide: "전체 가이드",
+        inviteTitle: "아직 피클을 안 쓰시나요?",
+        inviteBtn: "🎁 피클 무료 시작하기 (전체 초기화 티켓)",
+        inviteNote: "초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
+      },
+      en: {
+        title: "Pickle Helper",
+        close: "Close",
+        tabs: { about: "About AZC X", upload: "CSV Upload", security: "Security & Sync" },
+        aboutTitle: "Pickle explains AZC X",
+        aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
+        aboutCards: [
+          { t: "Score (0–100) · Grade (A+–F)", d: "A higher score means stronger buying appeal. 90s show A+·A, 70–80s B+·B, 60 or below C–F, with an AI verdict beside it (Strong Buy, Split Buy, Watch, etc.)." },
+          { t: "SEXY Profile (PS · P3 · PX · PY)", d: "PS is cash and short-term money, P3 index and core, PX dividend and income, PY growth and tenbagger. Tap PS·P3·PX·PY in the list to open its explanation bubble." },
+          { t: "MoM (Δ)", d: "The score change against the average of roughly 20–30 days ago. Red + is up, blue − is down; the ±5pt filter shows only big movers." },
+          { t: "DCA", d: "Dollar Cost Averaging (split buying). Investing a set amount at regular intervals instead of all at once. Tap the blue-underlined DCA to see its explanation." },
+          { t: "Refresh policy (Free · Beta · Pro)", d: "How often scores can be refreshed depends on your membership tier: Free once at sign-up + once a month, Beta once a week, Pro once a day." }
+        ],
+        uploadTitle: "How to upload a CSV file",
+        uploadIntro: "Paste a brokerage or Naver Finance balance table, or upload a CSV file, and your holdings are filled in at once.",
+        uploadSteps: [
+          "Tap + at the top → Holdings bulk import (Table · CSV)",
+          "Paste the balance table as is, or choose a CSV / TXT file (suggested columns: Name · Ticker · Quantity · Avg price · Market value · Cost basis)",
+          "Check the matched stocks in the Preview, then tap Bulk import",
+          "Assets · Dividends · Trend · Weight · By-type tabs update right away — unanalyzed stocks show Pending Analysis (Scheduled)"
+        ],
+        uploadNote: "You can also enter or edit quantity and average price directly on a stock card or its detail sheet.",
+        secTitle: "Security & PC↔phone sync",
+        secIntro: "Your investment data stays safe.",
+        secWeb: [
+          { t: "Your data stays in your browser", d: "Holdings, quantities and CSV uploads are stored only in this browser's localStorage and are never sent outside in plain text." },
+          { t: "☁️ Encrypted PC↔phone sync", d: "Top-right ☁️ → sign in with the same email and personal code → enter the same passphrase on both devices to move data encrypted. (AES-256-GCM; the passphrase never leaves your device.)" },
+          { t: "JSON backup", d: "⋮ menu → Data backup · Device sync lets you export / import a JSON backup." }
+        ],
+        secMini: [
+          { t: "Your data", d: "This mini-app's saved values live in Pickle mini-app storage and follow you to any device." },
+          { t: "PC↔phone encrypted sync", d: "☁️ PC↔phone encrypted sync and JSON backup are available on the azc.kr/pro web version." }
+        ],
+        btnCsv: "Open CSV upload",
+        btnSync: "☁️ Sync",
+        btnGuide: "Full guide",
+        inviteTitle: "New to Pickle?",
+        inviteBtn: "🎁 Start Pickle Free (Reset Ticket)",
+        inviteNote: "If you sign up through the invite link, both of you get a full reset ticket. Already using Pickle? Just close this and enjoy!"
+      },
+      ja: {
+        title: "Pickle ヘルパー",
+        close: "閉じる",
+        tabs: { about: "AZC X 紹介", upload: "CSV アップロード", security: "セキュリティ・同期" },
+        aboutTitle: "Pickle が教える AZC X",
+        aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
+        aboutCards: [
+          { t: "スコア (0~100) · グレード (A+~F)", d: "スコアが高いほど買いの魅力が大きいという意味です。90点台は A+・A、70~80点台は B+・B、60点以下は C~F で表示され、横に AI 判定（強力買い・分割買い・様子見など）が付きます。" },
+          { t: "SEXY プロファイル (PS · P3 · PX · PY)", d: "PS は現金・短期資金、P3 は指数・コア、PX は配当・インカム、PY は成長・テンバガー型です。一覧の PS・P3・PX・PY を押すと説明バブルが開きます。" },
+          { t: "前月比 (Δ)", d: "約 20~30 日前の平均スコアとの差です。赤の + は上昇、青の − は下落。±5pt フィルターで大きく動いた銘柄だけを表示できます。" },
+          { t: "DCA", d: "ドルコスト平均法（分割買い）。まとまった資金を一度に入れず、一定の間隔で分けて投資する方法です。青い下線の DCA を押すと説明が開きます。" },
+          { t: "Refresh ポリシー (Free · Beta · Pro)", d: "最新スコアの更新回数は会員ランクで変わります。Free は登録時 1 回 + 毎月 1 回、Beta は毎週 1 回、Pro は毎日 1 回です。" }
+        ],
+        uploadTitle: "ファイル(CSV)アップロードの使い方",
+        uploadIntro: "証券会社や NAVER 証券の残高表をコピー＆ペーストするか、CSV ファイルをアップすると保有資産が一度に反映されます。",
+        uploadSteps: [
+          "上部の + ボタン → 保有資産の一括登録（表 · CSV）を選択",
+          "残高表をそのまま貼り付けるか、CSV / TXT ファイルを選択（推奨列：銘柄名 · ティッカー · 数量 · 平均単価 · 評価額 · 取得原価）",
+          "プレビューで照合された銘柄を確認し、一括登録を押す",
+          "資産 · 配当 · 推移 · 比重 · タイプ別タブに即時反映 — 未分析銘柄は分析待ち（更新予定）と表示されます"
+        ],
+        uploadNote: "数量・平均単価は銘柄カードや詳細画面から直接入力・修正することもできます。",
+        secTitle: "セキュリティ & PC↔スマホ同期",
+        secIntro: "投資データは安全に保管されます。",
+        secWeb: [
+          { t: "データはこのブラウザだけに", d: "資産・数量・CSV でアップした内容はこのブラウザの localStorage にのみ保存され、外部へ平文で送信されません。" },
+          { t: "☁️ PC↔スマホ暗号化同期", d: "右上の ☁️ → 同じメール・個人コードでログイン → 2 台に同じパスワードを入力すると、PC とスマホ間で暗号化された状態でやり取りされます。（AES-256-GCM、パスワードはサーバーへ送信されません）" },
+          { t: "JSON バックアップ", d: "⋮ メニュー → データバックアップ · 端末同期 から JSON の書き出し / 読み込みでバックアップできます。" }
+        ],
+        secMini: [
+          { t: "データについて", d: "このミニアプリの保存値は Pickle ミニアプリのストレージに保管され、どの端末で開いてもそのまま引き継がれます。" },
+          { t: "PC↔スマホ暗号化同期", d: "☁️ PC↔スマホ暗号化同期と JSON バックアップは azc.kr/pro のウェブ版で提供しています。" }
+        ],
+        btnCsv: "CSV アップロードを開く",
+        btnSync: "☁️ 同期",
+        btnGuide: "全体ガイド",
+        inviteTitle: "Pickleをまだお使いでない方へ",
+        inviteBtn: "🎁 Pickleを無料で始める（リセット券）",
+        inviteNote: "招待リンクから登録を完了すると、お二人ともリセット券がもらえます。すでにPickleをお使いの方は閉じてそのままご利用ください。"
+      }
+    };
+
+    let pickleHelperTab = "about";
+
+    function renderPickleHelperBody(d, tab, isWeb) {
+      const esc = (s) => escapeHtml(s);
+      const cards = (list) => list.map(c => `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(c.t)}</div><div>${esc(c.d)}</div></div>`).join("");
+      if (tab === "upload") {
+        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.uploadTitle)}</div><div>${esc(d.uploadIntro)}</div></div>`
+          + d.uploadSteps.map((s, i) => `<div class="pickle-helper-step"><span class="pickle-helper-num">${i + 1}</span><div>${esc(s)}</div></div>`).join("")
+          + `<div class="pickle-helper-card">${esc(d.uploadNote)}</div>`;
+      }
+      if (tab === "security") {
+        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.secTitle)}</div><div>${esc(d.secIntro)}</div></div>`
+          + cards(isWeb ? d.secWeb : d.secMini);
+      }
+      return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.aboutTitle)}</div><div>${esc(d.aboutIntro)}</div></div>`
+        + cards(d.aboutCards);
+    }
+
+    function renderPickleHelper() {
+      const el = (id) => document.getElementById(id);
+      const lang = (typeof getLang === "function") ? getLang() : "ko";
+      const d = PICKLE_HELPER_I18N[lang] || PICKLE_HELPER_I18N.ko;
+      const isWeb = !!el("syncBackdrop");
+      const title = el("pickleHelperTitle");
+      if (title) title.textContent = d.title;
+      const fab = el("btnPickleHelper");
+      if (fab) { fab.setAttribute("aria-label", d.title); fab.setAttribute("title", d.title); }
+      const closeBtn = el("btnPickleHelperClose");
+      if (closeBtn) closeBtn.setAttribute("aria-label", d.close);
+      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(b => {
+        if (d.tabs[b.dataset.phtab]) b.textContent = d.tabs[b.dataset.phtab];
+        const on = b.dataset.phtab === pickleHelperTab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const body = el("pickleHelperBody");
+      if (body) body.innerHTML = renderPickleHelperBody(d, pickleHelperTab, isWeb);
+      const bCsv = el("btnPickleHelperCsv");
+      if (bCsv) bCsv.textContent = d.btnCsv;
+      const bSync = el("btnPickleHelperSync");
+      if (bSync) bSync.style.display = isWeb ? "" : "none";
+      const bGuide = el("btnPickleHelperGuide");
+      if (bGuide) bGuide.textContent = d.btnGuide;
+      const invT = el("pickleHelperInviteTitle"); if (invT) invT.textContent = d.inviteTitle;
+      const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
+      const invN = el("pickleHelperInviteNote"); if (invN) invN.textContent = d.inviteNote;
+    }
+
+    (function initPickleHelper() {
+      const el = (id) => document.getElementById(id);
+      const fab = el("btnPickleHelper");
+      const backdrop = el("pickleHelperBackdrop");
+      if (!fab || !backdrop) return;
+      const open = () => { renderPickleHelper(); backdrop.classList.add("open"); };
+      const close = () => backdrop.classList.remove("open");
+      fab.addEventListener("click", open);
+      const closeBtn = el("btnPickleHelperClose");
+      if (closeBtn) closeBtn.addEventListener("click", close);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop.classList.contains("open")) close(); });
+      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(btn => {
+        btn.addEventListener("click", () => { pickleHelperTab = btn.dataset.phtab; renderPickleHelper(); });
+      });
+      const bCsv = el("btnPickleHelperCsv");
+      if (bCsv) bCsv.addEventListener("click", () => {
+        close();
+        const bulk = el("bulkBackdrop");
+        if (bulk) bulk.classList.add("open");
+      });
+      const bSync = el("btnPickleHelperSync");
+      if (bSync) bSync.addEventListener("click", () => {
+        close();
+        const syncBtn = el("btnSyncTop");
+        if (syncBtn) syncBtn.click();
+      });
+      const bGuide = el("btnPickleHelperGuide");
+      if (bGuide) bGuide.addEventListener("click", () => {
+        close();
+        const gb = el("btnOpenGuide");
+        if (gb) { gb.click(); return; }
+        const guide = el("guideBackdrop");
+        if (guide) guide.classList.add("open");
+      });
+      const syncFab = () => {
+        const anyOpen = !!document.querySelector(".backdrop.open, #azcxInstallGuide.open");
+        document.body.classList.toggle("pickle-helper-modal-open", anyOpen);
+      };
+      document.querySelectorAll(".backdrop").forEach(b => {
+        new MutationObserver(syncFab).observe(b, { attributes: true, attributeFilter: ["class"] });
+      });
+      const ig = el("azcxInstallGuide");
+      if (ig) new MutationObserver(syncFab).observe(ig, { attributes: true, attributeFilter: ["class"] });
+      syncFab();
+      renderPickleHelper();
+    })();
     function setTabLabel(tab, label) {
       const el = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
       if (!el) return;
@@ -8213,226 +8432,6 @@
         });
       });
     }
-
-    // ---- Pickle Helper: floating button + 3-tab guide modal (KO/EN/JA) ----
-    const PICKLE_HELPER_I18N = {
-      ko: {
-        title: "피클 도우미",
-        close: "닫기",
-        tabs: { about: "AZC X 소개", upload: "CSV 업로드", security: "보안·동기화" },
-        aboutTitle: "피클이 알려주는 AZC X",
-        aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
-        aboutCards: [
-          { t: "점수 (0~100) · 등급 (A+~F)", d: "점수가 높을수록 매수 매력이 커요. 90점대는 A+·A, 70~80점대는 B+·B, 60점 이하는 C~F로 표시되고, 점수 옆에 AI 판정(강력매수·분할매수·관망 등)이 붙어요." },
-          { t: "SEXY 프로파일 (PS · P3 · PX · PY)", d: "PS는 현금·단기자금, P3는 지수·코어, PX는 배당·인컴, PY는 성장·텐배거 스타일이에요. 목록의 PS·P3·PX·PY를 누르면 설명 풍선이 열려요." },
-          { t: "전월비 (Δ)", d: "약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승) · 파란 −(하락)이며, ±5점 필터로 크게 바뀐 종목만 모아볼 수 있어요." },
-          { t: "DCA", d: "달러 비용 평균법(분할매수). 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 투자하는 방법이에요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
-          { t: "Refresh 정책 (Free · Beta · Pro)", d: "최신 점수 갱신 횟수는 회원 등급에 따라 달라요. Free는 가입 1회 + 매월 1회, Beta는 매주 1회, Pro는 매일 1회예요." }
-        ],
-        uploadTitle: "파일(CSV) 업로드 사용법",
-        uploadIntro: "증권사·네이버 증권 잔고 표를 복사해 붙여넣거나 CSV 파일을 올리면 보유 자산이 한 번에 채워져요.",
-        uploadSteps: [
-          "상단 + 버튼 → 보유 자산 일괄 등록 (표 · CSV) 선택",
-          "잔고 표를 그대로 붙여넣거나 CSV / TXT 파일 선택 (권장 열: 종목명 · 티커 · 수량 · 평단가 · 평가금액 · 매입원금)",
-          "미리보기로 매칭된 종목을 확인한 뒤 일괄 등록 누르기",
-          "자산 · 배당 · 추이 · 비중 · 유형별 탭에 즉시 반영 — 미분석 종목은 분석 대기 (업데이트 예정)으로 표시돼요"
-        ],
-        uploadNote: "수량·평단가는 종목 카드나 상세 화면에서 직접 입력·수정할 수도 있어요.",
-        secTitle: "보안 & PC↔폰 동기화",
-        secIntro: "내 투자 데이터는 안전하게 보관돼요.",
-        secWeb: [
-          { t: "내 데이터는 내 브라우저에만", d: "자산·수량·CSV로 올린 내용은 이 브라우저의 localStorage에만 저장되고 외부로 평문 전송되지 않아요." },
-          { t: "☁️ PC↔폰 암호화 동기화", d: "우측 상단 ☁️ → 같은 이메일·개인 코드로 로그인 → 두 기기에 같은 암호를 입력하면 PC와 폰이 암호화된 상태로 오가요. (AES-256-GCM, 암호는 서버로 전송되지 않음)" },
-          { t: "JSON 백업", d: "⋮ 메뉴 → 데이터 백업 · 기기 동기화에서 JSON 내보내기 / 가져오기로 안전하게 백업할 수 있어요." }
-        ],
-        secMini: [
-          { t: "내 데이터", d: "이 미니앱의 저장값은 Pickle 미니앱 저장소에 보관되어, 어느 기기에서 열어도 그대로 이어져요." },
-          { t: "PC↔폰 암호화 동기화", d: "☁️ PC↔폰 암호화 동기화와 JSON 백업은 azc.kr/pro 웹 버전에서 제공돼요." }
-        ],
-        btnCsv: "CSV 업로드 열기",
-        btnSync: "☁️ 동기화",
-        btnGuide: "전체 가이드",
-        inviteTitle: "아직 피클을 안 쓰시나요?",
-        inviteBtn: "🎁 피클 무료 시작하기 (전체 초기화 티켓)",
-        inviteNote: "초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
-      },
-      en: {
-        title: "Pickle Helper",
-        close: "Close",
-        tabs: { about: "About AZC X", upload: "CSV Upload", security: "Security & Sync" },
-        aboutTitle: "Pickle explains AZC X",
-        aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
-        aboutCards: [
-          { t: "Score (0–100) · Grade (A+–F)", d: "A higher score means stronger buying appeal. 90s show A+·A, 70–80s B+·B, 60 or below C–F, with an AI verdict beside it (Strong Buy, Split Buy, Watch, etc.)." },
-          { t: "SEXY Profile (PS · P3 · PX · PY)", d: "PS is cash and short-term money, P3 index and core, PX dividend and income, PY growth and tenbagger. Tap PS·P3·PX·PY in the list to open its explanation bubble." },
-          { t: "MoM (Δ)", d: "The score change against the average of roughly 20–30 days ago. Red + is up, blue − is down; the ±5pt filter shows only big movers." },
-          { t: "DCA", d: "Dollar Cost Averaging (split buying). Investing a set amount at regular intervals instead of all at once. Tap the blue-underlined DCA to see its explanation." },
-          { t: "Refresh policy (Free · Beta · Pro)", d: "How often scores can be refreshed depends on your membership tier: Free once at sign-up + once a month, Beta once a week, Pro once a day." }
-        ],
-        uploadTitle: "How to upload a CSV file",
-        uploadIntro: "Paste a brokerage or Naver Finance balance table, or upload a CSV file, and your holdings are filled in at once.",
-        uploadSteps: [
-          "Tap + at the top → Holdings bulk import (Table · CSV)",
-          "Paste the balance table as is, or choose a CSV / TXT file (suggested columns: Name · Ticker · Quantity · Avg price · Market value · Cost basis)",
-          "Check the matched stocks in the Preview, then tap Bulk import",
-          "Assets · Dividends · Trend · Weight · By-type tabs update right away — unanalyzed stocks show Pending Analysis (Scheduled)"
-        ],
-        uploadNote: "You can also enter or edit quantity and average price directly on a stock card or its detail sheet.",
-        secTitle: "Security & PC↔phone sync",
-        secIntro: "Your investment data stays safe.",
-        secWeb: [
-          { t: "Your data stays in your browser", d: "Holdings, quantities and CSV uploads are stored only in this browser's localStorage and are never sent outside in plain text." },
-          { t: "☁️ Encrypted PC↔phone sync", d: "Top-right ☁️ → sign in with the same email and personal code → enter the same passphrase on both devices to move data encrypted. (AES-256-GCM; the passphrase never leaves your device.)" },
-          { t: "JSON backup", d: "⋮ menu → Data backup · Device sync lets you export / import a JSON backup." }
-        ],
-        secMini: [
-          { t: "Your data", d: "This mini-app's saved values live in Pickle mini-app storage and follow you to any device." },
-          { t: "PC↔phone encrypted sync", d: "☁️ PC↔phone encrypted sync and JSON backup are available on the azc.kr/pro web version." }
-        ],
-        btnCsv: "Open CSV upload",
-        btnSync: "☁️ Sync",
-        btnGuide: "Full guide",
-        inviteTitle: "New to Pickle?",
-        inviteBtn: "🎁 Start Pickle Free (Reset Ticket)",
-        inviteNote: "If you sign up through the invite link, both of you get a full reset ticket. Already using Pickle? Just close this and enjoy!"
-      },
-      ja: {
-        title: "Pickle ヘルパー",
-        close: "閉じる",
-        tabs: { about: "AZC X 紹介", upload: "CSV アップロード", security: "セキュリティ・同期" },
-        aboutTitle: "Pickle が教える AZC X",
-        aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
-        aboutCards: [
-          { t: "スコア (0~100) · グレード (A+~F)", d: "スコアが高いほど買いの魅力が大きいという意味です。90点台は A+・A、70~80点台は B+・B、60点以下は C~F で表示され、横に AI 判定（強力買い・分割買い・様子見など）が付きます。" },
-          { t: "SEXY プロファイル (PS · P3 · PX · PY)", d: "PS は現金・短期資金、P3 は指数・コア、PX は配当・インカム、PY は成長・テンバガー型です。一覧の PS・P3・PX・PY を押すと説明バブルが開きます。" },
-          { t: "前月比 (Δ)", d: "約 20~30 日前の平均スコアとの差です。赤の + は上昇、青の − は下落。±5pt フィルターで大きく動いた銘柄だけを表示できます。" },
-          { t: "DCA", d: "ドルコスト平均法（分割買い）。まとまった資金を一度に入れず、一定の間隔で分けて投資する方法です。青い下線の DCA を押すと説明が開きます。" },
-          { t: "Refresh ポリシー (Free · Beta · Pro)", d: "最新スコアの更新回数は会員ランクで変わります。Free は登録時 1 回 + 毎月 1 回、Beta は毎週 1 回、Pro は毎日 1 回です。" }
-        ],
-        uploadTitle: "ファイル(CSV)アップロードの使い方",
-        uploadIntro: "証券会社や NAVER 証券の残高表をコピー＆ペーストするか、CSV ファイルをアップすると保有資産が一度に反映されます。",
-        uploadSteps: [
-          "上部の + ボタン → 保有資産の一括登録（表 · CSV）を選択",
-          "残高表をそのまま貼り付けるか、CSV / TXT ファイルを選択（推奨列：銘柄名 · ティッカー · 数量 · 平均単価 · 評価額 · 取得原価）",
-          "プレビューで照合された銘柄を確認し、一括登録を押す",
-          "資産 · 配当 · 推移 · 比重 · タイプ別タブに即時反映 — 未分析銘柄は分析待ち（更新予定）と表示されます"
-        ],
-        uploadNote: "数量・平均単価は銘柄カードや詳細画面から直接入力・修正することもできます。",
-        secTitle: "セキュリティ & PC↔スマホ同期",
-        secIntro: "投資データは安全に保管されます。",
-        secWeb: [
-          { t: "データはこのブラウザだけに", d: "資産・数量・CSV でアップした内容はこのブラウザの localStorage にのみ保存され、外部へ平文で送信されません。" },
-          { t: "☁️ PC↔スマホ暗号化同期", d: "右上の ☁️ → 同じメール・個人コードでログイン → 2 台に同じパスワードを入力すると、PC とスマホ間で暗号化された状態でやり取りされます。（AES-256-GCM、パスワードはサーバーへ送信されません）" },
-          { t: "JSON バックアップ", d: "⋮ メニュー → データバックアップ · 端末同期 から JSON の書き出し / 読み込みでバックアップできます。" }
-        ],
-        secMini: [
-          { t: "データについて", d: "このミニアプリの保存値は Pickle ミニアプリのストレージに保管され、どの端末で開いてもそのまま引き継がれます。" },
-          { t: "PC↔スマホ暗号化同期", d: "☁️ PC↔スマホ暗号化同期と JSON バックアップは azc.kr/pro のウェブ版で提供しています。" }
-        ],
-        btnCsv: "CSV アップロードを開く",
-        btnSync: "☁️ 同期",
-        btnGuide: "全体ガイド",
-        inviteTitle: "Pickleをまだお使いでない方へ",
-        inviteBtn: "🎁 Pickleを無料で始める（リセット券）",
-        inviteNote: "招待リンクから登録を完了すると、お二人ともリセット券がもらえます。すでにPickleをお使いの方は閉じてそのままご利用ください。"
-      }
-    };
-
-    let pickleHelperTab = "about";
-
-    function renderPickleHelperBody(d, tab, isWeb) {
-      const esc = (s) => escapeHtml(s);
-      const cards = (list) => list.map(c => `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(c.t)}</div><div>${esc(c.d)}</div></div>`).join("");
-      if (tab === "upload") {
-        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.uploadTitle)}</div><div>${esc(d.uploadIntro)}</div></div>`
-          + d.uploadSteps.map((s, i) => `<div class="pickle-helper-step"><span class="pickle-helper-num">${i + 1}</span><div>${esc(s)}</div></div>`).join("")
-          + `<div class="pickle-helper-card">${esc(d.uploadNote)}</div>`;
-      }
-      if (tab === "security") {
-        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.secTitle)}</div><div>${esc(d.secIntro)}</div></div>`
-          + cards(isWeb ? d.secWeb : d.secMini);
-      }
-      return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.aboutTitle)}</div><div>${esc(d.aboutIntro)}</div></div>`
-        + cards(d.aboutCards);
-    }
-
-    function renderPickleHelper() {
-      const el = (id) => document.getElementById(id);
-      const lang = (typeof getLang === "function") ? getLang() : "ko";
-      const d = PICKLE_HELPER_I18N[lang] || PICKLE_HELPER_I18N.ko;
-      const isWeb = !!el("syncBackdrop");
-      const title = el("pickleHelperTitle");
-      if (title) title.textContent = d.title;
-      const fab = el("btnPickleHelper");
-      if (fab) { fab.setAttribute("aria-label", d.title); fab.setAttribute("title", d.title); }
-      const closeBtn = el("btnPickleHelperClose");
-      if (closeBtn) closeBtn.setAttribute("aria-label", d.close);
-      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(b => {
-        if (d.tabs[b.dataset.phtab]) b.textContent = d.tabs[b.dataset.phtab];
-        const on = b.dataset.phtab === pickleHelperTab;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      const body = el("pickleHelperBody");
-      if (body) body.innerHTML = renderPickleHelperBody(d, pickleHelperTab, isWeb);
-      const bCsv = el("btnPickleHelperCsv");
-      if (bCsv) bCsv.textContent = d.btnCsv;
-      const bSync = el("btnPickleHelperSync");
-      if (bSync) bSync.style.display = isWeb ? "" : "none";
-      const bGuide = el("btnPickleHelperGuide");
-      if (bGuide) bGuide.textContent = d.btnGuide;
-      const invT = el("pickleHelperInviteTitle"); if (invT) invT.textContent = d.inviteTitle;
-      const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
-      const invN = el("pickleHelperInviteNote"); if (invN) invN.textContent = d.inviteNote;
-    }
-
-    (function initPickleHelper() {
-      const el = (id) => document.getElementById(id);
-      const fab = el("btnPickleHelper");
-      const backdrop = el("pickleHelperBackdrop");
-      if (!fab || !backdrop) return;
-      const open = () => { renderPickleHelper(); backdrop.classList.add("open"); };
-      const close = () => backdrop.classList.remove("open");
-      fab.addEventListener("click", open);
-      const closeBtn = el("btnPickleHelperClose");
-      if (closeBtn) closeBtn.addEventListener("click", close);
-      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop.classList.contains("open")) close(); });
-      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(btn => {
-        btn.addEventListener("click", () => { pickleHelperTab = btn.dataset.phtab; renderPickleHelper(); });
-      });
-      const bCsv = el("btnPickleHelperCsv");
-      if (bCsv) bCsv.addEventListener("click", () => {
-        close();
-        const bulk = el("bulkBackdrop");
-        if (bulk) bulk.classList.add("open");
-      });
-      const bSync = el("btnPickleHelperSync");
-      if (bSync) bSync.addEventListener("click", () => {
-        close();
-        const syncBtn = el("btnSyncTop");
-        if (syncBtn) syncBtn.click();
-      });
-      const bGuide = el("btnPickleHelperGuide");
-      if (bGuide) bGuide.addEventListener("click", () => {
-        close();
-        const gb = el("btnOpenGuide");
-        if (gb) { gb.click(); return; }
-        const guide = el("guideBackdrop");
-        if (guide) guide.classList.add("open");
-      });
-      const syncFab = () => {
-        const anyOpen = !!document.querySelector(".backdrop.open, #azcxInstallGuide.open");
-        document.body.classList.toggle("pickle-helper-modal-open", anyOpen);
-      };
-      document.querySelectorAll(".backdrop").forEach(b => {
-        new MutationObserver(syncFab).observe(b, { attributes: true, attributeFilter: ["class"] });
-      });
-      const ig = el("azcxInstallGuide");
-      if (ig) new MutationObserver(syncFab).observe(ig, { attributes: true, attributeFilter: ["class"] });
-      syncFab();
-      renderPickleHelper();
-    })();
 
     (function () {
       var syncModalPill = function () {
