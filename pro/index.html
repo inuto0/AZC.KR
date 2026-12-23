@@ -5935,36 +5935,37 @@
       };
     }
 
-    function parseRpServerStatus(res) {
-      if (!res || res.ok === false || res.valid === false) return null;
+        function parseRpServerStatus(res) {
+      if (!res || typeof res !== "object") return null;
       const tier = rpNormalizeTier(res.tier || res.plan || res.memberTier);
-      const hasSignal = !!(tier || res.allowed !== undefined || res.nextAvailable || res.nextRefreshAt || res.nextDate || res.waitDays !== undefined || res.waitingDays !== undefined || res.lastRefresh || res.lastRefreshAt);
+      const isCooldown = res.ok === false && res.error === "cooldown";
+      if (res.ok === false && !isCooldown) return null;
+      const hasSignal = isCooldown || (res.ok === true && (res.canRefresh !== undefined || res.welcomeAvailable !== undefined || res.nextAvailableAt !== undefined || res.remainingDays !== undefined || res.lastRefreshAt !== undefined));
       if (!hasSignal) return null;
+      const allowed = isCooldown ? false : !!res.canRefresh;
       let nextDate = null;
-      const nextRaw = res.nextAvailable || res.nextRefreshAt || res.nextDate || res.next_date || res.next;
-      if (nextRaw) {
-        const d = new Date(nextRaw);
+      if (res.nextAvailableAt) {
+        const d = new Date(res.nextAvailableAt);
         if (!Number.isNaN(d.getTime())) nextDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
       }
-      let waitDays = null;
-      if (res.waitDays !== undefined && res.waitDays !== null) waitDays = Math.max(0, Number(res.waitDays) || 0);
-      else if (res.waitingDays !== undefined && res.waitingDays !== null) waitDays = Math.max(0, Number(res.waitingDays) || 0);
-      else if (nextDate) {
-        const now = new Date();
-        const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        waitDays = nextDate.getTime() > t0.getTime() ? Math.ceil((nextDate.getTime() - t0.getTime()) / 86400000) : 0;
-      }
-      let allowed = null;
-      if (res.allowed !== undefined && res.allowed !== null) allowed = !!res.allowed;
-      else if (res.consumed !== undefined) allowed = !res.consumed;
-      else if (waitDays !== null) allowed = waitDays === 0;
+      const waitDays = (res.remainingDays !== undefined && res.remainingDays !== null) ? Math.max(0, Number(res.remainingDays) || 0) : null;
+      const waitHours = (res.remainingHours !== undefined && res.remainingHours !== null) ? Math.max(0, Number(res.remainingHours) || 0) : null;
       let lastStr = "";
-      const lastRaw = res.lastRefresh || res.lastRefreshAt || res.last_refresh_at || res.last;
-      if (lastRaw) {
-        const ld = new Date(lastRaw);
-        lastStr = Number.isNaN(ld.getTime()) ? String(lastRaw) : fmtDotDate(ld);
+      if (res.lastRefreshAt) {
+        const ld = new Date(res.lastRefreshAt);
+        lastStr = Number.isNaN(ld.getTime()) ? String(res.lastRefreshAt) : fmtDotDate(ld);
       }
-      return { tier: tier || "", allowed: allowed, nextDate: nextDate, waitDays: waitDays, lastStr: lastStr, source: "server" };
+      return {
+        tier: tier || "",
+        allowed: allowed,
+        welcome: res.welcomeAvailable === true,
+        nextDate: nextDate,
+        waitDays: waitDays,
+        waitHours: waitHours,
+        lastStr: lastStr,
+        count: res.count !== undefined ? Number(res.count) || 0 : null,
+        source: "server"
+      };
     }
     function fetchRpServerStatus(force) {
       const sess = getRpSession();
@@ -5989,7 +5990,7 @@
         btn: { free: "Free (가입1+월1)", beta: "Beta (주 1회)", pro: "Pro (매일 1회)" },
         kStatus: "상태", kLast: "마지막 Refresh", kNext: "다음 Refresh 가능일", kWait: "남은 대기시간",
         stOk: "Refresh 가능", stWelcome: "웰컴 Refresh 가능 (1회)", stWait: "대기 중",
-        now: "지금 가능", none: "기록 없음", dayUnit: "일",
+        now: "지금 가능", none: "기록 없음", dayUnit: "일", hourUnit: "시간",
         msgFreeWelcome: "첫 방문·가입 웰컴 Refresh 1회를 바로 쓰실 수 있어요! 사용 후에도 이번 달 무료 1회가 별도로 제공됩니다.",
         msgFreeOk: "이번 달 무료 Refresh 1회를 원하는 날짜에 사용하실 수 있습니다. 주 1회는 Beta, 매일은 AZC X Pro를 이용해 보세요.",
         msgFreeWait: "이번 달 무료 Refresh를 사용하셨습니다. 다음 가능일은 {next}(다음 달 1일 초기화)입니다.",
@@ -6016,7 +6017,7 @@
         btn: { free: "Free (Join1+Mo1)", beta: "Beta (Weekly)", pro: "Pro (Daily 1)" },
         kStatus: "Status", kLast: "Last Refresh", kNext: "Next available", kWait: "Waiting time",
         stOk: "Refresh available", stWelcome: "Welcome Refresh available (1x)", stWait: "Waiting",
-        now: "Available now", none: "No record", dayUnit: "d",
+        now: "Available now", none: "No record", dayUnit: "d", hourUnit: "h",
         msgFreeWelcome: "Your one-time welcome Refresh is ready! After that, one free Refresh per month is included.",
         msgFreeOk: "You can use your 1 free Refresh this month on any day. Try Beta (weekly) or AZC X Pro for more frequent updates.",
         msgFreeWait: "You used this month's free Refresh. Next available: {next} (resets on the 1st).",
@@ -6043,7 +6044,7 @@
         btn: { free: "Free (登録1+月1)", beta: "Beta (週1回)", pro: "Pro (毎日1回)" },
         kStatus: "状態", kLast: "前回 Refresh", kNext: "次回可能日", kWait: "残り待ち時間",
         stOk: "Refresh 可能", stWelcome: "ウェルカム Refresh 可能（1回）", stWait: "待機中",
-        now: "今すぐ可能", none: "記録なし", dayUnit: "日",
+        now: "今すぐ可能", none: "記録なし", dayUnit: "日", hourUnit: "時間",
         msgFreeWelcome: "登録ウェルカム Refresh 1回をすぐに使えます！使用後も今月の無料1回が別に提供されます。",
         msgFreeOk: "今月の無料 Refresh 1回を好きな日に使えます。週1回は Beta、毎日は AZC X Pro をご利用ください。",
         msgFreeWait: "今月の無料 Refresh を使用しました。次回可能日は {next}（翌月1日リセット）です。",
@@ -6077,13 +6078,13 @@
       const welcomeUsed = localStorage.getItem(RP_WELCOME_KEY) === "1";
       const local = evalRefreshPolicy(plan, lastIso, welcomeUsed, new Date());
       const sv = (rpServerStatus && (!rpServerStatus.tier || rpNormalizeTier(rpServerStatus.tier) === plan)) ? rpServerStatus : null;
-      const svAllowed = !!(sv && sv.allowed !== null && sv.allowed !== undefined);
       const st = sv ? {
-        allowed: svAllowed ? sv.allowed : local.allowed,
-        reason: svAllowed ? (sv.allowed ? (local.reason === "welcome" ? "welcome" : "regular") : "wait") : local.reason,
+        allowed: !!sv.allowed,
+        reason: sv.allowed ? (sv.welcome ? "welcome" : "regular") : "wait",
         lastStr: sv.lastStr || local.lastStr,
         nextDate: sv.nextDate || local.nextDate,
         waitDays: (sv.waitDays !== null && sv.waitDays !== undefined) ? sv.waitDays : local.waitDays,
+        waitHours: (sv.waitHours !== null && sv.waitHours !== undefined) ? sv.waitHours : 0,
         source: "server"
       } : local;
 
@@ -6114,7 +6115,7 @@
       }
       document.getElementById("rpLastText").textContent = st.lastStr || T.none;
       document.getElementById("rpNextText").textContent = st.allowed ? T.now : fmtDotDate(st.nextDate);
-      document.getElementById("rpWaitText").textContent = `${st.waitDays > 0 ? st.waitDays : 0}${T.dayUnit}`;
+      document.getElementById("rpWaitText").textContent = st.waitDays > 0 ? `${st.waitDays}${T.dayUnit}` : ((st.waitHours || 0) > 0 ? `${st.waitHours}${T.hourUnit}` : `0${T.dayUnit}`);
 
       let msg;
       if (plan === "free") msg = st.reason === "welcome" ? T.msgFreeWelcome : (st.allowed ? T.msgFreeOk : T.msgFreeWait.replace("{next}", fmtDotDate(st.nextDate)));
@@ -6197,6 +6198,7 @@
         notice.hidden = false;
         if (notice.scrollIntoView) notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
       };
+      const done = (msg) => { if (typeof showToast === "function") showToast(msg); };
       if (!sess) { showNotice(); return; }
       fetch(RP_API_URL, {
         method: "POST",
@@ -6207,28 +6209,36 @@
         let json = null;
         try { json = JSON.parse(txt); } catch (e) {}
         if (!json) { showNotice(); return; }
-        if (json.ok === false && (json.error === "invalid action" || json.error === "Unsupported action")) { showNotice(); return; }
-        if (json.ok === false) { if (typeof showToast === "function") showToast(T.consumeWait); return; }
-        const consumed = json.consumed === true || json.allowed === true || json.success === true || json.used === true;
-        if (!consumed) {
-          const parsed = parseRpServerStatus(json);
-          if (parsed) rpServerStatus = parsed;
-          renderRefreshPolicy();
-          if (typeof showToast === "function") showToast(T.consumeWait);
+        if (json.ok === false) {
+          if (json.error === "cooldown") {
+            // v1.8 쿨다운: {ok:false, error:"cooldown", tier, nextAvailableAt, remainingDays, remainingHours, lastRefreshAt, count}
+            const parsed = parseRpServerStatus(json);
+            if (parsed) rpServerStatus = parsed;
+            renderRefreshPolicy();
+            done(T.consumeWait);
+            return;
+          }
+          // unauthorized · post_required · invalid action(구버전) 등은 안내 박스 폴백
+          showNotice();
           return;
         }
-        const parsed = parseRpServerStatus(json.status || json);
-        if (parsed) rpServerStatus = parsed;
-        else fetchRpServerStatus(true);
-        try {
-          localStorage.setItem(RP_LAST_KEY, new Date().toISOString());
-          localStorage.setItem(RP_WELCOME_KEY, "1");
-        } catch (e) {}
-        renderRefreshPolicy();
-        if (typeof showToast === "function") showToast(T.consumeOk);
+        if (json.usedWelcome !== undefined || json.lastRefreshAt !== undefined) {
+          // v1.8 성공: {ok:true, tier, usedWelcome, lastRefreshAt, nextAvailableAt, count}
+          try {
+            localStorage.setItem(RP_LAST_KEY, json.lastRefreshAt || new Date().toISOString());
+            localStorage.setItem(RP_WELCOME_KEY, "1");
+          } catch (e) {}
+          fetchRpServerStatus(true).then(() => {
+            renderRefreshPolicy();
+            done(T.consumeOk);
+          });
+          return;
+        }
+        // 그 밖의 ok 응답 → 서버 기준 재조회 후 반영
+        fetchRpServerStatus(true).then(() => { renderRefreshPolicy(); done(T.consumeOk); });
       }).catch(() => { showNotice(); });
     });
-    document.getElementById("btnRpClearRecord").addEventListener("click", () => {
+        document.getElementById("btnRpClearRecord").addEventListener("click", () => {
       localStorage.removeItem(RP_LAST_KEY);
       localStorage.removeItem(RP_WELCOME_KEY);
       rpServerStatus = null;
