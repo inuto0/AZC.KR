@@ -1880,6 +1880,17 @@
     }
     .menu-scroll-btn:active:not(:disabled) { transform: scale(0.95); }
     .menu-scroll-btn:disabled { opacity: 0.35; cursor: default; }
+    /* v1.7 PC↔폰 AES-256-GCM 암호화 동기화 */
+    .sync-block { display: flex; flex-direction: column; gap: 8px; background: var(--fill); border-radius: 14px; padding: 12px; }
+    .sync-status { font-size: 12.5px; font-weight: 700; line-height: 1.45; color: var(--text); }
+    .sync-note { font-size: 12px; line-height: 1.5; color: var(--quiet); }
+    .sync-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); cursor: pointer; }
+    .sync-check input { width: 18px; height: 18px; accent-color: var(--key); flex-shrink: 0; }
+    .sync-btn-row { display: flex; gap: 8px; }
+    .sync-btn-row .btn-primary, .sync-btn-row .btn-ghost { flex: 1 1 0; min-height: 46px; padding: 0 10px; justify-content: center; font-size: 13.5px; white-space: normal; text-align: center; }
+    .sync-msg { min-height: 18px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); word-break: break-word; }
+    .sync-msg.err { color: var(--red); }
+    .sync-msg.ok { color: var(--green); }
   </style>
 
 <style id="azcx-auth-gate-style">
@@ -2670,6 +2681,23 @@
           </div>
         </div>
 
+        <div class="tr-sub-box open" id="menuDataBox" style="gap:8px;margin-top:4px;">
+          <div class="tr-menu-title" id="menuDataTitle">데이터 백업 · 기기 동기화</div>
+          <div class="card-cap" id="menuDataSub" style="line-height:1.45;">JSON 백업 파일로 보관하거나, AES-256 암호화로 PC↔폰 동기화합니다.</div>
+          <div class="btn-row" style="flex-direction:column;">
+            <button class="btn-ghost" id="btnDataExport" type="button" style="justify-content:center;">
+              <span id="btnDataExportLabel">📦 데이터 내보내기 (JSON)</span>
+            </button>
+            <button class="btn-ghost" id="btnDataImport" type="button" style="justify-content:center;">
+              <span id="btnDataImportLabel">📥 데이터 가져오기 (JSON)</span>
+            </button>
+            <input id="syncImportFile" type="file" accept=".json,application/json" style="display:none;">
+            <button class="btn-ghost" id="btnOpenSync" type="button" style="background:var(--key);color:var(--on-key);justify-content:center;">
+              <span id="btnOpenSyncLabel">☁️ PC↔폰 암호화 동기화</span>
+            </button>
+          </div>
+        </div>
+
         <div id="menuSupportLabel" style="margin:12px 4px 2px;font-size:16px;font-weight:800;color:var(--text);">문의</div>
 
         <a class="tr-menu-item" id="btnMenuFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform" target="_blank" rel="noopener noreferrer">
@@ -2707,6 +2735,34 @@
           <button class="menu-scroll-btn" id="btnMenuScrollDown" type="button" aria-label="아래로 스크롤" title="아래로 스크롤">▼</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- v1.7: PC↔폰 AES-256-GCM 암호화 동기화 -->
+  <div class="backdrop" id="syncBackdrop" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+    <div class="sheet sync-sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="syncTitle">☁️ PC↔폰 암호화 동기화</h2>
+        <button class="icon-btn" id="btnSyncClose" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="sync-status" id="syncStatusLine">상태: 아직 동기화 안 함 · 로컬 전용</div>
+      <div class="sync-block">
+        <label class="field-label" for="syncPass" id="syncPassLabel">동기화 암호 (4자 이상)</label>
+        <input class="input" id="syncPass" type="password" autocomplete="new-password" placeholder="동기화 암호 (4자 이상)">
+        <label class="sync-check"><input id="syncRemember" type="checkbox"> <span id="syncRememberLabel">이 기기에 암호 기억</span></label>
+      </div>
+      <div class="sync-note" id="syncPrivacyNote">브라우저에서 AES-256으로 암호화한 뒤 저장합니다. 서버·시트에는 암호문만 남아 관리자도 내용을 볼 수 없습니다. 암호를 잊으면 복호화할 수 없으니 JSON 백업도 함께 보관하세요.</div>
+      <div class="tr-seg" id="syncAutoSeg" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+        <button class="tr-seg-btn" type="button" data-syncauto="off" id="syncAutoOff">자동 동기화 OFF</button>
+        <button class="tr-seg-btn" type="button" data-syncauto="on" id="syncAutoOn">자동 동기화 ON</button>
+      </div>
+      <div class="sync-btn-row">
+        <button class="btn-primary" id="btnSyncPush" type="button">지금 올리기 (PC→서버)</button>
+        <button class="btn-ghost" id="btnSyncPull" type="button">지금 내려받기 (서버→폰)</button>
+      </div>
+      <div class="sync-msg" id="syncMsg" role="status" aria-live="polite"></div>
     </div>
   </div>
 
@@ -4599,6 +4655,7 @@
       document.querySelectorAll("#langSeg .tr-seg-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.lang === lang);
       });
+      if (typeof window.azcxSyncApplyLang === "function") window.azcxSyncApplyLang();
     }
 
     function getTaxRate() {
@@ -4993,9 +5050,10 @@
           </div>
           <div class="guide-card">
             <div class="guide-card-title">5. 데이터 관리 및 기기 이전</div>
-            <div class="guide-step"><span class="guide-num">1</span><div><strong>저장 위치와 보안</strong>: 보유 종목·수량·평단가·평가금액·CSV 내용·메모는 서버·구글 시트·GitHub 어디에도 전송되지 않고 <strong>사용 중인 브라우저의 저장소(localStorage)</strong>에만 저장됩니다. 다른 회원이나 운영자도 내 자산 내역을 볼 수 없습니다.</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div><strong>서버로 오가는 정보</strong>: 로그인 확인(이메일 + 개인 코드), 시세·점수 조회용 <strong>티커명만</strong>(수량·금액 없음), 미등록 종목 추가 시 요청 티커명뿐입니다.</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div><strong>기기 이전 방법</strong>: 기기·브라우저 간 자동 동기화는 되지 않습니다. 새 기기에서 <code>https://www.azc.kr/pro/</code> 로그인 후 <strong>+ 메뉴 → 보유 자산 일괄 등록 (표 · CSV)</strong>로 같은 CSV/표를 다시 올리면 <strong>자산·배당(공시/전년)·비중·추이</strong>가 바로 복원됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>저장 위치와 보안</strong>: 보유 종목·수량·평단가·평가금액·CSV 내용·메모는 기본적으로 <strong>사용 중인 브라우저의 저장소(localStorage)</strong>에만 저장됩니다. ⋮ 메뉴의 <strong>PC↔폰 AES-256 암호화 동기화</strong>를 직접 켜면 브라우저에서 암호화한 암호문만 서버(<code>UserSync</code> 시트)에 올라가며, 관리자·다른 회원은 내용을 볼 수 없습니다.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>서버로 오가는 정보</strong>: 로그인 확인(이메일 + 개인 코드), 시세·점수 조회용 <strong>티커명만</strong>(수량·금액 없음), 미등록 종목 추가 시 요청 티커명, 동기화를 켠 경우 <strong>AES-256-GCM 암호문</strong>뿐입니다.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>기기 이전 방법</strong>: ⋮ 메뉴 → <strong>데이터 내보내기 (JSON)</strong>으로 백업 파일을 받아 새 기기에서 <strong>데이터 가져오기 (JSON)</strong>으로 불러오거나, <strong>PC↔폰 AES-256 암호화 동기화</strong>에서 같은 동기화 암호를 입력해 <strong>지금 올리기 → 지금 내려받기</strong>로 옮길 수 있습니다. <strong>+ 메뉴 → 보유 자산 일괄 등록 (표 · CSV)</strong>로 같은 CSV/표를 다시 올려도 <strong>자산·배당(공시/전년)·비중·추이</strong>가 복원됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div><strong>PC↔폰 AES-256 암호화 동기화</strong>: ⋮ 메뉴에서 동기화 암호(4자 이상)를 정하면 <strong>PBKDF2-SHA256 100,000회 + AES-256-GCM</strong>으로 브라우저에서 암호화한 봉투만 서버에 저장됩니다. 서버·시트에는 암호문만 남아 관리자도 내용을 볼 수 없습니다. 암호를 잊으면 복호화할 수 없으니 <strong>JSON 백업</strong>도 함께 보관하세요. <strong>자동 동기화 ON</strong> + <strong>이 기기에 암호 기억</strong>을 켜면 변경 시 자동으로 올리고, 로그인 시 서버가 더 최신이면 내려받기를 제안합니다.</div></div>
             <div class="guide-tip"><strong>주의</strong> 공용 PC·같은 브라우저 프로필에서는 보일 수 있으며, 브라우저의 사이트 데이터·캐시를 삭제하면 등록한 자산이 초기화됩니다. 등록한 CSV 원본을 구글 드라이브나 본인 메모장에 보관해 두면 기기 변경·초기화 시 10초 만에 복구할 수 있습니다.</div>
           </div>
           <div class="guide-card">
@@ -5135,9 +5193,10 @@
           </div>
           <div class="guide-card">
             <div class="guide-card-title">3. Data Storage & Moving Devices</div>
-            <div class="guide-step"><span class="guide-num">1</span><div><strong>Stored only in this browser</strong>: holdings, quantities, average cost, valuation, CSV contents and notes never go to the server, Google Sheets or GitHub — they stay in this browser's <code>localStorage</code>. Other members and the operator cannot see your portfolio.</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div><strong>What the server sees</strong>: login verification (email + personal code), ticker names only for quotes and scores (no quantities or amounts), and the requested ticker when adding an unlisted stock.</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div><strong>Moving devices</strong>: there is no automatic sync between devices or browsers. On the new device, sign in at <code>https://www.azc.kr/pro/</code> and upload the same CSV/table again via <strong>+ → Bulk Import Holdings (Table · CSV)</strong> to restore assets, dividends (filed/prior year), weights and trend.</div></div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>Stored only in this browser</strong>: by default, holdings, quantities, average cost, valuation, CSV contents and notes stay in this browser's <code>localStorage</code>. If you turn on <strong>PC↔Phone AES-256 Encrypted Sync</strong> in the ⋮ menu, only ciphertext encrypted in your browser is uploaded to the server (<code>UserSync</code> sheet); other members and the operator cannot read it.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>What the server sees</strong>: login verification (email + personal code), ticker names only for quotes and scores (no quantities or amounts), the requested ticker when adding an unlisted stock, and — when sync is on — only an <strong>AES-256-GCM ciphertext</strong>.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>Moving devices</strong>: in the ⋮ menu use <strong>Export Data (JSON)</strong> and <strong>Import Data (JSON)</strong> on the new device, or enter the same sync passphrase in <strong>PC↔Phone AES-256 Encrypted Sync</strong> and use <strong>Upload Now → Download Now</strong>. You can also upload the same CSV/table again via <strong>+ → Bulk Import Holdings (Table · CSV)</strong> to restore assets, dividends (filed/prior year), weights and trend.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div><strong>PC↔Phone AES-256 Encrypted Sync</strong>: choose a sync passphrase (4+ characters) in the ⋮ menu. Data is encrypted in your browser with <strong>PBKDF2-SHA256 100,000 iterations + AES-256-GCM</strong> and only the envelope is stored on the server; even the operator cannot read it. If you forget the passphrase it cannot be decrypted — keep a <strong>JSON backup</strong> too. With <strong>Auto Sync ON</strong> + <strong>Remember passphrase on this device</strong>, changes are uploaded automatically and a newer server copy is offered on login.</div></div>
             <div class="guide-tip"><strong>Note</strong> A shared PC or browser profile may show your data. Clearing site data or cache resets your holdings. Keep the original CSV in Drive or a note to restore in 10 seconds.</div>
           </div>
         `
@@ -5263,9 +5322,10 @@
           </div>
           <div class="guide-card">
             <div class="guide-card-title">3. データ管理と端末の移行</div>
-            <div class="guide-step"><span class="guide-num">1</span><div><strong>保存場所と保護</strong>: 保有銘柄・数量・平均単価・評価額・CSV内容・メモはサーバー・Googleシート・GitHubへ送信されず、<strong>お使いのブラウザの保存領域(localStorage)</strong>にのみ保存されます。他の会員や運営者もあなたの資産内容は見られません。</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div><strong>サーバーとの通信</strong>: ログイン確認(メール + 個人コード)、相場・スコア取得用の<strong>ティッカー名のみ</strong>(数量・金額なし)、未登録銘柄追加時のリクエスト銘柄名だけです。</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div><strong>端末の移行</strong>: 端末・ブラウザ間の自動同期はありません。新しい端末で <code>https://www.azc.kr/pro/</code> にログインし、<strong>+ メニュー → 保有資産一括登録（表・CSV）</strong>から同じCSV/表を再度アップロードすると、<strong>資産・配当(公表/前年)・比重・推移</strong>がすぐ復元されます。</div></div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>保存場所と保護</strong>: 保有銘柄・数量・平均単価・評価額・CSV内容・メモは基本的に<strong>お使いのブラウザの保存領域(localStorage)</strong>にのみ保存されます。⋮ メニューの <strong>PC↔スマホ暗号化同期</strong>を自分でオンにすると、ブラウザで暗号化した暗号文だけがサーバー（<code>UserSync</code> シート）に保存され、運営者・他の会員は内容を見られません。</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>サーバーとの通信</strong>: ログイン確認(メール + 個人コード)、相場・スコア取得用の<strong>ティッカー名のみ</strong>(数量・金額なし)、未登録銘柄追加時のリクエスト銘柄名、同期をオンにした場合は<strong>AES-256-GCMの暗号文</strong>のみです。</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>端末の移行</strong>: ⋮ メニューの <strong>データ書き出し (JSON)</strong> でバックアップを取り、新しい端末で <strong>データ読み込み (JSON)</strong> から読み込むか、<strong>PC↔スマホ暗号化同期</strong>で同じ同期パスワードを入力して <strong>今すぐアップロード → 今すぐダウンロード</strong> で移行できます。または <strong>+ メニュー → 保有資産一括登録（表・CSV）</strong>から同じCSV/表を再度アップロードしても<strong>資産・配当(公表/前年)・比重・推移</strong>が復元されます。</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div><strong>PC↔スマホ暗号化同期</strong>: ⋮ メニューで同期パスワード(4文字以上)を決めると、<strong>PBKDF2-SHA256 100,000回 + AES-256-GCM</strong> でブラウザ内で暗号化した封筒だけがサーバーに保存されます。サーバー・シートには暗号文しか残らず運営者も内容を見られません。パスワードを忘れると復号できないため <strong>JSON バックアップ</strong>も保管してください。<strong>自動同期 ON</strong> と <strong>この端末にパスワードを記憶</strong>を有効にすると、変更時に自動アップロードし、ログイン時にサーバーが新しい場合はダウンロードを提案します。</div></div>
             <div class="guide-tip"><strong>ご注意</strong> 共有PCや同じブラウザプロフィールでは見える場合があり、サイトデータ・キャッシュを削除すると登録資産は初期化されます。CSV原本をGoogleドライブ等に保管しておくと安心です。</div>
           </div>
         `
@@ -7211,6 +7271,751 @@
   }
   window.addEventListener("storage", sync);
   sync();
+})();
+</script>
+
+<script id="azcx-sync-js">
+/* v1.7 PC↔폰 AES-256-GCM 암호화 동기화 (azc.kr/pro/)
+ * - 스냅샷(JSON) → (가능하면 gzip) → PBKDF2-SHA256 100,000회 → AES-256-GCM → 봉투 {v, z, s, i, c}
+ * - 서버(Apps Script v1.7 /exec, action sync_put·sync_get)에는 암호문 봉투만 저장한다.
+ * - 동기화 암호는 서버로 보내지 않으며, '이 기기에 암호 기억'을 켰을 때만 이 브라우저 localStorage에 남는다.
+ */
+(function () {
+  "use strict";
+
+  var SYNC_URL = "https://script.google.com/macros/s/AKfycbyCmxXGVtlFRzcWdGWhv8YFZqtefNt_nz9AVogaXmLGvfVC2LLVMmpuIUrBg5PBsaJJXg/exec";
+  var SESSION_KEY = "azcx_member_session_v1";
+  var META_KEY = "azcx_sync_meta_v1";
+  var JUST_PULLED_KEY = "azcx_sync_just_pulled";
+  var SYNC_MAX_BYTES = 45000;
+  var PBKDF2_ITER = 100000;
+  var AUTO_DEBOUNCE_MS = 1800;
+
+  var SUSPEND = false;
+  var busy = false;
+  var autoTimer = null;
+
+  var SYNC_T = {
+    ko: {
+      menuTitle: "데이터 백업 · 기기 동기화",
+      menuSub: "JSON 백업 파일로 보관하거나, AES-256 암호화로 PC↔폰 동기화합니다.",
+      exportBtn: "📦 데이터 내보내기 (JSON)",
+      importBtn: "📥 데이터 가져오기 (JSON)",
+      openSyncBtn: "☁️ PC↔폰 암호화 동기화",
+      modalTitle: "☁️ PC↔폰 암호화 동기화",
+      passLabel: "동기화 암호 (4자 이상)",
+      passPh: "동기화 암호 (4자 이상)",
+      remember: "이 기기에 암호 기억",
+      privacyNote: "브라우저에서 AES-256으로 암호화한 뒤 저장합니다. 서버·시트에는 암호문만 남아 관리자도 내용을 볼 수 없습니다. 암호를 잊으면 복호화할 수 없으니 JSON 백업도 함께 보관하세요.",
+      autoOff: "자동 동기화 OFF",
+      autoOn: "자동 동기화 ON",
+      pushBtn: "지금 올리기 (PC→서버)",
+      pullBtn: "지금 내려받기 (서버→폰)",
+      statusNever: "상태: 아직 동기화 안 함 · 로컬 전용",
+      statusPushPrefix: "마지막 올리기 ",
+      statusPullPrefix: "마지막 내려받기 ",
+      statusServerPrefix: "서버 최신 ",
+      statusLoginNeeded: "로그인 후 사용할 수 있습니다",
+      msgLogin: "먼저 이메일·개인 코드로 로그인해 주세요.",
+      msgPassShort: "동기화 암호를 4자 이상 입력해 주세요.",
+      msgNoCrypto: "이 브라우저는 암호화(Web Crypto)를 지원하지 않습니다.",
+      msgEncrypting: "🔐 암호화하는 중…",
+      msgPushing: "☁️ 서버로 올리는 중…",
+      msgPushedPrefix: "☁️ 서버에 올렸어요 (",
+      msgPulling: "☁️ 서버에서 내려받는 중…",
+      msgNotFound: "서버에 저장된 데이터가 없습니다. 먼저 올려 주세요.",
+      msgDecrypting: "🔓 복호화하는 중…",
+      msgPulled: "☁️ 서버 데이터를 내려받았습니다. 화면을 새로 불러옵니다…",
+      msgWrongPass: "암호가 맞지 않거나 데이터가 손상되었습니다.",
+      msgServerOld: "서버 스크립트(v1.7) 배포 후 사용할 수 있습니다.",
+      msgTooLarge: "데이터가 너무 커서(45,000자 초과) 올릴 수 없습니다. JSON 백업을 보관해 주세요.",
+      msgUnauthorized: "로그인 정보가 확인되지 않았습니다. 다시 로그인해 주세요.",
+      msgNetwork: "서버 연결에 실패했어요. 잠시 후 다시 시도해 주세요.",
+      msgInvalidPayload: "서버 데이터 형식을 읽을 수 없습니다.",
+      msgPullConfirm: "서버 데이터로 이 기기의 로컬 데이터를 덮어씁니다. 계속할까요?",
+      msgNewer: "☁️ 서버에 더 최신 데이터가 있습니다. 지금 내려받을까요?",
+      msgAutoNeedPass: "자동 동기화는 '이 기기에 암호 기억'을 켜고 암호를 입력해야 켜집니다.",
+      msgAutoOn: "자동 동기화를 켰습니다.",
+      msgAutoOff: "자동 동기화를 껐습니다.",
+      msgAutoPushed: "☁️ 자동 동기화: 서버에 올림",
+      toastPulled: "☁️ 서버 데이터로 동기화했어요",
+      exported: "📦 JSON 백업 파일을 내려받았습니다",
+      imported: "📥 JSON 백업을 불러왔습니다. 화면을 새로 불러옵니다…",
+      importConfirm: "이 JSON 백업으로 이 기기의 데이터를 덮어씁니다. 계속할까요?",
+      importInvalid: "올바른 AZC X Pro JSON 백업 파일이 아닙니다.",
+      importReadErr: "JSON 파일을 읽지 못했습니다."
+    },
+    en: {
+      menuTitle: "Data Backup · Device Sync",
+      menuSub: "Keep a JSON backup file or sync PC↔phone with AES-256 encryption.",
+      exportBtn: "📦 Export Data (JSON)",
+      importBtn: "📥 Import Data (JSON)",
+      openSyncBtn: "☁️ PC↔Phone Encrypted Sync",
+      modalTitle: "☁️ PC↔Phone Encrypted Sync",
+      passLabel: "Sync Passphrase (4+ characters)",
+      passPh: "Sync passphrase (4+ characters)",
+      remember: "Remember passphrase on this device",
+      privacyNote: "Encrypted in your browser with AES-256 before upload. Only ciphertext is stored on the server/sheet, so even the operator cannot read it. If you forget the passphrase it cannot be decrypted — keep a JSON backup too.",
+      autoOff: "Auto Sync OFF",
+      autoOn: "Auto Sync ON",
+      pushBtn: "Upload Now (PC→Cloud)",
+      pullBtn: "Download Now (Cloud→Phone)",
+      statusNever: "Status: not synced yet · local only",
+      statusPushPrefix: "Last upload ",
+      statusPullPrefix: "Last download ",
+      statusServerPrefix: "Server latest ",
+      statusLoginNeeded: "Log in to use",
+      msgLogin: "Please sign in with your email and personal code first.",
+      msgPassShort: "Enter a sync passphrase of at least 4 characters.",
+      msgNoCrypto: "This browser does not support Web Crypto encryption.",
+      msgEncrypting: "🔐 Encrypting…",
+      msgPushing: "☁️ Uploading to server…",
+      msgPushedPrefix: "☁️ Uploaded to server (",
+      msgPulling: "☁️ Downloading from server…",
+      msgNotFound: "No data on the server yet. Upload first.",
+      msgDecrypting: "🔓 Decrypting…",
+      msgPulled: "☁️ Downloaded server data. Reloading…",
+      msgWrongPass: "Wrong passphrase or corrupted data.",
+      msgServerOld: "Available after the v1.7 server script is deployed.",
+      msgTooLarge: "Data is too large (over 45,000 chars). Keep a JSON backup instead.",
+      msgUnauthorized: "Login not verified. Please sign in again.",
+      msgNetwork: "Could not reach the server. Try again shortly.",
+      msgInvalidPayload: "Could not read the server data format.",
+      msgPullConfirm: "This will overwrite this device's local data with the server data. Continue?",
+      msgNewer: "☁️ The server has newer data. Download it now?",
+      msgAutoNeedPass: "Auto Sync needs 'Remember passphrase on this device' checked with a passphrase.",
+      msgAutoOn: "Auto Sync is on.",
+      msgAutoOff: "Auto Sync is off.",
+      msgAutoPushed: "☁️ Auto Sync: uploaded to server",
+      toastPulled: "☁️ Synced from server",
+      exported: "📦 JSON backup file downloaded",
+      imported: "📥 JSON backup loaded. Reloading…",
+      importConfirm: "This will overwrite this device's data with the JSON backup. Continue?",
+      importInvalid: "Not a valid AZC X Pro JSON backup file.",
+      importReadErr: "Could not read the JSON file."
+    },
+    ja: {
+      menuTitle: "データバックアップ・端末同期",
+      menuSub: "JSONバックアップで保管するか、AES-256暗号化でPC↔スマホ同期します。",
+      exportBtn: "📦 データ書き出し (JSON)",
+      importBtn: "📥 データ読み込み (JSON)",
+      openSyncBtn: "☁️ PC↔スマホ暗号化同期",
+      modalTitle: "☁️ PC↔スマホ暗号化同期",
+      passLabel: "同期パスワード (4文字以上)",
+      passPh: "同期パスワード (4文字以上)",
+      remember: "この端末にパスワードを記憶",
+      privacyNote: "ブラウザでAES-256に暗号化してから保存します。サーバー・シートには暗号文だけが残るため、管理者も内容を見られません。パスワードを忘れると復号できないので、JSONバックアップも一緒に保管してください。",
+      autoOff: "自動同期 OFF",
+      autoOn: "自動同期 ON",
+      pushBtn: "今すぐアップロード (PC→サーバー)",
+      pullBtn: "今すぐダウンロード (サーバー→スマホ)",
+      statusNever: "状態: まだ同期なし・ローカル専用",
+      statusPushPrefix: "最終アップロード ",
+      statusPullPrefix: "最終ダウンロード ",
+      statusServerPrefix: "サーバー最新 ",
+      statusLoginNeeded: "ログイン後に利用できます",
+      msgLogin: "先にメール・個人コードでログインしてください。",
+      msgPassShort: "同期パスワードを4文字以上入力してください。",
+      msgNoCrypto: "このブラウザは暗号化(Web Crypto)に対応していません。",
+      msgEncrypting: "🔐 暗号化中…",
+      msgPushing: "☁️ サーバーへアップロード中…",
+      msgPushedPrefix: "☁️ サーバーに保存しました (",
+      msgPulling: "☁️ サーバーからダウンロード中…",
+      msgNotFound: "サーバーにデータがありません。先にアップロードしてください。",
+      msgDecrypting: "🔓 復号中…",
+      msgPulled: "☁️ サーバーデータを取得しました。画面を再読み込みします…",
+      msgWrongPass: "パスワードが違うか、データが破損しています。",
+      msgServerOld: "サーバースクリプト(v1.7)のデプロイ後に使えます。",
+      msgTooLarge: "データが大きすぎます(45,000文字超)。JSONバックアップを保管してください。",
+      msgUnauthorized: "ログイン情報を確認できません。再度ログインしてください。",
+      msgNetwork: "サーバーに接続できませんでした。しばらくして再試行してください。",
+      msgInvalidPayload: "サーバーデータの形式を読み取れません。",
+      msgPullConfirm: "サーバーのデータでこの端末のローカルデータを上書きします。続けますか？",
+      msgNewer: "☁️ サーバーに新しいデータがあります。今すぐダウンロードしますか？",
+      msgAutoNeedPass: "自動同期は「この端末にパスワードを記憶」をオンにしてパスワードを入力すると使えます。",
+      msgAutoOn: "自動同期をオンにしました。",
+      msgAutoOff: "自動同期をオフにしました。",
+      msgAutoPushed: "☁️ 自動同期: サーバーへ保存",
+      toastPulled: "☁️ サーバーと同期しました",
+      exported: "📦 JSONバックアップを保存しました",
+      imported: "📥 JSONバックアップを読み込みました。再読み込みします…",
+      importConfirm: "このJSONバックアップでこの端末のデータを上書きします。続けますか？",
+      importInvalid: "正しい AZC X Pro のJSONバックアップではありません。",
+      importReadErr: "JSONファイルを読み込めませんでした。"
+    }
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function lang() {
+    var l = localStorage.getItem("dash_lang");
+    return (l === "en" || l === "ja") ? l : "ko";
+  }
+  function t() {
+    return SYNC_T[lang()] || SYNC_T.ko;
+  }
+
+  function showSyncToast(msg) {
+    if (typeof window.showToast === "function") { window.showToast(msg); return; }
+    try {
+      var tEl = el("toast");
+      if (!tEl) return;
+      tEl.textContent = msg;
+      tEl.classList.add("show");
+      setTimeout(function () { tEl.classList.remove("show"); }, 1800);
+    } catch (e) {}
+  }
+
+  // ---------- localStorage data selection / snapshot ----------
+  // 동기화·JSON 백업에 담을 개인 데이터 키 (샘플 시드 플래그와 새로고침 쿼터는 기기별 값이라 제외)
+  function isSyncDataKey(k) {
+    if (!k) return false;
+    if (k === "azcx_plan_v3") return true;
+    if (k.indexOf("dash_") !== 0) return false;
+    if (k === "dash_refresh_plan" || k === "dash_last_refresh_at" || k === "dash_welcome_used") return false;
+    return true;
+  }
+
+  // JSON 내보내기·가져오기와 동기화가 함께 쓰는 스냅샷 구조
+  // { app: 'azc-x-pro', v: 1, exportedAt: ISO, data: { 'dash_...': '<string>', ... } }
+  function azcxCollectSnapshot() {
+    var data = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && isSyncDataKey(k)) {
+        var v = localStorage.getItem(k);
+        if (typeof v === "string") data[k] = v;
+      }
+    }
+    return { app: "azc-x-pro", v: 1, exportedAt: new Date().toISOString(), data: data };
+  }
+
+  function azcxNormalizeSnapshot(obj) {
+    if (!obj || typeof obj !== "object") return null;
+    var data = null;
+    if (obj.data && typeof obj.data === "object" && !Array.isArray(obj.data)) {
+      data = obj.data;
+    } else {
+      var flat = {};
+      Object.keys(obj).forEach(function (k) { if (isSyncDataKey(k)) flat[k] = obj[k]; });
+      if (Object.keys(flat).length) data = flat;
+    }
+    if (!data) return null;
+    var clean = {};
+    Object.keys(data).forEach(function (k) {
+      if (isSyncDataKey(k) && typeof data[k] === "string") clean[k] = data[k];
+    });
+    if (!Object.keys(clean).length) return null;
+    return { app: "azc-x-pro", v: 1, exportedAt: obj.exportedAt || new Date().toISOString(), data: clean };
+  }
+
+  function azcxApplySnapshot(snap) {
+    var clean = azcxNormalizeSnapshot(snap);
+    if (!clean) throw new Error("invalid_payload");
+    SUSPEND = true;
+    try {
+      var removeKeys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && isSyncDataKey(k)) removeKeys.push(k);
+      }
+      for (var j = 0; j < removeKeys.length; j++) localStorage.removeItem(removeKeys[j]);
+      Object.keys(clean.data).forEach(function (key) { localStorage.setItem(key, clean.data[key]); });
+      if (localStorage.getItem("dash_seeded") === null) localStorage.setItem("dash_seeded", "1");
+    } finally { SUSPEND = false; }
+  }
+
+  // 직전에 올리거나 내려받은 내용과 같은지 비교하기 위한 간단 해시 (내용 지문)
+  function azcxSnapshotHash(snap) {
+    var data = (snap && snap.data) ? snap.data : (snap || {});
+    var keys = Object.keys(data).filter(isSyncDataKey).sort();
+    var s = keys.map(function (k) { return k + "=" + data[k]; }).join("\n");
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(16) + ":" + s.length;
+  }
+
+  // ---------- session / sync meta ----------
+  function loadSyncSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      return (s && s.email && s.myCode) ? s : null;
+    } catch (e) { return null; }
+  }
+  function loadSyncMeta() {
+    try {
+      var m = JSON.parse(localStorage.getItem(META_KEY) || "{}");
+      return (m && typeof m === "object") ? m : {};
+    } catch (e) { return {}; }
+  }
+  function saveSyncMeta(m) {
+    try { localStorage.setItem(META_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+
+  // ---------- Web Crypto helpers ----------
+  function hasCrypto() {
+    return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
+  }
+  function bytesToB64(u8) {
+    var s = "";
+    var CH = 0x8000;
+    for (var i = 0; i < u8.length; i += CH) {
+      s += String.fromCharCode.apply(null, u8.subarray(i, Math.min(i + CH, u8.length)));
+    }
+    return btoa(s);
+  }
+  function b64ToBytes(b64) {
+    var s = atob(String(b64));
+    var u8 = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u8[i] = s.charCodeAt(i);
+    return u8;
+  }
+  async function gzipBytes(u8) {
+    if (typeof CompressionStream === "undefined") return null;
+    try {
+      var cs = new CompressionStream("gzip");
+      var stream = new Blob([u8]).stream().pipeThrough(cs);
+      var ab = await new Response(stream).arrayBuffer();
+      return new Uint8Array(ab);
+    } catch (e) { return null; }
+  }
+  async function gunzipBytes(u8) {
+    if (typeof DecompressionStream === "undefined") throw new Error("invalid_payload");
+    var ds = new DecompressionStream("gzip");
+    var stream = new Blob([u8]).stream().pipeThrough(ds);
+    var ab = await new Response(stream).arrayBuffer();
+    return new Uint8Array(ab);
+  }
+  async function deriveAesKey(passphrase, salt) {
+    var baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: salt, iterations: PBKDF2_ITER, hash: "SHA-256" },
+      baseKey,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"]
+    );
+  }
+
+  // obj → (선택 gzip) → PBKDF2(SHA-256, 100000회, 16바이트 salt) → AES-256-GCM(12바이트 IV) → 봉투 문자열
+  async function azcxEncryptPayload(obj, passphrase) {
+    var pass = String(passphrase == null ? "" : passphrase);
+    if (pass.length < 4) throw new Error("passphrase_too_short");
+    if (!hasCrypto()) throw new Error("webcrypto_unavailable");
+    var plain = new TextEncoder().encode(JSON.stringify(obj));
+    var z = 0;
+    var body = plain;
+    var gz = await gzipBytes(plain);
+    if (gz && gz.length > 0 && gz.length < plain.length) { body = gz; z = 1; }
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var key = await deriveAesKey(pass, salt);
+    var ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, body);
+    var env = { v: 1, z: z, s: bytesToB64(salt), i: bytesToB64(iv), c: bytesToB64(new Uint8Array(ct)) };
+    return JSON.stringify(env);
+  }
+
+  async function azcxDecryptPayload(envelopeStr, passphrase) {
+    var pass = String(passphrase == null ? "" : passphrase);
+    if (!hasCrypto()) throw new Error("webcrypto_unavailable");
+    var env;
+    try { env = JSON.parse(String(envelopeStr)); } catch (e) { throw new Error("invalid_envelope"); }
+    if (!env || env.v !== 1 || !env.s || !env.i || !env.c) throw new Error("invalid_envelope");
+    var salt = b64ToBytes(env.s);
+    var iv = b64ToBytes(env.i);
+    var ct = b64ToBytes(env.c);
+    var key = await deriveAesKey(pass, salt);
+    var plainBuf;
+    try {
+      plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
+    } catch (e) {
+      throw new Error("wrong_passphrase");
+    }
+    var bytes = new Uint8Array(plainBuf);
+    if (env.z === 1) bytes = await gunzipBytes(bytes);
+    var obj;
+    try { obj = JSON.parse(new TextDecoder().decode(bytes)); } catch (e) { throw new Error("invalid_payload"); }
+    if (!obj || typeof obj !== "object") throw new Error("invalid_payload");
+    return obj;
+  }
+
+  // ---------- server (Apps Script v1.7 /exec, doPost) ----------
+  function syncRequest(body) {
+    return fetch(SYNC_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body)
+    }).then(function (res) { return res.text(); }).then(function (txt) {
+      var json;
+      try { json = JSON.parse(txt); } catch (e) {
+        var err = new Error("server_old"); err.code = "server_old"; throw err;
+      }
+      if (json && json.ok === false && (json.error === "invalid action" || json.error === "Unsupported action")) {
+        var e2 = new Error("server_old"); e2.code = "server_old"; throw e2;
+      }
+      return json;
+    });
+  }
+
+  function setSyncMsg(text, kind) {
+    var e = el("syncMsg");
+    if (!e) return;
+    e.textContent = text || "";
+    e.className = "sync-msg" + (kind ? " " + kind : "");
+  }
+
+  function handleSyncError(res) {
+    var tx = t();
+    if (!res) { setSyncMsg(tx.msgNetwork, "err"); return; }
+    if (res.error === "unauthorized") setSyncMsg(tx.msgUnauthorized, "err");
+    else if (res.error === "too_large") setSyncMsg(tx.msgTooLarge, "err");
+    else if (res.error === "invalid action" || res.error === "server_old") setSyncMsg(tx.msgServerOld, "err");
+    else setSyncMsg(tx.msgNetwork + " (" + String(res.error || "error") + ")", "err");
+  }
+  function handleSyncException(err) {
+    var tx = t();
+    var code = (err && err.message) ? err.message : "";
+    if (err && err.code === "server_old") setSyncMsg(tx.msgServerOld, "err");
+    else if (code === "wrong_passphrase") setSyncMsg(tx.msgWrongPass, "err");
+    else if (code === "invalid_payload" || code === "invalid_envelope") setSyncMsg(tx.msgInvalidPayload, "err");
+    else if (code === "passphrase_too_short") setSyncMsg(tx.msgPassShort, "err");
+    else if (code === "webcrypto_unavailable") setSyncMsg(tx.msgNoCrypto, "err");
+    else setSyncMsg(tx.msgNetwork, "err");
+  }
+
+  function fmtSyncTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso || "");
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function currentPass() {
+    var pe = el("syncPass");
+    var v = pe ? String(pe.value || "").trim() : "";
+    if (v) return v;
+    var m = loadSyncMeta();
+    return (m.remember && m.pass) ? String(m.pass) : "";
+  }
+
+  // ---------- push / pull ----------
+  async function azcxSyncPush(opts) {
+    opts = opts || {};
+    var tx = t();
+    var sess = loadSyncSession();
+    if (!sess) { if (!opts.silent) setSyncMsg(tx.msgLogin, "err"); return false; }
+    var pass = opts.pass || currentPass();
+    if (!pass || pass.length < 4) { if (!opts.silent) setSyncMsg(tx.msgPassShort, "err"); return false; }
+    if (!hasCrypto()) { if (!opts.silent) setSyncMsg(tx.msgNoCrypto, "err"); return false; }
+    if (busy) return false;
+    busy = true;
+    try {
+      if (!opts.silent) setSyncMsg(tx.msgEncrypting, "");
+      var snap = azcxCollectSnapshot();
+      var envelope = await azcxEncryptPayload(snap, pass);
+      if (envelope.length > SYNC_MAX_BYTES) { setSyncMsg(tx.msgTooLarge, "err"); return false; }
+      if (!opts.silent) setSyncMsg(tx.msgPushing, "");
+      var res = await syncRequest({ action: "sync_put", email: sess.email, code: sess.myCode, payload: envelope });
+      if (!res || res.ok !== true) { if (!opts.silent) handleSyncError(res); return false; }
+      var meta = loadSyncMeta();
+      meta.lastPushAt = new Date().toISOString();
+      meta.serverUpdatedAt = res.updatedAt || meta.lastPushAt;
+      meta.lastHash = azcxSnapshotHash(snap);
+      saveSyncMeta(meta);
+      renderSyncStatus();
+      var kb = (envelope.length / 1024).toFixed(1) + " KB)";
+      if (!opts.silent) setSyncMsg(tx.msgPushedPrefix + kb, "ok");
+      else showSyncToast(tx.msgAutoPushed);
+      return true;
+    } catch (err) {
+      if (!opts.silent) handleSyncException(err);
+      return false;
+    } finally { busy = false; }
+  }
+
+  async function azcxSyncPull(confirmFirst) {
+    var tx = t();
+    var sess = loadSyncSession();
+    if (!sess) { setSyncMsg(tx.msgLogin, "err"); return false; }
+    var pass = currentPass();
+    if (!pass || pass.length < 4) { setSyncMsg(tx.msgPassShort, "err"); return false; }
+    if (!hasCrypto()) { setSyncMsg(tx.msgNoCrypto, "err"); return false; }
+    if (confirmFirst && !window.confirm(tx.msgPullConfirm)) return false;
+    if (busy) return false;
+    busy = true;
+    try {
+      setSyncMsg(tx.msgPulling, "");
+      var res = await syncRequest({ action: "sync_get", email: sess.email, code: sess.myCode });
+      if (!res || res.ok !== true) { handleSyncError(res); return false; }
+      if (!res.found) { setSyncMsg(tx.msgNotFound, "err"); return false; }
+      setSyncMsg(tx.msgDecrypting, "");
+      var snap = await azcxDecryptPayload(res.payload, pass);
+      if (!snap || typeof snap !== "object" || !snap.data) throw new Error("invalid_payload");
+      var meta = loadSyncMeta();
+      meta.lastPullAt = new Date().toISOString();
+      meta.serverUpdatedAt = res.updatedAt || meta.serverUpdatedAt || "";
+      meta.lastHash = azcxSnapshotHash(snap);
+      saveSyncMeta(meta);
+      setSyncMsg(tx.msgPulled, "ok");
+      try { localStorage.setItem(JUST_PULLED_KEY, "1"); } catch (e) {}
+      azcxApplySnapshot(snap);
+      setTimeout(function () { location.reload(); }, 450);
+      return true;
+    } catch (err) {
+      handleSyncException(err);
+      return false;
+    } finally { busy = false; }
+  }
+
+  // 로그인 직후(자동 동기화 ON + 암호 기억) 서버가 더 최신이면 내려받기를 조용히 제안
+  async function azcxSyncCheckServer() {
+    var meta = loadSyncMeta();
+    if (!meta.auto || !meta.remember || !meta.pass) return;
+    var sess = loadSyncSession();
+    if (!sess || busy) return;
+    try {
+      var res = await syncRequest({ action: "sync_get", email: sess.email, code: sess.myCode });
+      if (!res || res.ok !== true || !res.found) return;
+      var serverIso = res.updatedAt || "";
+      if (!serverIso) return;
+      var seen = meta.serverUpdatedAt || "";
+      if (seen && Date.parse(serverIso) <= Date.parse(seen)) return;
+      if (window.confirm(t().msgNewer + " (" + fmtSyncTime(serverIso) + ")")) {
+        await azcxSyncPull(false);
+      }
+    } catch (e) {}
+  }
+
+  // ---------- auto sync on local data change ----------
+  function scheduleAutoPush() {
+    var meta = loadSyncMeta();
+    if (!meta.auto || !meta.remember || !meta.pass) return;
+    if (!loadSyncSession()) return;
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(function () {
+      var m = loadSyncMeta();
+      if (!m.auto || !m.remember || !m.pass) return;
+      if (busy) { scheduleAutoPush(); return; }
+      var snap = azcxCollectSnapshot();
+      if (m.lastHash && azcxSnapshotHash(snap) === m.lastHash) return;
+      azcxSyncPush({ silent: true, pass: m.pass });
+    }, AUTO_DEBOUNCE_MS);
+  }
+
+  // ---------- JSON export / import (same snapshot structure as sync) ----------
+  function azcxExportJson() {
+    var snap = azcxCollectSnapshot();
+    var blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "azc-x-pro-backup-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+    showSyncToast(t().exported);
+  }
+
+  function handleImportFile(file) {
+    if (!file) return;
+    var tx = t();
+    var reader = new FileReader();
+    reader.onload = function () {
+      var parsed;
+      try { parsed = JSON.parse(String(reader.result || "")); } catch (e) { showSyncToast(tx.importInvalid); return; }
+      var snap = azcxNormalizeSnapshot(parsed);
+      if (!snap) { showSyncToast(tx.importInvalid); return; }
+      if (!window.confirm(tx.importConfirm)) return;
+      try { azcxApplySnapshot(snap); } catch (e) { showSyncToast(tx.importInvalid); return; }
+      showSyncToast(tx.imported);
+      setTimeout(function () { location.reload(); }, 600);
+    };
+    reader.onerror = function () { showSyncToast(tx.importReadErr); };
+    reader.readAsText(file);
+  }
+
+  // ---------- UI ----------
+  function renderSyncStatus() {
+    var statusEl = el("syncStatusLine");
+    if (!statusEl) return;
+    var meta = loadSyncMeta();
+    var tx = t();
+    var bits = [];
+    if (meta.lastPushAt) bits.push(tx.statusPushPrefix + fmtSyncTime(meta.lastPushAt));
+    if (meta.lastPullAt) bits.push(tx.statusPullPrefix + fmtSyncTime(meta.lastPullAt));
+    if (meta.serverUpdatedAt) bits.push(tx.statusServerPrefix + fmtSyncTime(meta.serverUpdatedAt));
+    var line = bits.length ? bits.join(" · ") : tx.statusNever;
+    if (!loadSyncSession()) line += " · " + tx.statusLoginNeeded;
+    statusEl.textContent = line;
+    document.querySelectorAll("#syncAutoSeg [data-syncauto]").forEach(function (b) {
+      b.classList.toggle("active", (b.dataset.syncauto === "on") === !!meta.auto);
+    });
+    var rem = el("syncRemember");
+    if (rem) rem.checked = !!meta.remember;
+    var pe = el("syncPass");
+    if (pe && meta.remember && meta.pass) pe.value = meta.pass;
+  }
+
+  function azcxSyncApplyLang() {
+    var tx = t();
+    var set = function (id, txt) { var e = el(id); if (e) e.textContent = txt; };
+    set("menuDataTitle", tx.menuTitle);
+    set("menuDataSub", tx.menuSub);
+    set("btnDataExportLabel", tx.exportBtn);
+    set("btnDataImportLabel", tx.importBtn);
+    set("btnOpenSyncLabel", tx.openSyncBtn);
+    set("syncTitle", tx.modalTitle);
+    set("syncPassLabel", tx.passLabel);
+    set("syncRememberLabel", tx.remember);
+    set("syncPrivacyNote", tx.privacyNote);
+    set("syncAutoOff", tx.autoOff);
+    set("syncAutoOn", tx.autoOn);
+    set("btnSyncPush", tx.pushBtn);
+    set("btnSyncPull", tx.pullBtn);
+    var pe = el("syncPass");
+    if (pe) pe.placeholder = tx.passPh;
+    renderSyncStatus();
+  }
+
+  function openSyncModal() {
+    var mb = el("menuBackdrop");
+    if (mb) mb.classList.remove("open");
+    var sb = el("syncBackdrop");
+    if (!sb) return;
+    setSyncMsg("", "");
+    renderSyncStatus();
+    sb.classList.add("open");
+    var pe = el("syncPass");
+    if (pe) setTimeout(function () { try { pe.focus(); } catch (e) {} }, 150);
+  }
+  function closeSyncModal() {
+    var sb = el("syncBackdrop");
+    if (sb) sb.classList.remove("open");
+  }
+
+  function bindSyncUi() {
+    var openBtn = el("btnOpenSync");
+    if (openBtn) openBtn.addEventListener("click", openSyncModal);
+    var closeBtn = el("btnSyncClose");
+    if (closeBtn) closeBtn.addEventListener("click", closeSyncModal);
+    var sb = el("syncBackdrop");
+    if (sb) sb.addEventListener("click", function (ev) { if (ev.target === sb) closeSyncModal(); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && sb && sb.classList.contains("open")) closeSyncModal();
+    });
+    var pushBtn = el("btnSyncPush");
+    if (pushBtn) pushBtn.addEventListener("click", function () { azcxSyncPush({}); });
+    var pullBtn = el("btnSyncPull");
+    if (pullBtn) pullBtn.addEventListener("click", function () { azcxSyncPull(true); });
+
+    var remEl = el("syncRemember");
+    if (remEl) remEl.addEventListener("change", function () {
+      var meta = loadSyncMeta();
+      meta.remember = !!remEl.checked;
+      if (meta.remember) {
+        var p = currentPass();
+        if (p) meta.pass = p;
+      } else {
+        meta.pass = "";
+        meta.auto = false;
+      }
+      saveSyncMeta(meta);
+      renderSyncStatus();
+    });
+    var passEl = el("syncPass");
+    if (passEl) passEl.addEventListener("input", function () {
+      var meta = loadSyncMeta();
+      if (meta.remember) { meta.pass = String(passEl.value || "").trim(); saveSyncMeta(meta); }
+    });
+
+    document.querySelectorAll("#syncAutoSeg [data-syncauto]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var meta = loadSyncMeta();
+        var want = btn.dataset.syncauto === "on";
+        if (want) {
+          var pass = currentPass();
+          if (!pass || pass.length < 4) { setSyncMsg(t().msgAutoNeedPass, "err"); return; }
+          meta.auto = true;
+          meta.remember = true;
+          meta.pass = pass;
+          saveSyncMeta(meta);
+          renderSyncStatus();
+          setSyncMsg(t().msgAutoOn, "ok");
+        } else {
+          meta.auto = false;
+          saveSyncMeta(meta);
+          renderSyncStatus();
+          setSyncMsg(t().msgAutoOff, "");
+        }
+      });
+    });
+
+    var btnExport = el("btnDataExport");
+    if (btnExport) btnExport.addEventListener("click", azcxExportJson);
+    var btnImport = el("btnDataImport");
+    var fileInput = el("syncImportFile");
+    if (btnImport && fileInput) btnImport.addEventListener("click", function () { fileInput.value = ""; fileInput.click(); });
+    if (fileInput) fileInput.addEventListener("change", function () {
+      var f = fileInput.files && fileInput.files[0];
+      if (f) handleImportFile(f);
+    });
+  }
+
+  // ---------- expose (tests & applyLang hook) ----------
+  window.azcxEncryptPayload = azcxEncryptPayload;
+  window.azcxDecryptPayload = azcxDecryptPayload;
+  window.azcxSyncApplyLang = azcxSyncApplyLang;
+  window.AZCXSync = {
+    encrypt: azcxEncryptPayload,
+    decrypt: azcxDecryptPayload,
+    collectSnapshot: azcxCollectSnapshot,
+    normalizeSnapshot: azcxNormalizeSnapshot,
+    applySnapshot: azcxApplySnapshot,
+    snapshotHash: azcxSnapshotHash,
+    push: azcxSyncPush,
+    pull: azcxSyncPull,
+    checkServer: azcxSyncCheckServer,
+    loadMeta: loadSyncMeta,
+    isSyncDataKey: isSyncDataKey
+  };
+
+  // ---------- init ----------
+  bindSyncUi();
+  try { azcxSyncApplyLang(); } catch (e) {}
+  try {
+    if (localStorage.getItem(JUST_PULLED_KEY) === "1") {
+      localStorage.removeItem(JUST_PULLED_KEY);
+      setTimeout(function () { showSyncToast(t().toastPulled); }, 800);
+    }
+  } catch (e) {}
+  setTimeout(function () {
+    var g = el("azcxAuthGate");
+    if (g && g.classList.contains("hidden")) azcxSyncCheckServer();
+  }, 1500);
+  var gateWatch = el("azcxAuthGate");
+  if (gateWatch && typeof MutationObserver !== "undefined") {
+    var wasHidden = gateWatch.classList.contains("hidden");
+    new MutationObserver(function () {
+      var hidden = gateWatch.classList.contains("hidden");
+      if (hidden && !wasHidden) setTimeout(azcxSyncCheckServer, 800);
+      wasHidden = hidden;
+    }).observe(gateWatch, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // 개인 데이터가 바뀌면(보유·메모·거래·분석 등) 자동 동기화를 디바운스로 예약
+  var origSetItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (key, value) {
+    origSetItem.call(this, key, value);
+    try {
+      if (this === window.localStorage && !SUSPEND && isSyncDataKey(String(key))) scheduleAutoPush();
+    } catch (e) {}
+  };
 })();
 </script>
 
