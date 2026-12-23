@@ -635,6 +635,38 @@
     .tm-main { background: var(--key); color: var(--on-key); }
     .tm-locked { cursor: pointer; border: 1px dashed var(--faint); }
     .tm-lock-preview { opacity: 0.45; filter: grayscale(1); pointer-events: none; }
+    /* ===== Mic A4 pitch measurement ===== */
+    .tn-mic { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(127, 127, 127, 0.18); }
+    .tn-mic-result { border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; border: 1.5px solid var(--faint); background: var(--card); transition: background 160ms ease, border-color 160ms ease; }
+    .tn-mic-result[hidden] { display: none; }
+    .tn-mic-result[data-state="red"] { background: rgba(220, 38, 38, 0.10); border-color: #DC2626; }
+    .tn-mic-result[data-state="amber"] { background: rgba(217, 119, 6, 0.12); border-color: #D97706; }
+    .tn-mic-result[data-state="green"] { background: rgba(22, 163, 74, 0.12); border-color: #16A34A; }
+    .tn-mic-msg { font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+    .tn-mic-result[data-state="red"] .tn-mic-msg { color: #DC2626; }
+    .tn-mic-result[data-state="amber"] .tn-mic-msg { color: #B45309; }
+    .tn-mic-result[data-state="green"] .tn-mic-msg { color: #15803D; }
+    .tn-mic-read { font-size: 13px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .tn-gauge { display: flex; flex-direction: column; gap: 3px; padding-top: 2px; }
+    .tn-gauge-track { position: relative; height: 14px; border-radius: 999px; background: linear-gradient(90deg, #DC2626 0%, #DC2626 30%, #D97706 30%, #D97706 40%, #16A34A 40%, #16A34A 60%, #D97706 60%, #D97706 70%, #DC2626 70%, #DC2626 100%); }
+    .tn-gauge-tick { position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(255, 255, 255, 0.75); transform: translateX(-50%); }
+    .tn-gauge-tick.t30 { left: 30%; } .tn-gauge-tick.t40 { left: 40%; }
+    .tn-gauge-tick.t50 { left: 50%; background: rgba(255, 255, 255, 0.95); width: 2px; }
+    .tn-gauge-tick.t60 { left: 60%; } .tn-gauge-tick.t70 { left: 70%; }
+    .tn-gauge-marker { position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; border-radius: 999px; background: #FFFFFF; border: 2.5px solid #111214; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); transform: translate(-50%, -50%); transition: left 160ms ease-out; }
+    .tn-gauge-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--quiet); }
+    .tn-gauge-labels .mid { flex: 1; text-align: center; }
+    .tn-call-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; background: #DC2626; color: #FFFFFF; }
+    .tn-call-btn[hidden] { display: none; }
+    .tn-mic-note.warn { color: var(--amber); font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      .tn-mic-result[data-state="red"] { background: rgba(220, 38, 38, 0.20); }
+      .tn-mic-result[data-state="amber"] { background: rgba(217, 119, 6, 0.18); }
+      .tn-mic-result[data-state="green"] { background: rgba(22, 163, 74, 0.18); }
+      .tn-mic-result[data-state="red"] .tn-mic-msg { color: #FF7A7A; }
+      .tn-mic-result[data-state="amber"] .tn-mic-msg { color: #F5A623; }
+      .tn-mic-result[data-state="green"] .tn-mic-msg { color: #3DD68C; }
+    }
     .pro-badge { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--amber-bg); color: var(--amber); font-size: 11px; font-weight: 800; vertical-align: 1px; }
     .hero-actions {
       display: flex;
@@ -1395,6 +1427,24 @@
           <button class="tm-btn" id="tnAutoBtn" type="button">자동 정지: 계속</button>
         </div>
         <div class="card-cap" id="tnStatus">기준음을 누르면 소리가 나고, 다시 누르면 멈춰요. 정지하면 서서히 사라져요.</div>
+        <div class="tn-mic">
+          <button class="tm-btn tm-main tn-mic-btn" id="tnMicBtn" type="button">🎤 내 피아노 A4 측정</button>
+          <div class="tn-mic-result" id="tnMicResult" hidden aria-live="polite">
+            <div class="tn-mic-msg" id="tnMicMsg">—</div>
+            <div class="tn-mic-read" id="tnMicRead">—</div>
+            <div class="tn-gauge" aria-hidden="true">
+              <div class="tn-gauge-track">
+                <span class="tn-gauge-tick t30"></span><span class="tn-gauge-tick t40"></span>
+                <span class="tn-gauge-tick t50"></span>
+                <span class="tn-gauge-tick t60"></span><span class="tn-gauge-tick t70"></span>
+                <span class="tn-gauge-marker" id="tnMicMarker"></span>
+              </div>
+              <div class="tn-gauge-labels"><span>−50</span><span class="mid">0 (기준)</span><span>+50 cents</span></div>
+            </div>
+            <a class="tm-btn tn-call-btn" id="tnCallBtn" href="tel:050714541109" hidden>📞 영통피아노조율에 조율 문의</a>
+          </div>
+          <div class="card-cap tn-mic-note" id="tnMicNote">A4 건반 소리를 마이크로 들어, 지금 고른 기준음(440/442/432/415Hz)과 비교해 드려요.</div>
+        </div>
       </div>
 
     </div>
@@ -2411,6 +2461,7 @@
     function closeTmSheet() {
       tmStop();
       if (typeof tnStopTone === "function") tnStopTone(true);
+      if (typeof tnMicStop === "function") tnMicStop();
       document.getElementById("tmBackdrop").classList.remove("open");
     }
     document.getElementById("btnOpenTm").addEventListener("click", () => {
@@ -2453,6 +2504,7 @@
         el.textContent = tnFreq(el.dataset.f).toFixed(1) + "Hz";
       });
       if (tnCur) tnPlay(tnCur);
+      if (tnMicActive && tnMicHz > 0) tnMicRender(tnMicHz);
     }
     function tnPlay(note) {
       if (tnOsc) tnStopTone(true);
@@ -2505,6 +2557,220 @@
       e.currentTarget.classList.toggle("active", tnAutoSec > 0);
       if (tnCur) tnPlay(tnCur);
     });
+    /* ===== Mic A4 pitch measurement (normalized autocorrelation) ===== */
+    const TN_MIC_MIN_HZ = 380, TN_MIC_MAX_HZ = 510, TN_MIC_RMS = 0.015, TN_MIC_PEAK = 0.5, TN_MIC_FRAMES = 5;
+    const TN_MIC_IDLE_NOTE = "A4 건반 소리를 마이크로 들어, 지금 고른 기준음(440/442/432/415Hz)과 비교해 드려요.";
+    const TN_MIC_BLOCKED_NOTE = "마이크 권한을 열 수 없어요. 브라우저 주소창의 마이크 권한을 허용한 뒤 다시 시도해 주세요.";
+    let tnMicActive = false, tnMicStarting = false, tnMicSession = 0;
+    let tnMicStream = null, tnMicCtx = null, tnMicSource = null, tnMicAnalyser = null;
+    let tnMicRaf = 0, tnMicTimeBuf = null, tnMicByteBuf = null, tnMicLastFrame = 0, tnMicLastSound = 0;
+    let tnMicBuf = [], tnMicHz = 0;
+
+    function tnPitchAnalyze(samples, sampleRate) {
+      const N = samples.length;
+      let sumSq = 0;
+      for (let i = 0; i < N; i++) sumSq += samples[i] * samples[i];
+      const rms = Math.sqrt(sumSq / N);
+      if (rms < TN_MIC_RMS) return { hz: 0, rms: rms, peak: 0 };
+      let minLag = Math.floor(sampleRate / TN_MIC_MAX_HZ);
+      let maxLag = Math.ceil(sampleRate / TN_MIC_MIN_HZ);
+      if (minLag < 2) minLag = 2;
+      if (maxLag > N - 3) maxLag = N - 3;
+      if (maxLag <= minLag) return { hz: 0, rms: rms, peak: 0 };
+      const lo = Math.max(1, minLag - 1), hi = Math.min(N - 2, maxLag + 1);
+      const W = N - hi;
+      const cum = new Float64Array(N + 1);
+      for (let i = 0; i < N; i++) cum[i + 1] = cum[i] + samples[i] * samples[i];
+      const e0 = cum[W];
+      if (e0 <= 1e-12) return { hz: 0, rms: rms, peak: 0 };
+      const ac = new Float64Array(hi - lo + 1);
+      for (let lag = lo; lag <= hi; lag++) {
+        let num = 0;
+        for (let i = 0; i < W; i++) num += samples[i] * samples[i + lag];
+        const eLag = cum[lag + W] - cum[lag];
+        const den = Math.sqrt(e0 * eLag);
+        ac[lag - lo] = den > 1e-12 ? num / den : 0;
+      }
+      let bestIdx = -1, bestVal = -1;
+      for (let lag = minLag; lag <= maxLag; lag++) {
+        const v = ac[lag - lo];
+        if (v > bestVal) { bestVal = v; bestIdx = lag - lo; }
+      }
+      if (bestIdx < 0 || bestVal < TN_MIC_PEAK) return { hz: 0, rms: rms, peak: bestVal };
+      let refined = bestIdx + lo;
+      if (bestIdx > 0 && bestIdx < ac.length - 1) {
+        const a = ac[bestIdx - 1], b = ac[bestIdx], c = ac[bestIdx + 1];
+        const denom = a - 2 * b + c;
+        if (Math.abs(denom) > 1e-9) {
+          const shift = 0.5 * (a - c) / denom;
+          if (Math.abs(shift) <= 1) refined += shift;
+        }
+      }
+      const hz = sampleRate / refined;
+      if (!isFinite(hz) || hz < TN_MIC_MIN_HZ - 10 || hz > TN_MIC_MAX_HZ + 10) return { hz: 0, rms: rms, peak: bestVal };
+      return { hz: hz, rms: rms, peak: bestVal };
+    }
+    function tnMicCents(hz, ref) { return Math.round(1200 * Math.log2(hz / ref)); }
+    function tnMicVerdict(cents) {
+      const a = Math.abs(cents);
+      if (a >= 20) return { state: "red", label: "조율이 필요합니다" };
+      if (a >= 10) return { state: "amber", label: "약간 어긋났어요" };
+      return { state: "green", label: "정확합니다 (조율 양호)" };
+    }
+    function tnMicMedian(arr) {
+      const s = arr.slice().sort((a, b) => a - b);
+      const m = Math.floor(s.length / 2);
+      return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+    }
+    function tnMicSetNote(text, warn) {
+      const el = document.getElementById("tnMicNote");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle("warn", !!warn);
+    }
+    function tnMicRender(hz) {
+      const box = document.getElementById("tnMicResult");
+      if (!box || !hz) return;
+      const cents = tnMicCents(hz, tnRef);
+      const v = tnMicVerdict(cents);
+      box.hidden = false;
+      box.dataset.state = v.state;
+      document.getElementById("tnMicMsg").textContent = v.label;
+      const cs = cents > 0 ? "+" + cents : String(cents);
+      document.getElementById("tnMicRead").textContent = hz.toFixed(1) + " Hz (" + cs + " cents · 기준 " + tnRef + "Hz)";
+      const clamped = Math.max(-50, Math.min(50, cents));
+      document.getElementById("tnMicMarker").style.left = (clamped + 50) + "%";
+      const call = document.getElementById("tnCallBtn");
+      if (call) call.hidden = v.state !== "red";
+      if (v.state === "red") tnMicSetNote("기준 " + tnRef + "Hz와 " + Math.abs(cents) + "센트 차이예요. 영통피아노조율(0507-1454-1109)에 조율을 문의해 보세요.", false);
+      else tnMicSetNote("측정 중… A4 건반을 계속 울리면 값이 더 안정돼요.", false);
+    }
+    function tnMicFallback() {
+      tnMicStop();
+      tnMicSetNote(TN_MIC_BLOCKED_NOTE, true);
+    }
+    function tnMicStop() {
+      tnMicSession++;
+      tnMicActive = false; tnMicStarting = false;
+      if (tnMicRaf) { cancelAnimationFrame(tnMicRaf); tnMicRaf = 0; }
+      if (tnMicStream) {
+        try { tnMicStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {}
+        tnMicStream = null;
+      }
+      if (tnMicSource) { try { tnMicSource.disconnect(); } catch (e) {} tnMicSource = null; }
+      tnMicAnalyser = null;
+      if (tnMicCtx) { try { tnMicCtx.close(); } catch (e) {} tnMicCtx = null; }
+      tnMicBuf = []; tnMicHz = 0; tnMicLastSound = 0; tnMicLastFrame = 0;
+      const btn = document.getElementById("tnMicBtn");
+      if (btn) { btn.textContent = "🎤 내 피아노 A4 측정"; btn.classList.remove("active"); }
+      const box = document.getElementById("tnMicResult");
+      if (box) { box.hidden = true; box.removeAttribute("data-state"); }
+      tnMicSetNote(TN_MIC_IDLE_NOTE, false);
+    }
+    function tnMicTick(ts) {
+      if (!tnMicActive || !tnMicAnalyser) return;
+      tnMicRaf = requestAnimationFrame(tnMicTick);
+      const now = typeof ts === "number" ? ts : performance.now();
+      if (now - tnMicLastFrame < 45) return;
+      tnMicLastFrame = now;
+      const an = tnMicAnalyser;
+      const sr = tnMicCtx ? tnMicCtx.sampleRate : 44100;
+      let samples = null;
+      if (an.getFloatTimeDomainData && tnMicTimeBuf) {
+        an.getFloatTimeDomainData(tnMicTimeBuf);
+        samples = tnMicTimeBuf;
+      } else if (tnMicByteBuf) {
+        an.getByteTimeDomainData(tnMicByteBuf);
+        if (!tnMicTimeBuf || tnMicTimeBuf.length !== an.fftSize) tnMicTimeBuf = new Float32Array(an.fftSize);
+        for (let i = 0; i < an.fftSize; i++) tnMicTimeBuf[i] = (tnMicByteBuf[i] - 128) / 128;
+        samples = tnMicTimeBuf;
+      }
+      if (!samples) return;
+      const res = tnPitchAnalyze(samples, sr);
+      if (res.hz > 0) {
+        if (tnMicBuf.length) {
+          const cur = tnMicMedian(tnMicBuf);
+          if (Math.abs(1200 * Math.log2(res.hz / cur)) > 60) tnMicBuf = [];
+        }
+        tnMicBuf.push(res.hz);
+        if (tnMicBuf.length > TN_MIC_FRAMES) tnMicBuf.shift();
+        tnMicHz = tnMicMedian(tnMicBuf);
+        tnMicLastSound = now;
+        tnMicRender(tnMicHz);
+      } else if (tnMicHz > 0 && now - tnMicLastSound > 1600) {
+        tnMicHz = 0; tnMicBuf = [];
+        const box = document.getElementById("tnMicResult");
+        if (box) { box.hidden = true; box.removeAttribute("data-state"); }
+        tnMicSetNote("A4 건반 소리를 듣고 있어요… 피아노의 A4(도 위의 라) 건반을 2~3초간 울려 주세요.", false);
+      }
+    }
+    async function tnMicStart() {
+      if (tnMicActive || tnMicStarting) return;
+      const btn = document.getElementById("tnMicBtn");
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || !AC) {
+        tnMicFallback();
+        return;
+      }
+      const session = ++tnMicSession;
+      tnMicStarting = true;
+      if (btn) btn.textContent = "🎤 마이크 여는 중…";
+      let stream = null;
+      try {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        } catch (e1) {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
+      } catch (err) {
+        if (session !== tnMicSession) return;
+        tnMicFallback();
+        return;
+      }
+      if (session !== tnMicSession) {
+        try { stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {}
+        return;
+      }
+      let ctx = null, source = null, analyser = null;
+      try {
+        ctx = new AC();
+        if (ctx.state === "suspended" && ctx.resume) { try { await ctx.resume(); } catch (e) {} }
+        if (session !== tnMicSession) {
+          try { stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {}
+          try { ctx.close(); } catch (e) {}
+          return;
+        }
+        source = ctx.createMediaStreamSource(stream);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 4096;
+        analyser.smoothingTimeConstant = 0;
+        source.connect(analyser);
+      } catch (err) {
+        try { stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {}
+        try { if (ctx) ctx.close(); } catch (e) {}
+        if (session === tnMicSession) tnMicFallback();
+        return;
+      }
+      tnMicStream = stream;
+      tnMicCtx = ctx;
+      tnMicSource = source;
+      tnMicAnalyser = analyser;
+      tnMicTimeBuf = new Float32Array(analyser.fftSize);
+      tnMicByteBuf = new Uint8Array(analyser.fftSize);
+      tnMicBuf = []; tnMicHz = 0; tnMicLastSound = 0; tnMicLastFrame = 0;
+      tnMicActive = true;
+      tnMicStarting = false;
+      if (btn) { btn.textContent = "■ 측정 중지"; btn.classList.add("active"); }
+      const box = document.getElementById("tnMicResult");
+      if (box) { box.hidden = true; box.removeAttribute("data-state"); }
+      tnMicSetNote("A4 건반 소리를 듣고 있어요… 피아노의 A4(도 위의 라) 건반을 2~3초간 울려 주세요.", false);
+      tnMicRaf = requestAnimationFrame(tnMicTick);
+    }
+    document.getElementById("tnMicBtn").addEventListener("click", () => {
+      if (tnMicActive || tnMicStarting) { tnMicStop(); return; }
+      tnMicStart();
+    });
+    tnMicStop();
     tnRefresh();
 
 
