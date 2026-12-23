@@ -2390,6 +2390,7 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
         보유 종목
       </button>
+      <button class="tab-btn" data-tab="acctrec" type="button">계좌추천</button>
       <button class="tab-btn" data-tab="risk" type="button">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>
         위험요인
@@ -2402,7 +2403,6 @@
       <button class="tab-btn" data-tab="dividend" type="button">배당</button>
       <button class="tab-btn" data-tab="trend" type="button">추이</button>
       <button class="tab-btn" data-tab="weight" type="button">비중</button>
-      <button class="tab-btn" data-tab="acctrec" type="button">계좌추천</button>
     </nav>
 
     <!-- Panel 1: Holdings -->
@@ -8404,7 +8404,7 @@
       });
 
       wrap.innerHTML = `<div class="ar-head">
-          <div class="ar-title">계좌별 AZC X 추천 <span style="font-size:11px;font-weight:600;color:#94a3b8;margin-left:4px;">(점수 높은순)</span></div>
+          <div class="ar-title">계좌별 AZC X 추천 <span style="font-size:11px;font-weight:600;color:#94a3b8;margin-left:4px;display:inline-block;white-space:nowrap;">(점수 높은순)</span></div>
           <div class="ar-updated">AZCx_Master 최신 기준</div>
         </div>
         ${pillsHtml}
