@@ -5972,6 +5972,29 @@
       return null;
     }
 
+    function findCatalogStock(tk, name) {
+      const t = String(tk || "").trim().toUpperCase();
+      const n = String(name || "").replace(/[\s()·\-_,.]+/g, "").toUpperCase();
+      let list = [];
+      try { if (typeof STOCK_CATALOG !== "undefined" && Array.isArray(STOCK_CATALOG)) list = STOCK_CATALOG.slice(); } catch (_) {}
+      try { if (typeof getLiveStocks === "function") { const live = getLiveStocks(); if (Array.isArray(live) && live.length) list = live.concat(list); } } catch (_) {}
+      for (let i = 0; i < list.length; i++) {
+        const s = list[i];
+        if (!s) continue;
+        const st = String(s.ticker || "").trim().toUpperCase();
+        if (t && st === t) return s;
+      }
+      if (n) {
+        for (let i = 0; i < list.length; i++) {
+          const s = list[i];
+          if (!s) continue;
+          const sn = String(s.name || "").replace(/[\s()·\-_,.]+/g, "").toUpperCase();
+          if (sn && (sn === n || sn.indexOf(n) >= 0 || n.indexOf(sn) >= 0)) return s;
+        }
+      }
+      return null;
+    }
+
     // 보유종목 평가액으로 유형별(국내 ETF·국내 주식·미국 주식·미국 ETF·일본 주식·현금·기타)·프로파일별 비중 자동 계산
     function computeWeightAutoFromHoldings(data) {
       const toNumW = (v) => {
@@ -5985,6 +6008,27 @@
       const PROF_META = { PS: ["PS (파킹·현금관리)", "#14B8A6"], P3: ["P3 (지수·코어 분산)", "#3B82F6"], PX: ["PX (배당·현금흐름)", "#F59E0B"], PY: ["PY (고성장·텐배거)", "#F472B6"], "미분류": [pendingAnalysisLabel(), "#6B7280"] };
       const normNmW = (s) => String(s || "").replace(/[\s()·\-_,.]+/g, "").toUpperCase();
       const stockByTk = {}, stockByNm = {};
+      // 1) 카탈로그(우선순위 낮음) → 라이브 카탈로그 → 로컬 저장 종목 순으로 덮어씀
+      try {
+        const catListW = (typeof STOCK_CATALOG !== "undefined" && Array.isArray(STOCK_CATALOG)) ? STOCK_CATALOG : [];
+        catListW.forEach(st => {
+          if (!st) return;
+          const tkKey = String(st.ticker || "").trim().toUpperCase();
+          if (tkKey && !stockByTk[tkKey]) stockByTk[tkKey] = st;
+          const nmKey = normNmW(st.name);
+          if (nmKey && !stockByNm[nmKey]) stockByNm[nmKey] = st;
+        });
+        if (typeof getLiveStocks === "function") {
+          const liveListW = getLiveStocks() || [];
+          liveListW.forEach(st => {
+            if (!st) return;
+            const tkKey = String(st.ticker || "").trim().toUpperCase();
+            if (tkKey) stockByTk[tkKey] = st;
+            const nmKey = normNmW(st.name);
+            if (nmKey) stockByNm[nmKey] = st;
+          });
+        }
+      } catch (_) {}
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const sk = localStorage.key(i);
@@ -5993,11 +6037,14 @@
             const st = JSON.parse(localStorage.getItem(sk) || "null");
             if (!st || typeof st !== "object") continue;
             const hkKey = sk.slice("dash_stock_".length).toUpperCase();
-            if (hkKey && !stockByTk[hkKey]) stockByTk[hkKey] = st;
-            const tkKey = String(st.ticker || "").trim().toUpperCase();
-            if (tkKey) stockByTk[tkKey] = st;
-            const nmKey = normNmW(st.name);
-            if (nmKey) stockByNm[nmKey] = st;
+            const tkKey = String(st.ticker || "").trim().toUpperCase() || hkKey;
+            const base = stockByTk[tkKey] || stockByNm[normNmW(st.name)] || null;
+            const mergedSt = Object.assign({}, base || {}, st);
+            if ((!mergedSt.profile || mergedSt.profile === "미분류") && base && base.profile) mergedSt.profile = base.profile;
+            if (hkKey) stockByTk[hkKey] = mergedSt;
+            if (tkKey) stockByTk[tkKey] = mergedSt;
+            const nmKey = normNmW(mergedSt.name || (base && base.name));
+            if (nmKey) stockByNm[nmKey] = mergedSt;
           } catch (_) {}
         }
       } catch (_) {}
@@ -6120,6 +6167,19 @@
             if (raw) stock = JSON.parse(raw);
           } catch (_) {}
         }
+        try {
+          const catStock = findCatalogStock(tk, h.name);
+          if (catStock) {
+            const mergedStock = Object.assign({}, catStock, stock || {});
+            if (!mergedStock.profile || mergedStock.profile === "미분류") mergedStock.profile = catStock.profile || mergedStock.profile;
+            const ysMerged = String(mergedStock.yieldStr || "").trim();
+            if (!(Number(mergedStock.yieldNum) > 0) && (!ysMerged || ysMerged === "-")) {
+              if (Number(catStock.yieldNum) > 0) mergedStock.yieldNum = Number(catStock.yieldNum);
+              if (catStock.yieldStr) mergedStock.yieldStr = catStock.yieldStr;
+            }
+            stock = mergedStock;
+          }
+        } catch (_) {}
         let value = toNum(h.value);
         if (!Number.isFinite(value)) value = toNum(h.valKrw);
         if (!Number.isFinite(value)) value = 0;
@@ -7228,14 +7288,23 @@
           const sKey = "dash_stock_" + r.ticker;
           let st = null;
           try { st = JSON.parse(localStorage.getItem(sKey) || "null"); } catch (_) {}
+          const catApply = findCatalogStock(r.ticker, r.name);
           if (st) {
             st.holding = true;
+            if (catApply) {
+              if (!st.profile || st.profile === "미분류") { if (catApply.profile) st.profile = catApply.profile; }
+              const ysSt = String(st.yieldStr || "").trim();
+              if (!(Number(st.yieldNum) > 0) && (!ysSt || ysSt === "-") && catApply.yieldStr) st.yieldStr = catApply.yieldStr;
+            }
             localStorage.setItem(sKey, JSON.stringify(st));
           } else {
+            let catYN = catApply ? Number(catApply.yieldNum) : 0;
+            if (!(catYN > 0) && catApply && catApply.yieldStr) { const ysC = String(catApply.yieldStr).replace(/[^0-9.]/g, ""); catYN = ysC ? parseFloat(ysC) : 0; if (!Number.isFinite(catYN)) catYN = 0; }
             localStorage.setItem(sKey, JSON.stringify({
-              name: r.name, ticker: r.ticker, market: /^[A-Z.\-]+$/.test(r.ticker) ? "US" : "KR",
+              name: r.name, ticker: r.ticker, market: (catApply && catApply.market) || (/^[A-Z.\-]+$/.test(r.ticker) ? "us" : "kr"),
               score: 0, grade: "-", price: r.avgCost ? String(r.avgCost) : "-", fair: "-",
-              yieldStr: "-", yieldNum: 0, profile: "미분류", date: today,
+              yieldStr: (catApply && catApply.yieldStr && catApply.yieldStr !== "-") ? catApply.yieldStr : "-", yieldNum: catYN,
+              profile: (catApply && catApply.profile) ? catApply.profile : "미분류", date: today,
               verdict: "신규 일괄 등록 · " + pendingAnalysisLabel(), holding: true
             }));
           }
