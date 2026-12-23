@@ -1891,14 +1891,14 @@
 .ar-foot{margin-top:12px;font-size:11.5px;color:#64748b;line-height:1.45;}
 
     /* Scroll controls & visible thin scrollbars (⋮ menu / sheets / guide / bubbles) */
-    .sheet, .tr-menu-list, .guide-body, .bubble-scroll, .azcx-install-body {
+    .sheet, .sync-body, .tr-menu-list, .guide-body, .bubble-scroll, .azcx-install-body {
       scrollbar-width: thin;
       scrollbar-color: rgba(148,163,184,0.65) rgba(15,23,42,0.08);
     }
-    .sheet::-webkit-scrollbar, .tr-menu-list::-webkit-scrollbar, .guide-body::-webkit-scrollbar, .bubble-scroll::-webkit-scrollbar, .azcx-install-body::-webkit-scrollbar { width: 8px; height: 8px; }
-    .sheet::-webkit-scrollbar-track, .tr-menu-list::-webkit-scrollbar-track, .guide-body::-webkit-scrollbar-track, .bubble-scroll::-webkit-scrollbar-track, .azcx-install-body::-webkit-scrollbar-track { background: rgba(15,23,42,0.08); border-radius: 999px; }
-    .sheet::-webkit-scrollbar-thumb, .tr-menu-list::-webkit-scrollbar-thumb, .guide-body::-webkit-scrollbar-thumb, .bubble-scroll::-webkit-scrollbar-thumb, .azcx-install-body::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.65); border-radius: 999px; }
-    .sheet::-webkit-scrollbar-thumb:hover, .tr-menu-list::-webkit-scrollbar-thumb:hover, .guide-body::-webkit-scrollbar-thumb:hover, .bubble-scroll::-webkit-scrollbar-thumb:hover, .azcx-install-body::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.85); }
+    .sheet::-webkit-scrollbar, .sync-body::-webkit-scrollbar, .tr-menu-list::-webkit-scrollbar, .guide-body::-webkit-scrollbar, .bubble-scroll::-webkit-scrollbar, .azcx-install-body::-webkit-scrollbar { width: 8px; height: 8px; }
+    .sheet::-webkit-scrollbar-track, .sync-body::-webkit-scrollbar-track, .tr-menu-list::-webkit-scrollbar-track, .guide-body::-webkit-scrollbar-track, .bubble-scroll::-webkit-scrollbar-track, .azcx-install-body::-webkit-scrollbar-track { background: rgba(15,23,42,0.08); border-radius: 999px; }
+    .sheet::-webkit-scrollbar-thumb, .sync-body::-webkit-scrollbar-thumb, .tr-menu-list::-webkit-scrollbar-thumb, .guide-body::-webkit-scrollbar-thumb, .bubble-scroll::-webkit-scrollbar-thumb, .azcx-install-body::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.65); border-radius: 999px; }
+    .sheet::-webkit-scrollbar-thumb:hover, .sync-body::-webkit-scrollbar-thumb:hover, .tr-menu-list::-webkit-scrollbar-thumb:hover, .guide-body::-webkit-scrollbar-thumb:hover, .bubble-scroll::-webkit-scrollbar-thumb:hover, .azcx-install-body::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.85); }
     .menu-sheet {
       max-height: 86vh;
       display: flex;
@@ -1962,6 +1962,75 @@
     .menu-scroll-btn:active:not(:disabled) { transform: scale(0.95); }
     .menu-scroll-btn:disabled { opacity: 0.35; cursor: default; }
     /* v1.7 PC↔폰 AES-256-GCM 암호화 동기화 */
+    .sync-sheet { max-height: 88vh; overflow: hidden; }
+    .sync-sheet > .sheet-head { flex-shrink: 0; }
+    .sync-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 2px;
+    }
+    .sync-guide {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.10), var(--fill));
+    }
+    .sync-guide-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+    .sync-guide-step { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.5; color: var(--text); word-break: keep-all; }
+    .sync-guide-step strong { font-weight: 800; }
+    .sync-guide-num {
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      border-radius: 999px;
+      background: var(--key);
+      color: var(--on-key);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sync-guide-sec {
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.45);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--quiet);
+      word-break: keep-all;
+    }
+    .sync-guide-sec strong { color: var(--text); font-weight: 800; }
+    .sync-guide-sec-badge {
+      display: inline-block;
+      margin-right: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--key);
+      font-size: 11px;
+      font-weight: 800;
+      vertical-align: 1px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .sync-guide-sec-badge { background: rgba(96, 165, 250, 0.18); color: #93C5FD; }
+    }
+    .sync-guide code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.2);
+    }
+    .sync-guide-warn { color: var(--red); font-weight: 700; }
     .sync-block { display: flex; flex-direction: column; gap: 8px; background: var(--fill); border-radius: 14px; padding: 12px; }
     .sync-status { font-size: 12.5px; font-weight: 700; line-height: 1.45; color: var(--text); }
     .sync-note { font-size: 12px; line-height: 1.5; color: var(--quiet); }
@@ -2839,22 +2908,30 @@
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
       </div>
-      <div class="sync-status" id="syncStatusLine">상태: 아직 동기화 안 함 · 로컬 전용</div>
-      <div class="sync-block">
-        <label class="field-label" for="syncPass" id="syncPassLabel">동기화 암호 (4자 이상)</label>
-        <input class="input" id="syncPass" type="password" autocomplete="new-password" placeholder="동기화 암호 (4자 이상)">
-        <label class="sync-check"><input id="syncRemember" type="checkbox"> <span id="syncRememberLabel">이 기기에 암호 기억</span></label>
+      <div class="sync-body" id="syncBody">
+        <div class="sync-status" id="syncStatusLine">상태: 아직 동기화 안 함 · 로컬 전용</div>
+        <div class="sync-guide" id="syncGuide">
+          <div class="sync-guide-title" id="syncGuideTitle">처음 쓰는 법 (PC → 핸드폰)</div>
+          <div class="sync-guide-step"><span class="sync-guide-num" aria-hidden="true">1</span><div id="syncGuideStep1"><strong>새 암호 정하기</strong> — 개인 코드(<code>AZC-XXXX</code>)와 <strong>별개</strong>로 직접 기억할 암호(4자 이상)를 정하세요. <strong>두 기기에 같은 암호</strong>를 입력해야 합니다.</div></div>
+          <div class="sync-guide-step"><span class="sync-guide-num" aria-hidden="true">2</span><div id="syncGuideStep2"><strong>자료 있는 기기(예: PC)</strong> — 암호 입력 후 <strong>지금 올리기</strong>를 눌러 주세요. (<code>자동 동기화 ON</code>을 켜면 이후 수정할 때마다 자동으로 올라갑니다.)</div></div>
+          <div class="sync-guide-step"><span class="sync-guide-num" aria-hidden="true">3</span><div id="syncGuideStep3"><strong>다른 기기(예: 핸드폰)</strong> — 같은 이메일·개인 코드로 로그인 → 상단 <strong>☁️</strong> → <strong>같은 암호</strong> 입력 → <strong>지금 내려받기</strong> <span class="sync-guide-warn">(주의: 현재 기기 데이터는 서버 데이터로 덮어씌워집니다)</span></div></div>
+          <div class="sync-guide-sec"><span class="sync-guide-sec-badge" id="syncGuideSecBadge">보안·백업</span><span id="syncPrivacyNote">브라우저에서 <strong>AES-256 암호화</strong> 후 저장되어 <strong>관리자도 내용을 볼 수 없습니다.</strong> 암호를 잊으면 복구할 수 없으니 <code>⋮ → 데이터 내보내기(JSON)</code> 백업도 함께 보관하세요. <strong>공용 PC</strong>에서는 <code>이 기기에 암호 기억</code>을 꺼 두세요.</span></div>
+        </div>
+        <div class="sync-block">
+          <label class="field-label" for="syncPass" id="syncPassLabel">동기화 암호 (4자 이상)</label>
+          <input class="input" id="syncPass" type="password" autocomplete="new-password" placeholder="개인 코드와 다른 새 암호 (4자 이상)">
+          <label class="sync-check"><input id="syncRemember" type="checkbox"> <span id="syncRememberLabel">이 기기에 암호 기억</span></label>
+        </div>
+        <div class="tr-seg" id="syncAutoSeg" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+          <button class="tr-seg-btn" type="button" data-syncauto="off" id="syncAutoOff">자동 동기화 OFF</button>
+          <button class="tr-seg-btn" type="button" data-syncauto="on" id="syncAutoOn">자동 동기화 ON</button>
+        </div>
+        <div class="sync-btn-row">
+          <button class="btn-primary" id="btnSyncPush" type="button">지금 올리기 (PC→서버)</button>
+          <button class="btn-ghost" id="btnSyncPull" type="button">지금 내려받기 (서버→폰)</button>
+        </div>
+        <div class="sync-msg" id="syncMsg" role="status" aria-live="polite"></div>
       </div>
-      <div class="sync-note" id="syncPrivacyNote">브라우저에서 AES-256으로 암호화한 뒤 저장합니다. 서버·시트에는 암호문만 남아 관리자도 내용을 볼 수 없습니다. 암호를 잊으면 복호화할 수 없으니 JSON 백업도 함께 보관하세요.</div>
-      <div class="tr-seg" id="syncAutoSeg" style="grid-template-columns:repeat(2,minmax(0,1fr));">
-        <button class="tr-seg-btn" type="button" data-syncauto="off" id="syncAutoOff">자동 동기화 OFF</button>
-        <button class="tr-seg-btn" type="button" data-syncauto="on" id="syncAutoOn">자동 동기화 ON</button>
-      </div>
-      <div class="sync-btn-row">
-        <button class="btn-primary" id="btnSyncPush" type="button">지금 올리기 (PC→서버)</button>
-        <button class="btn-ghost" id="btnSyncPull" type="button">지금 내려받기 (서버→폰)</button>
-      </div>
-      <div class="sync-msg" id="syncMsg" role="status" aria-live="polite"></div>
     </div>
   </div>
 
@@ -7415,9 +7492,14 @@
       openSyncBtn: "☁️ PC↔폰 암호화 동기화",
       modalTitle: "☁️ PC↔폰 암호화 동기화",
       passLabel: "동기화 암호 (4자 이상)",
-      passPh: "동기화 암호 (4자 이상)",
+      passPh: "개인 코드와 다른 새 암호 (4자 이상)",
       remember: "이 기기에 암호 기억",
-      privacyNote: "브라우저에서 AES-256으로 암호화한 뒤 저장합니다. 서버·시트에는 암호문만 남아 관리자도 내용을 볼 수 없습니다. 암호를 잊으면 복호화할 수 없으니 JSON 백업도 함께 보관하세요.",
+      guideTitle: "처음 쓰는 법 (PC → 핸드폰)",
+      guideStep1: "<strong>새 암호 정하기</strong> — 개인 코드(<code>AZC-XXXX</code>)와 <strong>별개</strong>로 직접 기억할 암호(4자 이상)를 정하세요. <strong>두 기기에 같은 암호</strong>를 입력해야 합니다.",
+      guideStep2: "<strong>자료 있는 기기(예: PC)</strong> — 암호 입력 후 <strong>지금 올리기</strong>를 눌러 주세요. (<code>자동 동기화 ON</code>을 켜면 이후 수정할 때마다 자동으로 올라갑니다.)",
+      guideStep3: "<strong>다른 기기(예: 핸드폰)</strong> — 같은 이메일·개인 코드로 로그인 → 상단 <strong>☁️</strong> → <strong>같은 암호</strong> 입력 → <strong>지금 내려받기</strong> <span class=\"sync-guide-warn\">(주의: 현재 기기 데이터는 서버 데이터로 덮어씌워집니다)</span>",
+      guideSecBadge: "보안·백업",
+      privacyNote: "브라우저에서 <strong>AES-256 암호화</strong> 후 저장되어 <strong>관리자도 내용을 볼 수 없습니다.</strong> 암호를 잊으면 복구할 수 없으니 <code>⋮ → 데이터 내보내기(JSON)</code> 백업도 함께 보관하세요. <strong>공용 PC</strong>에서는 <code>이 기기에 암호 기억</code>을 꺼 두세요.",
       autoOff: "자동 동기화 OFF",
       autoOn: "자동 동기화 ON",
       pushBtn: "지금 올리기 (PC→서버)",
@@ -7468,9 +7550,14 @@
       openSyncBtn: "☁️ PC↔Phone Encrypted Sync",
       modalTitle: "☁️ PC↔Phone Encrypted Sync",
       passLabel: "Sync Passphrase (4+ characters)",
-      passPh: "Sync passphrase (4+ characters)",
+      passPh: "New passphrase, 4+ chars (not AZC-XXXX)",
       remember: "Remember passphrase on this device",
-      privacyNote: "Encrypted in your browser with AES-256 before upload. Only ciphertext is stored on the server/sheet, so even the operator cannot read it. If you forget the passphrase it cannot be decrypted — keep a JSON backup too.",
+      guideTitle: "Getting started (PC → phone)",
+      guideStep1: "<strong>Choose a new passphrase</strong> — pick one you can remember (4+ characters), <strong>separate</strong> from your personal code (<code>AZC-XXXX</code>). Enter the <strong>same passphrase on both devices</strong>.",
+      guideStep2: "<strong>Device with your data (e.g. PC)</strong> — enter the passphrase and press <strong>Upload Now</strong>. (Turn on <code>Auto Sync ON</code> to upload automatically after each change.)",
+      guideStep3: "<strong>Other device (e.g. phone)</strong> — sign in with the same email & personal code → <strong>☁️</strong> at the top → enter the <strong>same passphrase</strong> → <strong>Download Now</strong> <span class=\"sync-guide-warn\">(Caution: this device's data will be overwritten with the server data.)</span>",
+      guideSecBadge: "Security · Backup",
+      privacyNote: "Encrypted in your browser with <strong>AES-256</strong> before saving, so <strong>even the operator cannot read it.</strong> If you forget the passphrase it cannot be recovered — also keep a backup via <code>⋮ → Export Data (JSON)</code>. On a <strong>shared PC</strong>, leave <code>Remember passphrase on this device</code> unchecked.",
       autoOff: "Auto Sync OFF",
       autoOn: "Auto Sync ON",
       pushBtn: "Upload Now (PC→Cloud)",
@@ -7521,9 +7608,14 @@
       openSyncBtn: "☁️ PC↔スマホ暗号化同期",
       modalTitle: "☁️ PC↔スマホ暗号化同期",
       passLabel: "同期パスワード (4文字以上)",
-      passPh: "同期パスワード (4文字以上)",
+      passPh: "個人コードとは別の新しい暗号（4文字以上）",
       remember: "この端末にパスワードを記憶",
-      privacyNote: "ブラウザでAES-256に暗号化してから保存します。サーバー・シートには暗号文だけが残るため、管理者も内容を見られません。パスワードを忘れると復号できないので、JSONバックアップも一緒に保管してください。",
+      guideTitle: "はじめての使い方（PC → スマホ）",
+      guideStep1: "<strong>新しい暗号を決める</strong> — 個人コード（<code>AZC-XXXX</code>）とは<strong>別に</strong>、自分で覚えられる暗号（4文字以上）を決めてください。<strong>2台の端末で同じ暗号</strong>を入力します。",
+      guideStep2: "<strong>データがある端末（例：PC）</strong> — 暗号を入力して<strong>今すぐアップロード</strong>を押してください。（<code>自動同期 ON</code>をオンにすると、以後変更のたびに自動でアップロードされます。）",
+      guideStep3: "<strong>もう一方の端末（例：スマホ）</strong> — 同じメール・個人コードでログイン → 上部の<strong>☁️</strong> → <strong>同じ暗号</strong>を入力 → <strong>今すぐダウンロード</strong> <span class=\"sync-guide-warn\">（注意：現在の端末のデータはサーバーのデータで上書きされます）</span>",
+      guideSecBadge: "セキュリティ・バックアップ",
+      privacyNote: "ブラウザで<strong>AES-256暗号化</strong>してから保存され、<strong>管理者も内容を見られません。</strong>暗号を忘れると復元できないので、<code>⋮ → データ書き出し(JSON)</code>のバックアップも一緒に保管してください。<strong>共用PC</strong>では<code>この端末にパスワードを記憶</code>をオフにしてください。",
       autoOff: "自動同期 OFF",
       autoOn: "自動同期 ON",
       pushBtn: "今すぐアップロード (PC→サーバー)",
@@ -8025,9 +8117,15 @@
     var nudgeX = el("syncNudgeClose");
     if (nudgeX) nudgeX.setAttribute("aria-label", tx.nudgeClose);
     set("syncTitle", tx.modalTitle);
+    set("syncGuideTitle", tx.guideTitle);
+    set("syncGuideSecBadge", tx.guideSecBadge);
+    var setHtml = function (id, html) { var e = el(id); if (e) e.innerHTML = html; };
+    setHtml("syncGuideStep1", tx.guideStep1);
+    setHtml("syncGuideStep2", tx.guideStep2);
+    setHtml("syncGuideStep3", tx.guideStep3);
+    setHtml("syncPrivacyNote", tx.privacyNote);
     set("syncPassLabel", tx.passLabel);
     set("syncRememberLabel", tx.remember);
-    set("syncPrivacyNote", tx.privacyNote);
     set("syncAutoOff", tx.autoOff);
     set("syncAutoOn", tx.autoOn);
     set("btnSyncPush", tx.pushBtn);
