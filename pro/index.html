@@ -448,6 +448,12 @@
     .delta-line {
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
+    }
+    .delta-trigger {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
     }
     .delta-up { color: var(--red); }
     .delta-down { color: var(--blue); }
@@ -742,6 +748,12 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .sheet > .sheet-head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--card);
+    }
     .sheet-title {
       margin: 0;
       font-size: 18px;
@@ -798,6 +810,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+    .pf-sheet > .pf-head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #131722;
     }
     .pf-icon-btn {
       appearance: none;
@@ -1307,11 +1325,15 @@
       .guide-banner-cta { color: #4ADE80; }
     }
     .guide-sheet {
-      max-height: 92vh;
+      max-height: 86vh;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      overflow: hidden;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .guide-sheet > .sheet-head {
+      flex-shrink: 0;
     }
     .guide-tabs {
       display: flex;
@@ -1352,11 +1374,16 @@
       background: var(--text);
     }
     .guide-body {
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       display: flex;
       flex-direction: column;
       gap: 12px;
       padding-right: 2px;
+      padding-bottom: 4px;
     }
     .guide-hero-box {
       background: linear-gradient(135deg, #0B2149 0%, #14181F 58%, #1D3B6E 100%);
@@ -1817,8 +1844,12 @@
 #azcxAuthInstallBtn[hidden]{display:none!important;}
 #azcxInstallGuide{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,18,0.72);backdrop-filter:blur(4px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;}
 #azcxInstallGuide.open{display:flex;}
-.azcx-install-card{width:100%;max-width:390px;max-height:85vh;overflow-y:auto;box-sizing:border-box;padding:22px 20px calc(18px + env(safe-area-inset-bottom));border-radius:20px;background:#111c30;border:1px solid rgba(120,165,255,0.22);box-shadow:0 24px 60px rgba(0,0,0,0.45);color:#e8eef8;text-align:left;}
-.azcx-install-card h3{margin:0 0 4px;font-size:17px;font-weight:800;color:#fff;}
+.azcx-install-card{width:100%;max-width:390px;max-height:84vh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;padding:0;border-radius:20px;background:#111c30;border:1px solid rgba(120,165,255,0.22);box-shadow:0 24px 60px rgba(0,0,0,0.45);color:#e8eef8;text-align:left;}
+.azcx-install-head{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 10px;}
+.azcx-install-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 18px 6px;}
+.azcx-install-foot{flex-shrink:0;padding:10px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(148,163,184,0.18);background:#111c30;}
+.azcx-install-x{width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;}
+.azcx-install-card h3{margin:0;font-size:17px;font-weight:800;color:#fff;}
 .azcx-install-sub{margin:0 0 14px;font-size:12.5px;line-height:1.5;color:#a9bbd6;}
 .azcx-install-step{margin:0 0 12px;padding:12px 13px;border-radius:13px;background:#0b1426;border:1px solid rgba(148,163,184,0.18);font-size:13px;line-height:1.55;color:#dbe6f5;}
 .azcx-install-step strong{display:block;margin-bottom:4px;font-size:12.5px;color:#93c5fd;}
@@ -2043,35 +2074,31 @@
 
   <!-- Refresh Policy Sheet (Option B: Free monthly once / Pro every 7 days) -->
   <div class="backdrop" id="refreshPolicyBackdrop" role="dialog" aria-modal="true" aria-labelledby="rpTitle">
-    <div class="sheet" style="max-width:440px;">
-      <div class="sheet-head">
+    <div class="sheet" style="max-width:440px;max-height:84vh;display:flex;flex-direction:column;overflow:hidden;gap:0;padding:0;">
+      <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid #E5E7EB;">
         <div>
           <h2 id="rpTitle" style="margin:0;font-size:18px;">데이터 Refresh 정책</h2>
           <div class="card-cap" id="rpPlanBadge">AZC X Free · 무료 (월 1회)</div>
         </div>
-        <button class="icon-btn" id="btnRpClose" type="button" aria-label="닫기">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-        </button>
+        <button class="icon-btn" id="btnRpClose" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <button class="chip" id="btnRpPlanFree" type="button" style="min-height:44px;justify-content:center;font-weight:700;">Free (가입1+월1)</button>
-        <button class="chip" id="btnRpPlanPro" type="button" style="min-height:44px;justify-content:center;font-weight:700;">Pro (매일 1회)</button>
+      <div style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="chip" id="btnRpPlanFree" type="button" style="min-height:44px;justify-content:center;font-weight:700;">Free (가입1+월1)</button>
+          <button class="chip" id="btnRpPlanPro" type="button" style="min-height:44px;justify-content:center;font-weight:700;">Pro (매일 1회)</button>
+        </div>
+        <div style="padding:12px 14px;border-radius:12px;background:var(--surface-2, #F3F4F6);display:grid;gap:6px;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">상태</span><strong id="rpStatusText">Refresh 가능</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">마지막 Refresh</span><strong id="rpLastText">기록 없음</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">다음 Refresh 가능일</span><strong id="rpNextText">지금 가능</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">남은 대기시간</span><strong id="rpWaitText">0일</strong></div>
+        </div>
+        <div class="card-cap" id="rpMessage" style="line-height:1.5;font-size:13px;"></div>
+        <div class="card-cap" style="padding:8px 10px;border-radius:8px;background:#FFFBEB;color:#92400E;font-size:12px;line-height:1.45;">
+          현재는 화면 정책 미리보기입니다. 실제 서버 측 권한 제한(우회 방지)은 백엔드(Supabase Auth / Edge Functions) 연동 후 적용됩니다.
+        </div>
       </div>
-
-      <div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2, #F3F4F6);display:grid;gap:6px;font-size:13px;">
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">상태</span><strong id="rpStatusText">Refresh 가능</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">마지막 Refresh</span><strong id="rpLastText">기록 없음</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">다음 Refresh 가능일</span><strong id="rpNextText">지금 가능</strong></div>
-        <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">남은 대기시간</span><strong id="rpWaitText">0일</strong></div>
-      </div>
-
-      <div class="card-cap" id="rpMessage" style="margin-top:10px;line-height:1.5;font-size:13px;"></div>
-      <div class="card-cap" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:#FFFBEB;color:#92400E;font-size:12px;line-height:1.45;">
-        현재는 화면 정책 미리보기입니다. 실제 서버 측 권한 제한(우회 방지)은 백엔드(Supabase Auth / Edge Functions) 연동 후 적용됩니다.
-      </div>
-
-      <div style="display:grid;gap:8px;margin-top:12px;">
+      <div style="flex-shrink:0;padding:10px 16px 14px;border-top:1px solid #E5E7EB;display:grid;gap:8px;">
         <button class="btn-primary" id="btnRpRequest" type="button" style="justify-content:center;min-height:44px;display:inline-flex;align-items:center;">AZCx_Master 최신 정보로 Refresh 요청 (Pro 구매)</button>
         <div id="rpProNotice" hidden style="padding:12px 14px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;font-size:13px;line-height:1.5;text-align:center;">
           <div style="font-weight:800;margin-bottom:4px;">www.azc.kr에서 27년 3월 발매 예정</div>
@@ -2084,77 +2111,114 @@
 
   <!-- SEXY Profile Explanation Bubble -->
   <div class="backdrop" id="profileBubbleBackdrop" role="dialog" aria-modal="true" aria-labelledby="profileBubbleTitle" style="z-index:9999;align-items:center;padding:18px;">
-    <div style="width:100%;max-width:420px;max-height:84vh;overflow-y:auto;background:var(--surface,#fff);color:var(--ink,#111827);border-radius:18px;box-shadow:0 20px 50px rgba(11,33,73,0.28);padding:18px 18px 14px;border:1.5px solid #BFDBFE;position:relative;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:999px;background:#EFF6FF;color:#1D4ED8;font-size:12px;font-weight:800;">SEXY</span>
+    <div style="width:100%;max-width:420px;max-height:84vh;display:flex;flex-direction:column;overflow:hidden;background:var(--surface,#fff);color:var(--ink,#111827);border-radius:18px;box-shadow:0 20px 50px rgba(11,33,73,0.28);border:1.5px solid #BFDBFE;position:relative;padding:0;">
+      <div style="flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 12px;border-bottom:1px solid #E5E7EB;background:var(--surface,#fff);">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:999px;background:#EFF6FF;color:#1D4ED8;font-size:12px;font-weight:800;flex-shrink:0;">SEXY</span>
           <h3 id="profileBubbleTitle" style="margin:0;font-size:15px;font-weight:800;color:#0B2149;">프로파일별 정의</h3>
         </div>
-        <button class="icon-btn" id="btnProfileClose" type="button" aria-label="닫기" style="width:34px;height:34px;">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-        </button>
+        <button class="icon-btn" id="btnProfileClose" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
-      <div style="margin:0 0 10px;padding:9px 11px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:12.5px;line-height:1.5;color:#0B2149;">
-        <strong>핵심 철학:</strong><br>
-        "좋은 투자 상품을 찾는 것을 넘어, 나에게 적합한 투자 상품을 찾는다."
+      <div style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px;">
+        <div style="margin:0 0 10px;padding:9px 11px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:12.5px;line-height:1.5;color:#0B2149;">
+          <strong>핵심 철학:</strong><br>
+          "좋은 투자 상품을 찾는 것을 넘어, 나에게 적합한 투자 상품을 찾는다."
+        </div>
+        <div style="display:grid;gap:10px;font-size:12.5px;line-height:1.55;">
+          <div data-pf-card="PS" style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
+            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">🛡️ PS | Parking &amp; Cash Management</div>
+            <div style="color:#374151;margin-bottom:5px;">단기 자금 운용과 유동성 확보를 중시하는 투자자</div>
+            <ul style="margin:0;padding-left:18px;color:#4B5563;"><li>원금 손실 위험 최소화</li><li>높은 유동성</li><li>단기 금리 및 수익률</li><li>낮은 변동성과 안정적인 현금관리</li></ul>
+          </div>
+          <div data-pf-card="P3" style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
+            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">📈 P3 | Index &amp; Core</div>
+            <div style="color:#374151;margin-bottom:5px;">장기 분산투자와 안정적인 복리 성장을 추구하는 투자자</div>
+            <ul style="margin:0;padding-left:18px;color:#4B5563;"><li>시장지수 추종</li><li>포트폴리오 분산</li><li>장기 총수익률</li><li>운용보수 및 추적오차</li></ul>
+          </div>
+          <div data-pf-card="PX" style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
+            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">💰 PX | Dividend &amp; Income</div>
+            <div style="color:#374151;margin-bottom:5px;">정기적인 현금흐름과 배당수익을 추구하는 투자자</div>
+            <ul style="margin:0;padding-left:18px;color:#4B5563;"><li>배당수익률</li><li>배당성장률</li><li>배당성향</li><li>FCF 기반 배당 지속 가능성</li></ul>
+          </div>
+          <div data-pf-card="PY" style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
+            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">🚀 PY | Growth &amp; Tenbagger</div>
+            <div style="color:#374151;margin-bottom:5px;">자산의 장기 성장과 높은 자본차익을 추구하는 투자자</div>
+            <ul style="margin:0;padding-left:18px;color:#4B5563;"><li>높은 매출 및 이익 성장률</li><li>기술 경쟁력과 경제적 해자</li><li>ROIC 및 미래 성장 잠재력</li><li>텐배거(10배 성장) 가능성 분석</li></ul>
+          </div>
+        </div>
       </div>
-      <div style="display:grid;gap:10px;font-size:12.5px;line-height:1.55;">
-        <div data-pf-card="PS" style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
-          <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">🛡️ PS | Parking &amp; Cash Management</div>
-          <div style="color:#374151;margin-bottom:5px;">단기 자금 운용과 유동성 확보를 중시하는 투자자</div>
-          <ul style="margin:0;padding-left:18px;color:#4B5563;"><li>원금 손실 위험 최소화</li><li>높은 유동성</li><li>단기 금리 및 수익률</li><li>낮은 변동성과 안정적인 현금관리</li></ul>
-        </div>
-        <div data-pf-card="P3" style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
-          <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">📈 P3 | Index &amp; Core</div>
-          <div style="color:#374151;margin-bottom:5px;">장기 분산투자와 안정적인 복리 성장을 추구하는 투자자</div>
-          <ul style="margin:0;padding-left:18px;color:#4B5563;"><li>시장지수 추종</li><li>포트폴리오 분산</li><li>장기 총수익률</li><li>운용보수 및 추적오차</li></ul>
-        </div>
-        <div data-pf-card="PX" style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
-          <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">💰 PX | Dividend &amp; Income</div>
-          <div style="color:#374151;margin-bottom:5px;">정기적인 현금흐름과 배당수익을 추구하는 투자자</div>
-          <ul style="margin:0;padding-left:18px;color:#4B5563;"><li>배당수익률</li><li>배당성장률</li><li>배당성향</li><li>FCF 기반 배당 지속 가능성</li></ul>
-        </div>
-        <div data-pf-card="PY" style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
-          <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">🚀 PY | Growth &amp; Tenbagger</div>
-          <div style="color:#374151;margin-bottom:5px;">자산의 장기 성장과 높은 자본차익을 추구하는 투자자</div>
-          <ul style="margin:0;padding-left:18px;color:#4B5563;"><li>높은 매출 및 이익 성장률</li><li>기술 경쟁력과 경제적 해자</li><li>ROIC 및 미래 성장 잠재력</li><li>텐배거(10배 성장) 가능성 분석</li></ul>
-        </div>
+      <div style="flex-shrink:0;padding:10px 16px 14px;border-top:1px solid #E5E7EB;background:var(--surface,#fff);">
+        <button class="btn-primary" id="btnProfileOk" type="button" style="width:100%;min-height:42px;margin-top:0;border-radius:10px;justify-content:center;">확인</button>
       </div>
-      <button class="btn-primary" id="btnProfileOk" type="button" style="width:100%;min-height:42px;margin-top:14px;border-radius:10px;justify-content:center;">확인</button>
     </div>
   </div>
 
   <!-- DCA Explanation Bubble -->
   <div class="backdrop" id="dcaBubbleBackdrop" role="dialog" aria-modal="true" aria-labelledby="dcaBubbleTitle" style="z-index:9999;align-items:center;padding:18px;">
-    <div style="width:100%;max-width:420px;max-height:82vh;overflow-y:auto;background:var(--surface,#fff);color:var(--ink,#111827);border-radius:18px;box-shadow:0 20px 50px rgba(11,33,73,0.28);padding:18px 18px 14px;border:1.5px solid #BFDBFE;position:relative;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:999px;background:#EFF6FF;color:#1D4ED8;font-size:12px;font-weight:800;">DCA</span>
+    <div style="width:100%;max-width:420px;max-height:84vh;display:flex;flex-direction:column;overflow:hidden;background:var(--surface,#fff);color:var(--ink,#111827);border-radius:18px;box-shadow:0 20px 50px rgba(11,33,73,0.28);border:1.5px solid #BFDBFE;position:relative;padding:0;">
+      <div style="flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 12px;border-bottom:1px solid #E5E7EB;background:var(--surface,#fff);">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:999px;background:#EFF6FF;color:#1D4ED8;font-size:12px;font-weight:800;flex-shrink:0;">DCA</span>
           <h3 id="dcaBubbleTitle" style="margin:0;font-size:15px;font-weight:800;color:#0B2149;">달러 비용 평균법 안내</h3>
         </div>
-        <button class="icon-btn" id="btnDcaClose" type="button" aria-label="닫기" style="width:34px;height:34px;">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-        </button>
+        <button class="icon-btn" id="btnDcaClose" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
-      <div style="font-size:13px;line-height:1.6;color:var(--ink,#1F2937);display:grid;gap:10px;">
-        <p style="margin:0;"><strong>DCA</strong>는 투자에서 Dollar Cost Averaging(달러 비용 평균법·매입원가 평균법)의 줄임말로, 한 번에 목돈을 넣지 않고 정해진 금액을 일정한 간격으로 나누어 투자하는 전략이에요. 한국에서는 보통 <strong>적립식 분할매수</strong> 개념으로 쓰입니다.</p>
-        <div>
-          <div style="font-weight:800;color:#0B2149;margin-bottom:4px;">작동 원리와 예시</div>
-          <p style="margin:0 0 6px;">가격이 오르내릴 때 같은 금액을 사면 가격이 낮을 때 더 많은 수량, 높을 때 적은 수량을 사게 돼서 평균 매입단가를 낮추거나 변동성을 완충하는 구조예요.</p>
-          <ul style="margin:0;padding-left:18px;display:grid;gap:4px;">
-            <li>예를 들어 매달 10만 원씩 같은 ETF에 넣는다고 가정하면, 1개월 차(8,000원)에 약 12.5주, 2개월 차(5,000원)에 20주, 3개월 차(12,000원)에 약 8.3주를 모아 30만 원으로 약 40.8주(평균 단가 약 7,347원)가 됩니다.</li>
-            <li>주식·ETF·채권·암호화폐처럼 가격 변동이 있는 자산에 두루 쓰이고, 급여일에 맞춰 자동이체로 걸어두는 방식이 흔해요.</li>
-          </ul>
-        </div>
-        <div>
-          <div style="font-weight:800;color:#0B2149;margin-bottom:4px;">장단점</div>
-          <ul style="margin:0;padding-left:18px;display:grid;gap:4px;">
-            <li><strong>장점</strong>: 매수 타이밍을 맞추려 애쓰는 부담과 감정적 결정을 줄이고, 횡보·변동성 장세에서 고점 몰빵 위험을 낮춰요.</li>
-            <li><strong>단점</strong>: 상승장 초입에는 한 번에 투자하는 것(LSI, 거치식)보다 수익률이 낮을 수 있고, 자산 자체가 장기 하락하면 손실을 막아주지 못해요. (단순 ‘물타기’와 달리 원칙 없이 추매만 이어가면 안 됩니다.)</li>
-          </ul>
+      <div style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px;">
+        <div style="font-size:13px;line-height:1.6;color:var(--ink,#1F2937);display:grid;gap:10px;">
+          <p style="margin:0;"><strong>DCA</strong>는 투자에서 Dollar Cost Averaging(달러 비용 평균법·매입원가 평균법)의 줄임말로, 한 번에 목돈을 넣지 않고 정해진 금액을 일정한 간격으로 나누어 투자하는 전략이에요. 한국에서는 보통 <strong>적립식 분할매수</strong> 개념으로 쓰입니다.</p>
+          <div>
+            <div style="font-weight:800;color:#0B2149;margin-bottom:4px;">작동 원리와 예시</div>
+            <p style="margin:0 0 6px;">가격이 오르내릴 때 같은 금액을 사면 가격이 낮을 때 더 많은 수량, 높을 때 적은 수량을 사게 돼서 평균 매입단가를 낮추거나 변동성을 완충하는 구조예요.</p>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:4px;">
+              <li>예를 들어 매달 10만 원씩 같은 ETF에 넣는다고 가정하면, 1개월 차(8,000원)에 약 12.5주, 2개월 차(5,000원)에 20주, 3개월 차(12,000원)에 약 8.3주를 모아 30만 원으로 약 40.8주(평균 단가 약 7,347원)가 됩니다.</li>
+              <li>주식·ETF·채권·암호화폐처럼 가격 변동이 있는 자산에 두루 쓰이고, 급여일에 맞춰 자동이체로 걸어두는 방식이 흔해요.</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-weight:800;color:#0B2149;margin-bottom:4px;">장단점</div>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:4px;">
+              <li><strong>장점</strong>: 매수 타이밍을 맞추려 애쓰는 부담과 감정적 결정을 줄이고, 횡보·변동성 장세에서 고점 몰빵 위험을 낮춰요.</li>
+              <li><strong>단점</strong>: 상승장 초입에는 한 번에 투자하는 것(LSI, 거치식)보다 수익률이 낮을 수 있고, 자산 자체가 장기 하락하면 손실을 막아주지 못해요. (단순 ‘물타기’와 달리 원칙 없이 추매만 이어가면 안 됩니다.)</li>
+            </ul>
+          </div>
         </div>
       </div>
-      <button class="btn-primary" id="btnDcaOk" type="button" style="width:100%;min-height:42px;margin-top:14px;border-radius:10px;justify-content:center;">확인</button>
+      <div style="flex-shrink:0;padding:10px 16px 14px;border-top:1px solid #E5E7EB;background:var(--surface,#fff);">
+        <button class="btn-primary" id="btnDcaOk" type="button" style="width:100%;min-height:42px;margin-top:0;border-radius:10px;justify-content:center;">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Delta Explanation Bubble -->
+  <div class="backdrop" id="deltaBubbleBackdrop" role="dialog" aria-modal="true" aria-labelledby="deltaBubbleTitle" style="z-index:9999;align-items:center;padding:18px;">
+    <div style="width:100%;max-width:420px;max-height:84vh;display:flex;flex-direction:column;overflow:hidden;background:var(--surface,#fff);color:var(--ink,#111827);border-radius:18px;box-shadow:0 20px 50px rgba(11,33,73,0.28);border:1.5px solid #BFDBFE;position:relative;padding:0;">
+      <div style="flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 12px;border-bottom:1px solid #E5E7EB;background:var(--surface,#fff);">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:999px;background:#EFF6FF;color:#1D4ED8;font-size:12px;font-weight:800;flex-shrink:0;">Δ</span>
+          <h3 id="deltaBubbleTitle" style="margin:0;font-size:15px;font-weight:800;color:#0B2149;">점수 변동(Δ) 안내</h3>
+        </div>
+        <button class="icon-btn" id="btnDeltaClose" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px;">
+        <div id="deltaBubbleSummary" style="margin:0 0 10px;padding:9px 11px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:12.5px;line-height:1.6;color:#0B2149;"></div>
+        <div style="display:grid;gap:10px;font-size:12.5px;line-height:1.55;">
+          <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
+            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">Δ 의미</div>
+            <div style="color:#374151;">최신 AZC X 점수에서 <strong>직전 비교 구간(약 20~30일 전 평균)</strong> 점수를 뺀 차이(Δ)입니다. 목록·상세에서는 <strong>전달비</strong>(EN: MoM, JA: 前月比)로 표시됩니다.</div>
+          </div>
+          <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
+            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">전달비 0</div>
+            <div style="color:#374151;">지난달(20~30일 전) 평균과 동일하거나, 비교 구간에 별도 변동이 없음을 뜻합니다.</div>
+          </div>
+          <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
+            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">전달비 + / -</div>
+            <div style="color:#374151;"><span style="color:#D9383A;font-weight:800;">빨간색(+)</span>은 직전 대비 상승, <span style="color:#1D4ED8;font-weight:800;">파란색(-)</span>은 하락이며, <strong>±5점</strong> 필터로 크게 바뀐 종목만 모아볼 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+      <div style="flex-shrink:0;padding:10px 16px 14px;border-top:1px solid #E5E7EB;background:var(--surface,#fff);">
+        <button class="btn-primary" id="btnDeltaOk" type="button" style="width:100%;min-height:42px;margin-top:0;border-radius:10px;justify-content:center;">확인</button>
+      </div>
     </div>
   </div>
 
@@ -2572,9 +2636,7 @@
     <div class="sheet guide-sheet">
       <div class="sheet-head">
         <h2 class="sheet-title" id="guideTitle">AZC X PRO 사용 가이드</h2>
-        <button class="icon-btn" id="btnCloseGuide" type="button" aria-label="닫기">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-        </button>
+        <button class="icon-btn" id="btnCloseGuide" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="guide-tabs" id="guideTabs" role="tablist">
         <button class="guide-tab active" type="button" data-gtab="holdings">보유종목</button>
@@ -3164,15 +3226,25 @@
       return "sc-c";
     }
 
-    function deltaText(d) {
+    function deltaLabelPrefix() {
+      const lang = (typeof getLang === "function") ? getLang() : "ko";
+      if (lang === "en") return "MoM ";
+      if (lang === "ja") return "前月比 ";
+      return "전달비 ";
+    }
+
+    function deltaText(d, stock) {
+      const tkr = stock ? ` data-delta-ticker="${escapeHtml(stock.ticker || "")}"` : "";
+      const open = (cls) => `<span class="delta-line ${cls} delta-trigger" role="button" tabindex="0"${tkr} title="점수 변동(Δ) 설명 보기">`;
+      const pfx = deltaLabelPrefix();
       if (d === null || d === undefined || Number.isNaN(Number(d))) {
-        return `<span class="delta-line delta-flat">—</span>`;
+        return `${open("delta-flat")}${pfx}—</span>`;
       }
       const n = Number(d);
       const label = Number.isInteger(n) ? String(n) : n.toFixed(1);
-      if (n > 0) return `<span class="delta-line delta-up">+${label}점</span>`;
-      if (n < 0) return `<span class="delta-line delta-down">${label}점</span>`;
-      return `<span class="delta-line delta-flat">0점</span>`;
+      if (n > 0) return `${open("delta-up")}${pfx}+${label}</span>`;
+      if (n < 0) return `${open("delta-down")}${pfx}${label}</span>`;
+      return `${open("delta-flat")}${pfx}0</span>`;
     }
 
     function escapeHtml(str) {
@@ -3318,7 +3390,7 @@
           </div>
           <div class="row-right">
             <span class="score-pill ${scoreClass(s.grade || "B")}">${s.score ? s.score + "점" : "미산출"} ${escapeHtml(s.grade || "")}</span>
-            ${deltaText(s.delta)}
+            ${deltaText(s.delta, s)}
           </div>
         </button>
       `).join("");
@@ -3338,6 +3410,12 @@
           openProfileBubble(el.dataset.pf);
         });
       });
+      container.querySelectorAll(".delta-trigger").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openDeltaBubble(el.dataset.deltaTicker);
+        });
+      });
     }
 
     function openDetail(ticker) {
@@ -3348,10 +3426,21 @@
       document.getElementById("btnDeleteStock").textContent = "삭제";
       document.getElementById("sName").textContent = `${s.name} (${s.ticker})`;
       document.getElementById("sSector").textContent = `${s.sector || "직접 추가"} · ${s.market === "us" ? "미국" : "한국/ETF"}`;
-      const dLabel = (s.delta === null || s.delta === undefined)
-        ? "비교 불가 (20~30일 데이터 없음)"
-        : `${Number(s.delta) > 0 ? "+" : ""}${Number.isInteger(Number(s.delta)) ? Number(s.delta) : Number(s.delta).toFixed(1)}점, 20~30일 평균 대비 (${s.prevDate || "-"})`;
-      document.getElementById("sScore").textContent = s.score ? `${s.score}점 ${s.grade} (${dLabel})` : "미산출";
+      const hasDelta = !(s.delta === null || s.delta === undefined || Number.isNaN(Number(s.delta)));
+      const dNum = hasDelta ? Number(s.delta) : null;
+      const dCls = !hasDelta ? "delta-flat" : (dNum > 0 ? "delta-up" : (dNum < 0 ? "delta-down" : "delta-flat"));
+      const dPfx = deltaLabelPrefix();
+      const dTxt = !hasDelta ? `${dPfx}—` : `${dPfx}${dNum > 0 ? "+" : ""}${Number.isInteger(dNum) ? dNum : dNum.toFixed(1)}`;
+      const dTrigger = `<span class="delta-line ${dCls} delta-trigger" role="button" tabindex="0" data-delta-ticker="${escapeHtml(s.ticker || "")}" title="점수 변동(Δ) 설명 보기">${dTxt}</span>`;
+      const dLabel = hasDelta ? `${dTrigger}, 20~30일 평균 대비 (${escapeHtml(s.prevDate || "-")})` : `${dTrigger} (20~30일 데이터 없음)`;
+      const scoreEl = document.getElementById("sScore");
+      scoreEl.innerHTML = s.score ? `${escapeHtml(String(s.score))}점 ${escapeHtml(s.grade || "")} (${dLabel})` : "미산출";
+      scoreEl.querySelectorAll(".delta-trigger").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openDeltaBubble(el.dataset.deltaTicker);
+        });
+      });
       document.getElementById("sPrice").textContent = `${s.price || "-"} / ${s.fair || "-"}`;
       document.getElementById("sYield").textContent = s.yieldStr || "-";
       const profileEl = document.getElementById("sProfile");
@@ -5202,10 +5291,51 @@
     document.getElementById("dcaBubbleBackdrop").addEventListener("click", (e) => {
       if (e.target.id === "dcaBubbleBackdrop") closeDcaBubble();
     });
+    function openDeltaBubble(ticker) {
+      const box = document.getElementById("deltaBubbleBackdrop");
+      const summaryEl = document.getElementById("deltaBubbleSummary");
+      const langNow = (typeof getLang === "function") ? getLang() : "ko";
+      const tEl = document.getElementById("deltaBubbleTitle");
+      if (tEl) tEl.textContent = langNow === "en" ? "Score change (Δ)" : (langNow === "ja" ? "スコア変動(Δ)" : "점수 변동(Δ) 안내");
+      const stock = (typeof ticker === "string" && ticker) ? loadActiveStocks().find(x => x.ticker === ticker) : null;
+      if (summaryEl) {
+        if (stock) {
+          const hasD = !(stock.delta === null || stock.delta === undefined || Number.isNaN(Number(stock.delta)));
+          const nd = hasD ? Number(stock.delta) : null;
+          const dCls = !hasD ? "delta-flat" : (nd > 0 ? "delta-up" : (nd < 0 ? "delta-down" : "delta-flat"));
+          const dPfx = deltaLabelPrefix();
+          const dTxt = !hasD ? `${dPfx}—` : `${dPfx}${nd > 0 ? "+" : ""}${Number.isInteger(nd) ? nd : nd.toFixed(1)}`;
+          const psRaw = stock.prevScore;
+          const ps = (psRaw !== null && psRaw !== undefined && Number.isFinite(Number(psRaw))) ? Number(psRaw) : null;
+          const pc = Number(stock.prevCount || 0);
+          const rows = [];
+          rows.push(`<strong>${escapeHtml(stock.name || "-")} (${escapeHtml(stock.ticker || "-")})</strong>`);
+          rows.push(`최신 점수 ${stock.score ? escapeHtml(String(stock.score)) + "점" : "미산출"} ${escapeHtml(stock.grade || "")}`);
+          rows.push(`<span class="delta-line ${dCls}" style="font-weight:800;">${dTxt}</span>`);
+          if (ps !== null) rows.push(`직전 비교 구간 평균 ${Number.isInteger(ps) ? ps : ps.toFixed(1)}점${pc > 0 ? ` (${pc}회 평균)` : ""}`);
+          if (stock.prevDate) rows.push(`기준일 ${escapeHtml(stock.prevDate)}`);
+          summaryEl.innerHTML = rows.join("<br>");
+        } else {
+          summaryEl.innerHTML = "종목을 선택하면 그 종목의 최신 점수와 직전 대비 변동(Δ)을 함께 보여드려요.";
+        }
+      }
+      box.classList.add("open");
+    }
+
+    function closeDeltaBubble() {
+      document.getElementById("deltaBubbleBackdrop").classList.remove("open");
+    }
+
+    document.getElementById("btnDeltaClose").addEventListener("click", closeDeltaBubble);
+    document.getElementById("btnDeltaOk").addEventListener("click", closeDeltaBubble);
+    document.getElementById("deltaBubbleBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "deltaBubbleBackdrop") closeDeltaBubble();
+    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDcaBubble();
         closeProfileBubble();
+        closeDeltaBubble();
       }
     });
 
@@ -6734,18 +6864,25 @@
 
 <div id="azcxInstallGuide" role="dialog" aria-modal="true" aria-labelledby="azcxInstallGuideTitle">
   <div class="azcx-install-card">
-    <h3 id="azcxInstallGuideTitle">📲 홈 화면에 앱 설치</h3>
-    <p class="azcx-install-sub">AZC X Pro를 홈 화면 아이콘으로 추가하면 앱처럼 전체 화면으로 바로 열 수 있습니다.</p>
-    <div class="azcx-install-step">
-      <strong>Android · Chrome</strong>
-      오른쪽 위 <code>⋮</code> 메뉴 → <code>홈 화면에 추가</code> 또는 <code>앱 설치</code>를 눌러 주세요.
+    <div class="azcx-install-head">
+      <h3 id="azcxInstallGuideTitle">📲 홈 화면에 앱 설치</h3>
+      <button id="azcxInstallGuideX" class="azcx-install-x" type="button" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
-    <div class="azcx-install-step">
-      <strong>iPhone · Safari</strong>
-      아래 <code>공유 □↑</code> 버튼 → <code>홈 화면에 추가</code> → <code>추가</code>를 눌러 주세요.
+    <div class="azcx-install-body">
+      <p class="azcx-install-sub">AZC X Pro를 홈 화면 아이콘으로 추가하면 앱처럼 전체 화면으로 바로 열 수 있습니다.</p>
+      <div class="azcx-install-step">
+        <strong>Android · Chrome</strong>
+        오른쪽 위 <code>⋮</code> 메뉴 → <code>홈 화면에 추가</code> 또는 <code>앱 설치</code>를 눌러 주세요.
+      </div>
+      <div class="azcx-install-step">
+        <strong>iPhone · Safari</strong>
+        아래 <code>공유 □↑</code> 버튼 → <code>홈 화면에 추가</code> → <code>추가</code>를 눌러 주세요.
+      </div>
+      <p class="azcx-install-tip">설치한 뒤에는 이 버튼이 자동으로 사라집니다.</p>
     </div>
-    <p class="azcx-install-tip">설치한 뒤에는 이 버튼이 자동으로 사라집니다.</p>
-    <button id="azcxInstallGuideClose" type="button">닫기</button>
+    <div class="azcx-install-foot">
+      <button id="azcxInstallGuideClose" type="button">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -6758,6 +6895,7 @@
   var gate = document.getElementById("azcxAuthGate");
   var guide = document.getElementById("azcxInstallGuide");
   var guideClose = document.getElementById("azcxInstallGuideClose");
+  var guideX = document.getElementById("azcxInstallGuideX");
   var KEY = "azcx_member_session_v1";
 
   function isStandalone() {
@@ -6822,6 +6960,7 @@
   if (pill) pill.addEventListener("click", installClick);
   if (gateBtn) gateBtn.addEventListener("click", installClick);
   if (guideClose) guideClose.addEventListener("click", closeGuide);
+  if (guideX) guideX.addEventListener("click", closeGuide);
   if (guide) {
     guide.addEventListener("click", function(ev) {
       if (ev.target === guide) closeGuide();
