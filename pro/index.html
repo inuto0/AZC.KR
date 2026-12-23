@@ -5185,6 +5185,7 @@
         btnGuide: "전체 가이드",
         inviteTip: "좀 더 세부적인 설명은 피클에게 물어보세요. 자세히 설명해 줍니다.",
         inviteTipUpload: "어려우시죠? 피클을 활용하시면 쉽게 CSV 등의 복잡한 업무도 해결할 수 있어요.",
+        inviteTipSecurity: "아이고, 머리야. 어려운 보안 용어. 피클에게 물어보시면 친절하게 설명해 줍니다.",
         inviteTitle: "아직 피클을 안 쓰시나요?",
         inviteBtn: "🎁 피클 무료 시작하기 (전체 초기화 티켓)",
         inviteNote: "초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
@@ -5227,6 +5228,7 @@
         btnGuide: "Full guide",
         inviteTip: "Ask Pickle for more detailed explanations — it will walk you through everything.",
         inviteTipUpload: "Feeling tricky? With Pickle, you can easily handle CSV uploads and other complex tasks.",
+        inviteTipSecurity: "Confusing security terms? Ask Pickle and it will explain them kindly and clearly.",
         inviteTitle: "New to Pickle?",
         inviteBtn: "🎁 Start Pickle Free (Reset Ticket)",
         inviteNote: "If you sign up through the invite link, both of you get a full reset ticket. Already using Pickle? Just close this and enjoy!"
@@ -5269,6 +5271,7 @@
         btnGuide: "全体ガイド",
         inviteTip: "もっと詳しい説明はPickleに聞いてみてください。ていねいに説明してくれます。",
         inviteTipUpload: "難しく感じますか？Pickleを使えば、CSVなどの複雑な作業もかんたんに解決できます。",
+        inviteTipSecurity: "むずかしいセキュリティ用語も、Pickleに聞けばやさしく説明してくれます。",
         inviteTitle: "Pickleをまだお使いでない方へ",
         inviteBtn: "🎁 Pickleを無料で始める（リセット券）",
         inviteNote: "招待リンクから登録を完了すると、お二人ともリセット券がもらえます。すでにPickleをお使いの方は閉じてそのままご利用ください。"
@@ -5318,7 +5321,7 @@
       if (bSync) { bSync.style.display = isWeb ? "" : "none"; bSync.textContent = d.btnSync; }
       const bGuide = el("btnPickleHelperGuide");
       if (bGuide) bGuide.textContent = d.btnGuide;
-      const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = (pickleHelperTab === "upload" ? d.inviteTipUpload : d.inviteTip);
+      const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = (pickleHelperTab === "upload" ? d.inviteTipUpload : (pickleHelperTab === "security" ? d.inviteTipSecurity : d.inviteTip));
       const invT = el("pickleHelperInviteTitle"); if (invT) invT.textContent = d.inviteTitle;
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
       const invN = el("pickleHelperInviteNote"); if (invN) invN.textContent = d.inviteNote;
