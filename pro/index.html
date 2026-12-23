@@ -1756,6 +1756,31 @@
       font-size: 13px;
       line-height: 1.5;
     }
+
+    /* Account Recommendation tab */
+.ar-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.ar-title{font-size:17px;font-weight:800;color:#f8fafc;letter-spacing:-.2px;}
+.ar-updated{font-size:11px;color:#94a3b8;}
+.ar-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;}
+.ar-pill{min-height:40px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;padding:6px 4px;transition:all .15s;}
+.ar-pill.active{background:#2563eb;border-color:#3b82f6;color:#fff;}
+.ar-tax-box{background:rgba(37,99,235,.12);border:1px solid rgba(59,130,246,.35);border-radius:12px;padding:11px 13px;margin-bottom:12px;}
+.ar-tax-label{font-size:12px;font-weight:800;color:#93c5fd;margin-bottom:4px;}
+.ar-tax-desc{font-size:12.5px;color:#e2e8f0;line-height:1.5;}
+.ar-sec-title{font-size:12px;font-weight:800;color:#94a3b8;margin:12px 0 6px;padding-left:2px;}
+.ar-list{display:flex;flex-direction:column;gap:8px;}
+.ar-item{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:11px 12px;cursor:default;}
+.ar-item.tappable{cursor:pointer;}
+.ar-item.tappable:active{transform:scale(.99);background:#172033;}
+.ar-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;}
+.ar-name-wrap{min-width:0;flex:1;}
+.ar-name{font-size:14px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ar-sub{font-size:11.5px;color:#94a3b8;margin-top:2px;}
+.ar-score{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:12.5px;font-weight:800;background:#1e3a8a;color:#dbeafe;flex-shrink:0;}
+.ar-score.g-b{background:#312e81;color:#e0e7ff;}
+.ar-delta{font-size:11px;font-weight:700;color:#4ade80;margin-left:2px;}
+.ar-reason{font-size:12px;color:#cbd5e1;line-height:1.45;}
+.ar-foot{margin-top:12px;font-size:11.5px;color:#64748b;line-height:1.45;}
   </style>
 
 <style id="azcx-auth-gate-style">
@@ -1892,6 +1917,7 @@
       <button class="tab-btn" data-tab="dividend" type="button">배당</button>
       <button class="tab-btn" data-tab="trend" type="button">추이</button>
       <button class="tab-btn" data-tab="weight" type="button">비중</button>
+      <button class="tab-btn" data-tab="acctrec" type="button">계좌추천</button>
     </nav>
 
     <!-- Panel 1: Holdings -->
@@ -1954,6 +1980,10 @@
 
     <section class="panel" id="panel-weight">
       <div class="an-card" id="weightCardWrap"></div>
+    </section>
+
+    <section class="panel" id="panel-acctrec">
+      <div class="an-card" id="acctRecCardWrap"></div>
     </section>
   </div>
 
@@ -2770,6 +2800,7 @@
         if (id === "panel-risk" || id === "panel-plan") renderPlanPanel();
         if (id === "panel-trend") renderTrendPanel();
         if (id === "panel-weight") renderWeightPanel();
+        if (id === "panel-acctrec") renderAcctRecPanel();
         if (id === "panel-assets") renderAssetsPanel();
         if (id === "panel-dividend") renderDividendPanel();
       } catch (e) {}
@@ -3846,6 +3877,7 @@
         if (tab === "dividend") renderDividendPanel();
         if (tab === "trend") renderTrendPanel();
         if (tab === "weight") renderWeightPanel();
+        if (tab === "acctrec") renderAcctRecPanel();
       });
     });
 
@@ -6092,6 +6124,162 @@
         showToast(`${parsedRows.length}종목 일괄 등록 완료`);
       });
     })();
+
+    let arActiveKey = "pension";
+    const ACCT_REC_DATA = {
+      pension: {
+        label: "연금저축",
+        taxLabel: "세금 핵심 · 과세이연(3.3~5.5%) + 낮은 분배율 유리",
+        taxDesc: "매매차익 15.4% 과세가 인출 시점까지 이연됩니다. 분배율이 낮은 해외 성장형 ETF일수록 외납세액(이중과세) 부담이 적고 복리 효과가 큽니다.",
+        groups: [
+          {
+            title: "해외 성장 코어 · 위성 (AZCx_Master 최신)",
+            items: [
+              { ticker: "360750", name: "TIGER 미국S&P500", score: 82, grade: "A", profile: "P3 ★ / PY", yld: "1.04%", date: "12/22", delta: "+4", reason: "코어 1순위. ACE·KODEX S&P500(77 B)보다 점수·최신성 모두 우위, 낮은 분배율로 세후 효율 최상." },
+              { ticker: "379810", name: "KODEX 미국나스닥100", score: 80, grade: "A", profile: "P3 ★ / PY", yld: "1.23%", date: "12/21", delta: "", reason: "AI·빅테크 성장률을 유지하면서 단일 액티브 ETF 집중 리스크를 낮추는 분산 대안." },
+              { ticker: "381180", name: "TIGER 미국필라델피아반도체", score: 77, grade: "B+", profile: "PY ★ / P3", yld: "0.50%", date: "12/22", delta: "", reason: "분배율 0.50%로 과세이연 극대화. 반도체 변동성 고려해 분할 접근 권장." },
+              { ticker: "458730", name: "TIGER 미국배당다우존스", score: 80, grade: "A", profile: "PX ★ / P3", yld: "2.98%", date: "12/22", delta: "", reason: "성장형과 섞는 배당·방어 보조 코어." }
+            ]
+          }
+        ],
+        foot: "※ 레버리지·인버스 ETF는 연금계좌 매수 불가. 실제 투자 판단은 직접 결정해 주세요."
+      },
+      irp: {
+        label: "IRP",
+        taxLabel: "세금 핵심 · 세액공제 + 위험 70% / 안전 30% 의무",
+        taxDesc: "연금저축과 같은 과세이연 혜택에 더해 총 납입액의 30% 이상은 채권혼합·금리형 등 안전자산으로 채워야 합니다.",
+        groups: [
+          {
+            title: "안전자산 (30% 의무 한도)",
+            items: [
+              { ticker: "459580", name: "KODEX CD금리액티브", score: 84, grade: "A", profile: "PS ★", yld: "~3.0%", date: "12/03", delta: "+10", reason: "원금 변동이 적은 파킹·대기자금 1순위. 안전자산 슬롯 기본 배치용." },
+              { ticker: "423160", name: "KODEX KOFR금리액티브(합성)", score: 77, grade: "A", profile: "PS", yld: "~3.0%", date: "11/25", delta: "", reason: "초단기 무위험 지표금리 추종 대기자금." },
+              { ticker: "0019K0", name: "TIME 미국나스닥100채권혼합50", score: 76, grade: "B+", profile: "PS ★ / P3", yld: "0.17%", date: "12/22", delta: "", reason: "안전자산 한도 안에서 나스닥100 성장 노출을 최대 50% 가져가는 공격형 선택." },
+              { ticker: "448540", name: "ACE 엔비디아채권혼합", score: 70, grade: "B", profile: "PS ★ / P3", yld: "0.99%", date: "12/22", delta: "+13", reason: "안전자산 한도 내 AI 반도체 비중 보강(직전 평균 대비 +13점 상승)." }
+            ]
+          },
+          {
+            title: "위험자산 (70% 한도)",
+            items: [
+              { ticker: "360750", name: "TIGER 미국S&P500", score: 82, grade: "A", profile: "P3 ★ / PY", yld: "1.04%", date: "12/22", delta: "+4", reason: "장기 복리 핵심 비중." },
+              { ticker: "379810", name: "KODEX 미국나스닥100", score: 80, grade: "A", profile: "P3 ★ / PY", yld: "1.23%", date: "12/21", delta: "", reason: "미국 대형 성장주 분산." }
+            ]
+          }
+        ],
+        foot: "※ IRP 안전자산 인정 여부는 가입 금융사 앱에서 주문 전 꼭 확인하세요."
+      },
+      isa: {
+        label: "ISA",
+        taxLabel: "세금 핵심 · 손익통산 + 비과세(200/400만) · 9.9% 분리과세",
+        taxDesc: "배당·이자소득세 15.4%를 아끼기 가장 좋은 계좌입니다. 고배당·금융주·국내상장 해외 배당 ETF를 우선 배치하세요.",
+        groups: [
+          {
+            title: "고배당 · 금융 · 배당성장 (AZCx_Master 최신)",
+            items: [
+              { ticker: "138040", name: "메리츠금융지주", score: 92, grade: "A+", profile: "PX / P3", yld: "5.50%", date: "12/07", delta: "", reason: "전체 마스터 최상위권. 높은 주주환원율 + 금융 배당 절세 시너지." },
+              { ticker: "175330", name: "JB금융지주", score: 89, grade: "A", profile: "PX ★ / P3", yld: "5.0~7.2%", date: "12/17", delta: "", reason: "고배당 금융주 핵심 후보." },
+              { ticker: "086790", name: "하나금융지주", score: 86, grade: "A", profile: "P3 ★ / PX", yld: "4.36%", date: "12/21", delta: "+8", reason: "직전 평균 대비 +8점. 안정적 밸류업·배당." },
+              { ticker: "458730", name: "TIGER 미국배당다우존스", score: 80, grade: "A", profile: "PX ★ / P3", yld: "2.98%", date: "12/22", delta: "", reason: "월배당 해외배당성장 코어." },
+              { ticker: "161510", name: "PLUS 고배당주", score: 76, grade: "B+", profile: "PX ★ / P3", yld: "5.19%", date: "12/21", delta: "", reason: "국내 고배당 ETF 분산(단일 종목 리스크 축소)." }
+            ]
+          }
+        ],
+        foot: "※ 중개형 ISA는 국내 개별주·국내상장 ETF만 매수 가능(해외 직투 불가)."
+      },
+      general: {
+        label: "일반계좌",
+        taxLabel: "세금 핵심 · 국내 매매차익 비과세 · 해외 직투 연 250만 공제",
+        taxDesc: "국내 개별주는 매매차익 비과세라 일반계좌 효율이 높습니다. 해외 개별주는 연 250만 원 양도차익 공제 + 22% 분리과세를 활용해 손익 관리를 합니다.",
+        groups: [
+          {
+            title: "국내 · 해외 성장 개별주 상위 (AZCx_Master 최신)",
+            items: [
+              { ticker: "000660", name: "SK하이닉스", score: 91, grade: "A+", profile: "PY ★ / P3", yld: "1.85%", date: "12/21", delta: "", reason: "국내 대표 AI 메모리 성장주(매매차익 비과세)." },
+              { ticker: "NVDA", name: "엔비디아", score: 90, grade: "A", profile: "PY ★ / P3", yld: "0.71%", date: "12/21", delta: "+7.5", reason: "해외 직투 핵심 성장주. 단, 12/22 S&P 등급 하향·수출규제 뉴스 변동성 주의." },
+              { ticker: "016360", name: "삼성증권", score: 90, grade: "A", profile: "PX ★ / P3", yld: "8.05%", date: "12/21", delta: "-2", reason: "고배당+실적 겸비 증권주(배당세 15.4% 감안 시 ISA와 비교 추천)." },
+              { ticker: "329180", name: "HD현대중공업", score: 89, grade: "A", profile: "PY / P3 ★", yld: "1.60%", date: "12/16", delta: "+27", reason: "국내 매매차익 비과세 + 직전 평균 대비 +27점 급상승." },
+              { ticker: "000810", name: "삼성화재", score: 88, grade: "A+", profile: "PX ★ / P3", yld: "3.5~3.8%", date: "12/17", delta: "", reason: "손해보험 대장주, 안정적 성장·주주환원." }
+            ]
+          }
+        ],
+        foot: "※ 해외 개별주 배당은 15% 원천징수. 실제 매수·비중은 투자 참고용입니다."
+      }
+    };
+
+    function renderAcctRecPanel() {
+      const wrap = document.getElementById("acctRecCardWrap");
+      if (!wrap) return;
+      const active = ACCT_REC_DATA[arActiveKey] || ACCT_REC_DATA.pension;
+      const liveMap = {};
+      try {
+        const activeStocks = (typeof loadActiveStocks === "function") ? loadActiveStocks() : [];
+        activeStocks.forEach(s => {
+          if (s && s.id) liveMap[String(s.id).toUpperCase()] = s;
+          if (s && s.ticker) liveMap[String(s.ticker).toUpperCase()] = s;
+        });
+      } catch (e) {}
+
+      let pillsHtml = '<div class="ar-pills">';
+      Object.keys(ACCT_REC_DATA).forEach(k => {
+        const cls = k === arActiveKey ? "ar-pill active" : "ar-pill";
+        pillsHtml += `<button type="button" class="${cls}" data-ar-key="${k}">${ACCT_REC_DATA[k].label}</button>`;
+      });
+      pillsHtml += '</div>';
+
+      let groupsHtml = '';
+      active.groups.forEach(g => {
+        groupsHtml += `<div class="ar-sec-title">${g.title}</div><div class="ar-list">`;
+        g.items.forEach(it => {
+          const live = liveMap[String(it.ticker).toUpperCase()];
+          const sc = live && live.score != null ? live.score : it.score;
+          const gr = live && live.grade ? live.grade : it.grade;
+          const clsBadge = String(gr).startsWith("B") ? "ar-score g-b" : "ar-score";
+          const deltaTxt = it.delta ? `<span class="ar-delta">${it.delta}</span>` : "";
+          const tapCls = live ? "ar-item tappable" : "ar-item";
+          const tapAttr = live ? `data-ar-open="${live.ticker}"` : "";
+          groupsHtml += `<div class="${tapCls}" ${tapAttr}>
+            <div class="ar-item-top">
+              <div class="ar-name-wrap">
+                <div class="ar-name">${it.name}${live ? " ›" : ""}</div>
+                <div class="ar-sub">${it.ticker} · ${it.profile} · 배당 ${it.yld} · ${it.date}</div>
+              </div>
+              <span class="${clsBadge}">${sc} ${gr}${deltaTxt}</span>
+            </div>
+            <div class="ar-reason">${it.reason}</div>
+          </div>`;
+        });
+        groupsHtml += '</div>';
+      });
+
+      wrap.innerHTML = `<div class="ar-head">
+          <div class="ar-title">계좌별 AZC X 추천</div>
+          <div class="ar-updated">AZCx_Master 최신 기준</div>
+        </div>
+        ${pillsHtml}
+        <div class="ar-tax-box">
+          <div class="ar-tax-label">${active.taxLabel}</div>
+          <div class="ar-tax-desc">${active.taxDesc}</div>
+        </div>
+        ${groupsHtml}
+        <div class="ar-foot">${active.foot}</div>`;
+
+      wrap.querySelectorAll("[data-ar-key]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          arActiveKey = btn.dataset.arKey;
+          renderAcctRecPanel();
+        });
+      });
+      wrap.querySelectorAll("[data-ar-open]").forEach(el => {
+        el.addEventListener("click", () => {
+          try {
+            const stocksNow = (typeof loadActiveStocks === "function") ? loadActiveStocks() : [];
+            const s = stocksNow.find(x => String(x.ticker) === String(el.dataset.arOpen));
+            if (s && typeof openSheet === "function") openSheet(s);
+            else if (s && typeof openDetail === "function") openDetail(s.ticker);
+          } catch (e) {}
+        });
+      });
+    }
 
     renderStocks();
     renderPlanPanel();
