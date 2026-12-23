@@ -1143,6 +1143,55 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    .sync-nudge {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(70px + env(safe-area-inset-bottom));
+      z-index: 45;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px 9px 12px;
+      border-radius: 14px;
+      background: rgba(11, 33, 73, 0.97);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      box-shadow: 0 10px 26px rgba(5, 12, 28, 0.4);
+    }
+    .sync-nudge.show { display: flex; }
+    .sync-nudge-txt { flex: 1; min-width: 0; }
+    .sync-nudge-cta {
+      flex-shrink: 0;
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sync-nudge-cta:active { background: #1D4ED8; }
+    .sync-nudge-x {
+      flex-shrink: 0;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 20px;
+      line-height: 1;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
     .disclaimer-banner {
       display: flex;
       align-items: center;
@@ -1174,6 +1223,7 @@
     .hero-icon-btn {
       appearance: none;
       border: 0;
+      position: relative;
       width: 40px;
       height: 40px;
       border-radius: 999px;
@@ -1192,6 +1242,30 @@
     .hero-icon-btn .glyph {
       width: 20px;
       height: 20px;
+    }
+    .hero-icon-btn .sync-dot {
+      display: none;
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #22C55E;
+      box-shadow: 0 0 0 2px #10203F;
+      pointer-events: none;
+    }
+    .hero-icon-btn.has-sync .sync-dot { display: block; }
+    @media (max-width: 420px) {
+      .wrap { padding-left: 12px; padding-right: 12px; }
+      .hero { padding: 16px 14px; }
+      .hero-brand { gap: 8px; }
+      .hero-logo-link { width: 54px; height: 28px; }
+      .hero-title { font-size: 15px; }
+      .hero-actions { gap: 5px; }
+      .hero-icon-btn { width: 35px; height: 35px; }
+      .hero-icon-btn .glyph { width: 18px; height: 18px; }
+      .hero-icon-btn .sync-dot { top: 3px; right: 3px; width: 8px; height: 8px; }
     }
     .tr-menu-list {
       display: flex;
@@ -1416,6 +1490,10 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+    }
+    .guide-card.guide-start {
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.12), var(--fill));
+      border: 1px solid rgba(59, 130, 246, 0.4);
     }
     .guide-card-title {
       font-size: 14.5px;
@@ -1979,6 +2057,12 @@
           </div>
         </div>
         <div class="hero-actions">
+          <button class="hero-icon-btn" id="btnSyncTop" type="button" aria-label="PC↔폰 암호화 동기화" title="PC↔폰 암호화 동기화">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+            </svg>
+            <span class="sync-dot" aria-hidden="true"></span>
+          </button>
           <button class="hero-icon-btn" id="btnAddStock" type="button" aria-label="종목 및 거래 추가">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
           </button>
@@ -2466,6 +2550,11 @@
   </div>
 
   <div class="toast" id="toast"></div>
+  <div class="sync-nudge" id="syncNudge" role="status" aria-live="polite">
+    <span class="sync-nudge-txt" id="syncNudgeTxt">폰에서도 보시려면 ☁️ 암호화 동기화를 켜세요</span>
+    <button class="sync-nudge-cta" id="syncNudgeCta" type="button">동기화 열기 →</button>
+    <button class="sync-nudge-x" id="syncNudgeClose" type="button" aria-label="닫기">×</button>
+  </div>
 
   <!-- Plus Quick Action Sheet (The Rich style) -->
   <div class="backdrop" id="plusBackdrop" role="dialog" aria-modal="true" aria-labelledby="plusTitle">
@@ -4874,6 +4963,12 @@
     const GUIDE_CONTENT = {
       ko: {
         holdings: `
+          <div class="guide-card guide-start">
+            <div class="guide-card-title">처음 시작 3단계</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>보유 종목 직접 추가</strong> 또는 <strong>CSV/표 일괄 등록</strong> (<code>자산·배당·추이</code> 자동 계산)</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div>상단 <strong>☁️</strong> 버튼 → 암호(4자 이상) 설정 → <strong>지금 올리기</strong> (AES-256 암호화 저장, 관리자도 내용 열람 불가)</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div>다른 기기(폰/PC)에서 같은 계정 로그인 → <strong>☁️</strong> → 같은 암호로 <strong>지금 내려받기</strong></div></div>
+          </div>
           <div class="guide-hero-box">
             <div class="guide-hero-sub">메인 화면 · 보유종목</div>
             <div class="guide-hero-title">내 종목 점수와 수익을 한눈에</div>
@@ -5068,6 +5163,12 @@
       },
       en: {
         holdings: `
+          <div class="guide-card guide-start">
+            <div class="guide-card-title">3 Steps to Get Started</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>Add a holding manually</strong> or use <strong>CSV/table bulk upload</strong> (auto-calculates <code>Assets · Dividends · Trend</code>)</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div>Top <strong>☁️</strong> button → set a passphrase (4+ characters) → <strong>Upload Now</strong> (AES-256 encrypted; even the operator cannot read it)</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div>On another device (phone/PC), sign in to the same account → <strong>☁️</strong> → <strong>Download Now</strong> with the same passphrase</div></div>
+          </div>
           <div class="guide-hero-box">
             <div class="guide-hero-sub">Main Screen · Holdings</div>
             <div class="guide-hero-title">Scores & Returns at a Glance</div>
@@ -5203,6 +5304,12 @@
       },
       ja: {
         holdings: `
+          <div class="guide-card guide-start">
+            <div class="guide-card-title">まず始める 3 ステップ</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>保有銘柄を直接追加</strong>、または <strong>CSV/表で一括登録</strong>（<code>資産・配当・推移</code> を自動計算）</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div>上部の <strong>☁️</strong> ボタン → パスワード(4文字以上)を設定 → <strong>今すぐアップロード</strong>（AES-256暗号化保存、管理者も内容を閲覧不可）</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div>別の端末（スマホ/PC）で同じアカウントにログイン → <strong>☁️</strong> → 同じパスワードで <strong>今すぐダウンロード</strong></div></div>
+          </div>
           <div class="guide-hero-box">
             <div class="guide-hero-sub">メイン画面・保有銘柄</div>
             <div class="guide-hero-title">スコアと損益をひと目で確認</div>
@@ -6821,6 +6928,7 @@
         renderTrendPanel();
         renderWeightPanel();
         showToast(`${parsedRows.length}종목 일괄 등록 완료`);
+        if (typeof window.azcxShowSyncNudge === "function") window.azcxShowSyncNudge();
       });
     })();
 
@@ -7343,7 +7451,11 @@
       imported: "📥 JSON 백업을 불러왔습니다. 화면을 새로 불러옵니다…",
       importConfirm: "이 JSON 백업으로 이 기기의 데이터를 덮어씁니다. 계속할까요?",
       importInvalid: "올바른 AZC X Pro JSON 백업 파일이 아닙니다.",
-      importReadErr: "JSON 파일을 읽지 못했습니다."
+      importReadErr: "JSON 파일을 읽지 못했습니다.",
+      topSyncLabel: "PC↔폰 암호화 동기화",
+      nudge: "폰에서도 보시려면 ☁️ 암호화 동기화를 켜세요",
+      nudgeCta: "동기화 열기 →",
+      nudgeClose: "닫기"
     },
     en: {
       menuTitle: "Data Backup · Device Sync",
@@ -7392,7 +7504,11 @@
       imported: "📥 JSON backup loaded. Reloading…",
       importConfirm: "This will overwrite this device's data with the JSON backup. Continue?",
       importInvalid: "Not a valid AZC X Pro JSON backup file.",
-      importReadErr: "Could not read the JSON file."
+      importReadErr: "Could not read the JSON file.",
+      topSyncLabel: "PC↔Phone Encrypted Sync",
+      nudge: "Want this on your phone too? Enable ☁️ Encrypted Sync",
+      nudgeCta: "Open Sync →",
+      nudgeClose: "Close"
     },
     ja: {
       menuTitle: "データバックアップ・端末同期",
@@ -7441,7 +7557,11 @@
       imported: "📥 JSONバックアップを読み込みました。再読み込みします…",
       importConfirm: "このJSONバックアップでこの端末のデータを上書きします。続けますか？",
       importInvalid: "正しい AZC X Pro のJSONバックアップではありません。",
-      importReadErr: "JSONファイルを読み込めませんでした。"
+      importReadErr: "JSONファイルを読み込めませんでした。",
+      topSyncLabel: "PC↔スマホ暗号化同期",
+      nudge: "スマホでも見るには ☁️ 暗号化同期をオンにしてください",
+      nudgeCta: "同期を開く →",
+      nudgeClose: "閉じる"
     }
   };
 
@@ -7863,6 +7983,11 @@
     if (!statusEl) return;
     var meta = loadSyncMeta();
     var tx = t();
+    var topBtn = el("btnSyncTop");
+    if (topBtn) {
+      var dotOn = !!meta.auto || !!(meta.lastPushAt || meta.lastPullAt || meta.serverUpdatedAt);
+      topBtn.classList.toggle("has-sync", dotOn);
+    }
     var bits = [];
     if (meta.lastPushAt) bits.push(tx.statusPushPrefix + fmtSyncTime(meta.lastPushAt));
     if (meta.lastPullAt) bits.push(tx.statusPullPrefix + fmtSyncTime(meta.lastPullAt));
@@ -7887,6 +8012,15 @@
     set("btnDataExportLabel", tx.exportBtn);
     set("btnDataImportLabel", tx.importBtn);
     set("btnOpenSyncLabel", tx.openSyncBtn);
+    var topBtn = el("btnSyncTop");
+    if (topBtn) {
+      topBtn.setAttribute("aria-label", tx.topSyncLabel);
+      topBtn.setAttribute("title", tx.topSyncLabel);
+    }
+    set("syncNudgeTxt", tx.nudge);
+    set("syncNudgeCta", tx.nudgeCta);
+    var nudgeX = el("syncNudgeClose");
+    if (nudgeX) nudgeX.setAttribute("aria-label", tx.nudgeClose);
     set("syncTitle", tx.modalTitle);
     set("syncPassLabel", tx.passLabel);
     set("syncRememberLabel", tx.remember);
@@ -7903,6 +8037,7 @@
   function openSyncModal() {
     var mb = el("menuBackdrop");
     if (mb) mb.classList.remove("open");
+    hideSyncNudge();
     var sb = el("syncBackdrop");
     if (!sb) return;
     setSyncMsg("", "");
@@ -7916,9 +8051,33 @@
     if (sb) sb.classList.remove("open");
   }
 
+  // CSV·표 일괄 등록 직후 보여 주는 1줄 동기화 안내 배너 (× 또는 버튼을 누를 때만 닫힘)
+  function showSyncNudge() {
+    var n = el("syncNudge");
+    if (!n) return;
+    var tx = t();
+    var txt = el("syncNudgeTxt");
+    if (txt) txt.textContent = tx.nudge;
+    var cta = el("syncNudgeCta");
+    if (cta) cta.textContent = tx.nudgeCta;
+    var x = el("syncNudgeClose");
+    if (x) x.setAttribute("aria-label", tx.nudgeClose);
+    n.classList.add("show");
+  }
+  function hideSyncNudge() {
+    var n = el("syncNudge");
+    if (n) n.classList.remove("show");
+  }
+
   function bindSyncUi() {
     var openBtn = el("btnOpenSync");
     if (openBtn) openBtn.addEventListener("click", openSyncModal);
+    var topBtn = el("btnSyncTop");
+    if (topBtn) topBtn.addEventListener("click", openSyncModal);
+    var nudgeCta = el("syncNudgeCta");
+    if (nudgeCta) nudgeCta.addEventListener("click", function () { hideSyncNudge(); openSyncModal(); });
+    var nudgeX = el("syncNudgeClose");
+    if (nudgeX) nudgeX.addEventListener("click", hideSyncNudge);
     var closeBtn = el("btnSyncClose");
     if (closeBtn) closeBtn.addEventListener("click", closeSyncModal);
     var sb = el("syncBackdrop");
@@ -7988,6 +8147,7 @@
   window.azcxEncryptPayload = azcxEncryptPayload;
   window.azcxDecryptPayload = azcxDecryptPayload;
   window.azcxSyncApplyLang = azcxSyncApplyLang;
+  window.azcxShowSyncNudge = showSyncNudge;
   window.AZCXSync = {
     encrypt: azcxEncryptPayload,
     decrypt: azcxDecryptPayload,
