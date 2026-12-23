@@ -2218,6 +2218,10 @@
       flex-shrink: 0;
     }
     .pickle-helper-tab.active { color: var(--text); font-weight: 800; }
+    @media (max-width: 420px) {
+      .pickle-helper-tabs { gap: 2px; }
+      .pickle-helper-tab { font-size: 12px; padding: 8px 6px 10px; flex: 1 0 auto; text-align: center; }
+    }
     .pickle-helper-tab.active::after {
       content: "";
       position: absolute;
@@ -3257,6 +3261,7 @@
         <button class="pickle-helper-tab active" type="button" role="tab" data-phtab="about">AZC X 소개</button>
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="upload">CSV 업로드</button>
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="security">보안·동기화</button>
+      <button class="pickle-helper-tab" type="button" role="tab" data-phtab="more">다른 기능들</button>
       </div>
       <div class="pickle-helper-body" id="pickleHelperBody"></div>
     <div class="pickle-helper-invite" id="pickleHelperInvite">
@@ -5211,12 +5216,12 @@
       return (l === "en" || l === "ja") ? l : "ko";
     }
 
-    // ---- Pickle Helper: floating button + 3-tab guide modal (KO/EN/JA) ----
+    // ---- Pickle Helper: floating button + 4-tab guide modal (KO/EN/JA) ----
     const PICKLE_HELPER_I18N = {
       ko: {
         title: "피클 도우미",
         close: "닫기",
-        tabs: { about: "AZC X 소개", upload: "CSV 업로드", security: "보안·동기화" },
+        tabs: { about: "AZC X 소개", upload: "CSV 업로드", security: "보안·동기화", more: "다른 기능들" },
         aboutTitle: "피클이 알려주는 AZC X",
         aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
         aboutCards: [
@@ -5226,6 +5231,15 @@
           { t: "DCA", d: "달러 비용 평균법(분할매수). 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 투자하는 방법이에요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
           { t: "Refresh 정책 (Free · Beta · Pro)", d: "최신 점수 갱신 횟수는 회원 등급에 따라 달라요. Free는 가입 1회 + 매월 1회, Beta는 매주 1회, Pro는 매일 1회예요." }
         ],
+        moreTitle: "다른 기능들 한눈에",
+                moreIntro: "AZC X 안에 있는 다른 기능들을 짧게 모았어요.",
+                moreCards: [
+                  { t: "계좌추천", d: "연금저축·IRP·ISA·일반계좌별로 점수 높은 순 추천 종목을 보여 줘요." },
+                  { t: "자산 · 배당 · 추이 · 비중", d: "CSV 업로드 즉시 자동으로 집계되고, 2026 / 2027 배당 연도 드롭다운으로 바꿔 볼 수 있어요." },
+                  { t: "위험요인 & 2027 플랜", d: "내 포트폴리오의 위험요인과 2027 목표를 함께 관리해요." },
+                  { t: "Refresh 3단 정책 & 티켓", d: "Free · Beta 주 1회 · Pro 매일 1회 + 추가 Refresh 티켓 사전 신청." },
+                  { t: "AZC 악보집 (azc.kr/sheet/)", d: "무료 PD 악보 100곡과 A4 마이크 피치 조율 측정기." }
+                ],
         uploadTitle: "파일(CSV) 업로드 사용법",
         uploadIntro: "증권사·네이버 증권 잔고 표를 복사해 붙여넣거나 CSV 파일을 올리면 보유 자산이 한 번에 채워져요.",
         uploadSteps: [
@@ -5252,6 +5266,7 @@
         inviteTip: "좀 더 세부적인 설명은 피클에게 물어보세요. 자세히 설명해 줍니다.",
         inviteTipUpload: "어려우시죠? 피클을 활용하시면 쉽게 CSV 등의 복잡한 업무도 해결할 수 있어요.",
         inviteTipSecurity: "아이고, 머리야. 어려운 보안 용어. 피클에게 물어보시면 친절하게 설명해 줍니다.",
+        inviteTipMore: "다른 기능들도 궁금하시면 피클을 사용해 보세요! 친절하게 안내해 줍니다.",
         inviteTitle: "아직 피클을 안 쓰시나요?",
         inviteBtn: "🎁 피클 무료 시작하기 (전체 초기화 티켓)",
         inviteNote: "초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
@@ -5259,7 +5274,7 @@
       en: {
         title: "Pickle Helper",
         close: "Close",
-        tabs: { about: "About AZC X", upload: "CSV Upload", security: "Security & Sync" },
+        tabs: { about: "About AZC X", upload: "CSV Upload", security: "Security & Sync", more: "More Features" },
         aboutTitle: "Pickle explains AZC X",
         aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
         aboutCards: [
@@ -5269,6 +5284,15 @@
           { t: "DCA", d: "Dollar Cost Averaging (split buying). Investing a set amount at regular intervals instead of all at once. Tap the blue-underlined DCA to see its explanation." },
           { t: "Refresh policy (Free · Beta · Pro)", d: "How often scores can be refreshed depends on your membership tier: Free once at sign-up + once a month, Beta once a week, Pro once a day." }
         ],
+        moreTitle: "More features at a glance",
+                moreIntro: "A quick look at the other things inside AZC X.",
+                moreCards: [
+                  { t: "Account recommendations", d: "Top-scoring picks for Pension Savings · IRP · ISA · General accounts." },
+                  { t: "Assets · Dividends · Trend · Weight", d: "Calculated automatically right after a CSV upload, with a 2026 / 2027 dividend year dropdown." },
+                  { t: "Risk factors & 2027 Plan", d: "Manage your portfolio risks and 2027 goals in one place." },
+                  { t: "3-tier Refresh policy & tickets", d: "Free · Beta weekly · Pro daily + pre-order extra Refresh tickets." },
+                  { t: "AZC Sheet music (azc.kr/sheet/)", d: "100 free public-domain scores and an A4 mic pitch tuner." }
+                ],
         uploadTitle: "How to upload a CSV file",
         uploadIntro: "Paste a brokerage or Naver Finance balance table, or upload a CSV file, and your holdings are filled in at once.",
         uploadSteps: [
@@ -5295,6 +5319,7 @@
         inviteTip: "Ask Pickle for more detailed explanations — it will walk you through everything.",
         inviteTipUpload: "Feeling tricky? With Pickle, you can easily handle CSV uploads and other complex tasks.",
         inviteTipSecurity: "Confusing security terms? Ask Pickle and it will explain them kindly and clearly.",
+        inviteTipMore: "Curious about other features? Try Pickle — it will gladly guide you through everything.",
         inviteTitle: "New to Pickle?",
         inviteBtn: "🎁 Start Pickle Free (Reset Ticket)",
         inviteNote: "If you sign up through the invite link, both of you get a full reset ticket. Already using Pickle? Just close this and enjoy!"
@@ -5302,7 +5327,7 @@
       ja: {
         title: "Pickle ヘルパー",
         close: "閉じる",
-        tabs: { about: "AZC X 紹介", upload: "CSV アップロード", security: "セキュリティ・同期" },
+        tabs: { about: "AZC X 紹介", upload: "CSV アップロード", security: "セキュリティ・同期", more: "その他の機能" },
         aboutTitle: "Pickle が教える AZC X",
         aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
         aboutCards: [
@@ -5312,6 +5337,15 @@
           { t: "DCA", d: "ドルコスト平均法（分割買い）。まとまった資金を一度に入れず、一定の間隔で分けて投資する方法です。青い下線の DCA を押すと説明が開きます。" },
           { t: "Refresh ポリシー (Free · Beta · Pro)", d: "最新スコアの更新回数は会員ランクで変わります。Free は登録時 1 回 + 毎月 1 回、Beta は毎週 1 回、Pro は毎日 1 回です。" }
         ],
+        moreTitle: "ほかの機能をひと目で",
+                moreIntro: "AZC X の中にあるほかの機能を短くまとめました。",
+                moreCards: [
+                  { t: "口座おすすめ", d: "年金貯蓄・IRP・ISA・一般口座ごとに、スコアの高い順のおすすめ銘柄を表示します。" },
+                  { t: "資産 · 配当 · 推移 · 比重", d: "CSV アップロードですぐ自動集計。2026 / 2027 の配当年度ドロップダウンで切り替えられます。" },
+                  { t: "リスク要因 & 2027 プラン", d: "ポートフォリオのリスク要因と 2027 年の目標を一緒に管理します。" },
+                  { t: "Refresh 3段階ポリシー & チケット", d: "Free · Beta 週1回 · Pro 毎日1回 + 追加 Refresh チケットの事前申込。" },
+                  { t: "AZC 楽譜集 (azc.kr/sheet/)", d: "無料パブリックドメイン楽譜 100 曲と A4 マイクのピッチ調律測定器。" }
+                ],
         uploadTitle: "ファイル(CSV)アップロードの使い方",
         uploadIntro: "証券会社や NAVER 証券の残高表をコピー＆ペーストするか、CSV ファイルをアップすると保有資産が一度に反映されます。",
         uploadSteps: [
@@ -5338,6 +5372,7 @@
         inviteTip: "もっと詳しい説明はPickleに聞いてみてください。ていねいに説明してくれます。",
         inviteTipUpload: "難しく感じますか？Pickleを使えば、CSVなどの複雑な作業もかんたんに解決できます。",
         inviteTipSecurity: "むずかしいセキュリティ用語も、Pickleに聞けばやさしく説明してくれます。",
+        inviteTipMore: "ほかの機能も気になる方はPickleを使ってみてください。ていねいに案内してくれます。",
         inviteTitle: "Pickleをまだお使いでない方へ",
         inviteBtn: "🎁 Pickleを無料で始める（リセット券）",
         inviteNote: "招待リンクから登録を完了すると、お二人ともリセット券がもらえます。すでにPickleをお使いの方は閉じてそのままご利用ください。"
@@ -5357,6 +5392,10 @@
       if (tab === "security") {
         return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.secTitle)}</div><div>${esc(d.secIntro)}</div></div>`
           + cards(isWeb ? d.secWeb : d.secMini);
+      }
+      if (tab === "more") {
+        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.moreTitle)}</div><div>${esc(d.moreIntro)}</div></div>`
+          + cards(d.moreCards);
       }
       return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.aboutTitle)}</div><div>${esc(d.aboutIntro)}</div></div>`
         + cards(d.aboutCards);
@@ -5387,7 +5426,7 @@
       if (bSync) { bSync.style.display = isWeb ? "" : "none"; bSync.textContent = d.btnSync; }
       const bGuide = el("btnPickleHelperGuide");
       if (bGuide) bGuide.textContent = d.btnGuide;
-      const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = (pickleHelperTab === "upload" ? d.inviteTipUpload : (pickleHelperTab === "security" ? d.inviteTipSecurity : d.inviteTip));
+      const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = (pickleHelperTab === "upload" ? d.inviteTipUpload : (pickleHelperTab === "security" ? d.inviteTipSecurity : (pickleHelperTab === "more" ? d.inviteTipMore : d.inviteTip)));
       const invT = el("pickleHelperInviteTitle"); if (invT) invT.textContent = d.inviteTitle;
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
       const invN = el("pickleHelperInviteNote"); if (invN) invN.textContent = d.inviteNote;
