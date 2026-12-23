@@ -1,24 +1,24 @@
-# AZC X PRO v3.1.4 — 독립 PWA 패키지 (실시간 API 연동)
+# AZC X PRO v3.1.5 — 독립 PWA 패키지 (실시간 API 연동)
 
 `azc.kr/pro/`에 바로 올려서 쓰는 **독립 PWA(Progressive Web App)** 웹앱입니다.
 피클(Pickle) 미니앱 런타임 없이 일반 웹 브라우저에서 단독으로 동작하며, 홈 화면에 설치하면 앱처럼(standalone) 열립니다.
-**v3.1.4**은 2026-12-22 **실시간 Google Apps Script API 연동 + 자산·배당·추이·비중 분석 탭** 마일스톤입니다.
+**v3.1.5**은 2026-12-22 **실시간 Google Apps Script API 연동 + 자산·배당·추이·비중 분석 탭** 마일스톤입니다.
 
 ## 구성 파일 (zip 루트에 폴더 없이 7개)
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | AZC X PRO v3.1.4 본체 (단일 파일, 인라인 CSS·JS·SVG 아이콘 포함) |
+| `index.html` | AZC X PRO v3.1.5 본체 (단일 파일, 인라인 CSS·JS·SVG 아이콘 포함) |
 | `azc-logo.jpg` | 상단 로고 이미지 (원본 그대로) |
 | `icon-192.png` | 192×192 PWA 아이콘 (흰 배경, 로고 중앙 패딩) |
 | `icon-512.png` | 512×512 PWA 아이콘 (흰 배경, 로고 중앙 패딩) |
 | `manifest.json` | PWA 매니페스트 (`name`/`short_name`: AZC X PRO, `display`: standalone, 테마 `#0B2149`) |
-| `sw.js` | 서비스 워커 (네트워크 우선 + 캐시 폴백, 캐시 키 `azc-x-pro-v3.1.4-live`) |
+| `sw.js` | 서비스 워커 (네트워크 우선 + 캐시 폴백, 캐시 키 `azc-x-pro-v3.1.5-live`) |
 | `README.md` | 이 안내 문서 |
 
 > `azc-x-pro-pwa.zip` 압축 파일에는 위 7개 파일이 **폴더 없이 루트에 바로** 들어 있습니다. 압축을 풀어 `pro/` 폴더에 그대로 덮어쓰면 됩니다.
 
-## 1. 실시간 AZC X API 연동 (v3.1.4)
+## 1. 실시간 AZC X API 연동 (v3.1.5)
 
 `index.html` 안의 상수 `AZCX_API_URL`(Google Apps Script 웹 앱 `/exec`)로 아래 4개 엔드포인트를 사용합니다.
 
@@ -45,7 +45,7 @@
   - 보유 금액(`dash_holding_*`)이 없으면 등록 종목 수 기준으로 계산하고, 일괄 등록·거래 입력으로 금액이 생기면 금액 기준으로 전환됩니다.
 - **`2027 플랜` 탭은 사용자 편집 체크리스트**입니다. 일반 템플릿 3개(제목+메모)가 기본으로 보이고, 상단의 접이식 **「플랜 작성 고려사항 가이드」**(저등급·과대 비중 축소 기준, 커버드콜·고배당 상한, 분배금 DCA 재투자, 방어자산(PS) 목표 비중, 연금·ISA 세제 한도 순서 5가지)를 펼쳐 볼 수 있습니다. **`+ 플랜 직접 추가`** 에서 `제목` + `메모/목표`를 입력해 `추가`하면 브라우저 `azcx_plan_v3`에 저장되며, 각 항목은 체크박스 완료 토글과 `×` 삭제 버튼을 가집니다.
 
-## 3. 주요 기능 (v3.1.4)
+## 3. 주요 기능 (v3.1.5)
 
 - 상단 요약 카드(평균 점수·±5점 변동·강력매수), 상단 투자 유의 안내 배너, AZC 로고 → `https://www.azc.kr`
 - 탭: **보유 종목 · 위험요인 · 2027 플랜 · 자산 · 배당 · 추이 · 비중** (자산·배당·추이·비중은 다크 테마 분석 카드)
@@ -70,8 +70,8 @@
 4. 브라우저에서 `https://www.azc.kr/pro/` 를 열어 확인합니다.
    - `https://www.azc.kr/pro/manifest.json` → 200 OK (JSON)
    - `https://www.azc.kr/pro/sw.js` → 200 OK (`Content-Type: application/javascript` 또는 `text/javascript`)
-   - 화면 상단 버전 배지가 **v3.1.4** 인지, `⋮` 메뉴 → 「실시간 AZC X 연동」의 마지막 동기화 시각이 갱신되는지 확인
-5. 이전(v2.6.7 등) 방문자는 `sw.js` 캐시 이름이 `azc-x-pro-v3.1.4-live`로 바뀌어 있어 새로고침하면 즉시 새 번들을 받습니다.
+   - 화면 상단 버전 배지가 **v3.1.5** 인지, `⋮` 메뉴 → 「실시간 AZC X 연동」의 마지막 동기화 시각이 갱신되는지 확인
+5. 이전(v2.6.7 등) 방문자는 `sw.js` 캐시 이름이 `azc-x-pro-v3.1.5-live`로 바뀌어 있어 새로고침하면 즉시 새 번들을 받습니다.
 
 > `azc.kr`이 `www.azc.kr`로 리다이렉트되는 구성이면 그대로 두어도 `https://azc.kr/pro/` → `https://www.azc.kr/pro/`로 이어집니다.
 > FTP/파일 관리자 업로드 순서는 상관없지만, `manifest.json`·`sw.js` 파일명은 대소문자까지 정확히 유지하세요.
@@ -86,11 +86,11 @@
 1. **Android Chrome**: 사이트를 연 뒤 메뉴(⋮) → **앱 설치** 또는 **홈 화면에 추가** → 홈 화면 아이콘으로 열면 주소창 없이 standalone으로 열립니다.
 2. **iPhone Safari**: 공유(↑) → **홈 화면에 추가** → 홈 화면 아이콘으로 열면 standalone으로 열립니다.
 3. **PC Chrome/Edge**: 주소창 오른쪽 **설치** 아이콘 또는 DevTools → Application → Manifest에서 `AZC X PRO` 이름·아이콘 192/512·`standalone`을 확인합니다.
-4. **오프라인 확인**: 한 번 연 뒤 비행기 모드로 다시 열면 캐시된 셸이 뜹니다. DevTools → Application → Service Workers에서 `sw.js`가 activated, Cache Storage에 `azc-x-pro-v3.1.4-live`가 있는지 확인합니다.
+4. **오프라인 확인**: 한 번 연 뒤 비행기 모드로 다시 열면 캐시된 셸이 뜹니다. DevTools → Application → Service Workers에서 `sw.js`가 activated, Cache Storage에 `azc-x-pro-v3.1.5-live`가 있는지 확인합니다.
 
 ## 6. 업데이트 배포 시
 
-- `index.html`·`sw.js`를 바꿔 올릴 때는 `sw.js`의 `CACHE_NAME`을 `azc-x-pro-v3.1.4-live` → 다음 버전 문자열로 **올려 주세요**. 서비스 워커는 네트워크 우선이라 온라인 새로고침이면 바로 최신 파일을 받고, 오프라인일 때만 캐시를 씁니다.
+- `index.html`·`sw.js`를 바꿔 올릴 때는 `sw.js`의 `CACHE_NAME`을 `azc-x-pro-v3.1.5-live` → 다음 버전 문자열로 **올려 주세요**. 서비스 워커는 네트워크 우선이라 온라인 새로고침이면 바로 최신 파일을 받고, 오프라인일 때만 캐시를 씁니다.
 - **업로드 zip 안에 zip을 넣지 마세요.** 반드시 압축을 풀어 파일을 배치합니다.
 
 ## 7. 자주 겪는 문제
@@ -98,7 +98,7 @@
 | 증상 | 확인할 점 |
 |---|---|
 | 홈 화면 설치 버튼이 안 보임 | HTTPS인지, `manifest.json`·`icon-192.png`·`icon-512.png`·`sw.js`가 200인지 확인 |
-| 오프라인에서 안 열림 | 한 번 온라인으로 연 뒤 다시 시도. DevTools Application → Cache Storage에 `azc-x-pro-v3.1.4-live`가 있는지 확인 |
+| 오프라인에서 안 열림 | 한 번 온라인으로 연 뒤 다시 시도. DevTools Application → Cache Storage에 `azc-x-pro-v3.1.5-live`가 있는지 확인 |
 | 실시간 점수가 안 바뀜 | `⋮` → 「실시간 데이터 새로고침」을 누르거나 ↻ 버튼으로 다시 시도. 마지막 동기화 실패 문구가 뜨면 잠시 후 재시도(오프라인은 캐시로 계속 동작) |
 | 새 종목에 「분석 요청됨」이 뜸 | 정상입니다. `AZCx_Master`의 `Requested_Tickers`에 접수되어 다음 화요일 업데이트에 반영됩니다 |
 | 예시 종목으로 되돌리고 싶음 | 브라우저 사이트 데이터 삭제(= localStorage 초기화) 후 새로고침 |
