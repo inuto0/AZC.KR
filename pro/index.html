@@ -2079,6 +2079,12 @@
     /* ±5 score delta stat: keep on one line on narrow phones */
     #statDelta { font-size: 20px; white-space: nowrap; letter-spacing: -0.01em; }
     #statDelta .stat-unit { font-size: 12px; margin-left: 1px; }
+    /* Keep the search placeholder fully visible on narrow phones (360~412px) */
+    @media (max-width: 420px) {
+      .search-box .glyph { left: 9px; }
+      .search-box .input { padding-left: 31px; padding-right: 6px; font-size: 12px; }
+      .sort-select { min-width: 74px; padding-left: 9px; padding-right: 6px; font-size: 12px; }
+    }
     /* Hide floating account / install pills while a sheet or modal is open */
     body:has(.backdrop.open) #azcxLogoutPill,
     body:has(.backdrop.open) #azcxInstallPill,
