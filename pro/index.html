@@ -7675,14 +7675,31 @@
     else if (res.error === "invalid action" || res.error === "server_old") setSyncMsg(tx.msgServerOld, "err");
     else setSyncMsg(tx.msgNetwork + " (" + String(res.error || "error") + ")", "err");
   }
-  function handleSyncException(err) {
+  // 구버전 스크립트(v1.6 이하)는 doPost가 없어 POST 응답이 CORS로 막힌다 → GET sync_ping으로 버전 확인
+  function probeSyncServer() {
+    return fetch(SYNC_URL + "?action=sync_ping&_=" + Date.now(), { method: "GET", redirect: "follow", cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        try {
+          var j = JSON.parse(txt);
+          if (j && j.ok === true && j.sync === true) return "v1.7";
+          return "old";
+        } catch (e) { return "unknown"; }
+      })
+      .catch(function () { return "unknown"; });
+  }
+
+  async function handleSyncException(err) {
     var tx = t();
     var code = (err && err.message) ? err.message : "";
-    if (err && err.code === "server_old") setSyncMsg(tx.msgServerOld, "err");
-    else if (code === "wrong_passphrase") setSyncMsg(tx.msgWrongPass, "err");
-    else if (code === "invalid_payload" || code === "invalid_envelope") setSyncMsg(tx.msgInvalidPayload, "err");
-    else if (code === "passphrase_too_short") setSyncMsg(tx.msgPassShort, "err");
-    else if (code === "webcrypto_unavailable") setSyncMsg(tx.msgNoCrypto, "err");
+    if (err && err.code === "server_old") { setSyncMsg(tx.msgServerOld, "err"); return; }
+    if (code === "wrong_passphrase") { setSyncMsg(tx.msgWrongPass, "err"); return; }
+    if (code === "invalid_payload" || code === "invalid_envelope") { setSyncMsg(tx.msgInvalidPayload, "err"); return; }
+    if (code === "passphrase_too_short") { setSyncMsg(tx.msgPassShort, "err"); return; }
+    if (code === "webcrypto_unavailable") { setSyncMsg(tx.msgNoCrypto, "err"); return; }
+    // fetch 자체가 실패: 네트워크 오류인지, 아직 v1.7을 배포하지 않아 doPost가 없는 것인지 구분
+    var ver = await probeSyncServer();
+    if (ver === "old") setSyncMsg(tx.msgServerOld, "err");
     else setSyncMsg(tx.msgNetwork, "err");
   }
 
@@ -7731,7 +7748,7 @@
       else showSyncToast(tx.msgAutoPushed);
       return true;
     } catch (err) {
-      if (!opts.silent) handleSyncException(err);
+      if (!opts.silent) await handleSyncException(err);
       return false;
     } finally { busy = false; }
   }
@@ -7765,7 +7782,7 @@
       setTimeout(function () { location.reload(); }, 450);
       return true;
     } catch (err) {
-      handleSyncException(err);
+      await handleSyncException(err);
       return false;
     } finally { busy = false; }
   }
