@@ -5307,7 +5307,7 @@
       const bCsv = el("btnPickleHelperCsv");
       if (bCsv) bCsv.textContent = d.btnCsv;
       const bSync = el("btnPickleHelperSync");
-      if (bSync) bSync.style.display = isWeb ? "" : "none";
+      if (bSync) { bSync.style.display = isWeb ? "" : "none"; bSync.textContent = d.btnSync; }
       const bGuide = el("btnPickleHelperGuide");
       if (bGuide) bGuide.textContent = d.btnGuide;
       const invT = el("pickleHelperInviteTitle"); if (invT) invT.textContent = d.inviteTitle;
