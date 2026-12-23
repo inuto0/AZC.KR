@@ -99,6 +99,14 @@
 .azc-profile-card p { margin: 0 0 18px; color: var(--muted); font-size: .86rem; line-height: 1.55; word-break: keep-all; }
 .azc-profile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 0; list-style: none; }
 .azc-profile-tags li { padding: 4px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: #3f556b; font-size: .7rem; font-weight: 700; white-space: nowrap; }
+.azc-sexy-lineup { max-width: 1040px; margin: -14px auto 26px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(180deg, #f7faff 0%, #ffffff 100%); }
+.azc-sexy-lineup-lead { margin: 0 0 14px; color: var(--navy-950); font-size: .95rem; font-weight: 800; line-height: 1.5; letter-spacing: -.02em; word-break: keep-all; text-align: center; }
+.azc-sexy-lineup-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.azc-sexy-pos { display: flex; align-items: flex-start; gap: 9px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.azc-sexy-pos-icon { flex: 0 0 auto; font-size: 1.25rem; line-height: 1.2; }
+.azc-sexy-pos-text { display: block; min-width: 0; }
+.azc-sexy-pos-text strong { display: block; margin-bottom: 3px; color: var(--navy-950); font-size: .8rem; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; }
+.azc-sexy-pos-text span { display: block; color: var(--muted); font-size: .74rem; line-height: 1.45; word-break: keep-all; }
 
 /* SEXY Profiles bullet link (AZC X service card) → #sexy-profiles section */
 .service-x .feature-list a.azc-sexy-link {
@@ -239,6 +247,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
 @media (max-width: 980px) {
   .azc-hero-paths { margin-inline: auto; }
   .azc-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .azc-sexy-lineup-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .azc-pro-panel { grid-template-columns: 1fr; gap: 30px; }
   .azc-pro-preview { width: 100%; max-width: 560px; margin-inline: auto; }
   .azc-post-grid, .azc-community-links { grid-template-columns: 1fr; }
@@ -248,6 +257,9 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
   .azc-hero-paths { grid-template-columns: 1fr; width: 100%; max-width: 420px; }
   .azc-hero-paths .azc-path { min-height: 68px; padding: 12px 16px; border-radius: 16px; }
   .azc-profile-grid { gap: 10px; }
+  .azc-sexy-lineup { padding: 14px 12px; margin-bottom: 18px; border-radius: 16px; }
+  .azc-sexy-lineup-lead { font-size: .86rem; text-align: left; margin-bottom: 10px; }
+  .azc-sexy-lineup-grid { grid-template-columns: 1fr; gap: 8px; }
   .azc-profile-card { padding: 20px 16px 18px; border-radius: 16px; }
   .azc-profile-top { margin-bottom: 14px; }
   .azc-profile-card h3 { font-size: .98rem; margin-bottom: 6px; }
@@ -718,6 +730,16 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
           <p class="eyebrow"><span translate="no" class="notranslate">AZC X</span> · <span translate="no" class="notranslate">SEXY Profiles</span></p>
           <h2 id="azc-x-guide-title" data-i18n="guide.title">내 투자 성향에 맞는<br>4가지 프로파일.</h2>
           <p data-i18n="guide.lead"><span translate="no" class="notranslate">PS</span> · <span translate="no" class="notranslate">P3</span> · <span translate="no" class="notranslate">PX</span> · <span translate="no" class="notranslate">PY</span> — 같은 시장도 성향에 따라 골라야 할 종목이 다릅니다.</p>
+        </div>
+
+        <div class="azc-sexy-lineup reveal">
+          <p class="azc-sexy-lineup-lead" data-i18n="guide.sexyLineup">⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼·수비수·미드필더·공격수의 균형이 필요해요.</p>
+          <ul class="azc-sexy-lineup-grid">
+            <li class="azc-sexy-pos"><span class="azc-sexy-pos-icon" aria-hidden="true">🧤</span><span class="azc-sexy-pos-text"><strong data-i18n="guide.sexyS1t">S = Safe · PS — 골키퍼 / 안전 금고</strong><span data-i18n="guide.sexyS1d">폭락장에서 내 계좌를 지키는 최후의 수문장. 현금·단기자금·안전채권 — 예: X세대 기준 5~10% 확보</span></span></li>
+            <li class="azc-sexy-pos"><span class="azc-sexy-pos-icon" aria-hidden="true">🛡️</span><span class="azc-sexy-pos-text"><strong data-i18n="guide.sexyS2t">E = Everyone · P3 — 든든한 기둥</strong><span data-i18n="guide.sexyS2d">모든 세대가 기본으로 꼭 가져야 하는 중심 기둥. 지수·코어</span></span></li>
+            <li class="azc-sexy-pos"><span class="azc-sexy-pos-icon" aria-hidden="true">⚽</span><span class="azc-sexy-pos-text"><strong data-i18n="guide.sexyS3t">X = X Generation · PX — 배당·월세형</strong><span data-i18n="guide.sexyS3d">60·70년생, 50대 이상·은퇴 준비 세대를 위한 꾸준한 월배당·인컴 — X세대 예시 약 50%</span></span></li>
+            <li class="azc-sexy-pos"><span class="azc-sexy-pos-icon" aria-hidden="true">🚀</span><span class="azc-sexy-pos-text"><strong data-i18n="guide.sexyS4t">Y = Young / Gen Z · PY — 공격수 / 성장형</strong><span data-i18n="guide.sexyS4d">젊은 세대(Gen Z)를 위해 크게 오르는 공격적 종목 — Gen Z 예시 50~60% 이상</span></span></li>
+          </ul>
         </div>
 
         <div class="azc-profile-grid">
@@ -1344,6 +1366,15 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "svcX.linkGuide": "<span translate=\"no\" class=\"notranslate\">AZC X</span> 서비스 이용 안내 <span aria-hidden=\"true\">→</span>",
       "guide.title": "내 투자 성향에 맞는<br>4가지 프로파일.",
       "guide.lead": "<span translate=\"no\" class=\"notranslate\">PS</span> · <span translate=\"no\" class=\"notranslate\">P3</span> · <span translate=\"no\" class=\"notranslate\">PX</span> · <span translate=\"no\" class=\"notranslate\">PY</span> — 같은 시장도 성향에 따라 골라야 할 종목이 다릅니다.",
+      "guide.sexyLineup": "⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼·수비수·미드필더·공격수의 균형이 필요해요.",
+      "guide.sexyS1t": "S = Safe · PS — 골키퍼 / 안전 금고",
+      "guide.sexyS1d": "폭락장에서 내 계좌를 지키는 최후의 수문장. 현금·단기자금·안전채권 — 예: X세대 기준 5~10% 확보",
+      "guide.sexyS2t": "E = Everyone · P3 — 든든한 기둥",
+      "guide.sexyS2d": "모든 세대가 기본으로 꼭 가져야 하는 중심 기둥. 지수·코어",
+      "guide.sexyS3t": "X = X Generation · PX — 배당·월세형",
+      "guide.sexyS3d": "60·70년생, 50대 이상·은퇴 준비 세대를 위한 꾸준한 월배당·인컴 — X세대 예시 약 50%",
+      "guide.sexyS4t": "Y = Young / Gen Z · PY — 공격수 / 성장형",
+      "guide.sexyS4d": "젊은 세대(Gen Z)를 위해 크게 오르는 공격적 종목 — Gen Z 예시 50~60% 이상",
       "profile.ps.title": "현금관리 · 안정성 중심",
       "profile.ps.desc": "수익보다 ‘잃지 않는 것’이 먼저인 사람.",
       "profile.ps.t1": "현금 비중",
@@ -1574,6 +1605,15 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "svcX.linkGuide": "<span translate=\"no\" class=\"notranslate\">AZC X</span> service guide <span aria-hidden=\"true\">→</span>",
       "guide.title": "Four profiles<br>for your investing style.",
       "guide.lead": "<span translate=\"no\" class=\"notranslate\">PS</span> · <span translate=\"no\" class=\"notranslate\">P3</span> · <span translate=\"no\" class=\"notranslate\">PX</span> · <span translate=\"no\" class=\"notranslate\">PY</span> — even in the same market, the right stocks to pick differ by profile.",
+      "guide.sexyLineup": "⚽ Just as a football manager never fields 11 strikers, investing also needs a balanced mix of goalkeeper, defenders, midfielders and strikers.",
+      "guide.sexyS1t": "S = Safe · PS — Goalkeeper / safe vault",
+      "guide.sexyS1d": "The last line of defence in a crash. Cash, short-term money and safe bonds — e.g. 5–10% for Gen X",
+      "guide.sexyS2t": "E = Everyone · P3 — Solid pillar",
+      "guide.sexyS2d": "The core every generation should hold. Index funds and core holdings",
+      "guide.sexyS3t": "X = X Generation · PX — Dividend / monthly rent",
+      "guide.sexyS3d": "Steady monthly dividends and income for the 50s+ and retirement-prep generation — e.g. about 50%",
+      "guide.sexyS4t": "Y = Young / Gen Z · PY — Striker / growth",
+      "guide.sexyS4d": "Aggressive high-growth stocks for the younger generation — e.g. 50–60% or more",
       "profile.ps.title": "Cash management · stability first",
       "profile.ps.desc": "For those who put “not losing” ahead of returns.",
       "profile.ps.t1": "Cash weight",
@@ -1804,6 +1844,15 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "svcX.linkGuide": "<span translate=\"no\" class=\"notranslate\">AZC X</span> サービスのご案内 <span aria-hidden=\"true\">→</span>",
       "guide.title": "投資スタイルに合う<br>4つのプロファイル。",
       "guide.lead": "<span translate=\"no\" class=\"notranslate\">PS</span> · <span translate=\"no\" class=\"notranslate\">P3</span> · <span translate=\"no\" class=\"notranslate\">PX</span> · <span translate=\"no\" class=\"notranslate\">PY</span> — 同じ市場でも、スタイルによって選ぶべき銘柄は変わります。",
+      "guide.sexyLineup": "⚽ サッカーの監督が FW だけ 11 人並べないように、投資も GK・DF・MF・FW のバランスが必要です。",
+      "guide.sexyS1t": "S = Safe · PS — ゴールキーパー / 安全金庫",
+      "guide.sexyS1d": "暴落相場で口座を守る最後の守護神。現金・短期資金・安全債券 — 例: X世代 5〜10%",
+      "guide.sexyS2t": "E = Everyone · P3 — 頼れる柱",
+      "guide.sexyS2d": "すべての世代が基本として持つべき中心の柱。指数・コア",
+      "guide.sexyS3t": "X = X Generation · PX — 配当・家賃型",
+      "guide.sexyS3d": "60・70年生まれ、50代以上・退職準備世代のための安定した月配当・インカム — 例: 約 50%",
+      "guide.sexyS4t": "Y = Young / Gen Z · PY — フォワード / 成長型",
+      "guide.sexyS4d": "若い世代（Gen Z）のための大きく伸びる攻撃的な銘柄 — 例: 50〜60% 以上",
       "profile.ps.title": "現金管理・安定性重視",
       "profile.ps.desc": "リターンよりも「失わないこと」を優先したい人。",
       "profile.ps.t1": "現金比率",

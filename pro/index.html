@@ -2442,7 +2442,7 @@
   <div class="wrap">
     <!-- Hero -->
     <section class="hero">
-      <button class="disclaimer-banner" id="disclaimerBanner" type="button" data-active="0" title="누르면 다음 문구">
+      <button class="disclaimer-banner" id="disclaimerBanner" type="button" data-active="0">
         <span class="db-slide is-active" data-slide="0">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>
           <span class="db-text db-disclaimer">본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.</span>
@@ -2737,6 +2737,7 @@
         <div style="margin:0 0 10px;padding:9px 11px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:12.5px;line-height:1.5;color:#0B2149;">
           <strong>핵심 철학:</strong><br>
           "좋은 투자 상품을 찾는 것을 넘어, 나에게 적합한 투자 상품을 찾는다."
+          <div id="sexyBubbleIntro" style="margin-top:6px;font-weight:700;">⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼(Safe·PS) · 든든한 기둥(Everyone·P3) · 미드필더(X세대·PX) · 공격수(Gen Z·PY)의 균형이 필요해요.</div>
         </div>
         <div style="display:grid;gap:10px;font-size:12.5px;line-height:1.55;">
           <div data-pf-card="PS" style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
@@ -5119,6 +5120,7 @@
         langName: "한국어",
         disclaimer: "본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.",
         disclaimerSlogan: "🧭 한·미·일 주식·ETF의 나침반, AZC X pro",
+        sexyBubbleIntro: "⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼(Safe·PS) · 든든한 기둥(Everyone·P3) · 미드필더(X세대·PX) · 공격수(Gen Z·PY)의 균형이 필요해요.",
         statDelta: "±5점 변동",
         statStrong: "강력매수",
         tabHoldings: "보유 종목",
@@ -5179,6 +5181,7 @@
         langName: "English",
         disclaimer: "For reference only. All investment decisions and risks are your own responsibility.",
         disclaimerSlogan: "🧭 Your Compass for KR · US · JP Stocks & ETFs, AZC X pro",
+        sexyBubbleIntro: "⚽ Just as a football manager never fields 11 strikers, investing needs balance: goalkeeper (Safe·PS), pillar (Everyone·P3), midfielder (Gen X·PX) and striker (Gen Z·PY).",
         statDelta: "±5pt Move",
         statStrong: "Strong Buy",
         tabHoldings: "Holdings",
@@ -5239,6 +5242,7 @@
         langName: "日本語",
         disclaimer: "本情報は投資参考資料であり、すべての投資責任はユーザーにあります。",
         disclaimerSlogan: "🧭 韓・米・日 株式・ETFの羅針盤、AZC X pro",
+        sexyBubbleIntro: "⚽ サッカーの監督が FW だけ 11 人並べないように、投資もゴールキーパー（Safe·PS）・柱（Everyone·P3）・ミッドフィルダー（X世代·PX）・フォワード（Gen Z·PY）のバランスが必要です。",
         statDelta: "±5点 変動",
         statStrong: "強力買い",
         tabHoldings: "保有銘柄",
@@ -5312,7 +5316,7 @@
         aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
         aboutCards: [
           { t: "점수 (0~100) · 등급 (A+~F)", d: "점수가 높을수록 매수 매력이 커요. 90점대는 A+·A, 70~80점대는 B+·B, 60점 이하는 C~F로 표시되고, 점수 옆에 AI 판정(강력매수·분할매수·관망 등)이 붙어요." },
-          { t: "SEXY 프로파일 (PS · P3 · PX · PY)", d: "PS는 현금·단기자금, P3는 지수·코어, PX는 배당·인컴, PY는 성장·텐배거 스타일이에요. 목록의 PS·P3·PX·PY를 누르면 설명 풍선이 열려요." },
+          { t: "SEXY 프로파일 — 축구 포지션으로 이해하기 (PS · P3 · PX · PY)", d: "축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼·수비수·미드필더·공격수 균형이 필요해요. S = Safe(PS · 🧤 골키퍼 / 안전 금고): 폭락장에서 내 계좌를 지키는 최후의 수문장 — 현금·단기자금·안전채권(예: X세대 기준 5~10% 확보). E = Everyone(P3 · 🛡️ 든든한 기둥): 모든 세대가 기본으로 꼭 가져야 하는 중심 기둥 — 지수·코어. X = X Generation(PX · ⚽ 배당·월세형): 60·70년생, 50대 이상·은퇴 준비 세대를 위한 꾸준한 월배당·인컴(예: X세대 약 50% 비중). Y = Young / Gen Z(PY · 🚀 공격수 / 성장형): 젊은 세대(Gen Z)를 위해 크게 오르는 공격적 종목(예: 50~60% 이상 비중). 목록의 PS·P3·PX·PY를 누르면 설명 풍선이 열려요." },
           { t: "전월비 (Δ)", d: "약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승) · 파란 −(하락)이며, ±5점 필터로 크게 바뀐 종목만 모아볼 수 있어요." },
           { t: "DCA", d: "달러 비용 평균법(분할매수). 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 투자하는 방법이에요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
           { t: "Refresh 정책 (Free · Beta · Pro)", d: "최신 점수 갱신 횟수는 회원 등급에 따라 달라요. Free는 가입 1회 + 매월 1회, Beta는 매주 1회, Pro는 매일 1회예요." }
@@ -5364,7 +5368,7 @@
         aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
         aboutCards: [
           { t: "Score (0–100) · Grade (A+–F)", d: "A higher score means stronger buying appeal. 90s show A+·A, 70–80s B+·B, 60 or below C–F, with an AI verdict beside it (Strong Buy, Split Buy, Watch, etc.)." },
-          { t: "SEXY Profile (PS · P3 · PX · PY)", d: "PS is cash and short-term money, P3 index and core, PX dividend and income, PY growth and tenbagger. Tap PS·P3·PX·PY in the list to open its explanation bubble." },
+          { t: "SEXY Profile — think football positions (PS · P3 · PX · PY)", d: "A football manager never fields 11 strikers; investing also needs a balanced mix of goalkeeper, defenders, midfielders and strikers. S = Safe (PS · 🧤 Goalkeeper / safe vault): the last line of defence in a crash — cash, short-term money and safe bonds (e.g. 5–10% for Gen X). E = Everyone (P3 · 🛡️ Solid pillar): the core every generation should hold — index funds and core holdings. X = X Generation (PX · ⚽ Dividend / monthly rent): steady monthly dividends and income for the 50s+ and retirement-prep generation (e.g. about 50%). Y = Young / Gen Z (PY · 🚀 Striker / growth): aggressive high-growth stocks for the younger generation (e.g. 50–60% or more). Tap PS·P3·PX·PY in the list to open the explanation bubble." },
           { t: "MoM (Δ)", d: "The score change against the average of roughly 20–30 days ago. Red + is up, blue − is down; the ±5pt filter shows only big movers." },
           { t: "DCA", d: "Dollar Cost Averaging (split buying). Investing a set amount at regular intervals instead of all at once. Tap the blue-underlined DCA to see its explanation." },
           { t: "Refresh policy (Free · Beta · Pro)", d: "How often scores can be refreshed depends on your membership tier: Free once at sign-up + once a month, Beta once a week, Pro once a day." }
@@ -5416,7 +5420,7 @@
         aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
         aboutCards: [
           { t: "スコア (0~100) · グレード (A+~F)", d: "スコアが高いほど買いの魅力が大きいという意味です。90点台は A+・A、70~80点台は B+・B、60点以下は C~F で表示され、横に AI 判定（強力買い・分割買い・様子見など）が付きます。" },
-          { t: "SEXY プロファイル (PS · P3 · PX · PY)", d: "PS は現金・短期資金、P3 は指数・コア、PX は配当・インカム、PY は成長・テンバガー型です。一覧の PS・P3・PX・PY を押すと説明バブルが開きます。" },
+          { t: "SEXY プロファイル — サッカーのポジションで理解 (PS · P3 · PX · PY)", d: "サッカーの監督が FW だけ 11 人並べないように、投資も GK・DF・MF・FW のバランスが必要です。S = Safe（PS · 🧤 ゴールキーパー / 安全金庫）: 暴落相場で口座を守る最後の守護神 — 現金・短期資金・安全債券（例: X世代 5〜10%）。E = Everyone（P3 · 🛡️ 頼れる柱）: すべての世代が基本として持つべき中心の柱 — 指数・コア。X = X Generation（PX · ⚽ 配当・家賃型）: 60・70年生まれ、50代以上・退職準備世代のための安定した月配当・インカム（例: 約 50%）。Y = Young / Gen Z（PY · 🚀 フォワード / 成長型）: 若い世代のための大きく伸びる攻撃的な銘柄（例: 50〜60% 以上）。一覧の PS・P3・PX・PY を押すと説明バブルが開きます。" },
           { t: "前月比 (Δ)", d: "約 20~30 日前の平均スコアとの差です。赤の + は上昇、青の − は下落。±5pt フィルターで大きく動いた銘柄だけを表示できます。" },
           { t: "DCA", d: "ドルコスト平均法（分割買い）。まとまった資金を一度に入れず、一定の間隔で分けて投資する方法です。青い下線の DCA を押すと説明が開きます。" },
           { t: "Refresh ポリシー (Free · Beta · Pro)", d: "最新スコアの更新回数は会員ランクで変わります。Free は登録時 1 回 + 毎月 1 回、Beta は毎週 1 回、Pro は毎日 1 回です。" }
@@ -5506,9 +5510,14 @@
       const bCsv = el("btnPickleHelperCsv");
       if (bCsv) bCsv.textContent = d.btnCsv;
       const bSync = el("btnPickleHelperSync");
-      if (bSync) { bSync.style.display = isWeb ? "" : "none"; bSync.textContent = d.btnSync; }
+      if (bSync) bSync.textContent = d.btnSync;
       const bGuide = el("btnPickleHelperGuide");
       if (bGuide) bGuide.textContent = d.btnGuide;
+      const actionForTab = pickleHelperTab === "upload" ? "csv" : (pickleHelperTab === "security" ? (isWeb ? "sync" : "guide") : "guide");
+      const showAction = (btn, on) => { if (btn) btn.style.display = on ? "" : "none"; };
+      showAction(bCsv, actionForTab === "csv");
+      showAction(bSync, actionForTab === "sync");
+      showAction(bGuide, actionForTab === "guide");
       const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = (pickleHelperTab === "upload" ? d.inviteTipUpload : (pickleHelperTab === "security" ? d.inviteTipSecurity : (pickleHelperTab === "more" ? d.inviteTipMore : d.inviteTip)));
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
       const invN = el("pickleHelperInviteNote"); if (invN) invN.textContent = d.inviteNote;
@@ -5694,6 +5703,8 @@
       if (disc) disc.textContent = d.disclaimer;
       const slogan = document.querySelector(".disclaimer-banner .db-slogan");
       if (slogan) slogan.textContent = d.disclaimerSlogan;
+      const sexyIntro = document.getElementById("sexyBubbleIntro");
+      if (sexyIntro && d.sexyBubbleIntro) sexyIntro.textContent = d.sexyBubbleIntro;
       if (typeof window.azcxBannerFit === "function") window.azcxBannerFit();
       const sd = document.querySelector("#statBoxDelta .stat-label");
       if (sd) sd.textContent = d.statDelta;
