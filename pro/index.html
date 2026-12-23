@@ -2109,6 +2109,39 @@
     }
     .rp-tier-notice { padding: 9px 11px; border-radius: 10px; font-size: 12px; line-height: 1.45; background: var(--blue-bg); color: var(--blue); }
     .chip.rp-locked { opacity: 0.42; }
+    /* Refresh Ticket Shop */
+    .tk-sheet { max-width: 440px; max-height: 84vh; display: flex; flex-direction: column; overflow: hidden; gap: 0; padding: 0; }
+    .tk-head { flex-shrink: 0; padding: 14px 16px 12px; border-bottom: 1px solid #E5E7EB; }
+    .tk-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--text); }
+    .tk-close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid #D1D5DB; background: #F3F4F6; color: #111827; font-size: 20px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0; }
+    .tk-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .tk-list { display: grid; gap: 10px; }
+    .tk-card { appearance: none; border: 0; width: 100%; background: var(--fill); color: var(--text); border-radius: 16px; padding: 14px; min-height: 68px; display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left; font-family: inherit; transition: transform 120ms ease-out; }
+    .tk-card:active { transform: scale(0.985); }
+    .tk-ico { font-size: 22px; line-height: 1; flex-shrink: 0; }
+    .tk-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .tk-qty { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 16px; font-weight: 800; color: var(--text); }
+    .tk-badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; background: var(--blue-bg); color: var(--blue); font-size: 11px; font-weight: 800; line-height: 1.35; }
+    .tk-badge.hot, .tk-badge.best { background: var(--amber-bg); color: var(--amber); }
+    .tk-per { font-size: 12px; color: var(--quiet); }
+    .tk-price { font-size: 16px; font-weight: 800; color: var(--text); white-space: nowrap; flex-shrink: 0; }
+    .tk-chev { color: var(--quiet); font-size: 20px; font-weight: 600; flex-shrink: 0; }
+    .tk-notice { padding: 11px 12px; border-radius: 12px; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; font-size: 12.5px; line-height: 1.5; }
+    .tk-card-info { background: var(--fill); border-radius: 14px; padding: 2px 14px; }
+    .tk-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(128, 128, 128, 0.18); font-size: 13.5px; }
+    .tk-row:last-child { border-bottom: 0; }
+    .tk-k { color: var(--quiet); flex-shrink: 0; }
+    .tk-v { font-weight: 800; color: var(--text); text-align: right; word-break: break-all; }
+    .tk-v.free { color: var(--green); }
+    .tk-back { justify-content: flex-start; padding: 0 12px 0 6px; min-height: 38px; font-size: 13px; }
+    .tk-done-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
+    .tk-done-desc { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+    .tk-mail-btn { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 14px; border-radius: 12px; background: var(--blue-bg); color: var(--blue); font-size: 13.5px; font-weight: 800; text-decoration: none; width: 100%; box-sizing: border-box; text-align: center; }
+    @media (prefers-color-scheme: dark) {
+      .tk-head { border-bottom-color: #334155; }
+      .tk-close { border-color: #4B5563; background: #2A2E37; color: #F9FAFB; }
+      .tk-notice { background: rgba(245, 166, 35, 0.14); border-color: rgba(245, 166, 35, 0.4); color: #FCD34D; }
+    }
     /* Pickle Helper floating button + modal */
     #btnPickleHelper {
       position: fixed;
@@ -2559,12 +2592,45 @@
       </div>
       <div style="flex-shrink:0;padding:10px 16px 14px;border-top:1px solid #E5E7EB;display:grid;gap:8px;">
         <button class="btn-primary" id="btnRpRequest" type="button" style="justify-content:center;min-height:44px;display:inline-flex;align-items:center;">AZCx_Master 최신 정보로 Refresh 요청 (Pro 구매)</button>
+        <button class="btn-ghost" id="btnRpOpenTicketShop" type="button" style="justify-content:center;min-height:44px;font-size:13.5px;font-weight:700;">🎫 Refresh 티켓 구매하기</button>
         <div id="rpProNotice" hidden style="padding:12px 14px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;font-size:13px;line-height:1.5;text-align:center;">
           <div style="font-weight:800;margin-bottom:4px;">www.azc.kr에서 27년 3월 발매 예정</div>
           <a href="https://www.azc.kr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:7px 14px;border-radius:999px;background:#1D4ED8;color:#FFFFFF;font-size:12.5px;font-weight:700;text-decoration:none;">www.azc.kr 바로가기 ↗</a>
         </div>
         <button class="btn-ghost" id="btnRpPreview" type="button" hidden style="justify-content:center;min-height:38px;font-size:12px;">관리자 미리보기: 꺼짐</button>
         <button class="btn-ghost" id="btnRpClearRecord" type="button" style="justify-content:center;min-height:40px;font-size:12.5px;">테스트 기록 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Refresh Ticket Shop Sheet -->
+  <div class="backdrop" id="ticketShopBackdrop" role="dialog" aria-modal="true" aria-labelledby="tkTitle" style="z-index:60;">
+    <div class="sheet tk-sheet">
+      <div class="sheet-head tk-head">
+        <div style="min-width:0;">
+          <h2 class="tk-title" id="tkTitle">Refresh 티켓 구매하기</h2>
+          <div class="card-cap" id="tkSub">Refresh 티켓 · 사전 구매 신청</div>
+        </div>
+        <button class="tk-close" id="btnTkClose" type="button" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="tk-scroll">
+        <div id="tkListView">
+          <div class="tk-list" id="tkPackList"></div>
+          <div class="tk-notice" id="tkNotice" style="margin-top:12px;">실제 카드 결제는 정식 PG 연동(2027년 오픈) 전까지 준비 중이며, 지금은 “구매 신청 접수”만 진행됩니다. 결제 금액은 청구되지 않습니다.</div>
+        </div>
+        <div id="tkConfirmView" hidden>
+          <button class="btn-ghost tk-back" id="btnTkBack" type="button">‹ 다른 팩 선택</button>
+          <div class="tk-card-info" id="tkConfirmInfo" style="margin-top:10px;"></div>
+          <div class="tk-notice" id="tkConfirmNotice" style="margin-top:10px;">지금은 사전 신청만 기록되며 실제 결제와 티켓 지급은 이루어지지 않습니다.</div>
+          <button class="btn-primary" id="btnTkApply" type="button" style="margin-top:12px;">사전 구매 신청하기</button>
+        </div>
+        <div id="tkDoneView" hidden>
+          <h3 class="tk-done-title" id="tkDoneTitle">사전 구매 신청이 접수되었습니다</h3>
+          <p class="tk-done-desc" id="tkDoneDesc">실제 결제와 티켓 지급은 아직 이루어지지 않았습니다. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.</p>
+          <div class="tk-card-info" id="tkDoneInfo" style="margin-top:10px;"></div>
+          <a class="tk-mail-btn" id="tkMailBtn" href="mailto:contact@azc.kr?subject=AZC%20X%20Refresh%20Ticket%20Pre-Order" style="margin-top:12px;">✉️ contact@azc.kr로 신청 메일 보내기</a>
+          <button class="btn-primary" id="btnTkDoneClose" type="button" style="margin-top:8px;">닫기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5383,6 +5449,91 @@
       el.appendChild(document.createTextNode(" " + label));
     }
 
+    // ---- Refresh Ticket Shop (pre-order request only · no payment) ----
+    const TK_PREORDER_KEY = "dash_ticket_preorders_v1";
+    const TK_PACKS = [
+      { id: "p1", qty: 1, price: 1900, per: 1900, discount: 0, badge: "" },
+      { id: "p3", qty: 3, price: 4900, per: 1633, discount: 14, badge: "disc" },
+      { id: "p5", qty: 5, price: 7500, per: 1500, discount: 21, badge: "hot" },
+      { id: "p10", qty: 10, price: 12900, per: 1290, discount: 32, badge: "best" }
+    ];
+    const TK_SHOP_I18N = {
+      ko: {
+        openBtn: "🎫 Refresh 티켓 구매하기",
+        title: "Refresh 티켓 구매하기",
+        sub: "Refresh 티켓 · 사전 구매 신청",
+        qty: "{n}회권",
+        per: "1회당 ₩{per}",
+        perSale: "1회당 ₩{per} · {disc}% 할인",
+        badge: { disc: "-{disc}%", hot: "인기", best: "최고 할인" },
+        notice: "실제 카드 결제는 정식 PG 연동(2027년 오픈) 전까지 준비 중이며, 지금은 “구매 신청 접수”만 진행됩니다. 결제 금액은 청구되지 않습니다.",
+        back: "‹ 다른 팩 선택",
+        kPack: "선택한 팩",
+        kPrice: "정가 (오픈 예정가)",
+        kNow: "지금 결제 금액",
+        kEmail: "신청 이메일",
+        freeNow: "₩0 (사전 신청)",
+        emailNone: "로그인 정보 없음",
+        confirmNotice: "지금은 사전 신청만 기록되며 실제 결제와 티켓 지급은 이루어지지 않습니다.",
+        apply: "사전 구매 신청하기",
+        doneTitle: "사전 구매 신청이 접수되었습니다",
+        doneDesc: "실제 결제와 티켓 지급은 아직 이루어지지 않았습니다. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.",
+        mailBtn: "✉️ contact@azc.kr로 신청 메일 보내기",
+        doneClose: "닫기",
+        appliedToast: "사전 구매 신청을 기록했어요 (결제 없음)"
+      },
+      en: {
+        openBtn: "🎫 Buy Refresh tickets",
+        title: "Buy Refresh Tickets",
+        sub: "Refresh tickets · Pre-order request",
+        qty: "{n} ticket(s)",
+        per: "₩{per} each",
+        perSale: "₩{per} each · {disc}% off",
+        badge: { disc: "-{disc}%", hot: "Popular", best: "Best value" },
+        notice: "Card payment is not live yet — it opens after official PG integration (2027). For now this only records a pre-order request; nothing will be charged.",
+        back: "‹ Choose another pack",
+        kPack: "Selected pack",
+        kPrice: "Regular price (at launch)",
+        kNow: "Pay now",
+        kEmail: "Email",
+        freeNow: "₩0 (pre-order)",
+        emailNone: "Not signed in",
+        confirmNotice: "Only the pre-order request is saved now. No payment is taken and no tickets are issued.",
+        apply: "Submit pre-order request",
+        doneTitle: "Pre-order request recorded",
+        doneDesc: "No payment has been taken and no tickets have been issued. We will notify you at your email when official PG payment opens (2027). For a quick check, write to contact@azc.kr.",
+        mailBtn: "✉️ Email contact@azc.kr",
+        doneClose: "Close",
+        appliedToast: "Pre-order recorded (no charge)"
+      },
+      ja: {
+        openBtn: "🎫 Refresh チケット購入",
+        title: "Refresh チケット購入",
+        sub: "Refresh チケット · 事前購入申込",
+        qty: "{n}枚",
+        per: "1枚あたり ₩{per}",
+        perSale: "1枚あたり ₩{per} · {disc}% OFF",
+        badge: { disc: "-{disc}%", hot: "人気", best: "最大割引" },
+        notice: "カード決済は正式なPG連携（2027年オープン）まで準備中です。今は「購入申込の受付」のみで、料金は請求されません。",
+        back: "‹ 別のパックを選ぶ",
+        kPack: "選択パック",
+        kPrice: "通常価格（オープン予定）",
+        kNow: "今のお支払い",
+        kEmail: "申込メール",
+        freeNow: "₩0（事前申込）",
+        emailNone: "ログイン情報なし",
+        confirmNotice: "今は事前申込の記録のみで、実際の決済やチケット付与は行われません。",
+        apply: "事前購入を申し込む",
+        doneTitle: "事前購入申込を記録しました",
+        doneDesc: "実際の決済・チケット付与はまだ行われていません。正式なPG連携（2027年オープン）時に登録メール宛でご案内します。確認は contact@azc.kr まで。",
+        mailBtn: "✉️ contact@azc.kr に申込メールを送る",
+        doneClose: "閉じる",
+        appliedToast: "事前申込を記録しました（決済なし）"
+      }
+    };
+    let tkSelectedPackId = "";
+    let tkShopView = "list";
+
     function applyLang() {
       const lang = getLang();
       const d = I18N[lang];
@@ -5456,6 +5607,7 @@
       });
       if (typeof renderGuideContent === "function") renderGuideContent(activeGuideTab);
       if (typeof renderPickleHelper === "function") renderPickleHelper();
+      if (typeof renderTicketShop === "function") renderTicketShop();
 
       document.querySelectorAll("#langSeg .tr-seg-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.lang === lang);
@@ -6661,6 +6813,130 @@
       const T = RP_I18N[rpLang()] || RP_I18N.ko;
       if (typeof showToast === "function") showToast(T.cleared);
     });
+    function tkShopLang() {
+      const l = (typeof getLang === "function") ? getLang() : "ko";
+      return TK_SHOP_I18N[l] ? l : "ko";
+    }
+    function tkShopT() { return TK_SHOP_I18N[tkShopLang()] || TK_SHOP_I18N.ko; }
+    function tkWon(n) { return "₩" + String(Number(n) || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+    function tkPackById(id) { return TK_PACKS.filter(p => p.id === id)[0] || null; }
+    function tkSessionEmail() {
+      try {
+        const s = (typeof getRpSession === "function") ? getRpSession() : null;
+        return (s && s.email) ? String(s.email) : "";
+      } catch (e) { return ""; }
+    }
+    function tkConfirmRowsHtml(p, T) {
+      const email = tkSessionEmail() || T.emailNone;
+      return '<div class="tk-row"><span class="tk-k">' + escapeHtml(T.kPack) + '</span><span class="tk-v">' + escapeHtml(T.qty.replace("{n}", p.qty)) + '</span></div>'
+        + '<div class="tk-row"><span class="tk-k">' + escapeHtml(T.kPrice) + '</span><span class="tk-v">' + tkWon(p.price) + '</span></div>'
+        + '<div class="tk-row"><span class="tk-k">' + escapeHtml(T.kNow) + '</span><span class="tk-v free">' + escapeHtml(T.freeNow) + '</span></div>'
+        + '<div class="tk-row"><span class="tk-k">' + escapeHtml(T.kEmail) + '</span><span class="tk-v">' + escapeHtml(email) + '</span></div>';
+    }
+    function tkShowView(view) {
+      tkShopView = view;
+      const l = document.getElementById("tkListView");
+      const c = document.getElementById("tkConfirmView");
+      const d = document.getElementById("tkDoneView");
+      if (l) l.hidden = view !== "list";
+      if (c) c.hidden = view !== "confirm";
+      if (d) d.hidden = view !== "done";
+      const sc = document.querySelector("#ticketShopBackdrop .tk-scroll");
+      if (sc) sc.scrollTop = 0;
+    }
+    function renderTicketShop() {
+      const T = tkShopT();
+      const openBtn = document.getElementById("btnRpOpenTicketShop");
+      if (openBtn) openBtn.textContent = T.openBtn;
+      const titleEl = document.getElementById("tkTitle"); if (titleEl) titleEl.textContent = T.title;
+      const subEl = document.getElementById("tkSub"); if (subEl) subEl.textContent = T.sub;
+      const listEl = document.getElementById("tkPackList");
+      if (listEl) {
+        listEl.innerHTML = TK_PACKS.map(p => {
+          const name = T.qty.replace("{n}", p.qty);
+          const perNum = tkWon(p.per).slice(1);
+          const perTxt = p.discount > 0
+            ? T.perSale.replace("{per}", perNum).replace("{disc}", p.discount)
+            : T.per.replace("{per}", perNum);
+          const badgeTxt = p.badge ? T.badge[p.badge].replace("{disc}", p.discount) : "";
+          const badgeCls = (p.badge === "hot" || p.badge === "best") ? "tk-badge " + p.badge : "tk-badge";
+          return '<button class="tk-card" type="button" data-tk-pack="' + p.id + '">'
+            + '<span class="tk-ico" aria-hidden="true">🎫</span>'
+            + '<span class="tk-main"><span class="tk-qty">' + escapeHtml(name)
+            + (badgeTxt ? '<span class="' + badgeCls + '">' + escapeHtml(badgeTxt) + '</span>' : '')
+            + '</span><span class="tk-per">' + escapeHtml(perTxt) + '</span></span>'
+            + '<span class="tk-price">' + tkWon(p.price) + '</span>'
+            + '<span class="tk-chev" aria-hidden="true">›</span></button>';
+        }).join("");
+      }
+      const noticeEl = document.getElementById("tkNotice"); if (noticeEl) noticeEl.textContent = T.notice;
+      const backBtn = document.getElementById("btnTkBack"); if (backBtn) backBtn.textContent = T.back;
+      const confirmNotice = document.getElementById("tkConfirmNotice"); if (confirmNotice) confirmNotice.textContent = T.confirmNotice;
+      const applyBtn = document.getElementById("btnTkApply"); if (applyBtn) applyBtn.textContent = T.apply;
+      const doneTitle = document.getElementById("tkDoneTitle"); if (doneTitle) doneTitle.textContent = T.doneTitle;
+      const doneDesc = document.getElementById("tkDoneDesc"); if (doneDesc) doneDesc.textContent = T.doneDesc;
+      const mailBtn = document.getElementById("tkMailBtn"); if (mailBtn) mailBtn.textContent = T.mailBtn;
+      const doneClose = document.getElementById("btnTkDoneClose"); if (doneClose) doneClose.textContent = T.doneClose;
+      const pack = tkPackById(tkSelectedPackId) || TK_PACKS[0];
+      const cBox = document.getElementById("tkConfirmInfo"); if (cBox) cBox.innerHTML = tkConfirmRowsHtml(pack, T);
+      const dBox = document.getElementById("tkDoneInfo"); if (dBox) dBox.innerHTML = tkConfirmRowsHtml(pack, T);
+      tkShowView(tkShopView || "list");
+    }
+    function openTicketShop() {
+      tkSelectedPackId = "";
+      tkShopView = "list";
+      renderTicketShop();
+      tkShowView("list");
+      const bd = document.getElementById("ticketShopBackdrop");
+      if (bd) bd.classList.add("open");
+    }
+    function closeTicketShop() {
+      const bd = document.getElementById("ticketShopBackdrop");
+      if (bd) bd.classList.remove("open");
+    }
+    (function bindTicketShop() {
+      const openBtn = document.getElementById("btnRpOpenTicketShop");
+      if (openBtn) openBtn.addEventListener("click", openTicketShop);
+      const closeBtn = document.getElementById("btnTkClose");
+      if (closeBtn) closeBtn.addEventListener("click", closeTicketShop);
+      const doneClose = document.getElementById("btnTkDoneClose");
+      if (doneClose) doneClose.addEventListener("click", closeTicketShop);
+      const bd = document.getElementById("ticketShopBackdrop");
+      if (bd) bd.addEventListener("click", (e) => { if (e.target.id === "ticketShopBackdrop") closeTicketShop(); });
+      const list = document.getElementById("tkPackList");
+      if (list) list.addEventListener("click", (e) => {
+        const card = (e.target && e.target.closest) ? e.target.closest("[data-tk-pack]") : null;
+        if (!card) return;
+        tkSelectedPackId = card.getAttribute("data-tk-pack") || "";
+        tkShopView = "confirm";
+        renderTicketShop();
+        tkShowView("confirm");
+      });
+      const backBtn = document.getElementById("btnTkBack");
+      if (backBtn) backBtn.addEventListener("click", () => { tkShowView("list"); });
+      const applyBtn = document.getElementById("btnTkApply");
+      if (applyBtn) applyBtn.addEventListener("click", () => {
+        const T = tkShopT();
+        const p = tkPackById(tkSelectedPackId) || TK_PACKS[0];
+        const rec = {
+          packId: p.id, qty: p.qty, price: p.price, discount: p.discount,
+          email: tkSessionEmail(),
+          requestedAt: new Date().toISOString(),
+          status: "preorder_requested"
+        };
+        try {
+          let arr = [];
+          try { arr = JSON.parse(localStorage.getItem(TK_PREORDER_KEY) || "[]"); } catch (e2) { arr = []; }
+          if (!Array.isArray(arr)) arr = [];
+          arr.push(rec);
+          localStorage.setItem(TK_PREORDER_KEY, JSON.stringify(arr));
+        } catch (e) {}
+        tkShopView = "done";
+        renderTicketShop();
+        tkShowView("done");
+        if (typeof showToast === "function") showToast(T.appliedToast);
+      });
+    })();
     function highlightProfiles(text) {
       return escapeHtml(text || "").replace(/\b(PY|PS|PX|P3)\b/g, (m) => `<span class="pf-trigger" data-pf="${m}" role="button" tabindex="0" style="text-decoration:underline;text-underline-offset:2px;font-weight:800;cursor:pointer;color:#1D4ED8;">${m}</span>`);
     }
@@ -6753,6 +7029,7 @@
         closeDcaBubble();
         closeProfileBubble();
         closeDeltaBubble();
+        closeTicketShop();
       }
     });
 
