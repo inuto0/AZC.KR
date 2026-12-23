@@ -1129,7 +1129,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(24px + env(safe-area-inset-bottom));
+      bottom: calc(84px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(16px);
       background: var(--key);
       color: var(--on-key);
@@ -1140,7 +1140,9 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 150ms ease-out, transform 150ms ease-out;
-      z-index: 80;
+      z-index: 10050;
+      max-width: calc(100vw - 32px);
+      text-align: center;
     }
     .toast.show {
       opacity: 1;
@@ -2044,6 +2046,46 @@
     .sync-msg { min-height: 18px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); word-break: break-word; }
     .sync-msg.err { color: var(--red); }
     .sync-msg.ok { color: var(--green); }
+
+    /* Holding summary on detail sheet + cards */
+    .s-holding-box {
+      appearance: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      width: 100%;
+      border: 1px solid rgba(29, 99, 216, 0.22);
+      background: var(--blue-bg);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      border-radius: 14px;
+      padding: 11px 34px 11px 14px;
+      min-height: 52px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .s-holding-box:active { transform: scale(0.985); }
+    .s-holding-main { font-size: 14px; font-weight: 800; line-height: 1.35; }
+    .s-holding-sub { font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+    .s-holding-sub strong { font-weight: 800; }
+    .s-holding-sub strong.up { color: var(--red); }
+    .s-holding-sub strong.down { color: var(--blue); }
+    .s-holding-empty { font-size: 13.5px; font-weight: 700; color: var(--blue); }
+    .s-holding-chev { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 600; color: var(--quiet); }
+    .row-holding { display: inline-flex; align-self: flex-start; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--blue); background: var(--blue-bg); border-radius: 8px; padding: 2px 8px; white-space: nowrap; }
+    /* ±5 score delta stat: keep on one line on narrow phones */
+    #statDelta { font-size: 20px; white-space: nowrap; letter-spacing: -0.01em; }
+    #statDelta .stat-unit { font-size: 12px; margin-left: 1px; }
+    /* Hide floating account / install pills while a sheet or modal is open */
+    body:has(.backdrop.open) #azcxLogoutPill,
+    body:has(.backdrop.open) #azcxInstallPill,
+    body:has(#azcxInstallGuide.open) #azcxLogoutPill,
+    body:has(#azcxInstallGuide.open) #azcxInstallPill,
+    body.azcx-modal-open #azcxLogoutPill,
+    body.azcx-modal-open #azcxInstallPill { display: none !important; }
   </style>
 
 <style id="azcx-auth-gate-style">
@@ -2163,7 +2205,7 @@
         </button>
         <button class="stat-box" id="statBoxDelta" type="button">
           <div class="stat-label">±5점 변동</div>
-          <div class="stat-val" id="statDelta">-<span class="stat-unit">상승 · - 하락</span></div>
+          <div class="stat-val" id="statDelta">-<span class="stat-unit">↑</span> · -<span class="stat-unit">↓</span></div>
         </button>
         <button class="stat-box" id="statBoxStrong" type="button">
           <div class="stat-label">강력매수</div>
@@ -2200,7 +2242,7 @@
           <div class="search-sort">
             <div class="search-box">
               <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-              <input class="input" id="searchInput" type="search" placeholder="종목명, 티커, 프로파일, AI 판정 검색">
+              <input class="input" id="searchInput" type="search" placeholder="종목명·티커·프로파일 검색">
             </div>
             <select class="select sort-select" id="sortSelect" aria-label="정렬">
               <option value="score" selected>점수 높은순</option>
@@ -2287,6 +2329,8 @@
         <div class="kv-box"><div class="kv-k">배당수익률</div><div class="kv-v" id="sYield"></div></div>
         <div class="kv-box"><div class="kv-k">대표 프로파일</div><div class="kv-v" id="sProfile"></div></div>
       </div>
+
+      <button class="s-holding-box" id="sHoldingBox" type="button" aria-label="내 보유 현황 및 거래 내역 열기"></button>
 
       <div class="detail-line" id="sMeta"></div>
 
@@ -3628,7 +3672,7 @@
       document.getElementById("statStrong").innerHTML = `${strongCount}<span class="stat-unit">종목</span>`;
       const up5 = allStocks.filter(s => s.delta !== null && s.delta !== undefined && Number(s.delta) >= 5).length;
       const down5 = allStocks.filter(s => s.delta !== null && s.delta !== undefined && Number(s.delta) <= -5).length;
-      document.getElementById("statDelta").innerHTML = `${up5}<span class="stat-unit">상승 · ${down5} 하락</span>`;
+      document.getElementById("statDelta").innerHTML = `${up5}<span class="stat-unit">↑</span> · ${down5}<span class="stat-unit">↓</span>`;
 
       let list = allStocks.filter(s => {
         if (currentFilter === "strong" && !(s.verdict || "").includes("강력매수")) return false;
@@ -3692,6 +3736,8 @@
         return;
       }
 
+      const holdingMap = {};
+      list.forEach(s => { try { const h = getHoldingDisplay(s); if (h) holdingMap[s.ticker] = h; } catch (e) {} });
       container.innerHTML = list.map(s => `
         <button class="row-btn" data-ticker="${escapeHtml(s.ticker)}" type="button">
           <div class="row-main">
@@ -3702,6 +3748,7 @@
               ${isStarred(s.ticker) ? `<span class="star-dot"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-star"></use></svg></span>` : ""}
             </div>
             <div class="row-sub">${escapeHtml(s.price || "-")} → ${escapeHtml(s.fair || "-")} · 배당 ${escapeHtml(s.yieldStr || "-")}</div>
+            ${holdingMap[s.ticker] ? `<div class="row-holding">보유 ${escapeHtml(holdingBadgeText(holdingMap[s.ticker]))}</div>` : ""}
             <div class="tag-row">
               <span class="tag-pill">${highlightProfiles(displayProfileLabel(s.profile))}</span>
               <span class="tag-pill">${escapeHtml(s.momentum || "-")}</span>
@@ -3785,6 +3832,7 @@
       syncHoldingToggle(s.holding === true);
       document.getElementById("btnStar").classList.toggle("starred", isStarred(ticker));
       // btnReRun is wired to refreshActiveTickerQuote() via the live quote endpoint.
+      renderDetailHoldingBox(ticker);
       document.getElementById("sheetBackdrop").classList.add("open");
     }
 
@@ -4399,6 +4447,91 @@
       return { qty, cost, avg };
     }
 
+    function parseSnapNumber(v) {
+      if (v === null || v === undefined || v === "") return 0;
+      if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+      const n = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+      return Number.isFinite(n) ? n : 0;
+    }
+    function fmtHoldingQty(qty) {
+      const n = Number(qty) || 0;
+      const s = n % 1 === 0 ? n.toLocaleString("ko-KR") : n.toLocaleString("ko-KR", { maximumFractionDigits: 2 });
+      return s + "주";
+    }
+    function fmtHoldingAvg(v, ccy) {
+      const n = Number(v) || 0;
+      if (!(n > 0)) return "-";
+      if (ccy === "USD") return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return fmtMoney(n, ccy);
+    }
+    function getHoldingDisplay(stock) {
+      const isObj = !!(stock && typeof stock === "object");
+      const ticker = isObj ? String(stock.ticker || "") : String(stock || "");
+      if (!ticker) return null;
+      const ccy = isObj ? detectCurrency(stock) : "USD";
+      const curPrice = isObj ? parseNumPrice(stock.price) : 0;
+      const txs = getTxList(ticker);
+      if (txs.length > 0) {
+        const st = computeHoldingStats(txs);
+        if (st.qty > 0) {
+          const val = curPrice > 0 ? st.qty * curPrice : 0;
+          const gain = val > 0 ? val - st.cost : 0;
+          const gainPct = (val > 0 && st.cost > 0) ? (gain / st.cost) * 100 : 0;
+          return { qty: st.qty, avg: st.avg, cost: st.cost, val: val, gain: gain, gainPct: gainPct, ccy: ccy, source: "tx" };
+        }
+      }
+      let snap = null;
+      try {
+        const raw = localStorage.getItem("dash_holding_" + ticker);
+        if (raw) snap = JSON.parse(raw);
+      } catch (e) {}
+      if (snap) {
+        const qty = parseSnapNumber(snap.qty);
+        const val = Number(snap.valKrw) > 0 ? Number(snap.valKrw) : parseSnapNumber(snap.value);
+        if (qty > 0 || val > 0) {
+          const cost = Number(snap.costKrw) > 0 ? Number(snap.costKrw) : parseSnapNumber(snap.cost);
+          const gain = (snap.gainKrw !== undefined && snap.gainKrw !== null) ? Number(snap.gainKrw) : (Number(snap.gain) || 0);
+          const gainPct = (snap.gainPct !== undefined && snap.gainPct !== null) ? Number(snap.gainPct) : (cost > 0 ? (gain / cost) * 100 : 0);
+          const avgRaw = (snap.avg !== undefined && snap.avg !== null && snap.avg !== "") ? snap.avg : snap.avgCost;
+          return { qty: qty, avg: parseSnapNumber(avgRaw), cost: cost, val: val, gain: gain, gainPct: gainPct, ccy: "KRW", source: "snap" };
+        }
+      }
+      return null;
+    }
+    function holdingBadgeText(h) {
+      if (!h) return "";
+      const parts = [];
+      if (h.qty > 0) parts.push(fmtHoldingQty(h.qty));
+      if (h.avg > 0) parts.push("평균 " + fmtHoldingAvg(h.avg, h.ccy));
+      if (!parts.length && h.val > 0) parts.push("평가 " + fmtMoney(h.val, h.ccy));
+      return parts.join(" · ");
+    }
+    function renderDetailHoldingBox(ticker) {
+      const box = document.getElementById("sHoldingBox");
+      if (!box || !ticker) return;
+      box.onclick = () => openPortfolioSheet(ticker);
+      const s = loadActiveStocks().find(x => x.ticker === ticker);
+      const h = getHoldingDisplay(s || ticker);
+      if (!h) {
+        box.classList.remove("has-holding");
+        box.innerHTML = '<span class="s-holding-empty">보유 수량·구매가 입력하기</span><span class="s-holding-chev" aria-hidden="true">›</span>';
+        return;
+      }
+      box.classList.add("has-holding");
+      const gainCls = h.gain > 0 ? "up" : (h.gain < 0 ? "down" : "");
+      let sub = "";
+      if (h.val > 0 && h.cost > 0) {
+        sub = "평가 " + fmtMoney(h.val, h.ccy) + " · 수익 <strong class=\"" + gainCls + "\">" + fmtMoney(h.gain, h.ccy, true) + " (" + (h.gainPct >= 0 ? "+" : "") + h.gainPct.toFixed(2) + "%)</strong>";
+      } else if (h.cost > 0) {
+        sub = "총 매입 " + fmtMoney(h.cost, h.ccy);
+      }
+      box.innerHTML = '<span class="s-holding-main">보유 ' + fmtHoldingQty(h.qty) + ' · 평균 ' + fmtHoldingAvg(h.avg, h.ccy) + '</span>' + (sub ? '<span class="s-holding-sub">' + sub + '</span>' : '') + '<span class="s-holding-chev" aria-hidden="true">›</span>';
+    }
+    function refreshHoldingViews() {
+      try { if (activeTicker) renderDetailHoldingBox(activeTicker); } catch (e) {}
+      try { if (document.getElementById("stockList")) renderStocks(); } catch (e) {}
+    }
+
     function renderPortfolioSheet() {
       if (!pfTicker) return;
       const s = loadActiveStocks().find(x => x.ticker === pfTicker);
@@ -4418,7 +4551,7 @@
       document.getElementById("pfName").textContent = s.name;
       document.getElementById("pfSub").innerHTML = `${s.ticker} <strong>${s.price || "-"}</strong>`;
 
-      if (txs.length === 0 && snap && snap.valKrw > 0) {
+      if (txs.length === 0 && snap && (Number(snap.valKrw) > 0 || parseSnapNumber(snap.qty) > 0)) {
         const valKrw = Number(snap.valKrw) || 0;
         const costKrw = Number(snap.costKrw) || 0;
         const gainKrw = Number(snap.gainKrw) || 0;
@@ -4501,6 +4634,7 @@
               const next = getTxList(pfTicker).filter(x => x.id !== btn.dataset.txId);
               saveTxList(pfTicker, next);
               renderPortfolioSheet();
+              refreshHoldingViews();
               showToast("거래 내역을 삭제했어요");
             });
           });
@@ -4568,6 +4702,7 @@
       saveTxList(pfTicker, list);
       document.getElementById("pfForm").classList.remove("open");
       renderPortfolioSheet();
+      refreshHoldingViews();
       showToast(pfTxType === "BUY" ? "매수 내역을 저장했어요" : "매도 내역을 저장했어요");
     });
 
@@ -4580,7 +4715,7 @@
         tabHoldings: "보유 종목",
         tabRisk: "위험요인",
         tabPlan: "2027 플랜",
-        searchPh: "종목명, 티커, 프로파일, AI 판정 검색",
+        searchPh: "종목명·티커·프로파일 검색",
         sortScore: "점수 높은순",
         sortDelta: "변동 큰순",
         sortYield: "배당 높은순",
@@ -4639,7 +4774,7 @@
         tabHoldings: "Holdings",
         tabRisk: "Risk",
         tabPlan: "2027 Plan",
-        searchPh: "Search name, ticker, profile, verdict",
+        searchPh: "Search name, ticker, profile",
         sortScore: "Highest Score",
         sortDelta: "Biggest Move",
         sortYield: "Highest Yield",
@@ -4934,6 +5069,7 @@
       document.getElementById("plusBackdrop").classList.remove("open");
       showToast(type === "BUY" ? "매수 내역을 저장했어요" : "매도 내역을 저장했어요");
       openPortfolioSheet(ticker);
+      refreshHoldingViews();
     });
 
     function updateMenuScrollControls() {
@@ -7522,6 +7658,21 @@
         });
       });
     }
+
+    (function () {
+      var syncModalPill = function () {
+        var anyOpen = !!document.querySelector(".backdrop.open, #azcxInstallGuide.open");
+        document.body.classList.toggle("azcx-modal-open", anyOpen);
+      };
+      document.querySelectorAll(".backdrop").forEach(function (b) {
+        new MutationObserver(syncModalPill).observe(b, { attributes: true, attributeFilter: ["class"] });
+      });
+      var ig = document.getElementById("azcxInstallGuide");
+      if (ig && typeof MutationObserver !== "undefined") {
+        new MutationObserver(syncModalPill).observe(ig, { attributes: true, attributeFilter: ["class"] });
+      }
+      syncModalPill();
+    })();
 
     autoFillAnalyticsFromHoldings({ forceDividend: false, updateTrendPoint: false });
     renderStocks();
