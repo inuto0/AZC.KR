@@ -5935,7 +5935,7 @@
       };
     }
 
-        function parseRpServerStatus(res) {
+    function parseRpServerStatus(res) {
       if (!res || typeof res !== "object") return null;
       const tier = rpNormalizeTier(res.tier || res.plan || res.memberTier);
       const isCooldown = res.ok === false && res.error === "cooldown";
