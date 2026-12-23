@@ -2372,9 +2372,9 @@
   </style>
 
 <style id="azcx-auth-gate-style">
-#azcxAuthGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#142544 0%,#0b1324 55%,#070c18 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;color:#e8eef8;}
+#azcxAuthGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(circle at top,#142544 0%,#0b1324 55%,#070c18 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;color:#e8eef8;}
 #azcxAuthGate.hidden{display:none!important;}
-.azcx-auth-card{width:100%;max-width:410px;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:30px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}
+.azcx-auth-card{width:100%;max-width:410px;margin:auto 0;flex-shrink:0;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:30px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}
 .azcx-auth-logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:800;font-size:21px;letter-spacing:-0.02em;color:#ffffff;}
 .azcx-auth-logo img{width:auto;height:38px;max-width:116px;padding:3px 7px;border-radius:10px;object-fit:contain;background:#fff;}
 .azcx-auth-badge{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(22,112,232,0.18);border:1px solid rgba(96,165,250,0.35);color:#93c5fd;font-size:12px;font-weight:700;}
@@ -2392,6 +2392,24 @@
 .azcx-auth-join:hover{background:rgba(244,63,94,0.2);}
 .azcx-auth-foot{margin-top:12px;font-size:11.5px;color:#7e93b0;line-height:1.45;}
 .azcx-auth-foot a{color:#93c5fd;text-decoration:none;}
+@media (max-width:440px), (max-height:700px){
+#azcxAuthGate{padding:max(12px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom));}
+.azcx-auth-card{padding:16px 15px 14px;border-radius:16px;}
+.azcx-auth-logo{margin-bottom:8px;font-size:18px;gap:8px;}
+.azcx-auth-logo img{height:29px;max-width:94px;}
+.azcx-auth-badge{margin-bottom:7px;padding:3px 9px;font-size:11.5px;}
+.azcx-auth-card h2{margin-bottom:5px;font-size:17px;}
+.azcx-auth-desc{margin-bottom:11px;font-size:12.5px;line-height:1.45;}
+.azcx-auth-field{margin-bottom:8px;}
+.azcx-auth-field label{margin-bottom:4px;font-size:12px;}
+.azcx-auth-field input{padding:9px 11px;font-size:14px;}
+.azcx-auth-btn{margin-top:4px;padding:11px;font-size:14.5px;}
+.azcx-auth-err{min-height:15px;margin:6px 0 2px;font-size:12px;}
+.azcx-auth-divider{margin:9px 0 7px;}
+.azcx-auth-join{padding:8px 10px;font-size:12.5px;}
+#azcxAuthInstallBtn{margin-top:8px;padding:8px 10px;font-size:12.5px;}
+.azcx-auth-foot{margin-top:7px;font-size:10.5px;line-height:1.4;}
+}
 #azcxLogoutPill{position:fixed;right:12px;bottom:12px;z-index:9000;display:none;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.28);color:#e2e8f0;font-size:11.5px;font-weight:600;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
 #azcxLogoutPill.show{display:inline-flex;}
 </style>
