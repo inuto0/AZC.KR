@@ -2088,6 +2088,17 @@
       .search-box .input { padding-left: 31px; padding-right: 6px; font-size: 12px; }
       .sort-select { min-width: 74px; padding-left: 9px; padding-right: 6px; font-size: 12px; }
     }
+    /* Refresh policy summary card: readable in both light and dark mode */
+    .rp-summary { padding: 12px 14px; border-radius: 12px; background: #F3F4F6; color: #111827; display: grid; gap: 6px; font-size: 13px; }
+    .rp-summary .rp-k { color: #4B5563; }
+    .rp-summary strong { color: #111827; }
+    @media (prefers-color-scheme: dark) {
+      .rp-summary { background: #1F2937; color: #F9FAFB; border: 1px solid #334155; }
+      .rp-summary .rp-k { color: #9CA3AF; }
+      .rp-summary strong { color: #F9FAFB; }
+    }
+    .rp-tier-notice { padding: 9px 11px; border-radius: 10px; font-size: 12px; line-height: 1.45; background: var(--blue-bg); color: var(--blue); }
+    .chip.rp-locked { opacity: 0.42; }
     /* Hide floating account / install pills while a sheet or modal is open */
     body:has(.backdrop.open) #azcxLogoutPill,
     body:has(.backdrop.open) #azcxInstallPill,
@@ -2373,24 +2384,26 @@
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid #E5E7EB;">
         <div>
           <h2 id="rpTitle" style="margin:0;font-size:18px;">데이터 Refresh 정책</h2>
-          <div class="card-cap" id="rpPlanBadge">AZC X Free · 무료 (월 1회)</div>
+          <div class="card-cap" id="rpPlanBadge">AZC X Beta | 웰컴 1회 + 주 1회(7일마다)</div>
         </div>
         <button class="icon-btn" id="btnRpClose" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="bubble-scroll" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px;display:flex;flex-direction:column;gap:12px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button class="chip" id="btnRpPlanFree" type="button" style="min-height:44px;justify-content:center;font-weight:700;">Free (가입1+월1)</button>
-          <button class="chip" id="btnRpPlanPro" type="button" style="min-height:44px;justify-content:center;font-weight:700;">Pro (매일 1회)</button>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+          <button class="chip" id="btnRpPlanFree" type="button" style="min-height:44px;justify-content:center;font-weight:700;padding:0 6px;font-size:12.5px;line-height:1.2;white-space:normal;text-align:center;">Free (가입1+월1)</button>
+          <button class="chip" id="btnRpPlanBeta" type="button" style="min-height:44px;justify-content:center;font-weight:700;padding:0 6px;font-size:12.5px;line-height:1.2;white-space:normal;text-align:center;">Beta (주 1회)</button>
+          <button class="chip" id="btnRpPlanPro" type="button" style="min-height:44px;justify-content:center;font-weight:700;padding:0 6px;font-size:12.5px;line-height:1.2;white-space:normal;text-align:center;">Pro (매일 1회)</button>
         </div>
-        <div style="padding:12px 14px;border-radius:12px;background:var(--surface-2, #F3F4F6);display:grid;gap:6px;font-size:13px;">
-          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">상태</span><strong id="rpStatusText">Refresh 가능</strong></div>
-          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">마지막 Refresh</span><strong id="rpLastText">기록 없음</strong></div>
-          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">다음 Refresh 가능일</span><strong id="rpNextText">지금 가능</strong></div>
-          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">남은 대기시간</span><strong id="rpWaitText">0일</strong></div>
+        <div class="rp-summary">
+          <div style="display:flex;justify-content:space-between;gap:10px;"><span class="rp-k" id="rpKStatus">상태</span><strong id="rpStatusText">Refresh 가능</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:10px;"><span class="rp-k" id="rpKLast">마지막 Refresh</span><strong id="rpLastText">기록 없음</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:10px;"><span class="rp-k" id="rpKNext">다음 Refresh 가능일</span><strong id="rpNextText">지금 가능</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:10px;"><span class="rp-k" id="rpKWait">남은 대기시간</span><strong id="rpWaitText">0일</strong></div>
         </div>
+        <div id="rpTierNotice" class="rp-tier-notice" hidden></div>
         <div class="card-cap" id="rpMessage" style="line-height:1.5;font-size:13px;"></div>
-        <div class="card-cap" style="padding:8px 10px;border-radius:8px;background:#FFFBEB;color:#92400E;font-size:12px;line-height:1.45;">
-          현재는 화면 정책 미리보기입니다. 실제 서버 측 권한 제한(우회 방지)은 백엔드(Supabase Auth / Edge Functions) 연동 후 적용됩니다.
+        <div class="card-cap" id="rpPolicyNote" style="padding:8px 10px;border-radius:8px;background:#FFFBEB;color:#92400E;font-size:12px;line-height:1.45;">
+          회원 등급(Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 서버(refresh_status · refresh_consume) 응답이 오면 서버 기준을 우선 적용합니다.
         </div>
       </div>
       <div style="flex-shrink:0;padding:10px 16px 14px;border-top:1px solid #E5E7EB;display:grid;gap:8px;">
@@ -2399,6 +2412,7 @@
           <div style="font-weight:800;margin-bottom:4px;">www.azc.kr에서 27년 3월 발매 예정</div>
           <a href="https://www.azc.kr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:7px 14px;border-radius:999px;background:#1D4ED8;color:#FFFFFF;font-size:12.5px;font-weight:700;text-decoration:none;">www.azc.kr 바로가기 ↗</a>
         </div>
+        <button class="btn-ghost" id="btnRpPreview" type="button" hidden style="justify-content:center;min-height:38px;font-size:12px;">관리자 미리보기: 꺼짐</button>
         <button class="btn-ghost" id="btnRpClearRecord" type="button" style="justify-content:center;min-height:40px;font-size:12.5px;">테스트 기록 초기화</button>
       </div>
     </div>
@@ -5407,9 +5421,10 @@
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
             <div class="guide-kv">
               <div class="guide-kv-row"><span class="guide-kv-k">Free (무료)</span><span class="guide-kv-v">가입 웰컴 1회 + 매월 1회 (다음 달 1일 초기화)</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Beta (무료 회원)</span><span class="guide-kv-v">가입 웰컴 1회 + 주 1회 (7일마다 초기화)</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">Pro (유료)</span><span class="guide-kv-v">매일 1회 (다음 날 초기화)</span></div>
             </div>
-            <div style="margin-top:8px;font-size:12px;color:var(--muted);">현재는 화면 정책 미리보기이며, 실제 서버 권한 제한은 Supabase Auth / Edge Functions 연동 후 적용됩니다.</div>
+            <div style="margin-top:8px;font-size:12px;color:var(--muted);">회원 등급(Free · Beta · Pro)에 따라 Refresh 정책이 자동 고정되며, 서버(refresh_status · refresh_consume) 응답이 오면 서버 기준을 우선 적용합니다.</div>
             <div class="guide-tip" style="margin-top:8px;"><strong>모바일 새로고침 팁</strong> Chrome·삼성 인터넷은 화면을 아래로 당겨 새로고침, 카카오톡 인앱 브라우저는 오른쪽 위 <code>↻</code>, 홈 화면에 설치한 앱은 최근 앱에서 밀어 닫고 아이콘으로 다시 열면 최신 화면을 불러옵니다.</div>
           </div>
           <div class="guide-card">
@@ -5576,6 +5591,14 @@
             </div>
           </div>
           <div class="guide-card">
+            <div class="guide-card-title">1-1. Refresh Policy (↻ button)</div>
+            <div class="guide-kv">
+              <div class="guide-kv-row"><span class="guide-kv-k">Free</span><span class="guide-kv-v">Welcome 1 + Monthly 1 (resets on the 1st)</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Beta</span><span class="guide-kv-v">Welcome 1 + Weekly 1 (every 7 days)</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Pro</span><span class="guide-kv-v">Daily 1 (resets next day)</span></div>
+            </div>
+          </div>
+          <div class="guide-card">
             <div class="guide-card-title">2. Sign-up · Home-screen Install · Mobile Refresh</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>무료 회원 가입 (Beta 신청)</strong> (Free sign-up): sign in with your email and personal code (<code>AZC-XXXX</code>). Not a member yet? Tap the same <strong>무료 회원 가입 (Beta 신청)</strong> link below the login form — that step issues your email and <code>AZC-XXXX</code> code.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>📲 홈 화면 앱 설치</strong> (Home-screen install): tap <strong>📲 앱 설치</strong> (also on the login screen) to see the steps. Android Chrome: ⋮ → <code>홈 화면에 추가</code> or <code>앱 설치</code>; iPhone Safari: <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>. Once installed, the install button disappears and the app opens full screen.</div></div>
@@ -5711,6 +5734,14 @@
             </div>
           </div>
           <div class="guide-card">
+            <div class="guide-card-title">1-1. Refresh 方針（↻ ボタン）</div>
+            <div class="guide-kv">
+              <div class="guide-kv-row"><span class="guide-kv-k">Free</span><span class="guide-kv-v">登録ウェルカム1回 + 毎月1回（翌月1日リセット）</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Beta</span><span class="guide-kv-v">登録ウェルカム1回 + 週1回（7日ごと）</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Pro</span><span class="guide-kv-v">毎日1回（翌日リセット）</span></div>
+            </div>
+          </div>
+          <div class="guide-card">
             <div class="guide-card-title">2. 会員登録・ホーム画面インストール・モバイル更新</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>무료 회원 가입 (Beta 신청)</strong>：ログイン画面でメールアドレスと個人コード（<code>AZC-XXXX</code>）を入力して開始します。未登録の方はログイン画面下の <strong>무료 회원 가입 (Beta 신청)</strong> から申し込み — 同じ手順でメールアドレスと <code>AZC-XXXX</code> コードが発行されます。</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>📲 ホーム画面にアプリをインストール</strong>：<strong>📲 앱 설치</strong> ボタン（ログイン画面にもあり）を押すと手順が表示されます。Android Chrome は右上 <code>⋮</code> → <code>홈 화면에 추가</code> または <code>앱 설치</code>、iPhone Safari は下の <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>。インストール後はボタンが消え、アプリのように全画面で開きます。</div></div>
@@ -5815,19 +5846,57 @@
     const RP_PLAN_KEY = "dash_refresh_plan";
     const RP_LAST_KEY = "dash_last_refresh_at";
     const RP_WELCOME_KEY = "dash_welcome_used";
+    const RP_PREVIEW_KEY = "dash_refresh_preview";
+    const RP_SESSION_KEY = "azcx_member_session_v1";
+    const RP_API_URL = "https://script.google.com/macros/s/AKfycbyCmxXGVtlFRzcWdGWhv8YFZqtefNt_nz9AVogaXmLGvfVC2LLVMmpuIUrBg5PBsaJJXg/exec";
+    const RP_TIER_ORDER = { free: 0, beta: 1, pro: 2 };
+    const RP_TIER_LABELS = { free: "Free", beta: "Beta", pro: "Pro" };
+    let rpServerStatus = null;
+    let rpServerCheckedFor = "";
 
     function fmtDotDate(d) {
       return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
     }
 
+    function rpNormalizeTier(raw) {
+      const v = String(raw || "").trim().toLowerCase();
+      if (v === "pro" || v === "premium" || v === "paid") return "pro";
+      if (v === "beta" || v === "trial") return "beta";
+      if (v === "free" || v === "basic") return "free";
+      return "";
+    }
+    function getRpSession() {
+      try {
+        const raw = localStorage.getItem(RP_SESSION_KEY);
+        if (!raw) return null;
+        const s = JSON.parse(raw);
+        return (s && s.email && s.myCode) ? s : null;
+      } catch (e) { return null; }
+    }
+    function getMemberTier() {
+      const svTier = rpServerStatus ? rpNormalizeTier(rpServerStatus.tier) : "";
+      if (svTier) return svTier;
+      const sess = getRpSession();
+      if (!sess) return "";
+      const t = rpNormalizeTier(sess.tier);
+      if (t) return t;
+      return sess.isPro ? "pro" : "beta";
+    }
+    function isRpPreviewOn() {
+      return localStorage.getItem(RP_PREVIEW_KEY) === "1";
+    }
     function getRpPlan() {
-      return localStorage.getItem(RP_PLAN_KEY) === "pro" ? "pro" : "free";
+      const memberTier = getMemberTier();
+      const preview = rpNormalizeTier(localStorage.getItem(RP_PLAN_KEY));
+      if (!memberTier) return preview || "beta";
+      if (isRpPreviewOn()) return preview || memberTier;
+      return memberTier;
     }
 
     function evalRefreshPolicy(plan, lastIso, welcomeUsed, nowDate) {
       const now = nowDate || new Date();
       const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      if (plan === "free" && !welcomeUsed) {
+      if (plan !== "pro" && !welcomeUsed) {
         return {
           allowed: true,
           reason: "welcome",
@@ -5848,6 +5917,9 @@
       if (plan === "free") {
         // Free: resets on 1st of next calendar month
         nextDate = new Date(last.getFullYear(), last.getMonth() + 1, 1);
+      } else if (plan === "beta") {
+        // Beta: weekly once (every 7 days from the last refresh)
+        nextDate = new Date(lastDay.getFullYear(), lastDay.getMonth(), lastDay.getDate() + 7);
       } else {
         // Pro: daily once (resets next calendar day)
         nextDate = new Date(lastDay.getFullYear(), lastDay.getMonth(), lastDay.getDate() + 1);
@@ -5863,43 +5935,235 @@
       };
     }
 
+    function parseRpServerStatus(res) {
+      if (!res || res.ok === false || res.valid === false) return null;
+      const tier = rpNormalizeTier(res.tier || res.plan || res.memberTier);
+      const hasSignal = !!(tier || res.allowed !== undefined || res.nextAvailable || res.nextRefreshAt || res.nextDate || res.waitDays !== undefined || res.waitingDays !== undefined || res.lastRefresh || res.lastRefreshAt);
+      if (!hasSignal) return null;
+      let nextDate = null;
+      const nextRaw = res.nextAvailable || res.nextRefreshAt || res.nextDate || res.next_date || res.next;
+      if (nextRaw) {
+        const d = new Date(nextRaw);
+        if (!Number.isNaN(d.getTime())) nextDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      }
+      let waitDays = null;
+      if (res.waitDays !== undefined && res.waitDays !== null) waitDays = Math.max(0, Number(res.waitDays) || 0);
+      else if (res.waitingDays !== undefined && res.waitingDays !== null) waitDays = Math.max(0, Number(res.waitingDays) || 0);
+      else if (nextDate) {
+        const now = new Date();
+        const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        waitDays = nextDate.getTime() > t0.getTime() ? Math.ceil((nextDate.getTime() - t0.getTime()) / 86400000) : 0;
+      }
+      let allowed = null;
+      if (res.allowed !== undefined && res.allowed !== null) allowed = !!res.allowed;
+      else if (res.consumed !== undefined) allowed = !res.consumed;
+      else if (waitDays !== null) allowed = waitDays === 0;
+      let lastStr = "";
+      const lastRaw = res.lastRefresh || res.lastRefreshAt || res.last_refresh_at || res.last;
+      if (lastRaw) {
+        const ld = new Date(lastRaw);
+        lastStr = Number.isNaN(ld.getTime()) ? String(lastRaw) : fmtDotDate(ld);
+      }
+      return { tier: tier || "", allowed: allowed, nextDate: nextDate, waitDays: waitDays, lastStr: lastStr, source: "server" };
+    }
+    function fetchRpServerStatus(force) {
+      const sess = getRpSession();
+      if (!sess) return Promise.resolve(null);
+      const key = sess.email + "|" + sess.myCode;
+      if (!force && rpServerCheckedFor === key && rpServerStatus) return Promise.resolve(rpServerStatus);
+      rpServerCheckedFor = key;
+      const url = RP_API_URL + "?action=refresh_status&email=" + encodeURIComponent(sess.email) + "&code=" + encodeURIComponent(sess.myCode) + "&_=" + Date.now();
+      return fetch(url, { method: "GET", redirect: "follow" }).then(r => r.json()).then(res => {
+        const parsed = parseRpServerStatus(res);
+        rpServerStatus = parsed;
+        if (parsed && parsed.tier) {
+          try { sess.tier = parsed.tier; localStorage.setItem(RP_SESSION_KEY, JSON.stringify(sess)); } catch (e) {}
+        }
+        return parsed;
+      }).catch(() => { rpServerStatus = null; return null; });
+    }
+    const RP_I18N = {
+      ko: {
+        title: "데이터 Refresh 정책",
+        badge: { free: "AZC X Free | 무료 · 가입 1회 + 매월 1회", beta: "AZC X Beta | 웰컴 1회 + 주 1회(7일마다)", pro: "AZC X Pro | Premium · 매일 1회" },
+        btn: { free: "Free (가입1+월1)", beta: "Beta (주 1회)", pro: "Pro (매일 1회)" },
+        kStatus: "상태", kLast: "마지막 Refresh", kNext: "다음 Refresh 가능일", kWait: "남은 대기시간",
+        stOk: "Refresh 가능", stWelcome: "웰컴 Refresh 가능 (1회)", stWait: "대기 중",
+        now: "지금 가능", none: "기록 없음", dayUnit: "일",
+        msgFreeWelcome: "첫 방문·가입 웰컴 Refresh 1회를 바로 쓰실 수 있어요! 사용 후에도 이번 달 무료 1회가 별도로 제공됩니다.",
+        msgFreeOk: "이번 달 무료 Refresh 1회를 원하는 날짜에 사용하실 수 있습니다. 주 1회는 Beta, 매일은 AZC X Pro를 이용해 보세요.",
+        msgFreeWait: "이번 달 무료 Refresh를 사용하셨습니다. 다음 가능일은 {next}(다음 달 1일 초기화)입니다.",
+        msgBetaWelcome: "가입 웰컴 Refresh 1회를 바로 쓰실 수 있어요! 사용 후에는 7일마다 주 1회 Beta Refresh가 제공됩니다.",
+        msgBetaOk: "AZC X Beta 주간 Refresh를 지금 사용하실 수 있습니다. 7일마다 1회 최신 정보로 갱신됩니다.",
+        msgBetaWait: "이번 주 Beta Refresh를 사용하셨습니다. 다음 가능일은 {next}(7일 후)입니다.",
+        msgProOk: "AZC X Pro 일일 Refresh를 지금 사용하실 수 있습니다. 매일 1회 최신 정보로 갱신됩니다.",
+        msgProWait: "오늘({last}) Pro Refresh를 이미 사용하셨습니다. 내일({next}) 다시 가능합니다.",
+        tierLocked: "현재 회원 등급: {tier} · 등급에 맞는 정책으로 자동 고정됩니다.",
+        previewNotice: "관리자 미리보기 ON · 실제 회원 등급은 {tier}이며 임시 등급으로 확인 중입니다.",
+        previewBtn: "관리자 미리보기: ", on: "켜짐", off: "꺼짐",
+        lockedHigher: "{cur} 등급에서는 {target} Refresh를 사용할 수 없습니다.",
+        lockedOther: "현재 회원 등급({cur})으로 고정되어 있습니다. 미리보기는 관리자 미리보기를 켜서 확인하세요.",
+        runRefresh: "Refresh 실행", waitInfo: "다음 가능일 안내",
+        consumeOk: "Refresh를 실행했어요. 최신 정보로 갱신합니다.",
+        consumeWait: "아직 Refresh할 수 없어요. 다음 가능일을 확인해 주세요.",
+        serverNote: " · 서버 기준",
+        cleared: "테스트용 Refresh·웰컴 기록을 초기화했어요",
+        policyNote: "회원 등급(Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 서버(refresh_status · refresh_consume) 응답이 오면 서버 기준을 우선 적용합니다."
+      },
+      en: {
+        title: "Refresh Policy",
+        badge: { free: "AZC X Free | Free · Join 1 + Monthly 1", beta: "AZC X Beta | Welcome 1 + Weekly 1 (every 7 days)", pro: "AZC X Pro | Premium · Daily 1" },
+        btn: { free: "Free (Join1+Mo1)", beta: "Beta (Weekly)", pro: "Pro (Daily 1)" },
+        kStatus: "Status", kLast: "Last Refresh", kNext: "Next available", kWait: "Waiting time",
+        stOk: "Refresh available", stWelcome: "Welcome Refresh available (1x)", stWait: "Waiting",
+        now: "Available now", none: "No record", dayUnit: "d",
+        msgFreeWelcome: "Your one-time welcome Refresh is ready! After that, one free Refresh per month is included.",
+        msgFreeOk: "You can use your 1 free Refresh this month on any day. Try Beta (weekly) or AZC X Pro for more frequent updates.",
+        msgFreeWait: "You used this month's free Refresh. Next available: {next} (resets on the 1st).",
+        msgBetaWelcome: "Your one-time welcome Refresh is ready! After that, Beta Refresh is available once every 7 days.",
+        msgBetaOk: "Your AZC X Beta weekly Refresh is available now. It refreshes once every 7 days.",
+        msgBetaWait: "You used this week's Beta Refresh. Next available: {next} (7 days later).",
+        msgProOk: "Your AZC X Pro daily Refresh is available now. It refreshes once a day.",
+        msgProWait: "You already used today's ({last}) Pro Refresh. Available again tomorrow ({next}).",
+        tierLocked: "Member tier: {tier} · Policy is locked to your tier.",
+        previewNotice: "Admin preview ON · Your real tier is {tier}; you are previewing a temporary tier.",
+        previewBtn: "Admin preview: ", on: "ON", off: "OFF",
+        lockedHigher: "{cur} tier cannot use {target} Refresh.",
+        lockedOther: "Locked to your current tier ({cur}). Turn on Admin preview to try other tiers.",
+        runRefresh: "Run Refresh", waitInfo: "Next available info",
+        consumeOk: "Refresh started. Updating with the latest data.",
+        consumeWait: "Refresh is not available yet. Check the next available date.",
+        serverNote: " · server-based",
+        cleared: "Test Refresh/welcome records cleared",
+        policyNote: "Refresh policy is locked to your member tier (Free · Beta · Pro). When the server (refresh_status · refresh_consume) responds, the server rule takes priority."
+      },
+      ja: {
+        title: "データ Refresh 方針",
+        badge: { free: "AZC X Free | 無料・登録1回+毎月1回", beta: "AZC X Beta | ウェルカム1回+週1回(7日ごと)", pro: "AZC X Pro | Premium・毎日1回" },
+        btn: { free: "Free (登録1+月1)", beta: "Beta (週1回)", pro: "Pro (毎日1回)" },
+        kStatus: "状態", kLast: "前回 Refresh", kNext: "次回可能日", kWait: "残り待ち時間",
+        stOk: "Refresh 可能", stWelcome: "ウェルカム Refresh 可能（1回）", stWait: "待機中",
+        now: "今すぐ可能", none: "記録なし", dayUnit: "日",
+        msgFreeWelcome: "登録ウェルカム Refresh 1回をすぐに使えます！使用後も今月の無料1回が別に提供されます。",
+        msgFreeOk: "今月の無料 Refresh 1回を好きな日に使えます。週1回は Beta、毎日は AZC X Pro をご利用ください。",
+        msgFreeWait: "今月の無料 Refresh を使用しました。次回可能日は {next}（翌月1日リセット）です。",
+        msgBetaWelcome: "登録ウェルカム Refresh 1回をすぐに使えます！使用後は7日ごとに週1回の Beta Refresh が提供されます。",
+        msgBetaOk: "AZC X Beta の週間 Refresh が今すぐ使えます。7日ごとに1回最新情報へ更新されます。",
+        msgBetaWait: "今週の Beta Refresh を使用しました。次回可能日は {next}（7日後）です。",
+        msgProOk: "AZC X Pro の毎日 Refresh が今すぐ使えます。毎日1回最新情報へ更新されます。",
+        msgProWait: "本日（{last}）の Pro Refresh は使用済みです。明日（{next}）に再び可能です。",
+        tierLocked: "会員ランク: {tier} · ランクに合わせた方針に自動固定されます。",
+        previewNotice: "管理者プレビュー ON · 実際の会員ランクは {tier} で、一時ランクを確認中です。",
+        previewBtn: "管理者プレビュー: ", on: "オン", off: "オフ",
+        lockedHigher: "{cur} ランクでは {target} Refresh を利用できません。",
+        lockedOther: "現在の会員ランク（{cur}）に固定されています。プレビューは管理者プレビューをオンにしてください。",
+        runRefresh: "Refresh 実行", waitInfo: "次回可能日のご案内",
+        consumeOk: "Refresh を実行しました。最新情報に更新します。",
+        consumeWait: "まだ Refresh できません。次回可能日をご確認ください。",
+        serverNote: " · サーバー基準",
+        cleared: "テスト用 Refresh・ウェルカム記録を初期化しました",
+        policyNote: "会員ランク（Free · Beta · Pro）に合わせて Refresh 方針が固定されます。サーバー（refresh_status · refresh_consume）の応答がある場合はサーバー基準を優先します。"
+      }
+    };
+    function rpLang() {
+      return (typeof getLang === "function") ? (getLang() || "ko") : "ko";
+    }
     function renderRefreshPolicy() {
+      const T = RP_I18N[rpLang()] || RP_I18N.ko;
       const plan = getRpPlan();
+      const memberTier = getMemberTier();
+      const previewOn = isRpPreviewOn();
       const lastIso = localStorage.getItem(RP_LAST_KEY) || "";
       const welcomeUsed = localStorage.getItem(RP_WELCOME_KEY) === "1";
-      const st = evalRefreshPolicy(plan, lastIso, welcomeUsed, new Date());
+      const local = evalRefreshPolicy(plan, lastIso, welcomeUsed, new Date());
+      const sv = (rpServerStatus && (!rpServerStatus.tier || rpNormalizeTier(rpServerStatus.tier) === plan)) ? rpServerStatus : null;
+      const svAllowed = !!(sv && sv.allowed !== null && sv.allowed !== undefined);
+      const st = sv ? {
+        allowed: svAllowed ? sv.allowed : local.allowed,
+        reason: svAllowed ? (sv.allowed ? (local.reason === "welcome" ? "welcome" : "regular") : "wait") : local.reason,
+        lastStr: sv.lastStr || local.lastStr,
+        nextDate: sv.nextDate || local.nextDate,
+        waitDays: (sv.waitDays !== null && sv.waitDays !== undefined) ? sv.waitDays : local.waitDays,
+        source: "server"
+      } : local;
 
-      document.getElementById("btnRpPlanFree").classList.toggle("active", plan === "free");
-      document.getElementById("btnRpPlanPro").classList.toggle("active", plan === "pro");
-      document.getElementById("rpPlanBadge").textContent = plan === "free"
-        ? "AZC X Free | 무료 · 가입 1회 + 매월 1회"
-        : "AZC X Pro | Premium · 매일 1회";
+      const titleEl = document.getElementById("rpTitle");
+      if (titleEl) titleEl.textContent = T.title;
+      const badgeEl = document.getElementById("rpPlanBadge");
+      if (badgeEl) badgeEl.textContent = T.badge[plan] || "";
+
+      const tierBtns = { free: document.getElementById("btnRpPlanFree"), beta: document.getElementById("btnRpPlanBeta"), pro: document.getElementById("btnRpPlanPro") };
+      ["free", "beta", "pro"].forEach(t => {
+        const b = tierBtns[t];
+        if (!b) return;
+        b.textContent = T.btn[t];
+        b.classList.toggle("active", plan === t);
+        const locked = !!(memberTier && !previewOn && t !== memberTier);
+        b.classList.toggle("rp-locked", locked);
+        if (locked) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+      });
+
+      const kMap = { rpKStatus: T.kStatus, rpKLast: T.kLast, rpKNext: T.kNext, rpKWait: T.kWait };
+      Object.keys(kMap).forEach(id => { const el = document.getElementById(id); if (el) el.textContent = kMap[id]; });
 
       const statusEl = document.getElementById("rpStatusText");
-      statusEl.textContent = st.allowed
-        ? (st.reason === "welcome" ? "웰컴 Refresh 가능 (1회)" : "Refresh 가능")
-        : "대기 중 (미리보기)";
-      statusEl.style.color = st.allowed ? "#15803D" : "#B45309";
-      document.getElementById("rpLastText").textContent = st.lastStr;
-      document.getElementById("rpNextText").textContent = st.allowed ? "지금 가능" : fmtDotDate(st.nextDate);
-      document.getElementById("rpWaitText").textContent = st.waitDays > 0 ? `${st.waitDays}일` : "0일";
+      if (statusEl) {
+        statusEl.textContent = st.allowed ? (st.reason === "welcome" ? T.stWelcome : T.stOk) : T.stWait;
+        const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        statusEl.style.color = st.allowed ? (dark ? "#4ADE80" : "#15803D") : (dark ? "#FBBF24" : "#B45309");
+      }
+      document.getElementById("rpLastText").textContent = st.lastStr || T.none;
+      document.getElementById("rpNextText").textContent = st.allowed ? T.now : fmtDotDate(st.nextDate);
+      document.getElementById("rpWaitText").textContent = `${st.waitDays > 0 ? st.waitDays : 0}${T.dayUnit}`;
 
-      document.getElementById("rpMessage").textContent = plan === "free"
-        ? (st.reason === "welcome"
-            ? "첫 방문·가입 웰컴 Refresh 1회를 바로 쓰실 수 있어요! 사용 후에도 이번 달 무료 1회가 별도로 제공됩니다."
-            : st.allowed
-              ? "이번 달 무료 Refresh 1회를 원하는 날짜에 사용하실 수 있습니다. 매일 갱신하려면 AZC X Pro를 이용해 보세요."
-              : `이번 달 무료 Refresh를 사용하셨습니다. 다음 가능일은 ${fmtDotDate(st.nextDate)}(다음 달 1일 초기화)입니다.`)
-        : (st.allowed
-            ? "AZC X Pro 일일 Refresh를 지금 사용하실 수 있습니다. 매일 1회 최신 정보로 갱신됩니다."
-            : `오늘(${st.lastStr}) Pro Refresh를 이미 사용하셨습니다. 내일(${fmtDotDate(st.nextDate)}) 다시 가능합니다.`);
+      let msg;
+      if (plan === "free") msg = st.reason === "welcome" ? T.msgFreeWelcome : (st.allowed ? T.msgFreeOk : T.msgFreeWait.replace("{next}", fmtDotDate(st.nextDate)));
+      else if (plan === "beta") msg = st.reason === "welcome" ? T.msgBetaWelcome : (st.allowed ? T.msgBetaOk : T.msgBetaWait.replace("{next}", fmtDotDate(st.nextDate)));
+      else msg = st.allowed ? T.msgProOk : T.msgProWait.replace("{last}", st.lastStr || T.none).replace("{next}", fmtDotDate(st.nextDate));
+      if (st.source === "server") msg += T.serverNote;
+      document.getElementById("rpMessage").textContent = msg;
+
+      const notice = document.getElementById("rpTierNotice");
+      if (notice) {
+        let nTxt = "";
+        if (memberTier && !previewOn) nTxt = T.tierLocked.replace("{tier}", "AZC X " + (RP_TIER_LABELS[memberTier] || memberTier));
+        else if (memberTier && previewOn) nTxt = T.previewNotice.replace("{tier}", "AZC X " + (RP_TIER_LABELS[memberTier] || memberTier));
+        notice.hidden = !nTxt;
+        notice.textContent = nTxt;
+      }
+
+      const pvBtn = document.getElementById("btnRpPreview");
+      if (pvBtn) {
+        pvBtn.hidden = !memberTier;
+        pvBtn.textContent = T.previewBtn + (previewOn ? T.on : T.off);
+      }
+      const reqBtn = document.getElementById("btnRpRequest");
+      if (reqBtn) reqBtn.textContent = st.allowed ? T.runRefresh : T.waitInfo;
+      const noteEl = document.getElementById("rpPolicyNote");
+      if (noteEl) noteEl.textContent = T.policyNote;
     }
-
+    function showRpTierBlocked(targetTier) {
+      const T = RP_I18N[rpLang()] || RP_I18N.ko;
+      const memberTier = getMemberTier();
+      const notice = document.getElementById("rpTierNotice");
+      if (!notice) return;
+      const curLbl = "AZC X " + (RP_TIER_LABELS[memberTier] || memberTier);
+      const tgtLbl = "AZC X " + (RP_TIER_LABELS[targetTier] || targetTier);
+      notice.hidden = false;
+      notice.textContent = (memberTier && RP_TIER_ORDER[targetTier] > RP_TIER_ORDER[memberTier])
+        ? T.lockedHigher.replace("{cur}", curLbl).replace("{target}", tgtLbl)
+        : T.lockedOther.replace("{cur}", curLbl);
+      if (typeof showToast === "function") showToast(notice.textContent);
+    }
     document.getElementById("btnHeroRefresh").addEventListener("click", () => {
       fetchLiveCatalog({ manual: true });
       document.getElementById("rpProNotice").hidden = true;
       renderRefreshPolicy();
       document.getElementById("refreshPolicyBackdrop").classList.add("open");
+      fetchRpServerStatus(true).then(() => {
+        const bd = document.getElementById("refreshPolicyBackdrop");
+        if (bd && bd.classList.contains("open")) renderRefreshPolicy();
+      });
     });
     document.getElementById("btnRpClose").addEventListener("click", () => {
       document.getElementById("refreshPolicyBackdrop").classList.remove("open");
@@ -5907,26 +6171,72 @@
     document.getElementById("refreshPolicyBackdrop").addEventListener("click", (e) => {
       if (e.target.id === "refreshPolicyBackdrop") e.target.classList.remove("open");
     });
-    document.getElementById("btnRpPlanFree").addEventListener("click", () => {
-      localStorage.setItem(RP_PLAN_KEY, "free");
+    function selectRpTier(tier) {
+      const memberTier = getMemberTier();
+      const previewOn = isRpPreviewOn();
+      if (memberTier && !previewOn) {
+        if (tier !== memberTier) showRpTierBlocked(tier);
+        return;
+      }
+      localStorage.setItem(RP_PLAN_KEY, tier);
+      rpServerStatus = null;
       renderRefreshPolicy();
-    });
-    document.getElementById("btnRpPlanPro").addEventListener("click", () => {
-      localStorage.setItem(RP_PLAN_KEY, "pro");
+    }
+    document.getElementById("btnRpPlanFree").addEventListener("click", () => selectRpTier("free"));
+    document.getElementById("btnRpPlanBeta").addEventListener("click", () => selectRpTier("beta"));
+    document.getElementById("btnRpPlanPro").addEventListener("click", () => selectRpTier("pro"));
+    document.getElementById("btnRpPreview").addEventListener("click", () => {
+      localStorage.setItem(RP_PREVIEW_KEY, isRpPreviewOn() ? "0" : "1");
       renderRefreshPolicy();
     });
     document.getElementById("btnRpRequest").addEventListener("click", () => {
       const notice = document.getElementById("rpProNotice");
-      notice.hidden = false;
-      notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const T = RP_I18N[rpLang()] || RP_I18N.ko;
+      const sess = getRpSession();
+      const showNotice = () => {
+        notice.hidden = false;
+        if (notice.scrollIntoView) notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+      if (!sess) { showNotice(); return; }
+      fetch(RP_API_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "refresh_consume", email: sess.email, code: sess.myCode })
+      }).then(r => r.text()).then(txt => {
+        let json = null;
+        try { json = JSON.parse(txt); } catch (e) {}
+        if (!json) { showNotice(); return; }
+        if (json.ok === false && (json.error === "invalid action" || json.error === "Unsupported action")) { showNotice(); return; }
+        if (json.ok === false) { if (typeof showToast === "function") showToast(T.consumeWait); return; }
+        const consumed = json.consumed === true || json.allowed === true || json.success === true || json.used === true;
+        if (!consumed) {
+          const parsed = parseRpServerStatus(json);
+          if (parsed) rpServerStatus = parsed;
+          renderRefreshPolicy();
+          if (typeof showToast === "function") showToast(T.consumeWait);
+          return;
+        }
+        const parsed = parseRpServerStatus(json.status || json);
+        if (parsed) rpServerStatus = parsed;
+        else fetchRpServerStatus(true);
+        try {
+          localStorage.setItem(RP_LAST_KEY, new Date().toISOString());
+          localStorage.setItem(RP_WELCOME_KEY, "1");
+        } catch (e) {}
+        renderRefreshPolicy();
+        if (typeof showToast === "function") showToast(T.consumeOk);
+      }).catch(() => { showNotice(); });
     });
     document.getElementById("btnRpClearRecord").addEventListener("click", () => {
       localStorage.removeItem(RP_LAST_KEY);
       localStorage.removeItem(RP_WELCOME_KEY);
+      rpServerStatus = null;
+      rpServerCheckedFor = "";
       renderRefreshPolicy();
-      showToast("테스트용 Refresh·웰컴 기록을 초기화했어요");
+      const T = RP_I18N[rpLang()] || RP_I18N.ko;
+      if (typeof showToast === "function") showToast(T.cleared);
     });
-
     function highlightProfiles(text) {
       return escapeHtml(text || "").replace(/\b(PY|PS|PX|P3)\b/g, (m) => `<span class="pf-trigger" data-pf="${m}" role="button" tabindex="0" style="text-decoration:underline;text-underline-offset:2px;font-weight:800;cursor:pointer;color:#1D4ED8;">${m}</span>`);
     }
@@ -7847,6 +8157,7 @@
         existing.name = res.name || existing.name || "";
         existing.proUntil = res.proUntil || "";
         existing.isPro = !!res.isPro;
+        existing.tier = res.tier || existing.tier || "";
         saveSession(existing);
         hideGate(existing);
       } else if (res && res.ok && res.valid === false) {
@@ -7878,6 +8189,7 @@
           name: res.name || "",
           proUntil: res.proUntil || "",
           isPro: !!res.isPro,
+          tier: res.tier || "",
           verifiedAt: new Date().toISOString()
         };
         saveSession(sess);
