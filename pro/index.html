@@ -2127,6 +2127,7 @@
     .tk-price { font-size: 16px; font-weight: 800; color: var(--text); white-space: nowrap; flex-shrink: 0; }
     .tk-chev { color: var(--quiet); font-size: 20px; font-weight: 600; flex-shrink: 0; }
     .tk-notice { padding: 11px 12px; border-radius: 12px; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; font-size: 12.5px; line-height: 1.5; }
+    .tk-banner { padding: 11px 12px; border-radius: 12px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; font-size: 12.5px; line-height: 1.5; font-weight: 700; }
     .tk-card-info { background: var(--fill); border-radius: 14px; padding: 2px 14px; }
     .tk-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(128, 128, 128, 0.18); font-size: 13.5px; }
     .tk-row:last-child { border-bottom: 0; }
@@ -2146,6 +2147,7 @@
       .tk-head { border-bottom-color: #334155; }
       .tk-close { border-color: #4B5563; background: #2A2E37; color: #F9FAFB; }
       .tk-notice { background: rgba(245, 166, 35, 0.14); border-color: rgba(245, 166, 35, 0.4); color: #FCD34D; }
+      .tk-banner { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); color: #6EE7B7; }
     }
     /* Pickle Helper floating button + modal */
     #btnPickleHelper {
@@ -2601,7 +2603,7 @@
       </div>
       <div style="flex-shrink:0;padding:10px 16px 14px;border-top:1px solid #E5E7EB;display:grid;gap:8px;">
         <button class="btn-primary" id="btnRpRequest" type="button" style="justify-content:center;min-height:44px;display:inline-flex;align-items:center;">AZCx_Master 최신 정보로 Refresh 요청 (Pro 구매)</button>
-        <button class="btn-ghost" id="btnRpOpenTicketShop" type="button" style="justify-content:center;min-height:44px;font-size:13.5px;font-weight:700;">🎫 Refresh 티켓 구매하기</button>
+        <button class="btn-ghost" id="btnRpOpenTicketShop" type="button" style="justify-content:center;min-height:44px;font-size:13.5px;font-weight:700;">🎫 Refresh 티켓 예정가 · 수요 조사</button>
         <div id="rpProNotice" hidden style="padding:12px 14px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;font-size:13px;line-height:1.5;text-align:center;">
           <div style="font-weight:800;margin-bottom:4px;">www.azc.kr에서 27년 3월 발매 예정</div>
           <a href="https://www.azc.kr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:7px 14px;border-radius:999px;background:#1D4ED8;color:#FFFFFF;font-size:12.5px;font-weight:700;text-decoration:none;">www.azc.kr 바로가기 ↗</a>
@@ -2617,27 +2619,28 @@
     <div class="sheet tk-sheet">
       <div class="sheet-head tk-head">
         <div style="min-width:0;">
-          <h2 class="tk-title" id="tkTitle">Refresh 티켓 구매하기</h2>
-          <div class="card-cap" id="tkSub">Refresh 티켓 · 사전 구매 신청</div>
+          <h2 class="tk-title" id="tkTitle">Refresh 티켓 안내 (수요 조사)</h2>
+          <div class="card-cap" id="tkSub">선착순 Beta 100분 한정 무료 혜택 중 · 정식 오픈 예정가(수요 조사)</div>
         </div>
         <button class="tk-close" id="btnTkClose" type="button" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="tk-scroll">
         <div id="tkListView">
+          <div class="tk-banner" id="tkBetaBanner">🎁 현재 선착순 Beta 100분 무료 혜택(주 1회)을 이용 중이에요. 아래 금액은 정식 오픈 예정가 참고용입니다.</div>
           <div class="tk-list" id="tkPackList"></div>
-          <div class="tk-notice" id="tkNotice" style="margin-top:12px;">실제 카드 결제는 정식 PG 연동(2027년 오픈) 전까지 준비 중이며, 지금은 “구매 신청 접수”만 진행됩니다. 결제 금액은 청구되지 않습니다.</div>
+          <div class="tk-notice" id="tkNotice" style="margin-top:12px;">정식 PG 연동(2027년 오픈) 전까지 실제 결제는 전혀 없으며, 어떤 팩을 원하시는지 수요 파악만 진행합니다. (정식 오픈 시 가격은 변동될 수 있어요.)</div>
         </div>
         <div id="tkConfirmView" hidden>
           <button class="btn-ghost tk-back" id="btnTkBack" type="button">‹ 다른 팩 선택</button>
           <div class="tk-card-info" id="tkConfirmInfo" style="margin-top:10px;"></div>
-          <div class="tk-notice" id="tkConfirmNotice" style="margin-top:10px;">지금은 사전 신청만 기록되며 실제 결제와 티켓 지급은 이루어지지 않습니다.</div>
-          <button class="btn-primary" id="btnTkApply" type="button" style="margin-top:12px;">사전 구매 신청하기</button>
+          <div class="tk-notice" id="tkConfirmNotice" style="margin-top:10px;">지금은 수요 조사 신청(결제 없음)만 기록되며 실제 결제와 티켓 지급은 이루어지지 않습니다.</div>
+          <button class="btn-primary" id="btnTkApply" type="button" style="margin-top:12px;">수요 조사 신청하기 (결제 없음)</button>
         </div>
         <div id="tkDoneView" hidden>
-          <h3 class="tk-done-title" id="tkDoneTitle">사전 구매 신청이 접수되었습니다</h3>
-          <p class="tk-done-desc" id="tkDoneDesc">실제 결제와 티켓 지급은 아직 이루어지지 않았습니다. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.</p>
+          <h3 class="tk-done-title" id="tkDoneTitle">수요 조사 신청이 접수되었습니다</h3>
+          <p class="tk-done-desc" id="tkDoneDesc">지금은 결제가 전혀 없으며, 실제 결제와 티켓 지급은 아직 이루어지지 않았습니다. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.</p>
           <div class="tk-card-info" id="tkDoneInfo" style="margin-top:10px;"></div>
-          <a class="tk-mail-btn" id="tkMailBtn" href="mailto:contact@azc.kr" style="margin-top:12px;">✉️ contact@azc.kr로 신청 메일 보내기</a>
+          <a class="tk-mail-btn" id="tkMailBtn" href="mailto:contact@azc.kr" style="margin-top:12px;">✉️ contact@azc.kr로 수요 조사 신청 메일 보내기</a>
           <button class="tk-mail-btn tk-copy-btn" id="btnTkCopyMail" type="button" style="margin-top:8px;">📋 신청 내용 복사 (네이버메일 등)</button>
           <div class="tk-copy-hint" id="tkCopyHint">네이버·다음 등 웹메일을 쓰시면 「신청 내용 복사」 후 contact@azc.kr로 붙여 넣어 보내 주세요.</div>
           <details class="tk-copy-details" id="tkCopyDetails"><summary class="tk-copy-summary" id="tkCopySummary">메일 내용 보기 (길게 눌러 복사)</summary><pre class="tk-copy-text" id="tkCopyPreview"></pre></details>
@@ -5245,7 +5248,7 @@
                   { t: "계좌추천", d: "연금저축·IRP·ISA·일반계좌별로 점수 높은 순 추천 종목을 보여 줘요." },
                   { t: "자산 · 배당 · 추이 · 비중", d: "CSV 업로드 즉시 자동으로 집계되고, 2026 / 2027 배당 연도 드롭다운으로 바꿔 볼 수 있어요." },
                   { t: "위험요인 & 2027 플랜", d: "내 포트폴리오의 위험요인과 2027 목표를 함께 관리해요." },
-                  { t: "Refresh 3단 정책 & 티켓", d: "Free · Beta 주 1회 · Pro 매일 1회 + 추가 Refresh 티켓 사전 신청." },
+                  { t: "Refresh 3단 정책 & 티켓", d: "Free · Beta 주 1회 · Pro 매일 1회 + 추가 Refresh 티켓 수요 조사(결제 없음)." },
                   { t: "AZC 악보집 (azc.kr/sheet/)", d: "무료 PD 악보 100곡과 A4 마이크 피치 조율 측정기." }
                 ],
         uploadTitle: "파일(CSV) 업로드 사용법",
@@ -5298,7 +5301,7 @@
                   { t: "Account recommendations", d: "Top-scoring picks for Pension Savings · IRP · ISA · General accounts." },
                   { t: "Assets · Dividends · Trend · Weight", d: "Calculated automatically right after a CSV upload, with a 2026 / 2027 dividend year dropdown." },
                   { t: "Risk factors & 2027 Plan", d: "Manage your portfolio risks and 2027 goals in one place." },
-                  { t: "3-tier Refresh policy & tickets", d: "Free · Beta weekly · Pro daily + pre-order extra Refresh tickets." },
+                  { t: "3-tier Refresh policy & tickets", d: "Free · Beta weekly · Pro daily + extra Refresh ticket survey (no payment)." },
                   { t: "AZC Sheet music (azc.kr/sheet/)", d: "100 free public-domain scores and an A4 mic pitch tuner." }
                 ],
         uploadTitle: "How to upload a CSV file",
@@ -5351,7 +5354,7 @@
                   { t: "口座おすすめ", d: "年金貯蓄・IRP・ISA・一般口座ごとに、スコアの高い順のおすすめ銘柄を表示します。" },
                   { t: "資産 · 配当 · 推移 · 比重", d: "CSV アップロードですぐ自動集計。2026 / 2027 の配当年度ドロップダウンで切り替えられます。" },
                   { t: "リスク要因 & 2027 プラン", d: "ポートフォリオのリスク要因と 2027 年の目標を一緒に管理します。" },
-                  { t: "Refresh 3段階ポリシー & チケット", d: "Free · Beta 週1回 · Pro 毎日1回 + 追加 Refresh チケットの事前申込。" },
+                  { t: "Refresh 3段階ポリシー & チケット", d: "Free · Beta 週1回 · Pro 毎日1回 + 追加 Refresh チケットの需要調査（決済なし）。" },
                   { t: "AZC 楽譜集 (azc.kr/sheet/)", d: "無料パブリックドメイン楽譜 100 曲と A4 マイクのピッチ調律測定器。" }
                 ],
         uploadTitle: "ファイル(CSV)アップロードの使い方",
@@ -5496,7 +5499,7 @@
       el.appendChild(document.createTextNode(" " + label));
     }
 
-    // ---- Refresh Ticket Shop (pre-order request only · no payment) ----
+    // ---- Refresh Ticket Shop (survey request only · no payment) ----
     const TK_PREORDER_KEY = "dash_ticket_preorders_v1";
     const TK_PACKS = [
       { id: "p1", qty: 1, price: 1900, per: 1900, discount: 0, badge: "" },
@@ -5506,28 +5509,29 @@
     ];
     const TK_SHOP_I18N = {
       ko: {
-        openBtn: "🎫 Refresh 티켓 구매하기",
-        title: "Refresh 티켓 구매하기",
-        sub: "Refresh 티켓 · 사전 구매 신청",
+        openBtn: "🎫 Refresh 티켓 예정가 · 수요 조사",
+        title: "Refresh 티켓 안내 (수요 조사)",
+        sub: "선착순 Beta 100분 한정 무료 혜택 중 · 정식 오픈 예정가(수요 조사)",
+        betaBanner: "🎁 현재 선착순 Beta 100분 무료 혜택(주 1회)을 이용 중이에요. 아래 금액은 정식 오픈 예정가 참고용입니다.",
         qty: "{n}회권",
         per: "1회당 ₩{per}",
         perSale: "1회당 ₩{per} · {disc}% 할인",
         badge: { disc: "-{disc}%", hot: "인기", best: "최고 할인" },
-        notice: "실제 카드 결제는 정식 PG 연동(2027년 오픈) 전까지 준비 중이며, 지금은 “구매 신청 접수”만 진행됩니다. 결제 금액은 청구되지 않습니다.",
+        notice: "정식 PG 연동(2027년 오픈) 전까지 실제 결제는 전혀 없으며, 어떤 팩을 원하시는지 수요 파악만 진행합니다. (정식 오픈 시 가격은 변동될 수 있어요.)",
         back: "‹ 다른 팩 선택",
         kPack: "선택한 팩",
         kPrice: "정가 (오픈 예정가)",
         kNow: "지금 결제 금액",
         kEmail: "신청 이메일",
-        freeNow: "₩0 (사전 신청)",
+        freeNow: "₩0 (수요 조사 신청 · 결제 없음)",
         emailNone: "로그인 정보 없음",
-        confirmNotice: "지금은 사전 신청만 기록되며 실제 결제와 티켓 지급은 이루어지지 않습니다.",
-        apply: "사전 구매 신청하기",
-        doneTitle: "사전 구매 신청이 접수되었습니다",
-        doneDesc: "실제 결제와 티켓 지급은 아직 이루어지지 않았습니다. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.",
-        mailBtn: "✉️ contact@azc.kr로 신청 메일 보내기",
-        mailSubject: "[AZC X] Refresh 티켓 사전 구매 신청 ({pack})",
-        mailBody: "안녕하세요, AZC X Refresh 티켓 사전 구매 신청합니다.\n\n- 선택한 팩: {pack} (정가 {price} · 사전 신청 ₩0)\n- 신청 이메일: {email}\n- 신청 시각: {time}",
+        confirmNotice: "지금은 수요 조사 신청(결제 없음)만 기록되며 실제 결제와 티켓 지급은 이루어지지 않습니다.",
+        apply: "수요 조사 신청하기 (결제 없음)",
+        doneTitle: "수요 조사 신청이 접수되었습니다",
+        doneDesc: "지금은 결제가 전혀 없으며, 실제 결제와 티켓 지급은 아직 이루어지지 않았습니다. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.",
+        mailBtn: "✉️ contact@azc.kr로 수요 조사 신청 메일 보내기",
+        mailSubject: "[AZC X] Refresh 티켓 수요 조사 신청(결제 없음) ({pack})",
+        mailBody: "안녕하세요, AZC X Refresh 티켓 수요 조사 신청(결제 없음)합니다.\n\n- 선택한 팩: {pack} (정식 오픈 예정가 {price} · 지금 결제 ₩0)\n- 신청 이메일: {email}\n- 신청 시각: {time}",
         copyBtn: "📋 신청 내용 복사 (네이버메일 등)",
         copyHint: "네이버·다음 등 웹메일을 쓰시면 「신청 내용 복사」 후 contact@azc.kr로 붙여 넣어 보내 주세요.",
         copyToast: "신청 내용을 복사했어요! 네이버 메일 등에 붙여 넣어 보내 주세요.",
@@ -5536,31 +5540,32 @@
         copySubject: "제목: ",
         copyPreview: "메일 내용 보기 (길게 눌러 복사)",
         doneClose: "닫기",
-        appliedToast: "사전 구매 신청을 기록했어요 (결제 없음)"
+        appliedToast: "수요 조사 신청을 기록했어요 (결제 없음)"
       },
       en: {
-        openBtn: "🎫 Buy Refresh tickets",
-        title: "Buy Refresh Tickets",
-        sub: "Refresh tickets · Pre-order request",
+        openBtn: "🎫 Refresh Ticket Preview · Survey",
+        title: "Refresh Ticket Preview (Survey)",
+        sub: "First 100 Beta members free · Planned 2027 pricing (Survey)",
+        betaBanner: "🎁 As one of our first 100 Beta members, you enjoy 1 free refresh per week. Prices below are planned 2027 rates for reference only.",
         qty: "{n} ticket(s)",
         per: "₩{per} each",
         perSale: "₩{per} each · {disc}% off",
         badge: { disc: "-{disc}%", hot: "Popular", best: "Best value" },
-        notice: "Card payment is not live yet — it opens after official PG integration (2027). For now this only records a pre-order request; nothing will be charged.",
+        notice: "No payment is taken until official PG integration opens in 2027 — we are only gauging which packs you would like. (Prices may change at official launch.)",
         back: "‹ Choose another pack",
         kPack: "Selected pack",
         kPrice: "Regular price (at launch)",
         kNow: "Pay now",
         kEmail: "Email",
-        freeNow: "₩0 (pre-order)",
+        freeNow: "₩0 (survey request · no payment)",
         emailNone: "Not signed in",
-        confirmNotice: "Only the pre-order request is saved now. No payment is taken and no tickets are issued.",
-        apply: "Submit pre-order request",
-        doneTitle: "Pre-order request recorded",
-        doneDesc: "No payment has been taken and no tickets have been issued. We will notify you at your email when official PG payment opens (2027). For a quick check, write to contact@azc.kr.",
+        confirmNotice: "Only your survey request is saved for now. No payment is taken and no tickets are issued.",
+        apply: "Submit survey request (no payment)",
+        doneTitle: "Survey request recorded",
+        doneDesc: "No payment is taken at all, and no tickets have been issued yet. We will notify you at your email when official PG payment opens (2027). For a quick check, write to contact@azc.kr.",
         mailBtn: "✉️ Email contact@azc.kr",
-        mailSubject: "[AZC X] Refresh Ticket Pre-Order ({pack})",
-        mailBody: "Hello, I would like to pre-order an AZC X Refresh ticket.\n\n- Selected pack: {pack} (regular price {price} · pre-order ₩0)\n- Email: {email}\n- Requested at: {time}",
+        mailSubject: "[AZC X] Refresh Ticket Survey Request (No Payment) ({pack})",
+        mailBody: "Hello, I would like to submit a survey request for an AZC X Refresh ticket (no payment).\n\n- Selected pack: {pack} (planned 2027 price {price} · ₩0 now)\n- Email: {email}\n- Requested at: {time}",
         copyBtn: "📋 Copy request details (Naver Mail, etc.)",
         copyHint: "Using Naver, Daum or another webmail? Tap「Copy request details」and paste it to contact@azc.kr.",
         copyToast: "Request details copied! Paste them into Naver Mail and send to contact@azc.kr.",
@@ -5569,31 +5574,32 @@
         copySubject: "Subject: ",
         copyPreview: "Show email text (press and hold to copy)",
         doneClose: "Close",
-        appliedToast: "Pre-order recorded (no charge)"
+        appliedToast: "Survey request recorded (no charge)"
       },
       ja: {
-        openBtn: "🎫 Refresh チケット購入",
-        title: "Refresh チケット購入",
-        sub: "Refresh チケット · 事前購入申込",
+        openBtn: "🎫 Refresh チケット予定価格・需要調査",
+        title: "Refresh チケット案内（需要調査）",
+        sub: "先着Beta 100名様限定無料特典中 · 2027年正式公開予定価格（需要調査）",
+        betaBanner: "🎁 現在、先着Beta 100名様の無料特典（週1回）をご利用中です。以下は正式公開予定価格（参考）です。",
         qty: "{n}枚",
         per: "1枚あたり ₩{per}",
         perSale: "1枚あたり ₩{per} · {disc}% OFF",
         badge: { disc: "-{disc}%", hot: "人気", best: "最大割引" },
-        notice: "カード決済は正式なPG連携（2027年オープン）まで準備中です。今は「購入申込の受付」のみで、料金は請求されません。",
+        notice: "正式なPG連携（2027年オープン）まで実際のお支払いは一切なく、どのパックをご希望かの需要調査のみを行います。（正式オープン時に価格は変動する場合があります。）",
         back: "‹ 別のパックを選ぶ",
         kPack: "選択パック",
         kPrice: "通常価格（オープン予定）",
         kNow: "今のお支払い",
         kEmail: "申込メール",
-        freeNow: "₩0（事前申込）",
+        freeNow: "₩0（需要調査申込・決済なし）",
         emailNone: "ログイン情報なし",
-        confirmNotice: "今は事前申込の記録のみで、実際の決済やチケット付与は行われません。",
-        apply: "事前購入を申し込む",
-        doneTitle: "事前購入申込を記録しました",
-        doneDesc: "実際の決済・チケット付与はまだ行われていません。正式なPG連携（2027年オープン）時に登録メール宛でご案内します。確認は contact@azc.kr まで。",
+        confirmNotice: "今は需要調査のお申し込み（決済なし）のみを記録し、実際の決済やチケット付与は行われません。",
+        apply: "需要調査を申し込む（決済なし）",
+        doneTitle: "需要調査のお申し込みを記録しました",
+        doneDesc: "決済は一切なく、実際の決済・チケット付与はまだ行われていません。正式なPG連携（2027年オープン）時に登録メール宛でご案内します。確認は contact@azc.kr まで。",
         mailBtn: "✉️ contact@azc.kr に申込メールを送る",
-        mailSubject: "[AZC X] Refresh チケット事前購入申込（{pack}）",
-        mailBody: "こんにちは。AZC X Refresh チケットの事前購入を申し込みます。\n\n- 選択パック: {pack}（通常価格 {price} · 事前申込 ₩0）\n- 申込メール: {email}\n- 申込日時: {time}",
+        mailSubject: "[AZC X] Refresh チケット需要調査申込（決済なし）（{pack}）",
+        mailBody: "こんにちは。AZC X Refresh チケットの需要調査を申し込みます（決済なし）。\n\n- 選択パック: {pack}（正式公開予定価格 {price} · 今のお支払い ₩0）\n- 申込メール: {email}\n- 申込日時: {time}",
         copyBtn: "📋 申込内容をコピー（Naverメール等）",
         copyHint: "Naver・Daum などのウェブメールを使う場合は「申込内容をコピー」して contact@azc.kr に貼り付けて送信してください。",
         copyToast: "申込内容をコピーしました！Naverメールなどに貼り付けて送信してください。",
@@ -5602,7 +5608,7 @@
         copySubject: "件名: ",
         copyPreview: "メール内容を表示（長押しでコピー）",
         doneClose: "閉じる",
-        appliedToast: "事前申込を記録しました（決済なし）"
+        appliedToast: "需要調査の申し込みを記録しました（決済なし）"
       }
     };
     let tkSelectedPackId = "";
@@ -6975,6 +6981,7 @@
       if (openBtn) openBtn.textContent = T.openBtn;
       const titleEl = document.getElementById("tkTitle"); if (titleEl) titleEl.textContent = T.title;
       const subEl = document.getElementById("tkSub"); if (subEl) subEl.textContent = T.sub;
+      const bannerEl = document.getElementById("tkBetaBanner"); if (bannerEl) bannerEl.textContent = T.betaBanner;
       const listEl = document.getElementById("tkPackList");
       if (listEl) {
         listEl.innerHTML = TK_PACKS.map(p => {
