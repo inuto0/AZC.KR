@@ -1149,6 +1149,9 @@
       right: 12px;
       bottom: calc(70px + env(safe-area-inset-bottom));
       z-index: 45;
+      max-width: 936px;
+      margin-left: auto;
+      margin-right: auto;
       display: none;
       align-items: center;
       gap: 8px;
@@ -1256,12 +1259,12 @@
       pointer-events: none;
     }
     .hero-icon-btn.has-sync .sync-dot { display: block; }
-    @media (max-width: 420px) {
+    @media (max-width: 440px) {
       .wrap { padding-left: 12px; padding-right: 12px; }
       .hero { padding: 16px 14px; }
       .hero-brand { gap: 8px; }
       .hero-logo-link { width: 54px; height: 28px; }
-      .hero-title { font-size: 15px; }
+      .hero-title { font-size: 15px; white-space: nowrap; text-wrap: nowrap; }
       .hero-actions { gap: 5px; }
       .hero-icon-btn { width: 35px; height: 35px; }
       .hero-icon-btn .glyph { width: 18px; height: 18px; }
