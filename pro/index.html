@@ -2374,6 +2374,7 @@
 <style id="azcx-auth-gate-style">
 #azcxAuthGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(circle at top,#142544 0%,#0b1324 55%,#070c18 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;color:#e8eef8;}
 #azcxAuthGate.hidden{display:none!important;}
+body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 .azcx-auth-card{width:100%;max-width:410px;margin:auto 0;flex-shrink:0;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:30px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}
 .azcx-auth-logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:800;font-size:21px;letter-spacing:-0.02em;color:#ffffff;}
 .azcx-auth-logo img{width:auto;height:38px;max-width:116px;padding:3px 7px;border-radius:10px;object-fit:contain;background:#fff;}
