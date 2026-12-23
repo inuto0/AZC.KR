@@ -5263,6 +5263,10 @@
         return;
       }
       const as = data.assets;
+      if (!as.asOf) {
+        const m = String(as.note || "").match(/\d{4}-\d{2}-\d{2}/);
+        if (m) as.asOf = m[0];
+      }
       const rawItems = anAssetsMode === "dividend" ? (as.dividendComposition || as.composition || []) : (as.composition || []);
       const sortedItems = [...rawItems].sort((a, b) => Number(b.pct || 0) - Number(a.pct || 0));
       let items = sortedItems;
@@ -5329,7 +5333,7 @@
       wrap.innerHTML = `
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
           <div style="min-width:0;">
-            <div class="an-hero-label" style="font-size:16px;font-weight:700;color:#F3F4F6;">총 자산</div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><div class="an-hero-label" style="font-size:16px;font-weight:700;color:#F3F4F6;">총 자산</div><span id="assetsAsOfBadge" style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:rgba(148,163,184,.16);border:1px solid rgba(148,163,184,.32);color:#CBD5E1;font-size:11px;font-weight:600;letter-spacing:-.1px;">기준일: ${as.asOf || "미지정"}</span></div>
             <div class="an-hero-val" style="font-size:26px;">₩${Math.round(Number(as.totalAsset || 0)).toLocaleString("ko-KR")}</div>
           </div>
           <button id="btnAssetsAddTx" type="button" style="flex-shrink:0;padding:8px 13px;border-radius:999px;border:1px solid #3B82F6;background:#1E3A8A;color:#FFFFFF;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">+ 매매 입력</button>
@@ -6106,7 +6110,7 @@
         try { analytics = JSON.parse(localStorage.getItem("dash_analytics_data") || "null"); } catch (_) {}
         if (!analytics) analytics = { fxRate: 1400, assets: {}, dividend: { year: "2026년", totalYear: 0, yieldPct: 0, monthly: Array(12).fill(0), itemsByMonth: {} }, trend: { currentAsset: 0, currentCost: 0, series: {} }, weight: {} };
         analytics.assets = Object.assign({}, analytics.assets || {}, {
-          totalAsset, totalGain, totalGainPct, composition: comp,
+          totalAsset, totalGain, totalGainPct, composition: comp, asOf: today,
           note: `일괄 등록 ${parsedRows.length}종목 기준 (${today})`
         });
         analytics.weight = Object.assign({}, analytics.weight || {}, {
