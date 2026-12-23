@@ -1211,26 +1211,95 @@
       cursor: pointer;
     }
     .disclaimer-banner {
-      display: flex;
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       align-items: center;
-      justify-content: center;
-      gap: 4px;
+      width: 100%;
+      margin: 0;
+      min-height: 22px;
       padding: 5px 7px;
       border-radius: 8px;
       border: 1px solid #F5C85B;
       background: rgba(15, 22, 36, 0.55);
       color: #FFE8A3;
+      font-family: inherit;
       font-size: clamp(8.5px, 2.35vw, 10.5px);
       letter-spacing: -0.04em;
       font-weight: 600;
       line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.55s ease, background 0.55s ease, box-shadow 0.55s ease;
+    }
+    .disclaimer-banner[data-active="1"] {
+      border-color: rgba(146, 185, 255, 0.75);
+      background: linear-gradient(90deg, rgba(26, 62, 138, 0.82) 0%, rgba(15, 22, 36, 0.62) 52%, rgba(104, 76, 20, 0.72) 100%);
+      box-shadow: inset 0 0 0 1px rgba(245, 200, 91, 0.18);
+      color: #FFFFFF;
+    }
+    .disclaimer-banner:focus-visible {
+      outline: 2px solid #9CC0FF;
+      outline-offset: 2px;
+    }
+    .db-slide {
+      grid-area: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(7px);
+      transition: opacity 0.55s ease, transform 0.55s ease, visibility 0s linear 0.55s;
       white-space: nowrap;
+      pointer-events: none;
+    }
+    .db-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.55s ease, visibility 0s linear 0s;
+    }
+    .db-slide.is-prev {
+      transform: translateY(-7px);
+    }
+    .db-slide[data-slide="1"] .db-text {
+      color: #FFFFFF;
+      font-weight: 700;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
     .disclaimer-banner .glyph {
       width: 12px;
       height: 12px;
       color: #F5C85B;
       flex-shrink: 0;
+    }
+    html[lang="en"] .disclaimer-banner {
+      letter-spacing: -0.02em;
+    }
+    html[lang="ja"] .disclaimer-banner {
+      letter-spacing: -0.05em;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .disclaimer-banner,
+      .db-slide {
+        transition: none !important;
+      }
+      .db-slide {
+        transform: none !important;
+      }
+      .disclaimer-banner {
+        cursor: default;
+      }
+      .disclaimer-banner.db-static .db-slide:not(.is-active) {
+        display: none;
+      }
     }
     .hero-actions {
       display: flex;
@@ -2373,10 +2442,15 @@
   <div class="wrap">
     <!-- Hero -->
     <section class="hero">
-      <div class="disclaimer-banner" role="note">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>
-        <span>본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.</span>
-      </div>
+      <button class="disclaimer-banner" id="disclaimerBanner" type="button" data-active="0" title="누르면 다음 문구">
+        <span class="db-slide is-active" data-slide="0">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>
+          <span class="db-text db-disclaimer">본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.</span>
+        </span>
+        <span class="db-slide" data-slide="1" aria-hidden="true">
+          <span class="db-text db-slogan">🧭 한·미·일 주식·ETF의 나침반, AZC X pro</span>
+        </span>
+      </button>
       <div class="hero-top">
         <div class="hero-brand">
           <a class="hero-logo-link" href="https://www.azc.kr" target="_blank" rel="noopener noreferrer" aria-label="www.azc.kr로 이동">
@@ -5044,6 +5118,7 @@
       ko: {
         langName: "한국어",
         disclaimer: "본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.",
+        disclaimerSlogan: "🧭 한·미·일 주식·ETF의 나침반, AZC X pro",
         statDelta: "±5점 변동",
         statStrong: "강력매수",
         tabHoldings: "보유 종목",
@@ -5103,6 +5178,7 @@
       en: {
         langName: "English",
         disclaimer: "For reference only. All investment decisions and risks are your own responsibility.",
+        disclaimerSlogan: "🧭 Your Compass for KR · US · JP Stocks & ETFs, AZC X pro",
         statDelta: "±5pt Move",
         statStrong: "Strong Buy",
         tabHoldings: "Holdings",
@@ -5162,6 +5238,7 @@
       ja: {
         langName: "日本語",
         disclaimer: "本情報は投資参考資料であり、すべての投資責任はユーザーにあります。",
+        disclaimerSlogan: "🧭 韓・米・日 株式・ETFの羅針盤、AZC X pro",
         statDelta: "±5点 変動",
         statStrong: "強力買い",
         tabHoldings: "保有銘柄",
@@ -5613,8 +5690,11 @@
       const lang = getLang();
       const d = I18N[lang];
       document.documentElement.lang = lang;
-      const disc = document.querySelector(".disclaimer-banner span");
+      const disc = document.querySelector(".disclaimer-banner .db-disclaimer");
       if (disc) disc.textContent = d.disclaimer;
+      const slogan = document.querySelector(".disclaimer-banner .db-slogan");
+      if (slogan) slogan.textContent = d.disclaimerSlogan;
+      if (typeof window.azcxBannerFit === "function") window.azcxBannerFit();
       const sd = document.querySelector("#statBoxDelta .stat-label");
       if (sd) sd.textContent = d.statDelta;
       const ss = document.querySelector("#statBoxStrong .stat-label");
@@ -6427,7 +6507,106 @@
       btn.addEventListener("click", () => renderGuideContent(btn.dataset.gtab));
     });
 
+    function fitDisclaimerBanner() {
+      const banner = document.getElementById("disclaimerBanner");
+      if (!banner) return;
+      const base = parseFloat(getComputedStyle(banner).fontSize) || 10;
+      banner.querySelectorAll(".db-slide").forEach(slide => {
+        slide.style.fontSize = "";
+        const text = slide.querySelector(".db-text");
+        if (!text) return;
+        const icon = slide.querySelector(".glyph");
+        const extra = icon ? (icon.getBoundingClientRect().width + 4) : 0;
+        const avail = slide.clientWidth - extra;
+        const tw = text.getBoundingClientRect().width;
+        if (avail > 0 && tw > avail + 0.5) {
+          const scale = Math.max(0.6, avail / tw);
+          slide.style.fontSize = (base * scale).toFixed(2) + "px";
+        }
+      });
+    }
+    window.azcxBannerFit = fitDisclaimerBanner;
+
+    function initDisclaimerBanner() {
+      const banner = document.getElementById("disclaimerBanner");
+      if (!banner) return;
+      const slides = Array.from(banner.querySelectorAll(".db-slide"));
+      if (slides.length < 2) return;
+      const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      const HOLD = 4000;
+      let idx = 0;
+      let timer = null;
+      let paused = false;
+
+      const paint = (next, prev) => {
+        slides.forEach((s, i) => {
+          s.classList.toggle("is-active", i === next);
+          s.classList.toggle("is-prev", i === prev);
+          if (i === next) s.removeAttribute("aria-hidden");
+          else s.setAttribute("aria-hidden", "true");
+        });
+        banner.setAttribute("data-active", String(next));
+      };
+      const stop = () => {
+        if (timer) { clearTimeout(timer); timer = null; }
+      };
+      const schedule = () => {
+        stop();
+        if (paused || (mq && mq.matches)) return;
+        timer = setTimeout(() => {
+          const prev = idx;
+          idx = (idx + 1) % slides.length;
+          paint(idx, prev);
+          schedule();
+        }, HOLD);
+      };
+      const go = delta => {
+        const prev = idx;
+        idx = (idx + delta + slides.length) % slides.length;
+        paint(idx, prev);
+        schedule();
+      };
+      const setPaused = p => {
+        paused = p;
+        if (p) stop(); else schedule();
+      };
+      const applyMotion = () => {
+        if (mq && mq.matches) {
+          stop();
+          banner.classList.add("db-static");
+          idx = 0;
+          paint(0, -1);
+        } else {
+          banner.classList.remove("db-static");
+          paint(idx, -1);
+          schedule();
+        }
+      };
+
+      banner.addEventListener("mouseenter", () => setPaused(true));
+      banner.addEventListener("mouseleave", () => setPaused(false));
+      banner.addEventListener("touchstart", () => setPaused(true), { passive: true });
+      banner.addEventListener("touchend", () => { if (!(mq && mq.matches)) setPaused(false); }, { passive: true });
+      banner.addEventListener("touchcancel", () => { if (!(mq && mq.matches)) setPaused(false); }, { passive: true });
+      banner.addEventListener("click", () => {
+        if (mq && mq.matches) return;
+        go(1);
+      });
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener("change", applyMotion);
+        else if (mq.addListener) mq.addListener(applyMotion);
+      }
+      let rt = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(rt);
+        rt = setTimeout(fitDisclaimerBanner, 120);
+      });
+      applyMotion();
+      fitDisclaimerBanner();
+    }
+
     syncMenuLabels();
+    initDisclaimerBanner();
     document.getElementById("btnLiveRefresh").addEventListener("click", () => {
       fetchLiveCatalog({ manual: true });
     });
