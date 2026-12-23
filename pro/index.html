@@ -2204,14 +2204,14 @@
         <div style="display:grid;gap:10px;font-size:12.5px;line-height:1.55;">
           <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
             <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">Δ 의미</div>
-            <div style="color:#374151;">최신 AZC X 점수에서 <strong>직전 비교 구간(약 20~30일 전 평균)</strong> 점수를 뺀 차이(Δ)입니다. 목록·상세에서는 <strong>전달비</strong>(EN: MoM, JA: 前月比)로 표시됩니다.</div>
+            <div style="color:#374151;">최신 AZC X 점수에서 <strong>직전 비교 구간(약 20~30일 전 평균)</strong> 점수를 뺀 차이(Δ)입니다. 목록·상세에서는 <strong>전월비</strong>(EN: MoM, JA: 前月比)로 표시됩니다.</div>
           </div>
           <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
-            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">전달비 0</div>
+            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">전월비 0</div>
             <div style="color:#374151;">지난달(20~30일 전) 평균과 동일하거나, 비교 구간에 별도 변동이 없음을 뜻합니다.</div>
           </div>
           <div style="border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 12px;background:#F9FAFB;">
-            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">전달비 + / -</div>
+            <div style="font-size:13.5px;font-weight:800;color:#0B2149;margin-bottom:3px;">전월비 + / -</div>
             <div style="color:#374151;"><span style="color:#D9383A;font-weight:800;">빨간색(+)</span>은 직전 대비 상승, <span style="color:#1D4ED8;font-weight:800;">파란색(-)</span>은 하락이며, <strong>±5점</strong> 필터로 크게 바뀐 종목만 모아볼 수 있습니다.</div>
           </div>
         </div>
@@ -3230,7 +3230,7 @@
       const lang = (typeof getLang === "function") ? getLang() : "ko";
       if (lang === "en") return "MoM ";
       if (lang === "ja") return "前月比 ";
-      return "전달비 ";
+      return "전월비 ";
     }
 
     function deltaText(d, stock) {
