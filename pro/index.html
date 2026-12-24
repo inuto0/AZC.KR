@@ -2375,6 +2375,41 @@
       line-height: 1.55;
       color: var(--text);
     }
+    .pickle-helper-search-wrap { flex-shrink: 0; }
+    .pickle-helper-search {
+      width: 100%;
+      min-height: 40px;
+      box-sizing: border-box;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(128, 128, 128, 0.28);
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.3;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .pickle-helper-search::placeholder { color: var(--quiet); opacity: 0.9; }
+    .pickle-helper-search:focus { outline: 2px solid var(--key); outline-offset: 1px; border-color: var(--key); }
+    .pickle-helper-faq {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .pickle-helper-body[hidden], .pickle-helper-faq[hidden] { display: none; }
+    .pickle-helper-faq-a { white-space: pre-line; }
+    .pickle-helper-faq-empty { padding: 6px 2px; color: var(--quiet); font-size: 12.5px; line-height: 1.5; }
     .pickle-helper-card {
       background: var(--fill);
       border-radius: 14px;
@@ -3426,6 +3461,10 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="security">보안·동기화</button>
       <button class="pickle-helper-tab" type="button" role="tab" data-phtab="more">다른 기능들</button>
       </div>
+      <div class="pickle-helper-search-wrap">
+        <input class="pickle-helper-search" id="pickleHelperSearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="질문 키워드 검색 (예: CSV, SEXY, 배당, 동기화, 추천)" aria-label="질문 키워드 검색">
+      </div>
+      <div class="pickle-helper-faq" id="pickleHelperFaq" hidden></div>
       <div class="pickle-helper-body" id="pickleHelperBody"></div>
     <div class="pickle-helper-invite" id="pickleHelperInvite">
       <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">좀 더 세부적인 설명은 피클에게 물어보세요. 자세히 설명해 줍니다.</div>
@@ -5390,6 +5429,21 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         title: "피클 도우미",
         close: "닫기",
         tabs: { about: "AZC X 소개", upload: "CSV 업로드", security: "보안·동기화", more: "다른 기능들" },
+        faqPlaceholder: "질문 키워드 검색 (예: CSV, SEXY, 배당, 동기화, 추천)",
+        faqNoMatch: "찾는 답이 없나요? 아래 피클에서 직접 물어보세요!",
+        faq: [
+          { keys: ["csv", "업로드", "엑셀", "일괄"], q: "CSV · 엑셀 표 일괄 등록", a: "상단 + 버튼 → 보유 자산 일괄 등록 (표 · CSV)에서 잔고 표를 붙여넣거나 CSV 파일을 고릅니다.\n「미리보기」로 매칭된 종목을 확인한 뒤 「일괄 등록」을 누르면 보유·자산·배당·비중 탭에 한 번에 반영돼요." },
+          { keys: ["sexy", "ps", "p3", "px", "py", "축구", "포지션"], q: "SEXY 프로파일 — 축구 포지션 비유", a: "축구 감독이 공격수만 11명 두지 않듯, 투자도 포지션 균형이 필요해요.\nPS 🧤 골키퍼=안전금고, P3 🛡️ 기둥=코어 지수, PX ⚽ 배당·인컴, PY 🚀 공격수=성장주예요." },
+          { keys: ["배당", "2026", "2027", "배당금"], q: "배당 연도 드롭다운 · 계산 기준", a: "배당 탭에서 2026 / 2027 연도 드롭다운으로 지난 배당과 예상 배당을 바꿔 볼 수 있어요.\n금액은 공개 공시와 전년 지급일을 기준으로 자동 계산되고, 세전·세후(✓ 실수령액)와 외화 보기도 선택할 수 있어요." },
+          { keys: ["동기화", "pc", "폰", "백업", "암호", "비밀번호"], q: "☁️ PC↔폰 암호화 동기화 3단계", a: "① 상단 ☁️ → 동기화 암호(4자 이상) 설정 → ② 「지금 올리기」 → ③ 다른 기기에서 같은 암호로 「지금 내려받기」.\nPBKDF2-SHA256 + AES-256-GCM으로 암호화되며, 이 암호는 로그인 코드(AZC-XXXX)와 별개인 새 암호예요." },
+          { keys: ["추천", "코드", "보너스", "초대"], q: "내 추천 코드 · 친구 추천 +1회", a: "Refresh 정책 창에서 내 추천 코드(AZC-XXXX)를 복사해 친구에게 공유하세요.\n친구가 가입할 때 이 코드를 입력하면 Refresh 추가 +1회가 자동 지급돼요. (월 최대 5회)" },
+          { keys: ["refresh", "갱신", "티켓", "가격", "새로고침", "요금"], q: "Refresh 등급 · 티켓 수요 조사", a: "Free는 가입 1회 + 매월 1회, Beta는 주 1회(7일마다), Pro는 매일 1회예요.\nRefresh 티켓은 결제 없이 1클릭 수요 조사만 받고 있어요. (정식 오픈 예정가 1장 1,900원 · 5장 7,500원 · 10장 12,900원)" },
+          { keys: ["dca", "분할", "적립", "평단"], q: "DCA · 분할매수", a: "DCA(달러 비용 평균법)는 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 사는 방법이에요.\n평단가를 고르게 만들고 고점 몰빵 위험을 낮춰요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
+          { keys: ["전월비", "δ", "델타", "점수", "변동"], q: "전월비(Δ) · 점수 변화", a: "전월비(Δ)는 약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승), 파란 −(하락).\n점수 카드의 배지를 누르면 최신 점수와 비교 기간·기준일을 볼 수 있고, ±5점 필터로 큰 변동만 모아볼 수 있어요." },
+          { keys: ["로그인", "코드 분실", "분실", "회원", "가입", "재신청"], q: "로그인 · 개인 코드 분실", a: "로그인은 가입한 이메일과 개인 코드(AZC-XXXX)를 입력하면 돼요.\n코드를 분실했다면 azc.kr/beta100.html에서 재신청하면 기존 코드를 다시 받을 수 있어요." },
+          { keys: ["기타", "도넛", "비중", "구성"], q: "도넛 차트 「기타 ▾」 펼치기", a: "자산 구성·배당 구성 도넛 차트 범례에서 「기타 ▾」를 누르면 남은 종목이 비중순으로 펼쳐져요.\n다시 누르면 접혀서 차트가 깔끔해져요." }
+        ],
+
         aboutTitle: "피클이 알려주는 AZC X",
         aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
         aboutCards: [
@@ -5442,6 +5496,21 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         title: "Pickle Helper",
         close: "Close",
         tabs: { about: "About AZC X", upload: "CSV Upload", security: "Security & Sync", more: "More Features" },
+        faqPlaceholder: "Search keywords (e.g. CSV, SEXY, dividend, sync, referral)",
+        faqNoMatch: "No answer found? Ask Pickle directly below!",
+        faq: [
+          { keys: ["csv", "upload", "excel", "bulk", "table"], q: "CSV · Excel table bulk import", a: "Top + button → Holdings bulk import (Table · CSV): paste a balance table or pick a CSV file.\nCheck the matched stocks in Preview, then tap Bulk import — Holdings · Assets · Dividends · Weight update at once." },
+          { keys: ["sexy", "ps", "p3", "px", "py", "football", "position", "profile"], q: "SEXY profile — the football position idea", a: "A manager never fields 11 strikers; a portfolio also needs balance.\nPS 🧤 goalkeeper = safe vault, P3 🛡️ pillar = core index, PX ⚽ midfielder = dividend income, PY 🚀 striker = growth stocks." },
+          { keys: ["dividend", "2026", "2027", "dividends", "yield"], q: "Dividend year dropdown · how amounts are calculated", a: "Use the 2026 / 2027 dropdown on the Dividends tab to switch between past and estimated dividends.\nAmounts are calculated from public disclosures and last year's pay dates; pick before/after tax (✓ net) and foreign currency view too." },
+          { keys: ["sync", "pc", "phone", "backup", "passphrase", "password", "aes"], q: "☁️ PC↔phone encrypted sync — 3 steps", a: "① Top ☁️ → set a sync passphrase (4+ chars) → ② tap \"Upload (PC→server)\" → ③ on the other device enter the same passphrase and tap \"Download (server→phone)\".\nEncrypted with PBKDF2-SHA256 + AES-256-GCM; this passphrase is separate from your login code (AZC-XXXX)." },
+          { keys: ["referral", "refer", "code", "bonus", "invite"], q: "My referral code · friend referral +1", a: "Copy your referral code (AZC-XXXX) from the Refresh policy window and share it with a friend.\nWhen they sign up with it, you get +1 extra Refresh automatically. (Up to 5 per month)" },
+          { keys: ["refresh", "ticket", "price", "plan", "tier", "update"], q: "Refresh tiers · ticket survey", a: "Free = once at sign-up + once a month, Beta = weekly (every 7 days), Pro = daily.\nRefresh tickets are a 1-click demand survey only (no payment). Planned prices: 1 ticket ₩1,900 · 5 ₩7,500 · 10 ₩12,900." },
+          { keys: ["dca", "split", "average", "cost"], q: "DCA · split buying", a: "DCA (Dollar Cost Averaging) means investing a fixed amount at regular intervals instead of all at once.\nIt smooths your average cost and lowers the risk of buying only at a peak. Tap the blue-underlined DCA to open its bubble." },
+          { keys: ["mom", "δ", "delta", "score", "change"], q: "MoM (Δ) · score change", a: "MoM (Δ) is the score change versus the average of about 20–30 days ago. Red + is up, blue − is down.\nTap a score badge to see the latest score, comparison window and as-of date; the ±5pt filter shows only big movers." },
+          { keys: ["login", "lost", "sign up", "signup", "member"], q: "Login · lost personal code", a: "Sign in with the email you registered and your personal code (AZC-XXXX).\nLost your code? Re-apply at azc.kr/beta100.html and your existing code will be sent again." },
+          { keys: ["other", "donut", "weight", "chart", "legend"], q: "Donut chart \"Other ▾\"", a: "In the Assets / Dividends donut legend, tap \"Other ▾\" to expand the remaining stocks sorted by weight.\nTap again to collapse it and keep the chart clean." }
+        ],
+
         aboutTitle: "Pickle explains AZC X",
         aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
         aboutCards: [
@@ -5494,6 +5563,21 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         title: "Pickle ヘルパー",
         close: "閉じる",
         tabs: { about: "AZC X 紹介", upload: "CSV アップロード", security: "セキュリティ・同期", more: "その他の機能" },
+        faqPlaceholder: "キーワード検索（例: CSV, SEXY, 配当, 同期, 紹介）",
+        faqNoMatch: "答えが見つかりませんか？下のPickleに直接聞いてみてください！",
+        faq: [
+          { keys: ["csv", "アップロード", "エクセル", "一括"], q: "CSV・Excel 表の一括登録", a: "上部の + ボタン → 保有資産の一括登録（表 · CSV）で残高表を貼り付けるか CSV ファイルを選びます。\n「プレビュー」で照合銘柄を確認し「一括登録」を押すと、保有・資産・配当・比重タブに一括反映されます。" },
+          { keys: ["sexy", "ps", "p3", "px", "py", "サッカー", "ポジション"], q: "SEXY プロファイル — サッカーポジションのたとえ", a: "監督が FW だけ 11 人並べないように、投資もバランスが大切です。\nPS 🧤 GK=安全金庫、P3 🛡️ 柱=コア指数、PX ⚽ MF=配当インカム、PY 🚀 FW=成長株。" },
+          { keys: ["配当", "2026", "2027", "配当金"], q: "配当年度ドロップダウン・算出基準", a: "配当タブの 2026 / 2027 年度ドロップダウンで、実績配当と予想配当を切り替えられます。\n金額は公開開示と前年支払日から自動計算。税引前・税引後（✓ 受取額）と外貨表示も選べます。" },
+          { keys: ["同期", "pc", "スマホ", "バックアップ", "パスワード", "暗号"], q: "☁️ PC↔スマホ暗号化同期 3ステップ", a: "① 上部 ☁️ → 同期パスワード（4文字以上）設定 → ②「アップロード」→ ③ 別端末で同じパスワードを入れ「ダウンロード」。\nPBKDF2-SHA256 + AES-256-GCM で暗号化。ログインコード（AZC-XXXX）とは別の新しいパスワードです。" },
+          { keys: ["紹介", "コード", "ボーナス", "招待"], q: "紹介コード・友達紹介 +1回", a: "Refresh 方針画面で紹介コード（AZC-XXXX）をコピーして友達に共有しましょう。\n友達が登録時に入力すると Refresh 追加 +1回が自動付与されます。（月最大5回）" },
+          { keys: ["refresh", "更新", "チケット", "価格", "料金"], q: "Refresh ランク・チケット需要調査", a: "Free は登録時1回+毎月1回、Beta は週1回（7日ごと）、Pro は毎日1回です。\nRefresh チケットは決済なしの1クリック需要調査のみ。正式オープン予定価格は 1枚 ₩1,900 · 5枚 ₩7,500 · 10枚 ₩12,900。" },
+          { keys: ["dca", "分割", "積立", "平均"], q: "DCA・分割買い", a: "DCA（ドルコスト平均法）は、まとまった資金を一度に入れず一定の間隔で分けて買う方法です。\n平均単価をならし、高値での一括購入リスクを下げます。青い下線の DCA を押すと説明が開きます。" },
+          { keys: ["前月比", "δ", "スコア", "変化"], q: "前月比(Δ)・スコア変化", a: "前月比(Δ)は約 20~30 日前の平均スコアとの差です。赤 + が上昇、青 − が下落。\nスコアカードのバッジを押すと最新スコア・比較期間・基準日を確認でき、±5pt フィルターで大きく動いた銘柄だけ表示できます。" },
+          { keys: ["ログイン", "紛失", "会員", "登録", "再申請"], q: "ログイン・個人コード紛失", a: "登録したメールと個人コード（AZC-XXXX）でログインします。\nコードを紛失した場合は azc.kr/beta100.html から再申請すると既存コードを再送します。" },
+          { keys: ["その他", "ドーナツ", "比重", "構成"], q: "ドーナツチャート「その他 ▾」", a: "資産構成・配当構成のドーナツ凡例で「その他 ▾」を押すと、残りの銘柄が比重順に展開されます。\nもう一度押すと閉じてすっきりします。" }
+        ],
+
         aboutTitle: "Pickle が教える AZC X",
         aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
         aboutCards: [
@@ -5545,6 +5629,18 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     };
 
     let pickleHelperTab = "about";
+    let pickleHelperQuery = "";
+
+    function matchPickleHelperFaq(d, rawQuery) {
+      const q = String(rawQuery || "").trim().toLowerCase();
+      if (!q) return [];
+      return (d.faq || []).filter(item => (item.keys || []).some(k => q.includes(String(k).toLowerCase())));
+    }
+    function renderPickleHelperFaqHtml(d, rawQuery) {
+      const hits = matchPickleHelperFaq(d, rawQuery);
+      if (!hits.length) return `<div class="pickle-helper-faq-empty">${escapeHtml(d.faqNoMatch || "")}</div>`;
+      return hits.map(c => `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${escapeHtml(c.q)}</div><div class="pickle-helper-faq-a">${escapeHtml(c.a)}</div></div>`).join("");
+    }
 
     function renderPickleHelperBody(d, tab, isWeb) {
       const esc = (s) => escapeHtml(s);
@@ -5583,8 +5679,27 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
       });
+      const si = el("pickleHelperSearch");
+      if (si && d.faqPlaceholder) {
+        si.placeholder = d.faqPlaceholder;
+        si.setAttribute("aria-label", d.faqPlaceholder);
+      }
+      const query = String(pickleHelperQuery || "").trim();
+      const faqBox = el("pickleHelperFaq");
+      if (faqBox) {
+        if (query) {
+          faqBox.innerHTML = renderPickleHelperFaqHtml(d, query);
+          faqBox.hidden = false;
+        } else {
+          faqBox.innerHTML = "";
+          faqBox.hidden = true;
+        }
+      }
       const body = el("pickleHelperBody");
-      if (body) body.innerHTML = renderPickleHelperBody(d, pickleHelperTab, isWeb);
+      if (body) {
+        body.hidden = !!query;
+        if (!query) body.innerHTML = renderPickleHelperBody(d, pickleHelperTab, isWeb);
+      }
       const bCsv = el("btnPickleHelperCsv");
       if (bCsv) bCsv.textContent = d.btnCsv;
       const bSync = el("btnPickleHelperSync");
@@ -5606,7 +5721,13 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const fab = el("btnPickleHelper");
       const backdrop = el("pickleHelperBackdrop");
       if (!fab || !backdrop) return;
-      const open = () => { renderPickleHelper(); backdrop.classList.add("open"); };
+      const open = () => {
+        pickleHelperQuery = "";
+        const si0 = el("pickleHelperSearch");
+        if (si0) si0.value = "";
+        renderPickleHelper();
+        backdrop.classList.add("open");
+      };
       const close = () => backdrop.classList.remove("open");
       fab.addEventListener("click", open);
       const closeBtn = el("btnPickleHelperClose");
@@ -5614,8 +5735,16 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop.classList.contains("open")) close(); });
       document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(btn => {
-        btn.addEventListener("click", () => { pickleHelperTab = btn.dataset.phtab; renderPickleHelper(); });
+        btn.addEventListener("click", () => {
+          pickleHelperTab = btn.dataset.phtab;
+          pickleHelperQuery = "";
+          const si = el("pickleHelperSearch");
+          if (si) si.value = "";
+          renderPickleHelper();
+        });
       });
+      const phSearch = el("pickleHelperSearch");
+      if (phSearch) phSearch.addEventListener("input", () => { pickleHelperQuery = phSearch.value || ""; renderPickleHelper(); });
       const bCsv = el("btnPickleHelperCsv");
       if (bCsv) bCsv.addEventListener("click", () => {
         close();
