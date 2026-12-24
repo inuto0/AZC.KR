@@ -830,22 +830,59 @@
       z-index: 3;
       background: #131722;
     }
-    .pf-icon-btn {
+    .pf-title-btn {
       appearance: none;
       border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      padding: 4px 8px 4px 0;
+      margin: -4px 0;
+      border-radius: 10px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 0;
+      transition: background 120ms ease-out, transform 120ms ease-out;
+    }
+    .pf-title-btn:active {
       background: rgba(255, 255, 255, 0.08);
-      color: #F4F6FA;
-      width: 38px;
-      height: 38px;
+      transform: scale(0.98);
+    }
+    .pf-title-chev {
+      color: #8E98AB;
+      font-size: 18px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .pf-close-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #2A3040;
+      color: #FFFFFF;
+      width: 40px;
+      height: 40px;
       border-radius: 999px;
       display: grid;
       place-items: center;
-      font-size: 16px;
+      padding: 0;
       cursor: pointer;
       flex-shrink: 0;
+      transition: background 120ms ease-out, transform 120ms ease-out;
+    }
+    .pf-close-btn:active {
+      background: #3A4256;
+      transform: scale(0.95);
+    }
+    .pf-close-btn .glyph {
+      width: 18px;
+      height: 18px;
     }
     .pf-head-info {
-      flex: 1;
+      flex: 0 1 auto;
       min-width: 0;
     }
     .pf-name {
@@ -2954,12 +2991,14 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
   <div class="backdrop" id="portfolioBackdrop" role="dialog" aria-modal="true" aria-labelledby="pfName">
     <div class="pf-sheet">
       <div class="pf-head">
-        <button class="pf-icon-btn" id="btnPfClose" type="button" aria-label="닫기">∨</button>
-        <div class="pf-head-info">
-          <div class="pf-name" id="pfName">종목명</div>
-          <div class="pf-sub" id="pfSub">TICKER <strong>-</strong></div>
-        </div>
-        <button class="pf-icon-btn" id="btnPfBack" type="button" aria-label="AZC X 상세로 돌아가기">›</button>
+        <button class="pf-title-btn" id="btnPfBack" type="button" aria-label="AZC X 상세로 돌아가기">
+          <div class="pf-head-info">
+            <div class="pf-name" id="pfName">종목명</div>
+            <div class="pf-sub" id="pfSub">TICKER <strong>-</strong></div>
+          </div>
+          <span class="pf-title-chev" aria-hidden="true">›</span>
+        </button>
+        <button class="pf-close-btn" id="btnPfClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
       </div>
 
       <div class="pf-hero">
