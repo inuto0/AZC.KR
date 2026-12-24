@@ -644,6 +644,18 @@
       padding: 9px 11px;
     }
     .pd-note a { color: var(--blue); font-weight: 700; text-decoration: none; }
+    .pd-lock-banner {
+      margin: 12px 4px 6px;
+      padding: 14px 10px;
+      border-radius: 12px;
+      background: var(--fill);
+      border: 1px dashed var(--quiet);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+    }
     .pd-no {
       font-size: 11px;
       font-weight: 700;
@@ -1500,7 +1512,7 @@
           <button class="chip" data-pdlv="4" type="button">👑 고급<span class="chip-n" id="pdCount4"></span></button>
         </div>
       </div>
-      <div class="pd-note" id="pdNote" style="display:none;">무료 PD 50곡 (Lv.1 입문 25 · Lv.2 초급 25) · 확장팩에서 전체 PD 100곡+(중급 25 · 고급 25 포함)가 열려요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.</div>
+      <div class="pd-note" id="pdNote" style="display:none;">무료 PD 50곡 (입문 20 · 초급 20 · 중급 5 · 고급 5) · 확장팩에서 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.</div>
       <div class="list" id="songList"></div>
       <div class="list" id="pdList" style="display:none;"></div>
     </div>
@@ -1677,7 +1689,7 @@
 
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div class="tr-menu-title" id="menuQuickLabel">빠른 연결</div>
-          <div class="card-cap" id="menuQuickNote">무료 PD 50곡 + 내 곡 20곡이 기본으로 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.</div>
+          <div class="card-cap" id="menuQuickNote">무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이 기본으로 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.</div>
           <a class="btn-ghost" id="menuDriveLink" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Google Drive 열기</a>
         </div>
 
@@ -2369,14 +2381,16 @@
         langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "메뉴",
         guideBanner: "한눈에 보는 AZC 악보집", guideCta: "사용 가이드 ›", guideTitle: "AZC 악보집 사용 가이드",
         titleEdit: "악보장 이름 수정", titleSub: "상단 제목 변경", save: "저장",
-        quickLabel: "빠른 연결", quickNote: "무료 PD 50곡 + 내 곡 20곡이 기본으로 들어 있어요. 내 곡은 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
+        quickLabel: "빠른 연결", quickNote: "무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이 기본으로 들어 있어요. 내 곡은 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
         levelAuto: "자동 추천 (직접 변경 가능)",
         urlLabel: "악보 링크 *",
         urlHelp: "파일 직접 업로드가 아니라 Google Drive 등 공유 링크를 연결하는 방식입니다 (링크 공개 설정 확인).",
         urlErr: "악보 링크(http/https)를 입력해 주세요.",
         titleRequired: "곡명을 입력해 주세요",
-        pdPackLocked: "중급·고급 50곡은 확장팩에서 공개돼요. 지금은 입문·초급 50곡을 무료로 이용할 수 있어요.",
-        pdPackLocked: "중급·고급 50곡은 확장팩에서 공개돼요. 지금은 입문·초급 50곡을 무료로 이용할 수 있어요.",
+        pdPackLocked: "나머지 20곡은 확장팩(₩10,000)에서 열려요.",
+        pdNote: "무료 PD 50곡 (입문 20 · 초급 20 · 중급 5 · 고급 5) · 확장팩에서 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
+        pdNoteUnlocked: "평생 이용권 활성 · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
+        pdTabFree: "PD 50곡", pdTabAll: "PD 100곡+",
         emptyMineTitle: "아직 내 악보가 없어요",
         emptyMineDesc: "오른쪽 위 + 버튼으로 내 곡을 추가하거나, 위의 PD 50곡 탭에서 무료 악보를 골라 보세요.",
         emptyMineCta: "＋ 내 곡 추가하기",
@@ -2401,14 +2415,16 @@
         langName: "English", sub: "Google Drive Sheet Music Library", menuTitle: "Menu",
         guideBanner: "Piano Library Overview", guideCta: "Guide ›", guideTitle: "Piano Library Usage Guide",
         titleEdit: "Rename Library", titleSub: "Change the header title", save: "Save",
-        quickLabel: "Quick Actions", quickNote: "50 free public-domain songs (PD 50) + 20 of your own songs are included. Add your own sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
+        quickLabel: "Quick Actions", quickNote: "50 free PD songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) + 20 of your own songs are included. Add your own sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
         levelAuto: "Auto-suggested (editable)",
         urlLabel: "Sheet music link *",
         urlHelp: "Links to a shared URL (e.g. Google Drive) rather than direct file upload — make sure link sharing is enabled.",
         urlErr: "Please enter a valid sheet music URL (http/https).",
         titleRequired: "Please enter a title",
-        pdPackLocked: "Intermediate and Advanced 50 songs open with the Expansion Pack. Enjoy the 50 free Intro and Beginner songs now.",
-        pdPackLocked: "Intermediate and Advanced 50 songs open with the Expansion Pack. Enjoy the 50 free Intro and Beginner songs now.",
+        pdPackLocked: "The remaining 20 songs open with the Expansion Pack (₩10,000).",
+        pdNote: "Free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) · The Expansion Pack opens all PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25). Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
+        pdNoteUnlocked: "Lifetime pass active · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
+        pdTabFree: "PD 50 songs", pdTabAll: "PD 100+ songs",
         emptyMineTitle: "No sheets yet",
         emptyMineDesc: "Tap + at the top right to add your own song, or open the PD 50 tab to pick free sheet music.",
         emptyMineCta: "＋ Add my song",
@@ -2433,14 +2449,16 @@
         langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "メニュー",
         guideBanner: "ピアノ練習帳ガイド", guideCta: "ガイド ›", guideTitle: "ピアノ楽譜・練習帳 ガイド",
         titleEdit: "タイトル編集", titleSub: "上部のタイトルを変更", save: "保存",
-        quickLabel: "クイック操作", quickNote: "無料PD 50曲 + マイ曲 20曲が基本で収録されています。マイ曲は右上の+ボタンで追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
+        quickLabel: "クイック操作", quickNote: "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5） + マイ曲 20曲が基本で収録されています。マイ曲は右上の+ボタンで追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
         levelAuto: "自動おすすめ（変更可）",
         urlLabel: "楽譜リンク *",
         urlHelp: "ファイル直接アップロードではなく、Google ドライブ等の共有リンクを接続します（共有設定をご確認ください）。",
         urlErr: "楽譜リンク(http/https)を入力してください。",
         titleRequired: "曲名を入力してください",
-        pdPackLocked: "中級・上級の50曲は拡張パックで公開されます。今は入門・初級50曲を無料でご利用いただけます。",
-        pdPackLocked: "中級・上級の50曲は拡張パックで公開されます。今は入門・初級50曲を無料でご利用いただけます。",
+        pdPackLocked: "残りの20曲は拡張パック（₩10,000）で公開されます。",
+        pdNote: "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）· 拡張パックで全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されます。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
+        pdNoteUnlocked: "生涯利用券 有効 · 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
+        pdTabFree: "PD 50曲", pdTabAll: "PD 100曲+",
         emptyMineTitle: "マイ楽譜はまだありません",
         emptyMineDesc: "右上の + ボタンでマイ曲を追加するか、上の PD 50曲 タブから無料楽譜を選んでください。",
         emptyMineCta: "＋ マイ曲を追加",
@@ -2507,6 +2525,8 @@
       document.querySelectorAll("#langSeg .tr-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
       document.getElementById("guideBody").innerHTML = t.guides[currentGuideTab] || t.guides.list;
       if (typeof psUpdateLifetimeDom === "function") psUpdateLifetimeDom();
+      if (typeof renderPdCounts === "function") renderPdCounts();
+      if (typeof renderPdSongs === "function" && typeof currentSource !== "undefined" && currentSource === "pd") renderPdSongs();
       if (typeof renderPickleHelper === "function") renderPickleHelper();
     }
 
@@ -2883,28 +2903,59 @@
       return "퍼블릭 도메인 원곡 · 전래 민요를 AZC가 새로 편곡한 자체 악보예요.";
     }
 
-    const PD_FREE_MAX_NO = 50; // 무료 PD 50곡 (Lv.1 입문 25 + Lv.2 초급 25) · No.51~100 은 확장팩(PD 100곡+)
+    // 무료 PD 50곡 배분: 입문 20 · 초급 20 · 중급 5 · 고급 5 (합 50) · 확장팩(평생 이용권) 활성 시 전체 PD 100곡+ (입문 25 · 초급 25 · 중급 25 · 고급 25)
+    const PD_FREE_BY_LEVEL = { 1: 20, 2: 20, 3: 5, 4: 5 };
+    // 중급·고급 무료 맛보기 5곡씩 (난이도별 대표 명곡)
+    const PD_FREE_PICK_NOS = { 3: [52, 58, 59, 60, 66], 4: [76, 79, 84, 87, 89] };
+    function pdExpansionUnlocked() {
+      try { return localStorage.getItem("ps_lifetime_unlocked") === "1"; } catch (e) { return false; }
+    }
+    function pdFreeNos() {
+      const set = {};
+      if (pdExpansionUnlocked()) {
+        PD_SONGS.forEach(p => { set[p.no] = 1; });
+        return set;
+      }
+      [1, 2, 3, 4].forEach(lv => {
+        if (lv <= 2) {
+          PD_SONGS.filter(p => p.lv === lv).slice(0, PD_FREE_BY_LEVEL[lv]).forEach(p => { set[p.no] = 1; });
+        } else {
+          (PD_FREE_PICK_NOS[lv] || []).forEach(no => { set[no] = 1; });
+        }
+      });
+      return set;
+    }
+    function pdLevelCount(lv) {
+      const set = pdFreeNos();
+      return PD_SONGS.filter(p => set[p.no] && p.lv === lv).length;
+    }
+    function pdRenderNote() {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      const el = document.getElementById("pdNote");
+      if (el) el.textContent = pdExpansionUnlocked() ? tU.pdNoteUnlocked : tU.pdNote;
+      const tab = document.getElementById("tabPd");
+      if (tab) tab.textContent = pdExpansionUnlocked() ? (tU.pdTabAll || "PD 100곡+") : (tU.pdTabFree || "PD 50곡");
+    }
     function renderPdCounts() {
-      const free = PD_SONGS.filter(p => p.no <= PD_FREE_MAX_NO);
-      document.getElementById("pdCountAll").textContent = " (" + free.length + ")";
+      const unlocked = pdExpansionUnlocked();
+      const set = pdFreeNos();
+      const freeCount = PD_SONGS.filter(p => set[p.no]).length;
+      document.getElementById("pdCountAll").textContent = " (" + freeCount + (unlocked ? "+" : "") + ")";
       for (let lv = 1; lv <= 4; lv++) {
         const el = document.getElementById("pdCount" + lv);
-        if (!el) continue;
-        if (lv <= 2) el.textContent = " (" + free.filter(p => p.lv === lv).length + ")";
-        else el.textContent = " (확장팩)";
+        if (el) el.textContent = " (" + pdLevelCount(lv) + ")";
       }
+      pdRenderNote();
     }
 
     function renderPdSongs() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const listEl = document.getElementById("pdList");
-      if (pdLevel === "3" || pdLevel === "4") {
-        const tU = UI_LANG[currentLang] || UI_LANG.ko;
-        listEl.innerHTML = '<div class="card-cap" style="padding: 18px 8px; text-align:center;">' + escapeHtml(tU.pdPackLocked || "중급·고급 50곡은 확장팩에서 공개돼요.") + '</div>';
-        return;
-      }
+      const unlocked = pdExpansionUnlocked();
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      const set = pdFreeNos();
       const filtered = PD_SONGS.filter(p => {
-        if (p.no > PD_FREE_MAX_NO) return false;
+        if (!set[p.no]) return false;
         if (pdLevel !== "all" && String(p.lv) !== String(pdLevel)) return false;
         if (!q) return true;
         return [p.kr, p.en, p.ck, p.s, PD_LV[p.lv].label, p.dy].join(" ").toLowerCase().includes(q);
@@ -2913,7 +2964,7 @@
         listEl.innerHTML = '<div class="card-cap" style="padding: 18px 8px;">조건에 맞는 곡이 없어요.</div>';
         return;
       }
-      listEl.innerHTML = filtered.map(p => {
+      let html = filtered.map(p => {
         const lv = PD_LV[p.lv];
         const link = p.mu || p.iu || "";
         return `
@@ -2934,6 +2985,10 @@
           </div>
         </div>`;
       }).join("");
+      if (!unlocked && (pdLevel === "3" || pdLevel === "4")) {
+        html += '<div class="pd-lock-banner" id="pdLockBanner" role="note">' + escapeHtml(tU.pdPackLocked || "나머지 20곡은 확장팩(₩10,000)에서 열려요.") + '</div>';
+      }
+      listEl.innerHTML = html;
       listEl.querySelectorAll(".pd-open").forEach(btn => {
         btn.addEventListener("click", () => openPd(Number(btn.dataset.no)));
       });
@@ -3433,11 +3488,11 @@
         title: `해바 도우미`,
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내` },
-        viz: {"freeTitle": "무료로 지금 바로 — PD 50곡 + 내 곡 20곡", "freeAria": "퍼블릭 도메인 50곡과 내 곡 20곡 무료", "freePd": "퍼블릭 도메인", "freeMine": "내 곡", "freeNote": "지금 무료로 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["PD 100곡+", "내 곡 무제한", "PC↔폰 동기화"]},
+        viz: {"freeTitle": "무료로 지금 바로 — PD 50곡 + 내 곡 20곡", "freeAria": "퍼블릭 도메인 50곡과 내 곡 20곡 무료", "freePd": "퍼블릭 도메인", "freeMine": "내 곡", "freeNote": "무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 지금 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["PD 100곡+", "내 곡 무제한", "PC↔폰 동기화"]},
         aboutTitle: `해바가 알려주는 AZC 악보집`,
         aboutIntro: `AZC 악보집은 피아노 악보를 모아 두고 연습 상태·난이도·연습 횟수를 기록하는 악보장이에요. 아래 핵심만 알면 금방 익숙해져요.`,
         aboutCards: [
-          { t: `무료 악보 — PD 50곡`, d: `기본 퍼블릭 도메인 악보 50곡(입문 25·초급 25)을 무료로 이용해요. 중급·고급 50곡은 확장팩에서 열려요.` },
+          { t: `무료 악보 — PD 50곡`, d: `무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 무료로 이용해요. 확장팩에서 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요.` },
           { t: `내 곡 20곡 무료`, d: `내 악보 탭에서 내가 추가한 내 곡 20곡까지 무료로 이용해요. 확장팩이 열리면 내 곡은 무제한이 돼요.` },
           { t: `난이도별 연습`, d: `🌱 입문 · 📘 초급 · 🔥 중급 · 👑 고급 난이도 배지와 연습중·완곡 상태, +1 오늘 연습 횟수, BPM·마디 메모를 기록해요. 연습 진행 모드(느리게 60 · 보통 90 · 빠르게 120)로 속도와 채점도 해 볼 수 있어요.` },
           { t: `A4 마이크 피치 조율 측정기`, d: `곡 상세창의 🥁 메트로놈 · 🎹 조율 (A키)에서 🎤 내 피아노 A4 측정을 누르면 마이크로 A4 건반 소리를 들어 기준음과 비교해요. ±20 cents 이상 어긋나면 빨간색으로 "조율이 필요합니다"라고 알려 드려요.` },
@@ -3457,7 +3512,7 @@
           { t: `영통피아노조율 연결`, d: `조율 문의·예약: 0507-1454-1109 (영통피아노조율). 아래 버튼을 누르면 바로 전화 연결돼요.` }
         ],
         tuneCall: `📞 0507-1454-1109 영통피아노조율에 조율 문의`,
-        packBadge: `🎁 현재 PD 50곡 + 내 곡 20곡을 무료로 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)입니다.`,
+        packBadge: `🎁 현재 무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡을 무료로 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)입니다.`,
         packCardName: `일시불 확장팩`,
         packCardPrice: `예정가 ₩10,000`,
         packCardDesc: `PD 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화`,
@@ -3539,11 +3594,11 @@
         title: `Haeba Helper`,
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack` },
-        viz: {"freeTitle": "Free right now — PD 50 songs + 20 of your own", "freeAria": "50 public-domain songs and 20 own songs free", "freePd": "Public domain", "freeMine": "My songs", "freeNote": "Free to use right now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["PD 100+ songs", "Unlimited own songs", "PC↔phone sync"]},
+        viz: {"freeTitle": "Free right now — PD 50 songs + 20 of your own", "freeAria": "50 public-domain songs and 20 own songs free", "freePd": "Public domain", "freeMine": "My songs", "freeNote": "Free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) are available now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["PD 100+ songs", "Unlimited own songs", "PC↔phone sync"]},
         aboutTitle: `Haeba explains AZC Sheet music`,
         aboutIntro: `AZC Sheet music is your piano sheet library where you keep scores and record practice status, difficulty and practice counts. These few points are all you need to get started.`,
         aboutCards: [
-          { t: `Free scores — PD 50 songs`, d: `50 public-domain scores (Intro 25 · Beginner 25) are free. The Intermediate and Advanced 50 songs open with the Expansion Pack.` },
+          { t: `Free scores — PD 50 songs`, d: `Free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5). The Expansion Pack opens all PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25).` },
           { t: `20 of your own songs free`, d: `In the My Sheets tab, you can use up to 20 of your own songs for free. The Expansion Pack opens unlimited own songs.` },
           { t: `Practice by difficulty`, d: `🌱 Intro · 📘 Beginner · 🔥 Intermediate · 👑 Advanced badges, practicing/mastered status, +1 practice count and BPM/bar notes. Practice mode (Slow 60 · Normal 90 · Fast 120) adds speed and scoring.` },
           { t: `A4 mic pitch tuner`, d: `In a song's detail sheet, tap 🥁 Metronome · 🎹 Tuning (A key) → 🎤 Measure my piano's A4. It listens to the A4 key and compares it with the reference; if it is off by ±20 cents or more it turns red and says "Tuning needed".` },
@@ -3563,7 +3618,7 @@
           { t: `Youngtong Piano Tuning`, d: `Tuning inquiries · booking: 0507-1454-1109 (Youngtong Piano Tuning). The button below dials right away.` }
         ],
         tuneCall: `📞 Call Youngtong Piano Tuning (0507-1454-1109)`,
-        packBadge: `🎁 You are currently using PD 50 songs + 20 of your own songs for free. The Expansion Pack is planned to launch officially in 2027 (demand survey).`,
+        packBadge: `🎁 You are currently using free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) + 20 of your own songs. The Expansion Pack is planned to launch officially in 2027 (demand survey).`,
         packCardName: `One-time Expansion Pack`,
         packCardPrice: `Planned price ₩10,000`,
         packCardDesc: `All PD 100+ songs · unlimited own songs · encrypted PC↔phone sync`,
@@ -3645,11 +3700,11 @@
         title: `ヘバアシスタント`,
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内` },
-        viz: {"freeTitle": "今すぐ無料 — PD 50曲 + マイ曲 20曲", "freeAria": "パブリックドメイン50曲とマイ曲20曲が無料", "freePd": "パブリックドメイン", "freeMine": "マイ曲", "freeNote": "現在無料でご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["PD 100曲+", "マイ曲 無制限", "PC↔スマホ同期"]},
+        viz: {"freeTitle": "今すぐ無料 — PD 50曲 + マイ曲 20曲", "freeAria": "パブリックドメイン50曲とマイ曲20曲が無料", "freePd": "パブリックドメイン", "freeMine": "マイ曲", "freeNote": "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["PD 100曲+", "マイ曲 無制限", "PC↔スマホ同期"]},
         aboutTitle: `ヘバが教える AZC 楽譜集`,
         aboutIntro: `AZC 楽譜集は、ピアノ楽譜をまとめて練習状態・難易度・練習回数を記録する楽譜帳です。下のポイントだけ押さえればすぐに慣れます。`,
         aboutCards: [
-          { t: `無料楽譜 — PD 50曲`, d: `パブリックドメイン楽譜 50曲（入門25・初級25）を無料でご利用いただけます。中級・上級の50曲は拡張パックで公開されます。` },
+          { t: `無料楽譜 — PD 50曲`, d: `無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックで全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されます。` },
           { t: `マイ曲 20曲 無料`, d: `マイ楽譜タブで、自分で追加したマイ曲 20曲まで無料でご利用いただけます。拡張パックが開くとマイ曲は無制限になります。` },
           { t: `難易度別の練習`, d: `🌱 入門 · 📘 初級 · 🔥 中級 · 👑 上級 バッジ、練習中・完奏の状態、+1 今日の練習 回数、BPM・小節メモを記録できます。練習進行モード（ゆっくり 60 · ふつう 90 · はやい 120）で速度と採点もできます。` },
           { t: `A4 マイク ピッチ調律測定器`, d: `曲の詳細画面で 🥁 メトロノーム · 🎹 調律 (Aキー) → 🎤 マイピアノの A4 測定 を押すと、マイクで A4 鍵盤の音を聞き取り、基準音と比べます。±20 cents 以上ずれると赤色で「調律が必要です」と表示します。` },
@@ -3669,7 +3724,7 @@
           { t: `ヨントンピアノ調律`, d: `調律のご相談・ご予約: 0507-1454-1109（ヨントンピアノ調律）。下のボタンからすぐに電話できます。` }
         ],
         tuneCall: `📞 0507-1454-1109 ヨントンピアノ調律に相談する`,
-        packBadge: `🎁 現在、PD 50曲 + マイ曲 20曲 を無料でご利用中です。拡張パックは 2027年 正式オープン予定（需要調査）です。`,
+        packBadge: `🎁 現在、無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5） + マイ曲 20曲 を無料でご利用中です。拡張パックは 2027年 正式オープン予定（需要調査）です。`,
         packCardName: `一括払い 拡張パック`,
         packCardPrice: `予定価格 ₩10,000`,
         packCardDesc: `PD 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期`,
@@ -3975,6 +4030,8 @@
       psGiftInputVal = "";
       psGiftMsg = { text: "", ok: false };
       psUpdateLifetimeDom();
+      try { if (typeof renderPdCounts === "function") renderPdCounts(); } catch (e) {}
+      try { if (typeof renderPdSongs === "function" && typeof currentSource !== "undefined" && currentSource === "pd") renderPdSongs(); } catch (e) {}
       try { if (typeof renderPickleHelper === "function") renderPickleHelper(); } catch (e) {}
       const body = document.getElementById("pickleHelperBody");
       if (body) body.scrollTop = 0;
