@@ -1174,6 +1174,41 @@
     .pickle-helper-invite-tip, .pickle-helper-invite-btn { overflow-wrap: anywhere; }
     .pickle-helper-invite-btn { max-width: 100%; min-width: 0; }
     .pk-note, .pk-inv-title, .pk-inv-sub, .pk-inv-url, .pk-inv-count, .pickle-helper-card-title { overflow-wrap: anywhere; }
+    /* v2.4: AZC 악보집 1회용 선물 코드 (YT-XXXX-XXXX) + 평생 이용권 */
+    .pk-gift { background: var(--fill); border: 1px solid rgba(128, 128, 128, 0.26); border-radius: 16px; padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+    .pk-gift.pk-gift-on { background: var(--pk-green-bg); border: 1.5px solid var(--pk-green); }
+    .pk-gift-head { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.4; }
+    .pk-gift-on .pk-gift-head { color: var(--pk-green-t); }
+    .pk-gift-desc { font-size: 12.5px; line-height: 1.55; color: var(--text); }
+    .pk-gift-row { display: flex; align-items: stretch; gap: 6px; min-width: 0; }
+    .pk-gift-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
+    .pk-gift-btn { flex: 0 0 auto; width: auto; min-width: 76px; min-height: 44px; padding: 0 14px; white-space: nowrap; font-size: 13.5px; }
+    .pk-gift-btn[disabled] { opacity: 0.6; }
+    .pk-gift-msg { font-size: 12px; font-weight: 700; line-height: 1.5; border-radius: 10px; padding: 8px 10px; }
+    .pk-gift-msg.err { color: var(--pk-red-t); background: var(--pk-red-bg); border: 1px solid var(--pk-red); }
+    .pk-gift-msg.ok { color: var(--pk-green-t); background: var(--pk-green-bg); border: 1px solid var(--pk-green); }
+    .pk-gift-note { font-size: 11.5px; font-weight: 700; line-height: 1.5; color: var(--pk-orange-t); }
+    .pk-gift-example { font-size: 12px; line-height: 1.55; color: var(--text); background: var(--pk-blue-bg); border-radius: 10px; padding: 8px 10px; }
+    .pk-gift-banner { padding: 10px 12px; border-radius: 12px; background: var(--pk-green-bg); border: 1px solid var(--pk-green); color: var(--pk-green-t); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+    .pk-gift-code { font-size: 12.5px; color: var(--pk-green-t); font-weight: 700; }
+    .pk-gift-code b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.03em; }
+    .pk-gift-steps { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+    .pk-gs-card { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 12px; background: var(--card); border: 1.5px solid rgba(128, 128, 128, 0.26); min-width: 0; }
+    .pk-gs-card.is-warn { border-color: var(--pk-orange); }
+    .pk-gs-card.is-on { border-color: var(--pk-green); background: var(--pk-green-bg); }
+    .pk-gs-ico { width: 30px; height: 40px; border-radius: 8px; border: 1.5px solid rgba(128, 128, 128, 0.45); background: var(--fill); display: grid; place-items: center; font-size: 16px; line-height: 1; flex-shrink: 0; }
+    .pk-gs-card.is-on .pk-gs-ico { width: 34px; height: 34px; border-radius: 999px; border-color: var(--pk-green); background: var(--pk-green-bg); }
+    .pk-gs-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .pk-gs-title { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+    .pk-gs-sub { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+    .pk-gs-badge { align-self: flex-start; display: inline-block; margin-top: 1px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; line-height: 1.5; color: var(--pk-red-t); background: var(--pk-red-bg); border: 1px solid var(--pk-red); }
+    .pk-gs-badge.ok { color: var(--pk-green-t); background: var(--pk-green-bg); border-color: var(--pk-green); }
+    .pk-gs-arrow { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--pk-blue-t); line-height: 1.2; }
+    .pk-gs-arrow span { letter-spacing: 0.04em; }
+    .pk-gs-arrow::before { content: "▼"; font-size: 8px; opacity: 0.75; }
+    .hero-lifetime-bar { display: none; margin-top: 9px; padding: 7px 11px; border-radius: 11px; background: #DCFCE7; border: 1px solid #86EFAC; color: #166534; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; overflow-wrap: anywhere; }
+    .hero-lifetime-bar.show { display: block; }
+    @media (prefers-color-scheme: dark) { .hero-lifetime-bar { background: rgba(31, 157, 87, 0.18); border-color: rgba(61, 214, 140, 0.45); color: #6FE0A8; } }
     #pickleHelperBackdrop.vv-fit .pickle-helper-sheet { max-height: 100%; }
     @container (max-width: 300px) {
       .pickle-helper-tabs { gap: 0; }
@@ -1282,6 +1317,7 @@
           </button>
         </div>
       </div>
+      <div class="hero-lifetime-bar" id="heroLifetimeBar">🎁 평생 이용권 활성 · 내 곡 무제한</div>
       <div class="hero-stats">
         <button class="stat-box" id="boxAll" type="button">
           <div class="stat-label">전체 악보</div>
@@ -1492,6 +1528,16 @@
             <button class="btn-primary" id="btnSaveTitle" type="button" style="width:auto;flex:0 0 auto;min-height:44px;padding:0 18px;white-space:nowrap;">저장</button>
           </div>
         </div>
+
+        <button class="tr-menu-item" id="btnMenuGift" type="button">
+          <div class="tr-menu-left">
+            <div>
+              <div class="tr-menu-title" id="menuGiftTitle">🎁 선물 코드로 활성화</div>
+              <div class="tr-menu-sub" id="menuGiftSub">조율 고객 감사 선물 · 평생 이용권</div>
+            </div>
+          </div>
+          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        </button>
 
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div class="tr-menu-title" id="menuQuickLabel">빠른 연결</div>
@@ -2029,6 +2075,11 @@
     });
 
     document.getElementById("btnAdd").addEventListener("click", () => {
+      if (!psLifetimeUnlocked() && getCustomIds().length >= psMineFreeLimit()) {
+        showToast(pkT().giftLimitToast || "무료 내 곡 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 곡을 무제한으로 열어 보세요.");
+        psOpenGiftTab();
+        return;
+      }
       document.getElementById("aTitle").value = "";
       document.getElementById("aArtist").value = "";
       document.getElementById("aCat").value = "kpop";
@@ -2046,6 +2097,12 @@
     });
 
     document.getElementById("btnSubmitAdd").addEventListener("click", () => {
+      if (!psLifetimeUnlocked() && getCustomIds().length >= psMineFreeLimit()) {
+        showToast(pkT().giftLimitToast || "");
+        document.getElementById("addBackdrop").classList.remove("open");
+        psOpenGiftTab();
+        return;
+      }
       const tAdd = UI_LANG[currentLang] || UI_LANG.ko;
       const title = document.getElementById("aTitle").value.trim();
       if (!title) { showToast(tAdd.titleRequired || "곡명을 입력해 주세요"); return; }
@@ -2261,11 +2318,16 @@
       const aLvAutoEl = document.getElementById("aLevelAuto"); if (aLvAutoEl && !aLvAutoEl.hidden) aLvAutoEl.textContent = t.levelAuto;
       document.querySelectorAll("#langSeg .tr-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
       document.getElementById("guideBody").innerHTML = t.guides[currentGuideTab] || t.guides.list;
+      if (typeof psUpdateLifetimeDom === "function") psUpdateLifetimeDom();
       if (typeof renderPickleHelper === "function") renderPickleHelper();
     }
 
     document.getElementById("btnMoreMenu").addEventListener("click", () => {
       document.getElementById("menuBackdrop").classList.add("open");
+    });
+    document.getElementById("btnMenuGift").addEventListener("click", () => {
+      document.getElementById("menuBackdrop").classList.remove("open");
+      psOpenGiftTab();
     });
     document.getElementById("btnCloseMenu").addEventListener("click", () => document.getElementById("menuBackdrop").classList.remove("open"));
     document.getElementById("menuBackdrop").addEventListener("click", e => {
@@ -3236,6 +3298,38 @@
         inviteEventNote: `초대는 링크 접속만으로 자동 기록돼요. (정식 오픈 전까지 보상 반영은 수동 처리 · 결제 없음)`,
         inviteTip: `더 세부적인 설명은 피클을 활용하세요.`,
         inviteBtn: `🎁 피클 무료 시작하기`,
+        giftTitle: `🎁 선물 코드로 활성화`,
+        giftDesc: `영통피아노조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000)을 1회용 코드로 이 기기에서 평생 무료로 이용하실 수 있어요. (내 곡 무제한)`,
+        giftPlaceholder: `YT-XXXX-XXXX`,
+        giftBtn: `활성화`,
+        giftBusy: `확인 중…`,
+        giftOneLine: `※ 1회용 — 실제 사용하실 기기(예: 자녀분 폰)에서 눌러 주세요.`,
+        giftExample: `예) 부모님이 받으신 경우, 1회용 코드이므로 실제 사용하실 자녀분 핸드폰으로 링크를 전달해 열어 활성화해 주세요. (부모님 폰에서 먼저 누르시면 자녀분 폰에서는 '이미 사용됨'으로 뜹니다.)`,
+        giftUrlBanner: `🎁 선물 코드가 입력되었어요. 실제 사용하실 기기(예: 자녀분 폰)인지 확인 후 [활성화]를 눌러 주세요.`,
+        giftOnTitle: `🎁 평생 이용권이 활성화되어 있어요`,
+        giftOnDesc: `조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000) 무료 이용권이 이 기기에 적용되었어요. 내 곡이 무제한으로 열려요.`,
+        giftOnCode: `등록 코드: {code}`,
+        giftBadgeOn: `🎁 평생 이용권 활성`,
+        giftHeroBar: `🎁 평생 이용권 활성 · 내 곡 무제한`,
+        giftMenuTitle: `🎁 선물 코드로 활성화`,
+        giftMenuSub: `조율 고객 감사 선물 · 평생 이용권`,
+        giftErrInvalid: `유효하지 않은 코드입니다. 코드를 다시 확인해 주세요.`,
+        giftErrUsed: `이미 사용된 선물 코드입니다. (다른 기기에서 활성화됨)`,
+        giftErrRevoked: `사용 중지된 코드입니다.`,
+        giftErrNet: `확인에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.`,
+        giftErrNetMini: `확인에 실패했어요. 미니앱에서는 연결이 제한될 수 있으니 azc.kr/sheet/ 웹에서 같은 코드를 입력해 주세요.`,
+        giftOkToast: `🎁 평생 이용권이 활성화되었어요! 내 곡 무제한`,
+        giftLimitToast: `무료 내 곡 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 곡을 무제한으로 열어 보세요.`,
+        giftStepsAria: `선물 코드 사용 순서: 1 부모님 폰에서 받기, 2 자녀분 폰에서 열기, 3 평생 이용권 활성`,
+        giftGs1Title: `1. 부모님 폰 — 링크 받기`,
+        giftGs1Sub: `카톡·문자로 선물 링크 받기`,
+        giftGs1Badge: `여기서 누르지 않기!`,
+        giftGsArrowSend: `전달`,
+        giftGs2Title: `2. 자녀분 폰 — 링크 열기`,
+        giftGs2Sub: `링크 열기 → 「🎁 선물 코드로 활성화」에서 [활성화] 1번 탭`,
+        giftGsArrowDone: `완료`,
+        giftGs3Title: `3. 평생 이용권 활성`,
+        giftGs3Sub: `🎁 내 곡 무제한 초록 배지 ON!`,
       },
       en: {
         title: `Haeba Helper`,
@@ -3310,6 +3404,38 @@
         inviteEventNote: `Invites are recorded automatically when a friend opens your link. (Rewards are applied manually before official launch · no payment)`,
         inviteTip: `Use Pickle for more detailed explanations.`,
         inviteBtn: `🎁 Try Pickle for Free`,
+        giftTitle: `🎁 Activate with a Gift Code`,
+        giftDesc: `A thank-you gift from Yeongtong Piano Tuning — use this one-time code on this device to enjoy the planned ₩10,000 Expansion Pack free for life. (Unlimited own songs)`,
+        giftPlaceholder: `YT-XXXX-XXXX`,
+        giftBtn: `Activate`,
+        giftBusy: `Checking…`,
+        giftOneLine: `※ One-time use — tap on the device that will actually use it (e.g. your child's phone).`,
+        giftExample: `e.g. If a parent received it: the code works only once, so forward the link to your child's phone and open and activate it there. (If it is tapped first on the parent's phone, the child's phone will show 'already used'.)`,
+        giftUrlBanner: `🎁 Your gift code is filled in. Please check this is the device that will use it (e.g. your child's phone), then tap [Activate].`,
+        giftOnTitle: `🎁 Lifetime pass is active`,
+        giftOnDesc: `Thank-you gift — your free pass for the planned ₩10,000 Expansion Pack is active on this device. Unlimited own songs are unlocked.`,
+        giftOnCode: `Registered code: {code}`,
+        giftBadgeOn: `🎁 Lifetime pass ON`,
+        giftHeroBar: `🎁 Lifetime pass active · unlimited own songs`,
+        giftMenuTitle: `🎁 Activate with a Gift Code`,
+        giftMenuSub: `Thank-you gift for tuning customers · lifetime pass`,
+        giftErrInvalid: `Invalid code. Please check the code again.`,
+        giftErrUsed: `This gift code has already been used. (Activated on another device)`,
+        giftErrRevoked: `This code has been revoked.`,
+        giftErrNet: `Could not verify. Check your internet connection and try again.`,
+        giftErrNetMini: `Could not verify. The mini-app may be offline — enter the same code at azc.kr/sheet/ on the web.`,
+        giftOkToast: `🎁 Lifetime pass activated! Unlimited own songs`,
+        giftLimitToast: `You've reached the free limit of 20 own songs. Unlock unlimited own songs with an Expansion Pack gift code.`,
+        giftStepsAria: `Gift code steps: 1 receive on the parent's phone, 2 open on the child's phone, 3 lifetime pass active`,
+        giftGs1Title: `1. Parent's phone — receive the link`,
+        giftGs1Sub: `Receive the gift link by KakaoTalk or text`,
+        giftGs1Badge: `Don't tap here!`,
+        giftGsArrowSend: `Forward`,
+        giftGs2Title: `2. Child's phone — open the link`,
+        giftGs2Sub: `Open the link → tap [Activate] once in 「🎁 Activate with a Gift Code」`,
+        giftGsArrowDone: `Done`,
+        giftGs3Title: `3. Lifetime pass active`,
+        giftGs3Sub: `🎁 Unlimited own songs — green badge ON!`,
       },
       ja: {
         title: `ヘバアシスタント`,
@@ -3384,6 +3510,38 @@
         inviteEventNote: `友だちがリンクを開くだけで自動で記録されます。（正式オープン前の報酬反映は手動対応・決済なし）`,
         inviteTip: `より詳しい説明はPickleをご利用ください。`,
         inviteBtn: `🎁 Pickleを無料で始める`,
+        giftTitle: `🎁 ギフトコードで有効化`,
+        giftDesc: `ヨントン・ピアノ調律のお客様への感謝ギフト — 1回限りのコードで、この端末で正式有料化予定の拡張パック（₩10,000）を生涯無料でご利用いただけます。（マイ曲 無制限）`,
+        giftPlaceholder: `YT-XXXX-XXXX`,
+        giftBtn: `有効化`,
+        giftBusy: `確認中…`,
+        giftOneLine: `※ 1回限り — 実際に使う端末（例：お子様のスマホ）で押してください。`,
+        giftExample: `例）ご両親が受け取った場合、コードは1回限りなので、実際に使うお子様のスマホにリンクを転送して開き、有効化してください。（ご両親のスマホで先に押すと、お子様のスマホでは「すでに使用済み」と表示されます。）`,
+        giftUrlBanner: `🎁 ギフトコードが入力されました。実際に使う端末（例：お子様のスマホ）か確認してから［有効化］を押してください。`,
+        giftOnTitle: `🎁 生涯利用券が有効です`,
+        giftOnDesc: `感謝ギフト — 正式有料化予定の拡張パック（₩10,000）の無料利用券がこの端末に適用されました。マイ曲が無制限に開きます。`,
+        giftOnCode: `登録コード: {code}`,
+        giftBadgeOn: `🎁 生涯利用券 有効`,
+        giftHeroBar: `🎁 生涯利用券 有効 · マイ曲 無制限`,
+        giftMenuTitle: `🎁 ギフトコードで有効化`,
+        giftMenuSub: `調律のお客様への感謝ギフト · 生涯利用券`,
+        giftErrInvalid: `無効なコードです。コードをもう一度確認してください。`,
+        giftErrUsed: `すでに使用されたギフトコードです。（別の端末で有効化済み）`,
+        giftErrRevoked: `使用停止されたコードです。`,
+        giftErrNet: `確認に失敗しました。インターネット接続を確認して再試行してください。`,
+        giftErrNetMini: `確認に失敗しました。ミニアプリでは接続が制限される場合があります。azc.kr/sheet/ のウェブで同じコードを入力してください。`,
+        giftOkToast: `🎁 生涯利用券が有効になりました！マイ曲 無制限`,
+        giftLimitToast: `無料のマイ曲20曲の上限に達しました。拡張パックのギフトコードでマイ曲を無制限にしましょう。`,
+        giftStepsAria: `ギフトコードの手順：1 ご両親のスマホで受け取る、2 お子様のスマホで開く、3 生涯利用券 有効`,
+        giftGs1Title: `1. ご両親のスマホ — リンクを受け取る`,
+        giftGs1Sub: `カカオトーク・SMSでギフトリンクを受け取る`,
+        giftGs1Badge: `ここで押さないで！`,
+        giftGsArrowSend: `転送`,
+        giftGs2Title: `2. お子様のスマホ — リンクを開く`,
+        giftGs2Sub: `リンクを開く → 「🎁 ギフトコードで有効化」で［有効化］を1回タップ`,
+        giftGsArrowDone: `完了`,
+        giftGs3Title: `3. 生涯利用券 有効`,
+        giftGs3Sub: `🎁 マイ曲 無制限 緑バッジ ON！`,
       }
     };
 
@@ -3480,6 +3638,193 @@
       if (ref) psRunRefHit(ref);
       psFetchRefStatus();
     }
+
+    // ---- v2.4 AZC 악보집 선물 코드 (1회용 YT-XXXX-XXXX · 확장팩 평생 무료 이용권) ----
+    const PS_LIFETIME_KEY = "ps_lifetime_unlocked";
+    const PS_LIFETIME_CODE_KEY = "ps_lifetime_code";
+    const PS_GIFT_RE = /^YT-[A-Z0-9]{4,8}(?:-[A-Z0-9]{4})?$/;
+    let psGiftPending = "";
+    let psGiftInputVal = "";
+    let psGiftBusy = false;
+    let psGiftMsg = { text: "", ok: false };
+
+    function psLifetimeUnlocked() {
+      try { return localStorage.getItem(PS_LIFETIME_KEY) === "1"; } catch (e) { return false; }
+    }
+    function psLifetimeCode() {
+      try { return String(localStorage.getItem(PS_LIFETIME_CODE_KEY) || "").trim().toUpperCase(); } catch (e) { return ""; }
+    }
+    function psNormGiftCode(v) {
+      const s = String(v == null ? "" : v).trim().toUpperCase();
+      return PS_GIFT_RE.test(s) ? s : "";
+    }
+    function psGiftFromUrl() {
+      try {
+        const m = /[?&]gift=([^&#]*)/.exec(location.search || "");
+        if (!m) return "";
+        return psNormGiftCode(decodeURIComponent(m[1].replace(/\+/g, " ")));
+      } catch (e) { return ""; }
+    }
+    // 무료 내 곡 한도: 20곡 + 이번 달 초대 보너스(+5곡씩) · 평생 이용권 활성 시 무제한
+    function psMineFreeLimit() {
+      const bonus = (psRefStatus && psRefStatus.bonusSongs) ? (Number(psRefStatus.bonusSongs) || 0) : 0;
+      return 20 + bonus;
+    }
+    function psUpdateLifetimeDom() {
+      const d = (typeof pkT === "function") ? pkT() : {};
+      const on = psLifetimeUnlocked();
+      const bar = document.getElementById("heroLifetimeBar");
+      if (bar) {
+        bar.textContent = d.giftHeroBar || "🎁 평생 이용권 활성 · 내 곡 무제한";
+        bar.classList.toggle("show", on);
+      }
+      const mt = document.getElementById("menuGiftTitle");
+      if (mt) mt.textContent = d.giftMenuTitle || "🎁 선물 코드로 활성화";
+      const ms = document.getElementById("menuGiftSub");
+      if (ms) ms.textContent = d.giftMenuSub || "조율 고객 감사 선물 · 평생 이용권";
+    }
+    function psOpenGiftTab() {
+      try {
+        pickleHelperTab = "pack";
+        pkView = "list";
+        const bd = document.getElementById("pickleHelperBackdrop");
+        if (bd) {
+          if (typeof renderPickleHelper === "function") renderPickleHelper();
+          bd.classList.add("open");
+          const body = document.getElementById("pickleHelperBody");
+          if (body) body.scrollTop = 0;
+        }
+      } catch (e) {}
+    }
+    function psGiftStepsHtml(d) {
+      return '<div class="pk-gift-steps" role="group" aria-label="' + pkEsc(d.giftStepsAria || "") + '">'
+        + '<div class="pk-gs-card is-warn">'
+        + '<span class="pk-gs-ico" aria-hidden="true">📱</span>'
+        + '<div class="pk-gs-body"><div class="pk-gs-title">' + pkEsc(d.giftGs1Title || "") + '</div><div class="pk-gs-sub">' + pkEsc(d.giftGs1Sub || "") + '</div><span class="pk-gs-badge">' + pkEsc(d.giftGs1Badge || "") + '</span></div>'
+        + '</div>'
+        + '<div class="pk-gs-arrow" aria-hidden="true"><span>' + pkEsc(d.giftGsArrowSend || "") + '</span></div>'
+        + '<div class="pk-gs-card">'
+        + '<span class="pk-gs-ico" aria-hidden="true">🎁</span>'
+        + '<div class="pk-gs-body"><div class="pk-gs-title">' + pkEsc(d.giftGs2Title || "") + '</div><div class="pk-gs-sub">' + pkEsc(d.giftGs2Sub || "") + '</div></div>'
+        + '</div>'
+        + '<div class="pk-gs-arrow" aria-hidden="true"><span>' + pkEsc(d.giftGsArrowDone || "") + '</span></div>'
+        + '<div class="pk-gs-card is-on">'
+        + '<span class="pk-gs-ico" aria-hidden="true">✅</span>'
+        + '<div class="pk-gs-body"><div class="pk-gs-title">' + pkEsc(d.giftGs3Title || "") + '</div><div class="pk-gs-sub">' + pkEsc(d.giftGs3Sub || "") + '</div><span class="pk-gs-badge ok">' + pkEsc(d.giftBadgeOn || "") + '</span></div>'
+        + '</div>'
+        + '</div>';
+    }
+    function pkGiftCardHtml(d) {
+      if (psLifetimeUnlocked()) {
+        const code = psLifetimeCode();
+        const codeLine = code ? '<div class="pk-gift-code">' + pkEsc(String(d.giftOnCode || "등록 코드: {code}").split("{code}").join(code)) + '</div>' : "";
+        return '<div class="pk-gift pk-gift-on" id="pkGiftCard">'
+          + '<div class="pk-gift-head">' + pkEsc(d.giftOnTitle || "") + '</div>'
+          + '<div class="pk-gift-desc">' + pkEsc(d.giftOnDesc || "") + '</div>'
+          + codeLine
+          + '<span class="pk-gs-badge ok">' + pkEsc(d.giftBadgeOn || "") + '</span>'
+          + '</div>';
+      }
+      const showBanner = !!psGiftPending || !!psGiftFromUrl();
+      const fill = psGiftPending || psGiftInputVal || "";
+      const msgHtml = (psGiftMsg && psGiftMsg.text)
+        ? '<div class="pk-gift-msg ' + (psGiftMsg.ok ? "ok" : "err") + '" id="pkGiftMsg" role="alert">' + pkEsc(psGiftMsg.text) + '</div>'
+        : '<div class="pk-gift-msg" id="pkGiftMsg" role="alert" hidden></div>';
+      return (showBanner ? '<div class="pk-gift-banner" id="pkGiftUrlBanner">' + pkEsc(d.giftUrlBanner || "") + '</div>' : '')
+        + '<div class="pk-gift" id="pkGiftCard">'
+        + '<div class="pk-gift-head">' + pkEsc(d.giftTitle || "") + '</div>'
+        + '<div class="pk-gift-desc">' + pkEsc(d.giftDesc || "") + '</div>'
+        + '<div class="pk-gift-row">'
+        + '<input class="input pk-gift-input" id="pkGiftInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="' + pkEsc(d.giftPlaceholder || "YT-XXXX-XXXX") + '" aria-label="' + pkEsc(d.giftTitle || "선물 코드") + '" value="' + pkEsc(fill) + '">'
+        + '<button class="btn-primary pk-gift-btn" id="pkGiftBtn" type="button" data-pk="giftredeem">' + pkEsc(psGiftBusy ? (d.giftBusy || "확인 중…") : (d.giftBtn || "활성화")) + '</button>'
+        + '</div>'
+        + msgHtml
+        + '<div class="pk-gift-note">' + pkEsc(d.giftOneLine || "") + '</div>'
+        + '<div class="pk-gift-example">' + pkEsc(d.giftExample || "") + '</div>'
+        + psGiftStepsHtml(d)
+        + '</div>';
+    }
+    function psSetGiftMsg(text, ok) {
+      psGiftMsg = { text: text || "", ok: !!ok };
+      const el = document.getElementById("pkGiftMsg");
+      if (el) {
+        el.textContent = text || "";
+        el.hidden = !text;
+        el.className = "pk-gift-msg " + (ok ? "ok" : "err");
+      }
+    }
+    function psSetGiftBusy(on) {
+      psGiftBusy = !!on;
+      const btn = document.getElementById("pkGiftBtn");
+      const d = pkT();
+      if (btn) {
+        btn.disabled = !!on;
+        btn.textContent = on ? (d.giftBusy || "확인 중…") : (d.giftBtn || "활성화");
+      }
+    }
+    function psApplyLifetimeUnlock(code) {
+      try {
+        localStorage.setItem(PS_LIFETIME_KEY, "1");
+        localStorage.setItem(PS_LIFETIME_CODE_KEY, code || "");
+      } catch (e) {}
+      psGiftPending = "";
+      psGiftInputVal = "";
+      psGiftMsg = { text: "", ok: false };
+      psUpdateLifetimeDom();
+      try { if (typeof renderPickleHelper === "function") renderPickleHelper(); } catch (e) {}
+      const body = document.getElementById("pickleHelperBody");
+      if (body) body.scrollTop = 0;
+    }
+    function psRedeemGift() {
+      if (psGiftBusy) return;
+      const d = pkT();
+      const input = document.getElementById("pkGiftInput");
+      const raw = input ? input.value : (psGiftPending || psGiftInputVal);
+      const code = psNormGiftCode(raw);
+      if (!code) {
+        psSetGiftMsg(d.giftErrInvalid || "유효하지 않은 코드입니다. 코드를 다시 확인해 주세요.", false);
+        if (input) { try { input.focus(); } catch (e) {} }
+        return;
+      }
+      if (!psVisitorId) psEnsureRefIdentity();
+      if (!psVisitorId) { psSetGiftMsg(d.giftErrNet || "", false); return; }
+      psSetGiftMsg("", true);
+      psSetGiftBusy(true);
+      fetch(SHEET_REF_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "sheet_gift_redeem", code: code, deviceId: psVisitorId })
+      }).then(r => r.json()).then(res => {
+        psSetGiftBusy(false);
+        if (res && res.ok && res.plan === "lifetime") {
+          psApplyLifetimeUnlock(code);
+          showToast(d.giftOkToast || "🎁 평생 이용권이 활성화되었어요! 내 곡 무제한");
+          return;
+        }
+        const err = res && res.error;
+        let msg = (!pkIsWeb() && d.giftErrNetMini) ? d.giftErrNetMini : (d.giftErrNet || "확인에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+        if (err === "invalid_code") msg = d.giftErrInvalid || msg;
+        else if (err === "already_used") msg = d.giftErrUsed || msg;
+        else if (err === "revoked") msg = d.giftErrRevoked || msg;
+        psSetGiftMsg(msg, false);
+      }).catch(() => {
+        psSetGiftBusy(false);
+        psSetGiftMsg((!pkIsWeb() && d.giftErrNetMini) ? d.giftErrNetMini : (d.giftErrNet || "확인에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."), false);
+      });
+    }
+    function psInitGift() {
+      const g = psGiftFromUrl();
+      if (g && !psLifetimeUnlocked()) {
+        psGiftPending = g;
+        psGiftInputVal = g;
+        setTimeout(() => {
+          psOpenGiftTab();
+          const inp = document.getElementById("pkGiftInput");
+          if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+        }, 80);
+      }
+      psUpdateLifetimeDom();
+    }
     let pickleHelperTab = "about";
     let pkView = "list";
     let pkEmail = "";
@@ -3565,6 +3910,7 @@
           + '<button class="btn-primary" type="button" data-pk="doneclose" style="margin-top:8px;">' + pkEsc(d.doneClose) + '</button>';
       }
       return banner
+        + pkGiftCardHtml(d)
         + '<button class="pk-card" type="button" data-pk="open">'
         + '<span class="pk-card-top"><span class="pk-card-name">' + pkEsc(d.packCardName) + '</span><span class="pk-card-price">' + pkEsc(d.packCardPrice) + '</span></span>'
         + '<span class="pk-card-desc">' + pkEsc(d.packCardDesc) + '</span>'
@@ -3724,6 +4070,7 @@
           pkCopyText(pkMailParts().text).then((ok) => showToast(ok ? d.copyToast : d.copyFailToast));
         }
         else if (act === "doneclose") { close(); }
+        else if (act === "giftredeem") { psRedeemGift(); }
         else if (act === "invitecopy") {
           pkCopyText(psInviteUrl()).then((ok) => showToast(ok ? d.inviteCopied : d.inviteCopyFail));
         }
@@ -3738,6 +4085,10 @@
       });
       if (body) body.addEventListener("input", (e) => {
         if (e.target && e.target.id === "pkEmailInput") pkEmail = e.target.value;
+        if (e.target && e.target.id === "pkGiftInput") psGiftInputVal = e.target.value;
+      });
+      if (body) body.addEventListener("keydown", (e) => {
+        if (e.target && e.target.id === "pkGiftInput" && e.key === "Enter") { e.preventDefault(); psRedeemGift(); }
       });
       const syncFab = () => {
         const anyOpen = !!document.querySelector(".backdrop.open");
@@ -3750,6 +4101,7 @@
       renderPickleHelper();
     })();
     psInitSheetRef();
+    psInitGift();
     applyLang(currentLang);
     initPdSource();
   </script>
