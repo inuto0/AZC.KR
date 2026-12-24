@@ -103,9 +103,10 @@
     }
     iframe {
       width: 100%;
-      height: 1320px;
+      height: 1225px;
       border: none;
       border-radius: 10px;
+      overflow: auto;
     }
     .fallback {
       margin-top: 10px;
@@ -155,8 +156,22 @@
       body { padding: 12px 10px 30px; }
       .container { padding: 20px 14px 16px; }
       h1 { font-size: 23px; }
-      iframe { height: 1480px; }
     }
+    /* Google Form 높이: Playwright(Chromium·ko-KR)로 폭별 설문지 실제 콘텐츠 바닥을 측정해
+       기기 폰트 차이(+~35px) · 하단 고정 고객센터 버튼 자리(48+5px) · 여유(9px)만 남긴 값.
+       내용이 늘어나도(검증 오류 등) iframe 안에서 스크롤(scrolling="yes" / overflow:auto)되므로 잘리지 않는다. */
+    @media (max-width: 730px) { iframe { height: 1235px; } }
+    @media (max-width: 675px) { iframe { height: 1255px; } }
+    @media (max-width: 515px) { iframe { height: 1295px; } }
+    @media (max-width: 475px) { iframe { height: 1315px; } }
+    @media (max-width: 465px) { iframe { height: 1335px; } }
+    @media (max-width: 425px) { iframe { height: 1355px; } }
+    @media (max-width: 405px) { iframe { height: 1375px; } }
+    @media (max-width: 390px) { iframe { height: 1395px; } }
+    @media (max-width: 375px) { iframe { height: 1415px; } }
+    @media (max-width: 355px) { iframe { height: 1500px; } }
+    @media (max-width: 345px) { iframe { height: 1535px; } }
+    @media (max-width: 335px) { iframe { height: 1555px; } }
   </style>
 </head>
 <body>
@@ -187,6 +202,7 @@
       id="betaForm"
       src="https://docs.google.com/forms/d/e/1FAIpQLSceE2DaAsgQWK8GKbTp90SGXS9fHDBzKn-9YUt9Wxz8yRLHAA/viewform?embedded=true"
       title="AZC X 무료 회원 가입 (Beta 신청) 신청서"
+      scrolling="yes"
       loading="lazy">
       로드 중…
     </iframe>
