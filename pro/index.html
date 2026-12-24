@@ -2184,8 +2184,6 @@
       .rp-summary .rp-k { color: #9CA3AF; }
       .rp-summary strong { color: #F9FAFB; }
     }
-    .rp-tier-notice { padding: 9px 11px; border-radius: 10px; font-size: 12px; line-height: 1.45; background: var(--blue-bg); color: var(--blue); }
-    .chip.rp-locked { opacity: 0.42; }
     /* v1.9 Friend referral bonus card (Refresh +1) */
     .rp-ref-card { padding: 12px 14px; border-radius: 12px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; display: grid; gap: 7px; font-size: 13px; }
     .rp-ref-title { font-weight: 800; font-size: 13px; color: #1E3A8A; }
@@ -2742,7 +2740,6 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <div style="display:flex;justify-content:space-between;gap:10px;"><span class="rp-k" id="rpKNext">다음 Refresh 가능일</span><strong id="rpNextText">지금 가능</strong></div>
           <div style="display:flex;justify-content:space-between;gap:10px;"><span class="rp-k" id="rpKWait">남은 대기시간</span><strong id="rpWaitText">0일</strong></div>
         </div>
-        <div id="rpTierNotice" class="rp-tier-notice" hidden></div>
         <div class="rp-ref-card" id="rpRefCard">
           <div class="rp-ref-title" id="rpRefTitle">🎁 내 추천 코드 · 친구 추천 이벤트</div>
           <div class="rp-ref-code-row">
@@ -2754,7 +2751,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         </div>
         <div class="card-cap" id="rpMessage" style="line-height:1.5;font-size:13px;"></div>
         <div class="card-cap" id="rpPolicyNote" style="padding:8px 10px;border-radius:8px;background:#FFFBEB;color:#92400E;font-size:12px;line-height:1.45;">
-          회원 등급(Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 서버(refresh_status · refresh_consume) 응답이 오면 서버 기준을 우선 적용합니다.
+          회원 등급(AZC X Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 다른 등급 탭은 정책 안내용이며, 실제 Refresh는 서버 기준(회원 등급)으로 적용됩니다.
         </div>
       </div>
       <div style="flex-shrink:0;padding:10px 16px 14px;border-top:1px solid #E5E7EB;display:grid;gap:8px;">
@@ -2764,8 +2761,6 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <div style="font-weight:800;margin-bottom:4px;">www.azc.kr에서 27년 3월 발매 예정</div>
           <a href="https://www.azc.kr" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:7px 14px;border-radius:999px;background:#1D4ED8;color:#FFFFFF;font-size:12.5px;font-weight:700;text-decoration:none;">www.azc.kr 바로가기 ↗</a>
         </div>
-        <button class="btn-ghost" id="btnRpPreview" type="button" hidden style="justify-content:center;min-height:38px;font-size:12px;">관리자 미리보기: 꺼짐</button>
-        <button class="btn-ghost" id="btnRpClearRecord" type="button" style="justify-content:center;min-height:40px;font-size:12.5px;">테스트 기록 초기화</button>
       </div>
     </div>
   </div>
@@ -3434,8 +3429,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       <div class="pickle-helper-body" id="pickleHelperBody"></div>
     <div class="pickle-helper-invite" id="pickleHelperInvite">
       <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">좀 더 세부적인 설명은 피클에게 물어보세요. 자세히 설명해 줍니다.</div>
-      <a class="pickle-helper-invite-btn" id="pickleHelperInviteBtn" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer">🎁 피클 무료 시작하기 (전체 초기화 티켓)</a>
-      <div class="pickle-helper-invite-note" id="pickleHelperInviteNote">초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!</div>
+      <a class="pickle-helper-invite-btn" id="pickleHelperInviteBtn" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer">🎁 피클 무료 시작하기</a>
+      <div class="pickle-helper-invite-note" id="pickleHelperInviteNote">초대 링크로 가입 완료하면 두 분 다 무료 혜택을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!</div>
     </div>
       <div class="pickle-helper-actions">
         <button class="btn-primary" id="btnPickleHelperCsv" type="button">CSV 업로드 열기</button>
@@ -5440,8 +5435,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         inviteTipUpload: "어려우시죠? 피클을 활용하시면 쉽게 CSV 등의 복잡한 업무도 해결할 수 있어요.",
         inviteTipSecurity: "아이고, 머리야. 어려운 보안 용어. 피클에게 물어보시면 친절하게 설명해 줍니다.",
         inviteTipMore: "다른 기능들도 궁금하시면 피클을 사용해 보세요! 친절하게 안내해 줍니다.",
-        inviteBtn: "🎁 피클 무료 시작하기 (전체 초기화 티켓)",
-        inviteNote: "초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
+        inviteBtn: "🎁 피클 무료 시작하기",
+        inviteNote: "초대 링크로 가입 완료하면 두 분 다 무료 혜택을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
       },
       en: {
         title: "Pickle Helper",
@@ -5492,8 +5487,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         inviteTipUpload: "Feeling tricky? With Pickle, you can easily handle CSV uploads and other complex tasks.",
         inviteTipSecurity: "Confusing security terms? Ask Pickle and it will explain them kindly and clearly.",
         inviteTipMore: "Curious about other features? Try Pickle — it will gladly guide you through everything.",
-        inviteBtn: "🎁 Start Pickle Free (Reset Ticket)",
-        inviteNote: "If you sign up through the invite link, both of you get a full reset ticket. Already using Pickle? Just close this and enjoy!"
+        inviteBtn: "🎁 Try Pickle for Free",
+        inviteNote: "Complete sign-up through the invite link and you both get a free benefit. Already using Pickle? Just close this and enjoy!"
       },
       ja: {
         title: "Pickle ヘルパー",
@@ -5544,8 +5539,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         inviteTipUpload: "難しく感じますか？Pickleを使えば、CSVなどの複雑な作業もかんたんに解決できます。",
         inviteTipSecurity: "むずかしいセキュリティ用語も、Pickleに聞けばやさしく説明してくれます。",
         inviteTipMore: "ほかの機能も気になる方はPickleを使ってみてください。ていねいに案内してくれます。",
-        inviteBtn: "🎁 Pickleを無料で始める（リセット券）",
-        inviteNote: "招待リンクから登録を完了すると、お二人ともリセット券がもらえます。すでにPickleをお使いの方は閉じてそのままご利用ください。"
+        inviteBtn: "🎁 Pickleを無料で始める",
+        inviteNote: "招待リンクから登録を完了すると、お二人とも無料特典を受け取れます。すでにPickleをお使いの方は閉じてそのままご利用ください。"
       }
     };
 
@@ -6785,11 +6780,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     const RP_PLAN_KEY = "dash_refresh_plan";
     const RP_LAST_KEY = "dash_last_refresh_at";
     const RP_WELCOME_KEY = "dash_welcome_used";
-    const RP_PREVIEW_KEY = "dash_refresh_preview";
     const RP_SESSION_KEY = "azcx_member_session_v1";
     const RP_API_URL = "https://script.google.com/macros/s/AKfycbyCmxXGVtlFRzcWdGWhv8YFZqtefNt_nz9AVogaXmLGvfVC2LLVMmpuIUrBg5PBsaJJXg/exec";
-    const RP_TIER_ORDER = { free: 0, beta: 1, pro: 2 };
-    const RP_TIER_LABELS = { free: "Free", beta: "Beta", pro: "Pro" };
     let rpServerStatus = null;
     let rpServerCheckedFor = "";
 
@@ -6821,15 +6813,20 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       if (t) return t;
       return sess.isPro ? "pro" : "beta";
     }
-    function isRpPreviewOn() {
-      return localStorage.getItem(RP_PREVIEW_KEY) === "1";
+    let rpViewTier = "";
+    // Old local-test flag: ignore and clean up any leftover value.
+    function clearLegacyRefreshPreview() {
+      try {
+        localStorage.removeItem("dash_refresh_preview");
+        localStorage.removeItem("rp_preview_on");
+      } catch (e) {}
     }
+    clearLegacyRefreshPreview();
     function getRpPlan() {
       const memberTier = getMemberTier();
-      const preview = rpNormalizeTier(localStorage.getItem(RP_PLAN_KEY));
-      if (!memberTier) return preview || "beta";
-      if (isRpPreviewOn()) return preview || memberTier;
-      return memberTier;
+      const saved = rpNormalizeTier(localStorage.getItem(RP_PLAN_KEY));
+      if (!memberTier) return saved || "beta";
+      return rpViewTier || memberTier;
     }
 
     function evalRefreshPolicy(plan, lastIso, welcomeUsed, nowDate) {
@@ -6945,17 +6942,11 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         msgBetaWait: "이번 주 Beta Refresh를 사용하셨습니다. 다음 가능일은 {next}(7일 후)입니다.",
         msgProOk: "AZC X Pro 일일 Refresh를 지금 사용하실 수 있습니다. 매일 1회 최신 정보로 갱신됩니다.",
         msgProWait: "오늘({last}) Pro Refresh를 이미 사용하셨습니다. 내일({next}) 다시 가능합니다.",
-        tierLocked: "현재 회원 등급: {tier} · 등급에 맞는 정책으로 자동 고정됩니다.",
-        previewNotice: "관리자 미리보기 ON · 실제 회원 등급은 {tier}이며 임시 등급으로 확인 중입니다.",
-        previewBtn: "관리자 미리보기: ", on: "켜짐", off: "꺼짐",
-        lockedHigher: "{cur} 등급에서는 {target} Refresh를 사용할 수 없습니다.",
-        lockedOther: "현재 회원 등급({cur})으로 고정되어 있습니다. 미리보기는 관리자 미리보기를 켜서 확인하세요.",
         runRefresh: "Refresh 실행", waitInfo: "다음 가능일 안내",
         consumeOk: "Refresh를 실행했어요. 최신 정보로 갱신합니다.",
         consumeWait: "아직 Refresh할 수 없어요. 다음 가능일을 확인해 주세요.",
         serverNote: " · 서버 기준",
-        cleared: "테스트용 Refresh·웰컴 기록을 초기화했어요",
-        policyNote: "회원 등급(Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 서버(refresh_status · refresh_consume) 응답이 오면 서버 기준을 우선 적용합니다.",
+        policyNote: "회원 등급(AZC X Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 다른 등급 탭은 정책 안내용이며, 실제 Refresh는 서버 기준(회원 등급)으로 적용됩니다.",
         refTitle: "🎁 내 추천 코드 · 친구 추천 이벤트",
         refBonus: "보유 추가 Refresh: {n}회",
         refNotice: "친구가 가입 시 내 추천 코드를 입력하면 Refresh 추가 +1회가 자동 지급돼요! (월 최대 5회)",
@@ -6982,17 +6973,11 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         msgBetaWait: "You used this week's Beta Refresh. Next available: {next} (7 days later).",
         msgProOk: "Your AZC X Pro daily Refresh is available now. It refreshes once a day.",
         msgProWait: "You already used today's ({last}) Pro Refresh. Available again tomorrow ({next}).",
-        tierLocked: "Member tier: {tier} · Policy is locked to your tier.",
-        previewNotice: "Admin preview ON · Your real tier is {tier}; you are previewing a temporary tier.",
-        previewBtn: "Admin preview: ", on: "ON", off: "OFF",
-        lockedHigher: "{cur} tier cannot use {target} Refresh.",
-        lockedOther: "Locked to your current tier ({cur}). Turn on Admin preview to try other tiers.",
         runRefresh: "Run Refresh", waitInfo: "Next available info",
         consumeOk: "Refresh started. Updating with the latest data.",
         consumeWait: "Refresh is not available yet. Check the next available date.",
         serverNote: " · server-based",
-        cleared: "Test Refresh/welcome records cleared",
-        policyNote: "Refresh policy is locked to your member tier (Free · Beta · Pro). When the server (refresh_status · refresh_consume) responds, the server rule takes priority.",
+        policyNote: "Refresh policy follows your member tier (AZC X Free · Beta · Pro). Other tier tabs are for policy reference only; actual Refresh is applied by the server based on your tier.",
         refTitle: "🎁 My Referral Code · Friend Referral Event",
         refBonus: "Extra Refresh tickets: {n}",
         refNotice: "When a friend signs up with your referral code, you automatically get +1 extra Refresh! (Up to 5/month)",
@@ -7019,17 +7004,11 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         msgBetaWait: "今週の Beta Refresh を使用しました。次回可能日は {next}（7日後）です。",
         msgProOk: "AZC X Pro の毎日 Refresh が今すぐ使えます。毎日1回最新情報へ更新されます。",
         msgProWait: "本日（{last}）の Pro Refresh は使用済みです。明日（{next}）に再び可能です。",
-        tierLocked: "会員ランク: {tier} · ランクに合わせた方針に自動固定されます。",
-        previewNotice: "管理者プレビュー ON · 実際の会員ランクは {tier} で、一時ランクを確認中です。",
-        previewBtn: "管理者プレビュー: ", on: "オン", off: "オフ",
-        lockedHigher: "{cur} ランクでは {target} Refresh を利用できません。",
-        lockedOther: "現在の会員ランク（{cur}）に固定されています。プレビューは管理者プレビューをオンにしてください。",
         runRefresh: "Refresh 実行", waitInfo: "次回可能日のご案内",
         consumeOk: "Refresh を実行しました。最新情報に更新します。",
         consumeWait: "まだ Refresh できません。次回可能日をご確認ください。",
         serverNote: " · サーバー基準",
-        cleared: "テスト用 Refresh・ウェルカム記録を初期化しました",
-        policyNote: "会員ランク（Free · Beta · Pro）に合わせて Refresh 方針が固定されます。サーバー（refresh_status · refresh_consume）の応答がある場合はサーバー基準を優先します。",
+        policyNote: "会員ランク（AZC X Free · Beta · Pro）に合わせて Refresh 方針が自動固定されます。他のランクのタブは方針のご案内用で、実際の Refresh はサーバー基準（会員ランク）で適用されます。",
         refTitle: "🎁 私の紹介コード · お友達紹介イベント",
         refBonus: "保有追加 Refresh: {n}回",
         refNotice: "お友達が登録時に紹介コードを入力すると、Refresh 追加 +1回が自動付与されます！（月最大5回）",
@@ -7048,8 +7027,6 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     function renderRefreshPolicy() {
       const T = RP_I18N[rpLang()] || RP_I18N.ko;
       const plan = getRpPlan();
-      const memberTier = getMemberTier();
-      const previewOn = isRpPreviewOn();
       const lastIso = localStorage.getItem(RP_LAST_KEY) || "";
       const welcomeUsed = localStorage.getItem(RP_WELCOME_KEY) === "1";
       const local = evalRefreshPolicy(plan, lastIso, welcomeUsed, new Date());
@@ -7079,9 +7056,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         if (!b) return;
         b.textContent = T.btn[t];
         b.classList.toggle("active", plan === t);
-        const locked = !!(memberTier && !previewOn && t !== memberTier);
-        b.classList.toggle("rp-locked", locked);
-        if (locked) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled");
+        b.removeAttribute("aria-disabled");
       });
 
       const kMap = { rpKStatus: T.kStatus, rpKLast: T.kLast, rpKNext: T.kNext, rpKWait: T.kWait };
@@ -7105,20 +7080,6 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       if (st.source === "server") msg += T.serverNote;
       document.getElementById("rpMessage").textContent = msg;
 
-      const notice = document.getElementById("rpTierNotice");
-      if (notice) {
-        let nTxt = "";
-        if (memberTier && !previewOn) nTxt = T.tierLocked.replace("{tier}", "AZC X " + (RP_TIER_LABELS[memberTier] || memberTier));
-        else if (memberTier && previewOn) nTxt = T.previewNotice.replace("{tier}", "AZC X " + (RP_TIER_LABELS[memberTier] || memberTier));
-        notice.hidden = !nTxt;
-        notice.textContent = nTxt;
-      }
-
-      const pvBtn = document.getElementById("btnRpPreview");
-      if (pvBtn) {
-        pvBtn.hidden = !memberTier;
-        pvBtn.textContent = T.previewBtn + (previewOn ? T.on : T.off);
-      }
       const reqBtn = document.getElementById("btnRpRequest");
       if (reqBtn) reqBtn.textContent = st.allowed ? (st.reason === "bonus" ? T.runBonus.replace("{n}", String(bonusN)) : T.runRefresh) : T.waitInfo;
       const noteEl = document.getElementById("rpPolicyNote");
@@ -7135,21 +7096,10 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const refCopyBtn = document.getElementById("btnRpCopyRefCode");
       if (refCopyBtn) refCopyBtn.textContent = T.refCopy;
     }
-    function showRpTierBlocked(targetTier) {
-      const T = RP_I18N[rpLang()] || RP_I18N.ko;
-      const memberTier = getMemberTier();
-      const notice = document.getElementById("rpTierNotice");
-      if (!notice) return;
-      const curLbl = "AZC X " + (RP_TIER_LABELS[memberTier] || memberTier);
-      const tgtLbl = "AZC X " + (RP_TIER_LABELS[targetTier] || targetTier);
-      notice.hidden = false;
-      notice.textContent = (memberTier && RP_TIER_ORDER[targetTier] > RP_TIER_ORDER[memberTier])
-        ? T.lockedHigher.replace("{cur}", curLbl).replace("{target}", tgtLbl)
-        : T.lockedOther.replace("{cur}", curLbl);
-      if (typeof showToast === "function") showToast(notice.textContent);
-    }
     document.getElementById("btnHeroRefresh").addEventListener("click", () => {
       fetchLiveCatalog({ manual: true });
+      clearLegacyRefreshPreview();
+      rpViewTier = "";
       document.getElementById("rpProNotice").hidden = true;
       renderRefreshPolicy();
       document.getElementById("refreshPolicyBackdrop").classList.add("open");
@@ -7199,23 +7149,21 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     });
     function selectRpTier(tier) {
       const memberTier = getMemberTier();
-      const previewOn = isRpPreviewOn();
-      if (memberTier && !previewOn) {
-        if (tier !== memberTier) showRpTierBlocked(tier);
+      if (!memberTier) {
+        localStorage.setItem(RP_PLAN_KEY, tier);
+        rpServerStatus = null;
+        renderRefreshPolicy();
         return;
       }
-      localStorage.setItem(RP_PLAN_KEY, tier);
-      rpServerStatus = null;
+      // Tabs other than my tier are a read-only policy guide; Reset on modal open.
+      rpViewTier = (tier === memberTier) ? "" : tier;
       renderRefreshPolicy();
     }
     document.getElementById("btnRpPlanFree").addEventListener("click", () => selectRpTier("free"));
     document.getElementById("btnRpPlanBeta").addEventListener("click", () => selectRpTier("beta"));
     document.getElementById("btnRpPlanPro").addEventListener("click", () => selectRpTier("pro"));
-    document.getElementById("btnRpPreview").addEventListener("click", () => {
-      localStorage.setItem(RP_PREVIEW_KEY, isRpPreviewOn() ? "0" : "1");
-      renderRefreshPolicy();
-    });
     document.getElementById("btnRpRequest").addEventListener("click", () => {
+      rpViewTier = "";
       const notice = document.getElementById("rpProNotice");
       const T = RP_I18N[rpLang()] || RP_I18N.ko;
       const sess = getRpSession();
@@ -7272,15 +7220,6 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         // 그 밖의 ok 응답 → 서버 기준 재조회 후 반영
         fetchRpServerStatus(true).then(() => { renderRefreshPolicy(); done(T.consumeOk); });
       }).catch(() => { showNotice(); });
-    });
-        document.getElementById("btnRpClearRecord").addEventListener("click", () => {
-      localStorage.removeItem(RP_LAST_KEY);
-      localStorage.removeItem(RP_WELCOME_KEY);
-      rpServerStatus = null;
-      rpServerCheckedFor = "";
-      renderRefreshPolicy();
-      const T = RP_I18N[rpLang()] || RP_I18N.ko;
-      if (typeof showToast === "function") showToast(T.cleared);
     });
     function tkShopLang() {
       const l = (typeof getLang === "function") ? getLang() : "ko";
