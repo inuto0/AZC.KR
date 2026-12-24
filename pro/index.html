@@ -2334,7 +2334,7 @@
     body.azcx-modal-open #btnPickleHelper,
     body.pickle-helper-modal-open #btnPickleHelper { display: none !important; }
     .pickle-helper-sheet {
-      max-height: 86vh;
+      max-height: min(86vh, 100%);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -2361,8 +2361,9 @@
     .pickle-helper-ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
     .pickle-helper-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
+      overflow-x: visible;
       padding-bottom: 4px;
       border-bottom: 1px solid rgba(128, 128, 128, 0.18);
       scrollbar-width: none;
@@ -2485,8 +2486,37 @@
     .pickle-helper-invite { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid #E0B34C; background: var(--fill); border-radius: 14px; padding: 11px 12px; }
     .pickle-helper-invite-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px; border-radius: 12px; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center; }
     .pickle-helper-invite-btn:active { transform: scale(0.98); }
-    .pickle-helper-invite-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
     .pickle-helper-invite-tip { font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--text); }
+    /* Narrow / zoomed-viewport safety: no horizontal clipping or scrollbar */
+    .pickle-helper-sheet { container-type: inline-size; max-height: min(86vh, 100%); }
+    .pickle-helper-tabs { flex-wrap: wrap; overflow-x: visible; }
+    .pickle-helper-body, .pickle-helper-faq { overflow-x: hidden; }
+    .pickle-helper-body > *, .pickle-helper-faq > *, .pk-slides, .pk-slide-track { min-width: 0; max-width: 100%; }
+    .pickle-helper-card, .pickle-helper-invite { min-width: 0; overflow-wrap: anywhere; }
+    .pickle-helper-invite-tip, .pickle-helper-invite-btn { overflow-wrap: anywhere; }
+    .pickle-helper-invite-btn { max-width: 100%; min-width: 0; }
+    .pk-slides, .pk-slide-track, .pk-slide { width: 100%; }
+    .pk-gen-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pk-gen-btn { min-width: 0; white-space: normal; line-height: 1.25; overflow-wrap: anywhere; }
+    .pk-gauge-legend span, .pk-wlegend span { white-space: normal; min-width: 0; }
+    .pk-chip { white-space: normal; max-width: 100%; }
+    .pk-sec { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
+    .pk-sec-link { flex: 1 1 60px; min-width: 0; }
+    .pk-sec-tag { white-space: normal; max-width: 100%; text-align: center; }
+    .pk-link { max-width: 100%; overflow-wrap: anywhere; }
+    .pk-note, .pk-sl-title, .pickle-helper-card-title, .pk-tier b, .pk-tier em, .pk-flow-t { overflow-wrap: anywhere; }
+    .pickle-helper-actions .btn-ghost { min-width: 0; }
+    #pickleHelperBackdrop.vv-fit .pickle-helper-sheet { max-height: 100%; }
+    @container (max-width: 300px) {
+      .pk-gen-btns { grid-template-columns: 1fr; }
+      .pickle-helper-tabs { gap: 0; }
+      .pickle-helper-tab { flex: 1 1 auto; padding-left: 6px; padding-right: 6px; }
+      .pk-flow { flex-wrap: wrap; }
+      .pk-flow-step { flex: 1 1 40%; }
+      .pk-flow-arrow { display: none; }
+      .pk-tiers { grid-template-columns: 1fr; }
+      .pickle-helper-actions .btn-ghost { flex: 1 1 40%; min-width: 90px; }
+    }
     /* ---- Haeba helper visuals: gauge · mini pitch · flows · slides ---- */
     .pickle-helper-body { --pk-red: #E5484D; --pk-orange: #F08C2E; --pk-blue: #3B82F6; --pk-green: #1F9D57; --pk-gold: #D4A017; --pk-violet: #7C5CE0; --pk-red-t: #B3261E; --pk-orange-t: #A85400; --pk-blue-t: #1D4ED8; --pk-green-t: #166534; --pk-gold-t: #7A5B00; --pk-violet-t: #5B3FC4; --pk-red-bg: rgba(229, 72, 77, 0.12); --pk-orange-bg: rgba(240, 140, 46, 0.14); --pk-blue-bg: rgba(59, 130, 246, 0.12); --pk-green-bg: rgba(31, 157, 87, 0.13); --pk-gold-bg: rgba(212, 160, 23, 0.16); --pk-violet-bg: rgba(124, 92, 224, 0.13); }
     @media (prefers-color-scheme: dark) {
@@ -3608,9 +3638,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       <div class="pickle-helper-faq" id="pickleHelperFaq" hidden></div>
       <div class="pickle-helper-body" id="pickleHelperBody"></div>
     <div class="pickle-helper-invite" id="pickleHelperInvite">
-      <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">좀 더 세부적인 설명은 피클에게 물어보세요. 자세히 설명해 줍니다.</div>
+      <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">더 세부적인 설명은 피클을 활용하세요.</div>
       <a class="pickle-helper-invite-btn" id="pickleHelperInviteBtn" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer">🎁 피클 무료 시작하기</a>
-      <div class="pickle-helper-invite-note" id="pickleHelperInviteNote">초대 링크로 가입 완료하면 두 분 다 무료 혜택을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!</div>
     </div>
       <div class="pickle-helper-actions">
         <button class="btn-primary" id="btnPickleHelperCsv" type="button">CSV 업로드 열기</button>
@@ -5627,12 +5656,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         btnCsv: "CSV 업로드 열기",
         btnSync: "☁️ 동기화",
         btnGuide: "전체 가이드",
-        inviteTip: "좀 더 세부적인 설명은 피클에게 물어보세요. 자세히 설명해 줍니다.",
-        inviteTipUpload: "어려우시죠? 피클을 활용하시면 쉽게 CSV 등의 복잡한 업무도 해결할 수 있어요.",
-        inviteTipSecurity: "아이고, 머리야. 어려운 보안 용어. 피클에게 물어보시면 친절하게 설명해 줍니다.",
-        inviteTipMore: "다른 기능들도 궁금하시면 피클을 사용해 보세요! 친절하게 안내해 줍니다.",
-        inviteBtn: "🎁 피클 무료 시작하기",
-        inviteNote: "초대 링크로 가입 완료하면 두 분 다 무료 혜택을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
+        inviteTip: "더 세부적인 설명은 피클을 활용하세요.",
+        inviteBtn: "🎁 피클 무료 시작하기"
       },
       en: {
         title: "Haeba Helper",
@@ -5695,12 +5720,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         btnCsv: "Open CSV upload",
         btnSync: "☁️ Sync",
         btnGuide: "Full guide",
-        inviteTip: "Ask Pickle for more detailed explanations — it will walk you through everything.",
-        inviteTipUpload: "Feeling tricky? With Pickle, you can easily handle CSV uploads and other complex tasks.",
-        inviteTipSecurity: "Confusing security terms? Ask Pickle and it will explain them kindly and clearly.",
-        inviteTipMore: "Curious about other features? Try Pickle — it will gladly guide you through everything.",
-        inviteBtn: "🎁 Try Pickle for Free",
-        inviteNote: "Complete sign-up through the invite link and you both get a free benefit. Already using Pickle? Just close this and enjoy!"
+        inviteTip: "Use Pickle for more detailed explanations.",
+        inviteBtn: "🎁 Try Pickle for Free"
       },
       ja: {
         title: "ヘバアシスタント",
@@ -5763,12 +5784,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         btnCsv: "CSV アップロードを開く",
         btnSync: "☁️ 同期",
         btnGuide: "全体ガイド",
-        inviteTip: "もっと詳しい説明はPickleに聞いてみてください。ていねいに説明してくれます。",
-        inviteTipUpload: "難しく感じますか？Pickleを使えば、CSVなどの複雑な作業もかんたんに解決できます。",
-        inviteTipSecurity: "むずかしいセキュリティ用語も、Pickleに聞けばやさしく説明してくれます。",
-        inviteTipMore: "ほかの機能も気になる方はPickleを使ってみてください。ていねいに案内してくれます。",
-        inviteBtn: "🎁 Pickleを無料で始める",
-        inviteNote: "招待リンクから登録を完了すると、お二人とも無料特典を受け取れます。すでにPickleをお使いの方は閉じてそのままご利用ください。"
+        inviteTip: "より詳しい説明はPickleをご利用ください。",
+        inviteBtn: "🎁 Pickleを無料で始める"
       }
     };
 
@@ -5963,9 +5980,8 @@ function pkBindSlides() {
       showAction(bCsv, actionForTab === "csv");
       showAction(bSync, actionForTab === "sync");
       showAction(bGuide, actionForTab === "guide");
-      const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = (pickleHelperTab === "upload" ? d.inviteTipUpload : (pickleHelperTab === "security" ? d.inviteTipSecurity : (pickleHelperTab === "more" ? d.inviteTipMore : d.inviteTip)));
+      const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = d.inviteTip || "";
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
-      const invN = el("pickleHelperInviteNote"); if (invN) invN.textContent = d.inviteNote;
     }
 
     (function initPickleHelper() {
@@ -5973,14 +5989,44 @@ function pkBindSlides() {
       const fab = el("btnPickleHelper");
       const backdrop = el("pickleHelperBackdrop");
       if (!fab || !backdrop) return;
+      const fitHelperViewport = () => {
+        if (!backdrop.classList.contains("open")) return;
+        const vv = window.visualViewport;
+        const zoomed = !!(vv && vv.scale && vv.scale > 1.01);
+        if (!zoomed) {
+          backdrop.classList.remove("vv-fit");
+          backdrop.style.left = ""; backdrop.style.top = ""; backdrop.style.right = ""; backdrop.style.bottom = "";
+          backdrop.style.width = ""; backdrop.style.height = "";
+          return;
+        }
+        backdrop.classList.add("vv-fit");
+        backdrop.style.left = vv.offsetLeft + "px";
+        backdrop.style.top = vv.offsetTop + "px";
+        backdrop.style.right = "auto";
+        backdrop.style.bottom = "auto";
+        backdrop.style.width = vv.width + "px";
+        backdrop.style.height = vv.height + "px";
+        if (typeof requestAnimationFrame === "function") requestAnimationFrame(pkSyncSlideHeight);
+      };
+      const clearHelperViewport = () => {
+        backdrop.classList.remove("vv-fit");
+        backdrop.style.left = ""; backdrop.style.top = ""; backdrop.style.right = ""; backdrop.style.bottom = "";
+        backdrop.style.width = ""; backdrop.style.height = "";
+      };
       const open = () => {
         pickleHelperQuery = "";
         pkSlide = 0; const si0 = el("pickleHelperSearch");
         if (si0) si0.value = "";
         renderPickleHelper();
-        backdrop.classList.add("open"); if (typeof requestAnimationFrame === "function") requestAnimationFrame(pkSyncSlideHeight);
+        backdrop.classList.add("open");
+        fitHelperViewport();
+        if (typeof requestAnimationFrame === "function") requestAnimationFrame(pkSyncSlideHeight);
       };
-      const close = () => backdrop.classList.remove("open");
+      const close = () => { backdrop.classList.remove("open"); clearHelperViewport(); };
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", fitHelperViewport);
+        window.visualViewport.addEventListener("scroll", fitHelperViewport);
+      }
       fab.addEventListener("click", open);
       const phBodyEl = el("pickleHelperBody");
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
