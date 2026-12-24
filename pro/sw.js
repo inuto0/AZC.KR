@@ -5,6 +5,7 @@ const PRECACHE = [
   "./index.html",
   "./manifest.json",
   "./azc-logo.jpg",
+  "./haeba-helper.png",
   "./icon-192.png",
   "./icon-512.png"
 ];

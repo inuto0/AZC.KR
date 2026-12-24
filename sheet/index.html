@@ -1002,7 +1002,7 @@
       transition: transform 120ms ease-out;
     }
     #btnPickleHelper:active { transform: scale(0.94); }
-    #btnPickleHelper svg { width: 28px; height: 28px; display: block; }
+    #btnPickleHelper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
     body:has(.backdrop.open) #btnPickleHelper,
     body.pickle-helper-modal-open #btnPickleHelper { display: none !important; }
     .pickle-helper-sheet {
@@ -1025,7 +1025,7 @@
       border: 2px solid #E0B34C;
       flex-shrink: 0;
     }
-    .pickle-helper-ico svg { width: 22px; height: 22px; display: block; }
+    .pickle-helper-ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
     .pickle-helper-tabs {
       display: flex;
       gap: 6px;
@@ -1097,6 +1097,33 @@
     }
     .pickle-helper-invite { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid #E0B34C; background: var(--fill); border-radius: 14px; padding: 11px 12px; }
     .pickle-helper-invite-tip { font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--text); }
+    /* ---- Haeba helper visuals: free bar · A4 gauge · pack ---- */
+    .pickle-helper-body { --pk-red: #E5484D; --pk-orange: #F08C2E; --pk-blue: #3B82F6; --pk-green: #1F9D57; --pk-gold: #D4A017; --pk-violet: #7C5CE0; --pk-red-t: #B3261E; --pk-orange-t: #A85400; --pk-blue-t: #1D4ED8; --pk-green-t: #166534; --pk-gold-t: #7A5B00; --pk-violet-t: #5B3FC4; --pk-red-bg: rgba(229, 72, 77, 0.12); --pk-orange-bg: rgba(240, 140, 46, 0.14); --pk-blue-bg: rgba(59, 130, 246, 0.12); --pk-green-bg: rgba(31, 157, 87, 0.13); --pk-gold-bg: rgba(212, 160, 23, 0.16); --pk-violet-bg: rgba(124, 92, 224, 0.13); }
+    @media (prefers-color-scheme: dark) {
+      .pickle-helper-body { --pk-red: #FF6B6D; --pk-orange: #F5A623; --pk-blue: #6EA8FF; --pk-green: #3DD68C; --pk-gold: #F5C85B; --pk-violet: #B69CFF; --pk-red-t: #FF9A9C; --pk-orange-t: #FFC46B; --pk-blue-t: #9CC4FF; --pk-green-t: #6FE0A8; --pk-gold-t: #F7D179; --pk-violet-t: #CDBBFF; --pk-red-bg: rgba(255, 107, 109, 0.18); --pk-orange-bg: rgba(245, 166, 35, 0.18); --pk-blue-bg: rgba(110, 168, 255, 0.18); --pk-green-bg: rgba(61, 214, 140, 0.18); --pk-gold-bg: rgba(245, 200, 91, 0.18); --pk-violet-bg: rgba(182, 156, 255, 0.18); }
+    }
+    .pk-bar { display: flex; gap: 2px; height: 12px; border-radius: 999px; overflow: hidden; }
+    .pk-bar span { display: block; flex-basis: 0; min-width: 4px; border-radius: 3px; }
+    .pk-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+    .pk-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .pk-legend b { color: var(--text); font-weight: 800; }
+    .pk-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .pk-note { font-size: 11.5px; line-height: 1.5; color: var(--quiet); }
+    .pk-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pk-chip { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+    .pk-chip.pk-gold { color: var(--pk-gold-t); background: var(--pk-gold-bg); }
+    .pk-a4 { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
+    .pk-a4-bar { position: relative; height: 12px; border-radius: 999px; background: linear-gradient(90deg, var(--pk-red) 0%, var(--pk-red) 22%, var(--pk-orange) 32%, var(--pk-green) 45%, var(--pk-green) 55%, var(--pk-orange) 68%, var(--pk-red) 78%, var(--pk-red) 100%); }
+    .pk-a4-pin { position: absolute; left: 50%; top: 50%; width: 4px; height: 18px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 0 0 2px rgba(17, 17, 20, 0.5); transform: translate(-50%, -50%); }
+    .pk-a4-scale { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; color: var(--quiet); }
+    .pk-a4-scale b { color: var(--text); font-size: 11px; }
+    .pk-pack { display: flex; flex-direction: column; gap: 7px; padding: 9px 10px; border-radius: 12px; background: var(--pk-gold-bg); border: 1px solid var(--pk-gold); margin-top: 2px; }
+    .pk-pack-head { display: flex; align-items: center; gap: 8px; }
+    .pk-pack-ico { font-size: 20px; line-height: 1; }
+    .pk-pack-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .pk-pack-info b { font-size: 12.5px; font-weight: 800; color: var(--text); }
+    .pk-pack-info em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--quiet); }
+    .pk-pack-price { font-size: 14px; font-weight: 800; color: var(--pk-gold-t); white-space: nowrap; }
     .pickle-helper-invite-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px; border-radius: 12px; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center; }
     .pickle-helper-invite-btn:active { transform: scale(0.98); }
     .pickle-helper-invite-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
@@ -1607,15 +1634,15 @@
   <div class="toast" id="toast"></div>
 
   <!-- Pickle Helper: floating button + 3-tab guide modal -->
-  <button id="btnPickleHelper" type="button" aria-label="피클 도우미" title="피클 도우미">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="#3DD68C"></path><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="none" stroke="#177E49" stroke-width="1.4"></path><circle cx="13" cy="14" r="1.5" fill="#0B1324"></circle><circle cx="19" cy="14" r="1.5" fill="#0B1324"></circle><path d="M12.6 19.4c1 1.2 2.1 1.7 3.4 1.7s2.4-.5 3.4-1.7" fill="none" stroke="#0B1324" stroke-width="1.7" stroke-linecap="round"></path><path d="M25.2 3.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#F5C85B"></path></svg>
+  <button id="btnPickleHelper" type="button" aria-label="해바 도우미" title="해바 도우미">
+    <img src="haeba-helper.png" alt="" aria-hidden="true">
   </button>
   <div class="backdrop" id="pickleHelperBackdrop" role="dialog" aria-modal="true" aria-labelledby="pickleHelperTitle">
     <div class="sheet pickle-helper-sheet">
       <div class="sheet-head">
         <div class="pickle-helper-head">
-          <span class="pickle-helper-ico" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="#3DD68C"></path><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="none" stroke="#177E49" stroke-width="1.4"></path><circle cx="13" cy="14" r="1.5" fill="#0B1324"></circle><circle cx="19" cy="14" r="1.5" fill="#0B1324"></circle><path d="M12.6 19.4c1 1.2 2.1 1.7 3.4 1.7s2.4-.5 3.4-1.7" fill="none" stroke="#0B1324" stroke-width="1.7" stroke-linecap="round"></path><path d="M25.2 3.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#F5C85B"></path></svg></span>
-          <h2 class="sheet-title" id="pickleHelperTitle">피클 도우미</h2>
+          <span class="pickle-helper-ico" aria-hidden="true"><img src="haeba-helper.png" alt="" aria-hidden="true"></span>
+          <h2 class="sheet-title" id="pickleHelperTitle">해바 도우미</h2>
         </div>
         <button class="icon-btn" id="btnPickleHelperClose" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
@@ -1628,8 +1655,8 @@
       <a class="btn-ghost pk-call" id="pickleHelperCall" href="tel:050714541109" style="display:none;">📞 0507-1454-1109 영통피아노조율에 조율 문의</a>
       <div class="pickle-helper-invite" id="pickleHelperInvite">
         <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">악보 찾기나 연습 루틴이 막막할 땐 피클에게 물어보세요. 친절하게 안내해 줍니다.</div>
-        <a class="pickle-helper-invite-btn" id="pickleHelperInviteBtn" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer">🎁 피클 무료 시작하기 (전체 초기화 티켓)</a>
-        <div class="pickle-helper-invite-note" id="pickleHelperInviteNote">초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!</div>
+        <a class="pickle-helper-invite-btn" id="pickleHelperInviteBtn" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer">🎁 피클 무료 시작하기</a>
+        <div class="pickle-helper-invite-note" id="pickleHelperInviteNote">초대 링크로 가입 완료하면 두 분 다 무료 혜택을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!</div>
       </div>
     </div>
   </div>
@@ -2959,10 +2986,11 @@
     // ---- Pickle Helper: floating button + 3-tab guide modal (KO/EN/JA) ----
     const PICKLE_HELPER_I18N = {
       ko: {
-        title: `피클 도우미`,
+        title: `해바 도우미`,
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내` },
-        aboutTitle: `피클이 알려주는 AZC 악보집`,
+        viz: {"freeTitle": "무료로 지금 바로 — PD 50곡 + 내 곡 20곡", "freeAria": "퍼블릭 도메인 50곡과 내 곡 20곡 무료", "freePd": "퍼블릭 도메인", "freeMine": "내 곡", "freeNote": "지금 무료로 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["PD 100곡+", "내 곡 무제한", "PC↔폰 동기화"]},
+        aboutTitle: `해바가 알려주는 AZC 악보집`,
         aboutIntro: `AZC 악보집은 피아노 악보를 모아 두고 연습 상태·난이도·연습 횟수를 기록하는 악보장이에요. 아래 핵심만 알면 금방 익숙해져요.`,
         aboutCards: [
           { t: `무료 악보 — PD 50곡`, d: `기본 퍼블릭 도메인 악보 50곡(PD 50곡)을 무료로 이용해요. 입문·초급·중급·고급 난이도별로 골라 연습할 수 있어요.` },
@@ -3022,14 +3050,15 @@
         inviteTipAbout: `악보 찾기나 연습 루틴이 막막할 땐 피클에게 물어보세요. 친절하게 안내해 줍니다.`,
         inviteTipTune: `어려운 피아노 관리·조율 주기 체크도 피클과 함께하면 쉬워요.`,
         inviteTipPack: `더 많은 기능이 궁금하시면 피클을 사용해 보세요! 친절하게 안내해 줍니다.`,
-        inviteBtn: `🎁 피클 무료 시작하기 (전체 초기화 티켓)`,
-        inviteNote: `초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!`
+        inviteBtn: `🎁 피클 무료 시작하기`,
+        inviteNote: `초대 링크로 가입 완료하면 두 분 다 무료 혜택을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!`
       },
       en: {
-        title: `Pickle Helper`,
+        title: `Haeba Helper`,
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack` },
-        aboutTitle: `Pickle explains AZC Sheet music`,
+        viz: {"freeTitle": "Free right now — PD 50 songs + 20 of your own", "freeAria": "50 public-domain songs and 20 own songs free", "freePd": "Public domain", "freeMine": "My songs", "freeNote": "Free to use right now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["PD 100+ songs", "Unlimited own songs", "PC↔phone sync"]},
+        aboutTitle: `Haeba explains AZC Sheet music`,
         aboutIntro: `AZC Sheet music is your piano sheet library where you keep scores and record practice status, difficulty and practice counts. These few points are all you need to get started.`,
         aboutCards: [
           { t: `Free scores — PD 50 songs`, d: `50 public-domain scores (PD 50) are free to use. Pick by level — Intro, Beginner, Intermediate and Advanced.` },
@@ -3089,14 +3118,15 @@
         inviteTipAbout: `Not sure where to start with finding scores or a practice routine? Ask Pickle — it will guide you kindly.`,
         inviteTipTune: `Piano care and tuning-interval checks are easier with Pickle.`,
         inviteTipPack: `Curious about more features? Try Pickle — it will gladly guide you through everything.`,
-        inviteBtn: `🎁 Start Pickle Free (full reset ticket)`,
-        inviteNote: `If you sign up through the invite link, both of you get a full reset ticket. Already using Pickle? Just close this and enjoy!`
+        inviteBtn: `🎁 Try Pickle for Free`,
+        inviteNote: `Complete sign-up through the invite link and you both get a free benefit. Already using Pickle? Just close this and enjoy!`
       },
       ja: {
-        title: `Pickle ヘルパー`,
+        title: `ヘバアシスタント`,
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内` },
-        aboutTitle: `Pickle が教える AZC 楽譜集`,
+        viz: {"freeTitle": "今すぐ無料 — PD 50曲 + マイ曲 20曲", "freeAria": "パブリックドメイン50曲とマイ曲20曲が無料", "freePd": "パブリックドメイン", "freeMine": "マイ曲", "freeNote": "現在無料でご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["PD 100曲+", "マイ曲 無制限", "PC↔スマホ同期"]},
+        aboutTitle: `ヘバが教える AZC 楽譜集`,
         aboutIntro: `AZC 楽譜集は、ピアノ楽譜をまとめて練習状態・難易度・練習回数を記録する楽譜帳です。下のポイントだけ押さえればすぐに慣れます。`,
         aboutCards: [
           { t: `無料楽譜 — PD 50曲`, d: `パブリックドメイン楽譜 50曲（PD 50曲）を無料でご利用いただけます。入門・初級・中級・上級の難易度別に選んで練習できます。` },
@@ -3156,8 +3186,8 @@
         inviteTipAbout: `楽譜探しや練習ルーティンに迷ったら、Pickle に聞いてみてください。やさしく案内してくれます。`,
         inviteTipTune: `むずかしいピアノの管理・調律周期のチェックも Pickle と一緒なら簡単です。`,
         inviteTipPack: `ほかの機能も気になる方は Pickle を使ってみてください！やさしく案内してくれます。`,
-        inviteBtn: `🎁 Pickleを無料で始める（リセット券）`,
-        inviteNote: `招待リンクから登録を完了すると、お二人ともリセット券がもらえます。すでにPickleをお使いの方は閉じてそのままご利用ください。`
+        inviteBtn: `🎁 Pickleを無料で始める`,
+        inviteNote: `招待リンクから登録を完了すると、お二人とも無料特典を受け取れます。すでにPickleをお使いの方は閉じてそのままご利用ください。`
       }
     };
 
@@ -3263,8 +3293,16 @@
           + d.tuneCards.map(c => '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(c.t) + '</div><div>' + pkEsc(c.d) + '</div></div>').join("");
       }
       if (pickleHelperTab === "pack") return pkRenderPackTab(d);
+      const v = d.viz || {};
+      const freeBar = '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(v.freeTitle) + '</div>'
+        + '<div class="pk-bar" role="img" aria-label="' + pkEsc(v.freeAria) + '"><span style="flex-grow:50;background:var(--pk-green)"></span><span style="flex-grow:20;background:var(--pk-blue)"></span></div>'
+        + '<div class="pk-legend"><span><i style="background:var(--pk-green)"></i>' + pkEsc(v.freePd) + ' <b>50</b></span><span><i style="background:var(--pk-blue)"></i>' + pkEsc(v.freeMine) + ' <b>20</b></span></div>'
+        + '<div class="pk-note">' + pkEsc(v.freeNote) + '</div></div>';
+      const a4 = '<div class="pk-a4" role="img" aria-label="' + pkEsc(v.a4Aria) + '"><div class="pk-a4-bar"><span class="pk-a4-pin"></span></div><div class="pk-a4-scale"><span>' + pkEsc(v.a4L) + '</span><b>' + pkEsc(v.a4Mid) + '</b><span>' + pkEsc(v.a4R) + '</span></div><div class="pk-note">' + pkEsc(v.a4Note) + '</div></div>';
+      const pack = '<div class="pk-pack"><div class="pk-pack-head"><span class="pk-pack-ico" aria-hidden="true">🎁</span><div class="pk-pack-info"><b>' + pkEsc(v.packTitle) + '</b><em>' + pkEsc(v.packTag) + '</em></div><span class="pk-pack-price">' + pkEsc(v.packPrice) + '</span></div><div class="pk-chips">' + (v.packItems || []).map(x => '<span class="pk-chip pk-gold">✓ ' + pkEsc(x) + '</span>').join("") + '</div></div>';
       return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(d.aboutTitle) + '</div><div>' + pkEsc(d.aboutIntro) + '</div></div>'
-        + d.aboutCards.map(c => '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(c.t) + '</div><div>' + pkEsc(c.d) + '</div></div>').join("");
+        + freeBar
+        + d.aboutCards.map((c, i) => '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(c.t) + '</div><div>' + pkEsc(c.d) + '</div>' + (i === 3 ? a4 : (i === 4 ? pack : '')) + '</div>').join("");
     }
     function renderPickleHelper() {
       const el = (id) => document.getElementById(id);

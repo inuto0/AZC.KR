@@ -2328,7 +2328,7 @@
       transition: transform 120ms ease-out;
     }
     #btnPickleHelper:active { transform: scale(0.94); }
-    #btnPickleHelper svg { width: 28px; height: 28px; display: block; }
+    #btnPickleHelper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
     body:has(.backdrop.open) #btnPickleHelper,
     body:has(#azcxInstallGuide.open) #btnPickleHelper,
     body.azcx-modal-open #btnPickleHelper,
@@ -2358,7 +2358,7 @@
       border: 2px solid #E0B34C;
       flex-shrink: 0;
     }
-    .pickle-helper-ico svg { width: 22px; height: 22px; display: block; }
+    .pickle-helper-ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
     .pickle-helper-tabs {
       display: flex;
       gap: 6px;
@@ -2487,6 +2487,108 @@
     .pickle-helper-invite-btn:active { transform: scale(0.98); }
     .pickle-helper-invite-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
     .pickle-helper-invite-tip { font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--text); }
+    /* ---- Haeba helper visuals: gauge · mini pitch · flows · slides ---- */
+    .pickle-helper-body { --pk-red: #E5484D; --pk-orange: #F08C2E; --pk-blue: #3B82F6; --pk-green: #1F9D57; --pk-gold: #D4A017; --pk-violet: #7C5CE0; --pk-red-t: #B3261E; --pk-orange-t: #A85400; --pk-blue-t: #1D4ED8; --pk-green-t: #166534; --pk-gold-t: #7A5B00; --pk-violet-t: #5B3FC4; --pk-red-bg: rgba(229, 72, 77, 0.12); --pk-orange-bg: rgba(240, 140, 46, 0.14); --pk-blue-bg: rgba(59, 130, 246, 0.12); --pk-green-bg: rgba(31, 157, 87, 0.13); --pk-gold-bg: rgba(212, 160, 23, 0.16); --pk-violet-bg: rgba(124, 92, 224, 0.13); }
+    @media (prefers-color-scheme: dark) {
+      .pickle-helper-body { --pk-red: #FF6B6D; --pk-orange: #F5A623; --pk-blue: #6EA8FF; --pk-green: #3DD68C; --pk-gold: #F5C85B; --pk-violet: #B69CFF; --pk-red-t: #FF9A9C; --pk-orange-t: #FFC46B; --pk-blue-t: #9CC4FF; --pk-green-t: #6FE0A8; --pk-gold-t: #F7D179; --pk-violet-t: #CDBBFF; --pk-red-bg: rgba(255, 107, 109, 0.18); --pk-orange-bg: rgba(245, 166, 35, 0.18); --pk-blue-bg: rgba(110, 168, 255, 0.18); --pk-green-bg: rgba(61, 214, 140, 0.18); --pk-gold-bg: rgba(245, 200, 91, 0.18); --pk-violet-bg: rgba(182, 156, 255, 0.18); }
+    }
+    .pk-slides { min-width: 0; }
+    .pk-slide-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; min-width: 0; max-width: 100%; overscroll-behavior-x: contain; border-radius: 14px; }
+    .pk-slide-track::-webkit-scrollbar { display: none; }
+    .pk-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; box-sizing: border-box; }
+    .pk-sl-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
+    .pk-sl-title-sm { font-size: 12.5px; }
+    .pk-hr { height: 1px; background: rgba(128, 128, 128, 0.2); margin: 2px 0; }
+    .pk-slide-ctrl { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; }
+    .pk-slide-btn { appearance: none; width: 32px; height: 32px; border-radius: 999px; border: 0; background: var(--fill); color: var(--text); font-family: inherit; font-size: 18px; font-weight: 800; line-height: 1; display: grid; place-items: center; padding: 0 0 3px; cursor: pointer; transition: background 120ms ease-out, transform 120ms ease-out; }
+    .pk-slide-btn:active { transform: scale(0.94); background: var(--pk-gold-bg); }
+    .pk-slide-dots { display: flex; align-items: center; gap: 5px; }
+    .pk-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--faint); opacity: 0.45; transition: width 0.2s ease, opacity 0.2s ease, background 0.2s ease; cursor: pointer; }
+    .pk-dot.on { width: 18px; opacity: 1; background: var(--pk-gold); }
+    .pk-linkrow { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pk-link { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 6px 11px; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 11.5px; font-weight: 700; text-decoration: none; line-height: 1.3; }
+    .pk-link:active { transform: scale(0.98); }
+    .pk-gauge { display: flex; flex-direction: column; gap: 6px; }
+    .pk-gauge-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--fill); }
+    .pk-gauge-bar.pk-gauge-lg { height: 16px; }
+    .pk-seg { display: block; min-width: 3px; }
+    .pk-gauge-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; font-weight: 600; color: var(--quiet); }
+    .pk-gauge-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .pk-gauge-legend i, .pk-wlegend i, .pk-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .pk-note { font-size: 11.5px; line-height: 1.5; color: var(--quiet); }
+    .pk-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pk-chip { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+    .pk-chip.pk-red { color: var(--pk-red-t); background: var(--pk-red-bg); }
+    .pk-chip.pk-blue { color: var(--pk-blue-t); background: var(--pk-blue-bg); }
+    .pk-chip.pk-green { color: var(--pk-green-t); background: var(--pk-green-bg); }
+    .pk-chip.pk-gold { color: var(--pk-gold-t); background: var(--pk-gold-bg); }
+    .pk-chip.pk-violet { color: var(--pk-violet-t); background: var(--pk-violet-bg); }
+    .pk-chip.pk-ghost { color: var(--quiet); background: var(--fill); }
+    .pickle-helper-card.pk-row { flex-direction: row; align-items: flex-start; gap: 10px; }
+    .pk-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .pk-ico-b { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 16px; font-weight: 800; line-height: 1; }
+    .pk-ico-b.pk-ico-txt { font-size: 17px; }
+    .pk-ico-b.pk-ico-sm { font-size: 9.5px; letter-spacing: 0.01em; }
+    .pk-ico-b.pk-red { background: var(--pk-red-bg); color: var(--pk-red-t); }
+    .pk-ico-b.pk-blue { background: var(--pk-blue-bg); color: var(--pk-blue-t); }
+    .pk-ico-b.pk-green { background: var(--pk-green-bg); color: var(--pk-green-t); }
+    .pk-ico-b.pk-gold { background: var(--pk-gold-bg); color: var(--pk-gold-t); }
+    .pk-ico-b.pk-violet { background: var(--pk-violet-bg); color: var(--pk-violet-t); }
+    .pk-dca { display: flex; align-items: flex-end; gap: 4px; }
+    .pk-dca span { width: 14px; border-radius: 4px 4px 2px 2px; background: var(--pk-blue); display: block; }
+    .pk-dca em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--quiet); margin-left: 4px; }
+    .pk-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .pk-tier { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 3px; border-radius: 10px; text-align: center; }
+    .pk-tier b { font-size: 11px; font-weight: 800; }
+    .pk-tier em { font-style: normal; font-size: 9.5px; font-weight: 600; line-height: 1.25; }
+    .pk-tier.t0 { background: var(--pk-green-bg); color: var(--pk-green-t); }
+    .pk-tier.t1 { background: var(--pk-blue-bg); color: var(--pk-blue-t); }
+    .pk-tier.t2 { background: var(--pk-gold-bg); color: var(--pk-gold-t); }
+    .pk-flow { display: flex; align-items: stretch; gap: 4px; }
+    .pk-flow-step { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 11px 4px 8px; border-radius: 12px; background: var(--fill); border: 1px solid rgba(128, 128, 128, 0.16); }
+    .pk-flow-n { position: absolute; top: 5px; left: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--pk-gold-bg); color: var(--pk-gold-t); font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+    .pk-flow-ico { font-size: 18px; line-height: 1; }
+    .pk-flow-t { font-size: 11px; font-weight: 700; color: var(--text); text-align: center; line-height: 1.25; }
+    .pk-flow-arrow { flex: 0 0 14px; display: grid; place-items: center; color: var(--faint); }
+    .pk-flow-arrow svg { width: 14px; height: 14px; display: block; }
+    .pk-sec { display: flex; align-items: center; gap: 6px; }
+    .pk-sec-node { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 12px; border-radius: 12px; background: var(--fill); border: 1px solid rgba(128, 128, 128, 0.16); }
+    .pk-sec-ico { font-size: 20px; line-height: 1; }
+    .pk-sec-node b { font-size: 11px; font-weight: 800; color: var(--text); }
+    .pk-sec-link { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; }
+    .pk-sec-line { flex: 1 1 0; min-width: 4px; height: 0; border-top: 2px dashed var(--faint); opacity: 0.8; }
+    .pk-sec-tag { flex: 0 0 auto; padding: 3px 7px; border-radius: 999px; background: var(--pk-green-bg); color: var(--pk-green-t); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .pk-pitch-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .pk-gen-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pk-gen-btn { appearance: none; border: 1.5px solid transparent; background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 12px; font-weight: 700; padding: 8px 6px; min-height: 38px; border-radius: 10px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease-out; }
+    .pk-gen-btn:active { transform: scale(0.97); }
+    .pk-gen-btn.on { background: var(--pk-gold-bg); border-color: var(--pk-gold); color: var(--text); font-weight: 800; }
+    .pk-pitch { position: relative; width: 100%; min-height: 150px; aspect-ratio: 320 / 190; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #35A864 0%, #1F8449 100%); }
+    .pk-pitch-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .pk-pin { position: absolute; transform: translate(-50%, -50%); display: block; }
+    .pk-pin-in { display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .pk-pin-ball { width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28); display: grid; place-items: center; font-size: 16px; line-height: 1; }
+    .pk-pin b { font-size: 9.5px; font-weight: 800; color: #FFFFFF; background: rgba(8, 30, 17, 0.6); padding: 1px 6px; border-radius: 999px; line-height: 1.4; letter-spacing: 0.02em; }
+    .pk-pitch-wrap[data-gen="x"] .pk-pin[data-pk-pos="PX"] .pk-pin-in { transform: scale(1.22); }
+    .pk-pitch-wrap[data-gen="x"] .pk-pin[data-pk-pos="P3"] .pk-pin-in { transform: scale(1.08); }
+    .pk-pitch-wrap[data-gen="x"] .pk-pin[data-pk-pos="PS"] .pk-pin-in { transform: scale(0.94); }
+    .pk-pitch-wrap[data-gen="x"] .pk-pin[data-pk-pos="PY"] .pk-pin-in { transform: scale(0.86); opacity: 0.62; }
+    .pk-pitch-wrap[data-gen="genz"] .pk-pin[data-pk-pos="PY"] .pk-pin-in { transform: scale(1.22); }
+    .pk-pitch-wrap[data-gen="genz"] .pk-pin[data-pk-pos="P3"] .pk-pin-in { transform: scale(1.06); }
+    .pk-pitch-wrap[data-gen="genz"] .pk-pin[data-pk-pos="PX"] .pk-pin-in { transform: scale(0.9); opacity: 0.72; }
+    .pk-pitch-wrap[data-gen="genz"] .pk-pin[data-pk-pos="PS"] .pk-pin-in { transform: scale(0.82); opacity: 0.55; }
+    @keyframes pkBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .pk-pin[data-pk-pos="PS"] .pk-pin-ball { animation: pkBounce 1.15s ease-in-out infinite; }
+    .pk-wbar { display: flex; gap: 2px; height: 12px; border-radius: 999px; overflow: hidden; }
+    .pk-wseg { display: block; flex-basis: 0; min-width: 4px; border-radius: 3px; transition: flex-grow 0.45s ease; }
+    .pk-wlegend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; font-weight: 600; color: var(--quiet); }
+    .pk-wlegend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .pk-wlegend b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pk-fun { font-size: 11.5px; line-height: 1.45; color: var(--text); background: var(--fill); border-radius: 10px; padding: 7px 9px; font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) {
+      .pk-pin[data-pk-pos="PS"] .pk-pin-ball { animation: none; }
+      .pk-wseg, .pk-pin-in, .pk-dot, .pk-gen-btn, .pk-slide-btn { transition: none !important; }
+    }
     /* Hide floating account / install pills while a sheet or modal is open */
     body:has(.backdrop.open) #azcxLogoutPill,
     body:has(.backdrop.open) #azcxInstallPill,
@@ -3482,15 +3584,15 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
   </div>
 
   <!-- Pickle Helper: floating button + guide modal -->
-  <button id="btnPickleHelper" type="button" aria-label="피클 도우미" title="피클 도우미">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="#3DD68C"></path><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="none" stroke="#177E49" stroke-width="1.4"></path><circle cx="13" cy="14" r="1.5" fill="#0B1324"></circle><circle cx="19" cy="14" r="1.5" fill="#0B1324"></circle><path d="M12.6 19.4c1 1.2 2.1 1.7 3.4 1.7s2.4-.5 3.4-1.7" fill="none" stroke="#0B1324" stroke-width="1.7" stroke-linecap="round"></path><path d="M25.2 3.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#F5C85B"></path></svg>
+  <button id="btnPickleHelper" type="button" aria-label="해바 도우미" title="해바 도우미">
+    <img src="haeba-helper.png" alt="" aria-hidden="true">
   </button>
   <div class="backdrop" id="pickleHelperBackdrop" role="dialog" aria-modal="true" aria-labelledby="pickleHelperTitle">
     <div class="sheet pickle-helper-sheet">
       <div class="sheet-head">
         <div class="pickle-helper-head">
-          <span class="pickle-helper-ico" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="#3DD68C"></path><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="none" stroke="#177E49" stroke-width="1.4"></path><circle cx="13" cy="14" r="1.5" fill="#0B1324"></circle><circle cx="19" cy="14" r="1.5" fill="#0B1324"></circle><path d="M12.6 19.4c1 1.2 2.1 1.7 3.4 1.7s2.4-.5 3.4-1.7" fill="none" stroke="#0B1324" stroke-width="1.7" stroke-linecap="round"></path><path d="M25.2 3.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#F5C85B"></path></svg></span>
-          <h2 class="sheet-title" id="pickleHelperTitle">피클 도우미</h2>
+          <span class="pickle-helper-ico" aria-hidden="true"><img src="haeba-helper.png" alt="" aria-hidden="true"></span>
+          <h2 class="sheet-title" id="pickleHelperTitle">해바 도우미</h2>
         </div>
         <button class="icon-btn" id="btnPickleHelperClose" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
@@ -5465,7 +5567,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     // ---- Pickle Helper: floating button + 4-tab guide modal (KO/EN/JA) ----
     const PICKLE_HELPER_I18N = {
       ko: {
-        title: "피클 도우미",
+        title: "해바 도우미",
         close: "닫기",
         tabs: { about: "AZC X 소개", upload: "CSV 업로드", security: "보안·동기화", more: "다른 기능들" },
         faqPlaceholder: "질문 키워드 검색 (예: CSV, SEXY, 배당, 동기화, 추천)",
@@ -5483,7 +5585,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { keys: ["기타", "도넛", "비중", "구성"], q: "도넛 차트 「기타 ▾」 펼치기", a: "자산 구성·배당 구성 도넛 차트 범례에서 「기타 ▾」를 누르면 남은 종목이 비중순으로 펼쳐져요.\n다시 누르면 접혀서 차트가 깔끔해져요." }
         ],
 
-        aboutTitle: "피클이 알려주는 AZC X",
+        viz: {"scoreRanges": ["F~C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "X세대 (50대+)", "genZ": "Gen Z (20~30대)", "sexy": [{"ico": "🧤", "short": "안전 금고"}, {"ico": "🛡️", "short": "코어 기둥"}, {"ico": "⚽", "short": "배당"}, {"ico": "🚀", "short": "성장"}], "fun": {"x": "현금·배당은 든든하게, PX 배당 미드필더가 주력! 기둥 P3가 뒤를 받쳐요.", "genz": "성장 공격수 PY가 앞장서고, P3 기둥이 중심을 잡아요!"}, "momUp": "▲ +5 상승", "momDown": "▼ −4 하락", "momFilter": "±5점 필터", "dcaLabel": "1차 · 2차 · 3차 분할", "tiers": [{"name": "Free", "desc": "가입 1회 + 매월 1회"}, {"name": "Beta", "desc": "매주 1회"}, {"name": "Pro", "desc": "매일 1회"}], "csvFlow": ["파일 선택", "미리보기", "자동 반영"], "secPc": "PC", "secPhone": "폰", "secTag": "AES-256", "secAria": "PC → AES-256 암호화 → 폰", "secNote": "🔒 AES-256-GCM 암호화 · 암호는 서버로 전송되지 않아요.", "s3Title": "한눈에 보기 — 보안·동기화 & CSV 3단계", "s3Csv": "CSV 업로드 3단계", "prev": "이전 슬라이드", "next": "다음 슬라이드", "slidesAria": "해바 도우미 한눈에 보기 슬라이드", "linkSexy": "azc.kr SEXY 프로파일 자세히 보기", "linkSheet": "AZC 악보집 열기", "s1Note": "점수가 높을수록 매수 매력이 커요. 90점대 A+, 70~80점대 B+·B, 60점 이하면 C~F예요."},
+        aboutTitle: "해바가 알려주는 AZC X",
         aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
         aboutCards: [
           { t: "점수 (0~100) · 등급 (A+~F)", d: "점수가 높을수록 매수 매력이 커요. 90점대는 A+·A, 70~80점대는 B+·B, 60점 이하는 C~F로 표시되고, 점수 옆에 AI 판정(강력매수·분할매수·관망 등)이 붙어요." },
@@ -5532,7 +5635,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         inviteNote: "초대 링크로 가입 완료하면 두 분 다 무료 혜택을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!"
       },
       en: {
-        title: "Pickle Helper",
+        title: "Haeba Helper",
         close: "Close",
         tabs: { about: "About AZC X", upload: "CSV Upload", security: "Security & Sync", more: "More Features" },
         faqPlaceholder: "Search keywords (e.g. CSV, SEXY, dividend, sync, referral)",
@@ -5550,7 +5653,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { keys: ["other", "donut", "weight", "chart", "legend"], q: "Donut chart \"Other ▾\"", a: "In the Assets / Dividends donut legend, tap \"Other ▾\" to expand the remaining stocks sorted by weight.\nTap again to collapse it and keep the chart clean." }
         ],
 
-        aboutTitle: "Pickle explains AZC X",
+        viz: {"scoreRanges": ["F–C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "Gen X (50s+)", "genZ": "Gen Z (20–30s)", "sexy": [{"ico": "🧤", "short": "Safe"}, {"ico": "🛡️", "short": "Core"}, {"ico": "⚽", "short": "Dividend"}, {"ico": "🚀", "short": "Growth"}], "fun": {"x": "Cash and dividends steady — PX the dividend midfielder leads, with P3 behind.", "genz": "Growth striker PY leads the line while P3 anchors the middle!"}, "momUp": "▲ +5 Up", "momDown": "▼ −4 Down", "momFilter": "±5pt filter", "dcaLabel": "3 split buys", "tiers": [{"name": "Free", "desc": "Sign-up + monthly"}, {"name": "Beta", "desc": "Weekly"}, {"name": "Pro", "desc": "Daily"}], "csvFlow": ["Pick file", "Preview", "Auto-apply"], "secPc": "PC", "secPhone": "Phone", "secTag": "AES-256", "secAria": "PC → AES-256 encrypted → phone", "secNote": "🔒 AES-256-GCM encrypted · the passphrase never leaves your device.", "s3Title": "At a glance — security & 3-step CSV", "s3Csv": "CSV upload in 3 steps", "prev": "Previous slide", "next": "Next slide", "slidesAria": "Haeba helper quick tour slides", "linkSexy": "See AZC X SEXY profiles", "linkSheet": "Open AZC Sheet music", "s1Note": "Higher score means stronger buying appeal. 90s A+, 70–80s B+·B, 60 or below C–F."},
+        aboutTitle: "Haeba explains AZC X",
         aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
         aboutCards: [
           { t: "Score (0–100) · Grade (A+–F)", d: "A higher score means stronger buying appeal. 90s show A+·A, 70–80s B+·B, 60 or below C–F, with an AI verdict beside it (Strong Buy, Split Buy, Watch, etc.)." },
@@ -5599,7 +5703,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         inviteNote: "Complete sign-up through the invite link and you both get a free benefit. Already using Pickle? Just close this and enjoy!"
       },
       ja: {
-        title: "Pickle ヘルパー",
+        title: "ヘバアシスタント",
         close: "閉じる",
         tabs: { about: "AZC X 紹介", upload: "CSV アップロード", security: "セキュリティ・同期", more: "その他の機能" },
         faqPlaceholder: "キーワード検索（例: CSV, SEXY, 配当, 同期, 紹介）",
@@ -5617,7 +5721,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { keys: ["その他", "ドーナツ", "比重", "構成"], q: "ドーナツチャート「その他 ▾」", a: "資産構成・配当構成のドーナツ凡例で「その他 ▾」を押すと、残りの銘柄が比重順に展開されます。\nもう一度押すと閉じてすっきりします。" }
         ],
 
-        aboutTitle: "Pickle が教える AZC X",
+        viz: {"scoreRanges": ["F~C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "X世代（50代+）", "genZ": "Gen Z（20〜30代）", "sexy": [{"ico": "🧤", "short": "安全金庫"}, {"ico": "🛡️", "short": "コア"}, {"ico": "⚽", "short": "配当"}, {"ico": "🚀", "short": "成長"}], "fun": {"x": "現金・配当はしっかり、PX 配当MFが主役！P3の柱が支えます。", "genz": "成長FWのPYが先頭に立ち、P3の柱が中心を守ります！"}, "momUp": "▲ +5 上昇", "momDown": "▼ −4 下落", "momFilter": "±5pt フィルター", "dcaLabel": "3回に分けて購入", "tiers": [{"name": "Free", "desc": "登録1回+毎月1回"}, {"name": "Beta", "desc": "毎週1回"}, {"name": "Pro", "desc": "毎日1回"}], "csvFlow": ["ファイル選択", "プレビュー", "自動反映"], "secPc": "PC", "secPhone": "スマホ", "secTag": "AES-256", "secAria": "PC → AES-256 暗号化 → スマホ", "secNote": "🔒 AES-256-GCM 暗号化 · パスワードはサーバーへ送信されません。", "s3Title": "ひと目でわかる — セキュリティ & CSV 3ステップ", "s3Csv": "CSV アップロード 3ステップ", "prev": "前のスライド", "next": "次のスライド", "slidesAria": "ヘバアシスタント ひと目でわかるスライド", "linkSexy": "azc.kr SEXY プロファイルを詳しく見る", "linkSheet": "AZC 楽譜集を開く", "s1Note": "スコアが高いほど買いの魅力が大きいです。90点台 A+、70〜80点台 B+・B、60点以下は C〜F。"},
+        aboutTitle: "ヘバが教える AZC X",
         aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
         aboutCards: [
           { t: "スコア (0~100) · グレード (A+~F)", d: "スコアが高いほど買いの魅力が大きいという意味です。90点台は A+・A、70~80点台は B+・B、60点以下は C~F で表示され、横に AI 判定（強力買い・分割買い・様子見など）が付きます。" },
@@ -5681,26 +5786,126 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       return hits.map(c => `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${escapeHtml(c.q)}</div><div class="pickle-helper-faq-a">${escapeHtml(c.a)}</div></div>`).join("");
     }
 
+    
+    // ---- Haeba helper visuals: generation alloc, mini pitch, slides ----
+    const PK_GEN_ALLOC = { x: { PS: 10, P3: 30, PX: 50, PY: 10 }, genz: { PS: 5, P3: 25, PX: 15, PY: 55 } };
+    const PK_POS = ["PS", "P3", "PX", "PY"];
+    const PK_POS_COLOR = { PS: "var(--pk-blue)", P3: "var(--pk-green)", PX: "var(--pk-gold)", PY: "var(--pk-red)" };
+    const PK_PIN_XY = [[8, 50], [25, 36], [50, 66], [86, 40]];
+    const PK_MORE_ICON = [["🏦", "blue"], ["📊", "green"], ["⚠️", "red"], ["🎫", "gold"], ["🎼", "violet"]];
+    let pkGen = "x";
+    let pkSlide = 0;
+
+    function pkPitchHtml(v) {
+      const pins = PK_POS.map((p, i) => `<span class="pk-pin" data-pk-pos="${p}" style="left:${PK_PIN_XY[i][0]}%;top:${PK_PIN_XY[i][1]}%"><span class="pk-pin-in"><span class="pk-pin-ball" aria-hidden="true">${v.sexy[i].ico}</span><b>${p}</b></span></span>`).join("");
+      return `<div class="pk-pitch"><svg class="pk-pitch-svg" viewBox="0 0 320 190" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2"><rect x="10" y="10" width="300" height="170" rx="6"></rect><line x1="160" y1="10" x2="160" y2="180"></line><circle cx="160" cy="95" r="28"></circle><rect x="10" y="57" width="44" height="76" rx="3"></rect><rect x="266" y="57" width="44" height="76" rx="3"></rect><rect x="10" y="74" width="16" height="42" rx="2"></rect><rect x="294" y="74" width="16" height="42" rx="2"></rect></g><circle cx="160" cy="95" r="2.5" fill="rgba(255,255,255,.9)"></circle><rect x="2" y="77" width="6" height="36" rx="1.5" fill="rgba(255,255,255,.92)"></rect><rect x="312" y="77" width="6" height="36" rx="1.5" fill="rgba(255,255,255,.92)"></rect></svg>${pins}</div>`;
+    }
+    function pkSexyWidget(v) {
+      const alloc = PK_GEN_ALLOC[pkGen] || PK_GEN_ALLOC.x;
+      const segs = PK_POS.map(p => `<span class="pk-wseg" data-pk-pos="${p}" style="flex-grow:${alloc[p]};background:${PK_POS_COLOR[p]}"></span>`).join("");
+      const legs = PK_POS.map((p, i) => `<span><i style="background:${PK_POS_COLOR[p]}"></i>${v.sexy[i].ico} <b>${p}</b> ${escapeHtml(v.sexy[i].short)} <b data-pk-pct="${p}">${alloc[p]}%</b></span>`).join("");
+      return `<div class="pk-pitch-wrap" data-gen="${pkGen}">`
+        + `<div class="pk-gen-btns" role="tablist">`
+        + `<button type="button" role="tab" class="pk-gen-btn${pkGen === "x" ? " on" : ""}" data-pk-gen="x" aria-selected="${pkGen === "x" ? "true" : "false"}">${escapeHtml(v.genX)}</button>`
+        + `<button type="button" role="tab" class="pk-gen-btn${pkGen === "genz" ? " on" : ""}" data-pk-gen="genz" aria-selected="${pkGen === "genz" ? "true" : "false"}">${escapeHtml(v.genZ)}</button>`
+        + `</div>` + pkPitchHtml(v)
+        + `<div class="pk-wbar" role="img" aria-label="${escapeHtml(v.genX + " / " + v.genZ)}">${segs}</div>`
+        + `<div class="pk-wlegend">${legs}</div>`
+        + `<div class="pk-fun" data-pk-fun-x="${escapeHtml(v.fun.x)}" data-pk-fun-genz="${escapeHtml(v.fun.genz)}">${escapeHtml(v.fun[pkGen] || "")}</div>`
+        + `</div>`;
+    }
+    function pkApplyGen() {
+      const alloc = PK_GEN_ALLOC[pkGen] || PK_GEN_ALLOC.x;
+      document.querySelectorAll("#pickleHelperBody .pk-pitch-wrap").forEach(w => { w.setAttribute("data-gen", pkGen); });
+      document.querySelectorAll("#pickleHelperBody .pk-gen-btn").forEach(b => {
+        const on = b.getAttribute("data-pk-gen") === pkGen;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll("#pickleHelperBody .pk-wseg").forEach(s => { s.style.flexGrow = alloc[s.getAttribute("data-pk-pos")] || 0; });
+      document.querySelectorAll("#pickleHelperBody .pk-wlegend [data-pk-pct]").forEach(el => { el.textContent = (alloc[el.getAttribute("data-pk-pct")] || 0) + "%"; });
+      document.querySelectorAll("#pickleHelperBody .pk-fun").forEach(el => { el.textContent = el.getAttribute("data-pk-fun-" + pkGen) || ""; });
+    }
+    function pkSetDots(dots) {
+      dots.forEach((d, i) => d.classList.toggle("on", i === pkSlide));
+    }
+    function pkBindSlides() {
+      const track = document.querySelector("#pickleHelperBody .pk-slide-track");
+      if (!track) return;
+      const dots = Array.prototype.slice.call(document.querySelectorAll("#pickleHelperBody .pk-slide-dots .pk-dot"));
+      if (!dots.length) return;
+      const center = (i) => Math.max(0, Math.min(dots.length - 1, i)) * (track.clientWidth || 0);
+      const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const goTo = (i, smooth) => {
+        pkSlide = Math.max(0, Math.min(dots.length - 1, i));
+        const left = center(pkSlide);
+        if (!smooth || reduce || !track.scrollTo) { track.scrollLeft = left; }
+        else { try { track.scrollTo({ left: left, behavior: "smooth" }); } catch (e) { track.scrollLeft = left; } }
+        pkSetDots(dots);
+      };
+      track.onscroll = () => {
+        const w = track.clientWidth || 1;
+        const i = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / w)));
+        if (i !== pkSlide) { pkSlide = i; pkSetDots(dots); }
+      };
+      const prev = document.querySelector("#pickleHelperBody .pk-slide-prev");
+      const next = document.querySelector("#pickleHelperBody .pk-slide-next");
+      if (prev) prev.onclick = () => goTo(pkSlide - 1, true);
+      if (next) next.onclick = () => goTo(pkSlide + 1, true);
+      dots.forEach((d, i) => { d.onclick = () => goTo(i, true); });
+      if (pkSlide > 0) { try { track.scrollLeft = center(pkSlide); } catch (e) {} }
+      pkSetDots(dots);
+    }
+
     function renderPickleHelperBody(d, tab, isWeb) {
       const esc = (s) => escapeHtml(s);
+      const v = d.viz || {};
       const cards = (list) => list.map(c => `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(c.t)}</div><div>${esc(c.d)}</div></div>`).join("");
+      const scoreGauge = (big) => `<div class="pk-gauge"><div class="pk-gauge-bar${big ? " pk-gauge-lg" : ""}">`
+        + `<span class="pk-seg" style="flex:60;background:linear-gradient(90deg,var(--pk-red),var(--pk-orange))"></span>`
+        + `<span class="pk-seg" style="flex:20;background:var(--pk-blue)"></span>`
+        + `<span class="pk-seg" style="flex:10;background:var(--pk-green)"></span>`
+        + `<span class="pk-seg" style="flex:10;background:var(--pk-gold)"></span></div>`
+        + `<div class="pk-gauge-legend">` + ["linear-gradient(90deg,var(--pk-red),var(--pk-orange))", "var(--pk-blue)", "var(--pk-green)", "var(--pk-gold)"].map((c, i) => `<span><i style="background:${c}"></i>${esc((v.scoreRanges || [])[i] || "")}</span>`).join("") + `</div></div>`;
+      const arrowSvg = `<span class="pk-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>`;
+      const csvFlow = `<div class="pk-flow" role="img" aria-label="${esc((v.csvFlow || []).join(" → "))}">`
+        + ["📄", "👀", "✅"].map((ic, i) => (i ? arrowSvg : "") + `<div class="pk-flow-step"><span class="pk-flow-n">${i + 1}</span><span class="pk-flow-ico" aria-hidden="true">${ic}</span><span class="pk-flow-t">${esc((v.csvFlow || [])[i] || "")}</span></div>`).join("") + `</div>`;
+      const secFlow = `<div class="pk-sec" role="img" aria-label="${esc(v.secAria || "")}"><div class="pk-sec-node"><span class="pk-sec-ico" aria-hidden="true">💻</span><b>${esc(v.secPc || "")}</b></div>`
+        + `<div class="pk-sec-link"><span class="pk-sec-line"></span><span class="pk-sec-tag">🔒 ${esc(v.secTag || "")}</span><span class="pk-sec-line"></span></div>`
+        + `<div class="pk-sec-node"><span class="pk-sec-ico" aria-hidden="true">📱</span><b>${esc(v.secPhone || "")}</b></div></div>`;
       if (tab === "upload") {
-        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.uploadTitle)}</div><div>${esc(d.uploadIntro)}</div></div>`
+        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.uploadTitle)}</div><div>${esc(d.uploadIntro)}</div>${csvFlow}</div>`
           + d.uploadSteps.map((s, i) => `<div class="pickle-helper-step"><span class="pickle-helper-num">${i + 1}</span><div>${esc(s)}</div></div>`).join("")
           + `<div class="pickle-helper-card">${esc(d.uploadNote)}</div>`;
       }
       if (tab === "security") {
-        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.secTitle)}</div><div>${esc(d.secIntro)}</div></div>`
+        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.secTitle)}</div><div>${esc(d.secIntro)}</div>${secFlow}<div class="pk-note">${esc(v.secNote || "")}</div></div>`
           + cards(isWeb ? d.secWeb : d.secMini);
       }
       if (tab === "more") {
         return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.moreTitle)}</div><div>${esc(d.moreIntro)}</div></div>`
-          + cards(d.moreCards);
+          + d.moreCards.map((c, i) => {
+            const m = PK_MORE_ICON[i % PK_MORE_ICON.length];
+            return `<div class="pickle-helper-card pk-row"><span class="pk-ico-b pk-${m[1]}" aria-hidden="true">${m[0]}</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(c.t)}</div><div>${esc(c.d)}</div></div></div>`;
+          }).join("");
       }
-      return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.aboutTitle)}</div><div>${esc(d.aboutIntro)}</div></div>`
-        + cards(d.aboutCards);
+      const ac = d.aboutCards || [];
+      const slide1 = `<div class="pk-slide"><div class="pickle-helper-card"><div class="pk-sl-title">${esc(ac[0] ? ac[0].t : "")}</div>${scoreGauge(true)}<div class="pk-note">${esc(v.s1Note || "")}</div></div></div>`;
+      const slide2 = `<div class="pk-slide"><div class="pickle-helper-card"><div class="pk-sl-title">${esc(ac[1] ? ac[1].t : "")}</div>${pkSexyWidget(v)}</div></div>`;
+      const slide3 = `<div class="pk-slide"><div class="pickle-helper-card"><div class="pk-sl-title">${esc(v.s3Title || "")}</div>${secFlow}<div class="pk-note">${esc(v.secNote || "")}</div><div class="pk-hr"></div><div class="pk-sl-title pk-sl-title-sm">${esc(v.s3Csv || "")}</div>${csvFlow}</div></div>`;
+      const slides = `<div class="pk-slides"><div class="pk-slide-track" aria-label="${esc(v.slidesAria || "")}">${slide1}${slide2}${slide3}</div>`
+        + `<div class="pk-slide-ctrl"><button type="button" class="pk-slide-btn pk-slide-prev" aria-label="${esc(v.prev || "")}">‹</button>`
+        + `<div class="pk-slide-dots">${[0, 1, 2].map(i => `<span class="pk-dot${i === pkSlide ? " on" : ""}"></span>`).join("")}</div>`
+        + `<button type="button" class="pk-slide-btn pk-slide-next" aria-label="${esc(v.next || "")}">›</button></div></div>`;
+      const links = `<div class="pk-linkrow"><a class="pk-link" href="https://www.azc.kr/#sexy-profiles" target="_blank" rel="noopener noreferrer">🧭 ${esc(v.linkSexy || "")} ↗</a><a class="pk-link" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener noreferrer">🎹 ${esc(v.linkSheet || "")} ↗</a></div>`;
+      const intro = `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.aboutTitle)}</div><div>${esc(d.aboutIntro)}</div></div>`;
+      const scoreCard = ac[0] ? `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(ac[0].t)}</div><div>${esc(ac[0].d)}</div></div>` : "";
+      const mom = ac[2] ? `<div class="pickle-helper-card pk-row"><span class="pk-ico-b pk-red pk-ico-txt" aria-hidden="true">Δ</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(ac[2].t)}</div><div>${esc(ac[2].d)}</div><div class="pk-chips"><span class="pk-chip pk-red">${esc(v.momUp || "")}</span><span class="pk-chip pk-blue">${esc(v.momDown || "")}</span><span class="pk-chip pk-ghost">${esc(v.momFilter || "")}</span></div></div></div>` : "";
+      const dca = ac[3] ? `<div class="pickle-helper-card pk-row"><span class="pk-ico-b pk-blue pk-ico-txt pk-ico-sm" aria-hidden="true">DCA</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(ac[3].t)}</div><div>${esc(ac[3].d)}</div><div class="pk-dca" aria-hidden="true"><span style="height:7px"></span><span style="height:11px"></span><span style="height:15px"></span><em>${esc(v.dcaLabel || "")}</em></div></div></div>` : "";
+      const tiers = (v.tiers || []).map((t, i) => `<span class="pk-tier t${i}"><b>${esc(t.name)}</b><em>${esc(t.desc)}</em></span>`).join("");
+      const ref = ac[4] ? `<div class="pickle-helper-card pk-row"><span class="pk-ico-b pk-gold pk-ico-txt" aria-hidden="true">↻</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(ac[4].t)}</div><div>${esc(ac[4].d)}</div><div class="pk-tiers">${tiers}</div></div></div>` : "";
+      return slides + links + intro + scoreCard + mom + dca + ref;
     }
-
     function renderPickleHelper() {
       const el = (id) => document.getElementById(id);
       const lang = (typeof getLang === "function") ? getLang() : "ko";
@@ -5737,7 +5942,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const body = el("pickleHelperBody");
       if (body) {
         body.hidden = !!query;
-        if (!query) body.innerHTML = renderPickleHelperBody(d, pickleHelperTab, isWeb);
+        if (!query) { body.innerHTML = renderPickleHelperBody(d, pickleHelperTab, isWeb); pkBindSlides(); }
       }
       const bCsv = el("btnPickleHelperCsv");
       if (bCsv) bCsv.textContent = d.btnCsv;
@@ -5762,13 +5967,20 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       if (!fab || !backdrop) return;
       const open = () => {
         pickleHelperQuery = "";
-        const si0 = el("pickleHelperSearch");
+        pkSlide = 0; const si0 = el("pickleHelperSearch");
         if (si0) si0.value = "";
         renderPickleHelper();
         backdrop.classList.add("open");
       };
       const close = () => backdrop.classList.remove("open");
       fab.addEventListener("click", open);
+      const phBodyEl = el("pickleHelperBody");
+      if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
+        const gb = e.target && e.target.closest ? e.target.closest("[data-pk-gen]") : null;
+        if (!gb) return;
+        pkGen = gb.getAttribute("data-pk-gen") || "x";
+        pkApplyGen();
+      });
       const closeBtn = el("btnPickleHelperClose");
       if (closeBtn) closeBtn.addEventListener("click", close);
       backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
