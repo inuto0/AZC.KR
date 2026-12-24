@@ -1,0 +1,2123 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EEF4FF">
+  <meta name="description" content="AZC X 챗 — 종목명·티커를 입력하면 AZC X 점수·등급·공정가를 대화로 바로. azc.kr/chat/">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AZC X 챗">
+  <title>AZC X 챗</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../pro/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="../pro/favicon.png">
+  <style>
+    :root {
+      --ink: #14181F;
+      --quiet: #5F6B7A;
+      --faint: #8E99A8;
+      --bg-1: #E9F1FF;
+      --bg-2: #F5EFFF;
+      --bg-3: #FFF3EA;
+      --bg-4: #ECFAF3;
+      --surface: rgba(255, 255, 255, 0.80);
+      --card: #FFFFFF;
+      --bubble: #EEF1F6;
+      --bubble-ink: #1B2330;
+      --line: rgba(15, 23, 42, 0.08);
+      --accent: #2563EB;
+      --accent-2: #3B7CFF;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --green: #0E8A5F;
+      --green-bg: rgba(14, 138, 95, 0.11);
+      --red: #D14343;
+      --red-bg: rgba(209, 67, 67, 0.10);
+      --amber: #B45309;
+      --amber-bg: rgba(180, 83, 9, 0.11);
+      --violet: #7C3AED;
+      --teal: #0F766E;
+      --shadow: 0 10px 30px rgba(30, 58, 138, 0.10);
+      --sponsor-bg: #F3F0E8;
+      --sponsor-ink: #33302A;
+      --sponsor-h: 32px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #EEF2F8;
+        --quiet: #A6B0C0;
+        --faint: #7C8798;
+        --bg-1: #0B1424;
+        --bg-2: #121428;
+        --bg-3: #1A1410;
+        --bg-4: #0C1A17;
+        --surface: rgba(14, 20, 32, 0.86);
+        --card: #151C2B;
+        --bubble: #1C2434;
+        --bubble-ink: #E7EDF6;
+        --line: rgba(255, 255, 255, 0.09);
+        --accent: #6EA8FF;
+        --accent-2: #3B82F6;
+        --accent-soft: rgba(110, 168, 255, 0.14);
+        --green: #3DD68C;
+        --green-bg: rgba(61, 214, 140, 0.14);
+        --red: #FF7B7B;
+        --red-bg: rgba(255, 123, 123, 0.14);
+        --amber: #F5A623;
+        --amber-bg: rgba(245, 166, 35, 0.14);
+        --violet: #A78BFA;
+        --teal: #2DD4BF;
+        --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+        --sponsor-bg: #1A1B1E;
+        --sponsor-ink: #D6D1C5;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      background: linear-gradient(165deg, var(--bg-1) 0%, var(--bg-2) 34%, var(--bg-3) 68%, var(--bg-4) 100%) fixed;
+      background-attachment: fixed;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: linear-gradient(165deg, var(--bg-1) 0%, var(--bg-2) 40%, var(--bg-4) 100%) fixed; }
+    }
+    button, input, a { font-family: inherit; }
+    .glyph { width: 20px; height: 20px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ===== App shell ===== */
+    .app {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: calc(100dvh - var(--sponsor-h) - env(safe-area-inset-bottom));
+      min-height: 0;
+    }
+    .topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(10px + env(safe-area-inset-top)) 12px 6px;
+      min-width: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-radius: 9px;
+      padding: 2px 4px;
+      width: 56px;
+      height: 28px;
+      flex-shrink: 0;
+      text-decoration: none;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+    .logo-link:active { transform: scale(0.96); }
+    .logo-link img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .title {
+      margin: 0;
+      font-size: clamp(16px, 4.7vw, 19px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .ver {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--quiet);
+      background: var(--bubble);
+      border-radius: 999px;
+      padding: 2px 7px;
+      line-height: 1.5;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .menu-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.10);
+      transition: transform 120ms ease-out;
+    }
+    .menu-btn:active { transform: scale(0.94); }
+    .menu-btn .glyph { width: 21px; height: 21px; }
+
+    /* ===== Chat scroll area ===== */
+    .chat {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 2px 12px 10px;
+    }
+    .chat-inner {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 12px 8px 2px;
+      text-align: center;
+    }
+    .hero-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      padding: 4px;
+      object-fit: contain;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
+    }
+    .hero-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; margin-top: 4px; }
+    .hero-sub { font-size: 12.5px; color: var(--quiet); }
+    .source-pill {
+      appearance: none;
+      margin-top: 7px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0 12px;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      max-width: 100%;
+    }
+    .source-pill:active { transform: scale(0.97); }
+    .source-pill .sp-emoji { font-size: 13px; }
+    .day-sep {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--faint);
+      padding: 4px 0 0;
+    }
+
+    /* ===== Messages ===== */
+    .msg { display: flex; width: 100%; min-width: 0; }
+    .msg.bot { justify-content: flex-start; }
+    .msg.user { justify-content: flex-end; }
+    .msg > * { min-width: 0; max-width: 88%; }
+    .msg.card-msg > * { max-width: 100%; }
+    .bubble {
+      padding: 12px 15px;
+      font-size: 15px;
+      line-height: 1.58;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .bubble.bot { background: var(--bubble); color: var(--bubble-ink); border-radius: 20px 20px 20px 6px; }
+    .bubble.user { background: linear-gradient(135deg, #3B7CFF, #1D4ED8); color: #FFFFFF; border-radius: 20px 20px 6px 20px; font-weight: 600; }
+    .bubble.quiet { font-size: 12px; color: var(--quiet); line-height: 1.5; padding: 9px 13px; }
+    .bubble.quiet a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .bubble.help-list { display: flex; flex-direction: column; gap: 4px; }
+    .bubble.help-list b { font-weight: 800; }
+    .bubble.help-list .hl-li { display: flex; gap: 6px; font-size: 14px; line-height: 1.5; }
+    .bubble.help-list .hl-li .hl-k { flex: 0 0 auto; }
+    .typing { display: inline-flex; align-items: center; gap: 4px; padding: 13px 15px; }
+    .typing span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--faint);
+      animation: tdot 1.1s infinite ease-in-out;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.15s; }
+    .typing span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes tdot { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2px); } }
+
+    /* ===== Grade / chips ===== */
+    .grade { font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 999px; line-height: 1.3; flex-shrink: 0; white-space: nowrap; }
+    .g-aplus, .g-a { color: var(--accent); background: var(--accent-soft); }
+    .g-b { color: var(--green); background: var(--green-bg); }
+    .g-c { color: var(--amber); background: var(--amber-bg); }
+    .g-d, .g-f { color: var(--red); background: var(--red-bg); }
+    .g-na { color: var(--quiet); background: var(--bubble); }
+
+    /* ===== Stock card ===== */
+    .stock-card, .cmp-card, .list-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      border-bottom-left-radius: 8px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+      padding: 14px 14px 10px;
+      width: 100%;
+      max-width: 430px;
+    }
+    .cmp-card { max-width: 460px; padding: 14px 12px 10px; }
+    .sc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .sc-id { min-width: 0; }
+    .sc-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .sc-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+    .sc-mid { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+    .score-ring {
+      --p: 88;
+      --c: #2563EB;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--line) 0);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .score-ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--card); }
+    .score-in { position: relative; display: flex; align-items: baseline; gap: 1px; line-height: 1; }
+    .score-num { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .score-of { font-size: 10px; color: var(--quiet); font-weight: 700; }
+    .sc-mid-r { min-width: 0; }
+    .sc-verdict { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+    .sc-delta { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+    .sc-delta.up { color: var(--red); }
+    .sc-delta.down { color: var(--accent); }
+    .sc-delta.flat { color: var(--quiet); }
+    .sc-date { font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
+    .sc-prices {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      margin-top: 12px;
+      background: var(--bubble);
+      border-radius: 14px;
+      padding: 10px 10px;
+    }
+    .sc-pcell { flex: 1 1 0; min-width: 0; }
+    .sc-pcell .k { display: block; font-size: 10.5px; color: var(--quiet); font-weight: 700; margin-bottom: 2px; }
+    .sc-pcell b { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sc-pcell em { display: block; font-style: normal; font-size: 11px; font-weight: 800; margin-top: 1px; }
+    .sc-pcell em.pos { color: var(--green); }
+    .sc-pcell em.neg { color: var(--red); }
+    .sc-parr { align-self: center; color: var(--faint); font-size: 14px; flex: 0 0 auto; }
+    .sc-sexy { display: flex; align-items: center; gap: 5px; margin-top: 11px; flex-wrap: wrap; }
+    .sc-sexy .lbl { font-size: 10.5px; font-weight: 800; color: var(--quiet); letter-spacing: 0.02em; margin-right: 2px; }
+    .sexy-chip { font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--bubble); color: var(--faint); line-height: 1.35; }
+    .sexy-chip.sub { background: var(--bubble); color: var(--ink); border: 1px solid var(--line); }
+    .sexy-chip.off { opacity: 0.62; }
+    .sexy-chip.on { color: #FFFFFF; }
+    .sexy-chip.on.sexy-py { background: #7C3AED; }
+    .sexy-chip.on.sexy-p3 { background: #2563EB; }
+    .sexy-chip.on.sexy-px { background: #B45309; }
+    .sexy-chip.on.sexy-ps { background: #0F766E; }
+    .sexy-chip.sub.sexy-py { color: #7C3AED; }
+    .sexy-chip.sub.sexy-p3 { color: #2563EB; }
+    .sexy-chip.sub.sexy-px { color: #B45309; }
+    .sexy-chip.sub.sexy-ps { color: #0F766E; }
+    @media (prefers-color-scheme: dark) {
+      .sexy-chip.on.sexy-py { background: #7C3AED; }
+      .sexy-chip.sub.sexy-py { color: #A78BFA; }
+      .sexy-chip.sub.sexy-p3 { color: #6EA8FF; }
+      .sexy-chip.sub.sexy-px { color: #F5A623; }
+      .sexy-chip.sub.sexy-ps { color: #2DD4BF; }
+    }
+    .sexy-empty { font-size: 11.5px; color: var(--faint); font-weight: 700; }
+    .sc-facts { display: grid; gap: 4px; margin-top: 11px; font-size: 12.5px; line-height: 1.5; }
+    .sc-fact { display: flex; gap: 7px; }
+    .sc-fact .k { flex: 0 0 42px; color: var(--quiet); font-weight: 700; }
+    .sc-fact span:last-child { min-width: 0; flex: 1 1 auto; }
+    .sc-notes { display: grid; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+    .sc-note { font-size: 12px; line-height: 1.5; color: var(--quiet); }
+    .sc-note b { font-weight: 800; color: var(--ink); }
+    .sc-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      margin-top: 11px;
+      min-height: 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .sc-cta:active { opacity: 0.72; }
+    .sc-cta .chev { font-size: 17px; line-height: 1; font-weight: 700; }
+
+    /* ===== Compare card ===== */
+    .cmp-title { font-size: 14.5px; font-weight: 800; margin: 0 2px 10px; line-height: 1.35; }
+    .cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 12px; line-height: 1.4; }
+    .cmp-table th, .cmp-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; overflow-wrap: anywhere; }
+    .cmp-table tr:last-child th, .cmp-table tr:last-child td { border-bottom: 0; }
+    .cmp-table th:first-child { width: 56px; text-align: left; color: var(--quiet); font-weight: 700; font-size: 10.5px; letter-spacing: -0.01em; }
+    .cmp-table thead th { font-size: 12px; font-weight: 800; padding-bottom: 6px; border-bottom: 1.5px solid var(--line); }
+    .cmp-table thead th:first-child { color: transparent; }
+    .cmp-table td.best { background: var(--accent-soft); color: var(--accent); font-weight: 800; border-radius: 6px; }
+    .cmp-table td b { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .grade-mini { font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
+    .cmp-summary { margin-top: 9px; font-size: 12.5px; line-height: 1.55; background: var(--bubble); border-radius: 12px; padding: 9px 10px; }
+
+    /* ===== List / holdings card ===== */
+    .lc-title { font-size: 14.5px; font-weight: 800; margin: 0 2px 2px; line-height: 1.35; }
+    .lc-sub { display: block; font-size: 11px; font-weight: 700; color: var(--quiet); margin: 2px 2px 8px; }
+    .lc-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .lc-row {
+      appearance: none;
+      border: 0;
+      background: var(--bubble);
+      border-radius: 14px;
+      min-height: 52px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .lc-row:active { transform: scale(0.985); }
+    .lc-rank {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--quiet);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lc-row:first-child .lc-rank { background: linear-gradient(135deg, #FFD678, #F5A623); color: #5A3A00; }
+    .lc-main { flex: 1 1 auto; min-width: 0; }
+    .lc-name { font-size: 13.5px; font-weight: 800; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
+    .lc-sub2 { font-size: 11px; color: var(--quiet); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .lc-right { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; }
+    .lc-score { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .lc-score.yield { color: var(--green); font-size: 14px; }
+    .lc-foot { font-size: 11px; color: var(--quiet); margin: 8px 2px 0; line-height: 1.45; }
+    .hc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 9px; }
+    .hc-stat { background: var(--bubble); border-radius: 12px; padding: 8px 6px; text-align: center; min-width: 0; }
+    .hc-stat b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .hc-stat span { display: block; font-size: 10.5px; color: var(--quiet); font-weight: 700; margin-top: 1px; }
+    .hc-note { font-size: 11.5px; color: var(--quiet); line-height: 1.5; margin-top: 9px; }
+    .hc-note a { color: var(--accent); font-weight: 700; }
+
+    /* ===== Request bubble ===== */
+    .req-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; border-bottom-left-radius: 8px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07); padding: 14px; width: 100%; max-width: 430px; }
+    .req-msg { font-size: 14.5px; line-height: 1.58; letter-spacing: -0.01em; }
+    .req-msg b { font-weight: 800; }
+    .req-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #3B7CFF, #1D4ED8);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      min-height: 44px;
+      padding: 0 16px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.85; cursor: default; }
+    .btn-primary.done { background: var(--green-bg); color: var(--green); }
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--bubble);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      min-height: 44px;
+      padding: 0 14px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .btn-ghost:active { transform: scale(0.97); }
+    .req-note { font-size: 11.5px; color: var(--quiet); line-height: 1.5; margin-top: 9px; }
+    .req-done { font-size: 12.5px; color: var(--green); font-weight: 700; line-height: 1.5; margin-top: 9px; }
+    .req-err { font-size: 12.5px; color: var(--red); font-weight: 700; line-height: 1.5; margin-top: 9px; }
+
+    /* ===== Composer (chips + input + disclaimer) ===== */
+    .composer { flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px; padding: 2px 12px 4px; min-width: 0; }
+    .quick-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 2px 3px;
+      min-width: 0;
+    }
+    .quick-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 999px;
+      min-height: 42px;
+      padding: 0 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+    }
+    .chip:active { transform: scale(0.97); background: var(--accent-soft); }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 5px 5px 18px;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.10);
+      min-width: 0;
+    }
+    .chat-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.4;
+      height: 40px;
+    }
+    .chat-input::placeholder { color: var(--faint); font-size: 13.5px; opacity: 1; }
+    .send-btn {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: linear-gradient(135deg, #3B7CFF, #1D4ED8);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+    }
+    .send-btn:active { transform: scale(0.93); }
+    .send-btn:disabled { opacity: 0.45; }
+    .send-btn .glyph { width: 20px; height: 20px; }
+    .disclaimer { font-size: 10.5px; line-height: 1.4; color: var(--quiet); text-align: center; padding: 0 4px 1px; }
+
+    /* ===== Sponsor bar (fixed bottom) ===== */
+    .sponsor-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: calc(var(--sponsor-h) + env(safe-area-inset-bottom));
+      padding: 0 12px env(safe-area-inset-bottom);
+      background: var(--sponsor-bg);
+      border-top: 1px solid rgba(120, 110, 90, 0.28);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.10);
+      color: var(--sponsor-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      .sponsor-bar { border-top-color: rgba(255, 255, 255, 0.14); box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35); }
+    }
+    .sponsor-bar a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 30px; padding: 0 4px; }
+    .sponsor-bar a:active { opacity: 0.6; }
+    .sponsor-bar .sp-home { text-decoration: underline; text-underline-offset: 3px; }
+    .sponsor-bar .sp-dot { opacity: 0.55; }
+
+    /* ===== Sheets (≡ menu / login) ===== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(10, 16, 28, 0.45);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+    .backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 420px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sheet-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bubble);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .menu-list { display: flex; flex-direction: column; gap: 8px; }
+    .menu-divider { height: 1px; background: var(--line); margin: 2px; }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--bubble);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 56px;
+      cursor: pointer;
+    }
+    .menu-item:active { transform: scale(0.985); background: var(--accent-soft); }
+    .menu-item-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .menu-item-title { font-size: 14.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
+    .menu-item-sub { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+    .menu-item-chev { font-size: 20px; font-weight: 700; color: var(--quiet); flex-shrink: 0; line-height: 1; }
+    .menu-item-primary { background: var(--accent-soft); }
+    .menu-item-primary .menu-item-title { color: var(--accent); }
+    .menu-item-primary .menu-item-sub { color: var(--accent); opacity: 0.82; }
+    .menu-item-primary .menu-item-chev { color: var(--accent); }
+    .menu-credit { margin: 2px 0 0; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+
+    .sheet-desc { font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+    .sheet-desc a { color: var(--accent); font-weight: 700; }
+    .login-form { display: flex; flex-direction: column; gap: 6px; }
+    .login-form label { font-size: 12px; font-weight: 800; color: var(--quiet); margin-top: 4px; }
+    .login-form input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bubble);
+      color: var(--ink);
+      border-radius: 12px;
+      min-height: 46px;
+      padding: 0 13px;
+      font-size: 16px;
+      outline: none;
+    }
+    .login-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .login-err { min-height: 18px; font-size: 12.5px; font-weight: 700; color: var(--red); line-height: 1.45; }
+    .login-form .btn-primary { width: 100%; margin-top: 2px; }
+    .login-session { display: flex; flex-direction: column; gap: 10px; }
+    .login-session-text { font-size: 13.5px; line-height: 1.55; background: var(--bubble); border-radius: 12px; padding: 11px 12px; }
+    .login-session-text b { font-weight: 800; }
+    .login-session .btn-ghost { width: 100%; }
+    [hidden] { display: none !important; }
+
+    /* ===== Desktop (1280px+) : centered card messenger ===== */
+    @media (min-width: 820px) {
+      body { padding: 16px 16px calc(16px + var(--sponsor-h)); }
+      .app {
+        max-width: 680px;
+        margin: 0 auto;
+        height: calc(100dvh - 32px - var(--sponsor-h));
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        box-shadow: var(--shadow);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        overflow: hidden;
+      }
+      .topbar { padding: 14px 18px 8px; }
+      .chat { padding: 4px 20px 12px; }
+      .composer { padding: 4px 18px 10px; }
+      .sheet { max-width: 440px; }
+    }
+    @media (max-width: 380px) {
+      .sc-name { font-size: 16px; }
+      .score-ring { width: 58px; height: 58px; }
+      .score-num { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="glyph-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="glyph-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <a class="logo-link" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr 홈페이지">
+          <img src="../pro/azc-logo.jpg" alt="AZC" width="56" height="28">
+        </a>
+        <h1 class="title">AZC X 챗</h1>
+        <span class="ver">v1.0.0</span>
+      </div>
+      <button class="menu-btn" id="btnMenu" type="button" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="menuBackdrop" aria-expanded="false">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
+      </button>
+    </header>
+
+    <main class="chat" id="chat" aria-label="AZC X 챗 대화">
+      <div class="chat-inner" id="chatInner">
+        <div class="hero" id="hero">
+          <img class="hero-logo" src="../pro/azc-logo.jpg" alt="AZC">
+          <div class="hero-name">AZC X 챗</div>
+          <div class="hero-sub">종목 점수 · 등급 · 공정가를 대화로 바로</div>
+          <button class="source-pill" id="btnSource" type="button" aria-label="데이터 소스 · 로그인"><span class="sp-emoji" aria-hidden="true">🔓</span><span id="sourcePillText">공개 샘플 22종목 · 로그인하면 전체 보기</span></button>
+        </div>
+        <div class="day-sep" id="daySep">오늘</div>
+        <div id="messages"></div>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <div class="quick-chips" id="quickChips" role="group" aria-label="빠른 질문">
+        <button class="chip" type="button" data-q="📊 내 관심/보유 보기">📊 내 관심/보유 보기</button>
+        <button class="chip" type="button" data-q="🏆 고득점 TOP 5">🏆 고득점 TOP 5</button>
+        <button class="chip" type="button" data-q="⚖️ 종목 비교">⚖️ 종목 비교</button>
+        <button class="chip" type="button" data-q="🔍 미등록 종목 요청">🔍 미등록 종목 요청</button>
+      </div>
+      <form class="input-row" id="chatForm" autocomplete="off">
+        <input class="chat-input" id="chatInput" type="text" inputmode="text" placeholder="종목명 · 티커 · 질문 입력 (예: 삼성전자)" enterkeyhint="send" maxlength="200" aria-label="메시지 입력">
+        <button class="send-btn" id="btnSend" type="submit" aria-label="보내기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg>
+        </button>
+      </form>
+      <div class="disclaimer">AI 답변은 투자 참고용이며, 모든 투자의 책임은 사용자에게 있습니다.</div>
+    </footer>
+  </div>
+
+  <div class="sponsor-bar" role="contentinfo" aria-label="제작지원 azc.kr">
+    <a class="sp-name" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">제작지원 · azc.kr</a>
+    <span class="sp-dot" aria-hidden="true">·</span>
+    <a class="sp-home" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer">AZC X pro ↗</a>
+  </div>
+
+  <!-- ≡ Menu sheet -->
+  <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="menuTitle">메뉴</h2>
+        <button class="icon-btn" id="btnMenuClose" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <nav class="menu-list" aria-label="AZC X 챗 메뉴">
+        <a class="menu-item menu-item-primary" id="menuPro" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">AZC X pro 열기</span>
+            <span class="menu-item-sub">보유종목 · 계좌추천 · 대시보드</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <div class="menu-divider" aria-hidden="true"></div>
+        <a class="menu-item" id="menuPartner" href="https://docs.google.com/forms/d/e/1FAIpQLSc12VIsqlkV5MXnt4mGY0XUDlSIqzg7vjysI50oyAoQrShamg/viewform" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🤝 업무 제휴</span>
+            <span class="menu-item-sub">제휴 · 협업 제안하기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" id="menuFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfM_v6Cu_JvhgTyYeOC6Qn8uEtcAeplsPSJvBedGWiibVkPXw/viewform" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">💬 문의 · 피드백</span>
+            <span class="menu-item-sub">의견 · 불편 남기기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" id="menuPrivacy" href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🔒 개인정보 처리방침</span>
+            <span class="menu-item-sub">azc.kr 개인정보 처리방침</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" id="menuTerms" href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">📄 이용약관</span>
+            <span class="menu-item-sub">azc.kr 이용약관</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" id="menuHome" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🌐 azc.kr 홈페이지</span>
+            <span class="menu-item-sub">www.azc.kr 열기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Member login sheet (web) -->
+  <div class="backdrop" id="loginBackdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="loginTitle">회원 로그인</h2>
+        <button class="icon-btn" id="btnLoginClose" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="sheet-desc" id="loginIntro">가입한 이메일과 개인 코드(<b>AZC-XXXX</b>)를 입력하면 <b>전체 종목</b>을 조회할 수 있어요. 아직 회원이 아니면 <a href="https://www.azc.kr/beta100.html" target="_blank" rel="noopener noreferrer">azc.kr/beta100.html</a>에서 무료 Beta 신청을 해 주세요.</div>
+      <form class="login-form" id="loginForm" autocomplete="on">
+        <label for="loginEmail">이메일 주소</label>
+        <input id="loginEmail" type="email" inputmode="email" placeholder="example@gmail.com" autocomplete="email" required>
+        <label for="loginCode">개인 코드</label>
+        <input id="loginCode" type="text" placeholder="AZC-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <div class="login-err" id="loginErr" role="alert"></div>
+        <button class="btn-primary" id="loginSubmit" type="submit">로그인하고 전체 종목 보기</button>
+      </form>
+      <div class="login-session" id="loginSession" hidden>
+        <div class="login-session-text" id="loginSessionText"></div>
+        <button class="btn-ghost" id="btnLogout" type="button">로그아웃</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ============================================================
+       AZC X 챗 · v1.0.0 — 대화형 종목 조회 MVP
+       · 비용 0원 데이터 엔진: azc.kr/pro 의 SAMPLE_STATE(공개 샘플 22)
+         + AZC X 실시간 API(/exec action=latest) 재사용. 환각 0%.
+       · 나중에 LLM 연결: window.AZCX_LLM_ADAPTER.enabled = true 로 바꾸고
+         ask(msg, ctx)가 답변 문자열(또는 null)을 돌려주게 구현하면 됩니다.
+       ============================================================ */
+
+    var MODE = "web";                 // "web" | "mini"
+    var IS_MINI = MODE === "mini";
+    var API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
+    var AUTH_URL = "https://script.google.com/macros/s/AKfycbx1hGatPrcolXkkwiLDOfkKMm8hDxxBlQRGec_CsxLTQR-pio5yHKYUYQqHjJoSq15qTQ/exec";
+    var SESSION_KEY = "azcx_member_session_v1";
+    var PRO_URL = "https://www.azc.kr/pro/";
+
+    var SAMPLE_RAW = [{"order":1,"holding":false,"market":"us","name":"엔비디아","ticker":"NVDA","score":91,"grade":"A+","delta":-5,"prevDate":"2026-12-18","price":"$141.22","fair":"$205.00","yieldStr":"0.71%","yieldNum":0.71,"momentum":"보유 C→매수전환 (RSI 46.1)","kind":"N/A (해외주)","verdict":"강력매수 (DCA)","sector":"AI반도체·GPU","profile":"PY ★ / P3"},{"order":2,"holding":false,"market":"kr","name":"삼성전자","ticker":"005930","score":88,"grade":"A","delta":0,"prevDate":"2026-12-16","price":"174,000원","fair":"245,000원","yieldStr":"4.50%","yieldNum":4.5,"momentum":"S급 (R²=0.82, RSI 45)","kind":"Strong (8점)","verdict":"강력매수 (DCA)","sector":"반도체·대장주","profile":"P3 ★ / PY"},{"order":3,"holding":false,"market":"kr","name":"SK하이닉스","ticker":"000660","score":91,"grade":"A+","delta":0,"prevDate":"2026-12-18","price":"1,225,000원","fair":"1,450,000원","yieldStr":"1.85%","yieldNum":1.85,"momentum":"보유 C→매수전환 (RSI 49.8)","kind":"Positive (7점)","verdict":"강력매수 (DCA)","sector":"HBM반도체·메모리","profile":"PY ★ / P3"},{"order":4,"holding":false,"market":"us","name":"Microsoft","ticker":"MSFT","score":86,"grade":"A","delta":13,"prevDate":"2026-12-18","price":"$452.15","fair":"$580.00","yieldStr":"0.87%","yieldNum":0.87,"momentum":"보유 C→매수전환 (2일 +7.1%)","kind":"N/A (해외주)","verdict":"강력매수 (DCA)","sector":"AI·클라우드·SW","profile":"P3 ★ / PY"},{"order":5,"holding":false,"market":"us","name":"Alphabet A","ticker":"GOOGL","score":85,"grade":"A","delta":18,"prevDate":"2026-12-18","price":"$282.49","fair":"$375.00","yieldStr":"0.31%","yieldNum":0.31,"momentum":"보유 C→매수전환 (저점 반등)","kind":"N/A (해외주)","verdict":"강력매수 (DCA)","sector":"AI·클라우드·검색","profile":"PY ★ / P3"},{"order":6,"holding":false,"market":"us","name":"Broadcom","ticker":"AVGO","score":84,"grade":"A","delta":7,"prevDate":"2026-12-18","price":"$391.05","fair":"$495.00","yieldStr":"0.74%","yieldNum":0.74,"momentum":"매수 B (단기과열 주의 RSI 67.5)","kind":"N/A (해외주)","verdict":"눌림목 분할매수 (DCA)","sector":"AI반도체·XPU","profile":"PY ★ / P3"},{"order":7,"holding":false,"market":"kr","name":"하나금융지주","ticker":"086790","score":86,"grade":"A","delta":0,"prevDate":"2026-12-18","price":"109,600원","fair":"155,000원","yieldStr":"4.45%","yieldNum":4.45,"momentum":"보유 C→매수전환","kind":"Strong (10점)","verdict":"강력매수 (DCA)","sector":"4대금융지주·밸류업","profile":"PX ★ / P3"},{"order":8,"holding":false,"market":"kr","name":"삼성증권","ticker":"016360","score":90,"grade":"A+","delta":0,"prevDate":"2026-12-18","price":"77,200원","fair":"115,000원","yieldStr":"5.20%","yieldNum":5.2,"momentum":"매수 B (기관 6일 순매수)","kind":"Strong (9점)","verdict":"강력매수 (DCA)","sector":"금융증권·고배당","profile":"PX ★ / P3"},{"order":9,"holding":false,"market":"kr","name":"DB손해보험","ticker":"005830","score":89,"grade":"A","delta":0,"prevDate":"2026-12-18","price":"166,900원","fair":"230,000원","yieldStr":"4.55%","yieldNum":4.55,"momentum":"매수 B+ (급등 반전)","kind":"Strong (8점)","verdict":"강력매수 (DCA)","sector":"손해보험·밸류업","profile":"PX ★ / P3"},{"order":10,"holding":false,"market":"kr","name":"JB금융지주","ticker":"175330","score":89,"grade":"A","delta":0,"prevDate":"2026-12-17","price":"22,800원","fair":"29,500원","yieldStr":"5.02%","yieldNum":5.02,"momentum":"S급 (R²=0.81, RSI 51)","kind":"Strong (9점)","verdict":"강력매수 (DCA)","sector":"금융지주·배당성장","profile":"PX ★ / P3"},{"order":11,"holding":false,"market":"kr","name":"삼성화재","ticker":"000810","score":88,"grade":"A+","delta":0,"prevDate":"2026-12-17","price":"562,000원","fair":"720,000원","yieldStr":"3.47%","yieldNum":3.47,"momentum":"A+급 (R²=0.83, RSI 58)","kind":"Strong (8점)","verdict":"강력매수 (DCA)","sector":"손해보험·밸류업","profile":"PX ★ / P3"},{"order":12,"holding":false,"market":"kr","name":"HD현대중공업","ticker":"329180","score":89,"grade":"A","delta":0,"prevDate":"2026-12-16","price":"264,000원","fair":"285,000원","yieldStr":"1.60%","yieldNum":1.6,"momentum":"S급 (R²=0.83, RSI 52)","kind":"Positive (7점)","verdict":"강력매수 (DCA)","sector":"조선·친환경·방산","profile":"PY / P3 ★"},{"order":13,"holding":false,"market":"kr","name":"NAVER","ticker":"035420","score":86,"grade":"A","delta":0,"prevDate":"2026-12-16","price":"148,900원","fair":"225,000원","yieldStr":"1.60%","yieldNum":1.6,"momentum":"S급 (R²=0.80, RSI 42)","kind":"Positive (7점)","verdict":"강력매수 (DCA)","sector":"인터넷·AI·플랫폼","profile":"P3 / PY ★"},{"order":14,"holding":false,"market":"kr","name":"한국금융지주","ticker":"071050","score":87,"grade":"A","delta":0,"prevDate":"2026-12-16","price":"135,900원","fair":"260,000원","yieldStr":"6.01%","yieldNum":6.01,"momentum":"A급 (R²=0.78, RSI 46)","kind":"Positive (8점)","verdict":"강력매수 (DCA)","sector":"증권·금융지주","profile":"P3 / PY ★"},{"order":15,"holding":false,"market":"jp","name":"캐논 (Canon)","ticker":"7751.T","score":82,"grade":"A","delta":0,"prevDate":"2026-12-18","price":"4,909엔","fair":"5,650엔","yieldStr":"3.26%","yieldNum":3.26,"momentum":"매수 B+ (상승추세, RSI 49.9)","kind":"N/A (해외주)","verdict":"분할매수 (DCA)","sector":"프린팅·반도체노광기","profile":"P3 ★ / PX"},{"order":16,"holding":false,"market":"jp","name":"리코 (Ricoh)","ticker":"7752.T","score":74,"grade":"B","delta":0,"prevDate":"2026-12-18","price":"1,606엔","fair":"1,950엔","yieldStr":"2.74%","yieldNum":2.74,"momentum":"보유 C (횡보장)","kind":"N/A (해외주)","verdict":"분할매수 (DCA)","sector":"사무기기·IT서비스","profile":"P3 ★ / PX"},{"order":17,"holding":false,"market":"us","name":"SCHD","ticker":"SCHD","score":79,"grade":"B+","delta":0,"prevDate":"2026-12-18","price":"$34.19","fair":"$36.00","yieldStr":"3.09%","yieldNum":3.09,"momentum":"매수 B (조정 후 반등)","kind":"N/A (해외ETF)","verdict":"분할매수 (DCA)","sector":"미국배당성장 ETF","profile":"PX ★ / P3"},{"order":18,"holding":false,"market":"us","name":"HP Inc.","ticker":"HPQ","score":77,"grade":"B+","delta":0,"prevDate":"2026-12-18","price":"$29.85","fair":"$34.00","yieldStr":"4.15%","yieldNum":4.15,"momentum":"매수 B (주간 +5.14%)","kind":"N/A (해외주)","verdict":"눌림목 분할매수 (DCA)","sector":"IT하드웨어·배당가치","profile":"PX ★ / P3"},{"order":19,"holding":false,"market":"us","name":"Ares Capital","ticker":"ARCC","score":76,"grade":"B+","delta":0,"prevDate":"2026-12-18","price":"$17.92","fair":"$20.00","yieldStr":"10.71%","yieldNum":10.71,"momentum":"보유 C (배당락 후 반등)","kind":"N/A (해외주)","verdict":"분할매수 (인컴·DRIP)","sector":"BDC·초고배당인컴","profile":"PX ★ / P3"},{"order":20,"holding":false,"market":"kr","name":"KODEX 미국나스닥100","ticker":"379810","score":79,"grade":"B+","delta":5,"prevDate":"2026-12-18","price":"24,005원","fair":"28,500원","yieldStr":"1.23%","yieldNum":1.23,"momentum":"보유 C→매수전환 (주간 +5.8%)","kind":"N/A (ETF)","verdict":"코어 적립 (DCA)","sector":"미국기술주·지수ETF","profile":"P3 ★ / PY"},{"order":21,"holding":false,"market":"kr","name":"KODEX CD금리액티브","ticker":"459580","score":84,"grade":"A","delta":10,"prevDate":"2026-12-03","price":"-","fair":"-","yieldStr":"~3.0%","yieldNum":3.0,"momentum":"전월비 +10점 상승","kind":"N/A (ETF)","verdict":"파킹·대기자금","sector":"단기금리·CD ETF","profile":"PS ★"},{"order":22,"holding":false,"market":"kr","name":"TIME 미국나스닥100채권혼합50","ticker":"0019K0","score":76,"grade":"B+","delta":0,"prevDate":"2026-12-22","price":"-","fair":"-","yieldStr":"0.17%","yieldNum":0.17,"momentum":"신규 편입","kind":"N/A (ETF)","verdict":"분할매수 (DCA)","sector":"미국기술주·채권혼합 ETF","profile":"PS ★ / P3"}];
+    var EMBEDDED_LIVE = null;
+
+    /* ---------- LLM adapter (plug-in point) ---------- */
+    window.AZCX_LLM_ADAPTER = {
+      enabled: false,
+      // msg: 사용자 메시지 원문
+      // ctx: { catalogCount, catalogSource, session, stock(매칭된 종목 | null), message }
+      // 답변 문자열을 돌려주면 말풍선으로 표시하고, null/빈 값이면 기본 엔진이 답합니다.
+      ask: async function (msg, ctx) { return null; }
+    };
+
+    /* ---------- tiny helpers ---------- */
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function fmtNum(n) {
+      if (n == null || !isFinite(Number(n))) return "-";
+      var x = Number(n);
+      return (Math.round(x) === x) ? String(x) : String(Math.round(x * 10) / 10);
+    }
+    function clamp(n, a, b) { n = Number(n); if (!isFinite(n)) return a; return Math.max(a, Math.min(b, n)); }
+
+    /* ---------- data normalization (ported from pro/index.html) ---------- */
+    function parseYieldInfo(raw) {
+      var txt = String(raw == null ? "" : raw).trim();
+      if (!txt) return { str: "-", num: 0 };
+      if (txt.indexOf("%") >= 0) {
+        var m = txt.match(/(\d+(?:\.\d+)?)/);
+        var num = m ? parseFloat(m[1]) : 0;
+        return { str: txt, num: isFinite(num) ? num : 0 };
+      }
+      var n = parseFloat(txt.replace(/[^0-9.]/g, ""));
+      if (!isFinite(n)) return { str: "-", num: 0 };
+      var pct = (n > 0 && n <= 1) ? n * 100 : n;
+      var rounded = Math.round(pct * 100) / 100;
+      return { str: String(rounded) + "%", num: rounded };
+    }
+    function inferMarketFromTicker(ticker) {
+      var tk = String(ticker || "").toUpperCase();
+      if (tk.slice(-2) === ".T") return "jp";
+      if (/^\d{6}(\.(KS|KQ))?$/.test(tk) || /^\d{1,6}$/.test(tk)) return "kr";
+      return "us";
+    }
+    function formatLivePrice(rawPrice, market) {
+      var p = String(rawPrice == null ? "" : rawPrice).trim();
+      if (!p || p === "-") return "-";
+      if (/[\$₩￥원엔]/.test(p)) return p;
+      if (market === "us") return "$" + p;
+      if (market === "jp") return p + "엔";
+      return p + "원";
+    }
+    function deriveSectorLabel(live) {
+      var cat = String((live && live.category) || "").trim();
+      if (!cat) return "";
+      var parts = cat.split("/");
+      if (parts.length > 1) {
+        var tail = parts.slice(1).join("/").trim();
+        if (tail) return tail;
+      }
+      return cat.replace(/^(해외주식|주식|해외ETF|ETF)\s*/, "").trim() || cat;
+    }
+    function normalizeSample(s) {
+      var y = parseYieldInfo(s.yieldStr);
+      var score = Number(s.score);
+      var delta = (s.delta === undefined || s.delta === null) ? null : Number(s.delta);
+      var prev = null;
+      if (delta !== null && isFinite(score)) prev = Math.round((score - delta) * 10) / 10;
+      return {
+        ticker: String(s.ticker || ""), name: String(s.name || s.ticker || ""),
+        market: s.market || inferMarketFromTicker(s.ticker),
+        score: isFinite(score) ? score : 0, grade: s.grade || "",
+        delta: delta, prevScore: prev, date: s.prevDate || "",
+        price: s.price || "-", fair: s.fair || "-",
+        yieldStr: y.str, yieldNum: y.num,
+        momentum: s.momentum || "", kind: s.kind || "", verdict: s.verdict || "",
+        sector: s.sector || "", profile: s.profile || "",
+        growth: "", tenbagger: "", historyCount: 0,
+        holding: !!s.holding, source: "sample"
+      };
+    }
+    function normalizeLive(s) {
+      if (!s || !s.ticker) return null;
+      var tk = String(s.ticker).trim();
+      var sym = tk.toUpperCase();
+      var market = inferMarketFromTicker(sym);
+      var y = parseYieldInfo(s.yield);
+      var scoreN = (s.score !== null && s.score !== undefined && isFinite(Number(s.score))) ? Number(s.score) : NaN;
+      var delta = (s.delta !== null && s.delta !== undefined && isFinite(Number(s.delta))) ? Number(s.delta) : null;
+      var prev = (s.prevScore !== null && s.prevScore !== undefined && isFinite(Number(s.prevScore))) ? Number(s.prevScore)
+        : ((delta !== null && isFinite(scoreN)) ? Math.round((scoreN - delta) * 10) / 10 : null);
+      return {
+        ticker: tk, name: String(s.name || tk), market: market,
+        score: isFinite(scoreN) ? scoreN : 0, grade: s.grade || "",
+        delta: delta, prevScore: prev, date: s.date || "",
+        price: formatLivePrice(s.price, market), fair: formatLivePrice(s.fairPrice, market),
+        yieldStr: y.str, yieldNum: y.num,
+        momentum: s.momentum || "", kind: s.kind || "",
+        verdict: s.summary || s.verdict || "",
+        sector: deriveSectorLabel(s), profile: s.profile || "",
+        growth: s.growth || "", tenbagger: s.tenbagger || "",
+        historyCount: Number(s.historyCount || 0) || 0,
+        holding: false, source: "live"
+      };
+    }
+    function isEligibleStock(s) {
+      if (!s || !s.ticker || !s.name) return false;
+      if (!isFinite(s.score) || s.score < 1 || s.score > 100) return false;
+      if (/^(다수|현재 AZC X)/.test(s.name)) return false;
+      return true;
+    }
+    function josaEunNeun(name) {
+      // 받침이 있으면 '은', 없으면 '는' (라틴 문자는 '는')
+      var s = String(name || "").trim();
+      if (!s) return "은(는)";
+      var c = s.charCodeAt(s.length - 1);
+      if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) return "는";
+      if (c < 0xAC00 || c > 0xD7A3) return "은(는)";
+      return ((c - 0xAC00) % 28) > 0 ? "은" : "는";
+    }
+    function baseTicker(tk) { return String(tk || "").toUpperCase().replace(/\.(KS|KQ)$/, ""); }
+    function newerStock(a, b) {
+      // a 가 b 보다 최신인가
+      var da = String(a.date || ""), db = String(b.date || "");
+      if (da !== db) return da > db;
+      var aExact = String(a.ticker).toUpperCase() === baseTicker(a.ticker);
+      var bExact = String(b.ticker).toUpperCase() === baseTicker(b.ticker);
+      if (aExact !== bExact) return aExact;
+      return a.score > b.score;
+    }
+
+    /* ---------- name cleanup & alias map ---------- */
+    function cleanName(name) {
+      return String(name || "")
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, " ")
+        .replace(/[\u2190-\u2BFF\uFE0F\u200D]/g, " ")
+        .replace(/\s+/g, " ").trim().toLowerCase();
+    }
+    function nameVariants(name) {
+      var out = [];
+      var base = cleanName(name);
+      if (base) out.push(base);
+      var noSp = base.replace(/\s+/g, "");
+      if (noSp && noSp !== base) out.push(noSp);
+      var m = String(name || "").match(/\(([^)]+)\)/);
+      if (m) {
+        var inner = cleanName(m[1]);
+        if (inner) out.push(inner);
+      }
+      if (/^[a-z0-9&.\s-]+$/.test(base) && /\s/.test(base)) {
+        var first = base.split(/\s+/)[0];
+        if (first.length >= 2) out.push(first);
+      }
+      return out.filter(function (v) { return v && v.length >= 2; });
+    }
+    var ALIASES = {
+      "005930": ["삼전", "삼성", "samsung"],
+      "000660": ["하이닉스", "닉스", "sk hynix", "hynix"],
+      "NVDA": ["엔비디아", "엔비", "nvidia"],
+      "MSFT": ["마이크로소프트", "마소", "microsoft"],
+      "GOOGL": ["구글", "알파벳", "google", "alphabet"],
+      "AVGO": ["브로드컴", "broadcom"],
+      "086790": ["하나금융", "하나금융지주"],
+      "016360": ["삼성증권"],
+      "005830": ["db손보", "db손해보험", "디비손해보험"],
+      "175330": ["jb금융", "jb금융지주"],
+      "000810": ["삼성화재"],
+      "329180": ["hd현대중공업", "현대중공업", "hd현대"],
+      "035420": ["네이버"],
+      "071050": ["한국금융", "한국금융지주", "한금"],
+      "7751.T": ["캐논", "canon"],
+      "7752.T": ["리코", "ricoh"],
+      "SCHD": ["슈드"],
+      "HPQ": ["hp", "에이치피", "hp inc"],
+      "ARCC": ["아레스캐피탈", "아레스", "ares capital"],
+      "379810": ["코덱스 미국나스닥100", "코덱스 나스닥100"],
+      "459580": ["코덱스 cd금리", "cd금리", "cd금리액티브"],
+      "0019K0": ["타임 미국나스닥100", "time 미국나스닥100"],
+      "105560": ["kb금융", "kb"],
+      "138040": ["메리츠", "메리츠금융"],
+      "005940": ["nh투자증권", "nh증권"],
+      "039490": ["키움증권", "키움"],
+      "005380": ["현대차", "현대자동차"],
+      "005490": ["포스코", "posco", "posco홀딩스"],
+      "373220": ["lg엔솔", "lg에너지솔루션"],
+      "051910": ["lg화학"],
+      "006400": ["삼성sdi", "삼성sdi"],
+      "012330": ["현대모비스"],
+      "068270": ["셀트리온"],
+      "207940": ["삼성바이오", "삼성바이오로직스"],
+      "035720": ["카카오", "kakao"],
+      "000270": ["기아", "기아차"],
+      "024110": ["기업은행", "ibk"],
+      "316140": ["우리금융", "우리금융지주"],
+      "088980": ["맥쿼리", "맥쿼리인프라"],
+      "055550": ["신한금융", "신한금융지주", "신한지주"],
+      "010140": ["삼성중공업"],
+      "018260": ["삼성sds"],
+      "032830": ["삼성생명"],
+      "009150": ["삼성전기"],
+      "005935": ["삼성전자우"],
+      "017670": ["skt", "sk텔레콤"],
+      "034730": ["sk", "sk㈜"],
+      "402340": ["sk스퀘어"],
+      "034020": ["두산에너빌리티", "두산에너빌"],
+      "064350": ["현대로템"],
+      "010130": ["고려아연"],
+      "011200": ["hmm"],
+      "003540": ["대신증권"],
+      "006800": ["미래에셋", "미래에셋증권"],
+      "001450": ["현대해상"],
+      "066970": ["엘앤에프", "l&f"],
+      "196170": ["알테오젠"],
+      "277810": ["레인보우로보틱스", "레인보우"],
+      "267260": ["hd현대일렉트릭"],
+      "475150": ["sk이터닉스"],
+      "298040": ["효성중공업"],
+      "010120": ["ls일렉트릭", "ls일렉"],
+      "011070": ["lg이노텍"],
+      "034220": ["lg디스플레이", "lg디스플"],
+      "011790": ["skc"],
+      "009150": ["삼성전기"]
+    };
+
+    /* ---------- catalog ---------- */
+    function buildCatalog(stocks, meta) {
+      var list = stocks.slice();
+      // unique(대표): 같은 기본 티커(.KS/.KQ 중복)는 최신 것만
+      var byBase = {};
+      var order = [];
+      list.forEach(function (s) {
+        var b = baseTicker(s.ticker);
+        if (!byBase[b]) { byBase[b] = s; order.push(b); }
+        else if (newerStock(s, byBase[b])) { byBase[b] = s; }
+      });
+      var unique = order.map(function (b) { return byBase[b]; });
+      var byTicker = {};
+      list.forEach(function (s) {
+        var k = String(s.ticker).toUpperCase();
+        if (!byTicker[k]) byTicker[k] = s;
+      });
+      // byTicker는 대표(최신)로 맞춘다
+      unique.forEach(function (s) { byTicker[String(s.ticker).toUpperCase()] = s; });
+      var cat = {
+        source: meta.source || "sample",
+        updatedAt: meta.updatedAt || "",
+        rawCount: meta.rawCount || list.length,
+        stocks: list,
+        unique: unique,
+        byTicker: byTicker,
+        index: []
+      };
+      // match index
+      var entries = [];
+      var seenKey = {};
+      function add(key, ticker, kind) {
+        var low = String(key || "").trim().toLowerCase();
+        if (low.length < 2) return;
+        var id = low + "|" + ticker;
+        if (seenKey[id]) return;
+        seenKey[id] = 1;
+        entries.push({ low: low, ticker: ticker, kind: kind, ascii: /^[a-z0-9.\s&-]+$/.test(low) });
+      }
+      unique.forEach(function (s) {
+        var t = s.ticker;
+        var base = baseTicker(t);
+        add(t, t, "ticker");
+        add(base, t, "ticker");
+        if (/^\d{5,6}$/.test(base)) {
+          var stripped = String(parseInt(base, 10));
+          if (stripped.length >= 2 && stripped !== base) add(stripped, t, "ticker");
+        }
+        nameVariants(s.name).forEach(function (v) { add(v, t, "name"); });
+      });
+      list.forEach(function (s) { add(s.ticker, String(s.ticker).toUpperCase(), "ticker"); });
+      Object.keys(ALIASES).forEach(function (tk) {
+        var key = tk.toUpperCase();
+        if (!byTicker[key]) return;
+        ALIASES[tk].forEach(function (a) { add(a, key, "alias"); });
+      });
+      entries.sort(function (a, b) { return b.low.length - a.low.length; });
+      cat.index = entries;
+      return cat;
+    }
+
+    function findMatches(text, cat) {
+      if (!cat) return { matches: [], spans: [] };
+      var low = " " + String(text || "").toLowerCase().replace(/\s+/g, " ") + " ";
+      var hits = [];
+      for (var i = 0; i < cat.index.length; i++) {
+        var e = cat.index[i];
+        var from = 0;
+        while (true) {
+          var at = low.indexOf(e.low, from);
+          if (at < 0) break;
+          var end = at + e.low.length;
+          var ok = true;
+          if (e.ascii) {
+            var before = low.charAt(at - 1) || " ";
+            var after = low.charAt(end) || " ";
+            ok = !/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after);
+          }
+          if (ok) hits.push({ start: at, end: end, len: e.low.length, ticker: e.ticker, kind: e.kind });
+          from = at + 1;
+        }
+      }
+      hits.sort(function (a, b) { return (b.len - a.len) || (a.start - b.start); });
+      var chosen = [];
+      for (var h = 0; h < hits.length; h++) {
+        var cand = hits[h];
+        var clash = false;
+        for (var c = 0; c < chosen.length; c++) {
+          var ch = chosen[c];
+          if (!(cand.end <= ch.start || cand.start >= ch.end)) { clash = true; break; }
+          if (cand.ticker === ch.ticker) { clash = true; break; }
+        }
+        if (!clash) chosen.push(cand);
+      }
+      chosen.sort(function (a, b) { return a.start - b.start; });
+      var out = [];
+      chosen.forEach(function (c) {
+        var st = cat.byTicker[String(c.ticker).toUpperCase()];
+        if (st && out.indexOf(st) < 0) out.push(st);
+      });
+      return { matches: out, spans: chosen };
+    }
+
+    /* ---------- formatting ---------- */
+    function gradeClass(grade) {
+      var g = String(grade || "").toUpperCase();
+      if (g.indexOf("A+") === 0 || g === "A") return "g-a";
+      if (g.indexOf("B") === 0) return "g-b";
+      if (g.indexOf("C") === 0) return "g-c";
+      if (g.indexOf("D") === 0 || g.indexOf("F") === 0) return "g-d";
+      return "g-na";
+    }
+    function scoreColor(score) {
+      var s = Number(score) || 0;
+      if (s >= 85) return "#2563EB";
+      if (s >= 75) return "#0E9F6E";
+      if (s >= 60) return "#C27803";
+      return "#D64545";
+    }
+    function parsePriceNum(str) {
+      var m = String(str == null ? "" : str).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+      return m ? parseFloat(m[0]) : null;
+    }
+    function upsidePct(s) {
+      var p = parsePriceNum(s.price), f = parsePriceNum(s.fair);
+      if (p == null || f == null || p <= 0 || f <= 0) return null;
+      return Math.round(((f - p) / p) * 100);
+    }
+    function deltaInfo(s) {
+      if (s.delta == null || !isFinite(Number(s.delta))) return { cls: "flat", text: "• 전월 비교 없음 (신규 반영)" };
+      var d = Number(s.delta);
+      if (d > 0) return { cls: "up", text: "▲ +" + fmtNum(d) + "점" + (s.prevScore != null ? " · 전월 " + fmtNum(s.prevScore) : "") };
+      if (d < 0) return { cls: "down", text: "▼ " + fmtNum(d) + "점" + (s.prevScore != null ? " · 전월 " + fmtNum(s.prevScore) : "") };
+      return { cls: "flat", text: "• 전월과 동일" + (s.prevScore != null ? " (" + fmtNum(s.prevScore) + ")" : "") };
+    }
+    function isNA(v) { var x = String(v == null ? "" : v).trim(); return !x || x === "-" || /^N\/?A/i.test(x); }
+    function strengthsText(s) {
+      var out = [];
+      if (!isNA(s.growth)) out.push("성장성 " + s.growth);
+      if (!isNA(s.tenbagger)) out.push("텐배거 " + s.tenbagger);
+      if (!isNA(s.kind)) out.push("KIND " + s.kind);
+      if (out.length < 2 && s.yieldNum >= 3) out.push("배당수익률 " + s.yieldStr);
+      if (!out.length) {
+        if (s.score >= 85) out.push("AZC X 종합점수 상위권");
+        else if (s.verdict) out.push("AI 판정 " + s.verdict);
+        else out.push("AZC X 점수 " + fmtNum(s.score) + "점");
+      }
+      return out.join(" · ");
+    }
+    function risksText(s) {
+      var out = [];
+      var m = String(s.momentum || "");
+      if (m.indexOf("⚠") >= 0) {
+        var cleaned = m.replace(/^.*?⚠\uFE0F?\s*/, "").replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
+        if (cleaned) out.push(cleaned);
+      }
+      if (/과열/.test(m) && out.join(" ").indexOf("과열") < 0) out.push("단기 과열 주의");
+      if (/저점/.test(m) && out.join(" ").indexOf("저점") < 0) out.push("52주 저점 부근");
+      if (s.delta != null && Number(s.delta) < 0) out.push("전월비 " + fmtNum(s.delta) + "점 하락");
+      if (String(s.grade || "").indexOf("⚠") >= 0) out.push("등급 경고 표시");
+      if (s.score < 60) out.push("점수 60 미만 · 추가매수 보류 검토");
+      if (!out.length) return "뚜렷한 경고 신호 없음 · 변동성·환율 변동 유의";
+      return out.join(" · ");
+    }
+    function sexyHtml(profile) {
+      var raw = String(profile || "").toUpperCase();
+      var order = ["PS", "P3", "PX", "PY"];
+      var names = { PS: "Safe · 골키퍼", P3: "Everyone · 기둥", PX: "X세대 · 미드필더", PY: "Gen Z · 공격수" };
+      var present = {};
+      var parts = raw.split(/[\/·,]+/);
+      parts.forEach(function (p) {
+        var m = p.match(/(PY|PS|PX|P3)/);
+        if (m) present[m[1]] = true;
+      });
+      if (!raw || !Object.keys(present).length) {
+        return '<div class="sc-sexy"><span class="lbl">SEXY</span><span class="sexy-empty">프로파일 분석 대기</span></div>';
+      }
+      var star = raw.match(/(PY|PS|PX|P3)\s*★/);
+      var primary = star ? star[1] : (order.filter(function (k) { return present[k]; })[0] || "");
+      var chips = order.map(function (k) {
+        if (!present[k]) return '<span class="sexy-chip off">' + k + '</span>';
+        var on = (k === primary);
+        return '<span class="sexy-chip ' + (on ? "on" : "sub") + ' sexy-' + k.toLowerCase() + '" title="' + esc(names[k]) + '">' + k + (on ? " ★" : "") + '</span>';
+      }).join("");
+      return '<div class="sc-sexy"><span class="lbl">SEXY</span>' + chips + '</div>';
+    }
+
+    /* ---------- state ---------- */
+    var state = {
+      catalog: null,
+      session: null,
+      awaitingRequest: false,
+      busy: false,
+      msgCount: 0
+    };
+
+    var chatEl, messagesEl;
+
+    function scrollToBottom() {
+      try { chatEl.scrollTop = chatEl.scrollHeight; } catch (e) {}
+    }
+    function pushRow(cls, html) {
+      var row = document.createElement("div");
+      row.className = "msg " + cls;
+      row.innerHTML = html;
+      messagesEl.appendChild(row);
+      state.msgCount++;
+      scrollToBottom();
+      return row;
+    }
+    function botText(text) {
+      return pushRow("bot", '<div class="bubble bot">' + esc(text) + '</div>');
+    }
+    function botRich(html, extraClass) {
+      return pushRow("bot", '<div class="bubble bot ' + (extraClass || "") + '">' + html + '</div>');
+    }
+    function botQuiet(html) {
+      return pushRow("bot", '<div class="bubble bot quiet">' + html + '</div>');
+    }
+    function userText(text) {
+      return pushRow("user", '<div class="bubble user">' + esc(text) + '</div>');
+    }
+    function showTyping() {
+      var row = document.createElement("div");
+      row.className = "msg bot typing-row";
+      row.innerHTML = '<div class="bubble bot typing" aria-label="답변 준비 중"><span></span><span></span><span></span></div>';
+      messagesEl.appendChild(row);
+      scrollToBottom();
+      return row;
+    }
+
+    /* ---------- source label / pill ---------- */
+    function sourceLabel() {
+      var c = state.catalog;
+      if (!c) return "";
+      if (c.source === "sample") return "공개 샘플 " + c.unique.length + "종목";
+      return "전체 " + c.unique.length + "종목" + (c.updatedAt ? " · " + c.updatedAt + " 기준" : "");
+    }
+    function updateSourcePill() {
+      var el = $("sourcePillText"), em = document.querySelector("#btnSource .sp-emoji");
+      if (!el) return;
+      var c = state.catalog;
+      if (IS_MINI) {
+        if (em) em.textContent = "✅";
+        el.textContent = sourceLabel();
+        return;
+      }
+      if (state.session && c && c.source === "live") {
+        if (em) em.textContent = "✅";
+        var nm = state.session.name || String(state.session.email || "").split("@")[0];
+        el.textContent = nm + "님 · " + sourceLabel();
+      } else if (state.session) {
+        if (em) em.textContent = "⏳";
+        el.textContent = "로그인됨 · 실시간 연결 대기 (" + sourceLabel() + ")";
+      } else {
+        if (em) em.textContent = "🔓";
+        el.textContent = "공개 샘플 " + (c ? c.unique.length : 22) + "종목 · 로그인하면 전체 보기";
+      }
+    }
+    function setCatalog(cat) {
+      state.catalog = cat;
+      updateSourcePill();
+    }
+
+    /* ---------- greetings ---------- */
+    function renderGreetings() {
+      var d = new Date();
+      var h = d.getHours();
+      var ap = h < 12 ? "오전" : "오후";
+      var hh = h % 12 || 12;
+      var mm = String(d.getMinutes());
+      if (mm.length < 2) mm = "0" + mm;
+      $("daySep").textContent = "오늘 " + ap + " " + hh + ":" + mm;
+
+      botText("안녕하세요! AZC X 투자 에이전트예요. 종목명이나 티커를 보내면 점수·등급·공정가를 바로 알려 드려요.");
+      botText("「삼성전자 SK하이닉스 비교」, 「고득점 TOP 5」, 「배당」, 「내 종목」처럼 물어봐도 돼요.");
+      botText("어떤 종목이 궁금하세요? 아래 빠른 버튼을 눌러도 돼요.");
+    }
+
+    /* ---------- cards ---------- */
+    function stockCardInner(s) {
+      var gcls = gradeClass(s.grade);
+      var color = scoreColor(s.score);
+      var d = deltaInfo(s);
+      var up = upsidePct(s);
+      var upHtml = "";
+      if (up != null) {
+        upHtml = '<em class="' + (up >= 0 ? "pos" : "neg") + '">' + (up >= 0 ? "▲" : "▼") + ' 여력 ' + (up > 0 ? "+" : "") + up + '%</em>';
+      }
+      var marketName = s.market === "kr" ? "한국" : (s.market === "jp" ? "일본" : "미국");
+      var subBits = [s.ticker];
+      if (s.sector) subBits.push(s.sector);
+      subBits.push(marketName);
+      var mid = [
+        '<div class="sc-fact"><span class="k">모멘텀</span><span>' + esc(s.momentum || "-") + '</span></div>',
+        '<div class="sc-fact"><span class="k">배당률</span><span>' + esc(s.yieldStr || "-") + (isNA(s.growth) ? "" : " · 성장 " + esc(s.growth)) + (isNA(s.tenbagger) ? "" : " · 텐배거 " + esc(s.tenbagger)) + '</span></div>'
+      ];
+      if (!isNA(s.kind)) mid.push('<div class="sc-fact"><span class="k">KIND</span><span>' + esc(s.kind) + '</span></div>');
+      return ''
+        + '<div class="sc-top">'
+        +   '<div class="sc-id"><div class="sc-name">' + esc(s.name) + '</div><div class="sc-sub">' + esc(subBits.join(" · ")) + '</div></div>'
+        +   '<span class="grade ' + gcls + '">' + esc(s.grade || "—") + '</span>'
+        + '</div>'
+        + '<div class="sc-mid">'
+        +   '<div class="score-ring" style="--p:' + clamp(s.score, 0, 100) + ';--c:' + color + '"><div class="score-in"><span class="score-num">' + fmtNum(s.score) + '</span><span class="score-of">/100</span></div></div>'
+        +   '<div class="sc-mid-r">'
+        +     '<div class="sc-verdict">' + esc(s.verdict || "판정 정보 없음") + '</div>'
+        +     '<div class="sc-delta ' + d.cls + '">' + esc(d.text) + '</div>'
+        +     '<div class="sc-date">기준일 ' + esc(s.date || "-") + (s.historyCount ? " · 점수이력 " + s.historyCount + "회" : "") + '</div>'
+        +   '</div>'
+        + '</div>'
+        + '<div class="sc-prices">'
+        +   '<div class="sc-pcell"><span class="k">현재가</span><b>' + esc(s.price || "-") + '</b></div>'
+        +   '<span class="sc-parr" aria-hidden="true">→</span>'
+        +   '<div class="sc-pcell"><span class="k">Base 공정가</span><b>' + esc(s.fair || "-") + '</b>' + upHtml + '</div>'
+        + '</div>'
+        + sexyHtml(s.profile)
+        + '<div class="sc-facts">' + mid.join("") + '</div>'
+        + '<div class="sc-notes">'
+        +   '<div class="sc-note"><b>👍 강점</b> · ' + esc(strengthsText(s)) + '</div>'
+        +   '<div class="sc-note"><b>⚠️ 주의</b> · ' + esc(risksText(s)) + '</div>'
+        + '</div>'
+        + '<a class="sc-cta" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a>';
+    }
+    function addStockCard(s) {
+      return pushRow("bot card-msg", '<div class="stock-card">' + stockCardInner(s) + '</div>');
+    }
+    function addCompareCard(a, b) {
+      var upA = upsidePct(a), upB = upsidePct(b);
+      function best(x, y) { return (x != null && y != null && isFinite(x) && isFinite(y) && x !== y) ? (x > y ? [true, false] : [false, true]) : [false, false]; }
+      var rows = [];
+      function push(label, aHtml, bHtml, aBest, bBest) {
+        rows.push('<tr><th>' + esc(label) + '</th><td class="' + (aBest ? "best" : "") + '">' + aHtml + '</td><td class="' + (bBest ? "best" : "") + '">' + bHtml + '</td></tr>');
+      }
+      var sc = best(a.score, b.score);
+      push("총점", '<span class="grade-mini ' + gradeClass(a.grade) + '">' + esc(a.grade || "—") + '</span> <b>' + fmtNum(a.score) + '</b>', '<span class="grade-mini ' + gradeClass(b.grade) + '">' + esc(b.grade || "—") + '</span> <b>' + fmtNum(b.score) + '</b>', sc[0], sc[1]);
+      push("AI 판정", esc(a.verdict || "-"), esc(b.verdict || "-"), false, false);
+      push("현재가", esc(a.price || "-"), esc(b.price || "-"), false, false);
+      push("Base 공정가", esc(a.fair || "-"), esc(b.fair || "-"), false, false);
+      var uc = best(upA, upB);
+      push("공정가 여력", upA == null ? "-" : ((upA > 0 ? "+" : "") + upA + "%"), upB == null ? "-" : ((upB > 0 ? "+" : "") + upB + "%"), uc[0], uc[1]);
+      push("SEXY", esc(a.profile || "-"), esc(b.profile || "-"), false, false);
+      var yc = best(a.yieldNum, b.yieldNum);
+      push("배당률", esc(a.yieldStr || "-"), esc(b.yieldStr || "-"), yc[0] && a.yieldNum > 0, yc[1] && b.yieldNum > 0);
+      var dc = best(a.delta, b.delta);
+      push("전월비", a.delta == null ? "-" : (a.delta > 0 ? "+" : "") + fmtNum(a.delta) + "점", b.delta == null ? "-" : (b.delta > 0 ? "+" : "") + fmtNum(b.delta) + "점", dc[0], dc[1]);
+
+      var sum = [];
+      if (a.score !== b.score) {
+        var hi = a.score > b.score ? a : b, lo = a.score > b.score ? b : a;
+        sum.push("점수는 " + hi.name + "가 " + fmtNum(Math.abs(hi.score - lo.score)) + "점 높아요 (" + fmtNum(hi.score) + " vs " + fmtNum(lo.score) + ").");
+      } else sum.push("총점은 " + fmtNum(a.score) + "점으로 같아요.");
+      if (upA != null && upB != null) sum.push("공정가 여력은 " + a.name + " " + (upA > 0 ? "+" : "") + upA + "% · " + b.name + " " + (upB > 0 ? "+" : "") + upB + "%.");
+      if ((a.yieldNum > 0) || (b.yieldNum > 0)) sum.push("배당률은 " + a.name + " " + a.yieldStr + " · " + b.name + " " + b.yieldStr + ".");
+
+      return pushRow("bot card-msg", ''
+        + '<div class="cmp-card">'
+        +   '<div class="cmp-title">⚖️ ' + esc(a.name) + ' vs ' + esc(b.name) + '</div>'
+        +   '<table class="cmp-table">'
+        +     '<thead><tr><th></th><th>' + esc(a.name) + '</th><th>' + esc(b.name) + '</th></tr></thead>'
+        +     '<tbody>' + rows.join("") + '</tbody>'
+        +   '</table>'
+        +   '<div class="cmp-summary">' + esc(sum.join(" ")) + '</div>'
+        +   '<a class="sc-cta" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a>'
+        + '</div>');
+    }
+    function addListCard(opts) {
+      // opts: { title, sub, rows: [{stock, right, sub2}], foot }
+      var rowsHtml = opts.rows.map(function (r, i) {
+        var s = r.stock;
+        return '<li><button class="lc-row" type="button" data-stock-name="' + esc(s.name) + '">'
+          + '<span class="lc-rank">' + (i + 1) + '</span>'
+          + '<span class="lc-main"><span class="lc-name">' + esc(s.name) + '</span><span class="lc-sub2">' + esc(r.sub2 || (s.ticker + " · " + (s.verdict || ""))) + '</span></span>'
+          + '<span class="lc-right">' + r.right + '</span>'
+          + '</button></li>';
+      }).join("");
+      return pushRow("bot card-msg", ''
+        + '<div class="list-card">'
+        +   '<div class="lc-title">' + esc(opts.title) + '</div>'
+        +   '<span class="lc-sub">' + esc(opts.sub || "") + '</span>'
+        +   '<ol class="lc-rows">' + rowsHtml + '</ol>'
+        +   (opts.foot ? '<div class="lc-foot">' + esc(opts.foot) + '</div>' : "")
+        +   '<a class="sc-cta" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a>'
+        + '</div>');
+    }
+
+    /* ---------- ranking ---------- */
+    function rankPool() {
+      var c = state.catalog;
+      if (!c) return [];
+      return c.unique.filter(function (s) { return s.score > 0 && s.score <= 100; });
+    }
+    function rankingRows(kind) {
+      var pool = rankPool();
+      var out = [];
+      if (kind === "dividend") {
+        out = pool.filter(function (s) { return s.yieldNum > 0; }).sort(function (a, b) { return b.yieldNum - a.yieldNum; }).slice(0, 5);
+      } else if (kind === "strong") {
+        var f = pool.filter(function (s) { return /강력매수/.test(s.verdict || ""); });
+        out = (f.length ? f : pool).slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 5);
+      } else if (kind === "risk") {
+        out = pool.slice().sort(function (a, b) { return a.score - b.score; }).slice(0, 5);
+      } else {
+        out = pool.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 5);
+      }
+      return out.map(function (s) {
+        var right;
+        if (kind === "dividend") right = '<span class="lc-score yield">' + esc(s.yieldStr) + '</span>';
+        else right = '<span class="lc-score">' + fmtNum(s.score) + '</span><span class="grade ' + gradeClass(s.grade) + '">' + esc(s.grade || "—") + '</span>';
+        var sub2 = kind === "dividend"
+          ? (s.ticker + " · 점수 " + fmtNum(s.score) + " · " + (s.verdict || ""))
+          : (s.ticker + " · " + (s.verdict || ""));
+        return { stock: s, right: right, sub2: sub2 };
+      });
+    }
+    function addRankingCard(kind) {
+      var c = state.catalog;
+      var titles = { high: "🏆 고득점 TOP 5", dividend: "💰 배당률 TOP 5", strong: "🔥 강력매수 TOP 5", risk: "⚠️ 주의 종목 TOP 5" };
+      var subs = {
+        high: sourceLabel() + " · 점수 높은 순",
+        dividend: sourceLabel() + " · 배당률 높은 순",
+        strong: sourceLabel() + " · 강력매수 판정 중 점수 순",
+        risk: sourceLabel() + " · 점수 낮은 순 (추가매수 보류 검토)"
+      };
+      var rows = rankingRows(kind);
+      if (!rows.length) { botText("조건에 맞는 종목을 찾지 못했어요."); return; }
+      addListCard({ title: titles[kind] || titles.high, sub: subs[kind] || "", rows: rows, foot: "행을 누르면 종목 카드를 열어요." });
+    }
+
+    /* ---------- holdings / interest summary ---------- */
+    function collectHoldings() {
+      var out = [];
+      if (IS_MINI) return out;
+      try {
+        var keys = [];
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf("dash_stock_") === 0) keys.push(k);
+        }
+        keys.forEach(function (k) {
+          var tk = k.slice("dash_stock_".length);
+          try {
+            if (localStorage.getItem("dash_deleted_" + tk) === "1") return;
+            var o = JSON.parse(localStorage.getItem(k) || "{}");
+            if (!o || o.holding !== true || !o.ticker) return;
+            var live = state.catalog && state.catalog.byTicker[String(o.ticker).toUpperCase()];
+            if (live) { out.push(live); return; }
+            out.push(normalizeSample({
+              ticker: o.ticker, name: o.name || o.ticker, market: o.market || inferMarketFromTicker(o.ticker),
+              score: o.score, grade: o.grade, delta: o.delta, prevDate: o.prevDate || o.date, price: o.price, fair: o.fair,
+              yieldStr: o.yieldStr, momentum: o.momentum, kind: o.kind, verdict: o.verdict, sector: o.sector, profile: o.profile, holding: true
+            }));
+          } catch (e) {}
+        });
+      } catch (e) {}
+      return out;
+    }
+    function addHoldingsCard() {
+      var held = collectHoldings();
+      var c = state.catalog;
+      var list = held.length ? held.slice() : rankPool().slice();
+      var label = held.length ? "내 보유 종목" : (state.session && c && c.source === "live" ? "관심 종목 (공개 샘플)" : "관심 종목 (공개 샘플)");
+      list.sort(function (a, b) { return b.score - a.score; });
+      var n = list.length;
+      var avg = n ? Math.round((list.reduce(function (t, s) { return t + s.score; }, 0) / n) * 10) / 10 : 0;
+      var hi = list.filter(function (s) { return s.score >= 80; }).length;
+      var rows = list.slice(0, 5).map(function (s) {
+        return { stock: s, right: '<span class="lc-score">' + fmtNum(s.score) + '</span><span class="grade ' + gradeClass(s.grade) + '">' + esc(s.grade || "—") + '</span>', sub2: s.ticker + " · " + (s.verdict || "") };
+      });
+      var note;
+      if (IS_MINI) {
+        note = "개인 보유종목 요약은 AZC X pro (내꺼) 앱의 보유 종목 탭에서 볼 수 있어요. 여기서는 AZC X 전체 " + (c ? c.unique.length : 0) + "종목 중 상위 5종목을 보여 드려요.";
+      } else if (held.length) {
+        note = "이 브라우저에 보유로 표시된 " + held.length + "종목 기준이에요. 더 자세한 비중·자산은 AZC X pro에서 볼 수 있어요.";
+      } else if (state.session && c && c.source === "live") {
+        note = "이 브라우저에 보유로 표시된 종목이 없어 공개 샘플 기준으로 보여 드려요. AZC X pro에서 보유 종목을 추가하면 여기서도 내 보유 기준으로 요약해 드려요.";
+      } else {
+        note = "지금은 " + sourceLabel() + " 기준이에요. 회원 로그인하면 전체 " + "종목에서 내 보유종목 기준으로 요약해 드려요.";
+      }
+      pushRow("bot card-msg", ''
+        + '<div class="list-card">'
+        +   '<div class="lc-title">📊 ' + esc(label) + ' 요약</div>'
+        +   '<span class="lc-sub">' + esc(c ? sourceLabel() : "") + '</span>'
+        +   '<div class="hc-stats">'
+        +     '<div class="hc-stat"><b>' + n + '</b><span>종목</span></div>'
+        +     '<div class="hc-stat"><b>' + avg + '</b><span>평균 점수</span></div>'
+        +     '<div class="hc-stat"><b>' + hi + '</b><span>80점 이상</span></div>'
+        +   '</div>'
+        +   '<ol class="lc-rows">' + rows.map(function (r, i) {
+              return '<li><button class="lc-row" type="button" data-stock-name="' + esc(r.stock.name) + '">'
+                + '<span class="lc-rank">' + (i + 1) + '</span>'
+                + '<span class="lc-main"><span class="lc-name">' + esc(r.stock.name) + '</span><span class="lc-sub2">' + esc(r.sub2) + '</span></span>'
+                + '<span class="lc-right">' + r.right + '</span></button></li>';
+            }).join("") + '</ol>'
+        +   '<div class="hc-note">' + esc(note) + '</div>'
+        +   '<a class="sc-cta" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a>'
+        + '</div>');
+    }
+
+    /* ---------- unregistered stock request ---------- */
+    function guessStock(raw) {
+      var t = String(raw || "").trim().replace(/^[\s"'(\[]+|[\s"')\]?？!.,]+$/g, "");
+      var toks = t.split(/\s+/).filter(Boolean);
+      for (var i = 0; i < toks.length; i++) {
+        var clean = toks[i].replace(/^[\s"'(\[]+|[\s"')\].,?？!]+$/g, "");
+        if (/^[A-Za-z]{1,6}(\.[A-Za-z]{1,3})?$/.test(clean) && clean === clean.toUpperCase() && clean.length >= 2 && !/^(VS|TOP|LLM|AI)$/.test(clean)) {
+          return { ticker: clean.toUpperCase(), name: "" };
+        }
+        if (/^\d{5,6}$/.test(clean)) return { ticker: clean.length === 5 ? ("0" + clean) : clean, name: "" };
+      }
+      var nm = toks.slice(0, Math.min(2, toks.length)).join(" ").replace(/[\s?？!.,]+$/g, "").trim();
+      if (nm) return { ticker: "", name: nm };
+      return null;
+    }
+    function addRequestBubble(guess) {
+      var label = guess.name || guess.ticker;
+      var showLogin = (!IS_MINI && !state.session);
+      return pushRow("bot card-msg", ''
+        + '<div class="req-card">'
+        +   '<div class="req-msg">아직 마스터에 없는 종목이에요.<br><b>' + esc(label) + '</b>' + josaEunNeun(label) + ' 아직 AZC X 마스터에 없어요. 약 15~30분 내 자동 분석·반영되도록 접수할까요?</div>'
+        +   '<div class="req-actions">'
+        +     '<button class="btn-primary req-btn" type="button" data-req-ticker="' + esc(guess.ticker || "") + '" data-req-name="' + esc(guess.name || "") + '">⏱ 15~30분 자동 분석 요청</button>'
+        +     (showLogin ? '<button class="btn-ghost" type="button" data-open-login="1">🔐 회원 로그인</button>' : "")
+        +   '</div>'
+        +   (showLogin ? '<div class="req-note">회원 로그인(이메일 · 개인 코드) 후 이용하면 전체 종목 조회와 함께 쓸 수 있어요.</div>' : "")
+        + '</div>');
+    }
+    async function doRequest(btn) {
+      if (btn.disabled) return;
+      var tk = btn.getAttribute("data-req-ticker") || "";
+      var nm = btn.getAttribute("data-req-name") || "";
+      btn.disabled = true;
+      btn.textContent = "접수 중…";
+      var ok = false;
+      try {
+        if (IS_MINI) {
+          var r = await fetch("api/request?ticker=" + encodeURIComponent(tk) + "&name=" + encodeURIComponent(nm) + "&_=" + Date.now(), { cache: "no-store" });
+          var j = await r.json();
+          ok = !!(j && j.ok);
+        } else {
+          var url = API_URL + "?action=request&ticker=" + encodeURIComponent(tk) + "&name=" + encodeURIComponent(nm) + "&source=azc-x-chat&_=" + Date.now();
+          try {
+            var r2 = await fetch(url, { method: "GET", cache: "no-store" });
+            var j2 = await r2.json();
+            ok = !!(j2 && j2.ok !== false);
+          } catch (e2) {
+            fetch(url, { method: "GET", mode: "no-cors", cache: "no-store" }).catch(function () {});
+            ok = true;
+          }
+        }
+      } catch (e) { ok = false; }
+      var card = btn.closest ? btn.closest(".req-card") : null;
+      if (ok) {
+        btn.classList.add("done");
+        btn.textContent = "✅ 접수 완료";
+        if (card) {
+          var note = document.createElement("div");
+          note.className = "req-done";
+          note.textContent = "접수됐어요. 약 15~30분 내 자동 분석·반영돼요. (매주 화요일 전체 종목 업데이트)";
+          card.appendChild(note);
+        }
+      } else {
+        btn.disabled = false;
+        btn.textContent = "다시 요청하기";
+        if (card) {
+          var err = document.createElement("div");
+          err.className = "req-err";
+          err.textContent = "요청을 보내지 못했어요. 잠시 후 다시 시도해 주세요.";
+          card.appendChild(err);
+        }
+      }
+      scrollToBottom();
+    }
+
+    /* ---------- LLM adapter call ---------- */
+    async function tryLLM(msg, extra) {
+      var ad = window.AZCX_LLM_ADAPTER;
+      if (!ad || !ad.enabled || typeof ad.ask !== "function") return null;
+      try {
+        var ctx = Object.assign({
+          message: msg,
+          catalogCount: state.catalog ? state.catalog.unique.length : 0,
+          catalogSource: state.catalog ? state.catalog.source : "",
+          session: state.session || null
+        }, extra || {});
+        var ans = await ad.ask(msg, ctx);
+        if (typeof ans === "string" && ans.trim()) return ans.trim();
+      } catch (e) {}
+      return null;
+    }
+
+    /* ---------- intents & response ---------- */
+    var COMPARE_RE = /비교|대비|vs\.?|versus|against|차이|어느 ?게|어느 ?쪽|뭐가 ?나|뭐가 ?좋/;
+    var FREEQ_RE = /사도|팔|어때|어떄|전망|살까|팔까|될까|되나|돼\?|돼\s*\?|하나\?|할까|괜찮|좋을까|좋아\?|나아|나쁠|위험한|알려줘|알려 ?줘|분석해|평가해|생각|의견|지금|오늘|내일|왜/;
+
+    function isFreeformQ(text) {
+      var t = String(text || "").trim();
+      if (!t) return false;
+      return /[?？]/.test(t) || FREEQ_RE.test(t);
+    }
+    function strippedText(text, spans) {
+      // 매칭된 종목명/티커 구간을 지운 나머지 질문 텍스트
+      if (!spans || !spans.length) return text;
+      var low = " " + String(text).toLowerCase().replace(/\s+/g, " ") + " ";
+      var arr = low.split("");
+      spans.forEach(function (sp) {
+        for (var i = sp.start; i < sp.end; i++) arr[i] = " ";
+      });
+      var rest = arr.join("").replace(/\s+/g, " ").trim();
+      rest = rest.replace(/^(이랑|랑|와|과|하고|및|,|·)\s*/g, "").replace(/\s*(비교|대비|vs\.?)\s*$/gi, "").trim();
+      return rest;
+    }
+
+    async function respond(text) {
+      var t = String(text || "").trim();
+      var low = t.toLowerCase();
+      var cat = state.catalog;
+
+      // 0) 대기 중인 미등록 요청
+      if (state.awaitingRequest) {
+        state.awaitingRequest = false;
+        var gg1 = guessStock(t);
+        if (gg1) {
+          var pre = findMatches(t, cat);
+          if (pre.matches.length) {
+            addStockCard(pre.matches[0]);
+            if (pre.matches.length >= 2) addCompareCard(pre.matches[0], pre.matches[1]);
+            return;
+          }
+          addRequestBubble(gg1);
+          return;
+        }
+      }
+
+      // 1) 인사 / 도움말
+      if (/^(안녕|하이|헬로|hello|hi|반가|좋은\s*(아침|하루))/.test(low) && t.length <= 14) {
+        botText("안녕하세요! 종목명이나 티커를 보내 주세요. 예: 삼성전자, NVDA, 005930. 「고득점 TOP 5」「배당」「삼성전자 SK하이닉스 비교」도 바로 답해 드려요.");
+        return;
+      }
+      if (/도움말|뭐 ?할 ?수|무엇을 ?할|사용법|기능|how ?to|\bhelp\b|명령어/.test(low)) {
+        botRich('<div class="hl-li"><span class="hl-k">💬</span><span><b>이렇게 물어보세요</b></span></div>'
+          + '<div class="hl-li"><span class="hl-k">•</span><span>종목 조회 — 삼성전자, NVDA, 005930</span></div>'
+          + '<div class="hl-li"><span class="hl-k">•</span><span>종목 비교 — 삼성전자 SK하이닉스 비교 · NVDA vs ARCC</span></div>'
+          + '<div class="hl-li"><span class="hl-k">•</span><span>순위 — 고득점 TOP 5 · 배당 · 강력매수 · 위험</span></div>'
+          + '<div class="hl-li"><span class="hl-k">•</span><span>내 종목 — 내 관심/보유 보기</span></div>'
+          + '<div class="hl-li"><span class="hl-k">•</span><span>미등록 종목 — 종목명을 보내면 15~30분 자동 분석 요청</span></div>', "help-list");
+        return;
+      }
+
+      // 2) 종목 매칭
+      var m = findMatches(t, cat);
+      var matches = m.matches;
+
+      // 비교
+      if (matches.length >= 2 && (COMPARE_RE.test(low) || matches.length === 2)) {
+        addCompareCard(matches[0], matches[1]);
+        return;
+      }
+      if (COMPARE_RE.test(low) && matches.length < 2) {
+        if (matches.length === 1) {
+          addStockCard(matches[0]);
+        }
+        botText("비교할 종목 두 개를 함께 보내 주세요. 예: 삼성전자 SK하이닉스 비교 / NVDA vs ARCC");
+        return;
+      }
+
+      // 단일 종목
+      if (matches.length >= 1) {
+        var st = matches[0];
+        var rest = strippedText(t, m.spans);
+        var llmAns1 = await tryLLM(t, { stock: st });
+        addStockCard(st);
+        if (matches.length > 2) {
+          var others = matches.slice(1).map(function (x) { return x.name; }).join(", ");
+          botQuiet("함께 찾은 다른 종목: " + esc(others) + " — 종목명을 하나만 보내면 그 종목 카드를 보여 드려요.");
+        }
+        if (llmAns1) { botText(llmAns1); return; }
+        if (isFreeformQ(rest)) {
+          botQuiet('💡 추후 LLM 자유 상담 연결 예정 · <a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro</a> / 피클에서 더 깊게 보기');
+        }
+        return;
+      }
+
+      // 3) 순위/조건 검색 (종목명 없음)
+      if (/위험|저점수|경계|주의 ?종목|리스크|신규 ?금지|최악/.test(low)) { addRankingCard("risk"); return; }
+      if (/고득점|최고점|최고 ?점수|top\s*\d*|\btop\b|탑|상위|베스트|best|랭킹|순위|추천 ?종목|추천해|강력 ?추천/.test(low) || /^추천$|추천\s*$/.test(low)) { addRankingCard("high"); return; }
+      if (/강력매수|강력 ?매수|매수 ?추천|매수 ?종목/.test(low)) { addRankingCard("strong"); return; }
+      if (/배당|고배당|배당률|배당주|인컴|yield|dividend/.test(low)) { addRankingCard("dividend"); return; }
+
+      // 4) 보유/관심
+      if (/보유|내 ?종목|관심|포트폴리오|내꺼|요약/.test(low)) { addHoldingsCard(); return; }
+
+      // 5) 미등록 종목 요청 안내
+      if (/미등록|종목 ?요청|등록 ?요청/.test(low)) {
+        state.awaitingRequest = true;
+        botText("어떤 종목을 요청할까요? 종목명이나 티커를 보내 주세요. (예: 테슬라, TSLA, 486990)");
+        try { $("chatInput").focus(); } catch (e) {}
+        return;
+      }
+
+      // 6) 종목처럼 보이는 입력 → 미등록 요청 버블
+      var tickerTok = t.match(/(?:^|\s)([A-Z]{2,6}(?:\.[A-Z]{1,3})?)(?=\s|$|[?？])/);
+      var looksStock = false;
+      if (tickerTok && !/^(VS|TOP|LLM|AI|OK)$/.test(tickerTok[1])) looksStock = true;
+      else if (t.length <= 24 && !/[?？]/.test(t) && !FREEQ_RE.test(t) && t.split(/\s+/).length <= 3) looksStock = true;
+
+      if (looksStock) {
+        var llmAns2 = await tryLLM(t, { stock: null });
+        if (llmAns2) { botText(llmAns2); return; }
+        var gg = guessStock(t);
+        if (gg) { addRequestBubble(gg); return; }
+      }
+
+      // 7) 자유 질문 fallback
+      var llmAns3 = await tryLLM(t, { stock: null });
+      if (llmAns3) { botText(llmAns3); return; }
+      botRich('아직은 이 질문을 바로 답하지 못해요. 지금은 AZC X 점수·등급·공정가 데이터로 답하는 MVP예요.<br>종목명이나 티커를 보내거나, 「고득점 TOP 5」「배당」「삼성전자 SK하이닉스 비교」처럼 물어봐 주세요.', "");
+      botQuiet('💡 추후 LLM 자유 상담 연결 예정 · <a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro</a> / 피클에서 더 깊게 보기');
+    }
+
+    /* ---------- submit flow ---------- */
+    async function submitUserText(raw, opts) {
+      var text = String(raw == null ? "" : raw).trim();
+      if (!text || state.busy) return;
+      state.busy = true;
+      var btnSend = $("btnSend");
+      if (btnSend) btnSend.disabled = true;
+      userText(text);
+      var typing = showTyping();
+      await sleep(opts && opts.instant ? 40 : 340);
+      if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      try {
+        await respond(text);
+      } catch (e) {
+        botText("답변을 만들다가 문제가 생겼어요. 다시 한 번 보내 주세요.");
+        if (window.console && console.error) console.error(e);
+      } finally {
+        state.busy = false;
+        if (btnSend) btnSend.disabled = false;
+        scrollToBottom();
+      }
+    }
+
+    /* ---------- login (web) ---------- */
+    function loadSessionLocal() {
+      if (IS_MINI) return null;
+      try {
+        var raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        var s = JSON.parse(raw);
+        return (s && s.email && s.myCode) ? s : null;
+      } catch (e) { return null; }
+    }
+    function saveSession(s) { try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) {} }
+    function clearSessionLocal() { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} }
+    async function verifySession(email, code) {
+      var url = AUTH_URL + "?action=verify&email=" + encodeURIComponent(email) + "&code=" + encodeURIComponent(code);
+      var r = await fetch(url, { method: "GET", redirect: "follow", cache: "no-store" });
+      return await r.json();
+    }
+
+    function openSheet(id) {
+      var b = $(id);
+      if (!b) return;
+      b.classList.add("open");
+      var menuBtn = $("btnMenu");
+      if (id === "menuBackdrop" && menuBtn) menuBtn.setAttribute("aria-expanded", "true");
+    }
+    function closeSheet(id) {
+      var b = $(id);
+      if (!b) return;
+      b.classList.remove("open");
+      if (id === "menuBackdrop") {
+        var menuBtn = $("btnMenu");
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      }
+    }
+    function renderLoginSheet() {
+      if (IS_MINI) return;
+      var intro = $("loginIntro"), form = $("loginForm"), sess = $("loginSession"), txt = $("loginSessionText");
+      if (!intro || !form || !sess || !txt) return;
+      if (state.session) {
+        intro.hidden = true; form.hidden = true; sess.hidden = false;
+        var nm = state.session.name || String(state.session.email || "").split("@")[0];
+        txt.innerHTML = '<b>' + esc(nm) + '</b>님 로그인됨<br>' + esc(state.session.email || "") + (state.session.isPro ? " · Pro" : (state.session.tier ? " · " + esc(state.session.tier) : "")) + '<br>데이터: ' + esc(sourceLabel());
+      } else {
+        intro.hidden = false; form.hidden = false; sess.hidden = true;
+        $("loginErr").textContent = "";
+      }
+    }
+    function openLogin() {
+      if (IS_MINI) return;
+      renderLoginSheet();
+      openSheet("loginBackdrop");
+    }
+
+    /* ---------- data loading ---------- */
+    function applyLivePayload(payload, source) {
+      var norm = [];
+      (payload.stocks || []).forEach(function (raw) {
+        var s = normalizeLive(raw);
+        if (isEligibleStock(s)) norm.push(s);
+      });
+      var cat = buildCatalog(norm, {
+        source: source || "live",
+        updatedAt: payload.updatedAt || "",
+        rawCount: Number(payload.count || (payload.stocks || []).length) || norm.length
+      });
+      setCatalog(cat);
+      return cat;
+    }
+    async function loadLiveCatalog() {
+      try {
+        var res = await fetch(API_URL + "?action=latest&_=" + Date.now(), { method: "GET", cache: "no-store" });
+        var json = await res.json();
+        if (!json || json.ok !== true || !Array.isArray(json.stocks) || !json.stocks.length) throw new Error("invalid live payload");
+        applyLivePayload(json, "live");
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function sampleCatalog() {
+      return buildCatalog(SAMPLE_RAW.map(normalizeSample).filter(isEligibleStock), { source: "sample", rawCount: SAMPLE_RAW.length });
+    }
+
+    /* ---------- mini-app data ---------- */
+    function miniInitialPayload() {
+      try {
+        var d = window.initialData;
+        if (d && d.ok !== false && Array.isArray(d.stocks) && d.stocks.length) return d;
+      } catch (e) {}
+      if (EMBEDDED_LIVE && Array.isArray(EMBEDDED_LIVE.stocks) && EMBEDDED_LIVE.stocks.length) return EMBEDDED_LIVE;
+      return null;
+    }
+    async function refreshMiniCatalog(force) {
+      var first = miniInitialPayload();
+      if (first && !state.catalog) applyLivePayload(first, "live");
+      try {
+        var r = await fetch("api/catalog?_=" + Date.now(), { cache: "no-store" });
+        if (!r || !r.ok) return;
+        var j = await r.json();
+        if (j && j.ok !== false && Array.isArray(j.stocks) && j.stocks.length) {
+          var cur = state.catalog;
+          var same = cur && cur.source === "live" && cur.updatedAt === (j.updatedAt || "") && cur.unique.length === buildCatalogCountCached(j);
+          if (force || !same) applyLivePayload(j, "live");
+        }
+      } catch (e) {}
+    }
+    function buildCatalogCountCached(j) {
+      // cheap count check without building index twice: dedupe base tickers
+      var seen = {}, n = 0;
+      (j.stocks || []).forEach(function (s) {
+        var norm = normalizeLive(s);
+        if (!isEligibleStock(norm)) return;
+        var b = baseTicker(norm.ticker);
+        if (!seen[b]) { seen[b] = 1; n++; }
+      });
+      return n;
+    }
+
+    /* ---------- boot ---------- */
+    async function boot() {
+      chatEl = $("chat");
+      messagesEl = $("messages");
+
+      // 초기 카탈로그
+      if (IS_MINI) {
+        var first = miniInitialPayload();
+        if (first) applyLivePayload(first, "live");
+        if (!state.catalog) setCatalog(sampleCatalog());
+      } else {
+        setCatalog(sampleCatalog());
+      }
+
+      renderGreetings();
+      bindEvents();
+      updateSourcePill();
+
+      if (IS_MINI) {
+        refreshMiniCatalog(false);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") refreshMiniCatalog(false);
+        });
+        return;
+      }
+
+      // 웹: 저장된 회원 세션이 있으면 검증 후 전체 종목 로드
+      state.session = loadSessionLocal();
+      if (state.session) {
+        updateSourcePill();
+        try {
+          var res = await verifySession(state.session.email, state.session.myCode);
+          if (res && res.ok && res.valid) {
+            state.session.name = res.name || state.session.name || "";
+            state.session.myCode = res.myCode || state.session.myCode;
+            state.session.proUntil = res.proUntil || "";
+            state.session.isPro = !!res.isPro;
+            state.session.tier = res.tier || "";
+            saveSession(state.session);
+            var ok = await loadLiveCatalog();
+            updateSourcePill();
+            if (!ok) botQuiet("실시간 전체 종목을 불러오지 못해 공개 샘플로 답할게요. 잠시 후 다시 시도해 주세요.");
+          } else if (res && res.ok && res.valid === false) {
+            clearSessionLocal();
+            state.session = null;
+            updateSourcePill();
+            botQuiet("저장된 로그인 세션이 만료되어 공개 샘플 모드로 돌아왔어요. 아래 데이터 배지를 눌러 다시 로그인할 수 있어요.");
+          }
+        } catch (e) {
+          updateSourcePill();
+        }
+      }
+    }
+
+    function bindEvents() {
+      // 메뉴
+      var btnMenu = $("btnMenu");
+      if (btnMenu) btnMenu.addEventListener("click", function () { openSheet("menuBackdrop"); });
+      var btnMenuClose = $("btnMenuClose");
+      if (btnMenuClose) btnMenuClose.addEventListener("click", function () { closeSheet("menuBackdrop"); });
+
+      // 데이터 배지 → 로그인 / 소스 안내
+      var btnSource = $("btnSource");
+      if (btnSource) btnSource.addEventListener("click", function () {
+        if (IS_MINI) {
+          botQuiet("데이터: " + esc(sourceLabel()) + ". 페이지를 열 때마다 최신 스냅샷을 확인해요.");
+          return;
+        }
+        openLogin();
+      });
+
+      // 로그인 시트
+      var btnLoginClose = $("btnLoginClose");
+      if (btnLoginClose) btnLoginClose.addEventListener("click", function () { closeSheet("loginBackdrop"); });
+      var loginCode = $("loginCode");
+      if (loginCode) loginCode.addEventListener("input", function () {
+        var v = loginCode.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+        if (loginCode.value !== v) loginCode.value = v;
+      });
+      var loginForm = $("loginForm");
+      if (loginForm) loginForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        var email = String($("loginEmail").value || "").trim().toLowerCase();
+        var code = String($("loginCode").value || "").trim().toUpperCase();
+        var errEl = $("loginErr"), sub = $("loginSubmit");
+        errEl.textContent = "";
+        if (!email || !code) { errEl.textContent = "이메일과 개인 코드를 모두 입력해 주세요."; return; }
+        sub.disabled = true; sub.textContent = "확인 중…";
+        try {
+          var res = await verifySession(email, code);
+          if (res && res.ok && res.valid) {
+            state.session = {
+              email: email, myCode: res.myCode || code, name: res.name || "",
+              proUntil: res.proUntil || "", isPro: !!res.isPro, tier: res.tier || "",
+              verifiedAt: new Date().toISOString()
+            };
+            saveSession(state.session);
+            closeSheet("loginBackdrop");
+            userText("회원 로그인");
+            var ok = await loadLiveCatalog();
+            updateSourcePill();
+            var nm = state.session.name || email.split("@")[0];
+            if (ok) botText(nm + "님, 로그인됐어요. 전체 " + state.catalog.unique.length + "종목을 조회할 수 있어요. 종목명이나 티커를 보내 보세요.");
+            else botText(nm + "님, 로그인됐어요. 다만 실시간 전체 종목을 불러오지 못해 지금은 공개 샘플로 답할게요.");
+          } else {
+            errEl.textContent = (res && res.reason) ? res.reason : "인증에 실패했어요. 이메일과 개인 코드를 다시 확인해 주세요.";
+          }
+        } catch (e) {
+          errEl.textContent = "서버 확인 중 오류가 발생했어요. 잠시 후 다시 시도해 주세요.";
+        } finally {
+          sub.disabled = false; sub.textContent = "로그인하고 전체 종목 보기";
+        }
+      });
+      var btnLogout = $("btnLogout");
+      if (btnLogout) btnLogout.addEventListener("click", function () {
+        clearSessionLocal();
+        state.session = null;
+        setCatalog(sampleCatalog());
+        closeSheet("loginBackdrop");
+        userText("로그아웃");
+        botText("로그아웃했어요. 공개 샘플 22종목으로 답할게요.");
+      });
+
+      // backdrop 바깥 클릭 / ESC
+      ["menuBackdrop", "loginBackdrop"].forEach(function (id) {
+        var b = $(id);
+        if (!b) return;
+        b.addEventListener("click", function (ev) { if (ev.target === b) closeSheet(id); });
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") { closeSheet("menuBackdrop"); closeSheet("loginBackdrop"); }
+      });
+
+      // 입력
+      var form = $("chatForm"), input = $("chatInput");
+      if (form) form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var v = input.value;
+        input.value = "";
+        submitUserText(v);
+      });
+
+      // 빠른 버튼
+      var chips = $("quickChips");
+      if (chips) chips.addEventListener("click", function (ev) {
+        var c = ev.target && ev.target.closest ? ev.target.closest(".chip") : null;
+        if (!c) return;
+        submitUserText(c.getAttribute("data-q") || c.textContent);
+      });
+
+      // 메시지 내 동작 (종목 행 클릭 / 요청 버튼 / 로그인 버튼)
+      messagesEl.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var rowBtn = t.closest("[data-stock-name]");
+        if (rowBtn) { submitUserText(rowBtn.getAttribute("data-stock-name")); return; }
+        var reqBtn = t.closest(".req-btn");
+        if (reqBtn) { doRequest(reqBtn); return; }
+        var loginBtn = t.closest("[data-open-login]");
+        if (loginBtn) { openLogin(); return; }
+      });
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+    else boot();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "AZC X 챗",
+  "short_name": "AZC X 챗",
+  "description": "종목명·티커를 입력하면 AZC X 점수·등급·공정가를 대화로 바로.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E9F1FF",
+  "theme_color": "#2563EB",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "../pro/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../pro/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
