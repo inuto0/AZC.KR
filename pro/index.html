@@ -2569,6 +2569,15 @@
     .pk-chip.pk-ghost { color: var(--quiet); background: var(--fill); }
     .pickle-helper-card.pk-row { flex-direction: row; align-items: flex-start; gap: 10px; }
     .pk-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.pk-chat-link { text-decoration: none; color: inherit; align-items: center; border: 1.5px solid rgba(37, 99, 235, 0.35); background: rgba(37, 99, 235, 0.10); cursor: pointer; transition: transform 120ms ease-out; }
+.pk-chat-link:active { transform: scale(0.985); }
+.pk-chat-link .pickle-helper-card-title { color: #2563EB; font-size: 14px; }
+.pk-chat-go { flex: 0 0 auto; align-self: center; font-size: 20px; font-weight: 800; color: #2563EB; line-height: 1; }
+@media (prefers-color-scheme: dark) {
+  .pk-chat-link { border-color: rgba(110, 168, 255, 0.40); background: rgba(110, 168, 255, 0.14); }
+  .pk-chat-link .pickle-helper-card-title, .pk-chat-go { color: #6EA8FF; }
+}
+
     .pk-ico-b { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 16px; font-weight: 800; line-height: 1; }
     .pk-ico-b.pk-ico-txt { font-size: 17px; }
     .pk-ico-b.pk-ico-sm { font-size: 9.5px; letter-spacing: 0.01em; }
@@ -5735,6 +5744,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { t: "DCA", d: "달러 비용 평균법(분할매수). 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 투자하는 방법이에요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
           { t: "Refresh 정책 (Free · Beta · Pro)", d: "최신 점수 갱신 횟수는 회원 등급에 따라 달라요. Free는 가입 1회 + 매월 1회, Beta는 매주 1회, Pro는 매일 1회예요." }
         ],
+        chatCardTitle: "AZC X 챗 (대화형 종목 조회)",
+        chatCardDesc: "종목명·티커를 보내면 점수·등급·공정가를 대화로 바로 · 비교 · TOP 5 · 미등록 종목 요청",
         moreTitle: "다른 기능들 한눈에",
                 moreIntro: "AZC X 안에 있는 다른 기능들을 짧게 모았어요.",
                 moreCards: [
@@ -5800,6 +5811,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { t: "DCA", d: "Dollar Cost Averaging (split buying). Investing a set amount at regular intervals instead of all at once. Tap the blue-underlined DCA to see its explanation." },
           { t: "Refresh policy (Free · Beta · Pro)", d: "How often scores can be refreshed depends on your membership tier: Free once at sign-up + once a month, Beta once a week, Pro once a day." }
         ],
+        chatCardTitle: "AZC X Chat (conversational stock lookup)",
+        chatCardDesc: "Send a ticker or name to get score, grade and fair value in chat — compare, Top 5, request unlisted tickers",
         moreTitle: "More features at a glance",
                 moreIntro: "A quick look at the other things inside AZC X.",
                 moreCards: [
@@ -5865,6 +5878,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { t: "DCA", d: "ドルコスト平均法（分割買い）。まとまった資金を一度に入れず、一定の間隔で分けて投資する方法です。青い下線の DCA を押すと説明が開きます。" },
           { t: "Refresh ポリシー (Free · Beta · Pro)", d: "最新スコアの更新回数は会員ランクで変わります。Free は登録時 1 回 + 毎月 1 回、Beta は毎週 1 回、Pro は毎日 1 回です。" }
         ],
+        chatCardTitle: "AZC X チャット（会話型 銘柄照会）",
+        chatCardDesc: "銘柄名・ティッカーを送るとスコア・グレード・適正価格をチャットですぐ · 比較 · TOP 5 · 未登録銘柄リクエスト",
         moreTitle: "ほかの機能をひと目で",
                 moreIntro: "AZC X の中にあるほかの機能を短くまとめました。",
                 moreCards: [
@@ -6022,7 +6037,7 @@ function pkBindSlides() {
           + `<div class="pk-linkrow" style="margin-top:2px;justify-content:center"><a class="pk-link" href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer">🔒 개인정보 보호</a><a class="pk-link" href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a><a class="pk-link" href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a></div>`;
       }
       if (tab === "more") {
-        return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.moreTitle)}</div><div>${esc(d.moreIntro)}</div></div>`
+        return `<a class="pickle-helper-card pk-row pk-chat-link" id="phOpenChat" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer"><span class="pk-ico-b pk-blue" aria-hidden="true">💬</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(d.chatCardTitle || "AZC X 챗 (대화형 종목 조회)")}</div><div>${esc(d.chatCardDesc || "")}</div></div><span class="pk-chat-go" aria-hidden="true">›</span></a><div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.moreTitle)}</div><div>${esc(d.moreIntro)}</div></div>`
           + d.moreCards.map((c, i) => {
             const m = PK_MORE_ICON[i % PK_MORE_ICON.length];
             return `<div class="pickle-helper-card pk-row"><span class="pk-ico-b pk-${m[1]}" aria-hidden="true">${m[0]}</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(c.t)}</div><div>${esc(c.d)}</div></div></div>`;
