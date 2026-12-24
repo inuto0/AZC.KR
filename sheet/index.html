@@ -1028,8 +1028,9 @@
     .pickle-helper-ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
     .pickle-helper-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
+      overflow-x: visible;
       padding-bottom: 4px;
       border-bottom: 1px solid rgba(128, 128, 128, 0.18);
       scrollbar-width: none;
@@ -1126,7 +1127,6 @@
     .pk-pack-price { font-size: 14px; font-weight: 800; color: var(--pk-gold-t); white-space: nowrap; }
     .pickle-helper-invite-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px; border-radius: 12px; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center; }
     .pickle-helper-invite-btn:active { transform: scale(0.98); }
-    .pickle-helper-invite-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
     .pk-call { flex-shrink: 0; width: 100%; }
     /* Expansion pack demand survey + invite event */
     .pk-banner { padding: 11px 12px; border-radius: 12px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; font-size: 12.5px; line-height: 1.5; font-weight: 700; }
@@ -1142,6 +1142,43 @@
     .pk-event-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
     .pk-event-desc { font-size: 13px; line-height: 1.55; color: var(--text); }
     .pk-event-note { font-size: 12px; line-height: 1.45; color: var(--quiet); }
+    /* v2.1 Pickle-style invite card (zero-typing referral link) */
+    .pk-inv { background: var(--fill); border-radius: 16px; padding: 14px 13px 12px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
+    .pk-inv-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .pk-inv-sub { font-size: 12px; line-height: 1.5; color: var(--quiet); }
+    .pk-inv-box { display: flex; align-items: center; gap: 8px; padding: 11px 8px 11px 14px; border-radius: 14px; background: var(--card); border: 1px solid rgba(128, 128, 128, 0.28); text-align: left; min-width: 0; }
+    .pk-inv-info { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .pk-inv-label { font-size: 13px; font-weight: 800; color: var(--text); }
+    .pk-inv-url { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; word-break: break-all; }
+    .pk-inv-count { font-size: 12px; font-weight: 700; color: var(--blue); }
+    .pk-inv-copy { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; border: 0; background: transparent; color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+    .pk-inv-copy:active { transform: scale(0.94); background: var(--fill); }
+    .pk-inv-actions { display: flex; align-items: flex-start; justify-content: flex-start; gap: 14px; padding: 0 2px; }
+    .pk-inv-share { appearance: none; border: 0; background: transparent; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; cursor: pointer; font-family: inherit; color: var(--text); min-width: 48px; }
+    .pk-inv-share-ico { width: 44px; height: 44px; border-radius: 50%; background: var(--key); color: var(--on-key); display: inline-flex; align-items: center; justify-content: center; }
+    .pk-inv-share:active .pk-inv-share-ico { transform: scale(0.94); }
+    .pk-inv-share-lbl { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+    .pk-inv-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+    /* v2.1 empty state + safe narrow/zoom layout */
+    .pk-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px 24px; text-align: center; background: var(--fill); border-radius: 18px; }
+    .pk-empty-ico { font-size: 32px; line-height: 1; }
+    .pk-empty-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
+    .pk-empty-desc { font-size: 13px; line-height: 1.6; color: var(--quiet); max-width: 340px; }
+    .pk-empty .btn-primary, .pk-empty .btn-ghost { width: 100%; max-width: 300px; min-height: 44px; }
+    html, body { overflow-x: hidden; }
+    .pickle-helper-sheet { container-type: inline-size; max-height: min(86vh, 100%); }
+    .pickle-helper-tabs { flex-wrap: wrap; overflow-x: visible; }
+    .pickle-helper-body { overflow-x: hidden; }
+    .pickle-helper-body > * { min-width: 0; max-width: 100%; }
+    .pickle-helper-card, .pickle-helper-invite, .pk-inv { min-width: 0; overflow-wrap: anywhere; }
+    .pickle-helper-invite-tip, .pickle-helper-invite-btn { overflow-wrap: anywhere; }
+    .pickle-helper-invite-btn { max-width: 100%; min-width: 0; }
+    .pk-note, .pk-inv-title, .pk-inv-sub, .pk-inv-url, .pk-inv-count, .pickle-helper-card-title { overflow-wrap: anywhere; }
+    #pickleHelperBackdrop.vv-fit .pickle-helper-sheet { max-height: 100%; }
+    @container (max-width: 300px) {
+      .pickle-helper-tabs { gap: 0; }
+      .pickle-helper-tab { flex: 1 1 auto; padding-left: 6px; padding-right: 6px; }
+    }
     .pk-back { justify-content: flex-start; padding: 0 12px 0 6px; min-height: 38px; font-size: 13px; background: transparent; }
     .pk-info { background: var(--fill); border-radius: 14px; padding: 2px 14px; }
     .pk-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(128, 128, 128, 0.18); font-size: 13.5px; }
@@ -1161,6 +1198,58 @@
       .pk-banner { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); color: #6EE7B7; }
       .pk-notice { background: rgba(245, 166, 35, 0.14); border-color: rgba(245, 166, 35, 0.4); color: #FCD34D; }
     }
+    /* ===== v1.0.1: 모바일 컴팩트 리스트 + 하단 고정 제작지원 바 + 텍스트 선택 방지 ===== */
+    button, .chip, .source-tab, .badge, .status-pill, .stat-box, .row-main-btn, .lv-badge, .open-pdf, .icon-btn, .hero-icon-btn, .pickle-helper-tab, .pk-link, a.pk-link {
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 8px 12px 0; gap: 8px; }
+      .hero { padding: 12px 12px 10px; gap: 8px; border-radius: 16px; }
+      .hero-title { font-size: 18px !important; }
+      .hero-stats { gap: 6px; }
+      .stat-box { padding: 7px 10px; border-radius: 10px; }
+      .stat-label { font-size: 11px; margin-bottom: 1px; }
+      .stat-val { font-size: 19px; }
+      .stat-unit { font-size: 11px; }
+      .source-switch { padding: 4px; border-radius: 14px; gap: 4px; }
+      .source-tab { min-height: 38px; font-size: 13px; border-radius: 10px; }
+      .card { padding: 10px 10px 6px; border-radius: 16px; gap: 6px; }
+      .controls { gap: 6px; }
+      .search-box .input { min-height: 38px; padding: 7px 12px 7px 36px; font-size: 13.5px; }
+      .search-box .glyph { left: 12px; }
+      .chips { gap: 4px; }
+      .chip { min-height: 32px; padding: 0 10px; font-size: 12.5px; }
+      .list { gap: 2px; padding-bottom: 64px; }
+      .row-wrap { padding: 4px 4px 4px 8px; border-radius: 12px; gap: 6px; }
+      .row-main-btn { min-height: 48px; padding: 4px 2px; gap: 1px; }
+      .row-title { font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .row-meta { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; gap: 4px; font-size: 11.5px; line-height: 1.3; }
+      .row-meta > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 1; }
+      .row-meta > span.lv-badge { flex-shrink: 0; margin-left: 2px; padding: 1px 6px; font-size: 10.5px; overflow: visible; }
+      .row-actions { gap: 4px; }
+      .badge { min-height: 30px; padding: 4px 8px; font-size: 11px; }
+      .open-pdf { width: 34px; height: 34px; }
+      .pd-note { font-size: 11px; padding: 6px 9px; }
+      body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+      .sponsor-wrap {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 8900;
+        padding: 4px 10px calc(4px + env(safe-area-inset-bottom)) !important;
+        background: #F3F0E8;
+        border-top: 1px solid rgba(120, 110, 90, 0.18);
+        box-shadow: 0 -1px 8px rgba(0, 0, 0, 0.05);
+        margin: 0 !important;
+      }
+      .sponsor-wrap > div { display: flex !important; flex-wrap: nowrap !important; justify-content: center; gap: 5px !important; padding: 5px 8px !important; font-size: 11.5px !important; font-weight: 600 !important; border-radius: 9px !important; background: rgba(120, 105, 75, 0.07) !important; border: 1px solid rgba(120, 105, 75, 0.15) !important; color: #4A463D !important; line-height: 1.4 !important; max-width: 100%; }
+      .sponsor-wrap > div a { white-space: nowrap; }
+      .sponsor-wrap > div span { opacity: .45; }
+      .legal-links { padding: 8px 12px 12px !important; font-size: 11px !important; }
+      #btnPickleHelper { width: 44px !important; height: 44px !important; right: 12px !important; bottom: calc(54px + env(safe-area-inset-bottom)) !important; }
+      #btnPickleHelper svg, #btnPickleHelper img { width: 26px !important; height: 26px !important; }
+    }
+    @media (max-width: 640px) and (prefers-color-scheme: dark) {
+      .sponsor-wrap { background: #1A1B1E; border-top-color: rgba(255, 255, 255, 0.10); }
+      .sponsor-wrap > div { background: rgba(255, 255, 255, 0.05) !important; border-color: rgba(255, 255, 255, 0.10) !important; color: #C9C4B8 !important; }
+    }
   </style>
 </head>
 <body>
@@ -1178,6 +1267,7 @@
             <img src="azc-logo.jpg" alt="AZC X">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.0.1</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1195,7 +1285,7 @@
       <div class="hero-stats">
         <button class="stat-box" id="boxAll" type="button">
           <div class="stat-label">전체 악보</div>
-          <div class="stat-val" id="statAll">24<span class="stat-unit">곡</span></div>
+          <div class="stat-val" id="statAll">0<span class="stat-unit">곡</span></div>
         </button>
         <button class="stat-box" id="boxPracticing" type="button">
           <div class="stat-label">연습중</div>
@@ -1209,7 +1299,7 @@
     </section>
 
     <div class="source-switch" id="sourceSwitch" role="tablist" aria-label="악보 보기 전환">
-      <button class="source-tab active" id="tabMine" data-src="mine" type="button" role="tab" aria-selected="true">내 악보 (<span id="myCount">24</span>)</button>
+      <button class="source-tab active" id="tabMine" data-src="mine" type="button" role="tab" aria-selected="true">내 악보 (<span id="myCount">0</span>)</button>
       <button class="source-tab" id="tabPd" data-src="pd" type="button" role="tab" aria-selected="false">PD 100곡</button>
     </div>
 
@@ -1243,7 +1333,8 @@
       <div class="list" id="songList"></div>
       <div class="list" id="pdList" style="display:none;"></div>
     </div>
-    <div style="text-align:center;padding:16px 12px calc(24px + env(safe-area-inset-bottom));"><div style="display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:700;color:var(--text,#f5f5f5);background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.45);"><a href="https://resplendent-bavarois-725ec1.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;white-space:nowrap;">🎹 제작지원 · 영통피아노조율 ↗</a><span style="opacity:.5;">·</span><a href="tel:050714541109" style="color:inherit;text-decoration:none;white-space:nowrap;">📞 0507-1454-1109</a></div></div>
+    <div class="sponsor-wrap" style="text-align:center;padding:16px 12px calc(24px + env(safe-area-inset-bottom));"><div style="display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:700;color:var(--text,#f5f5f5);background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.45);"><a href="https://resplendent-bavarois-725ec1.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;white-space:nowrap;">🎹 제작지원 · 영통피아노조율 ↗</a><span style="opacity:.5;">·</span><a href="tel:050714541109" style="color:inherit;text-decoration:none;white-space:nowrap;">📞 0507-1454-1109</a></div></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.0.1</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -1338,7 +1429,7 @@
         </div>
       </div>
       <div class="field-group">
-        <label class="field-label" for="aLevel">난이도</label>
+        <label class="field-label" for="aLevel">난이도<span id="aLevelAuto" hidden style="margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--blue-bg);color:var(--blue);font-size:10.5px;font-weight:700;vertical-align:1px;"></span></label>
         <select class="select" id="aLevel">
           <option value="intro">🌱 입문</option>
           <option value="beginner">📘 초급</option>
@@ -1347,8 +1438,10 @@
         </select>
       </div>
       <div class="field-group">
-        <label class="field-label" for="aUrl">악보 링크 (선택)</label>
-        <input class="input" id="aUrl" type="url" placeholder="https://drive.google.com/...">
+        <label class="field-label" for="aUrl" id="aUrlLabel">악보 링크 *</label>
+        <input class="input" id="aUrl" type="url" required aria-required="true" placeholder="https://drive.google.com/...">
+        <div class="card-cap" id="aUrlHelp" style="font-size:11.5px;line-height:1.45;">파일 직접 업로드가 아니라 Google Drive 등 공유 링크를 연결하는 방식입니다 (링크 공개 설정 확인).</div>
+        <div class="card-cap" id="aUrlErr" hidden role="alert" style="color:var(--red);font-weight:700;font-size:12px;"></div>
       </div>
       <button class="btn-primary" id="btnSubmitAdd" type="button">목록에 추가하기</button>
     </div>
@@ -1654,65 +1747,15 @@
       <div class="pickle-helper-body" id="pickleHelperBody"></div>
       <a class="btn-ghost pk-call" id="pickleHelperCall" href="tel:050714541109" style="display:none;">📞 0507-1454-1109 영통피아노조율에 조율 문의</a>
       <div class="pickle-helper-invite" id="pickleHelperInvite">
-        <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">악보 찾기나 연습 루틴이 막막할 땐 피클에게 물어보세요. 친절하게 안내해 줍니다.</div>
+        <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">더 세부적인 설명은 피클을 활용하세요.</div>
         <a class="pickle-helper-invite-btn" id="pickleHelperInviteBtn" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer">🎁 피클 무료 시작하기</a>
-        <div class="pickle-helper-invite-note" id="pickleHelperInviteNote">초대 링크로 가입 완료하면 두 분 다 무료 혜택을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!</div>
       </div>
+      <div class="pickle-helper-legal" style="flex-shrink:0;text-align:center;font-size:11px;line-height:1.5;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a></div>
     </div>
   </div>
-  <div id="staticDriveLinks" style="display:none;" aria-hidden="true">
-    <a data-id="1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx" href="https://drive.google.com/file/d/1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx/view" target="_blank" rel="noopener noreferrer">별빛 등대의 섬</a>
-    <a data-id="1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK" href="https://drive.google.com/file/d/1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK/view" target="_blank" rel="noopener noreferrer">Merry Christmas, Mr. Lawrence</a>
-    <a data-id="15SK92BcK284VIEC91qt1_NeNhk_BEnv4" href="https://drive.google.com/file/d/15SK92BcK284VIEC91qt1_NeNhk_BEnv4/view" target="_blank" rel="noopener noreferrer">Just Want to Look at You</a>
-    <a data-id="1ksgbImSzsGSu9zNBDMLuJ8o1p5xcfW15" href="https://drive.google.com/file/d/1ksgbImSzsGSu9zNBDMLuJ8o1p5xcfW15/view" target="_blank" rel="noopener noreferrer">Meditation</a>
-    <a data-id="1MBX85_4M15tqw5j4zvtqBS_8u7nlbfuB" href="https://drive.google.com/file/d/1MBX85_4M15tqw5j4zvtqBS_8u7nlbfuB/view" target="_blank" rel="noopener noreferrer">나는 반딧불</a>
-    <a data-id="1z2APucY2TVm6f_l75CCGnq9lacOUPU5A" href="https://drive.google.com/file/d/1z2APucY2TVm6f_l75CCGnq9lacOUPU5A/view" target="_blank" rel="noopener noreferrer">나는 반딧불 (미디음원 D장조)</a>
-    <a data-id="11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9" href="https://drive.google.com/file/d/11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9/view" target="_blank" rel="noopener noreferrer">걱정하지 말아요</a>
-    <a data-id="17ZLYwpaehSflUIV01pO9_1V5j0FJkUoU" href="https://drive.google.com/file/d/17ZLYwpaehSflUIV01pO9_1V5j0FJkUoU/view" target="_blank" rel="noopener noreferrer">흰수염고래</a>
-    <a data-id="1LWMPFOL_bZZDzvuc0vNFe0I8t64AcDMd" href="https://drive.google.com/file/d/1LWMPFOL_bZZDzvuc0vNFe0I8t64AcDMd/view" target="_blank" rel="noopener noreferrer">Desperado</a>
-    <a data-id="1qdPx1UgWhHy6Uzhu0vyLYFp4jVczeXVD" href="https://drive.google.com/file/d/1qdPx1UgWhHy6Uzhu0vyLYFp4jVczeXVD/view" target="_blank" rel="noopener noreferrer">Kiss The Rain</a>
-    <a data-id="1_2fDK1IcKA9gxtOQkt5cL1_9P_aN1mwZ" href="https://drive.google.com/file/d/1_2fDK1IcKA9gxtOQkt5cL1_9P_aN1mwZ/view" target="_blank" rel="noopener noreferrer">Turkish March</a>
-    <a data-id="1NvPpUzyqgMmz1ltFvrYaKyjEWcZSvhUd" href="https://drive.google.com/file/d/1NvPpUzyqgMmz1ltFvrYaKyjEWcZSvhUd/view" target="_blank" rel="noopener noreferrer">My Heart Will Go On</a>
-    <a data-id="1fpTFD_ImR5V5DuJnNwO11kVdLZn5T6LW" href="https://drive.google.com/file/d/1fpTFD_ImR5V5DuJnNwO11kVdLZn5T6LW/view" target="_blank" rel="noopener noreferrer">섬집아기 편곡</a>
-    <a data-id="1Khd-WTi0zXmeci71nzonl0eZQicIduJE" href="https://drive.google.com/file/d/1Khd-WTi0zXmeci71nzonl0eZQicIduJE/view" target="_blank" rel="noopener noreferrer">비익련리</a>
-    <a data-id="1L3UrlX-qHSKdEGI8acDZ6aVij9nvOIxJ" href="https://drive.google.com/file/d/1L3UrlX-qHSKdEGI8acDZ6aVij9nvOIxJ/view" target="_blank" rel="noopener noreferrer">Autumn Leaves</a>
-    <a data-id="19jUduKaDIbxecKcRaZY-TgfniPzOH4oy" href="https://drive.google.com/file/d/19jUduKaDIbxecKcRaZY-TgfniPzOH4oy/view" target="_blank" rel="noopener noreferrer">꿈</a>
-    <a data-id="1We0sk1UHiuqBsZWLEq7GqNRB6V4Cj0s4" href="https://drive.google.com/file/d/1We0sk1UHiuqBsZWLEq7GqNRB6V4Cj0s4/view" target="_blank" rel="noopener noreferrer">Game of Thrones Main Theme</a>
-    <a data-id="1IqbnZph4Ymc_kgGuG405QjLSQZaVFHMP" href="https://drive.google.com/file/d/1IqbnZph4Ymc_kgGuG405QjLSQZaVFHMP/view" target="_blank" rel="noopener noreferrer">Tears In Heaven</a>
-    <a data-id="1a9uVDqgd36UQm_tyPmJaabzUBvLAq8VR" href="https://drive.google.com/file/d/1a9uVDqgd36UQm_tyPmJaabzUBvLAq8VR/view" target="_blank" rel="noopener noreferrer">Variation on the Canon</a>
-    <a data-id="1alZj3zhpmavqHOU0bsN61ZrgpButHaXm" href="https://drive.google.com/file/d/1alZj3zhpmavqHOU0bsN61ZrgpButHaXm/view" target="_blank" rel="noopener noreferrer">Moonlight Sonata</a>
-    <a data-id="14ju1LBGi-0xchiU2I9wVF8IgJvb4E3wu" href="https://drive.google.com/file/d/14ju1LBGi-0xchiU2I9wVF8IgJvb4E3wu/view" target="_blank" rel="noopener noreferrer">River Flows In You</a>
-    <a data-id="119MOqN-YiwmfxlClvMaKcyvj9titiZBE" href="https://drive.google.com/file/d/119MOqN-YiwmfxlClvMaKcyvj9titiZBE/view" target="_blank" rel="noopener noreferrer">아리랑</a>
-    <a data-id="1zp4t9zmzf-1-pmrmMNQ0UyDqT_48G4Hw" href="https://drive.google.com/file/d/1zp4t9zmzf-1-pmrmMNQ0UyDqT_48G4Hw/view" target="_blank" rel="noopener noreferrer">Mia &amp; Sebastian's Theme</a>
-    <a data-id="1VrsZAdPhWnzqeLpJtAZ_EAvbTjHJVnrL" href="https://drive.google.com/file/d/1VrsZAdPhWnzqeLpJtAZ_EAvbTjHJVnrL/view" target="_blank" rel="noopener noreferrer">City of Stars</a>
-  </div>
+  <div id="staticDriveLinks" style="display:none;" aria-hidden="true"></div>
   <script>
-    const SEED_SONGS = [
-      { id: "1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx", title: "별빛 등대의 섬", artist: "악보 PDF", cat: "kpop", date: "2026-11-24", url: "https://drive.google.com/file/d/1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx/view", status: "practicing" },
-      { id: "1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK", title: "Merry Christmas, Mr. Lawrence", artist: "Ryuichi Sakamoto", cat: "ost", date: "2026-11-24", url: "https://drive.google.com/file/d/1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK/view", status: "practicing" },
-      { id: "15SK92BcK284VIEC91qt1_NeNhk_BEnv4", title: "Just Want to Look at You", artist: "악보 PDF", cat: "ost", date: "2026-11-24", url: "https://drive.google.com/file/d/15SK92BcK284VIEC91qt1_NeNhk_BEnv4/view", status: "todo" },
-      { id: "1ksgbImSzsGSu9zNBDMLuJ8o1p5xcfW15", title: "Meditation", artist: "악보 PDF", cat: "classic", date: "2026-11-24", url: "https://drive.google.com/file/d/1ksgbImSzsGSu9zNBDMLuJ8o1p5xcfW15/view", status: "todo" },
-      { id: "1MBX85_4M15tqw5j4zvtqBS_8u7nlbfuB", title: "나는 반딧불", artist: "황가람 (정중식)", cat: "kpop", date: "2025-06-14", url: "https://drive.google.com/file/d/1MBX85_4M15tqw5j4zvtqBS_8u7nlbfuB/view", status: "practicing" },
-      { id: "1z2APucY2TVm6f_l75CCGnq9lacOUPU5A", title: "나는 반딧불 (미디음원 D장조)", artist: "황가람 · MP3", cat: "kpop", date: "2025-06-14", url: "https://drive.google.com/file/d/1z2APucY2TVm6f_l75CCGnq9lacOUPU5A/view", status: "todo" },
-      { id: "11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9", title: "걱정하지 말아요", artist: "악보 이미지", cat: "kpop", date: "2025-05-03", url: "https://drive.google.com/file/d/11NDfYt4r3rm0lUm9mD_DJEns07WLpbH9/view", status: "todo" },
-      { id: "17ZLYwpaehSflUIV01pO9_1V5j0FJkUoU", title: "흰수염고래", artist: "윤도현", cat: "kpop", date: "2025-05-01", url: "https://drive.google.com/file/d/17ZLYwpaehSflUIV01pO9_1V5j0FJkUoU/view", status: "todo" },
-      { id: "1LWMPFOL_bZZDzvuc0vNFe0I8t64AcDMd", title: "Desperado", artist: "Eagles", cat: "classic", date: "2025-05-01", url: "https://drive.google.com/file/d/1LWMPFOL_bZZDzvuc0vNFe0I8t64AcDMd/view", status: "todo" },
-      { id: "1qdPx1UgWhHy6Uzhu0vyLYFp4jVczeXVD", title: "Kiss The Rain", artist: "이루마 (Yiruma)", cat: "ost", date: "2025-01-07", url: "https://drive.google.com/file/d/1qdPx1UgWhHy6Uzhu0vyLYFp4jVczeXVD/view", status: "mastered" },
-      { id: "1_2fDK1IcKA9gxtOQkt5cL1_9P_aN1mwZ", title: "Turkish March (터키 행진곡)", artist: "Mozart", cat: "classic", date: "2024-12-21", url: "https://drive.google.com/file/d/1_2fDK1IcKA9gxtOQkt5cL1_9P_aN1mwZ/view", status: "todo" },
-      { id: "1NvPpUzyqgMmz1ltFvrYaKyjEWcZSvhUd", title: "My Heart Will Go On (Titanic)", artist: "PianoFX Cover", cat: "ost", date: "2023-12-19", url: "https://drive.google.com/file/d/1NvPpUzyqgMmz1ltFvrYaKyjEWcZSvhUd/view", status: "todo" },
-      { id: "1fpTFD_ImR5V5DuJnNwO11kVdLZn5T6LW", title: "섬집아기 편곡 (그리고 돌아오지 않았다)", artist: "편곡 악보", cat: "kpop", date: "2023-12-19", url: "https://drive.google.com/file/d/1fpTFD_ImR5V5DuJnNwO11kVdLZn5T6LW/view", status: "todo" },
-      { id: "1Khd-WTi0zXmeci71nzonl0eZQicIduJE", title: "비익련리", artist: "악보 PDF", cat: "ost", date: "2023-12-19", url: "https://drive.google.com/file/d/1Khd-WTi0zXmeci71nzonl0eZQicIduJE/view", status: "todo" },
-      { id: "1L3UrlX-qHSKdEGI8acDZ6aVij9nvOIxJ", title: "Autumn Leaves", artist: "Jazz Standard", cat: "classic", date: "2023-09-27", url: "https://drive.google.com/file/d/1L3UrlX-qHSKdEGI8acDZ6aVij9nvOIxJ/view", status: "practicing" },
-      { id: "19jUduKaDIbxecKcRaZY-TgfniPzOH4oy", title: "꿈", artist: "조용필", cat: "kpop", date: "2023-09-12", url: "https://drive.google.com/file/d/19jUduKaDIbxecKcRaZY-TgfniPzOH4oy/view", status: "todo" },
-      { id: "1We0sk1UHiuqBsZWLEq7GqNRB6V4Cj0s4", title: "Game of Thrones Main Theme", artist: "Ramin Djawadi", cat: "ost", date: "2023-09-08", url: "https://drive.google.com/file/d/1We0sk1UHiuqBsZWLEq7GqNRB6V4Cj0s4/view", status: "todo" },
-      { id: "1IqbnZph4Ymc_kgGuG405QjLSQZaVFHMP", title: "Tears In Heaven", artist: "Eric Clapton", cat: "classic", date: "2023-07-18", url: "https://drive.google.com/file/d/1IqbnZph4Ymc_kgGuG405QjLSQZaVFHMP/view", status: "todo" },
-      { id: "1a9uVDqgd36UQm_tyPmJaabzUBvLAq8VR", title: "Variation on the Canon", artist: "George Winston", cat: "ost", date: "2023-06-16", url: "https://drive.google.com/file/d/1a9uVDqgd36UQm_tyPmJaabzUBvLAq8VR/view", status: "todo" },
-      { id: "1alZj3zhpmavqHOU0bsN61ZrgpButHaXm", title: "Moonlight Sonata (월광 소나타)", artist: "Beethoven", cat: "classic", date: "2022-11-21", url: "https://drive.google.com/file/d/1alZj3zhpmavqHOU0bsN61ZrgpButHaXm/view", status: "todo" },
-      { id: "14ju1LBGi-0xchiU2I9wVF8IgJvb4E3wu", title: "River Flows In You", artist: "이루마 (Yiruma)", cat: "ost", date: "2022-11-12", url: "https://drive.google.com/file/d/14ju1LBGi-0xchiU2I9wVF8IgJvb4E3wu/view", status: "mastered" },
-      { id: "119MOqN-YiwmfxlClvMaKcyvj9titiZBE", title: "아리랑", artist: "한국 민요 편곡", cat: "kpop", date: "2022-10-10", url: "https://drive.google.com/file/d/119MOqN-YiwmfxlClvMaKcyvj9titiZBE/view", status: "todo" },
-      { id: "1zp4t9zmzf-1-pmrmMNQ0UyDqT_48G4Hw", title: "Mia & Sebastian's Theme (La La Land)", artist: "Justin Hurwitz", cat: "ost", date: "2022-08-01", url: "https://drive.google.com/file/d/1zp4t9zmzf-1-pmrmMNQ0UyDqT_48G4Hw/view", status: "todo" },
-      { id: "1VrsZAdPhWnzqeLpJtAZ_EAvbTjHJVnrL", title: "City of Stars (La La Land)", artist: "Justin Hurwitz", cat: "ost", date: "2022-02-20", url: "https://drive.google.com/file/d/1VrsZAdPhWnzqeLpJtAZ_EAvbTjHJVnrL/view", status: "todo" }
-    ];
+    const SEED_SONGS = [];
 
     const CAT_LABEL = { kpop: "가요·발라드", ost: "OST·뉴에이지", classic: "클래식·재즈·팝" };
     const ST_LABEL = { todo: "미연습", practicing: "연습중", mastered: "완곡" };
@@ -1807,7 +1850,16 @@
 
       const listEl = document.getElementById("songList");
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="card-cap" style="padding: 18px 8px;">조건에 맞는 악보가 없어요.</div>`;
+        const tEmpty = UI_LANG[currentLang] || UI_LANG.ko;
+        if (!all.length) {
+          listEl.innerHTML = `<div class="pk-empty"><div class="pk-empty-ico" aria-hidden="true">🎼</div><div class="pk-empty-title">` + escapeHtml(tEmpty.emptyMineTitle || "") + `</div><div class="pk-empty-desc">` + escapeHtml(tEmpty.emptyMineDesc || "") + `</div><button class="btn-primary" type="button" id="emptyAddBtn">` + escapeHtml(tEmpty.emptyMineCta || "") + `</button><button class="btn-ghost" type="button" id="emptyPdBtn">` + escapeHtml(tEmpty.emptyPdCta || "") + `</button></div>`;
+          const ea = document.getElementById("emptyAddBtn");
+          if (ea) ea.addEventListener("click", () => { const b = document.getElementById("btnAdd"); if (b) b.click(); });
+          const ep = document.getElementById("emptyPdBtn");
+          if (ep) ep.addEventListener("click", () => { const b = document.getElementById("tabPd"); if (b) b.click(); });
+        } else {
+          listEl.innerHTML = `<div class="card-cap" style="padding: 18px 8px;">` + escapeHtml(tEmpty.emptyFiltered || "조건에 맞는 악보가 없어요.") + `</div>`;
+        }
         return;
       }
 
@@ -1982,6 +2034,10 @@
       document.getElementById("aCat").value = "kpop";
       document.getElementById("aLevel").value = "intermediate";
       document.getElementById("aUrl").value = "";
+      addLevelTouched = false;
+      psSetAutoLevelBadge(false);
+      const errEl0 = document.getElementById("aUrlErr");
+      if (errEl0) { errEl0.hidden = true; errEl0.textContent = ""; }
       document.getElementById("addBackdrop").classList.add("open");
     });
     document.getElementById("btnCloseAdd").addEventListener("click", () => document.getElementById("addBackdrop").classList.remove("open"));
@@ -1990,8 +2046,19 @@
     });
 
     document.getElementById("btnSubmitAdd").addEventListener("click", () => {
+      const tAdd = UI_LANG[currentLang] || UI_LANG.ko;
       const title = document.getElementById("aTitle").value.trim();
-      if (!title) { showToast("곡명을 입력해 주세요"); return; }
+      if (!title) { showToast(tAdd.titleRequired || "곡명을 입력해 주세요"); return; }
+      const urlVal = document.getElementById("aUrl").value.trim();
+      let urlOk = false;
+      try { const u = new URL(urlVal); urlOk = (u.protocol === "http:" || u.protocol === "https:"); } catch (e) { urlOk = false; }
+      if (!urlOk) {
+        const errEl = document.getElementById("aUrlErr");
+        if (errEl) { errEl.textContent = tAdd.urlErr || ""; errEl.hidden = false; }
+        showToast(tAdd.urlErr || "");
+        document.getElementById("aUrl").focus();
+        return;
+      }
       const id = "custom-" + Date.now();
       const obj = {
         id,
@@ -2014,12 +2081,82 @@
       showToast("추가했어요");
     });
 
+
+    // ===== v1.0.1: 새 악보 추가 — 난이도 자동 추천(PD 100곡 + 키워드 규칙·AI 아님) & 링크 필수 검증 =====
+    const PD_LV_TO_LEVEL = { 1: "intro", 2: "beginner", 3: "intermediate", 4: "advanced" };
+    const PS_LEVEL_KEYWORDS = [
+      ["intro", ["바이엘", "beyer", "동요", "아리랑", "도라지", "나비야", "젓가락", "chopsticks", "작은별", "twinkle", "고요한 밤", "silent night"]],
+      ["beginner", ["체르니 100", "체르니100", "부르크뮐러", "burgmuller", "엘리제를 위하여", "엘리제", "fur elise", "미뉴에트", "minuet", "그리그", "grieg", "캐논", "canon"]],
+      ["intermediate", ["체르니 30", "체르니30", "이루마", "yiruma", "kiss the rain", "river flows", "히사이시", "hisaishi", "인생의 회전목마", "merry christmas", "라라랜드", "la la land", "city of stars", "터키 행진곡", "터키행진곡", "turkish march", "월광 1악장", "월광", "moonlight", "녹턴", "nocturne", "프렐류드", "prelude", "발라드", "재즈", "jazz"]],
+      ["advanced", ["체르니 40", "체르니40", "체르니 50", "체르니50", "쇼팽 에튀드", "에튀드", "etude", "쇼팽 발라드", "ballade", "스케르초", "scherzo", "리스트", "liszt", "라흐마니노프", "rachmaninoff", "라흐마니노프", "드뷔시", "debussy", "라벨", "ravel", "베토벤 소나타", "fantaisie", "환상즉흥곡", "라 캄파넬라", "라캄파넬라", "campanella", "프로코피예프", "prokofiev"]]
+    ];
+    function suggestDifficulty(title, artist) {
+      const plain = (String(title || "") + " " + String(artist || "")).toLowerCase();
+      const compact = plain.replace(/\s+/g, "");
+      if (!compact) return "";
+      try {
+        for (let i = 0; i < PD_SONGS.length; i++) {
+          const p = PD_SONGS[i];
+          const names = [p.kr, p.en].map(x => String(x || "").toLowerCase().replace(/\s+/g, "")).filter(x => x.length >= 2);
+          for (let j = 0; j < names.length; j++) if (compact.indexOf(names[j]) >= 0) return PD_LV_TO_LEVEL[p.lv] || "";
+        }
+        for (let i = 0; i < PD_SONGS.length; i++) {
+          const p = PD_SONGS[i];
+          const ck = String(p.ck || "").toLowerCase().replace(/\s+/g, "");
+          if (ck.length >= 3 && ck.indexOf("민요") < 0 && ck.indexOf("—") < 0 && compact.indexOf(ck) >= 0) return PD_LV_TO_LEVEL[p.lv] || "";
+        }
+      } catch (e) {}
+      for (let i = 0; i < PS_LEVEL_KEYWORDS.length; i++) {
+        const lv = PS_LEVEL_KEYWORDS[i][0], kws = PS_LEVEL_KEYWORDS[i][1];
+        for (let j = 0; j < kws.length; j++) {
+          const k = String(kws[j]).toLowerCase().replace(/\s+/g, "");
+          if (!k) continue;
+          if (k === "ost" || k === "prelude") {
+            if (new RegExp("(^|[^a-z])" + k + "([^a-z]|$)").test(plain)) return lv;
+          } else if (compact.indexOf(k) >= 0) return lv;
+        }
+      }
+      return "";
+    }
+    let addLevelTouched = false;
+    function psSetAutoLevelBadge(show) {
+      const b = document.getElementById("aLevelAuto");
+      if (!b) return;
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      if (show) b.textContent = tU.levelAuto || "";
+      b.hidden = !show;
+    }
+    function psSuggestLevelForAdd() {
+      if (addLevelTouched) return;
+      const lv = suggestDifficulty(document.getElementById("aTitle").value, document.getElementById("aArtist").value);
+      if (!lv) { psSetAutoLevelBadge(false); return; }
+      document.getElementById("aLevel").value = lv;
+      psSetAutoLevelBadge(true);
+    }
+    document.getElementById("aTitle").addEventListener("input", psSuggestLevelForAdd);
+    document.getElementById("aArtist").addEventListener("input", psSuggestLevelForAdd);
+    document.getElementById("aLevel").addEventListener("change", () => { addLevelTouched = true; psSetAutoLevelBadge(false); });
+    document.getElementById("aUrl").addEventListener("input", () => {
+      const e = document.getElementById("aUrlErr");
+      if (e) { e.hidden = true; e.textContent = ""; }
+    });
+
     const UI_LANG = {
       ko: {
         langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "언어 · 악보장 관리",
         guideBanner: "한눈에 보는 AZC 악보집", guideCta: "사용 가이드 ›", guideTitle: "AZC 악보집 사용 가이드",
         titleEdit: "악보장 이름 수정", titleSub: "상단 제목 변경", save: "저장",
-        quickLabel: "빠른 연결", quickNote: "내 악보 24곡 + 퍼블릭 도메인 100곡(PD 100곡)이 앱에 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
+        quickLabel: "빠른 연결", quickNote: "퍼블릭 도메인 100곡(PD 100곡)이 앱에 들어 있어요. 내 곡은 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
+        levelAuto: "자동 추천 (직접 변경 가능)",
+        urlLabel: "악보 링크 *",
+        urlHelp: "파일 직접 업로드가 아니라 Google Drive 등 공유 링크를 연결하는 방식입니다 (링크 공개 설정 확인).",
+        urlErr: "악보 링크(http/https)를 입력해 주세요.",
+        titleRequired: "곡명을 입력해 주세요",
+        emptyMineTitle: "아직 내 악보가 없어요",
+        emptyMineDesc: "오른쪽 위 + 버튼으로 내 곡을 추가하거나, 위의 PD 100곡 탭에서 무료 악보를 골라 보세요.",
+        emptyMineCta: "＋ 내 곡 추가하기",
+        emptyPdCta: "PD 100곡 보기",
+        emptyFiltered: "조건에 맞는 악보가 없어요.",
         fbTitle: "피드백 보내기", fbSub: "구글 폼으로 기능 제안·오류 제보하기",
         ptTitle: "제휴 문의", ptSub: "구글 폼으로 제휴·협업 문의하기",
         cpTitle: "앱 정보 복사", cpSub: "언어·악보 수·연습 현황 확인",
@@ -2035,7 +2172,17 @@
         langName: "English", sub: "Google Drive Sheet Music Library", menuTitle: "Language & Settings",
         guideBanner: "Piano Library Overview", guideCta: "Guide ›", guideTitle: "Piano Library Usage Guide",
         titleEdit: "Rename Library", titleSub: "Change the header title", save: "Save",
-        quickLabel: "Quick Actions", quickNote: "24 personal sheets + 100 public-domain songs (PD 100) are built in. Add new sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
+        quickLabel: "Quick Actions", quickNote: "100 public-domain songs (PD 100) are built in. Add your own sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
+        levelAuto: "Auto-suggested (editable)",
+        urlLabel: "Sheet music link *",
+        urlHelp: "Links to a shared URL (e.g. Google Drive) rather than direct file upload — make sure link sharing is enabled.",
+        urlErr: "Please enter a valid sheet music URL (http/https).",
+        titleRequired: "Please enter a title",
+        emptyMineTitle: "No sheets yet",
+        emptyMineDesc: "Tap + at the top right to add your own song, or open the PD 100 tab to pick free sheet music.",
+        emptyMineCta: "＋ Add my song",
+        emptyPdCta: "Browse PD 100",
+        emptyFiltered: "No sheets match this filter.",
         fbTitle: "Send Feedback", fbSub: "Suggest features or report issues via Google Form",
         ptTitle: "Partnership Inquiry", ptSub: "Contact for collaboration via Google Form",
         cpTitle: "Copy App Info", cpSub: "View language, song count & progress",
@@ -2051,7 +2198,17 @@
         langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "言語・楽譜帳管理",
         guideBanner: "ピアノ練習帳ガイド", guideCta: "ガイド ›", guideTitle: "ピアノ楽譜・練習帳 ガイド",
         titleEdit: "タイトル編集", titleSub: "上部のタイトルを変更", save: "保存",
-        quickLabel: "クイック操作", quickNote: "내 악보 24曲＋パブリックドメイン100曲（PD 100曲）が収録済みです。右上の+ボタンで楽譜を追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
+        quickLabel: "クイック操作", quickNote: "パブリックドメイン100曲（PD 100曲）が収録済みです。マイ曲は右上の+ボタンで追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
+        levelAuto: "自動おすすめ（変更可）",
+        urlLabel: "楽譜リンク *",
+        urlHelp: "ファイル直接アップロードではなく、Google ドライブ等の共有リンクを接続します（共有設定をご確認ください）。",
+        urlErr: "楽譜リンク(http/https)を入力してください。",
+        titleRequired: "曲名を入力してください",
+        emptyMineTitle: "マイ楽譜はまだありません",
+        emptyMineDesc: "右上の + ボタンでマイ曲を追加するか、上の PD 100曲 タブから無料楽譜を選んでください。",
+        emptyMineCta: "＋ マイ曲を追加",
+        emptyPdCta: "PD 100曲 を見る",
+        emptyFiltered: "条件に合う楽譜がありません。",
         fbTitle: "フィードバック送信", fbSub: "Googleフォームで改善提案・不具合報告",
         ptTitle: "提携のお問い合わせ", ptSub: "Googleフォームでコラボ相談",
         cpTitle: "アプリ情報をコピー", cpSub: "言語・楽譜数・練習状況を確認",
@@ -2092,6 +2249,10 @@
       document.getElementById("menuPartnerTitle").textContent = t.ptTitle;
       document.getElementById("menuCopyInfoTitle").textContent = t.cpTitle;
       document.getElementById("menuCopyInfoHint").textContent = t.cpHint;
+      const aUrlLabelEl = document.getElementById("aUrlLabel"); if (aUrlLabelEl) aUrlLabelEl.textContent = t.urlLabel;
+      const aUrlHelpEl = document.getElementById("aUrlHelp"); if (aUrlHelpEl) aUrlHelpEl.textContent = t.urlHelp;
+      const aUrlErrEl = document.getElementById("aUrlErr"); if (aUrlErrEl && !aUrlErrEl.hidden) aUrlErrEl.textContent = t.urlErr;
+      const aLvAutoEl = document.getElementById("aLevelAuto"); if (aLvAutoEl && !aLvAutoEl.hidden) aLvAutoEl.textContent = t.levelAuto;
       document.querySelectorAll("#langSeg .tr-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
       document.getElementById("guideBody").innerHTML = t.guides[currentGuideTab] || t.guides.list;
       if (typeof renderPickleHelper === "function") renderPickleHelper();
@@ -3044,14 +3205,20 @@
         copyPreview: `메일 내용 보기 (길게 눌러 복사)`,
         doneClose: `닫기`,
         appliedToast: `수요 조사 신청을 기록했어요 (결제 없음)`,
-        inviteEventTitle: `🎁 친구 초대 이벤트 (월 최대 10명)`,
+        inviteEventTitle: `친구를 악보집에 초대하기`,
+        inviteLabel: `AZC 악보집 초대 링크`,
+        inviteShare: `공유`,
+        inviteCopyAria: `초대 링크 복사`,
+        inviteCopied: `초대 링크를 복사했어요`,
+        inviteCopyFail: `복사에 실패했어요. 링크를 길게 눌러 복사해 주세요.`,
+        inviteStatusFmt: `이번 달 초대: {n} / {cap}명 · 무료 내 곡 +{x}곡`,
+        inviteShareTitle: `AZC 악보집 — 친구 초대`,
+        inviteShareText: `이 링크로 접속하면 초대가 자동으로 적용돼요 (코드 입력 없음).`,
+        refWelcomeToast: `친구 초대로 접속했어요! (자동 적용 완료)`,
         inviteEventDesc: `친구 1명을 초대해 가입하면 내 곡 한도 +5곡이 추가돼요! (월 최대 10명 = +50곡, 정식 오픈 후 확장팩 무료 미션과 연계 예정)`,
-        inviteEventNote: `지금은 이벤트 예정 안내이며, 정식 오픈 전까지 초대 보상은 수동으로 처리돼요. (결제 없음)`,
-        inviteTipAbout: `악보 찾기나 연습 루틴이 막막할 땐 피클에게 물어보세요. 친절하게 안내해 줍니다.`,
-        inviteTipTune: `어려운 피아노 관리·조율 주기 체크도 피클과 함께하면 쉬워요.`,
-        inviteTipPack: `더 많은 기능이 궁금하시면 피클을 사용해 보세요! 친절하게 안내해 줍니다.`,
+        inviteEventNote: `초대는 링크 접속만으로 자동 기록돼요. (정식 오픈 전까지 보상 반영은 수동 처리 · 결제 없음)`,
+        inviteTip: `더 세부적인 설명은 피클을 활용하세요.`,
         inviteBtn: `🎁 피클 무료 시작하기`,
-        inviteNote: `초대 링크로 가입 완료하면 두 분 다 무료 혜택을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!`
       },
       en: {
         title: `Haeba Helper`,
@@ -3112,14 +3279,20 @@
         copyPreview: `Show email text (press and hold to copy)`,
         doneClose: `Close`,
         appliedToast: `Demand survey request recorded (no charge)`,
-        inviteEventTitle: `🎁 Friend Invite Event (up to 10 a month)`,
+        inviteEventTitle: `Invite a friend to AZC Sheet music`,
+        inviteLabel: `AZC Sheet music invite link`,
+        inviteShare: `Share`,
+        inviteCopyAria: `Copy invite link`,
+        inviteCopied: `Invite link copied`,
+        inviteCopyFail: `Copy failed. Long-press the link to copy it.`,
+        inviteStatusFmt: `This month's invites: {n} / {cap} · +{x} free own songs`,
+        inviteShareTitle: `AZC Sheet music — invite a friend`,
+        inviteShareText: `Open this link and the invite is applied automatically (no code to type).`,
+        refWelcomeToast: `You joined via a friend's invite! (Applied automatically)`,
         inviteEventDesc: `For each friend who joins through your invite, your own-song limit grows by +5 songs! (up to 10 friends a month = +50 songs · planned to link with a free Expansion Pack mission after launch)`,
-        inviteEventNote: `This is a planned event notice for now — invite rewards are handled manually before official launch. (No payment)`,
-        inviteTipAbout: `Not sure where to start with finding scores or a practice routine? Ask Pickle — it will guide you kindly.`,
-        inviteTipTune: `Piano care and tuning-interval checks are easier with Pickle.`,
-        inviteTipPack: `Curious about more features? Try Pickle — it will gladly guide you through everything.`,
+        inviteEventNote: `Invites are recorded automatically when a friend opens your link. (Rewards are applied manually before official launch · no payment)`,
+        inviteTip: `Use Pickle for more detailed explanations.`,
         inviteBtn: `🎁 Try Pickle for Free`,
-        inviteNote: `Complete sign-up through the invite link and you both get a free benefit. Already using Pickle? Just close this and enjoy!`
       },
       ja: {
         title: `ヘバアシスタント`,
@@ -3180,17 +3353,116 @@
         copyPreview: `メール内容を表示（長押しでコピー）`,
         doneClose: `閉じる`,
         appliedToast: `需要調査の申し込みを記録しました（決済なし）`,
-        inviteEventTitle: `🎁 友だち招待イベント（月最大 10名）`,
+        inviteEventTitle: `友だちを AZC 楽譜集に招待する`,
+        inviteLabel: `AZC 楽譜集 招待リンク`,
+        inviteShare: `共有`,
+        inviteCopyAria: `招待リンクをコピー`,
+        inviteCopied: `招待リンクをコピーしました`,
+        inviteCopyFail: `コピーに失敗しました。リンクを長押ししてコピーしてください。`,
+        inviteStatusFmt: `今月の招待: {n} / {cap}名 · マイ曲 +{x}曲 無料`,
+        inviteShareTitle: `AZC 楽譜集 — 友だち招待`,
+        inviteShareText: `このリンクを開くと招待が自動で適用されます（コード入力なし）。`,
+        refWelcomeToast: `友だちの招待でアクセスしました！(自動適用済み)`,
         inviteEventDesc: `友だち 1 名を招待して登録すると、マイ曲の上限が +5曲 追加されます！（月最大 10名 = +50曲 · 正式オープン後、拡張パック無料ミッションと連携予定）`,
-        inviteEventNote: `現在は予定のご案内で、正式オープン前の招待報酬は手動で対応します。（決済なし）`,
-        inviteTipAbout: `楽譜探しや練習ルーティンに迷ったら、Pickle に聞いてみてください。やさしく案内してくれます。`,
-        inviteTipTune: `むずかしいピアノの管理・調律周期のチェックも Pickle と一緒なら簡単です。`,
-        inviteTipPack: `ほかの機能も気になる方は Pickle を使ってみてください！やさしく案内してくれます。`,
+        inviteEventNote: `友だちがリンクを開くだけで自動で記録されます。（正式オープン前の報酬反映は手動対応・決済なし）`,
+        inviteTip: `より詳しい説明はPickleをご利用ください。`,
         inviteBtn: `🎁 Pickleを無料で始める`,
-        inviteNote: `招待リンクから登録を完了すると、お二人とも無料特典を受け取れます。すでにPickleをお使いの方は閉じてそのままご利用ください。`
       }
     };
 
+    // ---- v2.1 Sheet referral: 코드 입력 없는 자동 초대 링크 ----
+    const SHEET_REF_API = "https://script.google.com/macros/s/AKfycbyCmxXGVtlFRzcWdGWhv8YFZqtefNt_nz9AVogaXmLgvfVC2LLVMmpuIUrBg5PBsaJJXg/exec";
+    const PS_MY_REF_KEY = "ps_my_ref_id";
+    const PS_VISITOR_KEY = "ps_visitor_id";
+    const PS_REFERRED_BY_KEY = "ps_referred_by";
+    const PS_REF_RE = /^S-[A-Z0-9]{6,12}$/;
+    const PS_VID_RE = /^V-[A-Z0-9]{6,20}$/;
+    let psMyRefId = "";
+    let psVisitorId = "";
+    let psRefStatus = { ok: false, countMonth: 0, bonusSongs: 0, cap: 10 };
+
+    function psRandomCode(prefix, len) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      try {
+        const arr = new Uint32Array(len);
+        const c = (typeof crypto !== "undefined" && crypto && crypto.getRandomValues) ? crypto : null;
+        if (c) c.getRandomValues(arr);
+        else for (let i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 4294967296);
+        for (let i = 0; i < len; i++) out += chars.charAt(arr[i] % chars.length);
+      } catch (e) {
+        for (let i = 0; i < len; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return prefix + out;
+    }
+    function psEnsureRefIdentity() {
+      try {
+        let mine = String(localStorage.getItem(PS_MY_REF_KEY) || "").trim().toUpperCase();
+        if (!PS_REF_RE.test(mine)) { mine = psRandomCode("S-", 6); localStorage.setItem(PS_MY_REF_KEY, mine); }
+        psMyRefId = mine;
+      } catch (e) { psMyRefId = psMyRefId || psRandomCode("S-", 6); }
+      try {
+        let vid = String(localStorage.getItem(PS_VISITOR_KEY) || "").trim().toUpperCase();
+        if (!PS_VID_RE.test(vid)) { vid = psRandomCode("V-", 10); localStorage.setItem(PS_VISITOR_KEY, vid); }
+        psVisitorId = vid;
+      } catch (e) { psVisitorId = psVisitorId || psRandomCode("V-", 10); }
+    }
+    function psInviteUrl() {
+      return "https://www.azc.kr/sheet/?ref=" + (psMyRefId || "S-XXXXXX");
+    }
+    function psInviteStatusText(d) {
+      const n = (psRefStatus && psRefStatus.countMonth) ? psRefStatus.countMonth : 0;
+      const cap = (psRefStatus && psRefStatus.cap) ? psRefStatus.cap : 10;
+      const x = (psRefStatus && psRefStatus.bonusSongs) ? psRefStatus.bonusSongs : 0;
+      return String(d.inviteStatusFmt || "이번 달 초대: {n} / {cap}명 · 무료 내 곡 +{x}곡")
+        .split("{n}").join(String(n)).split("{cap}").join(String(cap)).split("{x}").join(String(x));
+    }
+    function psUpdateInviteDom() {
+      const d = pkT();
+      const sEl = document.getElementById("pkInviteStatus");
+      if (sEl) sEl.textContent = psInviteStatusText(d);
+      const uEl = document.getElementById("pkInviteUrl");
+      if (uEl) uEl.textContent = psInviteUrl();
+    }
+    function psFetchRefStatus() {
+      if (!psMyRefId) return Promise.resolve(null);
+      const url = SHEET_REF_API + "?action=sheet_ref_status&ref=" + encodeURIComponent(psMyRefId) + "&_=" + Date.now();
+      return fetch(url, { method: "GET", redirect: "follow" }).then(r => r.json()).then(res => {
+        if (res && res.ok) {
+          psRefStatus = { ok: true, countMonth: Number(res.countMonth) || 0, bonusSongs: Number(res.bonusSongs) || 0, cap: Number(res.cap) || 10 };
+          psUpdateInviteDom();
+        }
+        return res;
+      }).catch(() => null);
+    }
+    function psRefFromUrl() {
+      try {
+        const m = /[?&]ref=([^&#]*)/.exec(location.search || "");
+        if (!m) return "";
+        const v = decodeURIComponent(m[1].replace(/\+/g, " ")).trim().toUpperCase();
+        return PS_REF_RE.test(v) ? v : "";
+      } catch (e) { return ""; }
+    }
+    function psRunRefHit(ref) {
+      if (!ref || ref === psMyRefId || !psVisitorId) return;
+      try {
+        if (!localStorage.getItem(PS_REFERRED_BY_KEY)) localStorage.setItem(PS_REFERRED_BY_KEY, ref);
+      } catch (e) {}
+      const url = SHEET_REF_API + "?action=sheet_ref_hit&ref=" + encodeURIComponent(ref)
+        + "&vid=" + encodeURIComponent(psVisitorId) + "&own=" + encodeURIComponent(psMyRefId) + "&_=" + Date.now();
+      fetch(url, { method: "GET", redirect: "follow" }).then(r => r.json()).then(res => {
+        if (res && res.ok && res.credited) {
+          const d = pkT();
+          showToast(d.refWelcomeToast || "친구 초대로 접속했어요! (자동 적용 완료)");
+        }
+      }).catch(() => {});
+    }
+    function psInitSheetRef() {
+      psEnsureRefIdentity();
+      const ref = psRefFromUrl();
+      if (ref) psRunRefHit(ref);
+      psFetchRefStatus();
+    }
     let pickleHelperTab = "about";
     let pkView = "list";
     let pkEmail = "";
@@ -3281,9 +3553,27 @@
         + '<span class="pk-card-desc">' + pkEsc(d.packCardDesc) + '</span>'
         + '<span class="pk-card-cta">' + pkEsc(d.packCardCta) + '</span>'
         + '</button>'
-        + '<div class="pk-event"><div class="pk-event-title">' + pkEsc(d.inviteEventTitle) + '</div>'
-        + '<div class="pk-event-desc">' + pkEsc(d.inviteEventDesc) + '</div>'
-        + '<div class="pk-event-note">' + pkEsc(d.inviteEventNote) + '</div></div>'
+        + '<div class="pk-inv" id="pkInviteCard">'
+        + '<div class="pk-inv-title">' + pkEsc(d.inviteEventTitle) + '</div>'
+        + '<div class="pk-inv-sub">' + pkEsc(d.inviteEventDesc) + '</div>'
+        + '<div class="pk-inv-box">'
+        + '<div class="pk-inv-info">'
+        + '<div class="pk-inv-label">' + pkEsc(d.inviteLabel) + '</div>'
+        + '<div class="pk-inv-url" id="pkInviteUrl">' + pkEsc(psInviteUrl()) + '</div>'
+        + '<div class="pk-inv-count" id="pkInviteStatus">' + pkEsc(psInviteStatusText(d)) + '</div>'
+        + '</div>'
+        + '<button class="pk-inv-copy" type="button" data-pk="invitecopy" aria-label="' + pkEsc(d.inviteCopyAria) + '" title="' + pkEsc(d.inviteCopyAria) + '">'
+        + '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"></path></svg>'
+        + '</button>'
+        + '</div>'
+        + '<div class="pk-inv-actions">'
+        + '<button class="pk-inv-share" type="button" data-pk="inviteshare">'
+        + '<span class="pk-inv-share-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"></path><path d="m8 8 4-4 4 4"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg></span>'
+        + '<span class="pk-inv-share-lbl">' + pkEsc(d.inviteShare) + '</span>'
+        + '</button>'
+        + '</div>'
+        + '<div class="pk-inv-note">' + pkEsc(d.inviteEventNote) + '</div>'
+        + '</div>'
         + '<div class="pk-notice">' + pkEsc(d.packNotice) + '</div>';
     }
     function renderPickleHelperBody(d) {
@@ -3324,11 +3614,9 @@
       const callBtn = el("pickleHelperCall");
       if (callBtn) { callBtn.style.display = (pickleHelperTab === "tune") ? "" : "none"; if (d.tuneCall) callBtn.textContent = d.tuneCall; }
       const invTip = el("pickleHelperInviteTip");
-      if (invTip) invTip.textContent = pickleHelperTab === "tune" ? d.inviteTipTune : (pickleHelperTab === "pack" ? d.inviteTipPack : d.inviteTipAbout);
+      if (invTip) invTip.textContent = d.inviteTip || "";
       const invB = el("pickleHelperInviteBtn");
       if (invB) invB.textContent = d.inviteBtn;
-      const invN = el("pickleHelperInviteNote");
-      if (invN) invN.textContent = d.inviteNote;
       const mailBtn = document.getElementById("pkMailBtn");
       if (mailBtn && mailBtn.tagName === "A") {
         const mp = pkMailParts();
@@ -3339,9 +3627,36 @@
       const fab = document.getElementById("btnPickleHelper");
       const backdrop = document.getElementById("pickleHelperBackdrop");
       if (!fab || !backdrop) return;
-      const open = () => { pkView = "list"; renderPickleHelper(); backdrop.classList.add("open"); };
-      const close = () => backdrop.classList.remove("open");
+      const fitHelperViewport = () => {
+        if (!backdrop.classList.contains("open")) return;
+        const vv = window.visualViewport;
+        const zoomed = !!(vv && vv.scale && vv.scale > 1.01);
+        if (!zoomed) {
+          backdrop.classList.remove("vv-fit");
+          backdrop.style.left = ""; backdrop.style.top = ""; backdrop.style.right = ""; backdrop.style.bottom = "";
+          backdrop.style.width = ""; backdrop.style.height = "";
+          return;
+        }
+        backdrop.classList.add("vv-fit");
+        backdrop.style.left = vv.offsetLeft + "px";
+        backdrop.style.top = vv.offsetTop + "px";
+        backdrop.style.right = "auto";
+        backdrop.style.bottom = "auto";
+        backdrop.style.width = vv.width + "px";
+        backdrop.style.height = vv.height + "px";
+      };
+      const clearHelperViewport = () => {
+        backdrop.classList.remove("vv-fit");
+        backdrop.style.left = ""; backdrop.style.top = ""; backdrop.style.right = ""; backdrop.style.bottom = "";
+        backdrop.style.width = ""; backdrop.style.height = "";
+      };
+      const open = () => { pkView = "list"; renderPickleHelper(); backdrop.classList.add("open"); fitHelperViewport(); };
+      const close = () => { backdrop.classList.remove("open"); clearHelperViewport(); };
       const topBody = () => { const b = document.getElementById("pickleHelperBody"); if (b) b.scrollTop = 0; };
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", fitHelperViewport);
+        window.visualViewport.addEventListener("scroll", fitHelperViewport);
+      }
       fab.addEventListener("click", open);
       const closeBtn = document.getElementById("btnPickleHelperClose");
       if (closeBtn) closeBtn.addEventListener("click", close);
@@ -3392,6 +3707,17 @@
           pkCopyText(pkMailParts().text).then((ok) => showToast(ok ? d.copyToast : d.copyFailToast));
         }
         else if (act === "doneclose") { close(); }
+        else if (act === "invitecopy") {
+          pkCopyText(psInviteUrl()).then((ok) => showToast(ok ? d.inviteCopied : d.inviteCopyFail));
+        }
+        else if (act === "inviteshare") {
+          const url = psInviteUrl();
+          if (navigator.share) {
+            try { navigator.share({ title: d.inviteShareTitle, text: d.inviteShareText, url: url }).catch(() => {}); return; }
+            catch (e) {}
+          }
+          pkCopyText(url).then((ok) => showToast(ok ? d.inviteCopied : d.inviteCopyFail));
+        }
       });
       if (body) body.addEventListener("input", (e) => {
         if (e.target && e.target.id === "pkEmailInput") pkEmail = e.target.value;
@@ -3406,6 +3732,7 @@
       syncFab();
       renderPickleHelper();
     })();
+    psInitSheetRef();
     applyLang(currentLang);
     initPdSource();
   </script>

@@ -67,6 +67,27 @@
       color: #1e3a5f;
     }
     .referral-box strong { color: #0f294a; }
+    .ref-applied {
+      margin: 0 auto 10px;
+      padding: 12px 14px;
+      max-width: 660px;
+      border-radius: 12px;
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .ref-applied-sub {
+      margin: 0 auto 16px;
+      max-width: 660px;
+      color: #047857;
+      font-size: 13px;
+      line-height: 1.5;
+    }
     iframe {
       width: 100%;
       height: 1320px;
@@ -79,6 +100,15 @@
       color: #6b7d93;
     }
     .fallback a { color: #1670e8; }
+    .legal-links {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: #7a8ca3;
+      line-height: 1.6;
+    }
+    .legal-links a { color: #52677f; text-decoration: none; font-weight: 600; }
+    .legal-links a:hover { text-decoration: underline; }
+    .legal-links .sep { margin: 0 6px; opacity: .6; }
     @media (max-width: 600px) {
       body { padding: 12px 10px 30px; }
       .container { padding: 20px 14px 16px; }
@@ -104,10 +134,15 @@
     <div class="referral-box">
       🎁 <strong>친구 추천 이벤트</strong> · 신청하면 <strong>나만의 추천 코드</strong>를 자동으로 발급해 드립니다.<br>
       친구가 내 코드로 가입하면 두 분 모두 <strong><span translate="no" class="notranslate">Pro</span> 1개월 무료!</strong> (추천인 1인당 연 10회)<br>
-      <strong>친구 1명 가입 시 추천인에게 <span translate="no" class="notranslate">Refresh</span> 추가 +1회 자동 지급!</strong> (월 최대 5회)
+      <strong>친구 1명 가입 시 추천인에게 <span translate="no" class="notranslate">Refresh</span> 추가 +1회 자동 지급!</strong> (월 최대 5회)<br>
+      친구가 보낸 <strong>초대 링크로 접속하면 추천 코드가 자동으로 입력</strong>되어 코드를 직접 적지 않아도 돼요.
     </div>
 
+    <div class="ref-applied" id="refApplied" role="status" aria-live="polite" hidden></div>
+    <p class="ref-applied-sub" id="refAppliedSub" hidden>추천 코드가 아래 신청서에 자동으로 입력되어 있어요. 이름과 이메일만 입력하고 제출하면 돼요.</p>
+
     <iframe
+      id="betaForm"
       src="https://docs.google.com/forms/d/e/1FAIpQLSceE2DaAsgQWK8GKbTp90SGXS9fHDBzKn-9YUt9Wxz8yRLHAA/viewform?embedded=true"
       title="AZC X 무료 회원 가입 (Beta 신청) 신청서"
       loading="lazy">
@@ -116,8 +151,51 @@
 
     <p class="fallback">
       신청서가 보이지 않으면
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSceE2DaAsgQWK8GKbTp90SGXS9fHDBzKn-9YUt9Wxz8yRLHAA/viewform" target="_blank" rel="noopener noreferrer">새 창에서 신청서 열기 ↗</a>
+      <a id="fallbackLink" href="https://docs.google.com/forms/d/e/1FAIpQLSceE2DaAsgQWK8GKbTp90SGXS9fHDBzKn-9YUt9Wxz8yRLHAA/viewform" target="_blank" rel="noopener noreferrer">새 창에서 신청서 열기 ↗</a>
     </p>
+
+    <div class="legal-links">
+      <a href="https://www.azc.kr/privacy/">개인정보 보호</a><span class="sep">·</span><a href="https://www.azc.kr/privacy-policy.html">개인정보 처리방침</a><span class="sep">·</span><a href="https://www.azc.kr/terms.html">이용약관</a>
+    </div>
   </div>
+
+  <script>
+    /* v2.1: 초대 링크(?ref=AZC-XXXX)를 추천 코드 입력칸에 자동으로 채운다 (코드 입력 없음) */
+    (function () {
+      var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSceE2DaAsgQWK8GKbTp90SGXS9fHDBzKn-9YUt9Wxz8yRLHAA/viewform";
+      var ENTRY = "entry.303499674";
+      var KEY = "azcx_ref_code";
+      var RE = /^AZC-[A-Z0-9]{4,8}$/;
+      function normalize(v) {
+        var s = String(v == null ? "" : v).trim().toUpperCase();
+        return RE.test(s) ? s : "";
+      }
+      function fromUrl() {
+        try {
+          var m = /[?&]ref=([^&#]*)/.exec(window.location.search || "");
+          if (!m) return "";
+          return normalize(decodeURIComponent(m[1].replace(/\+/g, " ")));
+        } catch (e) { return ""; }
+      }
+      function stored() {
+        try { return normalize(localStorage.getItem(KEY)); } catch (e) { return ""; }
+      }
+      var urlCode = fromUrl();
+      if (urlCode) { try { localStorage.setItem(KEY, urlCode); } catch (e) {} }
+      var code = urlCode || stored();
+      if (!code) return;
+      var frame = document.getElementById("betaForm");
+      if (frame) frame.src = FORM + "?embedded=true&usp=pp_url&" + ENTRY + "=" + encodeURIComponent(code);
+      var fallback = document.getElementById("fallbackLink");
+      if (fallback) fallback.href = FORM + "?usp=pp_url&" + ENTRY + "=" + encodeURIComponent(code);
+      var badge = document.getElementById("refApplied");
+      if (badge) {
+        badge.textContent = "✅ 추천 링크 자동 적용됨: " + code + " — 가입 완료 시 추천인에게 Refresh +1회";
+        badge.hidden = false;
+      }
+      var sub = document.getElementById("refAppliedSub");
+      if (sub) sub.hidden = false;
+    })();
+  </script>
 </body>
 </html>

@@ -2221,20 +2221,32 @@
       .rp-summary .rp-k { color: #9CA3AF; }
       .rp-summary strong { color: #F9FAFB; }
     }
-    /* v1.9 Friend referral bonus card (Refresh +1) */
-    .rp-ref-card { padding: 12px 14px; border-radius: 12px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; display: grid; gap: 7px; font-size: 13px; }
-    .rp-ref-title { font-weight: 800; font-size: 13px; color: #1E3A8A; }
-    .rp-ref-code-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .rp-ref-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 800; letter-spacing: 0.5px; color: #111827; background: #FFFFFF; border: 1px dashed #93C5FD; border-radius: 8px; padding: 4px 10px; min-width: 0; overflow-wrap: anywhere; }
-    .rp-ref-copy { min-height: 38px; justify-content: center; font-weight: 700; font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
-    .rp-ref-bonus { font-weight: 800; color: #1D4ED8; }
-    .rp-ref-notice { font-size: 12px; line-height: 1.45; color: #1E40AF; }
+    /* v2.1 Pickle-style invite card (zero-typing referral link) */
+    .rp-inv { padding: 14px 14px 12px; border-radius: 18px; background: #F5F6F8; border: 1px solid #E5E7EB; color: #111827; display: grid; gap: 10px; font-size: 13px; text-align: center; }
+    .rp-inv-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: #111827; }
+    .rp-inv-sub { font-size: 12px; line-height: 1.45; color: #374151; }
+    .rp-inv-box { display: flex; align-items: center; gap: 8px; padding: 11px 8px 11px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #D1D5DB; text-align: left; min-width: 0; }
+    .rp-inv-info { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .rp-inv-label { font-size: 13px; font-weight: 800; color: #111827; }
+    .rp-inv-url { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 600; color: #4B5563; line-height: 1.35; word-break: break-all; }
+    .rp-inv-count { font-size: 12px; font-weight: 700; color: #2563EB; }
+    .rp-inv-copy { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; border: 0; background: transparent; color: #111827; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+    .rp-inv-copy:active { transform: scale(0.94); background: #F3F4F6; }
+    .rp-inv-actions { display: flex; align-items: flex-start; justify-content: flex-start; gap: 14px; padding: 0 2px; }
+    .rp-inv-share { appearance: none; border: 0; background: transparent; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; cursor: pointer; font-family: inherit; color: #111827; min-width: 48px; }
+    .rp-inv-share-ico { width: 44px; height: 44px; border-radius: 50%; background: #111827; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; }
+    .rp-inv-share:active .rp-inv-share-ico { transform: scale(0.94); }
+    .rp-inv-share-lbl { font-size: 11.5px; font-weight: 600; color: #4B5563; }
+    .rp-inv-note { font-size: 11.5px; line-height: 1.45; color: #6B7280; }
     @media (prefers-color-scheme: dark) {
-      .rp-ref-card { background: #172554; border-color: #1E40AF; color: #DBEAFE; }
-      .rp-ref-title { color: #DBEAFE; }
-      .rp-ref-code { background: #0B1220; color: #F9FAFB; border-color: #3B82F6; }
-      .rp-ref-bonus { color: #93C5FD; }
-      .rp-ref-notice { color: #BFDBFE; }
+      .rp-inv { background: #172554; border-color: #1E40AF; color: #DBEAFE; }
+      .rp-inv-title, .rp-inv-label { color: #F9FAFB; }
+      .rp-inv-sub, .rp-inv-url, .rp-inv-share-lbl, .rp-inv-note { color: #BFDBFE; }
+      .rp-inv-box { background: #0B1220; border-color: #3B82F6; }
+      .rp-inv-count { color: #93C5FD; }
+      .rp-inv-copy { color: #F9FAFB; }
+      .rp-inv-share { color: #F9FAFB; }
+      .rp-inv-share-ico { background: #F9FAFB; color: #111827; }
     }
     /* Refresh Ticket Shop */
     .tk-sheet { max-width: 440px; max-height: 84vh; display: flex; flex-direction: column; overflow: hidden; gap: 0; padding: 0; }
@@ -2944,14 +2956,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <div style="display:flex;justify-content:space-between;gap:10px;"><span class="rp-k" id="rpKNext">다음 Refresh 가능일</span><strong id="rpNextText">지금 가능</strong></div>
           <div style="display:flex;justify-content:space-between;gap:10px;"><span class="rp-k" id="rpKWait">남은 대기시간</span><strong id="rpWaitText">0일</strong></div>
         </div>
-        <div class="rp-ref-card" id="rpRefCard">
-          <div class="rp-ref-title" id="rpRefTitle">🎁 내 추천 코드 · 친구 추천 이벤트</div>
-          <div class="rp-ref-code-row">
-            <strong class="rp-ref-code" id="rpRefCode">AZC-XXXX</strong>
-            <button class="chip rp-ref-copy" id="btnRpCopyRefCode" type="button">📋 코드 복사</button>
-          </div>
-          <div class="rp-ref-bonus" id="rpRefBonus">보유 추가 Refresh: 0회</div>
-          <div class="rp-ref-notice" id="rpRefNotice">친구가 가입 시 내 추천 코드를 입력하면 Refresh 추가 +1회가 자동 지급돼요! (월 최대 5회)</div>
+        <div class="rp-inv" id="rpRefCard">
+          <div class="rp-inv-title" id="rpRefTitle">친구를 초대하기</div><div class="rp-inv-sub" id="rpRefSub">친구가 내 초대 링크로 가입하면 친구는 Pro 1개월 무료, 나는 Refresh +1회!</div><div class="rp-inv-box"><div class="rp-inv-info"><div class="rp-inv-label" id="rpRefLabel">AZC X 초대 링크</div><div class="rp-inv-url" id="rpRefUrl">https://www.azc.kr/beta100.html?ref=AZC-XXXX</div><div class="rp-inv-count" id="rpRefBonus">보유 추가 Refresh: 0회</div></div><button class="rp-inv-copy" id="btnRpCopyRefCode" type="button" aria-label="초대 링크 복사" title="초대 링크 복사"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"></path></svg></button></div><div class="rp-inv-actions"><button class="rp-inv-share" id="btnRpShareRef" type="button"><span class="rp-inv-share-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"></path><path d="m8 8 4-4 4 4"></path><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg></span><span class="rp-inv-share-lbl" id="rpRefShareLbl">공유</span></button></div><div class="rp-inv-note" id="rpRefNotice">친구가 이 링크로 가입하면 코드 입력 없이 자동으로 Refresh +1회가 적립돼요.</div>
         </div>
         <div class="card-cap" id="rpMessage" style="line-height:1.5;font-size:13px;"></div>
         <div class="card-cap" id="rpPolicyNote" style="padding:8px 10px;border-radius:8px;background:#FFFBEB;color:#92400E;font-size:12px;line-height:1.45;">
@@ -3548,6 +3554,11 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <textarea class="input" id="menuCopyInfoText" rows="5" readonly style="min-height:110px;padding:10px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;user-select:text;-webkit-user-select:text;"></textarea>
           <div class="card-cap" id="menuCopyInfoHint">위 내용을 길게 눌러 복사하세요.</div>
         </div>
+        <div id="menuLegalLinks" style="margin:14px 4px 6px;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:11.5px;line-height:1.55;">
+          <a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:var(--quiet);text-decoration:underline;">개인정보 보호</a><span style="color:var(--quiet);opacity:.5;">·</span>
+          <a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:var(--quiet);text-decoration:underline;">개인정보 처리방침</a><span style="color:var(--quiet);opacity:.5;">·</span>
+          <a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:var(--quiet);text-decoration:underline;">이용약관</a>
+        </div>
       </div>
       <div class="menu-scroll-bar" id="menuScrollBar" hidden>
         <span class="menu-scroll-hint" id="menuScrollHint">아래에 더 있어요 · 피드백 · 제휴 문의</span>
@@ -3653,7 +3664,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 
     // === Public sample seed (fresh browsers): 20 public samples, holding:false, no personal amounts ===
     const SAMPLE_STATE = {
-      "dash_custom_ids": "[\"NVDA\",\"005930\",\"000660\",\"MSFT\",\"GOOGL\",\"AVGO\",\"086790\",\"016360\",\"005830\",\"175330\",\"000810\",\"329180\",\"035420\",\"071050\",\"7751.T\",\"7752.T\",\"SCHD\",\"HPQ\",\"ARCC\",\"379810\"]",
+      "dash_custom_ids": "[\"NVDA\",\"005930\",\"000660\",\"MSFT\",\"GOOGL\",\"AVGO\",\"086790\",\"016360\",\"005830\",\"175330\",\"000810\",\"329180\",\"035420\",\"071050\",\"7751.T\",\"7752.T\",\"SCHD\",\"HPQ\",\"ARCC\",\"379810\",\"459580\",\"0019K0\"]",
       "dash_stock_NVDA": "{\"order\":1,\"holding\":false,\"market\":\"us\",\"name\":\"엔비디아\",\"ticker\":\"NVDA\",\"score\":91,\"grade\":\"A+\",\"delta\":-5,\"prevDate\":\"2026-12-18\",\"price\":\"$141.22\",\"fair\":\"$205.00\",\"yieldStr\":\"0.71%\",\"yieldNum\":0.71,\"momentum\":\"보유 C→매수전환 (RSI 46.1)\",\"kind\":\"N/A (해외주)\",\"verdict\":\"강력매수 (DCA)\",\"sector\":\"AI반도체·GPU\",\"profile\":\"PY ★ / P3\"}",
       "dash_stock_005930": "{\"order\":2,\"holding\":false,\"market\":\"kr\",\"name\":\"삼성전자\",\"ticker\":\"005930\",\"score\":88,\"grade\":\"A\",\"delta\":0,\"prevDate\":\"2026-12-16\",\"price\":\"174,000원\",\"fair\":\"245,000원\",\"yieldStr\":\"4.50%\",\"yieldNum\":4.5,\"momentum\":\"S급 (R²=0.82, RSI 45)\",\"kind\":\"Strong (8점)\",\"verdict\":\"강력매수 (DCA)\",\"sector\":\"반도체·대장주\",\"profile\":\"P3 ★ / PY\"}",
       "dash_stock_000660": "{\"order\":3,\"holding\":false,\"market\":\"kr\",\"name\":\"SK하이닉스\",\"ticker\":\"000660\",\"score\":91,\"grade\":\"A+\",\"delta\":0,\"prevDate\":\"2026-12-18\",\"price\":\"1,225,000원\",\"fair\":\"1,450,000원\",\"yieldStr\":\"1.85%\",\"yieldNum\":1.85,\"momentum\":\"보유 C→매수전환 (RSI 49.8)\",\"kind\":\"Positive (7점)\",\"verdict\":\"강력매수 (DCA)\",\"sector\":\"HBM반도체·메모리\",\"profile\":\"PY ★ / P3\"}",
@@ -3674,6 +3685,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       "dash_stock_HPQ": "{\"order\":18,\"holding\":false,\"market\":\"us\",\"name\":\"HP Inc.\",\"ticker\":\"HPQ\",\"score\":77,\"grade\":\"B+\",\"delta\":0,\"prevDate\":\"2026-12-18\",\"price\":\"$29.85\",\"fair\":\"$34.00\",\"yieldStr\":\"4.15%\",\"yieldNum\":4.15,\"momentum\":\"매수 B (주간 +5.14%)\",\"kind\":\"N/A (해외주)\",\"verdict\":\"눌림목 분할매수 (DCA)\",\"sector\":\"IT하드웨어·배당가치\",\"profile\":\"PX ★ / P3\"}",
       "dash_stock_ARCC": "{\"order\":19,\"holding\":false,\"market\":\"us\",\"name\":\"Ares Capital\",\"ticker\":\"ARCC\",\"score\":76,\"grade\":\"B+\",\"delta\":0,\"prevDate\":\"2026-12-18\",\"price\":\"$17.92\",\"fair\":\"$20.00\",\"yieldStr\":\"10.71%\",\"yieldNum\":10.71,\"momentum\":\"보유 C (배당락 후 반등)\",\"kind\":\"N/A (해외주)\",\"verdict\":\"분할매수 (인컴·DRIP)\",\"sector\":\"BDC·초고배당인컴\",\"profile\":\"PX ★ / P3\"}",
       "dash_stock_379810": "{\"order\":20,\"holding\":false,\"market\":\"kr\",\"name\":\"KODEX 미국나스닥100\",\"ticker\":\"379810\",\"score\":79,\"grade\":\"B+\",\"delta\":5,\"prevDate\":\"2026-12-18\",\"price\":\"24,005원\",\"fair\":\"28,500원\",\"yieldStr\":\"1.23%\",\"yieldNum\":1.23,\"momentum\":\"보유 C→매수전환 (주간 +5.8%)\",\"kind\":\"N/A (ETF)\",\"verdict\":\"코어 적립 (DCA)\",\"sector\":\"미국기술주·지수ETF\",\"profile\":\"P3 ★ / PY\"}",
+      "dash_stock_459580": "{\"order\":21,\"holding\":false,\"market\":\"kr\",\"name\":\"KODEX CD금리액티브\",\"ticker\":\"459580\",\"score\":84,\"grade\":\"A\",\"delta\":10,\"prevDate\":\"2026-12-03\",\"price\":\"-\",\"fair\":\"-\",\"yieldStr\":\"~3.0%\",\"yieldNum\":3.0,\"momentum\":\"전월비 +10점 상승\",\"kind\":\"N/A (ETF)\",\"verdict\":\"파킹·대기자금\",\"sector\":\"단기금리·CD ETF\",\"profile\":\"PS ★\"}",
+      "dash_stock_0019K0": "{\"order\":22,\"holding\":false,\"market\":\"kr\",\"name\":\"TIME 미국나스닥100채권혼합50\",\"ticker\":\"0019K0\",\"score\":76,\"grade\":\"B+\",\"delta\":0,\"prevDate\":\"2026-12-22\",\"price\":\"-\",\"fair\":\"-\",\"yieldStr\":\"0.17%\",\"yieldNum\":0.17,\"momentum\":\"신규 편입\",\"kind\":\"N/A (ETF)\",\"verdict\":\"분할매수 (DCA)\",\"sector\":\"미국기술주·채권혼합 ETF\",\"profile\":\"PS ★ / P3\"}",
       "dash_tx_NVDA": "[{\"id\":\"tx-ex-1\",\"type\":\"BUY\",\"date\":\"2026-11-15\",\"qty\":5,\"price\":132.5}]"
 };
 
@@ -4551,6 +4564,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       { name: "맥쿼리인프라", ticker: "088980", market: "kr", score: 75, grade: "B", profile: "PX ★ / P3", momentum: "보유 C", verdict: "분할매수 (DCA)", price: "10,630원", fair: "11,500원", yieldStr: "7.50%", date: "2026-12-18", tags: "macquarie 인프라 배당" },
       { name: "현대차", ticker: "005380", market: "kr", score: 79, grade: "B+", profile: "P3 / PX ★", momentum: "매수 B (MACD Golden)", verdict: "분할매수 (DCA)", price: "-", fair: "410,000원", yieldStr: "3.70%", date: "2026-12-03", tags: "hyundai 자동차" },
       { name: "KODEX 미국나스닥100", ticker: "379810", market: "kr", score: 79, grade: "B+", profile: "P3 ★ / PY", momentum: "보유 C→매수전환", verdict: "분할매수 (DCA)", price: "24,250원", fair: "28,500원", yieldStr: "1.23%", date: "2026-12-18", tags: "etf 나스닥 미국" },
+      { name: "KODEX CD금리액티브", ticker: "459580", market: "kr", score: 84, grade: "A", profile: "PS ★", momentum: "전월비 +10점 상승", verdict: "파킹·대기자금", price: "-", fair: "-", yieldStr: "~3.0%", date: "2026-12-03", tags: "etf cd 금리 파킹 단기 안전" },
+      { name: "TIME 미국나스닥100채권혼합50", ticker: "0019K0", market: "kr", score: 76, grade: "B+", profile: "PS ★ / P3", momentum: "신규 편입", verdict: "분할매수 (DCA)", price: "-", fair: "-", yieldStr: "0.17%", date: "2026-12-22", tags: "etf 나스닥 채권혼합 미국" },
       { name: "Microsoft", ticker: "MSFT", market: "us", score: 86, grade: "A", profile: "P3 ★ / PY", momentum: "보유 C→매수전환", verdict: "강력매수", price: "$485.92", fair: "$580.00", yieldStr: "0.87%", date: "2026-12-18", tags: "마이크로소프트 마소 빅테크 ai" },
       { name: "엔비디아", ticker: "NVDA", market: "us", score: 96, grade: "S", profile: "PY / P3 ★", momentum: "S급 (R²=0.81, RSI 37.5)", verdict: "강력매수", price: "$177.72", fair: "$215.00", yieldStr: "0.43%", date: "2026-12-15", tags: "nvidia 반도체 ai gpu" },
       { name: "Alphabet A", ticker: "GOOGL", market: "us", score: 85, grade: "A", profile: "PY ★ / P3", momentum: "보유 C→매수전환", verdict: "강력매수", price: "$307.16", fair: "$375.00", yieldStr: "0.31%", date: "2026-12-18", tags: "구글 알파벳 빅테크 ai" },
@@ -5606,7 +5621,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { keys: ["sexy", "ps", "p3", "px", "py", "축구", "포지션"], q: "SEXY 프로파일 — 축구 포지션 비유", a: "축구 감독이 공격수만 11명 두지 않듯, 투자도 포지션 균형이 필요해요.\nPS 🧤 골키퍼=안전금고, P3 🛡️ 기둥=코어 지수, PX ⚽ 배당·인컴, PY 🚀 공격수=성장주예요." },
           { keys: ["배당", "2026", "2027", "배당금"], q: "배당 연도 드롭다운 · 계산 기준", a: "배당 탭에서 2026 / 2027 연도 드롭다운으로 지난 배당과 예상 배당을 바꿔 볼 수 있어요.\n금액은 공개 공시와 전년 지급일을 기준으로 자동 계산되고, 세전·세후(✓ 실수령액)와 외화 보기도 선택할 수 있어요." },
           { keys: ["동기화", "pc", "폰", "백업", "암호", "비밀번호"], q: "☁️ PC↔폰 암호화 동기화 3단계", a: "① 상단 ☁️ → 동기화 암호(4자 이상) 설정 → ② 「지금 올리기」 → ③ 다른 기기에서 같은 암호로 「지금 내려받기」.\nPBKDF2-SHA256 + AES-256-GCM으로 암호화되며, 이 암호는 로그인 코드(AZC-XXXX)와 별개인 새 암호예요." },
-          { keys: ["추천", "코드", "보너스", "초대"], q: "내 추천 코드 · 친구 추천 +1회", a: "Refresh 정책 창에서 내 추천 코드(AZC-XXXX)를 복사해 친구에게 공유하세요.\n친구가 가입할 때 이 코드를 입력하면 Refresh 추가 +1회가 자동 지급돼요. (월 최대 5회)" },
+          { keys: ["추천", "코드", "보너스", "초대"], q: "초대 링크 · 친구 추천 +1회", a: "Refresh 정책 창의 ‘친구를 초대하기’에서 내 초대 링크를 복사·공유하세요.\n친구가 그 링크로 가입하면 코드 입력 없이 자동으로 Refresh 추가 +1회가 적립돼요. (월 최대 5회)" },
           { keys: ["refresh", "갱신", "티켓", "가격", "새로고침", "요금"], q: "Refresh 등급 · 티켓 수요 조사", a: "Free는 가입 1회 + 매월 1회, Beta는 주 1회(7일마다), Pro는 매일 1회예요.\nRefresh 티켓은 결제 없이 1클릭 수요 조사만 받고 있어요. (정식 오픈 예정가 1장 1,900원 · 5장 7,500원 · 10장 12,900원)" },
           { keys: ["dca", "분할", "적립", "평단"], q: "DCA · 분할매수", a: "DCA(달러 비용 평균법)는 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 사는 방법이에요.\n평단가를 고르게 만들고 고점 몰빵 위험을 낮춰요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
           { keys: ["전월비", "δ", "델타", "점수", "변동"], q: "전월비(Δ) · 점수 변화", a: "전월비(Δ)는 약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승), 파란 −(하락).\n점수 카드의 배지를 누르면 최신 점수와 비교 기간·기준일을 볼 수 있고, ±5점 필터로 큰 변동만 모아볼 수 있어요." },
@@ -5669,7 +5684,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { keys: ["sexy", "ps", "p3", "px", "py", "football", "position", "profile"], q: "SEXY profile — the football position idea", a: "A manager never fields 11 strikers; a portfolio also needs balance.\nPS 🧤 goalkeeper = safe vault, P3 🛡️ pillar = core index, PX ⚽ midfielder = dividend income, PY 🚀 striker = growth stocks." },
           { keys: ["dividend", "2026", "2027", "dividends", "yield"], q: "Dividend year dropdown · how amounts are calculated", a: "Use the 2026 / 2027 dropdown on the Dividends tab to switch between past and estimated dividends.\nAmounts are calculated from public disclosures and last year's pay dates; pick before/after tax (✓ net) and foreign currency view too." },
           { keys: ["sync", "pc", "phone", "backup", "passphrase", "password", "aes"], q: "☁️ PC↔phone encrypted sync — 3 steps", a: "① Top ☁️ → set a sync passphrase (4+ chars) → ② tap \"Upload (PC→server)\" → ③ on the other device enter the same passphrase and tap \"Download (server→phone)\".\nEncrypted with PBKDF2-SHA256 + AES-256-GCM; this passphrase is separate from your login code (AZC-XXXX)." },
-          { keys: ["referral", "refer", "code", "bonus", "invite"], q: "My referral code · friend referral +1", a: "Copy your referral code (AZC-XXXX) from the Refresh policy window and share it with a friend.\nWhen they sign up with it, you get +1 extra Refresh automatically. (Up to 5 per month)" },
+          { keys: ["referral", "refer", "code", "bonus", "invite"], q: "Invite link · friend referral +1", a: "Copy or share your invite link from ‘Invite a friend’ in the Refresh policy window.\nWhen a friend signs up through the link, the code is applied automatically and you get +1 extra Refresh. (Up to 5 per month)" },
           { keys: ["refresh", "ticket", "price", "plan", "tier", "update"], q: "Refresh tiers · ticket survey", a: "Free = once at sign-up + once a month, Beta = weekly (every 7 days), Pro = daily.\nRefresh tickets are a 1-click demand survey only (no payment). Planned prices: 1 ticket ₩1,900 · 5 ₩7,500 · 10 ₩12,900." },
           { keys: ["dca", "split", "average", "cost"], q: "DCA · split buying", a: "DCA (Dollar Cost Averaging) means investing a fixed amount at regular intervals instead of all at once.\nIt smooths your average cost and lowers the risk of buying only at a peak. Tap the blue-underlined DCA to open its bubble." },
           { keys: ["mom", "δ", "delta", "score", "change"], q: "MoM (Δ) · score change", a: "MoM (Δ) is the score change versus the average of about 20–30 days ago. Red + is up, blue − is down.\nTap a score badge to see the latest score, comparison window and as-of date; the ±5pt filter shows only big movers." },
@@ -5732,7 +5747,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { keys: ["sexy", "ps", "p3", "px", "py", "サッカー", "ポジション"], q: "SEXY プロファイル — サッカーポジションのたとえ", a: "監督が FW だけ 11 人並べないように、投資もバランスが大切です。\nPS 🧤 GK=安全金庫、P3 🛡️ 柱=コア指数、PX ⚽ MF=配当インカム、PY 🚀 FW=成長株。" },
           { keys: ["配当", "2026", "2027", "配当金"], q: "配当年度ドロップダウン・算出基準", a: "配当タブの 2026 / 2027 年度ドロップダウンで、実績配当と予想配当を切り替えられます。\n金額は公開開示と前年支払日から自動計算。税引前・税引後（✓ 受取額）と外貨表示も選べます。" },
           { keys: ["同期", "pc", "スマホ", "バックアップ", "パスワード", "暗号"], q: "☁️ PC↔スマホ暗号化同期 3ステップ", a: "① 上部 ☁️ → 同期パスワード（4文字以上）設定 → ②「アップロード」→ ③ 別端末で同じパスワードを入れ「ダウンロード」。\nPBKDF2-SHA256 + AES-256-GCM で暗号化。ログインコード（AZC-XXXX）とは別の新しいパスワードです。" },
-          { keys: ["紹介", "コード", "ボーナス", "招待"], q: "紹介コード・友達紹介 +1回", a: "Refresh 方針画面で紹介コード（AZC-XXXX）をコピーして友達に共有しましょう。\n友達が登録時に入力すると Refresh 追加 +1回が自動付与されます。（月最大5回）" },
+          { keys: ["紹介", "コード", "ボーナス", "招待"], q: "招待リンク・友達紹介 +1回", a: "Refresh 方針画面の「友達を招待する」から招待リンクをコピー・共有しましょう。\n友達がそのリンクから登録すると、コード入力なしで自動的に Refresh 追加 +1回が加算されます。（月最大5回）" },
           { keys: ["refresh", "更新", "チケット", "価格", "料金"], q: "Refresh ランク・チケット需要調査", a: "Free は登録時1回+毎月1回、Beta は週1回（7日ごと）、Pro は毎日1回です。\nRefresh チケットは決済なしの1クリック需要調査のみ。正式オープン予定価格は 1枚 ₩1,900 · 5枚 ₩7,500 · 10枚 ₩12,900。" },
           { keys: ["dca", "分割", "積立", "平均"], q: "DCA・分割買い", a: "DCA（ドルコスト平均法）は、まとまった資金を一度に入れず一定の間隔で分けて買う方法です。\n平均単価をならし、高値での一括購入リスクを下げます。青い下線の DCA を押すと説明が開きます。" },
           { keys: ["前月比", "δ", "スコア", "変化"], q: "前月比(Δ)・スコア変化", a: "前月比(Δ)は約 20~30 日前の平均スコアとの差です。赤 + が上昇、青 − が下落。\nスコアカードのバッジを押すと最新スコア・比較期間・基準日を確認でき、±5pt フィルターで大きく動いた銘柄だけ表示できます。" },
@@ -5902,7 +5917,8 @@ function pkBindSlides() {
       }
       if (tab === "security") {
         return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.secTitle)}</div><div>${esc(d.secIntro)}</div>${secFlow}<div class="pk-note">${esc(v.secNote || "")}</div></div>`
-          + cards(isWeb ? d.secWeb : d.secMini);
+          + cards(isWeb ? d.secWeb : d.secMini)
+          + `<div class="pk-linkrow" style="margin-top:2px;justify-content:center"><a class="pk-link" href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer">🔒 개인정보 보호</a><a class="pk-link" href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a><a class="pk-link" href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a></div>`;
       }
       if (tab === "more") {
         return `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.moreTitle)}</div><div>${esc(d.moreIntro)}</div></div>`
@@ -7378,12 +7394,17 @@ function pkBindSlides() {
         consumeWait: "아직 Refresh할 수 없어요. 다음 가능일을 확인해 주세요.",
         serverNote: " · 서버 기준",
         policyNote: "회원 등급(AZC X Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 다른 등급 탭은 정책 안내용이며, 실제 Refresh는 서버 기준(회원 등급)으로 적용됩니다.",
-        refTitle: "🎁 내 추천 코드 · 친구 추천 이벤트",
+        refTitle: "친구를 초대하기",
+        refSub: "친구가 내 초대 링크로 가입하면 친구는 Pro 1개월 무료, 나는 Refresh +1회!",
+        refLabel: "AZC X 초대 링크",
         refBonus: "보유 추가 Refresh: {n}회",
-        refNotice: "친구가 가입 시 내 추천 코드를 입력하면 Refresh 추가 +1회가 자동 지급돼요! (월 최대 5회)",
-        refCopy: "📋 코드 복사",
-        refCopied: "추천 코드 {code}를 복사했어요",
-        refCopyNone: "로그인하면 내 추천 코드가 표시됩니다",
+        refNotice: "친구가 이 링크로 가입하면 코드 입력 없이 자동으로 Refresh +1회가 적립돼요.",
+        refShare: "공유",
+        refCopyAria: "초대 링크 복사",
+        refShareTitle: "AZC X 무료 회원 가입 (Beta 신청)",
+        refShareText: "친구가 이 링크로 가입하면 추천 코드가 자동으로 적용돼요.",
+                refCopied: "초대 링크를 복사했어요",
+        refCopyNone: "로그인하면 내 초대 링크가 표시됩니다",
         stBonus: "추가 티켓 사용 가능 ({n}회)",
         runBonus: "Refresh 실행 (추가 티켓 {n}회 사용)",
         msgBonus: "기본 Refresh 쿨다운 중이에요. 보유 추가 Refresh {n}회를 지금 사용할 수 있습니다.",
@@ -7409,12 +7430,17 @@ function pkBindSlides() {
         consumeWait: "Refresh is not available yet. Check the next available date.",
         serverNote: " · server-based",
         policyNote: "Refresh policy follows your member tier (AZC X Free · Beta · Pro). Other tier tabs are for policy reference only; actual Refresh is applied by the server based on your tier.",
-        refTitle: "🎁 My Referral Code · Friend Referral Event",
+        refTitle: "Invite a friend",
+        refSub: "When a friend joins with your invite link, they get 1 month of Pro free and you get +1 Refresh!",
+        refLabel: "AZC X invite link",
         refBonus: "Extra Refresh tickets: {n}",
-        refNotice: "When a friend signs up with your referral code, you automatically get +1 extra Refresh! (Up to 5/month)",
-        refCopy: "📋 Copy code",
-        refCopied: "Copied referral code {code}",
-        refCopyNone: "Sign in to see your referral code",
+        refNotice: "A friend who signs up through this link gets the code applied automatically — no code entry — and you get +1 Refresh.",
+        refShare: "Share",
+        refCopyAria: "Copy invite link",
+        refShareTitle: "AZC X free membership sign-up (Beta)",
+        refShareText: "Sign up through this link and the referral code is applied automatically.",
+                refCopied: "Invite link copied",
+        refCopyNone: "Sign in to see your invite link",
         stBonus: "Bonus ticket available ({n})",
         runBonus: "Run Refresh (use bonus ticket {n})",
         msgBonus: "Your regular Refresh is cooling down. You can use {n} extra Refresh ticket(s) now.",
@@ -7440,12 +7466,17 @@ function pkBindSlides() {
         consumeWait: "まだ Refresh できません。次回可能日をご確認ください。",
         serverNote: " · サーバー基準",
         policyNote: "会員ランク（AZC X Free · Beta · Pro）に合わせて Refresh 方針が自動固定されます。他のランクのタブは方針のご案内用で、実際の Refresh はサーバー基準（会員ランク）で適用されます。",
-        refTitle: "🎁 私の紹介コード · お友達紹介イベント",
+        refTitle: "友達を招待する",
+        refSub: "友達が私の招待リンクから登録すると、友達は Pro 1か月無料、私は Refresh +1回！",
+        refLabel: "AZC X 招待リンク",
         refBonus: "保有追加 Refresh: {n}回",
-        refNotice: "お友達が登録時に紹介コードを入力すると、Refresh 追加 +1回が自動付与されます！（月最大5回）",
-        refCopy: "📋 コードをコピー",
-        refCopied: "紹介コード {code} をコピーしました",
-        refCopyNone: "ログインすると紹介コードが表示されます",
+        refNotice: "友達がこのリンクから登録すると、コード入力なしで自動的に Refresh +1 回が加算されます。",
+        refShare: "共有",
+        refCopyAria: "招待リンクをコピー",
+        refShareTitle: "AZC X 無料会員登録（Beta 申請）",
+        refShareText: "このリンクから登録すると紹介コードが自動で適用されます。",
+                refCopied: "招待リンクをコピーしました",
+        refCopyNone: "ログインすると招待リンクが表示されます",
         stBonus: "追加チケット利用可能（{n}回）",
         runBonus: "Refresh 実行（追加チケット {n}回を使用）",
         msgBonus: "通常の Refresh はクールダウン中です。保有の追加 Refresh {n}回を今すぐ使えます。",
@@ -7515,17 +7546,23 @@ function pkBindSlides() {
       if (reqBtn) reqBtn.textContent = st.allowed ? (st.reason === "bonus" ? T.runBonus.replace("{n}", String(bonusN)) : T.runRefresh) : T.waitInfo;
       const noteEl = document.getElementById("rpPolicyNote");
       if (noteEl) noteEl.textContent = T.policyNote;
-      // v1.9: 내 추천 코드 · 친구 추천 이벤트 카드 (추천인 Refresh 추가 +1회 자동 지급)
+      // v2.1: Pickle식 코드 없는 초대 링크 카드 (복사·공유)
       const refTitleEl = document.getElementById("rpRefTitle");
       if (refTitleEl) refTitleEl.textContent = T.refTitle;
-      const refCodeEl = document.getElementById("rpRefCode");
-      if (refCodeEl) refCodeEl.textContent = refCodeNow || "AZC-XXXX";
+      const refSubEl = document.getElementById("rpRefSub");
+      if (refSubEl) refSubEl.textContent = T.refSub;
+      const refLabelEl = document.getElementById("rpRefLabel");
+      if (refLabelEl) refLabelEl.textContent = T.refLabel;
+      const refUrlEl = document.getElementById("rpRefUrl");
+      if (refUrlEl) refUrlEl.textContent = refCodeNow ? ("https://www.azc.kr/beta100.html?ref=" + refCodeNow) : "https://www.azc.kr/beta100.html?ref=AZC-XXXX";
       const refBonusEl = document.getElementById("rpRefBonus");
       if (refBonusEl) refBonusEl.textContent = T.refBonus.replace("{n}", String(bonusN));
       const refNoticeEl = document.getElementById("rpRefNotice");
       if (refNoticeEl) refNoticeEl.textContent = T.refNotice;
       const refCopyBtn = document.getElementById("btnRpCopyRefCode");
-      if (refCopyBtn) refCopyBtn.textContent = T.refCopy;
+      if (refCopyBtn) refCopyBtn.setAttribute("aria-label", T.refCopyAria);
+      const refShareLbl = document.getElementById("rpRefShareLbl");
+      if (refShareLbl) refShareLbl.textContent = T.refShare;
     }
     document.getElementById("btnHeroRefresh").addEventListener("click", () => {
       fetchLiveCatalog({ manual: true });
@@ -7572,12 +7609,32 @@ function pkBindSlides() {
       } catch (e) {}
       return Promise.resolve(rpCopyTextFallback(text));
     }
+    function rpInviteUrlCandidate() {
+      const code = rpRefCodeCandidate();
+      return code ? ("https://www.azc.kr/beta100.html?ref=" + encodeURIComponent(code)) : "";
+    }
     document.getElementById("btnRpCopyRefCode").addEventListener("click", () => {
       const T = RP_I18N[rpLang()] || RP_I18N.ko;
-      const code = rpRefCodeCandidate();
-      if (!code) { if (typeof showToast === "function") showToast(T.refCopyNone); return; }
-      rpCopyText(code).then(ok => { if (typeof showToast === "function") showToast(ok ? T.refCopied.replace("{code}", code) : code); });
+      const url = rpInviteUrlCandidate();
+      if (!url) { if (typeof showToast === "function") showToast(T.refCopyNone); return; }
+      rpCopyText(url).then(ok => { if (typeof showToast === "function") showToast(ok ? T.refCopied : url); });
     });
+    (function bindRefShare() {
+      const btn = document.getElementById("btnRpShareRef");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        const T = RP_I18N[rpLang()] || RP_I18N.ko;
+        const url = rpInviteUrlCandidate();
+        if (!url) { if (typeof showToast === "function") showToast(T.refCopyNone); return; }
+        if (navigator.share) {
+          try {
+            navigator.share({ title: T.refShareTitle, text: T.refShareText, url: url }).catch(() => {});
+            return;
+          } catch (e) {}
+        }
+        rpCopyText(url).then(ok => { if (typeof showToast === "function") showToast(ok ? T.refCopied : url); });
+      });
+    })();
     function selectRpTier(tier) {
       const memberTier = getMemberTier();
       if (!memberTier) {
@@ -9734,6 +9791,9 @@ function pkBindSlides() {
     <p class="azcx-auth-foot">
       기존 기기에 저장하신 종목·메모는 로그인하면 그대로 유지됩니다.<br>
       <a href="https://www.azc.kr/">← AZC.KR 홈으로</a>
+      <span class="azcx-auth-legal" style="display:block;margin-top:6px;font-size:11px;opacity:.9;">
+        <a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer">개인정보 보호</a> · <a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a> · <a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a>
+      </span>
     </p>
   </div>
 </div>
@@ -9741,6 +9801,45 @@ function pkBindSlides() {
 <button id="azcxInstallPill" type="button" title="홈 화면에 앱 설치">📲 앱 설치</button>
 
 
+<script id="azcx-ref-capture-js">
+/* v2.1: ?ref=AZC-XXXX 초대 링크 자동 저장 (코드 입력 없음) + beta100 가입 링크에 자동 연결 */
+(function () {
+  var KEY = "azcx_ref_code";
+  var RE = /^AZC-[A-Z0-9]{4,8}$/;
+  function normalize(v) {
+    var s = String(v == null ? "" : v).trim().toUpperCase();
+    return RE.test(s) ? s : "";
+  }
+  function capture() {
+    try {
+      var m = /[?&]ref=([^&#]*)/.exec(window.location.search || "");
+      if (!m) return;
+      var code = normalize(decodeURIComponent(m[1].replace(/\+/g, " ")));
+      if (!code) return;
+      localStorage.setItem(KEY, code);
+    } catch (e) {}
+  }
+  function stored() {
+    try { return normalize(localStorage.getItem(KEY)); } catch (e) { return ""; }
+  }
+  function applyToLinks() {
+    var code = stored();
+    if (!code) return;
+    var links = document.querySelectorAll('a[href*="beta100.html"]');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href") || "";
+      if (/[?&]ref=/.test(href)) continue;
+      links[i].setAttribute("href", href + (href.indexOf("?") >= 0 ? "&" : "?") + "ref=" + encodeURIComponent(code));
+    }
+  }
+  capture();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyToLinks);
+  } else {
+    applyToLinks();
+  }
+})();
+</script>
 <script id="azcx-auth-gate-js">
 (function() {
   var AUTH_URL = "https://script.google.com/macros/s/AKfycbyCmxXGVtlFRzcWdGWhv8YFZqtefNt_nz9AVogaXmLGvfVC2LLVMmpuIUrBg5PBsaJJXg/exec";

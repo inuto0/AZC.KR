@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개인정보 보호 | AZC X</title>
+  <meta name="description" content="AZC X는 이용자의 개인정보와 투자 데이터를 무엇보다 먼저 지킵니다. 기기 소유·최소 수집·종단간 암호화·마이크 무저장.">
+  <meta name="theme-color" content="#0b2149">
+  <link rel="canonical" href="https://www.azc.kr/privacy/">
+  <style>
+:root{
+  --bg:#ffffff; --bg-soft:#f6f7f9; --card:#f4f5f7; --text:#14161a; --muted:#59616e; --line:#e3e6eb;
+  --accent:#1d63d8; --accent-soft:rgba(29,99,216,.10); --navy:#0b2149; --code-bg:#eef1f6;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d0f13; --bg-soft:#12151a; --card:#181c22; --text:#f2f4f7; --muted:#a7b0bd; --line:#282d36;
+    --accent:#7eb0ff; --accent-soft:rgba(126,176,255,.14); --navy:#dbe6ff; --code-bg:#1d222b; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.7;font-size:16px;letter-spacing:-0.005em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none !important}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code-bg);border-radius:6px;padding:1px 5px}
+.site-head{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.head-in{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-0.02em;color:var(--text);font-size:17px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--navy);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.02em}
+@media (prefers-color-scheme: dark){ .brand-badge{color:#0b2149} }
+.head-nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.head-nav a{padding:8px 10px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.head-nav a:hover{color:var(--text);text-decoration:none}
+.head-nav a[aria-current="page"]{color:var(--text);background:var(--card)}
+.lang{position:relative;flex-shrink:0}
+.lang-btn{appearance:none;border:0;background:transparent;color:var(--text);font:inherit;font-weight:800;font-size:14px;
+  letter-spacing:.03em;padding:8px 10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:44px}
+.lang-btn:hover{background:var(--card)}
+.lang-btn .chev{font-size:10px;opacity:.75;transition:transform .15s}
+.lang.open .lang-btn .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:178px;background:var(--bg);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 16px 40px rgba(11,33,73,.18);padding:6px;display:none;z-index:60}
+.lang.open .lang-menu{display:block}
+.lang-item{width:100%;appearance:none;border:0;background:transparent;color:var(--text);font:inherit;display:flex;align-items:center;gap:12px;
+  padding:11px 12px;border-radius:12px;cursor:pointer;text-align:left;min-height:46px}
+.lang-item:hover{background:var(--card)}
+.lang-item b{width:26px;font-size:13px;font-weight:800;letter-spacing:.02em}
+.lang-item span{font-size:14px;color:var(--muted)}
+.lang-item[aria-current="true"] b{color:var(--text)}
+.lang-item[aria-current="true"] span{color:var(--text);font-weight:800}
+main{max-width:860px;margin:0 auto;padding:44px 20px 72px}
+.hero{padding:6px 0 26px}
+h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;margin:0 0 12px}
+.sub{color:var(--muted);font-size:14.5px;margin:0;line-height:1.65}
+.sec-title{font-size:20px;letter-spacing:-0.02em;margin:34px 0 12px}
+.grid-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.see{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border-radius:18px;padding:18px 18px 16px;min-width:0}
+.card .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:800;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-0.01em}
+.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.62;overflow-wrap:anywhere}
+.card p strong{color:var(--text)}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--card);border-radius:16px}
+.faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:800;font-size:15px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 6px;flex-shrink:0;margin-top:2px}
+.faq .a{padding:0 18px 16px 46px;color:var(--muted);font-size:14px;line-height:1.65}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:12px 18px;border-radius:14px;
+  font-weight:800;font-size:14.5px;border:1px solid var(--line);color:var(--text);background:var(--bg)}
+.btn:hover{text-decoration:none;border-color:var(--muted)}
+.btn.primary{background:var(--navy);color:var(--bg);border-color:transparent}
+@media (prefers-color-scheme: dark){ .btn.primary{color:#0b2149} }
+.doc{max-width:820px}
+.doc h1{font-size:clamp(24px,5vw,34px)}
+.doc h2{font-size:19px;letter-spacing:-0.02em;margin:34px 0 10px}
+.doc h3{font-size:16px;margin:22px 0 8px}
+.doc p, .doc li{font-size:14.6px;color:var(--text);line-height:1.72}
+.doc .muted{color:var(--muted);font-size:14px;margin:0 0 18px}
+.doc ul{padding-left:20px;margin:8px 0}
+.doc li{margin:5px 0}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.8px}
+.doc th,.doc td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.55}
+.doc th{background:var(--card)}
+.site-foot{border-top:1px solid var(--line);background:var(--bg-soft)}
+.foot-in{max-width:860px;margin:0 auto;padding:26px 20px 40px;display:grid;gap:12px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:700}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--text)}
+.foot-note{font-size:12.5px;color:var(--muted);margin:0}
+@media (max-width:640px){
+  .head-in{padding:8px 12px;gap:4px;align-items:flex-start}
+  .brand{font-size:15px;padding-top:6px}
+  .head-nav a{padding:6px 7px;font-size:12px}
+  .lang-btn{padding:6px 8px;font-size:13px;min-height:40px}
+  main{padding:28px 16px 56px}
+  .grid-4,.see{grid-template-columns:1fr}
+  .card{padding:16px}
+  .faq .a{padding-left:18px}
+  .doc table{display:block;overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="https://www.azc.kr/" aria-label="AZC.KR"><span class="brand-badge">AZC</span><span>AZC X</span></a>
+    <nav class="head-nav" aria-label="Legal">
+      <a href="/privacy/" data-i18n="navPrivacy" aria-current="page">개인정보 보호</a>
+      <a href="/privacy-policy.html" data-i18n="navPolicy">개인정보 처리방침</a>
+      <a href="/terms.html" data-i18n="navTerms">이용약관</a>
+      <span class="lang" id="langWrap">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택">
+          <span id="langCode">KR</span><span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+          <button type="button" class="lang-item" role="menuitem" data-lang="en"><b>EN</b><span>English</span></button>
+          <button type="button" class="lang-item" role="menuitem" data-lang="ko"><b>KR</b><span>한국어</span></button>
+          <button type="button" class="lang-item" role="menuitem" data-lang="ja"><b>JP</b><span>日本語</span></button>
+        </div>
+      </span>
+    </nav>
+  </div>
+</header>
+<main data-doc-lang="ko">
+<section class="hero">
+  <h1>AZC X는 이용자의 개인정보와 투자 데이터를 무엇보다 먼저 지킵니다.</h1>
+  <p class="sub">내 데이터는 내 기기에. 운영자도 볼 수 없는 동기화.<br>이 원칙 위에서 azc.kr · AZC X pro · AZC 악보집이 동작합니다. · 최종 업데이트 2026년 12월 24일</p>
+</section>
+
+<section aria-label="4가지 원칙">
+  <div class="grid-4">
+    <article class="card"><span class="num">1</span><h3>내 기기 소유</h3><p>보유 종목·평단가·수량·배당·거래내역, 내 곡과 연습 기록은 서버가 아니라 내 기기(<code>localStorage</code>)에 저장돼요.</p></article>
+    <article class="card"><span class="num">2</span><h3>최소 수집</h3><p>회원제 AZC X pro에서 받는 정보는 이름·이메일·개인 코드·추천 기록뿐이에요. 광고 쿠키와 제3자 추적기는 쓰지 않아요.</p></article>
+    <article class="card"><span class="num">3</span><h3>종단간 암호화</h3><p>PC↔폰 동기화는 기기에서 <code>PBKDF2-SHA-256 + AES-256-GCM</code>으로 암호화된 뒤 저장돼요. 서버에는 암호문만 있고 운영자도 평문을 볼 수 없어요.</p></article>
+    <article class="card"><span class="num">4</span><h3>마이크 무저장</h3><p>AZC 악보집의 A4 조율 측정기는 브라우저 안에서 주파수만 실시간 계산해요. 음성 녹음·저장·서버 전송은 하지 않아요.</p></article>
+  </div>
+</section>
+
+<h2 class="sec-title">누가 무엇을 볼 수 있나요?</h2>
+<section class="see" aria-label="열람 범위">
+  <article class="card"><h3>이용자 본인</h3><p>모든 보유 종목·평단가·수량·배당·거래내역과 내 곡·연습 기록을 내 기기에서 보고, 백업하고, 지울 수 있어요.</p></article>
+  <article class="card"><h3>운영자 (azc.kr)</h3><p><strong>가입 이메일·개인 코드·추천·수요 조사 선택 기록만</strong> 볼 수 있어요. <strong>보유 자산·거래내역·동기화 암호 평문·음성 오디오는 열람할 수 없어요.</strong></p></article>
+  <article class="card"><h3>외부 호스팅 · 인프라</h3><p>GitHub Pages(정적 배포), Google Apps Script·Sheets·Gmail(회원 인증·안내 메일·암호문 보관)이 서비스 운영에 필요한 범위에서만 관여해요.</p></article>
+  <article class="card"><h3>광고주 · 제3자</h3><p><strong>없어요.</strong> 개인정보와 투자 데이터를 판매하거나 광고 목적으로 제공하는 일은 0건이에요.</p></article>
+</section>
+
+<h2 class="sec-title">자주 묻는 질문</h2>
+<div class="faq">
+  <details><summary>내 보유 종목과 거래내역을 azc.kr이 볼 수 있나요?</summary><div class="a">아니요. 평문은 내 기기(<code>localStorage</code>)에만 있고 서버로 보내지 않아요. 동기화를 켜도 기기에서 암호화한 봉투(암호문)만 저장돼요.</div></details>
+  <details><summary>동기화 암호를 잊으면 어떻게 되나요?</summary><div class="a">종단간 암호화라 운영자도 복구할 수 없어요. 기기 데이터는 그대로 있으니 새 암호로 다시 동기화하면 돼요.</div></details>
+  <details><summary>A4 조율 마이크 측정은 음성이 서버로 가나요?</summary><div class="a">아니요. 브라우저 안에서 주파수(Hz)만 실시간으로 계산하고, 음성은 녹음·저장·전송하지 않아요.</div></details>
+  <details><summary>내 데이터를 모두 지우고 싶어요.</summary><div class="a">기기에서 앱 데이터(<code>localStorage</code>)를 비우거나, <a href="mailto:contact@azc.kr">contact@azc.kr</a>로 삭제·탈퇴를 요청해 주세요. JSON 백업 파일을 내려받아 직접 보관할 수도 있어요.</div></details>
+</div>
+
+<div class="cta-row">
+  <a class="btn primary" href="/privacy-policy.html">개인정보 처리방침 전문</a>
+  <a class="btn" href="/terms.html">이용약관</a>
+</div>
+</main>
+<main data-doc-lang="en" hidden>
+<section class="hero">
+  <h1>AZC X puts your privacy and investment data first.</h1>
+  <p class="sub">Your data stays on your device. Sync that even we cannot read.<br>These principles guide azc.kr, AZC X pro, and AZC Sheet music. · Last updated 24 December 2026</p>
+</section>
+
+<section aria-label="Four principles">
+  <div class="grid-4">
+    <article class="card"><span class="num">1</span><h3>Yours on your device</h3><p>Holdings, average cost, quantity, dividends and trades, plus your own songs and practice records, are stored on your device (<code>localStorage</code>), not on our server.</p></article>
+    <article class="card"><span class="num">2</span><h3>Minimal collection</h3><p>For member accounts, AZC X pro only collects your name, email, personal code and referral records. No advertising cookies, no third-party trackers.</p></article>
+    <article class="card"><span class="num">3</span><h3>End-to-end encryption</h3><p>PC↔phone sync is encrypted on your device with <code>PBKDF2-SHA-256 + AES-256-GCM</code> before it is stored. The server holds ciphertext only — even we cannot read it.</p></article>
+    <article class="card"><span class="num">4</span><h3>Microphone never stored</h3><p>The AZC Sheet music A4 tuner computes frequency inside your browser in real time. Voice audio is never recorded, stored or sent to a server.</p></article>
+  </div>
+</section>
+
+<h2 class="sec-title">Who can see what?</h2>
+<section class="see" aria-label="Visibility">
+  <article class="card"><h3>You</h3><p>You can view, back up and delete all holdings, average cost, quantity, dividends, trades, your own songs and practice records on your device.</p></article>
+  <article class="card"><h3>Operator (azc.kr)</h3><p>We can see <strong>only your sign-up email, personal code, and referral/survey choices</strong>. <strong>We cannot read your holdings, trades, plaintext sync passphrase or voice audio.</strong></p></article>
+  <article class="card"><h3>Hosting &amp; infrastructure</h3><p>GitHub Pages (static hosting) and Google Apps Script·Sheets·Gmail (member verification, notice emails, ciphertext storage) take part only as needed to run the service.</p></article>
+  <article class="card"><h3>Advertisers · third parties</h3><p><strong>None.</strong> We never sell or share personal or investment data for advertising — zero cases.</p></article>
+</section>
+
+<h2 class="sec-title">Frequently asked questions</h2>
+<div class="faq">
+  <details><summary>Can azc.kr see my holdings and trades?</summary><div class="a">No. Plaintext stays only on your device (<code>localStorage</code>) and is never sent to the server. Even with sync on, only the encrypted envelope (ciphertext) created on your device is stored.</div></details>
+  <details><summary>What if I forget my sync passphrase?</summary><div class="a">Because it is end-to-end encrypted, even the operator cannot recover it. Your device data is still intact, so just sync again with a new passphrase.</div></details>
+  <details><summary>Does the A4 tuner microphone send audio to a server?</summary><div class="a">No. Frequency (Hz) is computed inside your browser in real time. Audio is never recorded, stored or transmitted.</div></details>
+  <details><summary>I want to delete all my data.</summary><div class="a">Clear the app data (<code>localStorage</code>) on your device, or email <a href="mailto:contact@azc.kr">contact@azc.kr</a> to request deletion or withdrawal. You can also download a JSON backup to keep yourself.</div></details>
+</div>
+
+<div class="cta-row">
+  <a class="btn primary" href="/privacy-policy.html">Full Privacy Policy</a>
+  <a class="btn" href="/terms.html">Terms of Service</a>
+</div>
+</main>
+<main data-doc-lang="ja" hidden>
+<section class="hero">
+  <h1>AZC X は利用者の個人情報と投資データを何よりも大切にします。</h1>
+  <p class="sub">データはお使いの端末に。運営者も読めない同期。<br>この方針で azc.kr・AZC X pro・AZC 楽譜集は動いています。 · 最終更新 2026年12月24日</p>
+</section>
+
+<section aria-label="4つの原則">
+  <div class="grid-4">
+    <article class="card"><span class="num">1</span><h3>端末に保存</h3><p>保有銘柄・平均取得単価・数量・配当・取引履歴、マイ曲と練習記録はサーバーではなくお使いの端末（<code>localStorage</code>）に保存されます。</p></article>
+    <article class="card"><span class="num">2</span><h3>最小限の収集</h3><p>会員制の AZC X pro で受け取るのは名前・メール・個人コード・紹介記録のみ。広告 Cookie や第三者トラッカーは使いません。</p></article>
+    <article class="card"><span class="num">3</span><h3>端末間暗号化</h3><p>PC↔スマホ同期は端末で <code>PBKDF2-SHA-256 + AES-256-GCM</code> により暗号化してから保存されます。サーバーには暗号文のみで、運営者も平文を読めません。</p></article>
+    <article class="card"><span class="num">4</span><h3>マイク無保存</h3><p>AZC 楽譜集の A4 調律測定器はブラウザ内で周波数のみをリアルタイム計算します。音声の録音・保存・サーバー送信は行いません。</p></article>
+  </div>
+</section>
+
+<h2 class="sec-title">誰が何を見られるか</h2>
+<section class="see" aria-label="閲覧範囲">
+  <article class="card"><h3>利用者ご本人</h3><p>すべての保有銘柄・平均取得単価・数量・配当・取引履歴、マイ曲・練習記録を端末で閲覧・バックアップ・削除できます。</p></article>
+  <article class="card"><h3>運営者（azc.kr）</h3><p><strong>登録メール・個人コード・紹介・需要調査の選択記録のみ</strong>閲覧できます。<strong>保有資産・取引履歴・同期パスフレーズの平文・音声オーディオは閲覧できません。</strong></p></article>
+  <article class="card"><h3>外部ホスティング・インフラ</h3><p>GitHub Pages（静的配信）、Google Apps Script・Sheets・Gmail（会員認証・案内メール・暗号文保管）がサービス運営に必要な範囲でのみ関与します。</p></article>
+  <article class="card"><h3>広告主・第三者</h3><p><strong>なし。</strong>個人情報や投資データの販売、広告目的の提供は 0 件です。</p></article>
+</section>
+
+<h2 class="sec-title">よくある質問</h2>
+<div class="faq">
+  <details><summary>保有銘柄や取引履歴を azc.kr が見ることはできますか？</summary><div class="a">いいえ。平文は端末（<code>localStorage</code>）のみにあり、サーバーには送信しません。同期をオンにしても、端末で暗号化した封筒（暗号文）だけが保存されます。</div></details>
+  <details><summary>同期パスフレーズを忘れた場合は？</summary><div class="a">端末間暗号化のため運営者も復元できません。端末のデータはそのまま残っているので、新しいパスフレーズで再同期してください。</div></details>
+  <details><summary>A4 調律マイクの測定で音声はサーバーに送られますか？</summary><div class="a">いいえ。ブラウザ内で周波数（Hz）のみをリアルタイム計算し、音声は録音・保存・送信しません。</div></details>
+  <details><summary>データをすべて削除したいです。</summary><div class="a">端末でアプリデータ（<code>localStorage</code>）を消去するか、<a href="mailto:contact@azc.kr">contact@azc.kr</a> まで削除・退会をご依頼ください。JSON バックアップをダウンロードしてご自身で保管することもできます。</div></details>
+</div>
+
+<div class="cta-row">
+  <a class="btn primary" href="/privacy-policy.html">プライバシーポリシー全文</a>
+  <a class="btn" href="/terms.html">利用規約</a>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://www.azc.kr/" data-i18n="footHome">AZC.KR 홈</a>
+      <a href="https://www.azc.kr/pro/" data-i18n="footPro">AZC X Pro</a>
+      <a href="https://www.azc.kr/sheet/" data-i18n="footSheet">AZC 악보집</a>
+      <a href="/privacy/" data-i18n="footPrivacy">개인정보 보호</a>
+      <a href="/privacy-policy.html" data-i18n="footPolicy">개인정보 처리방침</a>
+      <a href="/terms.html" data-i18n="footTerms">이용약관</a>
+    </nav>
+    <p class="foot-note" data-i18n="footNote">© 2026 AZC. AZC X의 정보는 투자 참고 자료이며, 투자 판단과 책임은 이용자 본인에게 있습니다. 문의: contact@azc.kr</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = "azc_lang", SUPPORTED = ["ko", "en", "ja"], DEFAULT = "ko";
+  var CODE = { ko: "KR", en: "EN", ja: "JP" };
+  var META = {"ko": {"title": "개인정보 보호 | AZC X", "desc": "AZC X는 이용자의 개인정보와 투자 데이터를 무엇보다 먼저 지킵니다. 기기 소유·최소 수집·종단간 암호화·마이크 무저장."}, "en": {"title": "Privacy | AZC X", "desc": "AZC X puts your privacy and investment data first. On-device storage, minimal collection, end-to-end encryption, never-recorded microphone."}, "ja": {"title": "プライバシー | AZC X", "desc": "AZC X は利用者の個人情報と投資データを何よりも大切にします。端末保存・最小収集・端末間暗号化・マイク無保存。"}};
+  var UI = {"ko": {"navPrivacy": "개인정보 보호", "navPolicy": "개인정보 처리방침", "navTerms": "이용약관", "langAria": "언어 선택", "footHome": "AZC.KR 홈", "footPro": "AZC X Pro", "footSheet": "AZC 악보집", "footPrivacy": "개인정보 보호", "footPolicy": "개인정보 처리방침", "footTerms": "이용약관", "footNote": "© 2026 AZC. AZC X의 정보는 투자 참고 자료이며, 투자 판단과 책임은 이용자 본인에게 있습니다. 문의: contact@azc.kr"}, "en": {"navPrivacy": "Privacy", "navPolicy": "Privacy Policy", "navTerms": "Terms of Service", "langAria": "Choose language", "footHome": "AZC.KR Home", "footPro": "AZC X Pro", "footSheet": "AZC Sheet music", "footPrivacy": "Privacy", "footPolicy": "Privacy Policy", "footTerms": "Terms of Service", "footNote": "© 2026 AZC. AZC X information is for reference only; investment decisions and responsibility rest with the user. Contact: contact@azc.kr"}, "ja": {"navPrivacy": "プライバシー", "navPolicy": "プライバシーポリシー", "navTerms": "利用規約", "langAria": "言語を選択", "footHome": "AZC.KR ホーム", "footPro": "AZC X Pro", "footSheet": "AZC 楽譜集", "footPrivacy": "プライバシー", "footPolicy": "プライバシーポリシー", "footTerms": "利用規約", "footNote": "© 2026 AZC. AZC X の情報は投資参考資料であり、投資判断と責任は利用者ご本人にあります。お問い合わせ: contact@azc.kr"}};
+  function normalize(v) {
+    if (!v) return null;
+    var x = String(v).toLowerCase().split("-")[0].split("_")[0];
+    if (x === "kr") x = "ko";
+    if (x === "jp") x = "ja";
+    return SUPPORTED.indexOf(x) !== -1 ? x : null;
+  }
+  function readParam() {
+    try { return normalize(new URLSearchParams(window.location.search).get("lang")); } catch (e) {}
+    var m = /[?&]lang=([^&#]+)/.exec(window.location.search || "");
+    return m ? normalize(decodeURIComponent(m[1])) : null;
+  }
+  function readStored() { try { return normalize(window.localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function store(lang) { try { window.localStorage.setItem(KEY, lang); } catch (e) {} }
+  function apply(lang, persist) {
+    lang = normalize(lang) || DEFAULT;
+    document.documentElement.setAttribute("lang", lang);
+    var docs = document.querySelectorAll("[data-doc-lang]");
+    for (var i = 0; i < docs.length; i++) docs[i].hidden = docs[i].getAttribute("data-doc-lang") !== lang;
+    var dict = UI[lang] || UI[DEFAULT];
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var j = 0; j < nodes.length; j++) {
+      var k = nodes[j].getAttribute("data-i18n");
+      if (Object.prototype.hasOwnProperty.call(dict, k)) nodes[j].textContent = dict[k];
+    }
+    var meta = META[lang] || META[DEFAULT];
+    document.title = meta.title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", meta.desc);
+    var codeEl = document.getElementById("langCode");
+    if (codeEl) codeEl.textContent = CODE[lang] || "KR";
+    var items = document.querySelectorAll(".lang-item");
+    for (var n = 0; n < items.length; n++) items[n].setAttribute("aria-current", items[n].getAttribute("data-lang") === lang ? "true" : "false");
+    var btn = document.getElementById("langBtn");
+    if (btn) btn.setAttribute("aria-label", (dict.langAria || "Language") + " (" + (CODE[lang] || "KR") + ")");
+    if (persist) store(lang);
+  }
+  var wrap = document.getElementById("langWrap"), btn = document.getElementById("langBtn");
+  function close() { if (wrap) { wrap.classList.remove("open"); if (btn) btn.setAttribute("aria-expanded", "false"); } }
+  function open() { if (wrap) { wrap.classList.add("open"); if (btn) btn.setAttribute("aria-expanded", "true"); } }
+  if (btn && wrap) {
+    btn.addEventListener("click", function (e) { e.stopPropagation(); if (wrap.classList.contains("open")) close(); else open(); });
+    document.addEventListener("click", function (e) { if (wrap.classList.contains("open") && !wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    var items = document.querySelectorAll(".lang-item");
+    for (var n = 0; n < items.length; n++) {
+      items[n].addEventListener("click", function () { apply(this.getAttribute("data-lang"), true); close(); });
+    }
+  }
+  var initial = readParam() || readStored() || normalize(navigator.language) || DEFAULT;
+  apply(initial, false);
+  if (readParam()) store(normalize(readParam()));
+})();
+</script>
+
+</body>
+</html>

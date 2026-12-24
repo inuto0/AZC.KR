@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개인정보 처리방침 | AZC</title>
+  <meta name="description" content="AZC X pro, AZC 악보집, azc.kr 홈페이지의 개인정보 처리방침 (시행일 2026년 12월 24일).">
+  <meta name="theme-color" content="#0b2149">
+  <link rel="canonical" href="https://www.azc.kr/privacy-policy.html">
+  <style>
+:root{
+  --bg:#ffffff; --bg-soft:#f6f7f9; --card:#f4f5f7; --text:#14161a; --muted:#59616e; --line:#e3e6eb;
+  --accent:#1d63d8; --accent-soft:rgba(29,99,216,.10); --navy:#0b2149; --code-bg:#eef1f6;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d0f13; --bg-soft:#12151a; --card:#181c22; --text:#f2f4f7; --muted:#a7b0bd; --line:#282d36;
+    --accent:#7eb0ff; --accent-soft:rgba(126,176,255,.14); --navy:#dbe6ff; --code-bg:#1d222b; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.7;font-size:16px;letter-spacing:-0.005em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none !important}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--code-bg);border-radius:6px;padding:1px 5px}
+.site-head{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.head-in{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-0.02em;color:var(--text);font-size:17px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--navy);color:var(--bg);font-size:11px;font-weight:800;letter-spacing:.02em}
+@media (prefers-color-scheme: dark){ .brand-badge{color:#0b2149} }
+.head-nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.head-nav a{padding:8px 10px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.head-nav a:hover{color:var(--text);text-decoration:none}
+.head-nav a[aria-current="page"]{color:var(--text);background:var(--card)}
+.lang{position:relative;flex-shrink:0}
+.lang-btn{appearance:none;border:0;background:transparent;color:var(--text);font:inherit;font-weight:800;font-size:14px;
+  letter-spacing:.03em;padding:8px 10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:44px}
+.lang-btn:hover{background:var(--card)}
+.lang-btn .chev{font-size:10px;opacity:.75;transition:transform .15s}
+.lang.open .lang-btn .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:178px;background:var(--bg);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 16px 40px rgba(11,33,73,.18);padding:6px;display:none;z-index:60}
+.lang.open .lang-menu{display:block}
+.lang-item{width:100%;appearance:none;border:0;background:transparent;color:var(--text);font:inherit;display:flex;align-items:center;gap:12px;
+  padding:11px 12px;border-radius:12px;cursor:pointer;text-align:left;min-height:46px}
+.lang-item:hover{background:var(--card)}
+.lang-item b{width:26px;font-size:13px;font-weight:800;letter-spacing:.02em}
+.lang-item span{font-size:14px;color:var(--muted)}
+.lang-item[aria-current="true"] b{color:var(--text)}
+.lang-item[aria-current="true"] span{color:var(--text);font-weight:800}
+main{max-width:860px;margin:0 auto;padding:44px 20px 72px}
+.hero{padding:6px 0 26px}
+h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;margin:0 0 12px}
+.sub{color:var(--muted);font-size:14.5px;margin:0;line-height:1.65}
+.sec-title{font-size:20px;letter-spacing:-0.02em;margin:34px 0 12px}
+.grid-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.see{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border-radius:18px;padding:18px 18px 16px;min-width:0}
+.card .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:800;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-0.01em}
+.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.62;overflow-wrap:anywhere}
+.card p strong{color:var(--text)}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--card);border-radius:16px}
+.faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:800;font-size:15px;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 6px;flex-shrink:0;margin-top:2px}
+.faq .a{padding:0 18px 16px 46px;color:var(--muted);font-size:14px;line-height:1.65}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:12px 18px;border-radius:14px;
+  font-weight:800;font-size:14.5px;border:1px solid var(--line);color:var(--text);background:var(--bg)}
+.btn:hover{text-decoration:none;border-color:var(--muted)}
+.btn.primary{background:var(--navy);color:var(--bg);border-color:transparent}
+@media (prefers-color-scheme: dark){ .btn.primary{color:#0b2149} }
+.doc{max-width:820px}
+.doc h1{font-size:clamp(24px,5vw,34px)}
+.doc h2{font-size:19px;letter-spacing:-0.02em;margin:34px 0 10px}
+.doc h3{font-size:16px;margin:22px 0 8px}
+.doc p, .doc li{font-size:14.6px;color:var(--text);line-height:1.72}
+.doc .muted{color:var(--muted);font-size:14px;margin:0 0 18px}
+.doc ul{padding-left:20px;margin:8px 0}
+.doc li{margin:5px 0}
+.doc table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.8px}
+.doc th,.doc td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.55}
+.doc th{background:var(--card)}
+.site-foot{border-top:1px solid var(--line);background:var(--bg-soft)}
+.foot-in{max-width:860px;margin:0 auto;padding:26px 20px 40px;display:grid;gap:12px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:700}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--text)}
+.foot-note{font-size:12.5px;color:var(--muted);margin:0}
+@media (max-width:640px){
+  .head-in{padding:8px 12px;gap:4px;align-items:flex-start}
+  .brand{font-size:15px;padding-top:6px}
+  .head-nav a{padding:6px 7px;font-size:12px}
+  .lang-btn{padding:6px 8px;font-size:13px;min-height:40px}
+  main{padding:28px 16px 56px}
+  .grid-4,.see{grid-template-columns:1fr}
+  .card{padding:16px}
+  .faq .a{padding-left:18px}
+  .doc table{display:block;overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="https://www.azc.kr/" aria-label="AZC.KR"><span class="brand-badge">AZC</span><span>AZC X</span></a>
+    <nav class="head-nav" aria-label="Legal">
+      <a href="/privacy/" data-i18n="navPrivacy">개인정보 보호</a>
+      <a href="/privacy-policy.html" data-i18n="navPolicy" aria-current="page">개인정보 처리방침</a>
+      <a href="/terms.html" data-i18n="navTerms">이용약관</a>
+      <span class="lang" id="langWrap">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택">
+          <span id="langCode">KR</span><span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+          <button type="button" class="lang-item" role="menuitem" data-lang="en"><b>EN</b><span>English</span></button>
+          <button type="button" class="lang-item" role="menuitem" data-lang="ko"><b>KR</b><span>한국어</span></button>
+          <button type="button" class="lang-item" role="menuitem" data-lang="ja"><b>JP</b><span>日本語</span></button>
+        </div>
+      </span>
+    </nav>
+  </div>
+</header>
+<main data-doc-lang="ko">
+<article class="doc">
+  <h1>개인정보 처리방침</h1>
+  <p class="muted">시행일 2026년 12월 24일</p>
+  <p>AZC(이하 “회사” 또는 “AZC”)는 azc.kr 홈페이지와 AZC X pro, AZC 악보집(이하 통틀어 “서비스”)을 제공하면서 이용자의 개인정보를 「개인정보 보호법」 등 관련 법령에 따라 안전하게 처리합니다. 이 개인정보 처리방침은 회사가 어떤 개인정보를 수집하고, 어떻게 이용·제공·보관하며, 이용자가 어떤 권리를 가지는지 설명합니다.</p>
+
+  <h2>짧은 요약</h2>
+  <ul>
+    <li>회사는 이용자의 개인정보를 판매하지 않으며, 광고 쿠키나 제3자 추적기를 쓰지 않습니다.</li>
+    <li>보유 종목·거래 내역·내 곡·연습 기록은 이용자 기기의 <code>localStorage</code>에만 저장되며 서버로 평문 전송되지 않습니다.</li>
+    <li>PC↔폰 동기화를 켜면 기기에서 <code>PBKDF2-SHA-256 + AES-256-GCM</code>으로 종단간 암호화된 봉투만 저장되며, 운영자도 평문을 열람할 수 없습니다.</li>
+    <li>AZC 악보집의 A4 마이크 조율 측정기는 브라우저 안에서 실시간 처리만 하며, 음성을 녹음·저장·전송하지 않습니다.</li>
+    <li>AZC X는 투자 참고 자료이며, 투자 판단과 손실에 대한 책임은 이용자 본인에게 있습니다.</li>
+    <li>이용자는 언제든 기기 데이터를 삭제하거나 <a href="mailto:contact@azc.kr">contact@azc.kr</a>로 탈퇴·삭제를 요청할 수 있습니다.</li>
+  </ul>
+
+  <h2>1. 수집하는 정보 (서비스별 구분)</h2>
+  <h3>1-1. AZC X pro (회원제)</h3>
+  <ul>
+    <li><strong>회원 정보</strong>: 이름(또는 닉네임), 이메일 주소, 발급된 개인 코드(<code>AZC-XXXX</code>), 추천 코드(추천인 이메일·코드), 가입 시각, 회원 등급(Beta · Pro), Pro 이용 만료일</li>
+    <li><strong>이용 기록</strong>: Refresh 이용 일시·횟수, 친구 추천으로 지급된 추가 Refresh(보너스) 적립 기록, Refresh 티켓 수요 조사 선택 기록(이메일·회원 등급·선택한 팩·수량·예정가·언어·접수 시각)</li>
+    <li><strong>고객 문의</strong>: 문의 시 직접 입력한 이메일 주소와 문의 내용</li>
+  </ul>
+  <p><strong>서버로 보내지 않는 정보</strong>: 보유 종목, 평단가, 수량, 배당, 공정가치·투자 메모, 거래내역, CSV 업로드 내용, 사용 가이드 설정 등은 이용자 기기의 <code>localStorage</code>에만 저장되며 서버로 평문 전송되지 않습니다. PC↔폰 동기화를 이용자가 직접 켠 경우에만, 기기에서 암호화한 봉투(암호문)가 <code>UserSync</code>에 저장되고 회사는 복호화 키를 받지 않습니다.</p>
+
+  <h3>1-2. AZC 악보집</h3>
+  <ul>
+    <li>별도 회원가입·이메일 수집이 없습니다. 내 곡, 연습 상태·횟수·메모, 악보 목록과 설정은 이용자 기기의 <code>localStorage</code>에 저장됩니다.</li>
+    <li><strong>친구 초대 링크(<code>?ref=S-XXXXXX</code>) 이용 시</strong>: 월별 중복 적립과 자기 추천을 막기 위해 익명 식별자(<code>refId</code>, <code>visitorId</code>, 월 <code>YYYY-MM</code>, 생성 시각)만 <code>SheetReferrals</code>에 기록됩니다. 이름·이메일 등 개인을 식별하는 정보는 기록되지 않습니다.</li>
+    <li><strong>A4 마이크 조율 측정기</strong>: 기기 브라우저 안에서 주파수(Hz)만 실시간으로 계산하며, <strong>음성 오디오는 녹음·저장·서버 전송하지 않습니다.</strong></li>
+    <li>외부 악보 링크(Mutopia, IMSLP 등)를 열면 해당 외부 사이트의 개인정보 처리방침이 적용됩니다.</li>
+  </ul>
+
+  <h3>1-3. azc.kr 홈페이지</h3>
+  <ul>
+    <li>광고 쿠키와 제3자 추적기(Google Analytics 등)를 사용하지 않습니다.</li>
+    <li>문의·제휴 폼을 통해 직접 보낸 이메일 주소와 문의 내용은 응대 목적으로만 사용합니다.</li>
+  </ul>
+
+  <h2>2. 개인정보의 이용 목적</h2>
+  <ul>
+    <li>회원 인증, 개인 코드(<code>AZC-XXXX</code>) 발급 및 재발송</li>
+    <li>친구 추천 혜택(Pro 기간 연장, Refresh 추가 +1회)의 자동 확인·지급</li>
+    <li>등급별 Refresh 정책 적용과 이용 기록 관리</li>
+    <li>이용자가 선택한 경우에 한한 PC↔폰 암호화 동기화(암호문 봉투 보관)</li>
+    <li>Refresh 티켓 수요 조사 집계 및 정식 오픈 안내</li>
+    <li>AZC 악보집 친구 초대 적립 월별 집계(월 최대 10명)</li>
+    <li>문의 응대, 서비스 안내 및 장애·남용 대응</li>
+  </ul>
+
+  <h2>3. 보관 기간 · 보안 · 파기</h2>
+  <ul>
+    <li><strong>보관 장소</strong>: azc.kr은 GitHub Pages의 정적 호스팅으로 제공되며, 회원 정보와 기록은 Google Workspace(Google Sheets, Apps Script, Gmail)에 저장됩니다.</li>
+    <li><strong>보관 기간</strong>: 회원 탈퇴 또는 이용 목적 달성 시까지 보관합니다. 관계 법령에 따라 보존이 필요한 경우 그 기간 동안만 보관합니다.</li>
+    <li><strong>보안</strong>: <code>UserSync</code>에는 브라우저에서 <code>PBKDF2-SHA-256 + AES-256-GCM</code>으로 암호화된 봉투만 저장되며, 동기화 암호는 서버로 전송되지 않습니다.</li>
+    <li><strong>파기</strong>: 목적 달성 또는 삭제 요청 시 지체 없이 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제합니다.</li>
+  </ul>
+
+  <h2>4. 외부 서비스 및 위탁</h2>
+  <table>
+    <thead><tr><th>구분</th><th>서비스</th><th>용도</th></tr></thead>
+    <tbody>
+      <tr><td>호스팅</td><td>GitHub Pages</td><td>azc.kr 정적 페이지 배포</td></tr>
+      <tr><td>인증·저장·메일</td><td>Google Workspace (Google Sheets, Apps Script, Gmail)</td><td>회원 인증, 기록 저장(암호문 포함), 안내 메일 발송</td></tr>
+    </tbody>
+  </table>
+  <p>회사는 개인정보를 판매하지 않으며, 광고 목적으로 제3자에게 제공하지 않습니다. 다만 법령에 근거한 적법한 요청이 있는 경우에는 예외로 합니다.</p>
+
+  <h2>5. 이용자의 권리</h2>
+  <ul>
+    <li>이용자는 언제든 자신의 개인정보 열람·정정·삭제·처리 정지를 요청할 수 있습니다.</li>
+    <li>기기 데이터는 앱의 JSON 백업/삭제 기능이나 브라우저의 <code>localStorage</code> 초기화로 직접 지울 수 있습니다.</li>
+    <li>회원 탈퇴·데이터 삭제 요청은 <a href="mailto:contact@azc.kr">contact@azc.kr</a>로 보내 주세요.</li>
+  </ul>
+
+  <h2>6. 시행일 · 변경 안내 및 문의처</h2>
+  <ul>
+    <li>이 방침은 <strong>2026년 12월 24일</strong>부터 시행합니다.</li>
+    <li>내용이 바뀌면 azc.kr에 시행일과 함께 공지합니다.</li>
+    <li>문의처: AZC · <a href="mailto:contact@azc.kr">contact@azc.kr</a></li>
+  </ul>
+  <div class="cta-row">
+    <a class="btn" href="/privacy/">개인정보 보호 페이지로</a>
+    <a class="btn" href="/terms.html">이용약관 보기</a>
+  </div>
+</article>
+</main>
+<main data-doc-lang="en" hidden>
+<article class="doc">
+  <h1>Privacy Policy</h1>
+  <p class="muted">Effective 24 December 2026</p>
+  <p>AZC (“we”, “us”) operates the azc.kr website, AZC X pro and AZC Sheet music (together, the “Service”) and processes your personal information in accordance with the Korean Personal Information Protection Act (PIPA) and related laws. This Privacy Policy explains what information we collect, how we use, share and retain it, and what rights you have.</p>
+
+  <h2>Short summary</h2>
+  <ul>
+    <li>We do not sell your personal information and use no advertising cookies or third-party trackers.</li>
+    <li>Holdings, trades, your own songs and practice records are stored only in your device’s <code>localStorage</code> and are never sent to the server in plaintext.</li>
+    <li>If you turn on PC↔phone sync, only an envelope encrypted on your device with <code>PBKDF2-SHA-256 + AES-256-GCM</code> is stored; even the operator cannot read the plaintext.</li>
+    <li>The AZC Sheet music A4 tuner microphone runs entirely in your browser and never records, stores or transmits voice audio.</li>
+    <li>AZC X provides investment reference information only; investment decisions and losses are your own responsibility.</li>
+    <li>You can delete device data at any time or request withdrawal/deletion at <a href="mailto:contact@azc.kr">contact@azc.kr</a>.</li>
+  </ul>
+
+  <h2>1. Information we collect (by service)</h2>
+  <h3>1-1. AZC X pro (membership)</h3>
+  <ul>
+    <li><strong>Member information</strong>: name (or nickname), email address, issued personal code (<code>AZC-XXXX</code>), referral code (referrer email/code), sign-up time, member tier (Beta · Pro), Pro expiry date</li>
+    <li><strong>Usage records</strong>: Refresh time and count, extra Refresh (bonus) records earned from friend referrals, Refresh ticket demand survey choices (email, tier, chosen pack, quantity, planned price, language, received time)</li>
+    <li><strong>Inquiries</strong>: email address and message you enter when contacting us</li>
+  </ul>
+  <p><strong>Information never sent to the server</strong>: holdings, average cost, quantity, dividends, fair value and investment memos, trades, CSV uploads and guide settings stay only in your device’s <code>localStorage</code>. Only when you choose to turn on PC↔phone sync is a device-encrypted envelope (ciphertext) stored in <code>UserSync</code>; we never receive your decryption key.</p>
+
+  <h3>1-2. AZC Sheet music</h3>
+  <ul>
+    <li>No separate sign-up or email collection. Your own songs, practice status/count/memo, sheet list and settings are stored in your device’s <code>localStorage</code>.</li>
+    <li><strong>When you open a friend invite link (<code>?ref=S-XXXXXX</code>)</strong>: only anonymous identifiers (<code>refId</code>, <code>visitorId</code>, month <code>YYYY-MM</code>, created time) are recorded in <code>SheetReferrals</code> to prevent duplicate or self credits. No name or email is recorded.</li>
+    <li><strong>A4 mic tuner</strong>: frequency (Hz) is computed in real time inside your browser; <strong>voice audio is never recorded, stored or sent.</strong></li>
+    <li>External sheet links (Mutopia, IMSLP, etc.) are governed by those sites’ own privacy policies.</li>
+  </ul>
+
+  <h3>1-3. azc.kr website</h3>
+  <ul>
+    <li>We use no advertising cookies or third-party analytics trackers (such as Google Analytics).</li>
+    <li>The email address and message you send through inquiry or partnership forms are used only to respond.</li>
+  </ul>
+
+  <h2>2. Purposes of use</h2>
+  <ul>
+    <li>Member verification, issuing and re-sending personal codes (<code>AZC-XXXX</code>)</li>
+    <li>Automatic verification and granting of referral benefits (Pro extension, +1 extra Refresh)</li>
+    <li>Applying tier-based Refresh policy and managing usage records</li>
+    <li>Encrypted PC↔phone sync only when you choose it (storing ciphertext envelopes)</li>
+    <li>Aggregating Refresh ticket demand surveys and launch notices</li>
+    <li>Monthly aggregation of AZC Sheet music friend invites (up to 10 per month)</li>
+    <li>Answering inquiries, service notices, and handling outages or abuse</li>
+  </ul>
+
+  <h2>3. Retention · Security · Deletion</h2>
+  <ul>
+    <li><strong>Where</strong>: azc.kr is served as static hosting on GitHub Pages; member information and records are stored in Google Workspace (Google Sheets, Apps Script, Gmail).</li>
+    <li><strong>How long</strong>: until withdrawal or until the purpose is fulfilled. Where law requires retention for a period, we keep it only for that period.</li>
+    <li><strong>Security</strong>: <code>UserSync</code> stores only envelopes encrypted in your browser with <code>PBKDF2-SHA-256 + AES-256-GCM</code>; the sync passphrase is never sent to the server.</li>
+    <li><strong>Deletion</strong>: on request or when the purpose is fulfilled, we delete without undue delay, using irrecoverable methods for electronic files.</li>
+  </ul>
+
+  <h2>4. External services and processors</h2>
+  <table>
+    <thead><tr><th>Category</th><th>Service</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Hosting</td><td>GitHub Pages</td><td>Static delivery of azc.kr pages</td></tr>
+      <tr><td>Verification · storage · mail</td><td>Google Workspace (Google Sheets, Apps Script, Gmail)</td><td>Member verification, record storage (incl. ciphertext), notice emails</td></tr>
+    </tbody>
+  </table>
+  <p>We do not sell personal information and do not provide it to third parties for advertising, except where required by lawful legal requests.</p>
+
+  <h2>5. Your rights</h2>
+  <ul>
+    <li>You may request access, correction, deletion or suspension of processing of your personal information at any time.</li>
+    <li>Device data can be deleted directly via the app’s JSON backup/delete features or by clearing your browser’s <code>localStorage</code>.</li>
+    <li>For withdrawal or data deletion, email <a href="mailto:contact@azc.kr">contact@azc.kr</a>.</li>
+  </ul>
+
+  <h2>6. Effective date · Changes · Contact</h2>
+  <ul>
+    <li>This Policy is effective from <strong>24 December 2026</strong>.</li>
+    <li>If it changes, we will announce the change and effective date on azc.kr.</li>
+    <li>Contact: AZC · <a href="mailto:contact@azc.kr">contact@azc.kr</a></li>
+  </ul>
+  <div class="cta-row">
+    <a class="btn" href="/privacy/">Privacy overview</a>
+    <a class="btn" href="/terms.html">Terms of Service</a>
+  </div>
+</article>
+</main>
+<main data-doc-lang="ja" hidden>
+<article class="doc">
+  <h1>プライバシーポリシー</h1>
+  <p class="muted">施行日 2026年12月24日</p>
+  <p>AZC（以下「当社」または「AZC」）は、azc.kr ホームページ、AZC X pro、AZC 楽譜集（以下総称して「サービス」）を提供するにあたり、利用者の個人情報を「個人情報保護法」等の関連法令に従い安全に処理します。本プライバシーポリシーは、当社がどのような個人情報を収集し、どのように利用・提供・保管し、利用者がどのような権利を持つかを説明します。</p>
+
+  <h2>短期概要</h2>
+  <ul>
+    <li>当社は個人情報を販売せず、広告 Cookie や第三者トラッカーを使用しません。</li>
+    <li>保有銘柄・取引履歴・マイ曲・練習記録は利用者の端末の <code>localStorage</code> にのみ保存され、サーバーへ平文送信されません。</li>
+    <li>PC↔スマホ同期をオンにすると、端末で <code>PBKDF2-SHA-256 + AES-256-GCM</code> により端末間暗号化された封筒のみが保存され、運営者も平文を閲覧できません。</li>
+    <li>AZC 楽譜集の A4 マイク調律測定器はブラウザ内でリアルタイム処理のみを行い、音声の録音・保存・送信はしません。</li>
+    <li>AZC X は投資参考資料であり、投資判断と損失の責任は利用者ご本人にあります。</li>
+    <li>利用者はいつでも端末データを削除し、<a href="mailto:contact@azc.kr">contact@azc.kr</a> へ退会・削除を依頼できます。</li>
+  </ul>
+
+  <h2>1. 収集する情報（サービス別）</h2>
+  <h3>1-1. AZC X pro（会員制）</h3>
+  <ul>
+    <li><strong>会員情報</strong>: 名前（またはニックネーム）、メールアドレス、発行された個人コード（<code>AZC-XXXX</code>）、紹介コード（紹介者のメール・コード）、登録日時、会員ランク（Beta · Pro）、Pro 利用期限</li>
+    <li><strong>利用記録</strong>: Refresh の利用日時・回数、友達紹介で付与された追加 Refresh（ボーナス）の記録、Refresh チケット需要調査の選択記録（メール・ランク・選択パック・数量・予定価格・言語・受付日時）</li>
+    <li><strong>お問い合わせ</strong>: お問い合わせ時に直接入力されたメールアドレスと内容</li>
+  </ul>
+  <p><strong>サーバーへ送らない情報</strong>: 保有銘柄、平均取得単価、数量、配当、適正価値・投資メモ、取引履歴、CSV アップロード内容、ガイド設定などは利用者の端末の <code>localStorage</code> にのみ保存され、サーバーへ平文送信されません。PC↔スマホ同期を利用者が自らオンにした場合のみ、端末で暗号化した封筒（暗号文）が <code>UserSync</code> に保存され、当社は復号鍵を受け取りません。</p>
+
+  <h3>1-2. AZC 楽譜集</h3>
+  <ul>
+    <li>別途の会員登録・メール収集はありません。マイ曲、練習状態・回数・メモ、楽譜リストと設定は端末の <code>localStorage</code> に保存されます。</li>
+    <li><strong>友達招待リンク（<code>?ref=S-XXXXXX</code>）利用時</strong>: 月次重複付与と自己紹介を防ぐため、匿名識別子（<code>refId</code>、<code>visitorId</code>、月 <code>YYYY-MM</code>、作成日時）のみが <code>SheetReferrals</code> に記録されます。名前・メールなど個人を特定する情報は記録されません。</li>
+    <li><strong>A4 マイク調律測定器</strong>: 端末のブラウザ内で周波数（Hz）のみをリアルタイム計算し、<strong>音声オーディオは録音・保存・サーバー送信しません。</strong></li>
+    <li>外部楽譜リンク（Mutopia、IMSLP 等）を開くと、当該外部サイトのプライバシーポリシーが適用されます。</li>
+  </ul>
+
+  <h3>1-3. azc.kr ホームページ</h3>
+  <ul>
+    <li>広告 Cookie や第三者トラッカー（Google Analytics 等）を使用しません。</li>
+    <li>お問い合わせ・提携フォームで直接送信したメールアドレスと内容は応答目的にのみ使用します。</li>
+  </ul>
+
+  <h2>2. 個人情報の利用目的</h2>
+  <ul>
+    <li>会員認証、個人コード（<code>AZC-XXXX</code>）の発行および再送</li>
+    <li>友達紹介特典（Pro 期間延長、Refresh 追加 +1回）の自動確認・付与</li>
+    <li>ランク別 Refresh ポリシーの適用と利用記録の管理</li>
+    <li>利用者が選択した場合に限る PC↔スマホ暗号化同期（暗号文封筒の保管）</li>
+    <li>Refresh チケット需要調査の集計および正式オープンの案内</li>
+    <li>AZC 楽譜集の友達招待付与の月次集計（月最大10名）</li>
+    <li>お問い合わせ対応、サービス案内、障害・濫用への対応</li>
+  </ul>
+
+  <h2>3. 保管期間 · セキュリティ · 破棄</h2>
+  <ul>
+    <li><strong>保管場所</strong>: azc.kr は GitHub Pages の静的ホスティングで提供され、会員情報と記録は Google Workspace（Google Sheets、Apps Script、Gmail）に保存されます。</li>
+    <li><strong>保管期間</strong>: 退会または利用目的の達成まで保管します。関連法令により保存が必要な場合はその期間のみ保管します。</li>
+    <li><strong>セキュリティ</strong>: <code>UserSync</code> にはブラウザで <code>PBKDF2-SHA-256 + AES-256-GCM</code> により暗号化された封筒のみが保存され、同期パスフレーズはサーバーへ送信されません。</li>
+    <li><strong>破棄</strong>: 目的達成または削除依頼時には遅滞なく破棄し、電子的ファイルは復元できない方法で削除します。</li>
+  </ul>
+
+  <h2>4. 外部サービスおよび委託</h2>
+  <table>
+    <thead><tr><th>区分</th><th>サービス</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td>ホスティング</td><td>GitHub Pages</td><td>azc.kr 静的ページの配信</td></tr>
+      <tr><td>認証・保管・メール</td><td>Google Workspace（Google Sheets、Apps Script、Gmail）</td><td>会員認証、記録保存（暗号文を含む）、案内メール送信</td></tr>
+    </tbody>
+  </table>
+  <p>当社は個人情報を販売せず、広告目的で第三者へ提供しません。ただし法令に基づく適法な要請がある場合は例外とします。</p>
+
+  <h2>5. 利用者の権利</h2>
+  <ul>
+    <li>利用者はいつでも個人情報の閲覧・訂正・削除・処理停止を請求できます。</li>
+    <li>端末データはアプリの JSON バックアップ/削除機能やブラウザの <code>localStorage</code> 初期化で直接削除できます。</li>
+    <li>退会・データ削除のご依頼は <a href="mailto:contact@azc.kr">contact@azc.kr</a> へお送りください。</li>
+  </ul>
+
+  <h2>6. 施行日 · 変更の案内およびお問い合わせ</h2>
+  <ul>
+    <li>本ポリシーは <strong>2026年12月24日</strong> から施行します。</li>
+    <li>内容が変更された場合は azc.kr に施行日とともに掲載します。</li>
+    <li>お問い合わせ: AZC · <a href="mailto:contact@azc.kr">contact@azc.kr</a></li>
+  </ul>
+  <div class="cta-row">
+    <a class="btn" href="/privacy/">プライバシー概要へ</a>
+    <a class="btn" href="/terms.html">利用規約を見る</a>
+  </div>
+</article>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://www.azc.kr/" data-i18n="footHome">AZC.KR 홈</a>
+      <a href="https://www.azc.kr/pro/" data-i18n="footPro">AZC X Pro</a>
+      <a href="https://www.azc.kr/sheet/" data-i18n="footSheet">AZC 악보집</a>
+      <a href="/privacy/" data-i18n="footPrivacy">개인정보 보호</a>
+      <a href="/privacy-policy.html" data-i18n="footPolicy">개인정보 처리방침</a>
+      <a href="/terms.html" data-i18n="footTerms">이용약관</a>
+    </nav>
+    <p class="foot-note" data-i18n="footNote">© 2026 AZC. AZC X의 정보는 투자 참고 자료이며, 투자 판단과 책임은 이용자 본인에게 있습니다. 문의: contact@azc.kr</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = "azc_lang", SUPPORTED = ["ko", "en", "ja"], DEFAULT = "ko";
+  var CODE = { ko: "KR", en: "EN", ja: "JP" };
+  var META = {"ko": {"title": "개인정보 처리방침 | AZC", "desc": "AZC X pro, AZC 악보집, azc.kr 홈페이지의 개인정보 처리방침 (시행일 2026년 12월 24일)."}, "en": {"title": "Privacy Policy | AZC", "desc": "Privacy Policy for AZC X pro, AZC Sheet music, and azc.kr (effective 24 December 2026)."}, "ja": {"title": "プライバシーポリシー | AZC", "desc": "AZC X pro・AZC 楽譜集・azc.kr のプライバシーポリシー（施行日 2026年12月24日）。"}};
+  var UI = {"ko": {"navPrivacy": "개인정보 보호", "navPolicy": "개인정보 처리방침", "navTerms": "이용약관", "langAria": "언어 선택", "footHome": "AZC.KR 홈", "footPro": "AZC X Pro", "footSheet": "AZC 악보집", "footPrivacy": "개인정보 보호", "footPolicy": "개인정보 처리방침", "footTerms": "이용약관", "footNote": "© 2026 AZC. AZC X의 정보는 투자 참고 자료이며, 투자 판단과 책임은 이용자 본인에게 있습니다. 문의: contact@azc.kr"}, "en": {"navPrivacy": "Privacy", "navPolicy": "Privacy Policy", "navTerms": "Terms of Service", "langAria": "Choose language", "footHome": "AZC.KR Home", "footPro": "AZC X Pro", "footSheet": "AZC Sheet music", "footPrivacy": "Privacy", "footPolicy": "Privacy Policy", "footTerms": "Terms of Service", "footNote": "© 2026 AZC. AZC X information is for reference only; investment decisions and responsibility rest with the user. Contact: contact@azc.kr"}, "ja": {"navPrivacy": "プライバシー", "navPolicy": "プライバシーポリシー", "navTerms": "利用規約", "langAria": "言語を選択", "footHome": "AZC.KR ホーム", "footPro": "AZC X Pro", "footSheet": "AZC 楽譜集", "footPrivacy": "プライバシー", "footPolicy": "プライバシーポリシー", "footTerms": "利用規約", "footNote": "© 2026 AZC. AZC X の情報は投資参考資料であり、投資判断と責任は利用者ご本人にあります。お問い合わせ: contact@azc.kr"}};
+  function normalize(v) {
+    if (!v) return null;
+    var x = String(v).toLowerCase().split("-")[0].split("_")[0];
+    if (x === "kr") x = "ko";
+    if (x === "jp") x = "ja";
+    return SUPPORTED.indexOf(x) !== -1 ? x : null;
+  }
+  function readParam() {
+    try { return normalize(new URLSearchParams(window.location.search).get("lang")); } catch (e) {}
+    var m = /[?&]lang=([^&#]+)/.exec(window.location.search || "");
+    return m ? normalize(decodeURIComponent(m[1])) : null;
+  }
+  function readStored() { try { return normalize(window.localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function store(lang) { try { window.localStorage.setItem(KEY, lang); } catch (e) {} }
+  function apply(lang, persist) {
+    lang = normalize(lang) || DEFAULT;
+    document.documentElement.setAttribute("lang", lang);
+    var docs = document.querySelectorAll("[data-doc-lang]");
+    for (var i = 0; i < docs.length; i++) docs[i].hidden = docs[i].getAttribute("data-doc-lang") !== lang;
+    var dict = UI[lang] || UI[DEFAULT];
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var j = 0; j < nodes.length; j++) {
+      var k = nodes[j].getAttribute("data-i18n");
+      if (Object.prototype.hasOwnProperty.call(dict, k)) nodes[j].textContent = dict[k];
+    }
+    var meta = META[lang] || META[DEFAULT];
+    document.title = meta.title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", meta.desc);
+    var codeEl = document.getElementById("langCode");
+    if (codeEl) codeEl.textContent = CODE[lang] || "KR";
+    var items = document.querySelectorAll(".lang-item");
+    for (var n = 0; n < items.length; n++) items[n].setAttribute("aria-current", items[n].getAttribute("data-lang") === lang ? "true" : "false");
+    var btn = document.getElementById("langBtn");
+    if (btn) btn.setAttribute("aria-label", (dict.langAria || "Language") + " (" + (CODE[lang] || "KR") + ")");
+    if (persist) store(lang);
+  }
+  var wrap = document.getElementById("langWrap"), btn = document.getElementById("langBtn");
+  function close() { if (wrap) { wrap.classList.remove("open"); if (btn) btn.setAttribute("aria-expanded", "false"); } }
+  function open() { if (wrap) { wrap.classList.add("open"); if (btn) btn.setAttribute("aria-expanded", "true"); } }
+  if (btn && wrap) {
+    btn.addEventListener("click", function (e) { e.stopPropagation(); if (wrap.classList.contains("open")) close(); else open(); });
+    document.addEventListener("click", function (e) { if (wrap.classList.contains("open") && !wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    var items = document.querySelectorAll(".lang-item");
+    for (var n = 0; n < items.length; n++) {
+      items[n].addEventListener("click", function () { apply(this.getAttribute("data-lang"), true); close(); });
+    }
+  }
+  var initial = readParam() || readStored() || normalize(navigator.language) || DEFAULT;
+  apply(initial, false);
+  if (readParam()) store(normalize(readParam()));
+})();
+</script>
+
+</body>
+</html>
