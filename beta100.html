@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AZC X 무료 회원 가입 (Beta 신청) | 추천 코드</title>
+  <meta name="description" content="한·미·일 주식·ETF의 나침반 AZC X pro — 무료 Beta 신청">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AZC X">
+  <meta property="og:title" content="AZC X 무료 회원 가입 (Beta 신청)">
+  <meta property="og:description" content="한·미·일 주식·ETF의 나침반 AZC X pro — 무료 Beta 신청">
+  <meta property="og:url" content="https://www.azc.kr/beta100.html">
+  <meta property="og:image" content="https://www.azc.kr/pro/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AZC X 무료 회원 가입 (Beta 신청)">
+  <meta name="twitter:description" content="한·미·일 주식·ETF의 나침반 AZC X pro — 무료 Beta 신청">
+  <meta name="twitter:image" content="https://www.azc.kr/pro/icon-512.png">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -109,6 +122,35 @@
     .legal-links a { color: #52677f; text-decoration: none; font-weight: 600; }
     .legal-links a:hover { text-decoration: underline; }
     .legal-links .sep { margin: 0 6px; opacity: .6; }
+    .warm-share {
+      margin: 18px auto 6px;
+      padding: 16px 16px 14px;
+      max-width: 660px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 55%, #EFF6FF 100%);
+      border: 1px solid rgba(234, 88, 12, 0.32);
+      text-align: left;
+      color: #3B2A15;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .warm-share.flash { box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.35); }
+    .warm-share-title { font-weight: 800; font-size: 15.5px; color: #7C2D12; margin-bottom: 6px; }
+    .warm-share-btn {
+      margin-top: 10px;
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: #EA580C;
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 10px 16px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .warm-share-btn:active { background: #C2410C; }
     @media (max-width: 600px) {
       body { padding: 12px 10px 30px; }
       .container { padding: 20px 14px 16px; }
@@ -132,8 +174,8 @@
     </p>
 
     <div class="referral-box">
-      🎁 <strong>친구 추천 이벤트</strong> · 신청하면 <strong>나만의 추천 코드</strong>를 자동으로 발급해 드립니다.<br>
-      친구가 내 코드로 가입하면 두 분 모두 <strong><span translate="no" class="notranslate">Pro</span> 1개월 무료!</strong> (추천인 1인당 연 10회)<br>
+      🎁 <strong>친구 추천 이벤트</strong> · 신청하면 <strong>나만의 공개 초대 링크</strong>(환영 메일의 R-XXXXXX)를 자동으로 발급해 드립니다.<br>
+      친구가 내 초대 링크로 가입하면 두 분 모두 <strong><span translate="no" class="notranslate">Pro</span> 1개월 무료!</strong> (추천인 1인당 연 10회)<br>
       <strong>친구 1명 가입 시 추천인에게 <span translate="no" class="notranslate">Refresh</span> 추가 +1회 자동 지급!</strong> (월 최대 5회)<br>
       친구가 보낸 <strong>초대 링크로 접속하면 추천 코드가 자동으로 입력</strong>되어 코드를 직접 적지 않아도 돼요.
     </div>
@@ -154,18 +196,25 @@
       <a id="fallbackLink" href="https://docs.google.com/forms/d/e/1FAIpQLSceE2DaAsgQWK8GKbTp90SGXS9fHDBzKn-9YUt9Wxz8yRLHAA/viewform" target="_blank" rel="noopener noreferrer">새 창에서 신청서 열기 ↗</a>
     </p>
 
+    <div class="warm-share" id="warmShareCard">
+      <div class="warm-share-title">🎉 신청을 마치셨나요? 환영합니다!</div>
+      <div>가입하신 이메일로 보낸 <strong>환영 메일</strong>에서 나만의 공개 초대 링크(<strong>R-XXXXXX</strong>)를 확인해 보세요.<br>
+      친구에게 이 페이지를 공유하면 친구는 <strong>Pro 1개월 무료</strong>, 나는 <strong>Refresh +1회</strong>를 받습니다.</div>
+      <button type="button" class="warm-share-btn" id="warmShareCopy">https://www.azc.kr/beta100.html 링크 복사</button>
+    </div>
+
     <div class="legal-links">
       <a href="https://www.azc.kr/privacy/">개인정보 보호</a><span class="sep">·</span><a href="https://www.azc.kr/privacy-policy.html">개인정보 처리방침</a><span class="sep">·</span><a href="https://www.azc.kr/terms.html">이용약관</a>
     </div>
   </div>
 
   <script>
-    /* v2.1: 초대 링크(?ref=AZC-XXXX)를 추천 코드 입력칸에 자동으로 채운다 (코드 입력 없음) */
+    /* v2.2: 공개 초대 ID(?ref=R-XXXXXX)만 추천 코드 입력칸에 자동으로 채운다 (코드 입력 없음 · 비공개 로그인 코드 AZC-XXXX 는 받지 않음) */
     (function () {
       var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSceE2DaAsgQWK8GKbTp90SGXS9fHDBzKn-9YUt9Wxz8yRLHAA/viewform";
       var ENTRY = "entry.303499674";
       var KEY = "azcx_ref_code";
-      var RE = /^AZC-[A-Z0-9]{4,8}$/;
+      var RE = /^R-[A-Z0-9]{6}$/;
       function normalize(v) {
         var s = String(v == null ? "" : v).trim().toUpperCase();
         return RE.test(s) ? s : "";
@@ -183,7 +232,11 @@
       var urlCode = fromUrl();
       if (urlCode) { try { localStorage.setItem(KEY, urlCode); } catch (e) {} }
       var code = urlCode || stored();
-      if (!code) return;
+      if (!code) {
+        // v2.2: 예전 AZC-XXXX(비공개) 값이 남아 있으면 삭제
+        try { if (localStorage.getItem(KEY)) localStorage.removeItem(KEY); } catch (e) {}
+        return;
+      }
       var frame = document.getElementById("betaForm");
       if (frame) frame.src = FORM + "?embedded=true&usp=pp_url&" + ENTRY + "=" + encodeURIComponent(code);
       var fallback = document.getElementById("fallbackLink");
@@ -195,6 +248,40 @@
       }
       var sub = document.getElementById("refAppliedSub");
       if (sub) sub.hidden = false;
+    })();
+
+    /* v2.2: Beta 신청 완료 후 따뜻한 공유 안내 — 폼 제출(iframe 재로드) 뒤 카드로 안내 */
+    (function () {
+      var card = document.getElementById("warmShareCard");
+      var copyBtn = document.getElementById("warmShareCopy");
+      var SHARE_URL = "https://www.azc.kr/beta100.html";
+      function highlight() {
+        if (!card) return;
+        card.classList.add("flash");
+        if (card.scrollIntoView) setTimeout(function () { card.scrollIntoView({ behavior: "smooth", block: "center" }); }, 120);
+      }
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var done = function () { copyBtn.textContent = "✅ 링크를 복사했어요"; setTimeout(function () { copyBtn.textContent = SHARE_URL + " 링크 복사"; }, 1800); };
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(SHARE_URL).then(done).catch(function () {}); return; }
+          } catch (e) {}
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = SHARE_URL; ta.style.position = "fixed"; ta.style.top = "-1000px";
+            document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); document.body.removeChild(ta); done();
+          } catch (e) {}
+        });
+      }
+      var frame = document.getElementById("betaForm");
+      if (frame) {
+        var loads = 0;
+        frame.addEventListener("load", function () {
+          loads += 1;
+          if (loads >= 2) highlight();
+        });
+      }
     })();
   </script>
 </body>
