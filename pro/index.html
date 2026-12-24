@@ -1219,16 +1219,16 @@
       align-items: center;
       width: 100%;
       margin: 0;
-      min-height: 22px;
-      padding: 5px 7px;
+      min-height: 36px;
+      padding: 7px 18px;
       border-radius: 8px;
       border: 1px solid #F5C85B;
       background: rgba(15, 22, 36, 0.55);
       color: #FFE8A3;
       font-family: inherit;
-      font-size: clamp(8.5px, 2.35vw, 10.5px);
-      letter-spacing: -0.04em;
-      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: 0.02em;
+      font-weight: 700;
       line-height: 1.2;
       text-align: center;
       cursor: pointer;
@@ -1275,8 +1275,8 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
     .disclaimer-banner .glyph {
-      width: 12px;
-      height: 12px;
+      width: 15px;
+      height: 15px;
       color: #F5C85B;
       flex-shrink: 0;
     }
@@ -1285,6 +1285,14 @@
     }
     html[lang="ja"] .disclaimer-banner {
       letter-spacing: -0.05em;
+    }
+    @media (min-width: 600px) {
+      .disclaimer-banner { min-height: 36px; padding: 7px 18px; font-size: 14.5px; font-weight: 700; letter-spacing: 0.02em; }
+      .disclaimer-banner .glyph { width: 15px; height: 15px; }
+    }
+    @media (max-width: 480px) {
+      .disclaimer-banner { min-height: 32px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; }
+      .disclaimer-banner .glyph { width: 13px; height: 13px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .disclaimer-banner,
@@ -2178,6 +2186,21 @@
     }
     .rp-tier-notice { padding: 9px 11px; border-radius: 10px; font-size: 12px; line-height: 1.45; background: var(--blue-bg); color: var(--blue); }
     .chip.rp-locked { opacity: 0.42; }
+    /* v1.9 Friend referral bonus card (Refresh +1) */
+    .rp-ref-card { padding: 12px 14px; border-radius: 12px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; display: grid; gap: 7px; font-size: 13px; }
+    .rp-ref-title { font-weight: 800; font-size: 13px; color: #1E3A8A; }
+    .rp-ref-code-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rp-ref-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 800; letter-spacing: 0.5px; color: #111827; background: #FFFFFF; border: 1px dashed #93C5FD; border-radius: 8px; padding: 4px 10px; min-width: 0; overflow-wrap: anywhere; }
+    .rp-ref-copy { min-height: 38px; justify-content: center; font-weight: 700; font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
+    .rp-ref-bonus { font-weight: 800; color: #1D4ED8; }
+    .rp-ref-notice { font-size: 12px; line-height: 1.45; color: #1E40AF; }
+    @media (prefers-color-scheme: dark) {
+      .rp-ref-card { background: #172554; border-color: #1E40AF; color: #DBEAFE; }
+      .rp-ref-title { color: #DBEAFE; }
+      .rp-ref-code { background: #0B1220; color: #F9FAFB; border-color: #3B82F6; }
+      .rp-ref-bonus { color: #93C5FD; }
+      .rp-ref-notice { color: #BFDBFE; }
+    }
     /* Refresh Ticket Shop */
     .tk-sheet { max-width: 440px; max-height: 84vh; display: flex; flex-direction: column; overflow: hidden; gap: 0; padding: 0; }
     .tk-head { flex-shrink: 0; padding: 14px 16px 12px; border-bottom: 1px solid #E5E7EB; }
@@ -2688,6 +2711,15 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <div style="display:flex;justify-content:space-between;gap:10px;"><span class="rp-k" id="rpKWait">남은 대기시간</span><strong id="rpWaitText">0일</strong></div>
         </div>
         <div id="rpTierNotice" class="rp-tier-notice" hidden></div>
+        <div class="rp-ref-card" id="rpRefCard">
+          <div class="rp-ref-title" id="rpRefTitle">🎁 내 추천 코드 · 친구 추천 이벤트</div>
+          <div class="rp-ref-code-row">
+            <strong class="rp-ref-code" id="rpRefCode">AZC-XXXX</strong>
+            <button class="chip rp-ref-copy" id="btnRpCopyRefCode" type="button">📋 코드 복사</button>
+          </div>
+          <div class="rp-ref-bonus" id="rpRefBonus">보유 추가 Refresh: 0회</div>
+          <div class="rp-ref-notice" id="rpRefNotice">친구가 가입 시 내 추천 코드를 입력하면 Refresh 추가 +1회가 자동 지급돼요! (월 최대 5회)</div>
+        </div>
         <div class="card-cap" id="rpMessage" style="line-height:1.5;font-size:13px;"></div>
         <div class="card-cap" id="rpPolicyNote" style="padding:8px 10px;border-radius:8px;background:#FFFBEB;color:#92400E;font-size:12px;line-height:1.45;">
           회원 등급(Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 서버(refresh_status · refresh_consume) 응답이 오면 서버 기준을 우선 적용합니다.
@@ -6540,18 +6572,31 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     function fitDisclaimerBanner() {
       const banner = document.getElementById("disclaimerBanner");
       if (!banner) return;
-      const base = parseFloat(getComputedStyle(banner).fontSize) || 10;
+      const base = parseFloat(getComputedStyle(banner).fontSize) || 14;
+      // Lettered banner: never shrink below 11px (desktop 14.5px · mobile 12.5px)
+      const minPx = 11;
       banner.querySelectorAll(".db-slide").forEach(slide => {
         slide.style.fontSize = "";
+        slide.style.whiteSpace = "";
         const text = slide.querySelector(".db-text");
         if (!text) return;
+        text.style.whiteSpace = "";
         const icon = slide.querySelector(".glyph");
         const extra = icon ? (icon.getBoundingClientRect().width + 4) : 0;
         const avail = slide.clientWidth - extra;
         const tw = text.getBoundingClientRect().width;
         if (avail > 0 && tw > avail + 0.5) {
           const scale = Math.max(0.6, avail / tw);
-          slide.style.fontSize = (base * scale).toFixed(2) + "px";
+          const fitted = base * scale;
+          const floorPx = Math.min(base, minPx);
+          if (fitted >= floorPx) {
+            slide.style.fontSize = fitted.toFixed(2) + "px";
+          } else {
+            // Long text (e.g. EN) at the 11px floor: keep readable size and wrap to 2 lines instead of tiny type
+            slide.style.fontSize = floorPx.toFixed(2) + "px";
+            slide.style.whiteSpace = "normal";
+            text.style.whiteSpace = "normal";
+          }
         }
       });
     }
@@ -6793,6 +6838,9 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const hasSignal = isCooldown || (res.ok === true && (res.canRefresh !== undefined || res.welcomeAvailable !== undefined || res.nextAvailableAt !== undefined || res.remainingDays !== undefined || res.lastRefreshAt !== undefined));
       if (!hasSignal) return null;
       const allowed = isCooldown ? false : !!res.canRefresh;
+      // v1.9: bonusRefresh(보유 추가 Refresh 티켓) · refCode(내 추천 코드) · regularAvailable
+      const bonusRefresh = Math.max(0, Number(res.bonusRefresh) || 0);
+      const refCode = String(res.refCode || "").trim().toUpperCase();
       let nextDate = null;
       if (res.nextAvailableAt) {
         const d = new Date(res.nextAvailableAt);
@@ -6814,6 +6862,10 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         waitHours: waitHours,
         lastStr: lastStr,
         count: res.count !== undefined ? Number(res.count) || 0 : null,
+        bonusRefresh: bonusRefresh,
+        refCode: refCode,
+        regularAvailable: (res.regularAvailable === undefined || res.regularAvailable === null) ? null : !!res.regularAvailable,
+        usedBonus: res.usedBonus === true,
         source: "server"
       };
     }
@@ -6859,7 +6911,17 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         consumeWait: "아직 Refresh할 수 없어요. 다음 가능일을 확인해 주세요.",
         serverNote: " · 서버 기준",
         cleared: "테스트용 Refresh·웰컴 기록을 초기화했어요",
-        policyNote: "회원 등급(Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 서버(refresh_status · refresh_consume) 응답이 오면 서버 기준을 우선 적용합니다."
+        policyNote: "회원 등급(Free · Beta · Pro)에 맞춰 Refresh 정책이 자동 고정됩니다. 서버(refresh_status · refresh_consume) 응답이 오면 서버 기준을 우선 적용합니다.",
+        refTitle: "🎁 내 추천 코드 · 친구 추천 이벤트",
+        refBonus: "보유 추가 Refresh: {n}회",
+        refNotice: "친구가 가입 시 내 추천 코드를 입력하면 Refresh 추가 +1회가 자동 지급돼요! (월 최대 5회)",
+        refCopy: "📋 코드 복사",
+        refCopied: "추천 코드 {code}를 복사했어요",
+        refCopyNone: "로그인하면 내 추천 코드가 표시됩니다",
+        stBonus: "추가 티켓 사용 가능 ({n}회)",
+        runBonus: "Refresh 실행 (추가 티켓 {n}회 사용)",
+        msgBonus: "기본 Refresh 쿨다운 중이에요. 보유 추가 Refresh {n}회를 지금 사용할 수 있습니다.",
+        consumeBonusOk: "추가 Refresh 티켓 1회를 사용했어요. 최신 정보로 갱신합니다. (남은 추가 Refresh: {n}회)",
       },
       en: {
         title: "Refresh Policy",
@@ -6886,7 +6948,17 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         consumeWait: "Refresh is not available yet. Check the next available date.",
         serverNote: " · server-based",
         cleared: "Test Refresh/welcome records cleared",
-        policyNote: "Refresh policy is locked to your member tier (Free · Beta · Pro). When the server (refresh_status · refresh_consume) responds, the server rule takes priority."
+        policyNote: "Refresh policy is locked to your member tier (Free · Beta · Pro). When the server (refresh_status · refresh_consume) responds, the server rule takes priority.",
+        refTitle: "🎁 My Referral Code · Friend Referral Event",
+        refBonus: "Extra Refresh tickets: {n}",
+        refNotice: "When a friend signs up with your referral code, you automatically get +1 extra Refresh! (Up to 5/month)",
+        refCopy: "📋 Copy code",
+        refCopied: "Copied referral code {code}",
+        refCopyNone: "Sign in to see your referral code",
+        stBonus: "Bonus ticket available ({n})",
+        runBonus: "Run Refresh (use bonus ticket {n})",
+        msgBonus: "Your regular Refresh is cooling down. You can use {n} extra Refresh ticket(s) now.",
+        consumeBonusOk: "Used 1 extra Refresh ticket. Updating with the latest data. (Remaining: {n})",
       },
       ja: {
         title: "データ Refresh 方針",
@@ -6913,7 +6985,17 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         consumeWait: "まだ Refresh できません。次回可能日をご確認ください。",
         serverNote: " · サーバー基準",
         cleared: "テスト用 Refresh・ウェルカム記録を初期化しました",
-        policyNote: "会員ランク（Free · Beta · Pro）に合わせて Refresh 方針が固定されます。サーバー（refresh_status · refresh_consume）の応答がある場合はサーバー基準を優先します。"
+        policyNote: "会員ランク（Free · Beta · Pro）に合わせて Refresh 方針が固定されます。サーバー（refresh_status · refresh_consume）の応答がある場合はサーバー基準を優先します。",
+        refTitle: "🎁 私の紹介コード · お友達紹介イベント",
+        refBonus: "保有追加 Refresh: {n}回",
+        refNotice: "お友達が登録時に紹介コードを入力すると、Refresh 追加 +1回が自動付与されます！（月最大5回）",
+        refCopy: "📋 コードをコピー",
+        refCopied: "紹介コード {code} をコピーしました",
+        refCopyNone: "ログインすると紹介コードが表示されます",
+        stBonus: "追加チケット利用可能（{n}回）",
+        runBonus: "Refresh 実行（追加チケット {n}回を使用）",
+        msgBonus: "通常の Refresh はクールダウン中です。保有の追加 Refresh {n}回を今すぐ使えます。",
+        consumeBonusOk: "追加 Refresh チケットを1回使用しました。最新情報に更新します。（残り追加 Refresh: {n}回）",
       }
     };
     function rpLang() {
@@ -6928,9 +7010,13 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const welcomeUsed = localStorage.getItem(RP_WELCOME_KEY) === "1";
       const local = evalRefreshPolicy(plan, lastIso, welcomeUsed, new Date());
       const sv = (rpServerStatus && (!rpServerStatus.tier || rpNormalizeTier(rpServerStatus.tier) === plan)) ? rpServerStatus : null;
+      // v1.9: 보유 추가 Refresh 티켓(bonusRefresh) · 내 추천 코드(refCode)
+      const bonusN = sv ? (sv.bonusRefresh || 0) : 0;
+      const rpSessNow = getRpSession();
+      const refCodeNow = ((sv && sv.refCode) ? sv.refCode : ((rpSessNow && rpSessNow.myCode) ? String(rpSessNow.myCode) : "")).trim().toUpperCase();
       const st = sv ? {
         allowed: !!sv.allowed,
-        reason: sv.allowed ? (sv.welcome ? "welcome" : "regular") : "wait",
+        reason: sv.allowed ? (sv.welcome ? "welcome" : ((sv.regularAvailable === false && bonusN > 0) ? "bonus" : "regular")) : "wait",
         lastStr: sv.lastStr || local.lastStr,
         nextDate: sv.nextDate || local.nextDate,
         waitDays: (sv.waitDays !== null && sv.waitDays !== undefined) ? sv.waitDays : local.waitDays,
@@ -6959,7 +7045,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 
       const statusEl = document.getElementById("rpStatusText");
       if (statusEl) {
-        statusEl.textContent = st.allowed ? (st.reason === "welcome" ? T.stWelcome : T.stOk) : T.stWait;
+        statusEl.textContent = st.allowed ? (st.reason === "welcome" ? T.stWelcome : (st.reason === "bonus" ? T.stBonus.replace("{n}", String(bonusN)) : T.stOk)) : T.stWait;
         const dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
         statusEl.style.color = st.allowed ? (dark ? "#4ADE80" : "#15803D") : (dark ? "#FBBF24" : "#B45309");
       }
@@ -6968,7 +7054,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       document.getElementById("rpWaitText").textContent = st.waitDays > 0 ? `${st.waitDays}${T.dayUnit}` : ((st.waitHours || 0) > 0 ? `${st.waitHours}${T.hourUnit}` : `0${T.dayUnit}`);
 
       let msg;
-      if (plan === "free") msg = st.reason === "welcome" ? T.msgFreeWelcome : (st.allowed ? T.msgFreeOk : T.msgFreeWait.replace("{next}", fmtDotDate(st.nextDate)));
+      if (st.reason === "bonus") msg = T.msgBonus.replace("{n}", String(bonusN));
+      else if (plan === "free") msg = st.reason === "welcome" ? T.msgFreeWelcome : (st.allowed ? T.msgFreeOk : T.msgFreeWait.replace("{next}", fmtDotDate(st.nextDate)));
       else if (plan === "beta") msg = st.reason === "welcome" ? T.msgBetaWelcome : (st.allowed ? T.msgBetaOk : T.msgBetaWait.replace("{next}", fmtDotDate(st.nextDate)));
       else msg = st.allowed ? T.msgProOk : T.msgProWait.replace("{last}", st.lastStr || T.none).replace("{next}", fmtDotDate(st.nextDate));
       if (st.source === "server") msg += T.serverNote;
@@ -6989,9 +7076,20 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         pvBtn.textContent = T.previewBtn + (previewOn ? T.on : T.off);
       }
       const reqBtn = document.getElementById("btnRpRequest");
-      if (reqBtn) reqBtn.textContent = st.allowed ? T.runRefresh : T.waitInfo;
+      if (reqBtn) reqBtn.textContent = st.allowed ? (st.reason === "bonus" ? T.runBonus.replace("{n}", String(bonusN)) : T.runRefresh) : T.waitInfo;
       const noteEl = document.getElementById("rpPolicyNote");
       if (noteEl) noteEl.textContent = T.policyNote;
+      // v1.9: 내 추천 코드 · 친구 추천 이벤트 카드 (추천인 Refresh 추가 +1회 자동 지급)
+      const refTitleEl = document.getElementById("rpRefTitle");
+      if (refTitleEl) refTitleEl.textContent = T.refTitle;
+      const refCodeEl = document.getElementById("rpRefCode");
+      if (refCodeEl) refCodeEl.textContent = refCodeNow || "AZC-XXXX";
+      const refBonusEl = document.getElementById("rpRefBonus");
+      if (refBonusEl) refBonusEl.textContent = T.refBonus.replace("{n}", String(bonusN));
+      const refNoticeEl = document.getElementById("rpRefNotice");
+      if (refNoticeEl) refNoticeEl.textContent = T.refNotice;
+      const refCopyBtn = document.getElementById("btnRpCopyRefCode");
+      if (refCopyBtn) refCopyBtn.textContent = T.refCopy;
     }
     function showRpTierBlocked(targetTier) {
       const T = RP_I18N[rpLang()] || RP_I18N.ko;
@@ -7021,6 +7119,39 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     });
     document.getElementById("refreshPolicyBackdrop").addEventListener("click", (e) => {
       if (e.target.id === "refreshPolicyBackdrop") e.target.classList.remove("open");
+    });
+    function rpRefCodeCandidate() {
+      const sv = rpServerStatus && rpServerStatus.refCode ? rpServerStatus.refCode : "";
+      const s = getRpSession();
+      return String(sv || (s && s.myCode) || "").trim().toUpperCase();
+    }
+    function rpCopyTextFallback(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function rpCopyText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => rpCopyTextFallback(text));
+        }
+      } catch (e) {}
+      return Promise.resolve(rpCopyTextFallback(text));
+    }
+    document.getElementById("btnRpCopyRefCode").addEventListener("click", () => {
+      const T = RP_I18N[rpLang()] || RP_I18N.ko;
+      const code = rpRefCodeCandidate();
+      if (!code) { if (typeof showToast === "function") showToast(T.refCopyNone); return; }
+      rpCopyText(code).then(ok => { if (typeof showToast === "function") showToast(ok ? T.refCopied.replace("{code}", code) : code); });
     });
     function selectRpTier(tier) {
       const memberTier = getMemberTier();
@@ -7070,6 +7201,16 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           }
           // unauthorized · post_required · invalid action(구버전) 등은 안내 박스 폴백
           showNotice();
+          return;
+        }
+        if (json.usedBonus === true) {
+          // v1.9: 기본 쿨다운 중 보유 추가 Refresh 티켓 1회 사용됨 {ok:true, usedBonus:true, bonusRefresh}
+          const nLeft = Math.max(0, Number(json.bonusRefresh) || 0);
+          if (rpServerStatus) rpServerStatus.bonusRefresh = nLeft;
+          fetchRpServerStatus(true).then(() => {
+            renderRefreshPolicy();
+            done(T.consumeBonusOk.replace("{n}", String(nLeft)));
+          });
           return;
         }
         if (json.usedWelcome !== undefined || json.lastRefreshAt !== undefined) {
