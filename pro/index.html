@@ -2493,7 +2493,7 @@
       .pickle-helper-body { --pk-red: #FF6B6D; --pk-orange: #F5A623; --pk-blue: #6EA8FF; --pk-green: #3DD68C; --pk-gold: #F5C85B; --pk-violet: #B69CFF; --pk-red-t: #FF9A9C; --pk-orange-t: #FFC46B; --pk-blue-t: #9CC4FF; --pk-green-t: #6FE0A8; --pk-gold-t: #F7D179; --pk-violet-t: #CDBBFF; --pk-red-bg: rgba(255, 107, 109, 0.18); --pk-orange-bg: rgba(245, 166, 35, 0.18); --pk-blue-bg: rgba(110, 168, 255, 0.18); --pk-green-bg: rgba(61, 214, 140, 0.18); --pk-gold-bg: rgba(245, 200, 91, 0.18); --pk-violet-bg: rgba(182, 156, 255, 0.18); }
     }
     .pk-slides { min-width: 0; }
-    .pk-slide-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; min-width: 0; max-width: 100%; overscroll-behavior-x: contain; border-radius: 14px; }
+    .pk-slide-track { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; min-width: 0; max-width: 100%; overscroll-behavior-x: contain; border-radius: 14px; transition: height 0.25s ease; }
     .pk-slide-track::-webkit-scrollbar { display: none; }
     .pk-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; box-sizing: border-box; }
     .pk-sl-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
@@ -2587,7 +2587,7 @@
     .pk-fun { font-size: 11.5px; line-height: 1.45; color: var(--text); background: var(--fill); border-radius: 10px; padding: 7px 9px; font-weight: 600; }
     @media (prefers-reduced-motion: reduce) {
       .pk-pin[data-pk-pos="PS"] .pk-pin-ball { animation: none; }
-      .pk-wseg, .pk-pin-in, .pk-dot, .pk-gen-btn, .pk-slide-btn { transition: none !important; }
+      .pk-wseg, .pk-pin-in, .pk-dot, .pk-gen-btn, .pk-slide-btn, .pk-slide-track { transition: none !important; }
     }
     /* Hide floating account / install pills while a sheet or modal is open */
     body:has(.backdrop.open) #azcxLogoutPill,
@@ -5829,16 +5829,24 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     function pkSetDots(dots) {
       dots.forEach((d, i) => d.classList.toggle("on", i === pkSlide));
     }
-    function pkBindSlides() {
+    function pkSyncSlideHeight() {
+  const track = document.querySelector("#pickleHelperBody .pk-slide-track");
+  if (!track) return;
+  const sl = track.children[pkSlide];
+  if (sl && sl.offsetHeight) track.style.height = sl.offsetHeight + "px";
+}
+function pkBindSlides() {
       const track = document.querySelector("#pickleHelperBody .pk-slide-track");
       if (!track) return;
       const dots = Array.prototype.slice.call(document.querySelectorAll("#pickleHelperBody .pk-slide-dots .pk-dot"));
       if (!dots.length) return;
       const center = (i) => Math.max(0, Math.min(dots.length - 1, i)) * (track.clientWidth || 0);
+  const sizeTrack = (i) => { const sl = track.children[i]; if (sl && sl.offsetHeight) track.style.height = sl.offsetHeight + "px"; };
+  sizeTrack(pkSlide);
       const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       const goTo = (i, smooth) => {
         pkSlide = Math.max(0, Math.min(dots.length - 1, i));
-        const left = center(pkSlide);
+        const left = center(pkSlide); sizeTrack(pkSlide);
         if (!smooth || reduce || !track.scrollTo) { track.scrollLeft = left; }
         else { try { track.scrollTo({ left: left, behavior: "smooth" }); } catch (e) { track.scrollLeft = left; } }
         pkSetDots(dots);
@@ -5846,7 +5854,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       track.onscroll = () => {
         const w = track.clientWidth || 1;
         const i = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / w)));
-        if (i !== pkSlide) { pkSlide = i; pkSetDots(dots); }
+        if (i !== pkSlide) { pkSlide = i; pkSetDots(dots); sizeTrack(i); }
       };
       const prev = document.querySelector("#pickleHelperBody .pk-slide-prev");
       const next = document.querySelector("#pickleHelperBody .pk-slide-next");
@@ -5970,7 +5978,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         pkSlide = 0; const si0 = el("pickleHelperSearch");
         if (si0) si0.value = "";
         renderPickleHelper();
-        backdrop.classList.add("open");
+        backdrop.classList.add("open"); if (typeof requestAnimationFrame === "function") requestAnimationFrame(pkSyncSlideHeight);
       };
       const close = () => backdrop.classList.remove("open");
       fab.addEventListener("click", open);
