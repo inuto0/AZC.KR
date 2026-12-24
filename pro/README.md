@@ -27,7 +27,7 @@
 | `GET ?action=latest` | 페이지 열 때 자동 + 상단 ↻ 버튼 + ⋮ 메뉴 「실시간 데이터 새로고침」 | AZC X 최신 229+종목(점수·등급·프로파일·이전점수·Δ·기준일·현재가·공정가·배당·모멘텀·판정)을 받아 `localStorage`의 `azcx_live_catalog`에 캐시하고, 대시보드에 이미 있는 종목의 시세·점수 필드만 갱신합니다. **사용자의 `holding`·메모(`dash_note_*`)·보유 금액(`dash_holding_*`)·별표·거래 내역은 절대 덮어쓰지 않습니다.** |
 | `GET ?action=quote&ticker=...` | 종목 상세 시트의 「이 종목 최신 AZC X 점수 불러오기」 | 해당 종목 1개의 최신 점수 + 이력을 즉시 갱신합니다. |
 | `GET ?action=history&tickers=...` | `추이` 탭에서 종목 비교(최대 3종목) | 실제 누적 점수 이력을 받아 `dash_score_history`에 캐시해 여러 점의 추이 곡선을 그립니다. |
-| `GET ?action=request&ticker=...&name=...&source=azc-x-pwa` | `+ 종목 추가`에서 실시간 카탈로그에 없는 종목을 등록할 때 | 종목을 **「분석 요청됨」** 으로 추가하고, `AZCx_Master`의 `Requested_Tickers` 탭에 자동 접수합니다. 토스트: 「AZCx_Master에 분석 요청이 접수되었어요 (다음 화요일 업데이트에 반영)」 |
+| `GET ?action=request&ticker=...&name=...&source=azc-x-pwa` | `+ 종목 추가`에서 실시간 카탈로그에 없는 종목을 등록할 때 | 종목을 **「분석 요청됨」** 으로 추가하고, `AZCx_Master`의 `Requested_Tickers` 탭에 자동 접수합니다. 토스트: 「AZCx_Master에 분석 요청이 접수되었어요 (약 15~30분 내 자동 분석·반영)」 |
 
 - **오프라인 폴백**: 네트워크가 없으면 마지막으로 캐시한 `azcx_live_catalog`·대시보드 데이터로 계속 동작합니다. 첫 방문부터 오프라인이면 아래 공개 샘플 20종목으로 표시됩니다.
 - 서비스 워커(`sw.js`)는 **같은 출처(azc.kr) 정적 파일만** 캐시합니다. Apps Script 호출은 서비스 워커를 거치지 않고 네트워크로 직접 나갑니다.
@@ -100,6 +100,6 @@
 | 홈 화면 설치 버튼이 안 보임 | HTTPS인지, `manifest.json`·`icon-192.png`·`icon-512.png`·`sw.js`가 200인지 확인 |
 | 오프라인에서 안 열림 | 한 번 온라인으로 연 뒤 다시 시도. DevTools Application → Cache Storage에 `azc-x-pro-v3.1.5-live`가 있는지 확인 |
 | 실시간 점수가 안 바뀜 | `⋮` → 「실시간 데이터 새로고침」을 누르거나 ↻ 버튼으로 다시 시도. 마지막 동기화 실패 문구가 뜨면 잠시 후 재시도(오프라인은 캐시로 계속 동작) |
-| 새 종목에 「분석 요청됨」이 뜸 | 정상입니다. `AZCx_Master`의 `Requested_Tickers`에 접수되어 다음 화요일 업데이트에 반영됩니다 |
+| 새 종목에 「분석 요청됨」이 뜸 | 정상입니다. `AZCx_Master`의 `Requested_Tickers`에 접수되어 약 15~30분 내 자동 분석·반영됩니다 |
 | 예시 종목으로 되돌리고 싶음 | 브라우저 사이트 데이터 삭제(= localStorage 초기화) 후 새로고침 |
 | 언어·통화가 안 바뀜 | `⋮` 메뉴에서 변경 후 새로고침. 값은 해당 브라우저에만 저장됨 |

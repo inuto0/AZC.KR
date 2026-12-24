@@ -2808,6 +2808,9 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <span class="db-slide" data-slide="1" aria-hidden="true">
           <span class="db-text db-slogan">🧭 한·미·일 주식·ETF의 나침반, AZC X pro</span>
         </span>
+        <span class="db-slide" data-slide="2" aria-hidden="true">
+          <span class="db-text db-news">📢 신규 종목도 약 15~30분 내 자동 분석·반영 (전체 268+종목 매주 화요일)</span>
+        </span>
       </button>
       <div class="hero-top">
         <div class="hero-brand">
@@ -3301,7 +3304,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       <div class="suggest-box" id="addSuggestBox" role="listbox" aria-label="유사 종목 추천"></div>
       <div class="gen-banner" id="addGenBanner">
         <strong>AZCx_Master에 분석 요청이 접수되었어요</strong>
-        <span id="addGenBannerSub">다음 화요일 정기 업데이트에 반영됩니다.</span>
+        <span id="addGenBannerSub">약 15~30분 내 자동 분석·반영됩니다.</span>
       </div>
 
       <div style="display:none;" aria-hidden="true">
@@ -4080,7 +4083,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           showToast(`${st.name} 최신 AZC X 점수 ${st.score}점 ${st.grade || ""}`.trim());
         } else if (json && json.ok === true && json.found === false) {
           logTickerRequest(tk, st.name || tk);
-          showToast("AZCx_Master에 분석 요청이 접수되었어요 (다음 화요일 업데이트에 반영)");
+          showToast("AZCx_Master에 분석 요청이 접수되었어요 (약 15~30분 내 자동 분석·반영)");
         } else {
           showToast("최신 데이터를 불러오지 못했어요");
         }
@@ -4753,7 +4756,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         html += `
           <div style="padding:6px 4px 2px;">
             <button class="gen-action" id="btnAddRequestGen" type="button">
-              "${escapeHtml(q)}" AZC X 분석 요청 (다음 화요일 업데이트 반영)
+              "${escapeHtml(q)}" AZC X 분석 요청 (약 15~30분 내 자동 분석·반영)
             </button>
           </div>
         `;
@@ -4782,9 +4785,9 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           }
           logTickerRequest(tk, nm);
           const banner = document.getElementById("addGenBanner");
-          document.getElementById("addGenBannerSub").textContent = `"${nm}" 분석 요청을 AZCx_Master에 접수했습니다. 다음 화요일 업데이트에 반영됩니다.`;
+          document.getElementById("addGenBannerSub").textContent = `"${nm}" 분석 요청을 AZCx_Master에 접수했습니다. 약 15~30분 내 자동 분석·반영됩니다.`;
           banner.classList.add("open");
-          showToast("AZCx_Master에 분석 요청이 접수되었어요 (다음 화요일 업데이트에 반영)");
+          showToast("AZCx_Master에 분석 요청이 접수되었어요 (약 15~30분 내 자동 분석·반영)");
         });
       }
     }
@@ -4951,7 +4954,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       renderStocks();
       if (pendingRequest) {
         logTickerRequest(ticker, name);
-        showToast("AZCx_Master에 분석 요청이 접수되었어요 (다음 화요일 업데이트에 반영)");
+        showToast("AZCx_Master에 분석 요청이 접수되었어요 (약 15~30분 내 자동 분석·반영)");
       } else if (liveMatch) {
         showToast(`${name} 추가했어요 · 실시간 ${scoreVal}점 ${gradeVal || ""}`.trim());
       } else {
@@ -5511,6 +5514,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         langName: "한국어",
         disclaimer: "본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.",
         disclaimerSlogan: "🧭 한·미·일 주식·ETF의 나침반, AZC X pro",
+        disclaimerNews: "📢 신규 종목도 약 15~30분 내 자동 분석·반영 (전체 268+종목 매주 화요일)",
         sexyBubbleIntro: "⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼(Safe·PS) · 든든한 기둥(Everyone·P3) · 미드필더(X세대·PX) · 공격수(Gen Z·PY)의 균형이 필요해요.",
         statDelta: "±5점 변동",
         statStrong: "강력매수",
@@ -5572,6 +5576,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         langName: "English",
         disclaimer: "For reference only. All investment decisions and risks are your own responsibility.",
         disclaimerSlogan: "🧭 Your Compass for KR · US · JP Stocks & ETFs, AZC X pro",
+        disclaimerNews: "📢 New tickers auto-analyzed in ~15–30 min (all 268+ updated weekly Tue)",
         sexyBubbleIntro: "⚽ Just as a football manager never fields 11 strikers, investing needs balance: goalkeeper (Safe·PS), pillar (Everyone·P3), midfielder (Gen X·PX) and striker (Gen Z·PY).",
         statDelta: "±5pt Move",
         statStrong: "Strong Buy",
@@ -5633,6 +5638,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         langName: "日本語",
         disclaimer: "本情報は投資参考資料であり、すべての投資責任はユーザーにあります。",
         disclaimerSlogan: "🧭 韓・米・日 株式・ETFの羅針盤、AZC X pro",
+        disclaimerNews: "📢 新規銘柄も約15〜30分で自動分析・反映（全268+銘柄は毎週火曜更新）",
         sexyBubbleIntro: "⚽ サッカーの監督が FW だけ 11 人並べないように、投資もゴールキーパー（Safe·PS）・柱（Everyone·P3）・ミッドフィルダー（X世代·PX）・フォワード（Gen Z·PY）のバランスが必要です。",
         statDelta: "±5点 変動",
         statStrong: "強力買い",
@@ -6338,6 +6344,8 @@ function pkBindSlides() {
       if (disc) disc.textContent = d.disclaimer;
       const slogan = document.querySelector(".disclaimer-banner .db-slogan");
       if (slogan) slogan.textContent = d.disclaimerSlogan;
+      const news = document.querySelector(".disclaimer-banner .db-news");
+      if (news) news.textContent = d.disclaimerNews;
       const sexyIntro = document.getElementById("sexyBubbleIntro");
       if (sexyIntro && d.sexyBubbleIntro) sexyIntro.textContent = d.sexyBubbleIntro;
       if (typeof window.azcxBannerFit === "function") window.azcxBannerFit();
@@ -6677,7 +6685,7 @@ function pkBindSlides() {
             <div class="guide-step"><span class="guide-num">1</span><div>우측 상단 <strong>+</strong> 버튼 → <strong>종목 직접 추가</strong>를 누릅니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div>화면에는 <strong>종목명</strong>과 <strong>티커 / 종목코드</strong> 2개 칸만 보입니다. 둘 중 하나만 입력해도 바로 아래 유사 종목이 나타납니다. (예: <code>삼성</code> → 삼성전자 · 삼성증권 · 삼성화재)</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div>추천 종목을 누르면 시장·점수·공정가·배당·프로파일 정보가 자동으로 채워져 <strong>보유종목에 추가하기</strong> 한 번으로 완료됩니다.</div></div>
-            <div class="guide-step"><span class="guide-num">4</span><div>목록에 없는 신규 종목은 자동으로 <strong>AZCx_Master에 분석 요청</strong>이 접수되고, 다음 화요일 정기 업데이트에 반영됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div>목록에 없는 신규 종목은 자동으로 <strong>AZCx_Master에 분석 요청</strong>이 접수되고, 약 15~30분 내 자동 분석·반영됩니다.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. 매매 내역 기록</div>
@@ -6806,7 +6814,7 @@ function pkBindSlides() {
           <div class="guide-card">
             <div class="guide-card-title">3. 실시간 AZC X 연동</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>실시간 데이터 새로고침</strong>: 상단 ↔(↻) 버튼 또는 ⋮ 메뉴에서 AZC X 최신 점수·등급·프로파일을 바로 불러옵니다. 오프라인일 때는 저장된 캐시·샘플 데이터로 계속 동작합니다.</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div><strong>새 종목 분석 요청</strong>: 목록에 없는 종목을 추가하면 자동으로 분석 요청이 접수되어 다음 화요일 정기 업데이트에 반영됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>새 종목 분석 요청</strong>: 목록에 없는 종목을 추가하면 자동으로 분석 요청이 접수되어 약 15~30분 내 자동 분석·반영됩니다.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">4. 무료 회원 가입 · 홈 화면 앱 설치 · ⋮ 메뉴 스크롤</div>
@@ -6876,7 +6884,7 @@ function pkBindSlides() {
             <div class="guide-card-title">1. Add Stock</div>
             <div class="guide-step"><span class="guide-num">1</span><div>Tap <strong>+</strong> → <strong>Add Stock</strong>.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div>Only two fields appear: <strong>Name</strong> and <strong>Ticker</strong>. Matching suggestions appear right underneath.</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div>Select a match to auto-fill the live score, fair value, yield, and profile. Unlisted tickers are automatically submitted to the AZC X analysis queue for the next Tuesday update.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div>Select a match to auto-fill the live score, fair value, yield, and profile. Unlisted tickers are automatically submitted to the AZC X analysis queue and auto-analyzed and reflected within about 15–30 minutes.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. Log Trade</div>

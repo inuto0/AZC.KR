@@ -346,6 +346,29 @@ button { color: inherit; }
   .beta-modal { padding: 36px 24px 28px; }
 }
 
+/* ---------- 2026.12.25 AZC X pro update notice (above #azc-apps) ---------- */
+.azc-upd { width: min(calc(100% - 40px), var(--container)); margin: 0 auto; }
+.azc-upd-card { border: 1px solid #F0D28A; border-radius: 14px; background: linear-gradient(180deg, #FFFCF3 0%, #FFF6DC 100%); box-shadow: var(--shadow-sm); overflow: hidden; }
+.azc-upd-card > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 11px 16px; cursor: pointer; user-select: none; }
+.azc-upd-card > summary::-webkit-details-marker { display: none; }
+.azc-upd-sum { flex: 1 1 auto; min-width: 0; color: #5B3E00; font-size: .9rem; font-weight: 800; line-height: 1.45; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
+.azc-upd-chev { flex: 0 0 auto; color: #9A6B00; font-size: .9rem; line-height: 1; transition: transform .2s ease; }
+.azc-upd-card[open] .azc-upd-chev { transform: rotate(180deg); }
+.azc-upd-card > summary:focus-visible { outline: 2px solid var(--blue-600); outline-offset: -2px; border-radius: 14px; }
+.azc-upd-body { padding: 4px 16px 14px; border-top: 1px dashed #E8CC8B; color: #4A3B15; font-size: .86rem; line-height: 1.65; }
+.azc-upd-body ul { margin: 10px 0 12px; padding-left: 18px; }
+.azc-upd-body li + li { margin-top: 3px; }
+.azc-upd-body strong { color: #3E2E05; font-weight: 800; }
+.azc-upd-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border-radius: 999px; background: var(--navy-900); color: #fff; font-size: .84rem; font-weight: 800; letter-spacing: -.01em; transition: background .2s ease, transform .2s ease; }
+.azc-upd-btn:hover { background: var(--blue-700); transform: translateY(-1px); }
+.azc-upd-btn:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 2px; }
+@media (max-width: 680px) {
+  .azc-upd { width: min(calc(100% - 32px), var(--container)); }
+  .azc-upd-card > summary { padding: 10px 12px; gap: 8px; }
+  .azc-upd-sum { font-size: .82rem; }
+  .azc-upd-body { padding: 4px 12px 12px; font-size: .8rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
