@@ -1242,7 +1242,7 @@
       .sponsor-wrap > div { display: flex !important; flex-wrap: nowrap !important; justify-content: center; gap: 5px !important; padding: 5px 8px !important; font-size: 11.5px !important; font-weight: 600 !important; border-radius: 9px !important; background: rgba(120, 105, 75, 0.07) !important; border: 1px solid rgba(120, 105, 75, 0.15) !important; color: #4A463D !important; line-height: 1.4 !important; max-width: 100%; }
       .sponsor-wrap > div a { white-space: nowrap; }
       .sponsor-wrap > div span { opacity: .45; }
-      .legal-links { padding: 8px 12px 12px !important; font-size: 11px !important; }
+      .legal-links { padding: 8px 60px 12px 12px !important; font-size: 11px !important; }
       #btnPickleHelper { width: 44px !important; height: 44px !important; right: 12px !important; bottom: calc(54px + env(safe-area-inset-bottom)) !important; }
       #btnPickleHelper svg, #btnPickleHelper img { width: 26px !important; height: 26px !important; }
     }
@@ -1300,7 +1300,7 @@
 
     <div class="source-switch" id="sourceSwitch" role="tablist" aria-label="악보 보기 전환">
       <button class="source-tab active" id="tabMine" data-src="mine" type="button" role="tab" aria-selected="true">내 악보 (<span id="myCount">0</span>)</button>
-      <button class="source-tab" id="tabPd" data-src="pd" type="button" role="tab" aria-selected="false">PD 100곡</button>
+      <button class="source-tab" id="tabPd" data-src="pd" type="button" role="tab" aria-selected="false">PD 50곡</button>
     </div>
 
     <div class="card">
@@ -1329,7 +1329,7 @@
           <button class="chip" data-pdlv="4" type="button">👑 고급<span class="chip-n" id="pdCount4"></span></button>
         </div>
       </div>
-      <div class="pd-note" id="pdNote" style="display:none;">저작권 프리(Public Domain) 100곡 · Lv.1 입문 25 · Lv.2 초급 25 · Lv.3 중급 25 · Lv.4 고급 25. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.</div>
+      <div class="pd-note" id="pdNote" style="display:none;">무료 PD 50곡 (Lv.1 입문 25 · Lv.2 초급 25) · 확장팩에서 전체 PD 100곡+(중급 25 · 고급 25 포함)가 열려요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.</div>
       <div class="list" id="songList"></div>
       <div class="list" id="pdList" style="display:none;"></div>
     </div>
@@ -1495,7 +1495,7 @@
 
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div class="tr-menu-title" id="menuQuickLabel">빠른 연결</div>
-          <div class="card-cap" id="menuQuickNote">내 악보 24곡 + 퍼블릭 도메인 100곡(PD 100곡)이 앱에 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.</div>
+          <div class="card-cap" id="menuQuickNote">무료 PD 50곡 + 내 곡 20곡이 기본으로 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.</div>
           <a class="btn-ghost" id="menuDriveLink" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Google Drive 열기</a>
         </div>
 
@@ -2146,23 +2146,25 @@
         langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "언어 · 악보장 관리",
         guideBanner: "한눈에 보는 AZC 악보집", guideCta: "사용 가이드 ›", guideTitle: "AZC 악보집 사용 가이드",
         titleEdit: "악보장 이름 수정", titleSub: "상단 제목 변경", save: "저장",
-        quickLabel: "빠른 연결", quickNote: "퍼블릭 도메인 100곡(PD 100곡)이 앱에 들어 있어요. 내 곡은 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
+        quickLabel: "빠른 연결", quickNote: "무료 PD 50곡 + 내 곡 20곡이 기본으로 들어 있어요. 내 곡은 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
         levelAuto: "자동 추천 (직접 변경 가능)",
         urlLabel: "악보 링크 *",
         urlHelp: "파일 직접 업로드가 아니라 Google Drive 등 공유 링크를 연결하는 방식입니다 (링크 공개 설정 확인).",
         urlErr: "악보 링크(http/https)를 입력해 주세요.",
         titleRequired: "곡명을 입력해 주세요",
+        pdPackLocked: "중급·고급 50곡은 확장팩에서 공개돼요. 지금은 입문·초급 50곡을 무료로 이용할 수 있어요.",
+        pdPackLocked: "중급·고급 50곡은 확장팩에서 공개돼요. 지금은 입문·초급 50곡을 무료로 이용할 수 있어요.",
         emptyMineTitle: "아직 내 악보가 없어요",
-        emptyMineDesc: "오른쪽 위 + 버튼으로 내 곡을 추가하거나, 위의 PD 100곡 탭에서 무료 악보를 골라 보세요.",
+        emptyMineDesc: "오른쪽 위 + 버튼으로 내 곡을 추가하거나, 위의 PD 50곡 탭에서 무료 악보를 골라 보세요.",
         emptyMineCta: "＋ 내 곡 추가하기",
-        emptyPdCta: "PD 100곡 보기",
+        emptyPdCta: "PD 50곡 보기",
         emptyFiltered: "조건에 맞는 악보가 없어요.",
         fbTitle: "피드백 보내기", fbSub: "구글 폼으로 기능 제안·오류 제보하기",
         ptTitle: "제휴 문의", ptSub: "구글 폼으로 제휴·협업 문의하기",
         cpTitle: "앱 정보 복사", cpSub: "언어·악보 수·연습 현황 확인",
         cpHint: "위 내용을 길게 눌러 복사하세요.",
         guides: {
-          list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 <b>내 악보 | PD 100곡</b> 탭으로 오가고, 박스(전체·연습중·완곡)와 장르·난이도(🌱 입문·📘 초급·🔥 중급·👑 고급) 칩, 검색창으로 원하는 곡을 찾아요.</div>`,
+          list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 <b>내 악보 | PD 50곡</b> 탭으로 오가고, 박스(전체·연습중·완곡)와 장르·난이도(🌱 입문·📘 초급·🔥 중급·👑 고급) 칩, 검색창으로 원하는 곡을 찾아요.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 연습 횟수·난이도·메모</div>곡을 눌러 상세창에서 상태(미연습·연습중·완곡), 난이도(초급·중급·고급), <b>+1 오늘 연습</b> 버튼과 BPM·마디 메모를 저장할 수 있어요.</div><div class="guide-card"><div class="guide-card-title">연습 진행 모드 (속도 · 채점)</div>상세창의 <b>연습 진행 모드</b>에서 느리게(60)·보통(90)·빠르게(120)와 16·24·32구간을 고르세요.<br>• <b>악보 사진</b>을 불러오면 왼쪽 위부터 145% 줌인해 진행에 맞춰 자동 스크롤돼요.<br>• 지나간 구간은 <b>파랑</b>, <b>음이탈·지연 표시</b> 버튼이나 칸 터치로 <b>빨강</b> 표시!<br>• 완료 시 <b>파랑/빨강 개수 · %</b>와 5등급(🏆 마에스트로 · 🌟 참 잘했어요 · 👏 좋아요 · 💪 노력이 필요해요 · 🐢 천천히 다시 도전)이 표시돼요.</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 새 악보 추가·Drive 열기</div>오른쪽 위 <b>+</b> 버튼으로 곡명·아티스트·분류·난이도·URL을 등록하세요. 상세창의 Google Drive 버튼이나 아래 원본 주소로 악보를 열 수 있어요.</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>⋮</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 피드백 보내기, 제휴 문의, 앱 정보 복사를 이용할 수 있어요.</div>`
@@ -2172,16 +2174,18 @@
         langName: "English", sub: "Google Drive Sheet Music Library", menuTitle: "Language & Settings",
         guideBanner: "Piano Library Overview", guideCta: "Guide ›", guideTitle: "Piano Library Usage Guide",
         titleEdit: "Rename Library", titleSub: "Change the header title", save: "Save",
-        quickLabel: "Quick Actions", quickNote: "100 public-domain songs (PD 100) are built in. Add your own sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
+        quickLabel: "Quick Actions", quickNote: "50 free public-domain songs (PD 50) + 20 of your own songs are included. Add your own sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
         levelAuto: "Auto-suggested (editable)",
         urlLabel: "Sheet music link *",
         urlHelp: "Links to a shared URL (e.g. Google Drive) rather than direct file upload — make sure link sharing is enabled.",
         urlErr: "Please enter a valid sheet music URL (http/https).",
         titleRequired: "Please enter a title",
+        pdPackLocked: "Intermediate and Advanced 50 songs open with the Expansion Pack. Enjoy the 50 free Intro and Beginner songs now.",
+        pdPackLocked: "Intermediate and Advanced 50 songs open with the Expansion Pack. Enjoy the 50 free Intro and Beginner songs now.",
         emptyMineTitle: "No sheets yet",
-        emptyMineDesc: "Tap + at the top right to add your own song, or open the PD 100 tab to pick free sheet music.",
+        emptyMineDesc: "Tap + at the top right to add your own song, or open the PD 50 tab to pick free sheet music.",
         emptyMineCta: "＋ Add my song",
-        emptyPdCta: "Browse PD 100",
+        emptyPdCta: "Browse PD 50",
         emptyFiltered: "No sheets match this filter.",
         fbTitle: "Send Feedback", fbSub: "Suggest features or report issues via Google Form",
         ptTitle: "Partnership Inquiry", ptSub: "Contact for collaboration via Google Form",
@@ -2198,16 +2202,18 @@
         langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "言語・楽譜帳管理",
         guideBanner: "ピアノ練習帳ガイド", guideCta: "ガイド ›", guideTitle: "ピアノ楽譜・練習帳 ガイド",
         titleEdit: "タイトル編集", titleSub: "上部のタイトルを変更", save: "保存",
-        quickLabel: "クイック操作", quickNote: "パブリックドメイン100曲（PD 100曲）が収録済みです。マイ曲は右上の+ボタンで追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
+        quickLabel: "クイック操作", quickNote: "無料PD 50曲 + マイ曲 20曲が基本で収録されています。マイ曲は右上の+ボタンで追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
         levelAuto: "自動おすすめ（変更可）",
         urlLabel: "楽譜リンク *",
         urlHelp: "ファイル直接アップロードではなく、Google ドライブ等の共有リンクを接続します（共有設定をご確認ください）。",
         urlErr: "楽譜リンク(http/https)を入力してください。",
         titleRequired: "曲名を入力してください",
+        pdPackLocked: "中級・上級の50曲は拡張パックで公開されます。今は入門・初級50曲を無料でご利用いただけます。",
+        pdPackLocked: "中級・上級の50曲は拡張パックで公開されます。今は入門・初級50曲を無料でご利用いただけます。",
         emptyMineTitle: "マイ楽譜はまだありません",
-        emptyMineDesc: "右上の + ボタンでマイ曲を追加するか、上の PD 100曲 タブから無料楽譜を選んでください。",
+        emptyMineDesc: "右上の + ボタンでマイ曲を追加するか、上の PD 50曲 タブから無料楽譜を選んでください。",
         emptyMineCta: "＋ マイ曲を追加",
-        emptyPdCta: "PD 100曲 を見る",
+        emptyPdCta: "PD 50曲 を見る",
         emptyFiltered: "条件に合う楽譜がありません。",
         fbTitle: "フィードバック送信", fbSub: "Googleフォームで改善提案・不具合報告",
         ptTitle: "提携のお問い合わせ", ptSub: "Googleフォームでコラボ相談",
@@ -2611,21 +2617,32 @@
       return "퍼블릭 도메인 원곡 · 전래 민요를 AZC가 새로 편곡한 자체 악보예요.";
     }
 
+    const PD_FREE_MAX_NO = 50; // 무료 PD 50곡 (Lv.1 입문 25 + Lv.2 초급 25) · No.51~100 은 확장팩(PD 100곡+)
     function renderPdCounts() {
-      document.getElementById("pdCountAll").textContent = " (" + PD_SONGS.length + ")";
+      const free = PD_SONGS.filter(p => p.no <= PD_FREE_MAX_NO);
+      document.getElementById("pdCountAll").textContent = " (" + free.length + ")";
       for (let lv = 1; lv <= 4; lv++) {
-        document.getElementById("pdCount" + lv).textContent = " (" + PD_SONGS.filter(p => p.lv === lv).length + ")";
+        const el = document.getElementById("pdCount" + lv);
+        if (!el) continue;
+        if (lv <= 2) el.textContent = " (" + free.filter(p => p.lv === lv).length + ")";
+        else el.textContent = " (확장팩)";
       }
     }
 
     function renderPdSongs() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const listEl = document.getElementById("pdList");
+      if (pdLevel === "3" || pdLevel === "4") {
+        const tU = UI_LANG[currentLang] || UI_LANG.ko;
+        listEl.innerHTML = '<div class="card-cap" style="padding: 18px 8px; text-align:center;">' + escapeHtml(tU.pdPackLocked || "중급·고급 50곡은 확장팩에서 공개돼요.") + '</div>';
+        return;
+      }
       const filtered = PD_SONGS.filter(p => {
+        if (p.no > PD_FREE_MAX_NO) return false;
         if (pdLevel !== "all" && String(p.lv) !== String(pdLevel)) return false;
         if (!q) return true;
         return [p.kr, p.en, p.ck, p.s, PD_LV[p.lv].label, p.dy].join(" ").toLowerCase().includes(q);
       });
-      const listEl = document.getElementById("pdList");
       if (!filtered.length) {
         listEl.innerHTML = '<div class="card-cap" style="padding: 18px 8px;">조건에 맞는 곡이 없어요.</div>';
         return;
@@ -3154,7 +3171,7 @@
         aboutTitle: `해바가 알려주는 AZC 악보집`,
         aboutIntro: `AZC 악보집은 피아노 악보를 모아 두고 연습 상태·난이도·연습 횟수를 기록하는 악보장이에요. 아래 핵심만 알면 금방 익숙해져요.`,
         aboutCards: [
-          { t: `무료 악보 — PD 50곡`, d: `기본 퍼블릭 도메인 악보 50곡(PD 50곡)을 무료로 이용해요. 입문·초급·중급·고급 난이도별로 골라 연습할 수 있어요.` },
+          { t: `무료 악보 — PD 50곡`, d: `기본 퍼블릭 도메인 악보 50곡(입문 25·초급 25)을 무료로 이용해요. 중급·고급 50곡은 확장팩에서 열려요.` },
           { t: `내 곡 20곡 무료`, d: `내 악보 탭에서 내가 추가한 내 곡 20곡까지 무료로 이용해요. 확장팩이 열리면 내 곡은 무제한이 돼요.` },
           { t: `난이도별 연습`, d: `🌱 입문 · 📘 초급 · 🔥 중급 · 👑 고급 난이도 배지와 연습중·완곡 상태, +1 오늘 연습 횟수, BPM·마디 메모를 기록해요. 연습 진행 모드(느리게 60 · 보통 90 · 빠르게 120)로 속도와 채점도 해 볼 수 있어요.` },
           { t: `A4 마이크 피치 조율 측정기`, d: `곡 상세창의 🥁 메트로놈 · 🎹 조율 (A키)에서 🎤 내 피아노 A4 측정을 누르면 마이크로 A4 건반 소리를 들어 기준음과 비교해요. ±20 cents 이상 어긋나면 빨간색으로 "조율이 필요합니다"라고 알려 드려요.` },
@@ -3215,7 +3232,7 @@
         inviteShareTitle: `AZC 악보집 — 친구 초대`,
         inviteShareText: `이 링크로 접속하면 초대가 자동으로 적용돼요 (코드 입력 없음).`,
         refWelcomeToast: `친구 초대로 접속했어요! (자동 적용 완료)`,
-        inviteEventDesc: `친구 1명을 초대해 가입하면 내 곡 한도 +5곡이 추가돼요! (월 최대 10명 = +50곡, 정식 오픈 후 확장팩 무료 미션과 연계 예정)`,
+        inviteEventDesc: `친구 1명을 초대해 가입하면 내 곡 한도 +5곡이 추가돼요! (월 최대 5명 = +25곡, 정식 오픈 후 확장팩 무료 미션과 연계 예정)`,
         inviteEventNote: `초대는 링크 접속만으로 자동 기록돼요. (정식 오픈 전까지 보상 반영은 수동 처리 · 결제 없음)`,
         inviteTip: `더 세부적인 설명은 피클을 활용하세요.`,
         inviteBtn: `🎁 피클 무료 시작하기`,
@@ -3228,7 +3245,7 @@
         aboutTitle: `Haeba explains AZC Sheet music`,
         aboutIntro: `AZC Sheet music is your piano sheet library where you keep scores and record practice status, difficulty and practice counts. These few points are all you need to get started.`,
         aboutCards: [
-          { t: `Free scores — PD 50 songs`, d: `50 public-domain scores (PD 50) are free to use. Pick by level — Intro, Beginner, Intermediate and Advanced.` },
+          { t: `Free scores — PD 50 songs`, d: `50 public-domain scores (Intro 25 · Beginner 25) are free. The Intermediate and Advanced 50 songs open with the Expansion Pack.` },
           { t: `20 of your own songs free`, d: `In the My Sheets tab, you can use up to 20 of your own songs for free. The Expansion Pack opens unlimited own songs.` },
           { t: `Practice by difficulty`, d: `🌱 Intro · 📘 Beginner · 🔥 Intermediate · 👑 Advanced badges, practicing/mastered status, +1 practice count and BPM/bar notes. Practice mode (Slow 60 · Normal 90 · Fast 120) adds speed and scoring.` },
           { t: `A4 mic pitch tuner`, d: `In a song's detail sheet, tap 🥁 Metronome · 🎹 Tuning (A key) → 🎤 Measure my piano's A4. It listens to the A4 key and compares it with the reference; if it is off by ±20 cents or more it turns red and says "Tuning needed".` },
@@ -3289,7 +3306,7 @@
         inviteShareTitle: `AZC Sheet music — invite a friend`,
         inviteShareText: `Open this link and the invite is applied automatically (no code to type).`,
         refWelcomeToast: `You joined via a friend's invite! (Applied automatically)`,
-        inviteEventDesc: `For each friend who joins through your invite, your own-song limit grows by +5 songs! (up to 10 friends a month = +50 songs · planned to link with a free Expansion Pack mission after launch)`,
+        inviteEventDesc: `For each friend who joins through your invite, your own-song limit grows by +5 songs! (up to 5 friends a month = +25 songs · planned to link with a free Expansion Pack mission after launch)`,
         inviteEventNote: `Invites are recorded automatically when a friend opens your link. (Rewards are applied manually before official launch · no payment)`,
         inviteTip: `Use Pickle for more detailed explanations.`,
         inviteBtn: `🎁 Try Pickle for Free`,
@@ -3302,7 +3319,7 @@
         aboutTitle: `ヘバが教える AZC 楽譜集`,
         aboutIntro: `AZC 楽譜集は、ピアノ楽譜をまとめて練習状態・難易度・練習回数を記録する楽譜帳です。下のポイントだけ押さえればすぐに慣れます。`,
         aboutCards: [
-          { t: `無料楽譜 — PD 50曲`, d: `パブリックドメイン楽譜 50曲（PD 50曲）を無料でご利用いただけます。入門・初級・中級・上級の難易度別に選んで練習できます。` },
+          { t: `無料楽譜 — PD 50曲`, d: `パブリックドメイン楽譜 50曲（入門25・初級25）を無料でご利用いただけます。中級・上級の50曲は拡張パックで公開されます。` },
           { t: `マイ曲 20曲 無料`, d: `マイ楽譜タブで、自分で追加したマイ曲 20曲まで無料でご利用いただけます。拡張パックが開くとマイ曲は無制限になります。` },
           { t: `難易度別の練習`, d: `🌱 入門 · 📘 初級 · 🔥 中級 · 👑 上級 バッジ、練習中・完奏の状態、+1 今日の練習 回数、BPM・小節メモを記録できます。練習進行モード（ゆっくり 60 · ふつう 90 · はやい 120）で速度と採点もできます。` },
           { t: `A4 マイク ピッチ調律測定器`, d: `曲の詳細画面で 🥁 メトロノーム · 🎹 調律 (Aキー) → 🎤 マイピアノの A4 測定 を押すと、マイクで A4 鍵盤の音を聞き取り、基準音と比べます。±20 cents 以上ずれると赤色で「調律が必要です」と表示します。` },
@@ -3363,7 +3380,7 @@
         inviteShareTitle: `AZC 楽譜集 — 友だち招待`,
         inviteShareText: `このリンクを開くと招待が自動で適用されます（コード入力なし）。`,
         refWelcomeToast: `友だちの招待でアクセスしました！(自動適用済み)`,
-        inviteEventDesc: `友だち 1 名を招待して登録すると、マイ曲の上限が +5曲 追加されます！（月最大 10名 = +50曲 · 正式オープン後、拡張パック無料ミッションと連携予定）`,
+        inviteEventDesc: `友だち 1 名を招待して登録すると、マイ曲の上限が +5曲 追加されます！（月最大 5名 = +25曲 · 正式オープン後、拡張パック無料ミッションと連携予定）`,
         inviteEventNote: `友だちがリンクを開くだけで自動で記録されます。（正式オープン前の報酬反映は手動対応・決済なし）`,
         inviteTip: `より詳しい説明はPickleをご利用ください。`,
         inviteBtn: `🎁 Pickleを無料で始める`,
@@ -3371,7 +3388,7 @@
     };
 
     // ---- v2.1 Sheet referral: 코드 입력 없는 자동 초대 링크 ----
-    const SHEET_REF_API = "https://script.google.com/macros/s/AKfycbyCmxXGVtlFRzcWdGWhv8YFZqtefNt_nz9AVogaXmLgvfVC2LLVMmpuIUrBg5PBsaJJXg/exec";
+    const SHEET_REF_API = "https://script.google.com/macros/s/AKfycbx1hGatPrcolXkkwiLDOfkKMm8hDxxBlQRGec_CsxLTQR-pio5yHKYUYQqHjJoSq15qTQ/exec";
     const PS_MY_REF_KEY = "ps_my_ref_id";
     const PS_VISITOR_KEY = "ps_visitor_id";
     const PS_REFERRED_BY_KEY = "ps_referred_by";
@@ -3379,7 +3396,7 @@
     const PS_VID_RE = /^V-[A-Z0-9]{6,20}$/;
     let psMyRefId = "";
     let psVisitorId = "";
-    let psRefStatus = { ok: false, countMonth: 0, bonusSongs: 0, cap: 10 };
+    let psRefStatus = { ok: false, countMonth: 0, bonusSongs: 0, cap: 5 };
 
     function psRandomCode(prefix, len) {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -3412,7 +3429,7 @@
     }
     function psInviteStatusText(d) {
       const n = (psRefStatus && psRefStatus.countMonth) ? psRefStatus.countMonth : 0;
-      const cap = (psRefStatus && psRefStatus.cap) ? psRefStatus.cap : 10;
+      const cap = (psRefStatus && psRefStatus.cap) ? psRefStatus.cap : 5;
       const x = (psRefStatus && psRefStatus.bonusSongs) ? psRefStatus.bonusSongs : 0;
       return String(d.inviteStatusFmt || "이번 달 초대: {n} / {cap}명 · 무료 내 곡 +{x}곡")
         .split("{n}").join(String(n)).split("{cap}").join(String(cap)).split("{x}").join(String(x));
@@ -3429,7 +3446,7 @@
       const url = SHEET_REF_API + "?action=sheet_ref_status&ref=" + encodeURIComponent(psMyRefId) + "&_=" + Date.now();
       return fetch(url, { method: "GET", redirect: "follow" }).then(r => r.json()).then(res => {
         if (res && res.ok) {
-          psRefStatus = { ok: true, countMonth: Number(res.countMonth) || 0, bonusSongs: Number(res.bonusSongs) || 0, cap: Number(res.cap) || 10 };
+          psRefStatus = { ok: true, countMonth: Number(res.countMonth) || 0, bonusSongs: Number(res.bonusSongs) || 0, cap: Number(res.cap) || 5 };
           psUpdateInviteDom();
         }
         return res;
