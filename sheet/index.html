@@ -980,6 +980,160 @@
       color: #6B7280;
     }
     .ps-wkey:active { background: #BFDBFE; }
+
+    /* ===== Pickle Helper: floating button + 3-tab guide modal ===== */
+    body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+    #btnPickleHelper {
+      position: fixed;
+      right: 14px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 9050;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid #E0B34C;
+      background: radial-gradient(circle at 30% 25%, #1F2733 0%, #10141B 70%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(224, 179, 76, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    #btnPickleHelper:active { transform: scale(0.94); }
+    #btnPickleHelper svg { width: 28px; height: 28px; display: block; }
+    body:has(.backdrop.open) #btnPickleHelper,
+    body.pickle-helper-modal-open #btnPickleHelper { display: none !important; }
+    .pickle-helper-sheet {
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .pickle-helper-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .pickle-helper-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #10141B;
+      border: 2px solid #E0B34C;
+      flex-shrink: 0;
+    }
+    .pickle-helper-ico svg { width: 22px; height: 22px; display: block; }
+    .pickle-helper-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .pickle-helper-tabs::-webkit-scrollbar { display: none; }
+    .pickle-helper-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 10px 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .pickle-helper-tab.active { color: var(--text); font-weight: 800; }
+    @media (max-width: 420px) {
+      .pickle-helper-tabs { gap: 2px; }
+      .pickle-helper-tab { font-size: 12.5px; padding: 8px 6px 10px; flex: 1 0 auto; text-align: center; }
+    }
+    .pickle-helper-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -4px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--text);
+    }
+    .pickle-helper-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .pickle-helper-card { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; }
+    .pickle-helper-card-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .pickle-helper-step { display: flex; gap: 9px; align-items: flex-start; }
+    .pickle-helper-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--key);
+      color: var(--on-key);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pickle-helper-invite { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid #E0B34C; background: var(--fill); border-radius: 14px; padding: 11px 12px; }
+    .pickle-helper-invite-tip { font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--text); }
+    .pickle-helper-invite-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 12px; border-radius: 12px; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center; }
+    .pickle-helper-invite-btn:active { transform: scale(0.98); }
+    .pickle-helper-invite-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+    .pk-call { flex-shrink: 0; width: 100%; }
+    /* Expansion pack demand survey + invite event */
+    .pk-banner { padding: 11px 12px; border-radius: 12px; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; font-size: 12.5px; line-height: 1.5; font-weight: 700; }
+    .pk-notice { padding: 11px 12px; border-radius: 12px; background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; font-size: 12.5px; line-height: 1.5; }
+    .pk-card { appearance: none; border: 1.5px solid var(--key); width: 100%; background: var(--fill); color: var(--text); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px; text-align: left; font-family: inherit; cursor: pointer; transition: transform 120ms ease-out; }
+    .pk-card:active { transform: scale(0.985); }
+    .pk-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .pk-card-name { font-size: 15px; font-weight: 800; }
+    .pk-card-price { font-size: 15px; font-weight: 800; color: var(--green); white-space: nowrap; }
+    .pk-card-desc { font-size: 13px; line-height: 1.5; color: var(--text); }
+    .pk-card-cta { font-size: 12.5px; font-weight: 800; color: var(--blue); }
+    .pk-event { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; }
+    .pk-event-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .pk-event-desc { font-size: 13px; line-height: 1.55; color: var(--text); }
+    .pk-event-note { font-size: 12px; line-height: 1.45; color: var(--quiet); }
+    .pk-back { justify-content: flex-start; padding: 0 12px 0 6px; min-height: 38px; font-size: 13px; background: transparent; }
+    .pk-info { background: var(--fill); border-radius: 14px; padding: 2px 14px; }
+    .pk-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(128, 128, 128, 0.18); font-size: 13.5px; }
+    .pk-row:last-child { border-bottom: 0; }
+    .pk-k { color: var(--quiet); flex-shrink: 0; min-width: 0; }
+    .pk-v { font-weight: 800; color: var(--text); text-align: right; word-break: break-all; }
+    .pk-v.free { color: var(--green); }
+    .pk-done-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
+    .pk-done-desc { margin: 6px 0 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+    .pk-mail-btn { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 14px; border-radius: 12px; background: var(--blue-bg); color: var(--blue); font-size: 13.5px; font-weight: 800; text-decoration: none; width: 100%; box-sizing: border-box; text-align: center; }
+    button.pk-mail-btn { border: 0; cursor: pointer; font-family: inherit; }
+    .pk-copy-hint { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--quiet); text-align: center; }
+    .pk-copy-details { margin: 8px 0 0; border-radius: 12px; background: var(--fill); padding: 9px 12px; }
+    .pk-copy-summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+    .pk-copy-text { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--text); white-space: pre-wrap; word-break: break-all; font-family: inherit; user-select: text; -webkit-user-select: text; }
+    @media (prefers-color-scheme: dark) {
+      .pk-banner { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); color: #6EE7B7; }
+      .pk-notice { background: rgba(245, 166, 35, 0.14); border-color: rgba(245, 166, 35, 0.4); color: #FCD34D; }
+    }
   </style>
 </head>
 <body>
@@ -1452,6 +1606,33 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- Pickle Helper: floating button + 3-tab guide modal -->
+  <button id="btnPickleHelper" type="button" aria-label="피클 도우미" title="피클 도우미">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="#3DD68C"></path><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="none" stroke="#177E49" stroke-width="1.4"></path><circle cx="13" cy="14" r="1.5" fill="#0B1324"></circle><circle cx="19" cy="14" r="1.5" fill="#0B1324"></circle><path d="M12.6 19.4c1 1.2 2.1 1.7 3.4 1.7s2.4-.5 3.4-1.7" fill="none" stroke="#0B1324" stroke-width="1.7" stroke-linecap="round"></path><path d="M25.2 3.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#F5C85B"></path></svg>
+  </button>
+  <div class="backdrop" id="pickleHelperBackdrop" role="dialog" aria-modal="true" aria-labelledby="pickleHelperTitle">
+    <div class="sheet pickle-helper-sheet">
+      <div class="sheet-head">
+        <div class="pickle-helper-head">
+          <span class="pickle-helper-ico" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="#3DD68C"></path><path d="M16 4.5c4.1 0 7.4 3.3 7.4 7.4v8.2c0 4.1-3.3 7.4-7.4 7.4s-7.4-3.3-7.4-7.4v-8.2C8.6 7.8 11.9 4.5 16 4.5z" fill="none" stroke="#177E49" stroke-width="1.4"></path><circle cx="13" cy="14" r="1.5" fill="#0B1324"></circle><circle cx="19" cy="14" r="1.5" fill="#0B1324"></circle><path d="M12.6 19.4c1 1.2 2.1 1.7 3.4 1.7s2.4-.5 3.4-1.7" fill="none" stroke="#0B1324" stroke-width="1.7" stroke-linecap="round"></path><path d="M25.2 3.6l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#F5C85B"></path></svg></span>
+          <h2 class="sheet-title" id="pickleHelperTitle">피클 도우미</h2>
+        </div>
+        <button class="icon-btn" id="btnPickleHelperClose" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="pickle-helper-tabs" id="pickleHelperTabs" role="tablist">
+        <button class="pickle-helper-tab active" type="button" role="tab" data-phtab="about">악보집 소개</button>
+        <button class="pickle-helper-tab" type="button" role="tab" data-phtab="tune">A4 조율 · 연습</button>
+        <button class="pickle-helper-tab" type="button" role="tab" data-phtab="pack">확장팩 안내</button>
+      </div>
+      <div class="pickle-helper-body" id="pickleHelperBody"></div>
+      <a class="btn-ghost pk-call" id="pickleHelperCall" href="tel:050714541109" style="display:none;">📞 0507-1454-1109 영통피아노조율에 조율 문의</a>
+      <div class="pickle-helper-invite" id="pickleHelperInvite">
+        <div class="pickle-helper-invite-tip" id="pickleHelperInviteTip">악보 찾기나 연습 루틴이 막막할 땐 피클에게 물어보세요. 친절하게 안내해 줍니다.</div>
+        <a class="pickle-helper-invite-btn" id="pickleHelperInviteBtn" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer">🎁 피클 무료 시작하기 (전체 초기화 티켓)</a>
+        <div class="pickle-helper-invite-note" id="pickleHelperInviteNote">초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!</div>
+      </div>
+    </div>
+  </div>
   <div id="staticDriveLinks" style="display:none;" aria-hidden="true">
     <a data-id="1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx" href="https://drive.google.com/file/d/1VA5xn28nLAIkrZWCrmJTfbH3KSKUGvcx/view" target="_blank" rel="noopener noreferrer">별빛 등대의 섬</a>
     <a data-id="1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK" href="https://drive.google.com/file/d/1aEu8gamViZsmDEBLFnX2tPb4lJffd9HK/view" target="_blank" rel="noopener noreferrer">Merry Christmas, Mr. Lawrence</a>
@@ -1886,6 +2067,7 @@
       document.getElementById("menuCopyInfoHint").textContent = t.cpHint;
       document.querySelectorAll("#langSeg .tr-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
       document.getElementById("guideBody").innerHTML = t.guides[currentGuideTab] || t.guides.list;
+      if (typeof renderPickleHelper === "function") renderPickleHelper();
     }
 
     document.getElementById("btnMoreMenu").addEventListener("click", () => {
@@ -2774,6 +2956,418 @@
     tnRefresh();
 
 
+    // ---- Pickle Helper: floating button + 3-tab guide modal (KO/EN/JA) ----
+    const PICKLE_HELPER_I18N = {
+      ko: {
+        title: `피클 도우미`,
+        close: `닫기`,
+        tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내` },
+        aboutTitle: `피클이 알려주는 AZC 악보집`,
+        aboutIntro: `AZC 악보집은 피아노 악보를 모아 두고 연습 상태·난이도·연습 횟수를 기록하는 악보장이에요. 아래 핵심만 알면 금방 익숙해져요.`,
+        aboutCards: [
+          { t: `무료 악보 — PD 50곡`, d: `기본 퍼블릭 도메인 악보 50곡(PD 50곡)을 무료로 이용해요. 입문·초급·중급·고급 난이도별로 골라 연습할 수 있어요.` },
+          { t: `내 곡 20곡 무료`, d: `내 악보 탭에서 내가 추가한 내 곡 20곡까지 무료로 이용해요. 확장팩이 열리면 내 곡은 무제한이 돼요.` },
+          { t: `난이도별 연습`, d: `🌱 입문 · 📘 초급 · 🔥 중급 · 👑 고급 난이도 배지와 연습중·완곡 상태, +1 오늘 연습 횟수, BPM·마디 메모를 기록해요. 연습 진행 모드(느리게 60 · 보통 90 · 빠르게 120)로 속도와 채점도 해 볼 수 있어요.` },
+          { t: `A4 마이크 피치 조율 측정기`, d: `곡 상세창의 🥁 메트로놈 · 🎹 조율 (A키)에서 🎤 내 피아노 A4 측정을 누르면 마이크로 A4 건반 소리를 들어 기준음과 비교해요. ±20 cents 이상 어긋나면 빨간색으로 "조율이 필요합니다"라고 알려 드려요.` },
+          { t: `확장팩 (2027년 정식 오픈 예정 · 수요 조사)`, d: `PD 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 확장팩 안내 탭에서 수요 조사에 참여할 수 있어요.` }
+        ],
+        tuneTitle: `A4 조율 · 연습 사용법`,
+        tuneIntro: `마이크로 피아노의 A4 소리를 들어 기준음과 얼마나 어긋났는지 측정해요.`,
+        tuneSteps: [
+          `크롬·사파리에서 azc.kr/sheet/ 를 열어요. (마이크 권한은 웹에서 열려요)`,
+          `곡을 눌러 상세창을 연 뒤 🥁 메트로놈 · 🎹 조율 (A키)를 눌러요`,
+          `기준음 A4(440Hz)를 고르고 🎤 내 피아노 A4 측정을 누른 뒤, 피아노 A4 건반을 2~3초간 울려요`,
+          `±20 cents 이상 어긋나면 빨간색 "조율이 필요합니다"가 표시돼요 — 영통피아노조율(0507-1454-1109)에 조율을 문의해 보세요`
+        ],
+        tuneCards: [
+          { t: `기준음 A4 (440Hz)`, d: `440 · 442 · 432 · 415Hz 중에서 고르고 ±1Hz로 조정해요. 기준음 버튼을 누르면 소리가 나고, 다시 누르면 멈춰요.` },
+          { t: `판정 기준`, d: `10 cents 미만: 정확합니다 (조율 양호) · 10~19 cents: 약간 어긋났어요 · 20 cents 이상: 빨간색 조율이 필요합니다.` },
+          { t: `영통피아노조율 연결`, d: `조율 문의·예약: 0507-1454-1109 (영통피아노조율). 아래 버튼을 누르면 바로 전화 연결돼요.` }
+        ],
+        tuneCall: `📞 0507-1454-1109 영통피아노조율에 조율 문의`,
+        packBadge: `🎁 현재 PD 50곡 + 내 곡 20곡을 무료로 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)입니다.`,
+        packCardName: `일시불 확장팩`,
+        packCardPrice: `예정가 ₩10,000`,
+        packCardDesc: `PD 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화`,
+        packCardCta: `지금 결제 금액 ₩0 · 수요 조사 신청 ›`,
+        packNotice: `정식 오픈(2027년) 전까지 실제 결제는 전혀 없으며, 확장팩을 원하시는지 수요만 파악합니다. (정식 오픈 시 가격은 변동될 수 있어요.)`,
+        packConfirmNotice: `지금은 수요 조사 신청(결제 없음)만 기록되며 실제 결제와 확장팩 이용 권한은 아직 이루어지지 않습니다.`,
+        packApply: `수요 조사 신청하기 (결제 없음)`,
+        packBack: `‹ 돌아가기`,
+        kProduct: `상품`,
+        kPrice: `정가 (정식 오픈 예정가)`,
+        kNow: `지금 결제 금액`,
+        kEmail: `이메일 (선택 — 정식 오픈 안내)`,
+        freeNow: `₩0 (수요 조사 신청 · 결제 없음)`,
+        emailNone: `미입력`,
+        emailPh: `예: name@naver.com (선택)`,
+        emailNote: `이메일은 선택이에요. 적어 두면 정식 오픈 때 안내받을 수 있게 기록돼요.`,
+        packDoneTitle: `수요 조사 신청이 기록되었습니다`,
+        packDoneDesc: `지금은 결제가 전혀 없으며 실제 결제와 확장팩 이용 권한은 아직 이루어지지 않았습니다. 정식 오픈(2027년) 때 안내드릴게요. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.`,
+        mailBtn: `✉️ contact@azc.kr로 수요 조사 신청 메일 보내기`,
+        mailSubject: `[AZC 악보집] 일시불 확장팩 수요 조사 신청(결제 없음)`,
+        mailBody: `안녕하세요, AZC 악보집 일시불 확장팩 수요 조사 신청(결제 없음)합니다.\n\n- 상품: 일시불 확장팩 (PD 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화)\n- 정식 오픈 예정가: ₩10,000 (일시불)\n- 지금 결제 금액: ₩0 (수요 조사 신청 · 결제 없음)\n- 신청 이메일: {email}\n- 신청 시각: {time}`,
+        copyBtn: `📋 신청 내용 복사 (네이버메일 등)`,
+        copyHint: `네이버·다음 등 웹메일을 쓰시면 「신청 내용 복사」 후 contact@azc.kr로 붙여 넣어 보내 주세요.`,
+        copyToast: `신청 내용을 복사했어요! 네이버 메일 등에 붙여 넣어 보내 주세요.`,
+        copyFailToast: `복사에 실패했어요. 화면의 내용을 길게 눌러 복사해 주세요.`,
+        copyTo: `받는 사람: `,
+        copySubject: `제목: `,
+        copyPreview: `메일 내용 보기 (길게 눌러 복사)`,
+        doneClose: `닫기`,
+        appliedToast: `수요 조사 신청을 기록했어요 (결제 없음)`,
+        inviteEventTitle: `🎁 친구 초대 이벤트 (월 최대 10명)`,
+        inviteEventDesc: `친구 1명을 초대해 가입하면 내 곡 한도 +5곡이 추가돼요! (월 최대 10명 = +50곡, 정식 오픈 후 확장팩 무료 미션과 연계 예정)`,
+        inviteEventNote: `지금은 이벤트 예정 안내이며, 정식 오픈 전까지 초대 보상은 수동으로 처리돼요. (결제 없음)`,
+        inviteTipAbout: `악보 찾기나 연습 루틴이 막막할 땐 피클에게 물어보세요. 친절하게 안내해 줍니다.`,
+        inviteTipTune: `어려운 피아노 관리·조율 주기 체크도 피클과 함께하면 쉬워요.`,
+        inviteTipPack: `더 많은 기능이 궁금하시면 피클을 사용해 보세요! 친절하게 안내해 줍니다.`,
+        inviteBtn: `🎁 피클 무료 시작하기 (전체 초기화 티켓)`,
+        inviteNote: `초대 링크로 가입 완료하면 두 분 다 전체 초기화 티켓을 받아요. 이미 피클 사용 중이면 닫고 편하게 이용하세요!`
+      },
+      en: {
+        title: `Pickle Helper`,
+        close: `Close`,
+        tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack` },
+        aboutTitle: `Pickle explains AZC Sheet music`,
+        aboutIntro: `AZC Sheet music is your piano sheet library where you keep scores and record practice status, difficulty and practice counts. These few points are all you need to get started.`,
+        aboutCards: [
+          { t: `Free scores — PD 50 songs`, d: `50 public-domain scores (PD 50) are free to use. Pick by level — Intro, Beginner, Intermediate and Advanced.` },
+          { t: `20 of your own songs free`, d: `In the My Sheets tab, you can use up to 20 of your own songs for free. The Expansion Pack opens unlimited own songs.` },
+          { t: `Practice by difficulty`, d: `🌱 Intro · 📘 Beginner · 🔥 Intermediate · 👑 Advanced badges, practicing/mastered status, +1 practice count and BPM/bar notes. Practice mode (Slow 60 · Normal 90 · Fast 120) adds speed and scoring.` },
+          { t: `A4 mic pitch tuner`, d: `In a song's detail sheet, tap 🥁 Metronome · 🎹 Tuning (A key) → 🎤 Measure my piano's A4. It listens to the A4 key and compares it with the reference; if it is off by ±20 cents or more it turns red and says "Tuning needed".` },
+          { t: `Expansion Pack (official launch planned for 2027 · demand survey)`, d: `All PD 100+ songs · unlimited own songs · encrypted PC↔phone sync. You can join the demand survey on the Expansion Pack tab.` }
+        ],
+        tuneTitle: `A4 tuning · practice guide`,
+        tuneIntro: `Use the microphone to hear your piano's A4 and compare it with the reference pitch.`,
+        tuneSteps: [
+          `Open azc.kr/sheet/ in Chrome or Safari (mic access works on the web).`,
+          `Tap a song to open its detail sheet, then 🥁 Metronome · 🎹 Tuning (A key).`,
+          `Pick reference A4 (440Hz), tap 🎤 Measure my piano's A4, then hold the piano's A4 key for 2–3 seconds.`,
+          `If it is off by ±20 cents or more it turns red with "Tuning needed" — contact Youngtong Piano Tuning (0507-1454-1109).`
+        ],
+        tuneCards: [
+          { t: `Reference A4 (440Hz)`, d: `Choose 440 · 442 · 432 · 415Hz and fine-tune ±1Hz. Tap a reference to hear it; tap again to stop.` },
+          { t: `Verdicts`, d: `Under 10 cents: accurate (good tuning) · 10–19 cents: slightly off · 20 cents or more: red, tuning needed.` },
+          { t: `Youngtong Piano Tuning`, d: `Tuning inquiries · booking: 0507-1454-1109 (Youngtong Piano Tuning). The button below dials right away.` }
+        ],
+        tuneCall: `📞 Call Youngtong Piano Tuning (0507-1454-1109)`,
+        packBadge: `🎁 You are currently using PD 50 songs + 20 of your own songs for free. The Expansion Pack is planned to launch officially in 2027 (demand survey).`,
+        packCardName: `One-time Expansion Pack`,
+        packCardPrice: `Planned price ₩10,000`,
+        packCardDesc: `All PD 100+ songs · unlimited own songs · encrypted PC↔phone sync`,
+        packCardCta: `Pay now ₩0 · Join the demand survey ›`,
+        packNotice: `No payment is taken until the official launch in 2027 — we are only gauging interest in the Expansion Pack. (Prices may change at launch.)`,
+        packConfirmNotice: `For now only your demand-survey request (no payment) is recorded. No payment is taken and no Expansion Pack access is granted yet.`,
+        packApply: `Submit demand survey (no payment)`,
+        packBack: `‹ Back`,
+        kProduct: `Product`,
+        kPrice: `Regular price (at launch)`,
+        kNow: `Pay now`,
+        kEmail: `Email (optional — launch notice)`,
+        freeNow: `₩0 (survey request · no payment)`,
+        emailNone: `Not entered`,
+        emailPh: `e.g. name@naver.com (optional)`,
+        emailNote: `Email is optional. If you add it, we'll note it for the launch notice.`,
+        packDoneTitle: `Demand survey request recorded`,
+        packDoneDesc: `No payment has been taken and no Expansion Pack access is granted yet. We'll let you know at official launch (2027). For a quick check, write to contact@azc.kr.`,
+        mailBtn: `✉️ Email contact@azc.kr about the demand survey`,
+        mailSubject: `[AZC Sheet music] One-time Expansion Pack demand survey request (no payment)`,
+        mailBody: `Hello, I would like to submit a demand survey request for the AZC Sheet music one-time Expansion Pack (no payment).\n\n- Product: One-time Expansion Pack (all PD 100+ songs · unlimited own songs · encrypted PC↔phone sync)\n- Planned launch price: ₩10,000 (one-time)\n- Pay now: ₩0 (survey request · no payment)\n- Email: {email}\n- Requested at: {time}`,
+        copyBtn: `📋 Copy request details (Naver Mail, etc.)`,
+        copyHint: `Using Naver, Daum or another webmail? Tap "Copy request details" and paste it to contact@azc.kr.`,
+        copyToast: `Request details copied! Paste them into Naver Mail and send to contact@azc.kr.`,
+        copyFailToast: `Copy failed. Please long-press the details on screen to copy them.`,
+        copyTo: `To: `,
+        copySubject: `Subject: `,
+        copyPreview: `Show email text (press and hold to copy)`,
+        doneClose: `Close`,
+        appliedToast: `Demand survey request recorded (no charge)`,
+        inviteEventTitle: `🎁 Friend Invite Event (up to 10 a month)`,
+        inviteEventDesc: `For each friend who joins through your invite, your own-song limit grows by +5 songs! (up to 10 friends a month = +50 songs · planned to link with a free Expansion Pack mission after launch)`,
+        inviteEventNote: `This is a planned event notice for now — invite rewards are handled manually before official launch. (No payment)`,
+        inviteTipAbout: `Not sure where to start with finding scores or a practice routine? Ask Pickle — it will guide you kindly.`,
+        inviteTipTune: `Piano care and tuning-interval checks are easier with Pickle.`,
+        inviteTipPack: `Curious about more features? Try Pickle — it will gladly guide you through everything.`,
+        inviteBtn: `🎁 Start Pickle Free (full reset ticket)`,
+        inviteNote: `If you sign up through the invite link, both of you get a full reset ticket. Already using Pickle? Just close this and enjoy!`
+      },
+      ja: {
+        title: `Pickle ヘルパー`,
+        close: `閉じる`,
+        tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内` },
+        aboutTitle: `Pickle が教える AZC 楽譜集`,
+        aboutIntro: `AZC 楽譜集は、ピアノ楽譜をまとめて練習状態・難易度・練習回数を記録する楽譜帳です。下のポイントだけ押さえればすぐに慣れます。`,
+        aboutCards: [
+          { t: `無料楽譜 — PD 50曲`, d: `パブリックドメイン楽譜 50曲（PD 50曲）を無料でご利用いただけます。入門・初級・中級・上級の難易度別に選んで練習できます。` },
+          { t: `マイ曲 20曲 無料`, d: `マイ楽譜タブで、自分で追加したマイ曲 20曲まで無料でご利用いただけます。拡張パックが開くとマイ曲は無制限になります。` },
+          { t: `難易度別の練習`, d: `🌱 入門 · 📘 初級 · 🔥 中級 · 👑 上級 バッジ、練習中・完奏の状態、+1 今日の練習 回数、BPM・小節メモを記録できます。練習進行モード（ゆっくり 60 · ふつう 90 · はやい 120）で速度と採点もできます。` },
+          { t: `A4 マイク ピッチ調律測定器`, d: `曲の詳細画面で 🥁 メトロノーム · 🎹 調律 (Aキー) → 🎤 マイピアノの A4 測定 を押すと、マイクで A4 鍵盤の音を聞き取り、基準音と比べます。±20 cents 以上ずれると赤色で「調律が必要です」と表示します。` },
+          { t: `拡張パック（2027年 正式オープン予定 · 需要調査）`, d: `PD 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期 が解放されます。拡張パック案内タブで需要調査に参加できます。` }
+        ],
+        tuneTitle: `A4 調律・練習 使い方`,
+        tuneIntro: `マイクでピアノの A4 の音を聞き取り、基準音とどれだけずれているか測定します。`,
+        tuneSteps: [
+          `Chrome・Safari で azc.kr/sheet/ を開きます。（マイク権限はウェブで有効になります）`,
+          `曲を押して詳細画面を開き、🥁 メトロノーム · 🎹 調律 (Aキー) を押します。`,
+          `基準音 A4（440Hz）を選び、🎤 マイピアノの A4 測定 を押して、ピアノの A4 鍵盤を 2〜3 秒間鳴らします。`,
+          `±20 cents 以上ずれると赤色で「調律が必要です」と表示されます — ヨントンピアノ調律（0507-1454-1109）へご相談ください。`
+        ],
+        tuneCards: [
+          { t: `基準音 A4（440Hz）`, d: `440 · 442 · 432 · 415Hz から選び、±1Hz で調整できます。基準音のボタンを押すと音が鳴り、もう一度押すと止まります。` },
+          { t: `判定の目安`, d: `10 cents 未満: 正確です（調律良好）· 10〜19 cents: ややずれています · 20 cents 以上: 赤色で調律が必要です。` },
+          { t: `ヨントンピアノ調律`, d: `調律のご相談・ご予約: 0507-1454-1109（ヨントンピアノ調律）。下のボタンからすぐに電話できます。` }
+        ],
+        tuneCall: `📞 0507-1454-1109 ヨントンピアノ調律に相談する`,
+        packBadge: `🎁 現在、PD 50曲 + マイ曲 20曲 を無料でご利用中です。拡張パックは 2027年 正式オープン予定（需要調査）です。`,
+        packCardName: `一括払い 拡張パック`,
+        packCardPrice: `予定価格 ₩10,000`,
+        packCardDesc: `PD 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期`,
+        packCardCta: `今のお支払い ₩0 · 需要調査に申し込む ›`,
+        packNotice: `2027年の正式オープンまで実際のお支払いは一切なく、拡張パックをご希望かの需要調査のみを行います。（正式オープン時に価格は変動する場合があります。）`,
+        packConfirmNotice: `今は需要調査のお申し込み（決済なし）のみを記録し、実際の決済や拡張パックの利用権限はまだ付与されません。`,
+        packApply: `需要調査を申し込む（決済なし）`,
+        packBack: `‹ 戻る`,
+        kProduct: `商品`,
+        kPrice: `通常価格（正式オープン予定価格）`,
+        kNow: `今のお支払い`,
+        kEmail: `メール（任意 — 正式オープンのご案内）`,
+        freeNow: `₩0（需要調査申込・決済なし）`,
+        emailNone: `未入力`,
+        emailPh: `例: name@naver.com（任意）`,
+        emailNote: `メールは任意です。入力すると正式オープンのご案内用に記録されます。`,
+        packDoneTitle: `需要調査のお申し込みを記録しました`,
+        packDoneDesc: `決済は一切なく、実際の決済・拡張パックの利用権限はまだ付与されていません。正式オープン（2027年）の際にご案内します。お急ぎの確認は contact@azc.kr まで。`,
+        mailBtn: `✉️ contact@azc.kr に需要調査の申込メールを送る`,
+        mailSubject: `[AZC 楽譜集] 一括払い拡張パック 需要調査申込（決済なし）`,
+        mailBody: `こんにちは。AZC 楽譜集 一括払い拡張パックの需要調査を申し込みます（決済なし）。\n\n- 商品: 一括払い拡張パック（PD 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期）\n- 正式オープン予定価格: ₩10,000（一括）\n- 今のお支払い: ₩0（需要調査申込・決済なし）\n- 申込メール: {email}\n- 申込日時: {time}`,
+        copyBtn: `📋 申込内容をコピー（Naverメール等）`,
+        copyHint: `Naver・Daum などのウェブメールを使う場合は「申込内容をコピー」して contact@azc.kr に貼り付けて送信してください。`,
+        copyToast: `申込内容をコピーしました！Naverメールなどに貼り付けて送信してください。`,
+        copyFailToast: `コピーに失敗しました。画面の内容を長押ししてコピーしてください。`,
+        copyTo: `宛先: `,
+        copySubject: `件名: `,
+        copyPreview: `メール内容を表示（長押しでコピー）`,
+        doneClose: `閉じる`,
+        appliedToast: `需要調査の申し込みを記録しました（決済なし）`,
+        inviteEventTitle: `🎁 友だち招待イベント（月最大 10名）`,
+        inviteEventDesc: `友だち 1 名を招待して登録すると、マイ曲の上限が +5曲 追加されます！（月最大 10名 = +50曲 · 正式オープン後、拡張パック無料ミッションと連携予定）`,
+        inviteEventNote: `現在は予定のご案内で、正式オープン前の招待報酬は手動で対応します。（決済なし）`,
+        inviteTipAbout: `楽譜探しや練習ルーティンに迷ったら、Pickle に聞いてみてください。やさしく案内してくれます。`,
+        inviteTipTune: `むずかしいピアノの管理・調律周期のチェックも Pickle と一緒なら簡単です。`,
+        inviteTipPack: `ほかの機能も気になる方は Pickle を使ってみてください！やさしく案内してくれます。`,
+        inviteBtn: `🎁 Pickleを無料で始める（リセット券）`,
+        inviteNote: `招待リンクから登録を完了すると、お二人ともリセット券がもらえます。すでにPickleをお使いの方は閉じてそのままご利用ください。`
+      }
+    };
+
+    let pickleHelperTab = "about";
+    let pkView = "list";
+    let pkEmail = "";
+    let pkLastRec = null;
+    const PK_PREORDER_KEY = "sheet_expansion_preorders_v1";
+
+    function pkT() { return PICKLE_HELPER_I18N[currentLang] || PICKLE_HELPER_I18N.ko; }
+    function pkEsc(s) { return escapeHtml(s); }
+    function pkIsWeb() { return !document.getElementById("pdStaticLinks"); }
+    function pkFmtTime(iso) {
+      try {
+        const loc = currentLang === "ko" ? "ko-KR" : (currentLang === "ja" ? "ja-JP" : "en-US");
+        return new Date(iso).toLocaleString(loc, { dateStyle: "medium", timeStyle: "short" });
+      } catch (e) { return String(iso || ""); }
+    }
+    function pkRecord() {
+      return pkLastRec || { requestedAt: new Date().toISOString(), email: (pkEmail || "").trim() };
+    }
+    function pkMailParts() {
+      const d = pkT();
+      const rec = pkRecord();
+      const email = String(rec.email || "").trim() || d.emailNone;
+      const time = pkFmtTime(rec.requestedAt);
+      const subject = d.mailSubject;
+      const body = d.mailBody.split("{email}").join(email).split("{time}").join(time);
+      return { subject: subject, body: body, text: d.copyTo + "contact@azc.kr\n" + d.copySubject + subject + "\n\n" + body };
+    }
+    function pkCopyFallback(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function pkCopyText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => pkCopyFallback(text));
+        }
+      } catch (e) {}
+      return Promise.resolve(pkCopyFallback(text));
+    }
+    function pkRowsHtml(d, rec, withEmail) {
+      const email = String((rec && rec.email) || "").trim() || d.emailNone;
+      return '<div class="pk-row"><span class="pk-k">' + pkEsc(d.kProduct) + '</span><span class="pk-v">' + pkEsc(d.packCardName) + '</span></div>'
+        + '<div class="pk-row"><span class="pk-k">' + pkEsc(d.kPrice) + '</span><span class="pk-v">' + pkEsc(d.packCardPrice) + '</span></div>'
+        + '<div class="pk-row"><span class="pk-k">' + pkEsc(d.kNow) + '</span><span class="pk-v free">' + pkEsc(d.freeNow) + '</span></div>'
+        + (withEmail ? '<div class="pk-row"><span class="pk-k">' + pkEsc(d.kEmail) + '</span><span class="pk-v">' + pkEsc(email) + '</span></div>' : '');
+    }
+    function pkRenderPackTab(d) {
+      const banner = '<div class="pk-banner">' + pkEsc(d.packBadge) + '</div>';
+      if (pkView === "confirm") {
+        return banner
+          + '<button class="btn-ghost pk-back" type="button" data-pk="back">' + pkEsc(d.packBack) + '</button>'
+          + '<div class="pk-info">' + pkRowsHtml(d, { email: pkEmail }, false) + '</div>'
+          + '<div class="field-group"><label class="field-label" for="pkEmailInput">' + pkEsc(d.kEmail) + '</label>'
+          + '<input class="input" id="pkEmailInput" type="email" inputmode="email" autocomplete="email" placeholder="' + pkEsc(d.emailPh) + '" value="' + pkEsc(pkEmail) + '">'
+          + '<div class="card-cap">' + pkEsc(d.emailNote) + '</div></div>'
+          + '<div class="pk-notice">' + pkEsc(d.packConfirmNotice) + '</div>'
+          + '<button class="btn-primary" type="button" data-pk="apply">' + pkEsc(d.packApply) + '</button>';
+      }
+      if (pkView === "done") {
+        const rec = pkRecord();
+        const mp = pkMailParts();
+        const mailBtn = pkIsWeb()
+          ? '<a class="pk-mail-btn" id="pkMailBtn" href="mailto:contact@azc.kr" style="margin-top:12px;">' + pkEsc(d.mailBtn) + '</a>'
+          : '';
+        return banner
+          + '<h3 class="pk-done-title">' + pkEsc(d.packDoneTitle) + '</h3>'
+          + '<p class="pk-done-desc">' + pkEsc(d.packDoneDesc) + '</p>'
+          + '<div class="pk-info">' + pkRowsHtml(d, rec, true) + '</div>'
+          + mailBtn
+          + '<button class="pk-mail-btn" type="button" data-pk="copy" style="margin-top:8px;">' + pkEsc(d.copyBtn) + '</button>'
+          + '<div class="pk-copy-hint">' + pkEsc(d.copyHint) + '</div>'
+          + '<details class="pk-copy-details"><summary class="pk-copy-summary">' + pkEsc(d.copyPreview) + '</summary><pre class="pk-copy-text">' + pkEsc(mp.text) + '</pre></details>'
+          + '<button class="btn-primary" type="button" data-pk="doneclose" style="margin-top:8px;">' + pkEsc(d.doneClose) + '</button>';
+      }
+      return banner
+        + '<button class="pk-card" type="button" data-pk="open">'
+        + '<span class="pk-card-top"><span class="pk-card-name">' + pkEsc(d.packCardName) + '</span><span class="pk-card-price">' + pkEsc(d.packCardPrice) + '</span></span>'
+        + '<span class="pk-card-desc">' + pkEsc(d.packCardDesc) + '</span>'
+        + '<span class="pk-card-cta">' + pkEsc(d.packCardCta) + '</span>'
+        + '</button>'
+        + '<div class="pk-event"><div class="pk-event-title">' + pkEsc(d.inviteEventTitle) + '</div>'
+        + '<div class="pk-event-desc">' + pkEsc(d.inviteEventDesc) + '</div>'
+        + '<div class="pk-event-note">' + pkEsc(d.inviteEventNote) + '</div></div>'
+        + '<div class="pk-notice">' + pkEsc(d.packNotice) + '</div>';
+    }
+    function renderPickleHelperBody(d) {
+      if (pickleHelperTab === "tune") {
+        return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(d.tuneTitle) + '</div><div>' + pkEsc(d.tuneIntro) + '</div></div>'
+          + d.tuneSteps.map((s, i) => '<div class="pickle-helper-step"><span class="pickle-helper-num">' + (i + 1) + '</span><div>' + pkEsc(s) + '</div></div>').join("")
+          + d.tuneCards.map(c => '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(c.t) + '</div><div>' + pkEsc(c.d) + '</div></div>').join("");
+      }
+      if (pickleHelperTab === "pack") return pkRenderPackTab(d);
+      return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(d.aboutTitle) + '</div><div>' + pkEsc(d.aboutIntro) + '</div></div>'
+        + d.aboutCards.map(c => '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(c.t) + '</div><div>' + pkEsc(c.d) + '</div></div>').join("");
+    }
+    function renderPickleHelper() {
+      const el = (id) => document.getElementById(id);
+      const d = pkT();
+      const title = el("pickleHelperTitle");
+      if (title) title.textContent = d.title;
+      const fab = el("btnPickleHelper");
+      if (fab) { fab.setAttribute("aria-label", d.title); fab.setAttribute("title", d.title); }
+      const closeBtn = el("btnPickleHelperClose");
+      if (closeBtn) closeBtn.setAttribute("aria-label", d.close);
+      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(b => {
+        if (d.tabs[b.dataset.phtab]) b.textContent = d.tabs[b.dataset.phtab];
+        const on = b.dataset.phtab === pickleHelperTab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const body = el("pickleHelperBody");
+      if (body) body.innerHTML = renderPickleHelperBody(d);
+      const callBtn = el("pickleHelperCall");
+      if (callBtn) { callBtn.style.display = (pickleHelperTab === "tune") ? "" : "none"; if (d.tuneCall) callBtn.textContent = d.tuneCall; }
+      const invTip = el("pickleHelperInviteTip");
+      if (invTip) invTip.textContent = pickleHelperTab === "tune" ? d.inviteTipTune : (pickleHelperTab === "pack" ? d.inviteTipPack : d.inviteTipAbout);
+      const invB = el("pickleHelperInviteBtn");
+      if (invB) invB.textContent = d.inviteBtn;
+      const invN = el("pickleHelperInviteNote");
+      if (invN) invN.textContent = d.inviteNote;
+      const mailBtn = document.getElementById("pkMailBtn");
+      if (mailBtn && mailBtn.tagName === "A") {
+        const mp = pkMailParts();
+        mailBtn.href = "mailto:contact@azc.kr?subject=" + encodeURIComponent(mp.subject) + "&body=" + encodeURIComponent(mp.body);
+      }
+    }
+    (function initPickleHelper() {
+      const fab = document.getElementById("btnPickleHelper");
+      const backdrop = document.getElementById("pickleHelperBackdrop");
+      if (!fab || !backdrop) return;
+      const open = () => { pkView = "list"; renderPickleHelper(); backdrop.classList.add("open"); };
+      const close = () => backdrop.classList.remove("open");
+      const topBody = () => { const b = document.getElementById("pickleHelperBody"); if (b) b.scrollTop = 0; };
+      fab.addEventListener("click", open);
+      const closeBtn = document.getElementById("btnPickleHelperClose");
+      if (closeBtn) closeBtn.addEventListener("click", close);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop.classList.contains("open")) close(); });
+      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          pickleHelperTab = btn.dataset.phtab;
+          pkView = "list";
+          renderPickleHelper();
+          topBody();
+        });
+      });
+      const body = document.getElementById("pickleHelperBody");
+      if (body) body.addEventListener("click", (e) => {
+        const t = (e.target && e.target.closest) ? e.target.closest("[data-pk]") : null;
+        if (!t) return;
+        const act = t.getAttribute("data-pk");
+        const d = pkT();
+        if (act === "open") { pkView = "confirm"; renderPickleHelper(); topBody(); }
+        else if (act === "back") { pkView = "list"; renderPickleHelper(); topBody(); }
+        else if (act === "apply") {
+          const rec = {
+            item: "sheet_expansion_pass",
+            name: "일시불 확장팩",
+            price: 10000,
+            currency: "KRW",
+            plan: "one_time",
+            email: (pkEmail || "").trim(),
+            requestedAt: new Date().toISOString(),
+            status: "preorder_requested",
+            paid: false
+          };
+          pkLastRec = rec;
+          try {
+            let arr = [];
+            try { arr = JSON.parse(localStorage.getItem(PK_PREORDER_KEY) || "[]"); } catch (e2) { arr = []; }
+            if (!Array.isArray(arr)) arr = [];
+            arr.push(rec);
+            localStorage.setItem(PK_PREORDER_KEY, JSON.stringify(arr));
+          } catch (e3) {}
+          pkView = "done";
+          renderPickleHelper();
+          topBody();
+          showToast(d.appliedToast);
+        }
+        else if (act === "copy") {
+          pkCopyText(pkMailParts().text).then((ok) => showToast(ok ? d.copyToast : d.copyFailToast));
+        }
+        else if (act === "doneclose") { close(); }
+      });
+      if (body) body.addEventListener("input", (e) => {
+        if (e.target && e.target.id === "pkEmailInput") pkEmail = e.target.value;
+      });
+      const syncFab = () => {
+        const anyOpen = !!document.querySelector(".backdrop.open");
+        document.body.classList.toggle("pickle-helper-modal-open", anyOpen);
+      };
+      document.querySelectorAll(".backdrop").forEach(b => {
+        try { new MutationObserver(syncFab).observe(b, { attributes: true, attributeFilter: ["class"] }); } catch (e) {}
+      });
+      syncFab();
+      renderPickleHelper();
+    })();
     applyLang(currentLang);
     initPdSource();
   </script>
