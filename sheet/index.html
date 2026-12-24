@@ -63,7 +63,8 @@
       -webkit-tap-highlight-color: transparent;
     }
     body {
-      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+      /* 하단 고정 제작지원 바 + 해바 도우미 버튼이 마지막 내용을 가리지 않도록 여유 확보 */
+      padding-bottom: calc(72px + env(safe-area-inset-bottom));
     }
     .wrap {
       max-width: 920px;
@@ -142,6 +143,51 @@
       transition: transform 120ms ease-out;
     }
     .hero-add:active { transform: scale(0.97); }
+
+    /* ===== AZC 패밀리룩: 로고 배지 + ≡ 메뉴 버튼 ===== */
+    .hero-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 9px;
+      padding: 2px 4px;
+      width: 68px;
+      height: 32px;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .hero-logo-link:active { transform: scale(0.96); }
+    .hero-logo-link:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .hero-menu-btn {
+      appearance: none;
+      border: 0;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .hero-menu-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .hero-menu-btn:active { transform: scale(0.94); }
+    .hero-menu-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-menu-btn .glyph { width: 22px; height: 22px; }
+    @media (max-width: 640px) {
+      .hero-logo-link { width: 54px; height: 28px; }
+    }
 
     .hero-stats {
       display: grid;
@@ -357,7 +403,7 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 50;
+      z-index: 9000;
     }
     .backdrop.open { display: flex; }
     @media (min-width: 680px) {
@@ -521,7 +567,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(24px + env(safe-area-inset-bottom));
+      bottom: calc(58px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(16px);
       background: var(--key);
       color: var(--on-key);
@@ -532,7 +578,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 150ms ease-out, transform 150ms ease-out;
-      z-index: 80;
+      z-index: 9200;
     }
     .toast.show {
       opacity: 1;
@@ -688,25 +734,6 @@
       cursor: pointer;
     }
     .hero-icon-btn .glyph { width: 20px; height: 20px; }
-    .hero-azc-link {
-      height: 32px;
-      width: 68px;
-      padding: 2px 4px;
-      border-radius: 9px;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.96);
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-    .hero-azc-link img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
     .tr-menu-list { display: flex; flex-direction: column; gap: 8px; }
     .tr-menu-item {
       appearance: none;
@@ -982,11 +1009,11 @@
     .ps-wkey:active { background: #BFDBFE; }
 
     /* ===== Pickle Helper: floating button + 3-tab guide modal ===== */
-    body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+    body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     #btnPickleHelper {
       position: fixed;
       right: 14px;
-      bottom: calc(18px + env(safe-area-inset-bottom));
+      bottom: calc(52px + env(safe-area-inset-bottom));
       z-index: 9050;
       width: 48px;
       height: 48px;
@@ -1265,30 +1292,142 @@
       .badge { min-height: 30px; padding: 4px 8px; font-size: 11px; }
       .open-pdf { width: 34px; height: 34px; }
       .pd-note { font-size: 11px; padding: 6px 9px; }
-      body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
-      .sponsor-wrap {
-        position: fixed; left: 0; right: 0; bottom: 0; z-index: 8900;
-        padding: 4px 10px calc(4px + env(safe-area-inset-bottom)) !important;
-        background: #F3F0E8;
-        border-top: 1px solid rgba(120, 110, 90, 0.18);
-        box-shadow: 0 -1px 8px rgba(0, 0, 0, 0.05);
-        margin: 0 !important;
-      }
-      .sponsor-wrap > div { display: flex !important; flex-wrap: nowrap !important; justify-content: center; gap: 5px !important; padding: 5px 8px !important; font-size: 11.5px !important; font-weight: 600 !important; border-radius: 9px !important; background: rgba(120, 105, 75, 0.07) !important; border: 1px solid rgba(120, 105, 75, 0.15) !important; color: #4A463D !important; line-height: 1.4 !important; max-width: 100%; }
-      .sponsor-wrap > div a { white-space: nowrap; }
-      .sponsor-wrap > div span { opacity: .45; }
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
       .legal-links { padding: 8px 60px 12px 12px !important; font-size: 11px !important; }
-      #btnPickleHelper { width: 44px !important; height: 44px !important; right: 12px !important; bottom: calc(54px + env(safe-area-inset-bottom)) !important; }
+      #btnPickleHelper { width: 44px !important; height: 44px !important; right: 12px !important; bottom: calc(52px + env(safe-area-inset-bottom)) !important; }
       #btnPickleHelper svg, #btnPickleHelper img { width: 26px !important; height: 26px !important; }
     }
-    @media (max-width: 640px) and (prefers-color-scheme: dark) {
-      .sponsor-wrap { background: #1A1B1E; border-top-color: rgba(255, 255, 255, 0.10); }
-      .sponsor-wrap > div { background: rgba(255, 255, 255, 0.05) !important; border-color: rgba(255, 255, 255, 0.10) !important; color: #C9C4B8 !important; }
+    /* ===== 하단 제작지원 바 (모든 화면 폭에서 하단 고정 · 소프트크림 1줄) ===== */
+    .sponsor-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 8900;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+      background: #F3F0E8;
+      border-top: 1px solid rgba(120, 110, 90, 0.28);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.10);
+      color: #33302A;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .sponsor-bar a {
+      color: #33302A;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    .sponsor-bar a:active { opacity: .6; }
+    .sponsor-bar .sp-home { text-decoration: underline; text-underline-offset: 3px; }
+    .sponsor-bar .sp-dot { opacity: .55; }
+    @media (max-width: 640px) {
+      .sponsor-bar { gap: 6px; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); font-size: 12.5px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .sponsor-bar {
+        background: #1A1B1E;
+        border-top-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+        color: #D6D1C5;
+      }
+      .sponsor-bar a { color: #D6D1C5; }
+    }
+
+    /* ===== ≡ 메뉴 시트 ===== */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-divider {
+      height: 1px;
+      background: rgba(128, 128, 128, 0.18);
+      margin: 4px 2px;
+    }
+    .menu-item {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      font-family: inherit;
+      text-align: left;
+      text-decoration: none;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .menu-item:hover { background: var(--fill-2, rgba(128, 128, 128, 0.16)); }
+    .menu-item:active { transform: scale(0.985); background: var(--fill-2, rgba(128, 128, 128, 0.16)); }
+    .menu-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .menu-item-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .menu-item-sub {
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.4;
+    }
+    .menu-item-chev {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--quiet);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .menu-credit {
+      margin: 2px 0 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+      line-height: 1.5;
+    }
+    .menu-credit a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 3px;
     }
   </style>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="glyph-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
     <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -1298,22 +1437,18 @@
     <section class="hero">
       <div class="hero-top">
         <div class="hero-brand" style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <a class="hero-azc-link" href="https://www.azc.kr" target="_blank" rel="noopener noreferrer" aria-label="www.azc.kr 열기">
-            <img src="azc-logo.jpg" alt="AZC X">
+          <a class="hero-logo-link" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr 홈페이지로 이동">
+            <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.0.1</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.1</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
           </button>
-          <button class="hero-icon-btn" id="btnMoreMenu" type="button" aria-label="언어 및 설정">
-            <svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <circle cx="12" cy="5.5" r="2"></circle>
-              <circle cx="12" cy="12" r="2"></circle>
-              <circle cx="12" cy="18.5" r="2"></circle>
-            </svg>
+          <button class="hero-menu-btn" id="btnMenu" type="button" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="menuBackdrop" aria-expanded="false">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
           </button>
         </div>
       </div>
@@ -1369,8 +1504,13 @@
       <div class="list" id="songList"></div>
       <div class="list" id="pdList" style="display:none;"></div>
     </div>
-    <div class="sponsor-wrap" style="text-align:center;padding:16px 12px calc(24px + env(safe-area-inset-bottom));"><div style="display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:700;color:var(--text,#f5f5f5);background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.45);"><a href="https://resplendent-bavarois-725ec1.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;white-space:nowrap;">🎹 제작지원 · 영통피아노조율 ↗</a><span style="opacity:.5;">·</span><a href="tel:050714541109" style="color:inherit;text-decoration:none;white-space:nowrap;">📞 0507-1454-1109</a></div></div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.0.1</span></div>
+    <!-- 하단 제작지원 바 (모든 화면 폭에서 하단 고정) -->
+    <div class="sponsor-bar" role="contentinfo" aria-label="제작지원 azc.kr">
+      <a class="sp-name" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">제작지원 · azc.kr</a>
+      <span class="sp-dot" aria-hidden="true">·</span>
+      <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
+    </div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.1</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -1487,12 +1627,12 @@
   <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
     <div class="sheet">
       <div class="sheet-head">
-        <h2 class="sheet-title" id="menuTitle">언어 · 악보장 관리</h2>
+        <h2 class="sheet-title" id="menuTitle">메뉴</h2>
         <button class="icon-btn" id="btnCloseMenu" type="button" aria-label="닫기">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
       </div>
-      <div class="tr-menu-list">
+      <nav class="menu-list" aria-label="AZC 악보집 메뉴">
         <div class="tr-sub-box open" style="gap:8px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title" id="menuLangTitle">언어 / Language / 言語</div>
@@ -1513,14 +1653,12 @@
           <span class="guide-banner-cta" id="guideBannerCta">사용 가이드 ›</span>
         </button>
 
-        <button class="tr-menu-item" id="btnMenuTitle" type="button">
-          <div class="tr-menu-left">
-            <div>
-              <div class="tr-menu-title" id="menuTitleEditLabel">악보장 이름 수정</div>
-              <div class="tr-menu-sub" id="menuTitleEditSub">상단 제목 변경</div>
-            </div>
-          </div>
-          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        <button class="menu-item" id="btnMenuTitle" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuTitleEditLabel">악보장 이름 수정</span>
+            <span class="menu-item-sub" id="menuTitleEditSub">상단 제목 변경</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
         <div class="tr-sub-box" id="menuTitleBox">
           <div style="display:flex;gap:8px;align-items:center;">
@@ -1529,14 +1667,12 @@
           </div>
         </div>
 
-        <button class="tr-menu-item" id="btnMenuGift" type="button">
-          <div class="tr-menu-left">
-            <div>
-              <div class="tr-menu-title" id="menuGiftTitle">🎁 선물 코드로 활성화</div>
-              <div class="tr-menu-sub" id="menuGiftSub">조율 고객 감사 선물 · 평생 이용권</div>
-            </div>
-          </div>
-          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        <button class="menu-item" id="btnMenuGift" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuGiftTitle">🎁 선물 코드로 활성화</span>
+            <span class="menu-item-sub" id="menuGiftSub">조율 고객 감사 선물 · 평생 이용권</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
 
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
@@ -1545,33 +1681,63 @@
           <a class="btn-ghost" id="menuDriveLink" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Google Drive 열기</a>
         </div>
 
-        <div id="menuSupportLabel" style="margin:12px 4px 2px;font-size:16px;font-weight:800;color:var(--text);">문의</div>
-
-        <a class="tr-menu-item" id="btnMenuFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfM_v6Cu_JvhgTyYeOC6Qn8uEtcAeplsPSJvBedGWiibVkPXw/viewform" target="_blank" rel="noopener noreferrer">
-          <div class="tr-menu-left">
-            <div class="tr-menu-title" id="menuFeedbackTitle">피드백 보내기</div>
-          </div>
-          <span class="sheet-title-chev" aria-hidden="true">›</span>
-        </a>
-
-        <a class="tr-menu-item" id="btnMenuPartner" href="https://docs.google.com/forms/d/e/1FAIpQLSc12VIsqlkV5MXnt4mGY0XUDlSIqzg7vjysI50oyAoQrShamg/viewform" target="_blank" rel="noopener noreferrer">
-          <div class="tr-menu-left">
-            <div class="tr-menu-title" id="menuPartnerTitle">제휴 문의</div>
-          </div>
-          <span class="sheet-title-chev" aria-hidden="true">›</span>
-        </a>
-
-        <button class="tr-menu-item" id="btnMenuCopyInfo" type="button">
-          <div class="tr-menu-left">
-            <div class="tr-menu-title" id="menuCopyInfoTitle">앱 정보 복사</div>
-          </div>
-          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        <button class="menu-item" id="btnMenuCopyInfo" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuCopyInfoTitle">앱 정보 복사</span>
+            <span class="menu-item-sub" id="menuCopyInfoSub">언어·악보 수·연습 현황 확인</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
         <div class="tr-sub-box" id="menuCopyInfoBox">
           <textarea class="input" id="menuCopyInfoText" rows="5" readonly style="min-height:106px;padding:10px 12px;font-size:12px;user-select:text;-webkit-user-select:text;"></textarea>
           <div class="card-cap" id="menuCopyInfoHint">위 내용을 길게 눌러 복사하세요.</div>
         </div>
-      </div>
+
+        <div class="menu-divider" aria-hidden="true"></div>
+        <button class="menu-item" id="menuHelper" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuHelperTitle">🌻 해바 도우미 (사용설명서)</span>
+            <span class="menu-item-sub" id="menuHelperSub">사용법 · 내 설정 팁 · 자주 묻는 질문</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+        <a class="menu-item" id="btnMenuPartner" href="https://docs.google.com/forms/d/e/1FAIpQLSc12VIsqlkV5MXnt4mGY0XUDlSIqzg7vjysI50oyAoQrShamg/viewform" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuPartnerTitle">🤝 업무 제휴</span>
+            <span class="menu-item-sub" id="menuPartnerSub">제휴 · 협업 제안하기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" id="btnMenuFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfM_v6Cu_JvhgTyYeOC6Qn8uEtcAeplsPSJvBedGWiibVkPXw/viewform" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuFeedbackTitle">💬 문의 · 피드백</span>
+            <span class="menu-item-sub" id="menuFeedbackSub">의견 · 불편 남기기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" id="btnMenuPrivacy" href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuPrivacyTitle">🔒 개인정보 처리방침</span>
+            <span class="menu-item-sub" id="menuPrivacySub">azc.kr 개인정보 처리방침</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" id="btnMenuTerms" href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuTermsTitle">📄 이용약관</span>
+            <span class="menu-item-sub" id="menuTermsSub">azc.kr 이용약관</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" id="btnMenuHome" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuHomeTitle">🌐 azc.kr 홈페이지</span>
+            <span class="menu-item-sub" id="menuHomeSub">www.azc.kr 열기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <p class="menu-credit">제작 자문: <a href="https://resplendent-bavarois-725ec1.netlify.app/" target="_blank" rel="noopener noreferrer">영통피아노조율</a> · <a href="tel:050714541109">📞 0507-1454-1109</a></p>
+      </nav>
     </div>
   </div>
 
@@ -2200,7 +2366,7 @@
 
     const UI_LANG = {
       ko: {
-        langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "언어 · 악보장 관리",
+        langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "메뉴",
         guideBanner: "한눈에 보는 AZC 악보집", guideCta: "사용 가이드 ›", guideTitle: "AZC 악보집 사용 가이드",
         titleEdit: "악보장 이름 수정", titleSub: "상단 제목 변경", save: "저장",
         quickLabel: "빠른 연결", quickNote: "무료 PD 50곡 + 내 곡 20곡이 기본으로 들어 있어요. 내 곡은 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
@@ -2216,19 +2382,23 @@
         emptyMineCta: "＋ 내 곡 추가하기",
         emptyPdCta: "PD 50곡 보기",
         emptyFiltered: "조건에 맞는 악보가 없어요.",
-        fbTitle: "피드백 보내기", fbSub: "구글 폼으로 기능 제안·오류 제보하기",
-        ptTitle: "제휴 문의", ptSub: "구글 폼으로 제휴·협업 문의하기",
+        fbTitle: "💬 문의 · 피드백", fbSub: "의견 · 불편 남기기",
+        ptTitle: "🤝 업무 제휴", ptSub: "제휴 · 협업 제안하기",
         cpTitle: "앱 정보 복사", cpSub: "언어·악보 수·연습 현황 확인",
         cpHint: "위 내용을 길게 눌러 복사하세요.",
+        famHelperTitle: "🌻 해바 도우미 (사용설명서)", famHelperSub: "사용법 · 내 설정 팁 · 자주 묻는 질문",
+        famPrivacyTitle: "🔒 개인정보 처리방침", famPrivacySub: "azc.kr 개인정보 처리방침",
+        famTermsTitle: "📄 이용약관", famTermsSub: "azc.kr 이용약관",
+        famHomeTitle: "🌐 azc.kr 홈페이지", famHomeSub: "www.azc.kr 열기",
         guides: {
           list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 <b>내 악보 | PD 50곡</b> 탭으로 오가고, 박스(전체·연습중·완곡)와 장르·난이도(🌱 입문·📘 초급·🔥 중급·👑 고급) 칩, 검색창으로 원하는 곡을 찾아요.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 연습 횟수·난이도·메모</div>곡을 눌러 상세창에서 상태(미연습·연습중·완곡), 난이도(초급·중급·고급), <b>+1 오늘 연습</b> 버튼과 BPM·마디 메모를 저장할 수 있어요.</div><div class="guide-card"><div class="guide-card-title">연습 진행 모드 (속도 · 채점)</div>상세창의 <b>연습 진행 모드</b>에서 느리게(60)·보통(90)·빠르게(120)와 16·24·32구간을 고르세요.<br>• <b>악보 사진</b>을 불러오면 왼쪽 위부터 145% 줌인해 진행에 맞춰 자동 스크롤돼요.<br>• 지나간 구간은 <b>파랑</b>, <b>음이탈·지연 표시</b> 버튼이나 칸 터치로 <b>빨강</b> 표시!<br>• 완료 시 <b>파랑/빨강 개수 · %</b>와 5등급(🏆 마에스트로 · 🌟 참 잘했어요 · 👏 좋아요 · 💪 노력이 필요해요 · 🐢 천천히 다시 도전)이 표시돼요.</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 새 악보 추가·Drive 열기</div>오른쪽 위 <b>+</b> 버튼으로 곡명·아티스트·분류·난이도·URL을 등록하세요. 상세창의 Google Drive 버튼이나 아래 원본 주소로 악보를 열 수 있어요.</div>`,
-          settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>⋮</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 피드백 보내기, 제휴 문의, 앱 정보 복사를 이용할 수 있어요.</div>`
+          settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>≡</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 선물 코드, 해바 도우미, 피드백·제휴, 약관을 이용할 수 있어요.</div>`
         }
       },
       en: {
-        langName: "English", sub: "Google Drive Sheet Music Library", menuTitle: "Language & Settings",
+        langName: "English", sub: "Google Drive Sheet Music Library", menuTitle: "Menu",
         guideBanner: "Piano Library Overview", guideCta: "Guide ›", guideTitle: "Piano Library Usage Guide",
         titleEdit: "Rename Library", titleSub: "Change the header title", save: "Save",
         quickLabel: "Quick Actions", quickNote: "50 free public-domain songs (PD 50) + 20 of your own songs are included. Add your own sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
@@ -2244,19 +2414,23 @@
         emptyMineCta: "＋ Add my song",
         emptyPdCta: "Browse PD 50",
         emptyFiltered: "No sheets match this filter.",
-        fbTitle: "Send Feedback", fbSub: "Suggest features or report issues via Google Form",
-        ptTitle: "Partnership Inquiry", ptSub: "Contact for collaboration via Google Form",
+        fbTitle: "💬 Contact · Feedback", fbSub: "Share ideas or report an issue",
+        ptTitle: "🤝 Business Partnership", ptSub: "Partnership & collaboration proposals",
         cpTitle: "Copy App Info", cpSub: "View language, song count & progress",
         cpHint: "Press and hold the text above to copy.",
+        famHelperTitle: "🌻 Haeba Helper (Guide)", famHelperSub: "How to use · tips · FAQ",
+        famPrivacyTitle: "🔒 Privacy Policy", famPrivacySub: "azc.kr privacy policy",
+        famTermsTitle: "📄 Terms of Service", famTermsSub: "azc.kr terms of service",
+        famHomeTitle: "🌐 azc.kr Homepage", famHomeSub: "Open www.azc.kr",
         guides: {
           list: `<div class="guide-card"><div class="guide-card-title">1. Summary & Filters</div>Switch between the top <b>My Sheets</b> and <b>PD</b> tabs; tap the boxes (All / Practicing / Mastered) or filter chips (genre & level: 🌱 입문 / 📘 초급 / 🔥 중급 / 👑 고급) to narrow your list.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. Practice & Difficulty</div>Open any song to update its status, level, tap <b>+1 Practice</b>, and save BPM/bar notes.</div><div class="guide-card"><div class="guide-card-title">Practice Progress Mode</div>Pick Slow(60) / Normal(90) / Fast(120) and 16/24/32 segments.<br>• Attach a sheet photo to zoom in from top-left and auto-scroll.<br>• Passed bars turn <b>blue</b>; tap <b>Miss/Delay</b> (or any bar) to mark <b>red</b>.<br>• Finish to see counts, %, and a witty 5-tier grade (🏆 🌟 👏 💪 🐢).</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. Add Sheets & Drive Links</div>Tap <b>+</b> at the top right to add new sheet music with a Drive URL. Open files via the Drive button or URL box in the detail sheet.</div>`,
-          settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, send feedback, or copy app info from the globe menu.</div>`
+          settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, send feedback, or open guides from the <b>≡</b> menu at the top right.</div>`
         }
       },
       ja: {
-        langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "言語・楽譜帳管理",
+        langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "メニュー",
         guideBanner: "ピアノ練習帳ガイド", guideCta: "ガイド ›", guideTitle: "ピアノ楽譜・練習帳 ガイド",
         titleEdit: "タイトル編集", titleSub: "上部のタイトルを変更", save: "保存",
         quickLabel: "クイック操作", quickNote: "無料PD 50曲 + マイ曲 20曲が基本で収録されています。マイ曲は右上の+ボタンで追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
@@ -2272,15 +2446,19 @@
         emptyMineCta: "＋ マイ曲を追加",
         emptyPdCta: "PD 50曲 を見る",
         emptyFiltered: "条件に合う楽譜がありません。",
-        fbTitle: "フィードバック送信", fbSub: "Googleフォームで改善提案・不具合報告",
-        ptTitle: "提携のお問い合わせ", ptSub: "Googleフォームでコラボ相談",
+        fbTitle: "💬 お問い合わせ・フィードバック", fbSub: "ご意見・不具合のご報告",
+        ptTitle: "🤝 業務提携", ptSub: "提携・コラボのご提案",
         cpTitle: "アプリ情報をコピー", cpSub: "言語・楽譜数・練習状況を確認",
         cpHint: "上のテキストを長押ししてコピーしてください。",
+        famHelperTitle: "🌻 ヘバヘルパー（使い方ガイド）", famHelperSub: "使い方 · 設定のコツ · よくある質問",
+        famPrivacyTitle: "🔒 プライバシーポリシー", famPrivacySub: "azc.kr プライバシーポリシー",
+        famTermsTitle: "📄 利用規約", famTermsSub: "azc.kr 利用規約",
+        famHomeTitle: "🌐 azc.kr ホームページ", famHomeSub: "www.azc.kr を開く",
         guides: {
           list: `<div class="guide-card"><div class="guide-card-title">1. 絞り込み・検索</div>上部の<b>내 악보 | PD</b>タブで切り替え、カード（全体・練習中・完奏）やジャンル・難易度（🌱 입문・📘 초급・🔥 중급・👑 고급）チップで素早く検索できます。</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 練習回数・難易度・メモ</div>曲を開いて状態・難易度・<b>+1 今日の練習</b>・BPMメモを保存できます。</div><div class="guide-card"><div class="guide-card-title">練習進行モード（速度・採点）</div>ゆっくり(60)・ふつう(90)・はやい(120)と16/24/32区間を選択できます。<br>• 楽譜写真を読み込むと左上から145%ズームで自動スクロール。<br>• 通過した区間は<b>青</b>、ミス・遅れボタンやマスをタッチで<b>赤</b>に記録！<br>• 終了時に<b>青/赤の数・%</b>と5段階評価（🏆 🌟 👏 💪 🐢）が表示されます。</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜追加・Driveリンク</div>右上の<b>+</b>ボタンから曲を追加できます。詳細画面のGoogle DriveボタンまたはURLから楽譜を開けます。</div>`,
-          settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>地球儀メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、フィードバック送信、アプリ情報のコピーができます。</div>`
+          settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>右上の<b>≡</b>メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、フィードバック送信、アプリ情報のコピーができます。</div>`
         }
       }
     };
@@ -2307,11 +2485,21 @@
       document.getElementById("menuQuickLabel").textContent = t.quickLabel;
       document.getElementById("menuQuickNote").textContent = t.quickNote;
       document.getElementById("menuDriveLink").textContent = t.quickBtn;
-      document.getElementById("menuSupportLabel").textContent = t.support;
       document.getElementById("menuFeedbackTitle").textContent = t.fbTitle;
+      document.getElementById("menuFeedbackSub").textContent = t.fbSub;
       document.getElementById("menuPartnerTitle").textContent = t.ptTitle;
+      document.getElementById("menuPartnerSub").textContent = t.ptSub;
       document.getElementById("menuCopyInfoTitle").textContent = t.cpTitle;
+      document.getElementById("menuCopyInfoSub").textContent = t.cpSub;
       document.getElementById("menuCopyInfoHint").textContent = t.cpHint;
+      document.getElementById("menuHelperTitle").textContent = t.famHelperTitle;
+      document.getElementById("menuHelperSub").textContent = t.famHelperSub;
+      document.getElementById("menuPrivacyTitle").textContent = t.famPrivacyTitle;
+      document.getElementById("menuPrivacySub").textContent = t.famPrivacySub;
+      document.getElementById("menuTermsTitle").textContent = t.famTermsTitle;
+      document.getElementById("menuTermsSub").textContent = t.famTermsSub;
+      document.getElementById("menuHomeTitle").textContent = t.famHomeTitle;
+      document.getElementById("menuHomeSub").textContent = t.famHomeSub;
       const aUrlLabelEl = document.getElementById("aUrlLabel"); if (aUrlLabelEl) aUrlLabelEl.textContent = t.urlLabel;
       const aUrlHelpEl = document.getElementById("aUrlHelp"); if (aUrlHelpEl) aUrlHelpEl.textContent = t.urlHelp;
       const aUrlErrEl = document.getElementById("aUrlErr"); if (aUrlErrEl && !aUrlErrEl.hidden) aUrlErrEl.textContent = t.urlErr;
@@ -2322,16 +2510,32 @@
       if (typeof renderPickleHelper === "function") renderPickleHelper();
     }
 
-    document.getElementById("btnMoreMenu").addEventListener("click", () => {
+    // ≡ 메뉴 시트
+    function openMenu() {
       document.getElementById("menuBackdrop").classList.add("open");
-    });
-    document.getElementById("btnMenuGift").addEventListener("click", () => {
+      const mb = document.getElementById("btnMenu");
+      if (mb) mb.setAttribute("aria-expanded", "true");
+    }
+    function closeMenu() {
       document.getElementById("menuBackdrop").classList.remove("open");
+      const mb = document.getElementById("btnMenu");
+      if (mb) mb.setAttribute("aria-expanded", "false");
+    }
+    document.getElementById("btnMenu").addEventListener("click", openMenu);
+    document.getElementById("btnMenuGift").addEventListener("click", () => {
+      closeMenu();
       psOpenGiftTab();
     });
-    document.getElementById("btnCloseMenu").addEventListener("click", () => document.getElementById("menuBackdrop").classList.remove("open"));
+    document.getElementById("btnCloseMenu").addEventListener("click", closeMenu);
     document.getElementById("menuBackdrop").addEventListener("click", e => {
-      if (e.target.id === "menuBackdrop") document.getElementById("menuBackdrop").classList.remove("open");
+      if (e.target.id === "menuBackdrop") closeMenu();
+    });
+    document.getElementById("menuHelper").addEventListener("click", () => {
+      closeMenu();
+      if (typeof window.openPickleHelper === "function") window.openPickleHelper();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.getElementById("menuBackdrop").classList.contains("open")) closeMenu();
     });
     document.querySelectorAll("#langSeg .tr-seg-btn").forEach(btn => {
       btn.addEventListener("click", () => applyLang(btn.dataset.lang));
@@ -2364,7 +2568,7 @@
       box.classList.toggle("open");
     });
     document.getElementById("btnOpenGuide").addEventListener("click", () => {
-      document.getElementById("menuBackdrop").classList.remove("open");
+      closeMenu();
       document.getElementById("guideBody").innerHTML = UI_LANG[currentLang].guides[currentGuideTab] || UI_LANG[currentLang].guides.list;
       document.getElementById("guideBackdrop").classList.add("open");
     });
@@ -4015,6 +4219,8 @@
       };
       const open = () => { pkView = "list"; renderPickleHelper(); backdrop.classList.add("open"); fitHelperViewport(); };
       const close = () => { backdrop.classList.remove("open"); clearHelperViewport(); };
+      window.openPickleHelper = open;
+      window.closePickleHelper = close;
       const topBody = () => { const b = document.getElementById("pickleHelperBody"); if (b) b.scrollTop = 0; };
       if (window.visualViewport) {
         window.visualViewport.addEventListener("resize", fitHelperViewport);
