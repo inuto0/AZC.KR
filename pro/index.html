@@ -2241,6 +2241,37 @@
       .tk-notice { background: rgba(245, 166, 35, 0.14); border-color: rgba(245, 166, 35, 0.4); color: #FCD34D; }
       .tk-banner { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); color: #6EE7B7; }
     }
+    .tk-error-box { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 12.5px; line-height: 1.45; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; }
+    .tk-retry-btn { flex-shrink: 0; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #FCA5A5; background: #FFFFFF; color: #B91C1C; font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    @media (prefers-color-scheme: dark) {
+      .tk-error-box { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.45); color: #FCA5A5; }
+      .tk-retry-btn { background: #2A2E37; border-color: #F87171; color: #FECACA; }
+    }
+    /* v2.0: 도넛 범례 '기타 ▾' 펼침 (자산 구성 · 배당 구성) */
+    .an-other-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; min-height: 32px; padding: 3px 0; margin: 0;
+      background: transparent; border: 0; border-bottom: 1px solid #202634;
+      color: #E5E7EB; font-size: 13.5px; line-height: 1.45; font-weight: 700;
+      cursor: pointer; text-align: left; font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .an-other-toggle:active { opacity: .82; }
+    .an-other-toggle-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .an-other-swatch { width: 9px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+    .an-other-name { color: #E5E7EB; white-space: nowrap; }
+    .an-other-toggle-r { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap; }
+    .an-other-pct { color: #F9FAFB; font-weight: 700; }
+    .an-other-count { color: #CBD5E1; font-weight: 600; font-size: 12px; }
+    .an-other-chev { color: #93C5FD; font-size: 13px; font-weight: 800; line-height: 1; }
+    .an-other-panel { max-height: 0; overflow: hidden; transition: max-height .28s ease; }
+    .an-other-panel.open { max-height: 260px; }
+    .an-other-scroll { max-height: 240px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 4px 2px 6px; margin: 4px 0 2px 4px; display: grid; gap: 0; border-left: 2px solid #334155; }
+    .an-other-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 8px; padding: 5px 2px; font-size: 12.5px; line-height: 1.35; border-bottom: 1px solid rgba(32, 38, 52, .7); }
+    .an-other-row:last-child { border-bottom: 0; }
+    .an-other-row-name { color: #D1D5DB; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .an-other-row-pct { color: #F9FAFB; font-weight: 700; white-space: nowrap; }
+    .an-other-row-amt { color: #94A3B8; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
     /* Pickle Helper floating button + modal */
     #btnPickleHelper {
       position: fixed;
@@ -2759,16 +2790,16 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <div class="tk-card-info" id="tkConfirmInfo" style="margin-top:10px;"></div>
           <div class="tk-notice" id="tkConfirmNotice" style="margin-top:10px;">지금은 수요 조사 신청(결제 없음)만 기록되며 실제 결제와 티켓 지급은 이루어지지 않습니다.</div>
           <button class="btn-primary" id="btnTkApply" type="button" style="margin-top:12px;">수요 조사 신청하기 (결제 없음)</button>
+          <div class="tk-error-box" id="tkConfirmError" hidden>
+            <span id="tkConfirmErrorText">접수에 실패했어요. 잠시 후 다시 시도해 주세요.</span>
+            <button class="tk-retry-btn" id="btnTkRetry" type="button">다시 시도</button>
+          </div>
         </div>
         <div id="tkDoneView" hidden>
-          <h3 class="tk-done-title" id="tkDoneTitle">수요 조사 신청이 접수되었습니다</h3>
-          <p class="tk-done-desc" id="tkDoneDesc">지금은 결제가 전혀 없으며, 실제 결제와 티켓 지급은 아직 이루어지지 않았습니다. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.</p>
+          <h3 class="tk-done-title" id="tkDoneTitle">✅ 수요 조사 신청이 접수되었습니다!</h3>
+          <p class="tk-done-desc" id="tkDoneDesc">별도로 메일을 보내실 필요 없어요. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다.</p>
           <div class="tk-card-info" id="tkDoneInfo" style="margin-top:10px;"></div>
-          <a class="tk-mail-btn" id="tkMailBtn" href="mailto:contact@azc.kr" style="margin-top:12px;">✉️ contact@azc.kr로 수요 조사 신청 메일 보내기</a>
-          <button class="tk-mail-btn tk-copy-btn" id="btnTkCopyMail" type="button" style="margin-top:8px;">📋 신청 내용 복사 (네이버메일 등)</button>
-          <div class="tk-copy-hint" id="tkCopyHint">네이버·다음 등 웹메일을 쓰시면 「신청 내용 복사」 후 contact@azc.kr로 붙여 넣어 보내 주세요.</div>
-          <details class="tk-copy-details" id="tkCopyDetails"><summary class="tk-copy-summary" id="tkCopySummary">메일 내용 보기 (길게 눌러 복사)</summary><pre class="tk-copy-text" id="tkCopyPreview"></pre></details>
-          <button class="btn-primary" id="btnTkDoneClose" type="button" style="margin-top:8px;">닫기</button>
+          <button class="btn-primary" id="btnTkDoneClose" type="button" style="margin-top:12px;">닫기</button>
         </div>
       </div>
     </div>
@@ -5658,8 +5689,12 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         emailNone: "로그인 정보 없음",
         confirmNotice: "지금은 수요 조사 신청(결제 없음)만 기록되며 실제 결제와 티켓 지급은 이루어지지 않습니다.",
         apply: "수요 조사 신청하기 (결제 없음)",
-        doneTitle: "수요 조사 신청이 접수되었습니다",
-        doneDesc: "지금은 결제가 전혀 없으며, 실제 결제와 티켓 지급은 아직 이루어지지 않았습니다. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.",
+        doneTitle: "✅ 수요 조사 신청이 접수되었습니다!",
+        doneDesc: "별도로 메일을 보내실 필요 없어요. 정식 PG 연동(2027년 오픈) 시 신청하신 이메일로 안내드립니다.",
+        applying: "접수 중…",
+        applyError: "접수에 실패했어요. 잠시 후 다시 시도해 주세요.",
+        retry: "다시 시도",
+        applyFailToast: "접수에 실패했어요. 네트워크 확인 후 다시 시도해 주세요.",
         mailBtn: "✉️ contact@azc.kr로 수요 조사 신청 메일 보내기",
         mailSubject: "[AZC X] Refresh 티켓 수요 조사 신청(결제 없음) ({pack})",
         mailBody: "안녕하세요, AZC X Refresh 티켓 수요 조사 신청(결제 없음)합니다.\n\n- 선택한 팩: {pack} (정식 오픈 예정가 {price} · 지금 결제 ₩0)\n- 신청 이메일: {email}\n- 신청 시각: {time}",
@@ -5671,7 +5706,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         copySubject: "제목: ",
         copyPreview: "메일 내용 보기 (길게 눌러 복사)",
         doneClose: "닫기",
-        appliedToast: "수요 조사 신청을 기록했어요 (결제 없음)"
+        appliedToast: "수요 조사 신청이 접수되었어요 (결제 없음)"
       },
       en: {
         openBtn: "🎫 Refresh Ticket Preview · Survey",
@@ -5692,8 +5727,12 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         emailNone: "Not signed in",
         confirmNotice: "Only your survey request is saved for now. No payment is taken and no tickets are issued.",
         apply: "Submit survey request (no payment)",
-        doneTitle: "Survey request recorded",
-        doneDesc: "No payment is taken at all, and no tickets have been issued yet. We will notify you at your email when official PG payment opens (2027). For a quick check, write to contact@azc.kr.",
+        doneTitle: "✅ Survey request received!",
+        doneDesc: "No separate email is needed. We will notify you at your email when official PG payment opens in 2027.",
+        applying: "Submitting…",
+        applyError: "Submission failed. Please try again in a moment.",
+        retry: "Retry",
+        applyFailToast: "Could not submit. Check your connection and try again.",
         mailBtn: "✉️ Email contact@azc.kr",
         mailSubject: "[AZC X] Refresh Ticket Survey Request (No Payment) ({pack})",
         mailBody: "Hello, I would like to submit a survey request for an AZC X Refresh ticket (no payment).\n\n- Selected pack: {pack} (planned 2027 price {price} · ₩0 now)\n- Email: {email}\n- Requested at: {time}",
@@ -5705,7 +5744,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         copySubject: "Subject: ",
         copyPreview: "Show email text (press and hold to copy)",
         doneClose: "Close",
-        appliedToast: "Survey request recorded (no charge)"
+        appliedToast: "Survey request received (no payment)"
       },
       ja: {
         openBtn: "🎫 Refresh チケット予定価格・需要調査",
@@ -5726,8 +5765,12 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         emailNone: "ログイン情報なし",
         confirmNotice: "今は需要調査のお申し込み（決済なし）のみを記録し、実際の決済やチケット付与は行われません。",
         apply: "需要調査を申し込む（決済なし）",
-        doneTitle: "需要調査のお申し込みを記録しました",
-        doneDesc: "決済は一切なく、実際の決済・チケット付与はまだ行われていません。正式なPG連携（2027年オープン）時に登録メール宛でご案内します。確認は contact@azc.kr まで。",
+        doneTitle: "✅ 需要調査のお申し込みを受け付けました！",
+        doneDesc: "別途メールを送る必要はありません。正式なPG連携（2027年オープン）時に申込メール宛でご案内します。",
+        applying: "送信中…",
+        applyError: "送信に失敗しました。しばらくしてから再試行してください。",
+        retry: "再試行",
+        applyFailToast: "送信に失敗しました。通信状況を確認して再試行してください。",
         mailBtn: "✉️ contact@azc.kr に申込メールを送る",
         mailSubject: "[AZC X] Refresh チケット需要調査申込（決済なし）（{pack}）",
         mailBody: "こんにちは。AZC X Refresh チケットの需要調査を申し込みます（決済なし）。\n\n- 選択パック: {pack}（正式公開予定価格 {price} · 今のお支払い ₩0）\n- 申込メール: {email}\n- 申込日時: {time}",
@@ -5739,7 +5782,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         copySubject: "件名: ",
         copyPreview: "メール内容を表示（長押しでコピー）",
         doneClose: "閉じる",
-        appliedToast: "需要調査の申し込みを記録しました（決済なし）"
+        appliedToast: "需要調査のお申し込みを受け付けました（決済なし）"
       }
     };
     let tkSelectedPackId = "";
@@ -7251,8 +7294,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         return (s && s.email) ? String(s.email) : "";
       } catch (e) { return ""; }
     }
-    function tkConfirmRowsHtml(p, T) {
-      const email = tkSessionEmail() || T.emailNone;
+    function tkConfirmRowsHtml(p, T, emailOverride) {
+      const email = String(emailOverride || tkSessionEmail() || T.emailNone);
       return '<div class="tk-row"><span class="tk-k">' + escapeHtml(T.kPack) + '</span><span class="tk-v">' + escapeHtml(T.qty.replace("{n}", p.qty)) + '</span></div>'
         + '<div class="tk-row"><span class="tk-k">' + escapeHtml(T.kPrice) + '</span><span class="tk-v">' + tkWon(p.price) + '</span></div>'
         + '<div class="tk-row"><span class="tk-k">' + escapeHtml(T.kNow) + '</span><span class="tk-v free">' + escapeHtml(T.freeNow) + '</span></div>'
@@ -7274,39 +7317,69 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       }
       return y + "-" + mo + "-" + da + " " + hh + ":" + mi + " KST";
     }
-    function tkMailParts() {
+    let tkSubmitting = false;
+    function tkShowApplyError(on) {
+      const box = document.getElementById("tkConfirmError");
+      if (box) box.hidden = !on;
+    }
+    function tkSetApplying(on) {
       const T = tkShopT();
-      const rec = tkLastPreorder;
-      const p = (rec && tkPackById(rec.packId)) || TK_PACKS[0];
-      const email = (rec && rec.email) ? String(rec.email) : (tkSessionEmail() || T.emailNone);
-      const time = tkFormatKst(rec && rec.requestedAt);
-      const packName = T.qty.replace("{n}", p.qty);
-      const subject = T.mailSubject.replace("{pack}", packName);
-      const body = T.mailBody.replace("{pack}", packName).replace("{price}", tkWon(p.price)).replace("{email}", email).replace("{time}", time);
-      const text = T.copyTo + "contact@azc.kr\n" + T.copySubject + subject + "\n\n" + body;
-      return { to: "contact@azc.kr", subject: subject, body: body, text: text };
+      const btn = document.getElementById("btnTkApply");
+      if (btn) { btn.disabled = !!on; btn.textContent = on ? T.applying : T.apply; }
+      const retry = document.getElementById("btnTkRetry");
+      if (retry) retry.disabled = !!on;
     }
-    function tkCopyTextFallback(text) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.focus(); ta.select();
-        let ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-        document.body.removeChild(ta);
-        return ok;
-      } catch (e) { return false; }
-    }
-    function tkCopyText(text) {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          return navigator.clipboard.writeText(text).then(() => true).catch(() => tkCopyTextFallback(text));
-        }
-      } catch (e) {}
-      return Promise.resolve(tkCopyTextFallback(text));
+    function tkSubmitSurvey() {
+      if (tkSubmitting) return;
+      const T = tkShopT();
+      const p = tkPackById(tkSelectedPackId) || TK_PACKS[0];
+      const sess = (typeof getRpSession === "function") ? getRpSession() : null;
+      const email = (sess && sess.email) ? String(sess.email) : "";
+      const code = (sess && sess.myCode) ? String(sess.myCode) : "";
+      const lang = (typeof getLang === "function") ? getLang() : "ko";
+      const payload = { action: "ticket_survey", email: email, code: code, packId: p.id, qty: p.qty, price: p.price, lang: lang };
+      tkSubmitting = true;
+      tkSetApplying(true);
+      tkShowApplyError(false);
+      const finish = (tsKst) => {
+        tkSubmitting = false;
+        tkSetApplying(false);
+        const rec = {
+          packId: p.id, qty: p.qty, price: p.price, discount: p.discount,
+          email: email,
+          requestedAt: new Date().toISOString(),
+          timestampKST: tsKst || "",
+          status: "received"
+        };
+        tkLastPreorder = rec;
+        try {
+          let arr = [];
+          try { arr = JSON.parse(localStorage.getItem(TK_PREORDER_KEY) || "[]"); } catch (e2) { arr = []; }
+          if (!Array.isArray(arr)) arr = [];
+          arr.push(rec);
+          localStorage.setItem(TK_PREORDER_KEY, JSON.stringify(arr));
+        } catch (e) {}
+        tkShopView = "done";
+        renderTicketShop();
+        tkShowView("done");
+        if (typeof showToast === "function") showToast(T.appliedToast);
+      };
+      fetch(RP_API_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).then(r => r.text()).then(txt => {
+        let json = null;
+        try { json = JSON.parse(txt); } catch (e) {}
+        if (json && json.ok === true && json.saved === true) { finish(json.timestampKST || ""); return; }
+        throw new Error("ticket_survey_failed");
+      }).catch(() => {
+        tkSubmitting = false;
+        tkSetApplying(false);
+        tkShowApplyError(true);
+        if (typeof showToast === "function") showToast(T.applyFailToast);
+      });
     }
     function tkShowView(view) {
       tkShopView = view;
@@ -7351,29 +7424,18 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const applyBtn = document.getElementById("btnTkApply"); if (applyBtn) applyBtn.textContent = T.apply;
       const doneTitle = document.getElementById("tkDoneTitle"); if (doneTitle) doneTitle.textContent = T.doneTitle;
       const doneDesc = document.getElementById("tkDoneDesc"); if (doneDesc) doneDesc.textContent = T.doneDesc;
-      const mp = tkMailParts();
-      const mailBtn = document.getElementById("tkMailBtn");
-      if (mailBtn) {
-        mailBtn.textContent = T.mailBtn;
-        if (mailBtn.tagName === "A") {
-          mailBtn.href = "mailto:contact@azc.kr?subject=" + encodeURIComponent(mp.subject) + "&body=" + encodeURIComponent(mp.body);
-        } else {
-          mailBtn.style.display = "none";
-        }
-      }
-      const copyBtn = document.getElementById("btnTkCopyMail"); if (copyBtn) copyBtn.textContent = T.copyBtn;
-      const copyHint = document.getElementById("tkCopyHint"); if (copyHint) copyHint.textContent = T.copyHint;
-      const copySummary = document.getElementById("tkCopySummary"); if (copySummary) copySummary.textContent = T.copyPreview;
-      const copyPreview = document.getElementById("tkCopyPreview"); if (copyPreview) copyPreview.textContent = mp.text;
+      const errText = document.getElementById("tkConfirmErrorText"); if (errText) errText.textContent = T.applyError;
+      const retryBtn = document.getElementById("btnTkRetry"); if (retryBtn) retryBtn.textContent = T.retry;
       const doneClose = document.getElementById("btnTkDoneClose"); if (doneClose) doneClose.textContent = T.doneClose;
       const pack = tkPackById(tkSelectedPackId) || TK_PACKS[0];
       const cBox = document.getElementById("tkConfirmInfo"); if (cBox) cBox.innerHTML = tkConfirmRowsHtml(pack, T);
-      const dBox = document.getElementById("tkDoneInfo"); if (dBox) dBox.innerHTML = tkConfirmRowsHtml(pack, T);
+      const dBox = document.getElementById("tkDoneInfo"); if (dBox) dBox.innerHTML = tkConfirmRowsHtml(pack, T, tkLastPreorder && tkLastPreorder.email);
       tkShowView(tkShopView || "list");
     }
     function openTicketShop() {
       tkSelectedPackId = "";
       tkShopView = "list";
+      tkShowApplyError(false);
       renderTicketShop();
       tkShowView("list");
       const bd = document.getElementById("ticketShopBackdrop");
@@ -7398,41 +7460,16 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         if (!card) return;
         tkSelectedPackId = card.getAttribute("data-tk-pack") || "";
         tkShopView = "confirm";
+        tkShowApplyError(false);
         renderTicketShop();
         tkShowView("confirm");
       });
       const backBtn = document.getElementById("btnTkBack");
-      if (backBtn) backBtn.addEventListener("click", () => { tkShowView("list"); });
+      if (backBtn) backBtn.addEventListener("click", () => { tkShowApplyError(false); tkShowView("list"); });
       const applyBtn = document.getElementById("btnTkApply");
-      if (applyBtn) applyBtn.addEventListener("click", () => {
-        const T = tkShopT();
-        const p = tkPackById(tkSelectedPackId) || TK_PACKS[0];
-        const rec = {
-          packId: p.id, qty: p.qty, price: p.price, discount: p.discount,
-          email: tkSessionEmail(),
-          requestedAt: new Date().toISOString(),
-          status: "preorder_requested"
-        };
-        tkLastPreorder = rec;
-        try {
-          let arr = [];
-          try { arr = JSON.parse(localStorage.getItem(TK_PREORDER_KEY) || "[]"); } catch (e2) { arr = []; }
-          if (!Array.isArray(arr)) arr = [];
-          arr.push(rec);
-          localStorage.setItem(TK_PREORDER_KEY, JSON.stringify(arr));
-        } catch (e) {}
-        tkShopView = "done";
-        renderTicketShop();
-        tkShowView("done");
-        if (typeof showToast === "function") showToast(T.appliedToast);
-      });
-      const copyBtn = document.getElementById("btnTkCopyMail");
-      if (copyBtn) copyBtn.addEventListener("click", () => {
-        const T = tkShopT();
-        tkCopyText(tkMailParts().text).then((ok) => {
-          if (typeof showToast === "function") showToast(ok ? T.copyToast : T.copyFailToast);
-        });
-      });
+      if (applyBtn) applyBtn.addEventListener("click", tkSubmitSurvey);
+      const retryBtn = document.getElementById("btnTkRetry");
+      if (retryBtn) retryBtn.addEventListener("click", tkSubmitSurvey);
     })();
     function highlightProfiles(text) {
       return escapeHtml(text || "").replace(/\b(PY|PS|PX|P3)\b/g, (m) => `<span class="pf-trigger" data-pf="${m}" role="button" tabindex="0" style="text-decoration:underline;text-underline-offset:2px;font-weight:800;cursor:pointer;color:#1D4ED8;">${m}</span>`);
@@ -7562,6 +7599,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     // === Analytics Panels: 배당 · 추이 · 비중 (The Rich Dark Style) ===
     const AN_KEY = "dash_analytics_data";
     let anAssetsMode = "asset";
+    let anOtherOpen = { asset: false, dividend: false };
     let anDivYear = "2026";
     let anDivStatus = "mixed";
     let anDivMonth = 12;
@@ -8183,11 +8221,21 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const rawItems = isDivMode ? divSum.items : (as.composition || []);
       const sortedItems = [...rawItems].sort((a, b) => Number(b.pct || 0) - Number(a.pct || 0));
       let items = sortedItems;
+      let otherItems = [];
       if (sortedItems.length > 9) {
         const top9 = sortedItems.slice(0, 9);
-        const restPct = sortedItems.slice(9).reduce((sum, x) => sum + Number(x.pct || 0), 0);
-        items = [...top9, { name: "기타", pct: Number(restPct.toFixed(1)), color: "#64748B" }];
+        otherItems = sortedItems.slice(9).sort((a, b) => Number(b.pct || 0) - Number(a.pct || 0));
+        const restPct = otherItems.reduce((sum, x) => sum + Number(x.pct || 0), 0);
+        items = [...top9, { name: "기타", pct: Number(restPct.toFixed(1)), color: "#64748B", other: true }];
       }
+      const anOtherKey = isDivMode ? "dividend" : "asset";
+      const anOtherExpanded = !!anOtherOpen[anOtherKey];
+      const anOtherAmt = (it) => {
+        const raw = (it && it.value !== undefined && it.value !== null) ? it.value : (it && it.amount);
+        if (raw === undefined || raw === null || raw === "") return null;
+        const num = Number(raw);
+        return Number.isFinite(num) ? num : null;
+      };
       const palette = ["#14B8A6", "#3B82F6", "#60A5FA", "#F43F5E", "#F59E0B", "#06B6D4", "#818CF8", "#2563EB", "#F97316", "#FACC15", "#4ADE80", "#C084FC", "#FB923C", "#86EFAC", "#A78BFA", "#FBBF24", "#F87171", "#93C5FD", "#34D399", "#64748B"];
 
       const R = 64, C = 2 * Math.PI * R;
@@ -8203,6 +8251,19 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 
       const renderCol = (arr, base) => arr.map((it, idx) => {
         const col = it.color || palette[(base + idx) % palette.length];
+        if (it.other) {
+          return `<button type="button" class="an-other-toggle${anOtherExpanded ? " open" : ""}" id="btnAnOtherToggle" aria-expanded="${anOtherExpanded ? "true" : "false"}" aria-controls="anOtherPanel">
+            <span class="an-other-toggle-l">
+              <span class="an-other-swatch" style="background:${col};"></span>
+              <span class="an-other-name">기타</span>
+            </span>
+            <span class="an-other-toggle-r">
+              <span class="an-other-pct">${Number(it.pct || 0).toFixed(1)}%</span>
+              <span class="an-other-count">(${otherItems.length}종목)</span>
+              <span class="an-other-chev" aria-hidden="true">${anOtherExpanded ? "▴" : "▾"}</span>
+            </span>
+          </button>`;
+        }
         return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.45;padding:3px 0;min-width:0;border-bottom:1px solid #202634;">
           <span style="display:flex;align-items:center;gap:8px;min-width:0;">
             <span style="width:9px;height:12px;border-radius:3px;background:${col};flex-shrink:0;"></span>
@@ -8214,6 +8275,16 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const legendHtml = items.length ? renderCol(items, 0) : (isDivMode
         ? `<div style="padding:16px 6px;text-align:center;font-size:13px;font-weight:700;color:#9CA3AF;line-height:1.6;">배당 데이터 없음<br><span style="font-size:11.5px;font-weight:500;">보유 종목의 배당수익률이 등록되면 종목별 배당 비중이 표시됩니다.</span></div>`
         : `<div style="padding:16px 6px;text-align:center;font-size:13px;color:#9CA3AF;">구성 데이터 없음</div>`);
+      const otherPanelHtml = otherItems.length ? `<div class="an-other-panel${anOtherExpanded ? " open" : ""}" id="anOtherPanel">
+        <div class="an-other-scroll">${otherItems.map(it => {
+          const amt = anOtherAmt(it);
+          return `<div class="an-other-row">
+            <span class="an-other-row-name">${escapeHtml(it.name)}</span>
+            <span class="an-other-row-pct">${Number(it.pct || 0).toFixed(1)}%</span>
+            <span class="an-other-row-amt">${amt === null ? "—" : "₩" + Math.round(amt).toLocaleString("ko-KR")}</span>
+          </div>`;
+        }).join("")}</div>
+      </div>` : "";
 
       const sectors = as.sectors || [];
       const sectorBarHtml = sectors.map(sec =>
@@ -8273,6 +8344,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
             </div>
             <div style="display:flex;flex-direction:column;gap:7px;min-width:0;padding:0 4px;">
               ${legendHtml}
+              ${otherPanelHtml}
             </div>
           </div>
 
@@ -8291,6 +8363,17 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       });
       wrap.querySelector("#btnAsAsset").addEventListener("click", () => { anAssetsMode = "asset"; renderAssetsPanel(); });
       wrap.querySelector("#btnAsDiv").addEventListener("click", () => { anAssetsMode = "dividend"; renderAssetsPanel(); });
+      const otherToggle = wrap.querySelector("#btnAnOtherToggle");
+      if (otherToggle) otherToggle.addEventListener("click", () => {
+        const k = anOtherKey;
+        anOtherOpen[k] = !anOtherOpen[k];
+        const panel = wrap.querySelector("#anOtherPanel");
+        if (panel) panel.classList.toggle("open", anOtherOpen[k]);
+        otherToggle.classList.toggle("open", anOtherOpen[k]);
+        otherToggle.setAttribute("aria-expanded", anOtherOpen[k] ? "true" : "false");
+        const chev = otherToggle.querySelector(".an-other-chev");
+        if (chev) chev.textContent = anOtherOpen[k] ? "▴" : "▾";
+      });
     }
     function renderDividendPanel() {
       const wrap = document.getElementById("dividendCardWrap");
