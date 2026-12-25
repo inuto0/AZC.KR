@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFFBF1">
-  <meta name="description" content="해바 — 종목명·티커를 보내면 AZC X 점수·등급·공정가를 대화로 바로. 전체 종목 즉시 조회. azc.kr/chat/">
+  <meta name="description" content="해바 — 종목명·티커를 보내면 AZC X 점수·등급·공정가를 대화로 바로. 증류 정제된 종목 즉시 조회. azc.kr/chat/">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="해바">
@@ -291,6 +291,9 @@
     .bubble.quiet { font-size: 12.5px; color: var(--quiet); line-height: 1.5; padding: 9px 13px; }
     .bubble.quiet a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .bubble.faq b { font-weight: 800; }
+    .bubble.fresh b { font-weight: 800; }
+    .bubble.fresh .faq-actions { margin-top: 4px; }
+    .bubble.fresh .sc-link { margin-top: 0; }
     .msg.col { flex-direction: column; align-items: flex-start; gap: 6px; }
     .msg.col > * { max-width: 94%; }
     .suggest-row { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 2px; }
@@ -807,7 +810,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.0.6</span>
+            <span class="ver">v1.0.7</span>
           </div>
         </div>
       </div>
@@ -933,9 +936,10 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.0.6 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) · 헤더·og 서명 문구 제거
-       · 로그인 없이 전체 카탈로그(205종목): API latest 즉시 로드 + 내장 폴백
-       · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교
+       해바 · v1.0.7 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) + 🔄 최신 정보 안내·14일 경과 칩
+       · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
+       · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
+       · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩
        · AZC X 용어·FAQ 즉답 사전 (SLTI · SEXY · 공정가 · 모멘텀 · KIND · 15분)
        · 나중에 LLM 연결: window.AZCX_LLM_ADAPTER.enabled = true 로 바꾸고
          ask(msg, ctx)가 답변 문자열(또는 null)을 돌려주게 구현하면 됩니다.
@@ -1078,6 +1082,35 @@
     function mmdd(dateStr) {
       var m = String(dateStr || "").match(/^\d{4}-(\d{2})-(\d{2})/);
       return m ? (m[1] + "." + m[2]) : "";
+    }
+    /* ---------- 기준일 경과(신선도) ---------- */
+    function daysSinceDate(dateStr) {
+      var m = String(dateStr || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return null;
+      var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      if (isNaN(d.getTime())) return null;
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((today.getTime() - d.getTime()) / 86400000);
+    }
+    function isStaleStock(s) {
+      var n = daysSinceDate(s && s.date);
+      return n != null && n >= 14;
+    }
+    function refinedStockCount() {
+      var c = state.catalog;
+      return (c && c.unique && c.unique.length) ? c.unique.length : 0;
+    }
+    function addFreshnessNote() {
+      var s = state.lastStock;
+      var d = s ? mmdd(s.date) : "";
+      var n = refinedStockCount();
+      var pool = n ? ("증류 정제된 " + n + "종목") : "증류 정제된 종목";
+      var msg = (s && d)
+        ? (esc(s.name) + "의 기준일은 <b>" + esc(d) + "</b>야! " + pool + "은 매주 화요일 자동 갱신되고, <b>AZC X pro</b>에서 바로 최신 분석을 요청할 수 있어.")
+        : (pool + "은 매주 화요일 자동 갱신돼! 급한 종목은 <b>AZC X pro</b>에서 바로 최신 분석을 요청할 수 있어.");
+      var philosophy = '<br><span class="faq-dim">단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 <b>증류 정제된 알짜 종목</b>만 엄선해서 관리해.</span>';
+      botRich(msg + philosophy + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>', "fresh");
     }
     function josaEunNeun(name) {
       var s = String(name || "").trim();
@@ -1461,6 +1494,7 @@
         +   '<button class="suggest-chip" type="button" data-suggest="배당만 더 자세히">배당만 더 자세히</button>'
         +   '<button class="suggest-chip" type="button" data-suggest="주의할 점">주의할 점</button>'
         +   '<button class="suggest-chip" type="button" data-suggest="비교할 종목">비교할 종목</button>'
+        +   (isStaleStock(s) ? '<button class="suggest-chip" type="button" data-suggest="최신 정보로 분석해 줘">🔄 최신 분석 요청</button>' : '')
         + '</div>';
       messagesEl.appendChild(row);
       scrollToBottom();
@@ -1532,7 +1566,7 @@
       var c = state.catalog;
       if (!c) return "";
       var when = fmtUpdated(c.updatedAt);
-      return "전체 " + c.unique.length + "종목" + (when ? " · " + when + " 기준" : "");
+      return "증류 정제된 " + c.unique.length + "종목" + (when ? " · " + when + " 기준" : "");
     }
     function asOfLabel() {
       var c = state.catalog;
@@ -1542,7 +1576,7 @@
     function updateMeta() {
       var el = $("heroMeta");
       if (!el) return;
-      el.textContent = sourceLabel() || "전체 종목";
+      el.textContent = sourceLabel() || "증류 정제된 종목";
     }
     function setCatalog(cat) {
       state.catalog = cat;
@@ -1937,7 +1971,7 @@
         return;
       }
       if (id === "score") {
-        botRich('<b>AZC X 점수 (SLTI) · 등급</b><br>SLTI 100점 만점으로 펀더멘털·해자, 밸류에이션(PER·PBR), 주주환원(배당·자사주), 미래 성장 잠재력, 안정성·텐배거 등 <b>12개+ 항목</b>을 검증해 채점해.<br>등급은 90+ <b>A+</b> · 80대 <b>A</b> · 70~80 <b>B+/B</b> · 60~70 <b>C</b> · 50~60 <b>D</b> · 50 미만 <b>F</b>이고, 점수가 높을수록 매수 매력이 커.<br>점수 옆에는 AI 판정(강력매수·분할매수·눈림목 분할매수·보유/관망·신규금지 등)이 붙어.', "faq");
+        botRich('<b>AZC X 점수 (SLTI) · 등급</b><br>SLTI 100점 만점으로 펀더멘털·해자, 밸류에이션(PER·PBR), 주주환원(배당·자사주), 미래 성장 잠재력, 안정성·텐배거 등 <b>12개+ 항목</b>을 검증해 채점해.<br>등급은 90+ <b>A+</b> · 80대 <b>A</b> · 70~80 <b>B+/B</b> · 60~70 <b>C</b> · 50~60 <b>D</b> · 50 미만 <b>F</b>이고, 점수가 높을수록 매수 매력이 커.<br>점수 옆에는 AI 판정(강력매수·분할매수·눈림목 분할매수·보유/관망·신규금지 등)이 붙어.<br><span class="faq-dim">단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 <b>증류 정제된 알짜 종목</b>만 엄선해서 관리해. “쓰레기 정보 3만 개보다 정제된 정보 3백 개가 낫다.”</span>', "faq");
         return;
       }
       if (id === "fair") {
@@ -2309,6 +2343,18 @@
           botQuiet("함께 찾은 다른 종목: " + esc(others) + " — 종목명을 하나만 보내면 그 종목 카드를 보여 줄게.");
         }
         if (llmAns1) { botText(llmAns1); return; }
+        return;
+      }
+
+      // 2-4) 최신 정보·갱신·재분석 자연어 의도 (예: "너무 오래되었다 최신 정보로", "언제꺼야?") — 분석 소요 시간 FAQ는 제외
+      var FRESH_RE = /최신|오래|업데이트|갱신|언제\s*꺼|옛날|재분석/;
+      if (FRESH_RE.test(low) && !/왜\s*오래|오래\s*걸|15\s*분|30\s*분/.test(low)) { addFreshnessNote(); return; }
+
+      // 2-5) 종목 수 질문 (예: "몇 종목이야?", "왜 205개야?") — 증류 정제 철학으로 즉답
+      if (/(몇\s*종목|종목\s*(이|은|가)?\s*몇|몇\s*개(야|요|인데|임|냐)|총\s*몇|종목\s*수(?!익)|왜\s*\d+\s*개)/.test(low)) {
+        var cnt = refinedStockCount();
+        var poolTxt = cnt ? ("<b>증류 정제된 " + cnt + "종목</b>") : "<b>증류 정제된 종목</b>";
+        botRich("지금은 " + poolTxt + "을 관리하고 있어. 단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 <b>증류 정제된 알짜 종목</b>만 엄선해서 관리해.<br><span class=\"faq-dim\">“쓰레기 정보 3만 개보다 정제된 정보 3백 개가 낫다.”</span>", "faq");
         return;
       }
 
@@ -2687,7 +2733,7 @@
         return;
       }
 
-      // 웹: 로그인 없이도 실시간 전체 카탈로그를 바로 불러온다.
+      // 웹: 로그인 없이도 실시간 증류 정제된 카탈로그를 바로 불러온다.
       loadLiveCatalog();
     }
 
