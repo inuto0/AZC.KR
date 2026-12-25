@@ -16,6 +16,9 @@
   <meta name="description" content="조율사를 위한 고객·방문·조율 기록 관리 도구">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.azc.kr/tuner/">
+  <!-- v1.1.3: 📲 앱으로 설치하기 — PWA manifest·service worker·beforeinstallprompt + 사용설명서 설치 안내 -->
+  <link rel="manifest" href="/tuner/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/tuner/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="https://www.azc.kr/assets/favicon.png">
   <meta name="theme-color" content="#F6F7F9">
 
@@ -1002,6 +1005,19 @@
       #btnPickleHelper { width: 44px; height: 44px; right: 12px; bottom: calc(52px + env(safe-area-inset-bottom)); }
       #btnPickleHelper img { width: 26px; height: 26px; }
     }
+    /* ===== 📲 앱으로 설치하기 안내 모달 (v1.1.3) ===== */
+    .ig-lead { margin: 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+    .ig-card { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.55; color: var(--text); }
+    .ig-os { font-size: 12.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ig-here { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--key); color: var(--on-key); }
+    .ig-card b { font-weight: 800; }
+    .ig-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--faint, var(--quiet)); }
+    .ig-note[hidden] { display: none !important; }
+    .ig-direct { appearance: none; border: 0; width: 100%; min-height: 46px; border-radius: 12px; background: var(--key); color: var(--on-key); font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+    .ig-direct[hidden] { display: none !important; }
+    .ig-direct:active { transform: scale(.985); }
+    .pickle-helper-install-btn { appearance: none; border: 0; width: 100%; min-height: 40px; margin-top: 4px; border-radius: 11px; background: var(--key); color: var(--on-key); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .pickle-helper-install-btn:active { transform: scale(.985); }
   </style>
 </head>
 <body>
@@ -1026,7 +1042,7 @@
           <div>
             <div class="hero-title-wrap">
               <h1 class="hero-title">피아노조율사</h1>
-              <span class="ver-badge">v1.1.2</span>
+              <span class="ver-badge">v1.1.3</span>
             </div>
             <p class="hero-sub">1인 피아노 조율사를 위한 고객 접수 · 현장 기록 · 간편 견적</p>
           </div>
@@ -1357,6 +1373,14 @@
         </button>
       </div>
       <nav class="menu-list" aria-label="피아노조율사 메뉴">
+        <div class="menu-section-label">앱</div>
+        <button class="menu-item" id="menuInstall" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title">📲 앱으로 설치하기</span>
+            <span class="menu-item-sub">홈 화면·바탕화면에 아이콘 추가</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
         <div class="menu-section-label">지원</div>
         <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSewgmKYAy2xFoHUHR50dhoVXyXfJNZFCWzF2LDIHN2Zcf33KA/viewform" target="_blank" rel="noopener noreferrer">
           <span class="menu-item-main">
@@ -1782,6 +1806,15 @@
             "현장에서 받은 금액은 접수 상세의 <b>청구 금액</b>에 적어 둬요.",
             "작업을 마치면 상태를 <b>작업 완료</b>로 바꾸고, 고장·작업 내용은 <b>고장 · 작업 메모</b>에 남겨요."
           ]
+        },
+        {
+          t: "📲 앱으로 설치하기 (Android Chrome · iPhone Safari · PC Chrome/Edge)",
+          steps: [
+            "<b>Android · Chrome</b>: 오른쪽 위 <b>⋮</b> → <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>) → <b>설치</b>",
+            "<b>iPhone · Safari</b>: 아래 <b>공유 □↑</b> → <b>홈 화면에 추가</b> → <b>추가</b>",
+            "<b>PC · Chrome / Edge</b>: 주소창 오른쪽 <b>⊕(설치)</b> 아이콘 → <b>설치</b> → 작업표시줄 아이콘 우클릭 → <b>작업 표시줄에 고정</b>"
+          ],
+          install: true
         }
       ],
       setup: [
@@ -1824,6 +1857,7 @@
         if (card.steps) {
           return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + card.t + '</div>' +
             card.steps.map((s, i) => '<div class="pickle-helper-step"><span class="pickle-helper-num">' + (i + 1) + '</span><div>' + s + '</div></div>').join("") +
+            (card.install ? '<button class="pickle-helper-install-btn" type="button" data-install-app="1">📲 앱으로 설치하기</button>' : '') +
             '</div>';
         }
         return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + card.t + '</div><div>' + card.d + '</div></div>';
@@ -1877,6 +1911,164 @@
     renderProfileDisplay();
     renderBookings();
     updateCalc();
+  </script>
+
+  <!-- 📲 앱으로 설치하기 안내 모달 (v1.1.3) — beforeinstallprompt 미지원 환경용, 기기별 안내 -->
+  <div class="backdrop" id="installGuideBackdrop" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="installGuideTitle">📲 앱으로 설치하기</h2>
+        <button class="icon-btn" id="btnCloseInstallGuide" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <p class="ig-lead">피아노조율사를 홈 화면·바탕화면에 아이콘으로 추가하면 앱처럼 전체 화면으로 바로 열려요.</p>
+      <button class="ig-direct" id="btnInstallDirect" type="button" hidden>📲 지금 바로 앱으로 설치하기</button>
+      <div class="ig-card" data-ig-os="android">
+        <div class="ig-os"><span>🤖 Android · Chrome</span><span class="ig-here" hidden data-ig-here>이 기기</span></div>
+        <div>오른쪽 위 <b>⋮</b> → <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>) → <b>설치</b>를 눌러 주세요.</div>
+      </div>
+      <div class="ig-card" data-ig-os="ios">
+        <div class="ig-os"><span>🍎 iPhone · Safari</span><span class="ig-here" hidden data-ig-here>이 기기</span></div>
+        <div>아래 <b>공유 □↑</b> 버튼 → <b>홈 화면에 추가</b> → <b>추가</b>를 눌러 주세요.</div>
+      </div>
+      <div class="ig-card" data-ig-os="pc">
+        <div class="ig-os"><span>💻 PC · Chrome / Edge</span><span class="ig-here" hidden data-ig-here>이 기기</span></div>
+        <div>주소창 오른쪽 <b>⊕(설치)</b> 아이콘 → <b>설치</b> → 작업표시줄 아이콘 우클릭 → <b>작업 표시줄에 고정</b>.</div>
+      </div>
+      <p class="ig-note" id="installStandaloneNote" hidden>이미 앱으로 설치해서 열고 있어요. 다른 기기에도 설치하려면 https://www.azc.kr/tuner/ 를 열어 주세요.</p>
+      <p class="ig-note">한 번만 설치해 두면 다음부터 아이콘으로 바로 열려요. 주소: https://www.azc.kr/tuner/</p>
+    </div>
+  </div>
+
+  <script>
+  /* 📲 PWA 앱 설치 (v1.1.3) — beforeinstallprompt 캡처 + 미지원 환경은 기기별 안내 모달 + GA4 pwa_install_click */
+  (function () {
+    "use strict";
+    var APP_SLUG = "tuner";
+    var APP_NAME = "피아노조율사";
+    var deferredInstallPrompt = null;
+    var isStandalone = false;
+    try {
+      isStandalone = !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    } catch (e) { isStandalone = false; }
+
+    function byId(id) { return document.getElementById(id); }
+    function canPromptInstall() { return !!deferredInstallPrompt && !isStandalone; }
+    function installToast(msg) {
+      if (typeof showToast === "function") { showToast(msg); return; }
+      var el = byId("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(function () { el.classList.remove("show"); }, 1800);
+    }
+    function syncInstallUi() {
+      var mi = byId("menuInstall");
+      if (mi) {
+        var sub = mi.querySelector(".menu-item-sub");
+        if (sub) sub.textContent = canPromptInstall() ? "지금 바로 설치 창 열기" : "홈 화면·바탕화면에 아이콘 추가";
+      }
+      var direct = byId("btnInstallDirect");
+      if (direct) direct.hidden = !canPromptInstall();
+      var note = byId("installStandaloneNote");
+      if (note) note.hidden = !isStandalone;
+    }
+    function markThisDevice() {
+      var ua = navigator.userAgent || "";
+      var os = "";
+      if (/iPhone|iPad|iPod/i.test(ua)) os = "ios";
+      else if (/Android/i.test(ua)) os = "android";
+      else if (/Windows|Macintosh|Linux|CrOS/i.test(ua)) os = "pc";
+      if (!os) return;
+      var cards = document.querySelectorAll("#installGuideBackdrop .ig-card");
+      for (var i = 0; i < cards.length; i++) {
+        var here = cards[i].querySelector("[data-ig-here]");
+        if (cards[i].getAttribute("data-ig-os") === os && here) here.hidden = false;
+      }
+    }
+    function trackInstallClick(where) {
+      try {
+        if (typeof gtag === "function") {
+          gtag("event", "pwa_install_click", {
+            app: APP_NAME,
+            app_slug: APP_SLUG,
+            where: where || "menu",
+            prompt_available: canPromptInstall() ? "yes" : "no",
+            standalone: isStandalone ? "yes" : "no"
+          });
+        }
+      } catch (e) {}
+    }
+    function openInstallGuide() {
+      syncInstallUi();
+      markThisDevice();
+      var bd = byId("installGuideBackdrop");
+      if (bd) bd.classList.add("open");
+    }
+    function closeInstallGuide() {
+      var bd = byId("installGuideBackdrop");
+      if (bd) bd.classList.remove("open");
+    }
+    function promptInstall(where) {
+      trackInstallClick(where);
+      if (isStandalone || !canPromptInstall()) { openInstallGuide(); return; }
+      var ev = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        ev.prompt();
+        if (ev.userChoice && typeof ev.userChoice.then === "function") {
+          ev.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") installToast("설치를 시작했어! 잠시 뒤 홈 화면에 " + APP_NAME + " 아이콘이 생겨.");
+            else installToast("설치는 언제든 다시 할 수 있어. ≡ 메뉴에서 눌러 줘.");
+            syncInstallUi();
+          }).catch(function () { syncInstallUi(); });
+        }
+      } catch (e) {
+        installToast("지금은 설치 창을 열 수 없어. 안내 방법을 확인해 줘.");
+        openInstallGuide();
+      }
+      syncInstallUi();
+    }
+    window.addEventListener("beforeinstallprompt", function (ev) {
+      ev.preventDefault();
+      deferredInstallPrompt = ev;
+      syncInstallUi();
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredInstallPrompt = null;
+      isStandalone = true;
+      syncInstallUi();
+      installToast("설치 완료! 홈 화면에서 " + APP_NAME + " 아이콘으로 바로 열 수 있어.");
+    });
+
+    var menuInstall = byId("menuInstall");
+    if (menuInstall) menuInstall.addEventListener("click", function () {
+      if (typeof closeMenu === "function") closeMenu();
+      promptInstall("menu");
+    });
+    var direct = byId("btnInstallDirect");
+    if (direct) direct.addEventListener("click", function () { promptInstall("guide_modal"); });
+    var closeBtn = byId("btnCloseInstallGuide");
+    if (closeBtn) closeBtn.addEventListener("click", closeInstallGuide);
+    var igBackdrop = byId("installGuideBackdrop");
+    if (igBackdrop) igBackdrop.addEventListener("click", function (e) { if (e.target === igBackdrop) closeInstallGuide(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && igBackdrop && igBackdrop.classList.contains("open")) closeInstallGuide();
+    });
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-install-app]") : null;
+      if (t) promptInstall("guide");
+    });
+    syncInstallUi();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/" + APP_SLUG + "/sw.js", { scope: "/" + APP_SLUG + "/" }).catch(function () {});
+      });
+    }
+  })();
   </script>
 </body>
 </html>

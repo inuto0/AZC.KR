@@ -1,0 +1,33 @@
+{
+  "name": "월 1천만원 수익 플래너",
+  "short_name": "1천만 플래너",
+  "description": "목표 월수익 역산 · 4개 파이프라인 · 5번째 전략 카드 — 월 1천만원 수익 플래너.",
+  "id": "/10m/",
+  "start_url": "/10m/?source=pwa",
+  "scope": "/10m/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0E1B16",
+  "background_color": "#F6F7F9",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/10m/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/10m/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/10m/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

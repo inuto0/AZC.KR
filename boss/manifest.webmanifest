@@ -1,0 +1,33 @@
+{
+  "name": "1인 사장님 비서",
+  "short_name": "사장님 비서",
+  "description": "현장 방문·출장 사장님을 위한 간편 일정·고객 관리 도구",
+  "id": "/boss/",
+  "start_url": "/boss/?source=pwa",
+  "scope": "/boss/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A1B2E",
+  "background_color": "#F4F6F8",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/boss/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/boss/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/boss/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

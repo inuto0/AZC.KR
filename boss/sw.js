@@ -1,0 +1,90 @@
+/* 1인 사장님 비서 v1.1.3 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
+const CACHE_NAME = "azc-boss-v1.1.3";
+const SCOPE_PATH = "/boss/";
+const SHELL = [
+  "/boss/",
+  "/boss/index.html",
+  "/boss/manifest.webmanifest",
+  "/boss/icon-192.png",
+  "/boss/icon-512.png",
+  "/boss/icon-maskable-512.png",
+  "/boss/apple-touch-icon.png",
+  "/boss/haeba-helper.png",
+  "/boss/azc-logo.jpg"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key.indexOf("azc-boss-") === 0 && key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  // 외부 요청은 캐시하지 않고 네트워크로 그대로 통과
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
+
+  // HTML 문서(내비게이션)는 network-first: 항상 새 버전을 먼저 받고, 오프라인일 때만 캐시 앱 셸로 폴백
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put("/boss/index.html", copy))
+              .catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches
+            .match("/boss/index.html")
+            .then((cached) => cached || caches.match("/boss/"))
+        )
+    );
+    return;
+  }
+
+  // 정적 앱 셸(아이콘·매니페스트·이미지)은 cache-first + 백그라운드 갱신
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      const network = fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(req, copy))
+              .catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
+  );
+});
