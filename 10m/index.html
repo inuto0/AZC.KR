@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Google tag (gtag.js) — GA4 AZC.KR (G-29HEFGZH80) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-29HEFGZH80"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-29HEFGZH80');
+  </script>
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0E1B16">
+  <title>월 1천만원 수익 플래너</title>
+  <meta name="description" content="목표 월수익 역산 · 4개 파이프라인 · 5번째 전략 카드 — 월 1천만원 수익 플래너.">
+  <link rel="canonical" href="https://www.azc.kr/10m/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="AZC">
+  <meta property="og:title" content="월 1천만원 수익 플래너">
+  <meta property="og:description" content="목표 월수익 역산 · 4개 파이프라인 · 5번째 전략 카드">
+  <meta property="og:url" content="https://www.azc.kr/10m/">
+  <meta property="og:image" content="https://www.azc.kr/10m/azc-logo.jpg">
+  <meta property="og:image:alt" content="월 1천만원 수익 플래너 — AZC">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="월 1천만원 수익 플래너">
+  <meta name="twitter:description" content="목표 월수익 역산 · 4개 파이프라인 · 5번째 전략 카드">
+  <meta name="twitter:image" content="https://www.azc.kr/10m/azc-logo.jpg">
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --green: #15803D;
+      --green-bg: rgb(21 128 61 / .10);
+      --amber: #B45309;
+      --amber-bg: rgb(180 83 9 / .10);
+      --red: #B91C1C;
+      --red-bg: rgb(185 28 28 / .10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgb(255 255 255 / .07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --green: #4ADE80;
+        --green-bg: rgb(74 222 128 / .14);
+        --amber: #FBBF24;
+        --amber-bg: rgb(251 191 36 / .14);
+        --red: #F87171;
+        --red-bg: rgb(248 113 113 / .14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 16px 16px calc(72px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .layout-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+    .col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      overflow: hidden;
+    }
+    .glyph {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      background:
+        radial-gradient(circle at 92% -10%, rgb(250 204 21 / .24) 0, rgb(250 204 21 / 0) 46%),
+        linear-gradient(135deg, #0E1B16 0%, #14523A 55%, #1B7A50 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-radius: 22px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .hero-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+    .ver-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: rgb(255 255 255 / .88);
+      background: rgb(255 255 255 / .16);
+      border-radius: 999px;
+      padding: 2px 8px;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      color: rgb(255 255 255 / .74);
+    }
+
+    /* ===== AZC 패밀리룩: 로고 배지 + ≡ 메뉴 버튼 ===== */
+    .hero-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 9px;
+      padding: 2px 4px;
+      width: 68px;
+      height: 32px;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .hero-logo-link:active { transform: scale(0.96); }
+    .hero-logo-link:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .hero-menu-btn {
+      appearance: none;
+      border: 0;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .hero-menu-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .hero-menu-btn:active { transform: scale(0.94); }
+    .hero-menu-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-menu-btn .glyph { width: 22px; height: 22px; }
+    @media (max-width: 640px) {
+      .hero-logo-link { width: 54px; height: 28px; }
+    }
+
+    .hero-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgb(255 255 255 / .12);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .icon-btn-hero {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #FFFFFF;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .icon-btn-hero:active { transform: scale(.94); }
+    .month-label {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 6px;
+    }
+    .hero-goal-btn {
+      appearance: none;
+      border: 0;
+      background: rgb(255 255 255 / .12);
+      color: #FFFFFF;
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .hero-goal-btn:active { transform: scale(.97); }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .hero-caption {
+      font-size: 13px;
+      color: rgb(255 255 255 / .72);
+    }
+    .hero-figure {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .hero-unit {
+      font-size: 20px;
+      font-weight: 600;
+      color: rgb(255 255 255 / .72);
+      margin-left: 2px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgb(255 255 255 / .20);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #FFFFFF;
+      transition: width 200ms ease-out;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .hero-stat {
+      background: rgb(255 255 255 / .12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .hero-stat-lbl {
+      font-size: 12px;
+      color: rgb(255 255 255 / .72);
+    }
+    .hero-stat-val {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-hero-primary {
+      appearance: none;
+      border: 0;
+      background: #FFFFFF;
+      color: #111214;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 0 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex: 1;
+      justify-content: center;
+      transition: transform 120ms ease-out;
+    }
+    .btn-hero-primary:active { transform: scale(.97); }
+    .btn-hero-ghost {
+      appearance: none;
+      border: 0;
+      background: rgb(255 255 255 / .12);
+      color: #FFFFFF;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .btn-hero-ghost:active { transform: scale(.97); }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .card-sub {
+      font-size: 13px;
+      color: var(--quiet);
+    }
+    .btn-small {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .btn-small:active { transform: scale(.97); }
+    .icon-btn {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease-out;
+    }
+    .icon-btn:active { transform: scale(.94); }
+
+    /* ===== 월 목표 프리셋 ===== */
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .preset-lbl {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+      flex-shrink: 0;
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--quiet);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 0 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .chip:active { transform: scale(.97); }
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    /* ===== 파이프라인 ===== */
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pillar-row {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .pillar-row:active { transform: scale(.985); }
+    .pillar-row.active {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+    .pillar-glyph {
+      width: 22px;
+      height: 22px;
+      color: var(--quiet);
+    }
+    .pillar-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pillar-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pillar-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .pillar-amt {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pillar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .mini-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgb(120 128 140 / .18);
+      overflow: hidden;
+    }
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--key);
+      transition: width 200ms ease-out;
+    }
+
+    /* ===== 5번째 핵심 전략 ===== */
+    .strategy-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 60px;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .strategy-link:active { transform: scale(.985); }
+    .strategy-glyph {
+      width: 22px;
+      height: 22px;
+      color: var(--quiet);
+    }
+    .strategy-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .strategy-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .nowrap { white-space: nowrap; }
+    .strategy-sub {
+      font-size: 12.5px;
+      color: var(--quiet);
+      line-height: 1.45;
+    }
+    .strategy-go {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--quiet);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== 수익 내역 ===== */
+    .filter-row {
+      margin-bottom: 10px;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tx-row {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      border-radius: 12px;
+      padding: 10px 8px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .tx-row:hover { background: var(--fill); }
+    .tx-row:active { transform: scale(.985); background: var(--fill); }
+    .tx-left {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tx-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sample-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--quiet);
+      background: var(--fill);
+      border-radius: 999px;
+      padding: 1px 7px;
+      line-height: 1.5;
+    }
+    .tx-sub {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .tx-amt {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .empty {
+      padding: 20px 8px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--quiet);
+    }
+
+    .todo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 6px 4px;
+    }
+    .todo-check {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid var(--quiet);
+      background: transparent;
+      flex-shrink: 0;
+      cursor: pointer;
+      position: relative;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .todo-check:active { transform: scale(.92); }
+    .todo-check:checked {
+      background: var(--key);
+      border-color: var(--key);
+    }
+    .todo-check:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 6px;
+      height: 11px;
+      border: solid var(--on-key);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .todo-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      cursor: pointer;
+      min-height: 44px;
+      justify-content: center;
+    }
+    .todo-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .todo-row.done .todo-title {
+      text-decoration: line-through;
+      color: var(--quiet);
+    }
+    .todo-tag {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .todo-del {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--faint);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ===== Sheet ===== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgb(0 0 0 / .45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9000;
+      padding: 12px;
+    }
+    .backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-lbl {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+    }
+    .input, .select {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px 14px;
+      min-height: 44px;
+      outline: none;
+    }
+    .input:focus, .select:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sheet-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 46px;
+      padding: 0 16px;
+      flex: 1;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .btn-primary:active { transform: scale(.97); }
+    .btn-danger {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--red-bg);
+      color: var(--red);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 46px;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+    .target-sum {
+      font-size: 13px;
+      color: var(--quiet);
+      margin: 0;
+    }
+    .target-sum b { color: var(--text); }
+    .reset-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 4px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      align-self: center;
+      transition: transform 120ms ease-out;
+    }
+    .reset-btn:active { transform: scale(.97); }
+    .reset-btn.armed { color: var(--red); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(104px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--key);
+      color: var(--on-key);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease-out, transform 160ms ease-out;
+      z-index: 9200;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== 하단 제작지원 바 (모든 화면 폭에서 하단 고정 · 소프트크림 1줄) ===== */
+    .sponsor-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 8900;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+      background: #F3F0E8;
+      border-top: 1px solid rgba(120, 110, 90, 0.28);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.10);
+      color: #33302A;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .sponsor-bar a {
+      color: #33302A;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    .sponsor-bar a:active { opacity: .6; }
+    .sponsor-bar .sp-home { text-decoration: underline; text-underline-offset: 3px; }
+    .sponsor-bar .sp-dot { opacity: .55; }
+    @media (max-width: 640px) {
+      .sponsor-bar { gap: 6px; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); font-size: 12.5px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .sponsor-bar {
+        background: #1A1B1E;
+        border-top-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+        color: #D6D1C5;
+      }
+      .sponsor-bar a { color: #D6D1C5; }
+    }
+
+    /* ===== ≡ 메뉴 시트 ===== */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-item {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      font-family: inherit;
+      text-align: left;
+      text-decoration: none;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .menu-item:hover { background: var(--fill-2, rgba(128, 128, 128, 0.16)); }
+    .menu-item:active { transform: scale(0.985); background: var(--fill-2, rgba(128, 128, 128, 0.16)); }
+    .menu-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .menu-item-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .menu-item-sub {
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.4;
+    }
+    .menu-section-label {
+      margin: 6px 4px 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--quiet);
+    }
+    .menu-item-chev {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--quiet);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .menu-credit {
+      margin: 2px 0 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+      line-height: 1.5;
+    }
+    .menu-credit a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 3px;
+    }
+
+    /* ===== 해바 도우미: 떠 있는 버튼 + 3탭 안내 모달 ===== */
+    #btnPickleHelper {
+      position: fixed;
+      right: 14px;
+      bottom: calc(50px + env(safe-area-inset-bottom));
+      z-index: 9050;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid #E0B34C;
+      background: radial-gradient(circle at 30% 25%, #1F2733 0%, #10141B 70%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30), 0 0 0 3px rgba(224, 179, 76, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    #btnPickleHelper:active { transform: scale(0.94); }
+    #btnPickleHelper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
+    body:has(.backdrop.open) #btnPickleHelper { display: none !important; }
+    .pickle-helper-sheet {
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .pickle-helper-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .pickle-helper-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #10141B;
+      border: 2px solid #E0B34C;
+      flex-shrink: 0;
+    }
+    .pickle-helper-ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
+    .pickle-helper-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+      flex-shrink: 0;
+    }
+    .pickle-helper-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 10px 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .pickle-helper-tab.active { color: var(--text); font-weight: 800; }
+    .pickle-helper-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -4px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--text);
+    }
+    @media (max-width: 420px) {
+      .pickle-helper-tabs { gap: 2px; }
+      .pickle-helper-tab { font-size: 12.5px; padding: 8px 6px 10px; flex: 1 0 auto; text-align: center; }
+    }
+    .pickle-helper-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .pickle-helper-card { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; }
+    .pickle-helper-card-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .pickle-helper-step { display: flex; gap: 9px; align-items: flex-start; }
+    .pickle-helper-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--key);
+      color: var(--on-key);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    @media (max-width: 640px) {
+      #btnPickleHelper { width: 44px; height: 44px; right: 12px; bottom: calc(50px + env(safe-area-inset-bottom)); }
+      #btnPickleHelper img { width: 26px; height: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="glyph-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="glyph-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+    <symbol id="glyph-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol>
+    <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="glyph-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 12 22 2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></symbol>
+    <symbol id="glyph-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="glyph-trending-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></symbol>
+  </svg>
+
+  <div class="wrap">
+    <section class="card hero">
+      <div class="hero-top">
+        <a class="hero-logo-link" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr 홈페이지로 이동">
+          <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
+        </a>
+        <button class="hero-menu-btn" id="btnMenu" type="button" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="menuBackdrop" aria-expanded="false">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
+        </button>
+      </div>
+      <div class="hero-brand">
+        <div class="hero-title-wrap">
+          <h1 class="hero-title">월 1천만원 수익 플래너</h1>
+          <span class="ver-badge">v1.1.2</span>
+        </div>
+        <p class="hero-sub">파이프라인별 월 수익 목표 · 실적 기록 · 실행 체크리스트</p>
+      </div>
+
+      <div class="hero-toolbar">
+        <div class="month-nav">
+          <button class="icon-btn-hero" id="btnPrevMonth" type="button" aria-label="이전 달">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+          </button>
+          <span class="month-label" id="monthLabel">2026년 12월</span>
+          <button class="icon-btn-hero" id="btnNextMonth" type="button" aria-label="다음 달">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </button>
+        </div>
+        <button class="hero-goal-btn" id="btnEditTargets" type="button">목표 설정</button>
+      </div>
+
+      <div class="hero-main">
+        <span class="hero-caption" id="heroCaption">이번 달 누적 수익</span>
+        <div class="hero-figure"><span id="heroTotal">0</span><span class="hero-unit">원</span></div>
+      </div>
+
+      <div class="bar-track">
+        <div class="bar-fill" id="heroBar" style="width: 0%;"></div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-lbl">달성률</span>
+          <span class="hero-stat-val" id="statPct">0%</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-lbl">남은 금액</span>
+          <span class="hero-stat-val" id="statRemain">1,000만원</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-lbl" id="statDailyLbl">일 필요액</span>
+          <span class="hero-stat-val" id="statDaily">0원</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-hero-primary" id="btnAddTx" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          수익 기록하기
+        </button>
+        <a class="btn-hero-ghost" href="prompt:이번 달 수익 플래너 현황을 보고 남은 기간 실행 계획을 같이 짜 줘.">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-trending-up"></use></svg>
+          전략 점검 요청
+        </a>
+      </div>
+    </section>
+
+    <div class="layout-grid">
+      <div class="col">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">수익 파이프라인</h2>
+            <span class="card-sub" id="pillarSumLabel">목표 합계 1,000만원</span>
+          </div>
+          <div class="preset-row">
+            <span class="preset-lbl">월 목표</span>
+            <div class="chips" id="presetChips" role="group" aria-label="월 목표 프리셋"></div>
+          </div>
+          <div class="pillar-list" id="pillarList"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">5번째 핵심 전략</h2>
+            <span class="card-sub">수익을 지키는 투자 점검</span>
+          </div>
+          <a class="strategy-link" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph strategy-glyph" aria-hidden="true"><use href="#glyph-target"></use></svg>
+            <span class="strategy-body">
+              <span class="strategy-title">실패하지 않는 투자: <span class="nowrap">AZC X pro 활용</span></span>
+              <span class="strategy-sub">한·미·일 주식·ETF 나침반 · 종목 점수/비중 점검으로 손실 리스크 관리</span>
+            </span>
+            <span class="strategy-go" aria-hidden="true">↗</span>
+          </a>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">이번 달 실행 체크</h2>
+            <button class="btn-small" id="btnAddTodo" type="button">
+              <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+              추가
+            </button>
+          </div>
+          <div class="list" id="todoList"></div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">수익 내역</h2>
+            <span class="card-sub" id="txCountLabel">0건</span>
+          </div>
+          <div class="chips filter-row" id="filterChips"></div>
+          <div class="list" id="txList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 수익 추가/수정 시트 -->
+  <div class="backdrop" id="txModal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="txModalTitle">수익 기록</h3>
+        <button class="icon-btn" id="btnCloseTx" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-lbl" for="fDate">날짜</label>
+          <input class="input" id="fDate" type="date">
+        </div>
+        <div class="field">
+          <label class="field-lbl" for="fCat">파이프라인</label>
+          <select class="select" id="fCat">
+            <option value="work">본업·프리랜서</option>
+            <option value="invest">배당·투자 수익</option>
+            <option value="content">콘텐츠·디지털 상품</option>
+            <option value="side">부업·기타 파이프라인</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-lbl" for="fAmount">금액 (원)</label>
+        <input class="input" id="fAmount" type="number" inputmode="numeric" placeholder="예: 1500000">
+      </div>
+      <div class="field">
+        <label class="field-lbl" for="fTitle">내용</label>
+        <input class="input" id="fTitle" type="text" placeholder="예: 프리랜스 프로젝트 정산, 배당금 입금 등">
+      </div>
+      <div class="sheet-actions">
+        <button class="btn-danger" id="btnDelTx" type="button" style="display:none;">삭제</button>
+        <button class="btn-primary" id="btnSaveTx" type="button">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 목표 설정 시트 -->
+  <div class="backdrop" id="targetModal" role="dialog" aria-modal="true" aria-labelledby="targetModalTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="targetModalTitle">파이프라인별 월 목표 (원)</h3>
+        <button class="icon-btn" id="btnCloseTarget" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="field">
+        <label class="field-lbl" for="tWork">본업·프리랜서</label>
+        <input class="input" id="tWork" type="number" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label class="field-lbl" for="tInvest">배당·투자 수익</label>
+        <input class="input" id="tInvest" type="number" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label class="field-lbl" for="tContent">콘텐츠·디지털 상품</label>
+        <input class="input" id="tContent" type="number" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label class="field-lbl" for="tSide">부업·기타 파이프라인</label>
+        <input class="input" id="tSide" type="number" inputmode="numeric">
+      </div>
+      <p class="target-sum">목표 합계 <b id="targetSumPreview">0원</b></p>
+      <div class="sheet-actions">
+        <button class="btn-primary" id="btnSaveTargets" type="button">목표 저장</button>
+      </div>
+      <button class="reset-btn" id="btnResetData" type="button">샘플 데이터로 되돌리기</button>
+    </div>
+  </div>
+
+  <!-- 실행 항목 추가 시트 -->
+  <div class="backdrop" id="todoModal" role="dialog" aria-modal="true" aria-labelledby="todoModalTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="todoModalTitle">실행 할 일 추가</h3>
+        <button class="icon-btn" id="btnCloseTodo" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="field">
+        <label class="field-lbl" for="tdTitle">할 일</label>
+        <input class="input" id="tdTitle" type="text" placeholder="예: 새 디지털 상품 상세 페이지 기획">
+      </div>
+      <div class="field">
+        <label class="field-lbl" for="tdCat">관련 파이프라인</label>
+        <select class="select" id="tdCat">
+          <option value="공통">공통</option>
+          <option value="본업·프리랜서">본업·프리랜서</option>
+          <option value="배당·투자 수익">배당·투자 수익</option>
+          <option value="콘텐츠·디지털 상품">콘텐츠·디지털 상품</option>
+          <option value="부업·기타 파이프라인">부업·기타 파이프라인</option>
+        </select>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn-primary" id="btnSaveTodo" type="button">추가하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 하단 제작지원 바 (모든 화면 폭에서 하단 고정) -->
+  <div class="sponsor-bar" role="contentinfo" aria-label="제작지원 azc.kr">
+    <a class="sp-name" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">제작지원 · azc.kr</a>
+    <span class="sp-dot" aria-hidden="true">·</span>
+    <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
+  </div>
+
+  <!-- 해바 도우미 -->
+  <button id="btnPickleHelper" type="button" aria-label="해바 도우미" title="해바 도우미">
+    <img src="haeba-helper.png" alt="" aria-hidden="true">
+  </button>
+
+  <div class="backdrop" id="pickleHelperBackdrop" role="dialog" aria-modal="true" aria-labelledby="pickleHelperTitle">
+    <div class="sheet pickle-helper-sheet">
+      <div class="sheet-head">
+        <div class="pickle-helper-head">
+          <span class="pickle-helper-ico" aria-hidden="true"><img src="haeba-helper.png" alt="" aria-hidden="true"></span>
+          <h2 class="sheet-title" id="pickleHelperTitle">해바 도우미</h2>
+        </div>
+        <button class="icon-btn" id="btnPickleHelperClose" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="pickle-helper-tabs" id="pickleHelperTabs" role="tablist">
+        <button class="pickle-helper-tab active" type="button" role="tab" data-phtab="guide">사용법</button>
+        <button class="pickle-helper-tab" type="button" role="tab" data-phtab="tips">수익 구조 팁</button>
+        <button class="pickle-helper-tab" type="button" role="tab" data-phtab="faq">자주 묻는 질문</button>
+      </div>
+      <div class="pickle-helper-body" id="pickleHelperBody"></div>
+    </div>
+  </div>
+
+  <!-- ≡ 메뉴 시트 -->
+  <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="menuTitle">메뉴</h2>
+        <button class="icon-btn" id="btnCloseMenu" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <nav class="menu-list" aria-label="월 1천만원 수익 플래너 메뉴">
+        <div class="menu-section-label">지원</div>
+        <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSewgmKYAy2xFoHUHR50dhoVXyXfJNZFCWzF2LDIHN2Zcf33KA/viewform" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🤝 업무 제휴</span>
+            <span class="menu-item-sub">제휴 · 협업 제안하기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=%EC%9B%94%201%EC%B2%9C%EB%A7%8C%EC%9B%90%20%EC%88%98%EC%9D%B5%20%ED%94%8C%EB%9E%98%EB%84%88&amp;entry.1774707205=%EC%98%A4%EB%A5%98%C2%B7%EB%B2%84%EA%B7%B8%20%EC%A0%9C%EB%B3%B4" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🐞 문제 신고</span>
+            <span class="menu-item-sub">버그 · 오류 제보하기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=%EC%9B%94%201%EC%B2%9C%EB%A7%8C%EC%9B%90%20%EC%88%98%EC%9D%B5%20%ED%94%8C%EB%9E%98%EB%84%88&amp;entry.1774707205=%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">💬 의견 보내기</span>
+            <span class="menu-item-sub">기능 제안 · 피드백 보내기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🔒 개인정보 처리방침</span>
+            <span class="menu-item-sub">azc.kr 개인정보 처리방침</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">📄 이용약관</span>
+            <span class="menu-item-sub">azc.kr 이용약관</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🌐 azc.kr 홈페이지</span>
+            <span class="menu-item-sub">www.azc.kr 열기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <button class="menu-item" id="menuHelper" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🌻 해바 도우미 (사용설명서)</span>
+            <span class="menu-item-sub">사용법 · 수익 구조 팁 · 자주 묻는 질문</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== 파이프라인 / 목표 프리셋 =====
+    const PILLARS = [
+      { id: "work", name: "본업·프리랜서", glyph: "briefcase", defaultTarget: 3000000 },
+      { id: "invest", name: "배당·투자 수익", glyph: "trending-up", defaultTarget: 2500000 },
+      { id: "content", name: "콘텐츠·디지털 상품", glyph: "book", defaultTarget: 2500000 },
+      { id: "side", name: "부업·기타 파이프라인", glyph: "tag", defaultTarget: 2000000 }
+    ];
+
+    const PRESETS = [
+      { id: "p300", label: "300만", targets: { work: 900000, invest: 750000, content: 750000, side: 600000 } },
+      { id: "p500", label: "500만", targets: { work: 1500000, invest: 1250000, content: 1250000, side: 1000000 } },
+      { id: "p1000", label: "1,000만", targets: { work: 3000000, invest: 2500000, content: 2500000, side: 2000000 } }
+    ];
+
+    // 샘플 수익 (이번 달 날짜로 자동 배치 · 실제 기록이 아니에요)
+    const SAMPLE_TX = [
+      { id: "stx-1", day: 3, cat: "work", amount: 1500000, title: "프리랜스 프로젝트 정산" },
+      { id: "stx-2", day: 6, cat: "invest", amount: 1250000, title: "배당금 입금" },
+      { id: "stx-3", day: 9, cat: "content", amount: 980000, title: "디지털 템플릿 판매" },
+      { id: "stx-4", day: 12, cat: "work", amount: 1200000, title: "본업 급여" },
+      { id: "stx-5", day: 15, cat: "content", amount: 620000, title: "온라인 클래스 정산" },
+      { id: "stx-6", day: 18, cat: "side", amount: 1250000, title: "주말 외주 작업" }
+    ];
+
+    // 샘플 실행 체크리스트
+    const SAMPLE_TODOS = [
+      { id: "std-1", title: "이번 달 목표 금액 정하고 파이프라인별 비중 정하기", tag: "공통", done: true },
+      { id: "std-2", title: "파이프라인별 지난달 실적 정리해서 적어 두기", tag: "공통", done: false },
+      { id: "std-3", title: "디지털 상품 신규 기획안 1건 작성하기", tag: "콘텐츠·디지털 상품", done: false },
+      { id: "std-4", title: "배당·분배금 입금 내역 확인하기", tag: "배당·투자 수익", done: false },
+      { id: "std-5", title: "외주·부업 견적 1건 보내기", tag: "부업·기타 파이프라인", done: false },
+      { id: "std-6", title: "월말 결산: 달성률 점검하고 다음 달 목표 정하기", tag: "공통", done: false }
+    ];
+
+    let currentMonth = sessionStorage.getItem("m10s_month") || todayMonth();
+    let activeCat = "all";
+    let editingTxId = null;
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function todayDate() {
+      const d = new Date();
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+    function todayMonth() {
+      return todayDate().slice(0, 7);
+    }
+    function fmtWon(n) {
+      return Math.round(Number(n) || 0).toLocaleString("ko-KR");
+    }
+    function fmtMan(n) {
+      const v = Math.round(Number(n) || 0);
+      if (v >= 10000 && v % 10000 === 0) return (v / 10000).toLocaleString("ko-KR") + "만원";
+      if (v >= 100000) return (v / 10000).toFixed(1).replace(/\.0$/, "") + "만원";
+      return fmtWon(v) + "원";
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // ===== 저장값 =====
+    function defaultTargets() {
+      const base = {};
+      PILLARS.forEach(p => { base[p.id] = p.defaultTarget; });
+      return base;
+    }
+    function getTargets() {
+      const base = defaultTargets();
+      const raw = localStorage.getItem("m10s_targets");
+      if (!raw) return base;
+      try {
+        const saved = JSON.parse(raw);
+        PILLARS.forEach(p => {
+          const v = Number(saved[p.id]);
+          if (isFinite(v) && v >= 0) base[p.id] = v;
+        });
+        return base;
+      } catch (e) {
+        return base;
+      }
+    }
+    function saveTargets(next) {
+      localStorage.setItem("m10s_targets", JSON.stringify(next));
+    }
+
+    function sampleDate(anchorDay) {
+      const now = new Date();
+      const day = Math.min(anchorDay, now.getDate());
+      return todayMonth() + "-" + pad2(Math.max(1, day));
+    }
+    function getSampleTx() {
+      return SAMPLE_TX.map(s => ({
+        id: s.id,
+        sample: true,
+        date: sampleDate(s.day),
+        cat: s.cat,
+        amount: s.amount,
+        title: s.title
+      }));
+    }
+    function getTransactions() {
+      const map = new Map();
+      getSampleTx().forEach(s => map.set(s.id, s));
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("m10s_tx_")) keys.push(k);
+      }
+      keys.forEach(k => {
+        try {
+          const item = JSON.parse(localStorage.getItem(k));
+          if (!item || !item.id) return;
+          if (item._deleted) { map.delete(item.id); return; }
+          map.set(item.id, Object.assign({ sample: false }, item));
+        } catch (e) {}
+      });
+      const list = Array.from(map.values());
+      list.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || "").localeCompare(a.id || ""));
+      return list;
+    }
+
+    function getTodos() {
+      const map = new Map();
+      SAMPLE_TODOS.forEach(t => map.set(t.id, Object.assign({ sample: true }, t)));
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("m10s_todo_")) keys.push(k);
+      }
+      keys.forEach(k => {
+        try {
+          const item = JSON.parse(localStorage.getItem(k));
+          if (!item || !item.id) return;
+          if (item._deleted) { map.delete(item.id); return; }
+          const base = map.get(item.id) || { id: item.id, title: item.title || "", tag: item.tag || "공통", done: false };
+          map.set(item.id, Object.assign({}, base, item, { sample: false }));
+        } catch (e) {}
+      });
+      return Array.from(map.values());
+    }
+
+    function remainingDaysInMonth(ym) {
+      const parts = ym.split("-").map(Number);
+      const y = parts[0], m = parts[1];
+      const now = new Date();
+      const lastDay = new Date(y, m, 0).getDate();
+      if (ym === todayMonth()) {
+        return Math.max(1, lastDay - now.getDate() + 1);
+      }
+      return lastDay;
+    }
+    function targetsEqual(a, b) {
+      return PILLARS.every(p => Number(a[p.id]) === Number(b[p.id]));
+    }
+
+    // ===== 화면 =====
+    function render() {
+      const parts = currentMonth.split("-").map(Number);
+      const y = parts[0], m = parts[1];
+      document.getElementById("monthLabel").textContent = y + "년 " + m + "월";
+
+      const targets = getTargets();
+      const goalTotal = PILLARS.reduce((acc, p) => acc + (Number(targets[p.id]) || 0), 0);
+      const monthTx = getTransactions().filter(tx => (tx.date || "").startsWith(currentMonth));
+
+      const sums = {};
+      PILLARS.forEach(p => { sums[p.id] = 0; });
+      let total = 0;
+      monthTx.forEach(tx => {
+        const amt = Number(tx.amount) || 0;
+        total += amt;
+        if (sums[tx.cat] !== undefined) sums[tx.cat] += amt;
+      });
+
+      const pct = goalTotal > 0 ? Math.min(999, Math.round((total / goalTotal) * 100)) : 0;
+      const remain = Math.max(0, goalTotal - total);
+      const daysLeft = remainingDaysInMonth(currentMonth);
+      const dailyNeed = remain > 0 ? Math.ceil(remain / daysLeft) : 0;
+
+      if (goalTotal > 0) {
+        document.getElementById("heroCaption").textContent = m + "월 목표 " + fmtMan(goalTotal) + " 기준";
+      } else {
+        document.getElementById("heroCaption").textContent = m + "월 목표를 먼저 설정해 주세요";
+      }
+      document.getElementById("heroTotal").textContent = fmtWon(total);
+      document.getElementById("heroBar").style.width = Math.min(100, pct) + "%";
+      document.getElementById("statPct").textContent = pct + "%";
+      document.getElementById("statRemain").textContent = goalTotal === 0 ? "—" : (remain === 0 ? "달성 완료" : fmtMan(remain));
+      document.getElementById("statDailyLbl").textContent = daysLeft + "일 남음";
+      document.getElementById("statDaily").textContent = (goalTotal === 0 || remain === 0) ? "0원" : "하루 " + fmtMan(dailyNeed);
+      document.getElementById("pillarSumLabel").textContent = "목표 합계 " + fmtMan(goalTotal);
+
+      // 월 목표 프리셋
+      const presetChips = document.getElementById("presetChips");
+      presetChips.innerHTML = "";
+      PRESETS.forEach(pre => {
+        const on = targetsEqual(targets, pre.targets);
+        const ch = document.createElement("button");
+        ch.type = "button";
+        ch.className = "chip" + (on ? " active" : "");
+        ch.textContent = pre.label;
+        ch.dataset.preset = pre.id;
+        ch.setAttribute("aria-pressed", on ? "true" : "false");
+        ch.addEventListener("click", () => {
+          saveTargets(Object.assign({}, pre.targets));
+          render();
+          showToast("월 목표를 " + pre.label + "원으로 바꿨어요");
+        });
+        presetChips.appendChild(ch);
+      });
+
+      // 파이프라인
+      const pillarList = document.getElementById("pillarList");
+      pillarList.innerHTML = "";
+      PILLARS.forEach(p => {
+        const t = Number(targets[p.id]) || 0;
+        const s = sums[p.id] || 0;
+        const pPct = t > 0 ? Math.min(100, Math.round((s / t) * 100)) : 0;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pillar-row" + (activeCat === p.id ? " active" : "");
+        btn.dataset.cat = p.id;
+        btn.innerHTML =
+          '<svg class="glyph pillar-glyph" aria-hidden="true"><use href="#glyph-' + p.glyph + '"></use></svg>' +
+          '<span class="pillar-body">' +
+            '<span class="pillar-top">' +
+              '<span class="pillar-name">' + escapeHtml(p.name) + '</span>' +
+              '<span class="pillar-amt">' + fmtWon(s) + '원</span>' +
+            '</span>' +
+            '<span class="mini-track"><span class="mini-fill" style="display:block;width:' + pPct + '%"></span></span>' +
+            '<span class="pillar-meta">' +
+              '<span>목표 ' + fmtMan(t) + '</span>' +
+              '<span>' + pPct + '%</span>' +
+            '</span>' +
+          '</span>';
+        btn.addEventListener("click", () => {
+          activeCat = activeCat === p.id ? "all" : p.id;
+          render();
+        });
+        pillarList.appendChild(btn);
+      });
+
+      // 필터 칩
+      const chips = document.getElementById("filterChips");
+      chips.innerHTML = "";
+      [{ id: "all", name: "전체" }].concat(PILLARS.map(p => ({ id: p.id, name: p.name }))).forEach(c => {
+        const ch = document.createElement("button");
+        ch.type = "button";
+        ch.className = "chip" + (activeCat === c.id ? " active" : "");
+        ch.dataset.filter = c.id;
+        ch.textContent = c.id === "all" ? "전체" : c.name.split("·")[0];
+        ch.addEventListener("click", () => {
+          activeCat = c.id;
+          render();
+        });
+        chips.appendChild(ch);
+      });
+
+      // 수익 내역
+      const filtered = activeCat === "all" ? monthTx : monthTx.filter(tx => tx.cat === activeCat);
+      document.getElementById("txCountLabel").textContent = filtered.length + "건";
+      const txList = document.getElementById("txList");
+      txList.innerHTML = "";
+      if (!filtered.length) {
+        txList.innerHTML = '<div class="empty">아직 기록된 수익이 없어요.<br>위 <b>수익 기록하기</b>를 눌러 바로 적어 보세요.</div>';
+      } else {
+        filtered.forEach(tx => {
+          const pName = (PILLARS.find(x => x.id === tx.cat) || {}).name || "기타";
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "tx-row";
+          row.dataset.txid = tx.id;
+          row.innerHTML =
+            '<span class="tx-left">' +
+              '<span class="tx-title">' + escapeHtml(tx.title || pName) +
+                (tx.sample ? '<span class="sample-tag">예시</span>' : '') +
+              '</span>' +
+              '<span class="tx-sub">' + escapeHtml(tx.date) + ' · ' + escapeHtml(pName) + '</span>' +
+            '</span>' +
+            '<span class="tx-amt">+' + fmtWon(tx.amount) + '원</span>';
+          row.addEventListener("click", () => openTxModal(tx));
+          txList.appendChild(row);
+        });
+      }
+
+      // 실행 체크
+      const todos = getTodos();
+      const todoList = document.getElementById("todoList");
+      todoList.innerHTML = "";
+      if (!todos.length) {
+        todoList.innerHTML = '<div class="empty">할 일이 비어 있어요.<br>위 <b>추가</b>를 눌러 이번 달 할 일을 적어 보세요.</div>';
+      } else {
+        todos.forEach(td => {
+          const row = document.createElement("div");
+          row.className = "todo-row" + (td.done ? " done" : "");
+          row.dataset.todoid = td.id;
+          row.innerHTML =
+            '<input class="todo-check" type="checkbox" ' + (td.done ? 'checked' : '') + ' aria-label="완료">' +
+            '<div class="todo-main">' +
+              '<span class="todo-title">' + escapeHtml(td.title) + '</span>' +
+              '<span class="todo-tag">' + escapeHtml(td.tag || "공통") + '</span>' +
+            '</div>' +
+            '<button class="todo-del" type="button" aria-label="삭제">' +
+              '<svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-x"></use></svg>' +
+            '</button>';
+          const chk = row.querySelector(".todo-check");
+          const main = row.querySelector(".todo-main");
+          const toggle = () => {
+            const next = { id: td.id, title: td.title, tag: td.tag || "공통", done: !td.done };
+            localStorage.setItem("m10s_todo_" + td.id, JSON.stringify(next));
+            render();
+          };
+          chk.addEventListener("change", toggle);
+          main.addEventListener("click", toggle);
+          row.querySelector(".todo-del").addEventListener("click", () => {
+            localStorage.setItem("m10s_todo_" + td.id, JSON.stringify({ id: td.id, _deleted: true }));
+            render();
+            showToast("할 일을 삭제했어요");
+          });
+          todoList.appendChild(row);
+        });
+      }
+    }
+
+    function shiftMonth(delta) {
+      const parts = currentMonth.split("-").map(Number);
+      const d = new Date(parts[0], parts[1] - 1 + delta, 1);
+      currentMonth = d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+      sessionStorage.setItem("m10s_month", currentMonth);
+      render();
+    }
+
+    // ===== 수익 시트 =====
+    function openTxModal(tx) {
+      editingTxId = tx ? tx.id : null;
+      document.getElementById("txModalTitle").textContent = tx ? "수익 수정" : "수익 기록";
+      document.getElementById("fDate").value = tx ? tx.date : (currentMonth === todayMonth() ? todayDate() : currentMonth + "-01");
+      document.getElementById("fCat").value = tx ? tx.cat : (activeCat !== "all" ? activeCat : "work");
+      document.getElementById("fAmount").value = tx ? tx.amount : "";
+      document.getElementById("fTitle").value = tx ? tx.title : "";
+      document.getElementById("btnDelTx").style.display = tx ? "inline-flex" : "none";
+      document.getElementById("txModal").classList.add("open");
+    }
+    function closeTxModal() {
+      document.getElementById("txModal").classList.remove("open");
+    }
+
+    document.getElementById("btnPrevMonth").addEventListener("click", () => shiftMonth(-1));
+    document.getElementById("btnNextMonth").addEventListener("click", () => shiftMonth(1));
+    document.getElementById("btnAddTx").addEventListener("click", () => openTxModal(null));
+    document.getElementById("btnCloseTx").addEventListener("click", closeTxModal);
+
+    document.getElementById("btnSaveTx").addEventListener("click", () => {
+      const date = document.getElementById("fDate").value || todayDate();
+      const cat = document.getElementById("fCat").value;
+      const amount = Number(document.getElementById("fAmount").value);
+      const title = document.getElementById("fTitle").value.trim();
+      if (!amount || amount <= 0) {
+        showToast("금액을 입력해 주세요");
+        return;
+      }
+      const id = editingTxId || ("tx-" + Date.now());
+      const item = { id: id, date: date, cat: cat, amount: amount, title: title || (PILLARS.find(x => x.id === cat) || {}).name };
+      localStorage.setItem("m10s_tx_" + id, JSON.stringify(item));
+      currentMonth = date.slice(0, 7);
+      sessionStorage.setItem("m10s_month", currentMonth);
+      closeTxModal();
+      render();
+      showToast("수익을 저장했어요");
+    });
+
+    document.getElementById("btnDelTx").addEventListener("click", () => {
+      if (!editingTxId) return;
+      localStorage.setItem("m10s_tx_" + editingTxId, JSON.stringify({ id: editingTxId, _deleted: true }));
+      closeTxModal();
+      render();
+      showToast("삭제했어요");
+    });
+
+    // ===== 목표 설정 시트 =====
+    function updateTargetSumPreview() {
+      const sum = ["tWork", "tInvest", "tContent", "tSide"].reduce((acc, id) => acc + (Number(document.getElementById(id).value) || 0), 0);
+      document.getElementById("targetSumPreview").textContent = fmtMan(sum);
+    }
+    ["tWork", "tInvest", "tContent", "tSide"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateTargetSumPreview);
+    });
+    document.getElementById("btnEditTargets").addEventListener("click", () => {
+      const t = getTargets();
+      document.getElementById("tWork").value = t.work;
+      document.getElementById("tInvest").value = t.invest;
+      document.getElementById("tContent").value = t.content;
+      document.getElementById("tSide").value = t.side;
+      disarmReset();
+      updateTargetSumPreview();
+      document.getElementById("targetModal").classList.add("open");
+    });
+    document.getElementById("btnCloseTarget").addEventListener("click", () => {
+      disarmReset();
+      document.getElementById("targetModal").classList.remove("open");
+    });
+    document.getElementById("btnSaveTargets").addEventListener("click", () => {
+      const next = {
+        work: Math.max(0, Number(document.getElementById("tWork").value) || 0),
+        invest: Math.max(0, Number(document.getElementById("tInvest").value) || 0),
+        content: Math.max(0, Number(document.getElementById("tContent").value) || 0),
+        side: Math.max(0, Number(document.getElementById("tSide").value) || 0)
+      };
+      saveTargets(next);
+      disarmReset();
+      document.getElementById("targetModal").classList.remove("open");
+      render();
+      showToast("월 목표를 저장했어요");
+    });
+
+    // 샘플 데이터로 되돌리기 (두 번 누르면 실행)
+    let resetArmed = false;
+    let resetTimer = null;
+    const btnReset = document.getElementById("btnResetData");
+    function disarmReset() {
+      resetArmed = false;
+      clearTimeout(resetTimer);
+      btnReset.classList.remove("armed");
+      btnReset.textContent = "샘플 데이터로 되돌리기";
+    }
+    btnReset.addEventListener("click", () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        btnReset.classList.add("armed");
+        btnReset.textContent = "한 번 더 누르면 초기화돼요";
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(disarmReset, 3500);
+        return;
+      }
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("m10s_")) keys.push(k);
+      }
+      keys.forEach(k => localStorage.removeItem(k));
+      sessionStorage.removeItem("m10s_month");
+      currentMonth = todayMonth();
+      activeCat = "all";
+      disarmReset();
+      document.getElementById("targetModal").classList.remove("open");
+      render();
+      showToast("처음 상태로 되돌렸어요");
+    });
+
+    // ===== 실행 항목 시트 =====
+    document.getElementById("btnAddTodo").addEventListener("click", () => {
+      document.getElementById("tdTitle").value = "";
+      document.getElementById("tdCat").value = "공통";
+      document.getElementById("todoModal").classList.add("open");
+    });
+    document.getElementById("btnCloseTodo").addEventListener("click", () => {
+      document.getElementById("todoModal").classList.remove("open");
+    });
+    document.getElementById("btnSaveTodo").addEventListener("click", () => {
+      const title = document.getElementById("tdTitle").value.trim();
+      const tag = document.getElementById("tdCat").value;
+      if (!title) {
+        showToast("할 일을 입력해 주세요");
+        return;
+      }
+      const id = "td-" + Date.now();
+      localStorage.setItem("m10s_todo_" + id, JSON.stringify({ id: id, title: title, tag: tag, done: false }));
+      document.getElementById("todoModal").classList.remove("open");
+      render();
+      showToast("할 일을 추가했어요");
+    });
+
+    ["txModal", "targetModal", "todoModal"].forEach(mid => {
+      document.getElementById(mid).addEventListener("click", e => {
+        if (e.target.id === mid) {
+          if (mid === "targetModal") disarmReset();
+          e.target.classList.remove("open");
+        }
+      });
+    });
+
+    // ===== 해바 도우미 =====
+    const PICKLE_HELPER_TABS = {
+      guide: [
+        {
+          t: "① 목표 금액 설정",
+          steps: [
+            "화면 위 <b>목표 설정</b>을 눌러 파이프라인별 월 목표 금액을 적어요.",
+            "<b>수익 파이프라인</b> 카드의 <b>300만 · 500만 · 1,000만</b> 버튼으로 목표를 한 번에 바꿀 수도 있어요.",
+            "파이프라인 목표의 합계가 이번 달 전체 목표가 돼요."
+          ]
+        },
+        {
+          t: "② 파이프라인별 실적 기록",
+          steps: [
+            "맨 위 <b>수익 기록하기</b>를 눌러 날짜 · 파이프라인 · 금액 · 내용을 적어요.",
+            "저장하면 이번 달 누적 수익과 달성률, 파이프라인별 진행률이 바로 바뀌어요.",
+            "수익 내역에서 항목을 누르면 금액 수정이나 삭제가 돼요."
+          ]
+        },
+        {
+          t: "③ 월간 실행 체크",
+          steps: [
+            "<b>이번 달 실행 체크</b>에서 할 일을 하나씩 체크하며 실행을 관리해요.",
+            "<b>추가</b>로 이번 달에 할 일을 더하고, 다 끝난 일은 <b>×</b>로 지워요.",
+            "월말에 달성률을 확인하고 다음 달 목표를 다시 정해요."
+          ]
+        }
+      ],
+      tips: [
+        {
+          t: "현금흐름 4분할 아이디어",
+          d: "<b>노동</b> — 시간을 내어 버는 본업·프리랜서 수익. 가장 먼저 만들고 단가를 올리는 데 집중해요.<br><b>자본</b> — 배당·이자처럼 돈이 일하는 수익. 매달 자동으로 들어오는 금액을 확인해요.<br><b>시스템</b> — 콘텐츠·디지털 상품처럼 한 번 만들어 여러 번 파는 수익. 반복 구매가 생기는 상품을 노려요.<br><b>부업</b> — 짧은 시간에 시작할 수 있는 기타 파이프라인. 실험이 끝나면 노동·시스템으로 옮겨요."
+        },
+        {
+          t: "주간 점검 루틴",
+          steps: [
+            "매주 같은 요일 10분, 이번 주 수익 내역을 모두 적어요.",
+            "목표 대비 달성률과 파이프라인별 빈칸을 확인해요.",
+            "다음 주에 할 일 1~2개를 <b>이번 달 실행 체크</b>에 추가해요.",
+            "월말에는 잘 된 파이프라인에 시간을 더 배분해요."
+          ]
+        }
+      ],
+      faq: [
+        { t: "데이터는 어디에 저장되나요?", d: "이 기기의 이 앱 안에만 저장돼요. 서버로 보내지 않아요." },
+        { t: "초기화하려면 어떻게 하나요?", d: "<b>목표 설정</b> 시트 맨 아래 <b>샘플 데이터로 되돌리기</b>를 두 번 누르면 목표·수익 기록·체크가 모두 처음 상태로 돌아가요." },
+        { t: "백업은 어떻게 하나요?", d: "자동 백업은 없어요. 기기를 바꾸거나 앱을 지우기 전에 중요한 금액과 메모를 따로 적어 두거나 화면을 캡처해 두세요." },
+        { t: "목표를 잘못 바꿨을 때 되돌릴 수 있나요?", d: "<b>목표 설정</b>에서 숫자를 다시 입력하거나 <b>300만 · 500만 · 1,000만</b> 버튼으로 한 번에 바꿀 수 있어요." }
+      ]
+    };
+
+    let pickleHelperTab = "guide";
+
+    function renderPickleHelper() {
+      const body = document.getElementById("pickleHelperBody");
+      if (!body) return;
+      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(b => {
+        const on = b.dataset.phtab === pickleHelperTab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const items = PICKLE_HELPER_TABS[pickleHelperTab] || [];
+      body.innerHTML = items.map(card => {
+        if (card.steps) {
+          return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + card.t + '</div>' +
+            card.steps.map((s, i) => '<div class="pickle-helper-step"><span class="pickle-helper-num">' + (i + 1) + '</span><div>' + s + '</div></div>').join("") +
+            '</div>';
+        }
+        return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + card.t + '</div><div>' + card.d + '</div></div>';
+      }).join("");
+    }
+
+    function openPickleHelper() {
+      renderPickleHelper();
+      document.getElementById("pickleHelperBackdrop").classList.add("open");
+    }
+    function closePickleHelper() {
+      document.getElementById("pickleHelperBackdrop").classList.remove("open");
+    }
+    (function initPickleHelper() {
+      const fab = document.getElementById("btnPickleHelper");
+      const backdrop = document.getElementById("pickleHelperBackdrop");
+      if (!fab || !backdrop) return;
+      fab.addEventListener("click", openPickleHelper);
+      const closeBtn = document.getElementById("btnPickleHelperClose");
+      if (closeBtn) closeBtn.addEventListener("click", closePickleHelper);
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) closePickleHelper(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && backdrop.classList.contains("open")) closePickleHelper(); });
+      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          pickleHelperTab = btn.dataset.phtab;
+          renderPickleHelper();
+          const b = document.getElementById("pickleHelperBody");
+          if (b) b.scrollTop = 0;
+        });
+      });
+      renderPickleHelper();
+    })();
+
+    // ≡ 메뉴 시트
+    function openMenu() {
+      document.getElementById("menuBackdrop").classList.add("open");
+      document.getElementById("btnMenu").setAttribute("aria-expanded", "true");
+    }
+    function closeMenu() {
+      document.getElementById("menuBackdrop").classList.remove("open");
+      document.getElementById("btnMenu").setAttribute("aria-expanded", "false");
+    }
+    document.getElementById("btnMenu").addEventListener("click", openMenu);
+    document.getElementById("btnCloseMenu").addEventListener("click", closeMenu);
+    document.getElementById("menuBackdrop").addEventListener("click", e => { if (e.target.id === "menuBackdrop") closeMenu(); });
+    document.getElementById("menuHelper").addEventListener("click", () => { closeMenu(); openPickleHelper(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.getElementById("menuBackdrop").classList.contains("open")) closeMenu();
+    });
+
+    render();
+  </script>
+</body>
+</html>
