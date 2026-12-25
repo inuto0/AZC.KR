@@ -815,7 +815,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.0.4</span>
+            <span class="ver">v1.0.5</span>
           </div>
           <div class="byline">by AZC X</div>
         </div>
@@ -942,7 +942,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.0.4 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유
+       해바 · v1.0.5 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사)
        · 로그인 없이 전체 카탈로그(205종목): API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교
        · AZC X 용어·FAQ 즉답 사전 (SLTI · SEXY · 공정가 · 모멘텀 · KIND · 15분)
@@ -2443,13 +2443,17 @@
         }
       });
     }
+    function isMobileShareDevice() {
+      return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+    }
     function shareOrCopy(payload, fallbackText, copyToast) {
       function fallback() {
         copyText(fallbackText).then(function (ok) {
           showToast(ok ? copyToast : "복사가 안 됐어. 주소창의 링크를 복사해 줘!");
         });
       }
-      if (navigator.share && typeof navigator.share === "function") {
+      // 모바일 기기에서만 네이티브 공유 시트. PC(윈도우·맥)는 Windows Share 팝업을 건너뛰고 즉시 클립보드 복사.
+      if (isMobileShareDevice() && navigator.share && typeof navigator.share === "function") {
         try {
           var p = navigator.share(payload);
           if (p && typeof p.catch === "function") {
