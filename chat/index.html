@@ -67,6 +67,13 @@
       --sponsor-bg: #F3F0E8;
       --sponsor-ink: #33302A;
       --sponsor-h: 32px;
+      --promo-bg: linear-gradient(180deg, #FFFDF7 0%, #FBF3DF 100%);
+      --promo-line: rgba(186, 142, 54, 0.34);
+      --promo-ink: #54462A;
+      --promo-strong: #2E2311;
+      --promo-badge-ink: #8A6112;
+      --promo-badge-bg: rgba(224, 176, 71, 0.18);
+      --promo-close: #9B8B68;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -91,6 +98,13 @@
         --shadow: 0 12px 34px rgba(0, 0, 0, 0.50);
         --sponsor-bg: #18191C;
         --sponsor-ink: #D6D1C5;
+        --promo-bg: linear-gradient(180deg, rgba(251, 191, 36, 0.10) 0%, rgba(251, 191, 36, 0.05) 100%);
+        --promo-line: rgba(251, 191, 36, 0.28);
+        --promo-ink: #E9D5A4;
+        --promo-strong: #FDE9B8;
+        --promo-badge-ink: #FBBF24;
+        --promo-badge-bg: rgba(251, 191, 36, 0.14);
+        --promo-close: #A89267;
       }
     }
     * { box-sizing: border-box; }
@@ -196,6 +210,113 @@
     }
     .menu-btn:active { transform: scale(0.94); }
     .menu-btn .glyph { width: 21px; height: 21px; }
+
+    /* ===== Top promo bar (자체 1줄 홍보 배너 · v1.2.4) ===== */
+    .promo-bar {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      margin: 2px 12px 4px;
+      height: 34px;
+      min-width: 0;
+      border-radius: 12px;
+      border: 1px solid var(--promo-line);
+      background: var(--promo-bg);
+      box-shadow: 0 1px 3px rgba(120, 80, 10, 0.06);
+      overflow: hidden;
+    }
+    .promo-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      padding: 0 2px 0 9px;
+      color: var(--promo-ink);
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .promo-link:active { opacity: 0.72; }
+    .promo-badge {
+      flex: 0 0 auto;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: var(--promo-badge-ink);
+      background: var(--promo-badge-bg);
+      border: 1px solid var(--promo-line);
+    }
+    .promo-slides {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+    }
+    .promo-slide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      opacity: 0;
+      transition: opacity 260ms ease;
+      pointer-events: none;
+    }
+    .promo-slide.is-on { opacity: 1; }
+    .promo-text {
+      flex: 0 1 auto;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .promo-cta {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: var(--promo-strong);
+    }
+    .promo-go {
+      flex: 0 0 auto;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--promo-badge-ink);
+      margin-left: -2px;
+    }
+    .promo-close {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--promo-close);
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .promo-close:active { background: rgba(0, 0, 0, 0.06); }
+    .promo-close .glyph { width: 13px; height: 13px; }
 
     /* ===== Context bar (lastStock) ===== */
     .ctx-wrap {
@@ -841,6 +962,7 @@
         box-shadow: var(--shadow);
       }
       .topbar { padding: 14px 18px 6px; }
+      .promo-bar { margin: 2px 18px 4px; }
       .chat { padding: 4px 20px 12px; }
       .composer { padding: 4px 18px 10px; }
       .sheet { max-width: 440px; }
@@ -899,7 +1021,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.2.3</span>
+            <span class="ver">v1.2.4</span>
           </div>
         </div>
       </div>
@@ -907,6 +1029,91 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
       </button>
     </header>
+
+    <!-- Top promo bar — 자체 1줄 홍보 배너 (AZC X pro ↔ AZC 악보집 교대 · v1.2.4) -->
+    <div class="promo-bar" id="promoBar" role="complementary" aria-label="AZC 추천">
+      <a class="promo-link" id="promoLink" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer" data-slide="pro">
+        <span class="promo-badge" aria-hidden="true">AZC</span>
+        <span class="promo-slides" id="promoSlides">
+          <span class="promo-slide is-on" data-key="pro" data-href="https://www.azc.kr/pro/">
+            <span class="promo-text">내 보유종목·배당·추이·비중까지</span>
+            <b class="promo-cta">AZC X pro</b>
+            <span class="promo-go" aria-hidden="true">›</span>
+          </span>
+          <span class="promo-slide" data-key="sheet" data-href="https://www.azc.kr/sheet/" aria-hidden="true">
+            <span class="promo-text">무료 피아노 악보·메트로놈·연습장</span>
+            <b class="promo-cta">AZC 악보집</b>
+            <span class="promo-go" aria-hidden="true">›</span>
+          </span>
+        </span>
+      </a>
+      <button class="promo-close" id="promoClose" type="button" aria-label="배너 닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <script>
+      (function () {
+        var KEY = "haeba_promo_closed_v1";
+        var INTERVAL = 5500;
+        var bar = document.getElementById("promoBar");
+        var link = document.getElementById("promoLink");
+        var closeBtn = document.getElementById("promoClose");
+        if (!bar || !link) return;
+        var slides = Array.prototype.slice.call(link.querySelectorAll(".promo-slide"));
+        var timer = null;
+        var idx = 0;
+        function isClosed() {
+          try { return window.sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+        }
+        function apply(i) {
+          if (!slides.length) return;
+          idx = (i + slides.length) % slides.length;
+          slides.forEach(function (el, n) {
+            var on = n === idx;
+            el.classList.toggle("is-on", on);
+            if (on) el.removeAttribute("aria-hidden"); else el.setAttribute("aria-hidden", "true");
+          });
+          var s = slides[idx];
+          var href = s.getAttribute("data-href") || "";
+          if (href) link.setAttribute("href", href);
+          link.setAttribute("data-slide", s.getAttribute("data-key") || "");
+        }
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        function start() {
+          stop();
+          if (slides.length < 2 || bar.hidden) return;
+          timer = setInterval(function () {
+            if (document.hidden) return;
+            apply(idx + 1);
+          }, INTERVAL);
+        }
+        function hide() { stop(); bar.hidden = true; }
+        function close() {
+          try { window.sessionStorage.setItem(KEY, "1"); } catch (e) {}
+          hide();
+        }
+        if (isClosed()) {
+          hide();
+        } else {
+          apply(0);
+          start();
+          document.addEventListener("visibilitychange", function () {
+            if (!document.hidden && !bar.hidden) start();
+          });
+        }
+        if (closeBtn) closeBtn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          close();
+        });
+        link.addEventListener("click", function () {
+          var key = (slides[idx] && slides[idx].getAttribute("data-key")) || "";
+          if (typeof gtag === "function") {
+            try { gtag("event", "house_promo_click", { target: key, link_url: link.href }); } catch (e) {}
+          }
+        });
+      })();
+    </script>
 
     <div class="ctx-wrap" id="ctxWrap" hidden>
       <div class="ctx-pill">
@@ -1040,7 +1247,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.2.3 — 💎 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
+       해바 · v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(하루 5회 · 같은 종목 세션 중복 방지)
