@@ -2748,7 +2748,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.1.8 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.1.9 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3133,7 +3133,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <span class="db-text db-slogan">🧭 한·미·일 주식·ETF의 나침반, AZC X pro</span>
         </span>
         <span class="db-slide" data-slide="2" aria-hidden="true">
-          <span class="db-text db-news">📢 신규 종목도 약 15~30분 내 자동 분석·반영 (전체 268+종목 매주 화요일)</span>
+          <span class="db-text db-news">📢 신규 종목도 자동 분석·반영 (전체 268+종목 매주 화요일)</span>
         </span>
       </button>
       <div class="hero-top">
@@ -3143,7 +3143,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.1.8</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.1.9</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3628,7 +3628,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       <div class="suggest-box" id="addSuggestBox" role="listbox" aria-label="유사 종목 추천"></div>
       <div class="gen-banner" id="addGenBanner">
         <strong>AZCx_Master에 분석 요청이 접수되었어요</strong>
-        <span id="addGenBannerSub">약 15~30분 내 자동 분석·반영됩니다.</span>
+        <span id="addGenBannerSub">자동 분석·반영됩니다.</span>
       </div>
 
       <div style="display:none;" aria-hidden="true">
@@ -3815,7 +3815,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.1.8: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.1.9: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -3945,7 +3945,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.1.8 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.1.9 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -4157,7 +4157,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.1.8) ===
+    // === AZC X Live API (Google Apps Script, v3.1.9) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -4312,7 +4312,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.1.8 · ${cat.count || cat.stocks.length}종목` : "v3.1.8 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.1.9 · ${cat.count || cat.stocks.length}종목` : "v3.1.9 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -4453,7 +4453,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           showToast(`${st.name} 최신 AZC X 점수 ${st.score}점 ${st.grade || ""}`.trim());
         } else if (json && json.ok === true && json.found === false) {
           logTickerRequest(tk, st.name || tk);
-          showToast("AZCx_Master에 분석 요청이 접수되었어요 (약 15~30분 내 자동 분석·반영)");
+          showToast("AZCx_Master에 분석 요청이 접수되었어요 (자동 분석·반영)");
         } else {
           showToast("최신 데이터를 불러오지 못했어요");
         }
@@ -5126,7 +5126,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         html += `
           <div style="padding:6px 4px 2px;">
             <button class="gen-action" id="btnAddRequestGen" type="button">
-              "${escapeHtml(q)}" AZC X 분석 요청 (약 15~30분 내 자동 분석·반영)
+              "${escapeHtml(q)}" AZC X 분석 요청 (자동 분석·반영)
             </button>
           </div>
         `;
@@ -5155,9 +5155,9 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           }
           logTickerRequest(tk, nm);
           const banner = document.getElementById("addGenBanner");
-          document.getElementById("addGenBannerSub").textContent = `"${nm}" 분석 요청을 AZCx_Master에 접수했습니다. 약 15~30분 내 자동 분석·반영됩니다.`;
+          document.getElementById("addGenBannerSub").textContent = `"${nm}" 분석 요청을 AZCx_Master에 접수했습니다. 자동 분석·반영됩니다.`;
           banner.classList.add("open");
-          showToast("AZCx_Master에 분석 요청이 접수되었어요 (약 15~30분 내 자동 분석·반영)");
+          showToast("AZCx_Master에 분석 요청이 접수되었어요 (자동 분석·반영)");
         });
       }
     }
@@ -5342,7 +5342,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const addedLabel = addAsWatch ? "관심 종목에 추가했어요" : "추가했어요";
       if (pendingRequest) {
         logTickerRequest(ticker, name);
-        showToast("AZCx_Master에 분석 요청이 접수되었어요 (약 15~30분 내 자동 분석·반영)");
+        showToast("AZCx_Master에 분석 요청이 접수되었어요 (자동 분석·반영)");
       } else if (liveMatch) {
         showToast(`${name} ${addedLabel} · 실시간 ${scoreVal}점 ${gradeVal || ""}`.trim());
       } else {
@@ -5902,7 +5902,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         langName: "한국어",
         disclaimer: "본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.",
         disclaimerSlogan: "🧭 한·미·일 주식·ETF의 나침반, AZC X pro",
-        disclaimerNews: "📢 신규 종목도 약 15~30분 내 자동 분석·반영 (전체 268+종목 매주 화요일)",
+        disclaimerNews: "📢 신규 종목도 자동 분석·반영 (전체 268+종목 매주 화요일)",
         sexyBubbleIntro: "⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼(Safe·PS) · 든든한 기둥(Everyone·P3) · 미드필더(X세대·PX) · 공격수(Gen Z·PY)의 균형이 필요해요.",
         statDelta: "±5점 변동",
         statStrong: "강력매수",
@@ -5927,7 +5927,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.1.8 Live API",
+        refreshSub: "v3.1.9 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -5964,7 +5964,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         langName: "English",
         disclaimer: "For reference only. All investment decisions and risks are your own responsibility.",
         disclaimerSlogan: "🧭 Your Compass for KR · US · JP Stocks & ETFs, AZC X pro",
-        disclaimerNews: "📢 New tickers auto-analyzed in ~15–30 min (all 268+ updated weekly Tue)",
+        disclaimerNews: "📢 New tickers automatically analyzed & reflected (all 268+ updated weekly Tue)",
         sexyBubbleIntro: "⚽ Just as a football manager never fields 11 strikers, investing needs balance: goalkeeper (Safe·PS), pillar (Everyone·P3), midfielder (Gen X·PX) and striker (Gen Z·PY).",
         statDelta: "±5pt Move",
         statStrong: "Strong Buy",
@@ -5989,7 +5989,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.1.8 Live API",
+        refreshSub: "v3.1.9 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -6026,7 +6026,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         langName: "日本語",
         disclaimer: "本情報は投資参考資料であり、すべての投資責任はユーザーにあります。",
         disclaimerSlogan: "🧭 韓・米・日 株式・ETFの羅針盤、AZC X pro",
-        disclaimerNews: "📢 新規銘柄も約15〜30分で自動分析・反映（全268+銘柄は毎週火曜更新）",
+        disclaimerNews: "📢 新規銘柄も自動分析・反映（全268+銘柄は毎週火曜更新）",
         sexyBubbleIntro: "⚽ サッカーの監督が FW だけ 11 人並べないように、投資もゴールキーパー（Safe·PS）・柱（Everyone·P3）・ミッドフィルダー（X世代·PX）・フォワード（Gen Z·PY）のバランスが必要です。",
         statDelta: "±5点 変動",
         statStrong: "強力買い",
@@ -6051,7 +6051,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.1.8 Live API",
+        refreshSub: "v3.1.9 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6110,7 +6110,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { keys: ["전월비", "δ", "델타", "점수", "변동"], q: "전월비(Δ) · 점수 변화", a: "전월비(Δ)는 약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승), 파란 −(하락).\n점수 카드의 배지를 누르면 최신 점수와 비교 기간·기준일을 볼 수 있고, ±5점 필터로 큰 변동만 모아볼 수 있어요." },
           { keys: ["로그인", "코드 분실", "분실", "회원", "가입", "재신청"], q: "로그인 · 개인 코드 분실", a: "로그인은 가입한 이메일과 개인 코드(AZC-XXXX)를 입력하면 돼요.\n코드를 분실했다면 azc.kr/beta100.html에서 재신청하면 기존 코드를 다시 받을 수 있어요." },
           { keys: ["기타", "도넛", "비중", "구성"], q: "도넛 차트 「기타 ▾」 펼치기", a: "자산 구성·배당 구성 도넛 차트 범례에서 「기타 ▾」를 누르면 남은 종목이 비중순으로 펼쳐져요.\n다시 누르면 접혀서 차트가 깔끔해져요." },
-          { keys: ["신규", "신규 종목", "15분", "30분", "자동 분석", "자동분석", "분석", "반영"], q: "왜 신규 종목 분석은 약 15~30분 걸리나요?", a: "이미 등록된 268+종목은 즉시 조회됩니다. 신규 종목은 단순 시세가 아니라 최신 종가·재무·수주·리스크·배당까지 12개+ 항목으로 새로 검증·채점하고 15분 주기로 일괄 반영하기 때문에 약 15~30분 정도 걸려요." },
+          { keys: ["신규", "신규 종목", "자동 분석", "자동분석", "분석", "반영"], q: "신규 종목은 어떻게 분석되나요?", a: "이미 등록된 268+종목은 즉시 조회됩니다. 신규 종목은 단순 시세가 아니라 최신 종가·재무·수주·리스크·배당까지 12개+ 항목으로 새로 검증·채점한 뒤 자동으로 분석·반영돼요." },
         ],
 
         viz: {"scoreRanges": ["F~C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "X세대 (50대+)", "genZ": "Gen Z (20~30대)", "sexy": [{"ico": "🧤", "short": "안전 금고"}, {"ico": "🛡️", "short": "코어 기둥"}, {"ico": "⚽", "short": "배당"}, {"ico": "🚀", "short": "성장"}], "fun": {"x": "현금·배당은 든든하게, PX 배당 미드필더가 주력! 기둥 P3가 뒤를 받쳐요.", "genz": "성장 공격수 PY가 앞장서고, P3 기둥이 중심을 잡아요!"}, "momUp": "▲ +5 상승", "momDown": "▼ −4 하락", "momFilter": "±5점 필터", "dcaLabel": "1차 · 2차 · 3차 분할", "tiers": [{"name": "Free", "desc": "가입 1회 + 매월 1회"}, {"name": "Beta", "desc": "매주 1회"}, {"name": "Pro", "desc": "매일 1회"}], "csvFlow": ["파일 선택", "미리보기", "자동 반영"], "secPc": "PC", "secPhone": "폰", "secTag": "AES-256", "secAria": "PC → AES-256 암호화 → 폰", "secNote": "🔒 AES-256-GCM 암호화 · 암호는 서버로 전송되지 않아요.", "s3Title": "한눈에 보기 — 보안·동기화 & CSV 3단계", "s3Csv": "CSV 업로드 3단계", "prev": "이전 슬라이드", "next": "다음 슬라이드", "slidesAria": "해바 도우미 한눈에 보기 슬라이드", "linkSexy": "azc.kr SEXY 프로파일 자세히 보기", "s1Note": "점수가 높을수록 매수 매력이 커요. 90점대 A+, 70~80점대 B+·B, 60점 이하면 C~F예요."},
@@ -6178,7 +6178,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { keys: ["mom", "δ", "delta", "score", "change"], q: "MoM (Δ) · score change", a: "MoM (Δ) is the score change versus the average of about 20–30 days ago. Red + is up, blue − is down.\nTap a score badge to see the latest score, comparison window and as-of date; the ±5pt filter shows only big movers." },
           { keys: ["login", "lost", "sign up", "signup", "member"], q: "Login · lost personal code", a: "Sign in with the email you registered and your personal code (AZC-XXXX).\nLost your code? Re-apply at azc.kr/beta100.html and your existing code will be sent again." },
           { keys: ["other", "donut", "weight", "chart", "legend"], q: "Donut chart \"Other ▾\"", a: "In the Assets / Dividends donut legend, tap \"Other ▾\" to expand the remaining stocks sorted by weight.\nTap again to collapse it and keep the chart clean." },
-          { keys: ["new", "new stock", "15 min", "30 min", "auto", "analysis", "analyze", "criteria"], q: "Why does a new stock analysis take about 15–30 minutes?", a: "The 268+ registered stocks are looked up instantly. A new stock is not just a quote — it is freshly verified and scored on 12+ criteria including the latest close, financials, orders, risk and dividends, then reflected in one batch every 15 minutes, so it takes about 15–30 minutes." },
+          { keys: ["new", "new stock", "auto", "analysis", "analyze", "criteria"], q: "How are new stocks analyzed?", a: "The 268+ registered stocks are looked up instantly. A new stock is not just a quote — it is freshly verified and scored on 12+ criteria including the latest close, financials, orders, risk and dividends, then automatically analyzed and reflected." },
         ],
 
         viz: {"scoreRanges": ["F–C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "Gen X (50s+)", "genZ": "Gen Z (20–30s)", "sexy": [{"ico": "🧤", "short": "Safe"}, {"ico": "🛡️", "short": "Core"}, {"ico": "⚽", "short": "Dividend"}, {"ico": "🚀", "short": "Growth"}], "fun": {"x": "Cash and dividends steady — PX the dividend midfielder leads, with P3 behind.", "genz": "Growth striker PY leads the line while P3 anchors the middle!"}, "momUp": "▲ +5 Up", "momDown": "▼ −4 Down", "momFilter": "±5pt filter", "dcaLabel": "3 split buys", "tiers": [{"name": "Free", "desc": "Sign-up + monthly"}, {"name": "Beta", "desc": "Weekly"}, {"name": "Pro", "desc": "Daily"}], "csvFlow": ["Pick file", "Preview", "Auto-apply"], "secPc": "PC", "secPhone": "Phone", "secTag": "AES-256", "secAria": "PC → AES-256 encrypted → phone", "secNote": "🔒 AES-256-GCM encrypted · the passphrase never leaves your device.", "s3Title": "At a glance — security & 3-step CSV", "s3Csv": "CSV upload in 3 steps", "prev": "Previous slide", "next": "Next slide", "slidesAria": "Haeba helper quick tour slides", "linkSexy": "See AZC X SEXY profiles", "s1Note": "Higher score means stronger buying appeal. 90s A+, 70–80s B+·B, 60 or below C–F."},
@@ -6246,7 +6246,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           { keys: ["前月比", "δ", "スコア", "変化"], q: "前月比(Δ)・スコア変化", a: "前月比(Δ)は約 20~30 日前の平均スコアとの差です。赤 + が上昇、青 − が下落。\nスコアカードのバッジを押すと最新スコア・比較期間・基準日を確認でき、±5pt フィルターで大きく動いた銘柄だけ表示できます。" },
           { keys: ["ログイン", "紛失", "会員", "登録", "再申請"], q: "ログイン・個人コード紛失", a: "登録したメールと個人コード（AZC-XXXX）でログインします。\nコードを紛失した場合は azc.kr/beta100.html から再申請すると既存コードを再送します。" },
           { keys: ["その他", "ドーナツ", "比重", "構成"], q: "ドーナツチャート「その他 ▾」", a: "資産構成・配当構成のドーナツ凡例で「その他 ▾」を押すと、残りの銘柄が比重順に展開されます。\nもう一度押すと閉じてすっきりします。" },
-          { keys: ["新規", "新規銘柄", "15分", "30分", "自動分析", "分析", "反映", "基準"], q: "新規銘柄の分析に約15〜30分かかるのはなぜですか？", a: "登録済みの268+銘柄は即時に照会されます。新規銘柄は単なる株価ではなく、最新終値・財務・受注・リスク・配当まで12項目以上で新たに検証・採点し、15分ごとに一括反映するため、約15〜30分ほどかかります。" },
+          { keys: ["新規", "新規銘柄", "自動分析", "分析", "反映", "基準"], q: "新規銘柄はどのように分析されますか？", a: "登録済みの268+銘柄は即時に照会されます。新規銘柄は単なる株価ではなく、最新終値・財務・受注・リスク・配当まで12項目以上で新たに検証・採点し、自動で分析・反映されます。" },
         ],
 
         viz: {"scoreRanges": ["F~C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "X世代（50代+）", "genZ": "Gen Z（20〜30代）", "sexy": [{"ico": "🧤", "short": "安全金庫"}, {"ico": "🛡️", "short": "コア"}, {"ico": "⚽", "short": "配当"}, {"ico": "🚀", "short": "成長"}], "fun": {"x": "現金・配当はしっかり、PX 配当MFが主役！P3の柱が支えます。", "genz": "成長FWのPYが先頭に立ち、P3の柱が中心を守ります！"}, "momUp": "▲ +5 上昇", "momDown": "▼ −4 下落", "momFilter": "±5pt フィルター", "dcaLabel": "3回に分けて購入", "tiers": [{"name": "Free", "desc": "登録1回+毎月1回"}, {"name": "Beta", "desc": "毎週1回"}, {"name": "Pro", "desc": "毎日1回"}], "csvFlow": ["ファイル選択", "プレビュー", "自動反映"], "secPc": "PC", "secPhone": "スマホ", "secTag": "AES-256", "secAria": "PC → AES-256 暗号化 → スマホ", "secNote": "🔒 AES-256-GCM 暗号化 · パスワードはサーバーへ送信されません。", "s3Title": "ひと目でわかる — セキュリティ & CSV 3ステップ", "s3Csv": "CSV アップロード 3ステップ", "prev": "前のスライド", "next": "次のスライド", "slidesAria": "ヘバアシスタント ひと目でわかるスライド", "linkSexy": "azc.kr SEXY プロファイルを詳しく見る", "s1Note": "スコアが高いほど買いの魅力が大きいです。90点台 A+、70〜80点台 B+・B、60点以下は C〜F。"},
@@ -7023,7 +7023,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.1.8`,
+        `App: AZC X PRO v3.1.9`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -7085,7 +7085,7 @@ function pkBindSlides() {
             <div class="guide-step"><span class="guide-num">1</span><div>우측 상단 <strong>+</strong> 버튼 → <strong>종목 직접 추가</strong>를 누릅니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div>화면에는 <strong>종목명</strong>과 <strong>티커 / 종목코드</strong> 2개 칸만 보입니다. 둘 중 하나만 입력해도 바로 아래 유사 종목이 나타납니다. (예: <code>삼성</code> → 삼성전자 · 삼성증권 · 삼성화재)</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div>추천 종목을 누르면 시장·점수·공정가·배당·프로파일 정보가 자동으로 채워집니다. 아래 <strong>보유 / 관심</strong> 토글을 고른 뒤 <strong>보유 종목에 추가하기</strong> · <strong>관심 종목에 추가하기</strong> 한 번으로 완료됩니다.</div></div>
-            <div class="guide-step"><span class="guide-num">4</span><div>목록에 없는 신규 종목은 자동으로 <strong>AZCx_Master에 분석 요청</strong>이 접수되고, 약 15~30분 내 자동 분석·반영됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div>목록에 없는 신규 종목은 자동으로 <strong>AZCx_Master에 분석 요청</strong>이 접수되고, 자동 분석·반영됩니다.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. 매매 내역 기록</div>
@@ -7190,7 +7190,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.8), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.9), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -7214,7 +7214,7 @@ function pkBindSlides() {
           <div class="guide-card">
             <div class="guide-card-title">3. 실시간 AZC X 연동</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>실시간 데이터 새로고침</strong>: 상단 ↔(↻) 버튼 또는 ⋮ 메뉴에서 AZC X 최신 점수·등급·프로파일을 바로 불러옵니다. 오프라인일 때는 저장된 캐시·샘플 데이터로 계속 동작합니다.</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div><strong>새 종목 분석 요청</strong>: 목록에 없는 종목을 추가하면 자동으로 분석 요청이 접수되어 약 15~30분 내 자동 분석·반영됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>새 종목 분석 요청</strong>: 목록에 없는 종목을 추가하면 자동으로 분석 요청이 접수되어 자동 분석·반영됩니다.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">4. 무료 회원 가입 · 홈 화면 앱 설치 · ⋮ 메뉴 스크롤</div>
@@ -7284,7 +7284,7 @@ function pkBindSlides() {
             <div class="guide-card-title">1. Add Stock</div>
             <div class="guide-step"><span class="guide-num">1</span><div>Tap <strong>+</strong> → <strong>Add Stock</strong>.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div>Only two fields appear: <strong>Name</strong> and <strong>Ticker</strong>. Matching suggestions appear right underneath.</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div>Select a match to auto-fill the live score, fair value, yield, and profile. Unlisted tickers are automatically submitted to the AZC X analysis queue and auto-analyzed and reflected within about 15–30 minutes.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div>Select a match to auto-fill the live score, fair value, yield, and profile. Unlisted tickers are automatically submitted to the AZC X analysis queue and auto-analyzed and reflected.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. Log Trade</div>
@@ -10124,7 +10124,7 @@ function pkBindSlides() {
       });
     })();
 
-    // --- v3.1.8 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.1.9 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
