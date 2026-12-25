@@ -2747,6 +2747,291 @@
       .hero-brand { gap: 6px; }
       .hero-title { font-size: 14px; }
     }
+
+/* === v3.1.8 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+#ocrBackdrop [hidden] { display: none !important; }
+.ocr-entry-btn {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  min-height: 46px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  line-height: 1.3;
+  transition: transform 120ms ease-out;
+}
+.ocr-entry-btn:active { transform: scale(0.97); }
+.ocr-entry-inline {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.25;
+  text-align: center;
+  transition: transform 120ms ease-out;
+}
+.ocr-entry-inline:active { transform: scale(0.97); }
+.ocr-beta {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--blue-bg);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: middle;
+  line-height: 1.3;
+}
+.ocr-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--quiet);
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--fill);
+}
+.ocr-note-safe {
+  background: var(--green-bg);
+  color: var(--green);
+  font-weight: 700;
+}
+.ocr-pick-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ocr-pick-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.ocr-pick-btn:active { transform: scale(0.97); }
+.ocr-pick-hint {
+  font-size: 11.5px;
+  color: var(--faint);
+  line-height: 1.4;
+}
+.ocr-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ocr-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.ocr-progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--blue);
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+.ocr-progress-text {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+.ocr-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.ocr-preview-head .ocr-sub {
+  font-weight: 500;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+.ocr-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ocr-row {
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+}
+.ocr-row.is-warn {
+  background: #FFF7DB;
+  border-color: #EACF7B;
+}
+@media (prefers-color-scheme: dark) {
+  .ocr-row.is-warn {
+    background: rgba(245, 166, 35, 0.12);
+    border-color: rgba(245, 166, 35, 0.42);
+  }
+}
+.ocr-row.is-off { opacity: 0.5; }
+.ocr-row-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ocr-check {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.ocr-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(128, 128, 128, 0.34);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 6px 8px;
+  text-align: right;
+}
+.ocr-row.is-warn .ocr-input { background: transparent; }
+.ocr-in-name { flex: 1; text-align: left; }
+.ocr-del {
+  appearance: none;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--red-bg);
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ocr-del:active { transform: scale(0.95); }
+.ocr-row-nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ocr-num {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.ocr-num > span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--quiet);
+  padding-left: 2px;
+}
+.ocr-num .ocr-input { min-height: 38px; font-size: 12.5px; }
+.ocr-warn-msg {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1.35;
+}
+.ocr-add-row {
+  appearance: none;
+  align-self: flex-start;
+  border: 1px dashed var(--faint);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 42px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.ocr-add-row:active { transform: scale(0.97); }
+.ocr-empty {
+  padding: 18px 12px;
+  border: 1px dashed var(--faint);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--faint);
+  line-height: 1.55;
+}
+.ocr-raw-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.ocr-raw {
+  margin: 6px 0 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: "JetBrains Mono", monospace;
+}
+
   </style>
 
 <style id="azcx-auth-gate-style">
@@ -2858,7 +3143,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.1.7</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.1.8</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3407,6 +3692,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       </div>
 
       <button class="btn-primary" id="btnSubmitAdd" type="button">보유 종목에 추가하기</button>
+      <button class="ocr-entry-btn" id="btnOpenOcrFromAdd" type="button">📷 캡처 사진으로 여러 종목 넣기 (베타)</button>
     </div>
   </div>
 
@@ -3517,6 +3803,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </label>
           <input id="bulkFileInput" type="file" accept=".csv,.tsv,.txt" style="display:none;">
           <button id="btnBulkSample" type="button" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;">예시 채우기</button>
+          <button id="btnOpenOcrFromBulk" type="button" class="ocr-entry-inline">📷 캡처 사진으로 여러 종목 넣기 (베타)</button>
         </div>
         <textarea id="bulkTextInput" rows="6" placeholder="종목명,티커,수량,평단가,평가금액,매입원금&#10;삼성전자,005930,100,175000,18560000,17500000&#10;Apple,AAPL,10,210,3080000,2940000" style="width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;font-family:JetBrains Mono,monospace;background:var(--surface);color:var(--ink);resize:vertical;"></textarea>
         <div style="display:flex;gap:8px;">
@@ -3524,6 +3811,45 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <button id="btnBulkApply" type="button" class="btn-primary" style="flex:1;width:auto;padding:11px;" disabled>일괄 등록</button>
         </div>
         <div id="bulkPreviewWrap" style="font-size:12px;color:var(--muted);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OCR Capture Sheet (v3.1.8: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
+    <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
+      <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
+        <div style="min-width:0;">
+          <h2 class="sheet-title" id="ocrTitle" style="font-size:clamp(14.5px,4.2vw,17px);line-height:1.3;white-space:normal;">📷 잔고 캡처 사진으로 넣기<span class="ocr-beta">베타</span></h2>
+        </div>
+        <button class="icon-btn" id="btnCloseOcr" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+      </div>
+      <div class="ocr-scroll" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px;display:flex;flex-direction:column;gap:10px;">
+        <div class="ocr-note ocr-note-safe" id="ocrPrivacyNote">🔒 사진은 서버로 전송되지 않고 내 기기 안에서만 인식해요.</div>
+        <div class="ocr-note" id="ocrAccuracyNote">오인식될 수 있으니 아래 표에서 확인 후 저장해 주세요. 100% 정확한 일괄 반영은 피클에 캡처 전송도 가능해요!</div>
+        <div class="ocr-pick-row">
+          <label class="ocr-pick-btn" for="ocrFileInput">📷 사진 1~5장 선택</label>
+          <input id="ocrFileInput" type="file" accept="image/*" multiple style="display:none;">
+          <span class="ocr-pick-hint" id="ocrFileHint">최대 5장 · 선택한 사진은 기기 밖으로 나가지 않아요</span>
+        </div>
+        <div class="ocr-progress" id="ocrProgress" hidden>
+          <div class="ocr-progress-bar"><span id="ocrProgressFill"></span></div>
+          <div class="ocr-progress-text" id="ocrProgressText">사진 인식 중...</div>
+        </div>
+        <div class="ocr-preview-head" id="ocrPreviewHead" hidden>
+          <span>인식 결과 미리보기 · <span id="ocrRowCount">0</span>행</span>
+          <span class="ocr-sub">노란 행은 숫자 확인 필요</span>
+        </div>
+        <div class="ocr-rows" id="ocrRows"></div>
+        <div class="ocr-empty" id="ocrEmpty">사진을 고르면 이 표에 인식 결과가 채워져요.<br>사진이 없어도 <strong>+ 행 직접 추가</strong>로 손으로 넣을 수 있어요.</div>
+        <button class="ocr-add-row" id="btnOcrAddRow" type="button">+ 행 직접 추가</button>
+        <div id="ocrRawWrap" hidden>
+          <button class="ocr-raw-toggle" id="btnOcrRawToggle" type="button">인식된 원문 보기 ▾</button>
+          <pre class="ocr-raw" id="ocrRawText" hidden></pre>
+        </div>
+      </div>
+      <div style="flex-shrink:0;padding:10px 16px 14px;border-top:1px solid rgba(128,128,128,0.18);display:flex;flex-direction:column;gap:8px;">
+        <button class="btn-primary" id="btnOcrApply" type="button" disabled>선택 종목 한 번에 반영하기</button>
       </div>
     </div>
   </div>
@@ -3619,7 +3945,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.1.7 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.1.8 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -3831,7 +4157,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.1.7) ===
+    // === AZC X Live API (Google Apps Script, v3.1.8) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -3986,7 +4312,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.1.7 · ${cat.count || cat.stocks.length}종목` : "v3.1.7 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.1.8 · ${cat.count || cat.stocks.length}종목` : "v3.1.8 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -5601,7 +5927,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.1.7 Live API",
+        refreshSub: "v3.1.8 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -5663,7 +5989,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.1.7 Live API",
+        refreshSub: "v3.1.8 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -5725,7 +6051,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.1.7 Live API",
+        refreshSub: "v3.1.8 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6697,7 +7023,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.1.7`,
+        `App: AZC X PRO v3.1.8`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -6864,7 +7190,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.7), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.8), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -9796,6 +10122,646 @@ function pkBindSlides() {
         if (typeof window.azcxShowSyncNudge === "function") window.azcxShowSyncNudge();
         if (typeof window.azcxShowInviteNudge === "function") window.azcxShowInviteNudge();
       });
+    })();
+
+    // --- v3.1.8 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    (function initOcrCapture() {
+      const ocrBackdrop = document.getElementById("ocrBackdrop");
+      if (!ocrBackdrop) return;
+      const ocrFileInput = document.getElementById("ocrFileInput");
+      const ocrRowsWrap = document.getElementById("ocrRows");
+      const ocrEmptyEl = document.getElementById("ocrEmpty");
+      const ocrPreviewHead = document.getElementById("ocrPreviewHead");
+      const ocrRowCountEl = document.getElementById("ocrRowCount");
+      const ocrProgressEl = document.getElementById("ocrProgress");
+      const ocrProgressFill = document.getElementById("ocrProgressFill");
+      const ocrProgressText = document.getElementById("ocrProgressText");
+      const ocrRawWrap = document.getElementById("ocrRawWrap");
+      const ocrRawText = document.getElementById("ocrRawText");
+      const ocrRawToggle = document.getElementById("btnOcrRawToggle");
+      const ocrBtnApply = document.getElementById("btnOcrApply");
+      const ocrBtnAddRow = document.getElementById("btnOcrAddRow");
+      const ocrBtnClose = document.getElementById("btnCloseOcr");
+      const ocrBtnFromAdd = document.getElementById("btnOpenOcrFromAdd");
+      const ocrBtnFromBulk = document.getElementById("btnOpenOcrFromBulk");
+      const ocrAddBackdrop = document.getElementById("addBackdrop");
+      const ocrBulkBackdrop = document.getElementById("bulkBackdrop");
+      const ocrPlusBackdrop = document.getElementById("plusBackdrop");
+
+      const OCR_MAX_FILES = 5;
+      const OCR_TESS_URLS = [
+        "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+        "https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"
+      ];
+      let ocrRows = [];
+      let ocrRawAll = "";
+      let ocrBusy = false;
+      let ocrEnginePromise = null;
+
+      function ocrEsc(s) {
+        if (typeof escapeHtml === "function") return escapeHtml(s);
+        return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]);
+        });
+      }
+      function ocrNormTk(raw) {
+        const s = String(raw || "").trim();
+        if (/^\d{1,6}$/.test(s)) return s.padStart(6, "0");
+        return s.toUpperCase();
+      }
+      function ocrNum(v) {
+        if (v === undefined || v === null) return NaN;
+        let s = String(v).trim();
+        if (!s) return NaN;
+        s = s.replace(/[₩$￥원엔,\s]/g, "");
+        if (!s || s === "-" || s === "—") return NaN;
+        const n = Number(s);
+        return Number.isFinite(n) ? n : NaN;
+      }
+      function ocrNumText(n, isQty) {
+        if (!Number.isFinite(n)) return "";
+        if (isQty && Number.isInteger(n)) return n.toLocaleString("ko-KR");
+        const r = Math.round(n * 10000) / 10000;
+        return r.toLocaleString("ko-KR", { maximumFractionDigits: 4 });
+      }
+      function ocrKstToday() {
+        const kst = new Date(Date.now() + 9 * 3600 * 1000);
+        return kst.getUTCFullYear() + "-" + String(kst.getUTCMonth() + 1).padStart(2, "0") + "-" + String(kst.getUTCDate()).padStart(2, "0");
+      }
+
+      // ---- 카탈로그(실시간 + 로컬) ----
+      function ocrCatalogList() {
+        const out = [];
+        const seen = {};
+        const add = function (s) {
+          if (!s || !s.ticker) return;
+          const tk = String(s.ticker).trim().toUpperCase();
+          if (!tk || seen[tk]) return;
+          seen[tk] = 1;
+          out.push({ ticker: String(s.ticker).trim(), name: String(s.name || s.ticker).trim(), price: s.price || "", profile: s.profile || "", yieldStr: s.yieldStr || "", yieldNum: s.yieldNum, market: s.market || "" });
+        };
+        try { if (typeof getLiveStocks === "function") (getLiveStocks() || []).forEach(add); } catch (e) {}
+        try { if (typeof STOCK_CATALOG !== "undefined" && Array.isArray(STOCK_CATALOG)) STOCK_CATALOG.forEach(add); } catch (e) {}
+        return out;
+      }
+      function ocrNormName(s) {
+        return String(s || "").replace(/[\s()\[\]·\-_,./]/g, "").toUpperCase();
+      }
+      function ocrFindCatalog(tk, name) {
+        try { if (typeof findCatalogStock === "function") { const c = findCatalogStock(tk, name); if (c) return c; } } catch (e) {}
+        const t = String(tk || "").trim().toUpperCase();
+        const list = ocrCatalogList();
+        for (let i = 0; i < list.length; i++) if (t && list[i].ticker.toUpperCase() === t) return list[i];
+        const n = ocrNormName(name);
+        if (n) for (let i = 0; i < list.length; i++) if (ocrNormName(list[i].name) === n) return list[i];
+        return null;
+      }
+      function ocrCatalogPrice(row) {
+        const c = ocrFindCatalog(row.ticker, row.name);
+        if (!c) return NaN;
+        return ocrNum(c.price);
+      }
+      function ocrNameRegex(name) {
+        const parts = String(name || "").trim().split(/\s+/).filter(Boolean).map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+        if (!parts.length) return null;
+        try { return new RegExp(parts.join("\\s*"), "i"); } catch (e) { return null; }
+      }
+
+      // ---- 행 이상(산술/숫자) 판별 → 옅은 노란 배경 ----
+      function ocrRowIssue(row) {
+        const nm = String(row.name || "").trim();
+        const tk = String(row.ticker || "").trim();
+        const q = ocrNum(row.qty), a = ocrNum(row.avg), p = ocrNum(row.price);
+        if (!nm && !tk && !(q > 0) && !(a > 0)) return "";
+        if (!nm && !tk) return "종목명 / 티커가 비어 있어요";
+        if (!(q > 0)) return "수량을 확인해 주세요";
+        if (!(a > 0)) return "평단가를 확인해 주세요";
+        if (q > 1000000000) return "수량이 비정상적으로 커요";
+        if (a > 100000000000) return "평단가가 비정상적으로 커요";
+        const cp = ocrCatalogPrice(row);
+        if (Number.isFinite(cp) && cp > 0 && (a > cp * 3 || a < cp / 3)) return "평단가가 현재가(" + ocrNumText(Math.round(cp)) + ")와 차이가 커요";
+        const pRaw = ocrStrOf(row.price);
+        if (pRaw !== "" && !(p > 0)) return "현재가 숫자를 확인해 주세요";
+        if (p > 0 && Number.isFinite(cp) && cp > 0 && (p > cp * 5 || p < cp / 5)) return "현재가가 카탈로그 시세와 차이가 커요";
+        return "";
+      }
+
+      // ---- OCR 텍스트 줄 → 종목 행 파싱 ----
+      function parseOcrLine(line, catList) {
+        const l = String(line || "").replace(/\u00a0/g, " ").replace(/[|│]/g, " ").replace(/\s+/g, " ").trim();
+        if (!l || l.length < 4 || !/\d/.test(l)) return null;
+        if (/^(종목명|종목|티커|종목코드|코드|상품명|번호|순번|No\.?|수량|보유수량|평균단가|평균|평단가?|매입가|현재가|평가금액|평가액|평가손익|수익률|매입금액|투자금액|총\s*자산|총\s*평가|예수금|계좌|잔고)(\s|$|:)/i.test(l)) return null;
+
+        const toks = l.split(" ").map(function (t) { return t.replace(/^[\(\[\{<"'`]+|[\)\]\}>"'`,;:]+$/g, ""); }).filter(Boolean);
+        const byTk = {};
+        catList.forEach(function (c) { byTk[c.ticker.toUpperCase()] = c; });
+        let hitTicker = "", hitName = "", tokIdx = -1;
+
+        // 1a) 카탈로그 티커 토큰 (6자리 코드 · .T · US 티커)
+        for (let i = 0; i < toks.length; i++) {
+          const raw = toks[i].toUpperCase();
+          if (byTk[raw]) { hitTicker = byTk[raw].ticker; hitName = byTk[raw].name; tokIdx = i; break; }
+          const mKs = raw.match(/^(\d{6})\.(KS|KQ)$/);
+          if (mKs && byTk[mKs[1]]) { hitTicker = byTk[mKs[1]].ticker; hitName = byTk[mKs[1]].name; tokIdx = i; break; }
+        }
+        // 1b) 카탈로그에 없는 6자리 코드 · 4자리 .T
+        if (!hitTicker) {
+          for (let i = 0; i < toks.length; i++) {
+            const raw = toks[i].toUpperCase();
+            if (/^\d{6}$/.test(raw) || /^\d{4}\.T$/.test(raw)) { hitTicker = raw; tokIdx = i; break; }
+            const mKs2 = raw.match(/^(\d{6})\.(KS|KQ)$/);
+            if (mKs2) { hitTicker = mKs2[1]; tokIdx = i; break; }
+          }
+        }
+        // 1c) 카탈로그 종목명 매칭 (긴 이름 우선)
+        if (!hitTicker) {
+          const normLine = ocrNormName(l);
+          let best = null;
+          catList.forEach(function (c) {
+            const nn = ocrNormName(c.name);
+            if (nn.length >= 2 && normLine.indexOf(nn) >= 0 && (!best || nn.length > best.nn.length)) best = { c: c, nn: nn };
+          });
+          if (best) { hitTicker = best.c.ticker; hitName = best.c.name; }
+        }
+        if (!hitTicker) return null;
+        if (!hitName) { const cc = ocrFindCatalog(hitTicker, ""); if (cc) hitName = cc.name; }
+
+        // 2) 티커 토큰·종목명을 지운 뒤 숫자만 추출
+        let work = l;
+        if (tokIdx >= 0) {
+          const escTok = toks[tokIdx].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const reTok = new RegExp("(^|\\s)[\\(\\[\\{<\"'`]*" + escTok + "[\\]\\)\\}>\"'`,;:]*" + "(?=\\s|$)", "i");
+          work = work.replace(reTok, " ");
+        } else {
+          const escTk2 = hitTicker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          work = work.replace(new RegExp(escTk2, "i"), " ");
+        }
+        if (hitName) {
+          const reName = ocrNameRegex(hitName);
+          if (reName) work = work.replace(reName, " ");
+        }
+
+        const nums = [];
+        work.split(" ").forEach(function (t) {
+          const tk = t.replace(/^[\(\[\{<"'`]+|[\)\]\}>"'`,;:]+$/g, "");
+          if (!tk || !/\d/.test(tk)) return;
+          if (/%/.test(tk)) return;
+          if (/^[+\-−▲▼↑↓]/.test(tk)) return;
+          if (/^\d{4}[.\-\/]\d{1,2}[.\-\/]\d{1,2}/.test(tk)) return;
+          if (/^\d{1,2}:\d{2}/.test(tk)) return;
+          if (/^\d+(\-\d+)+$/.test(tk)) return;
+          if (tk.toUpperCase() === hitTicker.toUpperCase()) return;
+          const numS = tk.replace(/[^0-9.,]/g, "").replace(/,/g, "");
+          if (!numS || !/[0-9]/.test(numS)) return;
+          if (/^\d{6}$/.test(numS) && numS === hitTicker.replace(/\D/g, "")) return;
+          const n = Number(numS);
+          if (Number.isFinite(n)) nums.push(n);
+        });
+        if (!nums.length) return null;
+
+        let qty = NaN, avg = NaN, price = NaN;
+        if (nums.length === 1) { qty = nums[0]; }
+        else if (nums.length === 2) { qty = nums[0]; avg = nums[1]; }
+        else { qty = nums[0]; avg = nums[1]; price = nums[2]; }
+
+        const cat = ocrFindCatalog(hitTicker, hitName);
+        const nm = (cat && cat.name) || hitName || hitTicker;
+        const row = {
+          sel: true, name: nm, ticker: hitTicker,
+          qty: Number.isFinite(qty) ? qty : "",
+          avg: Number.isFinite(avg) ? avg : "",
+          price: Number.isFinite(price) ? price : "",
+          raw: l
+        };
+        row.warn = ocrRowIssue(row);
+        return row;
+      }
+
+      function parseOcrHoldingsText(text) {
+        const catList = ocrCatalogList();
+        const out = [];
+        String(text || "").split(/\r?\n/).forEach(function (line) {
+          const row = parseOcrLine(line, catList);
+          if (row) out.push(row);
+        });
+        return out;
+      }
+
+      // ---- 종목명/티커 입력값 → {name, ticker} ----
+      function ocrParseNameInput(raw) {
+        const s = String(raw || "").trim();
+        if (!s) return { name: "", ticker: "" };
+        const m = s.match(/[\(\[]\s*([A-Za-z0-9.\-]{1,10})\s*[\)\]]\s*$/);
+        if (m) {
+          const tk = ocrNormTk(m[1]);
+          const nm = s.slice(0, m.index).trim();
+          const c = ocrFindCatalog(tk, nm);
+          return { name: (c && c.name) || nm || tk, ticker: tk };
+        }
+        const compact = s.replace(/\s+/g, "");
+        if (/^\d{1,6}$/.test(compact) || /^\d{4}\.T$/i.test(compact) || /^\d{6}\.(KS|KQ)$/i.test(compact)) {
+          const tk = ocrNormTk(compact.toUpperCase().replace(/\.(KS|KQ)$/, ""));
+          const c = ocrFindCatalog(tk, "");
+          return { name: (c && c.name) || tk, ticker: tk };
+        }
+        const c = ocrFindCatalog(compact, s) || ocrFindCatalog("", s);
+        if (c) return { name: c.name || s, ticker: String(c.ticker || "").trim() };
+        return { name: s, ticker: compact.toUpperCase() };
+      }
+      function ocrRowDisplayName(row) {
+        const nm = String(row.name || "").trim();
+        const tk = String(row.ticker || "").trim();
+        if (nm && tk && nm.toUpperCase() !== tk.toUpperCase()) return nm + " (" + tk + ")";
+        return tk || nm;
+      }
+
+      // ---- 미리보기 표 렌더 ----
+      function ocrStrOf(v) {
+        const s = String(v === undefined || v === null ? "" : v).trim();
+        return s === "NaN" ? "" : s;
+      }
+      function ocrRowHtml(row, i) {
+        const warn = row.warn || "";
+        const q = ocrNum(row.qty), a = ocrNum(row.avg), p = ocrNum(row.price);
+        const qtyStr = Number.isFinite(q) ? ocrNumText(q, true) : ocrStrOf(row.qty);
+        const avgStr = Number.isFinite(a) ? ocrNumText(a, false) : ocrStrOf(row.avg);
+        const priceStr = Number.isFinite(p) ? ocrNumText(p, false) : ocrStrOf(row.price);
+        return '<div class="ocr-row' + (warn ? " is-warn" : "") + (row.sel ? "" : " is-off") + '" data-i="' + i + '">' +
+          '<div class="ocr-row-main">' +
+            '<input class="ocr-check" type="checkbox" ' + (row.sel ? "checked" : "") + ' aria-label="이 행 선택">' +
+            '<input class="ocr-input ocr-in-name" type="text" value="' + ocrEsc(ocrRowDisplayName(row)) + '" placeholder="종목명 또는 티커" aria-label="종목명 또는 티커">' +
+            '<button class="ocr-del" type="button" aria-label="행 삭제">✕</button>' +
+          '</div>' +
+          '<div class="ocr-row-nums">' +
+            '<label class="ocr-num"><span>수량</span><input class="ocr-input ocr-in-qty" type="text" inputmode="decimal" value="' + ocrEsc(qtyStr) + '" placeholder="수량"></label>' +
+            '<label class="ocr-num"><span>평단가</span><input class="ocr-input ocr-in-avg" type="text" inputmode="decimal" value="' + ocrEsc(avgStr) + '" placeholder="평단가"></label>' +
+            '<label class="ocr-num"><span>현재가(선택)</span><input class="ocr-input ocr-in-price" type="text" inputmode="decimal" value="' + ocrEsc(priceStr) + '" placeholder="현재가"></label>' +
+          '</div>' +
+          '<div class="ocr-warn-msg"' + (warn ? "" : " hidden") + '>' + (warn ? "⚠ " + ocrEsc(warn) : "") + '</div>' +
+        '</div>';
+      }
+      function updateOcrApplyState() {
+        const sel = ocrRows.filter(function (r) { return r.sel; }).length;
+        if (ocrBtnApply) ocrBtnApply.disabled = !(sel > 0) || ocrBusy;
+      }
+      function renderOcrRows() {
+        const has = ocrRows.length > 0;
+        if (ocrRowsWrap) ocrRowsWrap.innerHTML = has ? ocrRows.map(ocrRowHtml).join("") : "";
+        if (ocrEmptyEl) ocrEmptyEl.hidden = has;
+        if (ocrPreviewHead) ocrPreviewHead.hidden = !has;
+        if (ocrRowCountEl) ocrRowCountEl.textContent = String(ocrRows.length);
+        if (ocrRawWrap) ocrRawWrap.hidden = !ocrRawAll;
+        if (ocrRawText) ocrRawText.textContent = ocrRawAll;
+        updateOcrApplyState();
+      }
+      function refreshOcrRowWarn(rowEl, row) {
+        row.warn = ocrRowIssue(row);
+        rowEl.classList.toggle("is-warn", !!row.warn);
+        const wm = rowEl.querySelector(".ocr-warn-msg");
+        if (wm) { wm.hidden = !row.warn; wm.textContent = row.warn ? "⚠ " + row.warn : ""; }
+      }
+      function syncOcrRowsFromDom() {
+        const els = ocrRowsWrap ? ocrRowsWrap.querySelectorAll(".ocr-row") : [];
+        Array.prototype.forEach.call(els, function (el) {
+          const i = Number(el.getAttribute("data-i"));
+          const row = ocrRows[i];
+          if (!row) return;
+          const chk = el.querySelector(".ocr-check");
+          const nameEl = el.querySelector(".ocr-in-name");
+          const qtyEl = el.querySelector(".ocr-in-qty");
+          const avgEl = el.querySelector(".ocr-in-avg");
+          const priceEl = el.querySelector(".ocr-in-price");
+          if (chk) row.sel = !!chk.checked;
+          if (nameEl) { const p = ocrParseNameInput(nameEl.value); row.name = p.name; row.ticker = p.ticker; }
+          if (qtyEl) row.qty = qtyEl.value;
+          if (avgEl) row.avg = avgEl.value;
+          if (priceEl) row.price = priceEl.value;
+        });
+      }
+
+      function ocrIngestText(text) {
+        const t = String(text || "");
+        if (t.trim()) ocrRawAll = ocrRawAll ? (ocrRawAll + "\n\n" + t.trim()) : t.trim();
+        const parsed = parseOcrHoldingsText(t);
+        parsed.forEach(function (r) { ocrRows.push(r); });
+        renderOcrRows();
+        return parsed.length;
+      }
+      function ocrAddEmptyRow() {
+        ocrRows.push({ sel: true, name: "", ticker: "", qty: "", avg: "", price: "", raw: "" });
+        renderOcrRows();
+        const els = ocrRowsWrap ? ocrRowsWrap.querySelectorAll(".ocr-row") : [];
+        const last = els[els.length - 1];
+        if (last) {
+          const inp = last.querySelector(".ocr-in-name");
+          if (inp) { try { inp.focus(); last.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+        }
+      }
+
+      // ---- Tesseract.js CDN 지연 로딩 (사진을 고를 때만) ----
+      function ocrLoadEngine() {
+        if (window.Tesseract && typeof window.Tesseract.createWorker === "function") return Promise.resolve(window.Tesseract);
+        if (ocrEnginePromise) return ocrEnginePromise;
+        ocrEnginePromise = new Promise(function (resolve, reject) {
+          let idx = 0;
+          const tryNext = function () {
+            if (idx >= OCR_TESS_URLS.length) { reject(new Error("ocr_engine_load_failed")); return; }
+            const url = OCR_TESS_URLS[idx++];
+            const s = document.createElement("script");
+            s.src = url;
+            s.async = true;
+            s.setAttribute("data-ocr-engine", "tesseract");
+            s.onload = function () {
+              if (window.Tesseract && typeof window.Tesseract.createWorker === "function") { resolve(window.Tesseract); return; }
+              try { s.remove(); } catch (e) {}
+              tryNext();
+            };
+            s.onerror = function () { try { s.remove(); } catch (e) {} tryNext(); };
+            document.head.appendChild(s);
+          };
+          tryNext();
+        }).catch(function (err) { ocrEnginePromise = null; throw err; });
+        return ocrEnginePromise;
+      }
+      function ocrSetProgress(pct, msg) {
+        if (!ocrProgressEl) return;
+        ocrProgressEl.hidden = false;
+        if (ocrProgressFill) ocrProgressFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+        if (ocrProgressText) ocrProgressText.textContent = msg;
+      }
+      async function ocrRunFiles(fileList) {
+        const files = Array.prototype.slice.call(fileList || []);
+        if (!files.length || ocrBusy) return;
+        if (files.length > OCR_MAX_FILES && typeof showToast === "function") showToast("사진은 한 번에 최대 5장까지 인식할 수 있어요");
+        const list = files.slice(0, OCR_MAX_FILES);
+        ocrBusy = true;
+        updateOcrApplyState();
+        ocrSetProgress(2, "사진은 기기 안에서만 인식해요. 인식 엔진을 준비하는 중...");
+        let T = null;
+        try { T = await ocrLoadEngine(); }
+        catch (e) {
+          ocrBusy = false;
+          updateOcrApplyState();
+          ocrSetProgress(0, "인식 엔진을 불러오지 못했어요. 인터넷 연결을 확인하거나 피클에 캡처를 보내 일괄 반영해 주세요. (아래 표에 직접 입력할 수도 있어요)");
+          try { ocrFileInput.value = ""; } catch (e2) {}
+          return;
+        }
+        let worker = null;
+        let curIdx = 0;
+        const per = 100 / list.length;
+        const logger = function (m) {
+          if (!m) return;
+          if (m.status === "recognizing text" && typeof m.progress === "number") {
+            const pct = Math.min(99, Math.round((curIdx + m.progress) * per));
+            ocrSetProgress(pct, "사진 인식 중... (" + (curIdx + 1) + "/" + list.length + ") " + Math.round(m.progress * 100) + "%");
+          }
+        };
+        try {
+          try { worker = await T.createWorker("kor+eng", 1, { logger: logger }); }
+          catch (e1) { worker = await T.createWorker("eng", 1, { logger: logger }); }
+          let totalRows = 0;
+          for (let i = 0; i < list.length; i++) {
+            curIdx = i;
+            ocrSetProgress(Math.round(i * per), "사진 인식 중... (" + (i + 1) + "/" + list.length + ")");
+            const res = await worker.recognize(list[i]);
+            const text = (res && res.data && res.data.text) || "";
+            totalRows += ocrIngestText(text);
+          }
+          ocrSetProgress(100, totalRows > 0
+            ? "✅ " + list.length + "장 인식 완료 · " + totalRows + "개 종목을 찾았어요. 표에서 확인·수정 후 반영해 주세요."
+            : "사진에서 종목을 찾지 못했어요. 글씨가 더 선명한 캡처를 시도하거나 아래 + 행 직접 추가로 입력해 주세요.");
+        } catch (e) {
+          ocrSetProgress(0, "사진 인식 중 문제가 생겼어요. 다시 시도하거나 표에 직접 입력해 주세요.");
+        } finally {
+          if (worker) { try { await worker.terminate(); } catch (e3) {} }
+          ocrBusy = false;
+          updateOcrApplyState();
+          try { ocrFileInput.value = ""; } catch (e4) {}
+        }
+      }
+
+      // ---- 반영: dash_holding_<TICKER> + 미보유 시 dash_stock_* + dash_custom_ids ----
+      function ocrUpsertStock(ticker, name, avgCost, today) {
+        const catApply = ocrFindCatalog(ticker, name);
+        const sKey = "dash_stock_" + ticker;
+        let st = null;
+        try { st = JSON.parse(localStorage.getItem(sKey) || "null"); } catch (e) { st = null; }
+        if (st && typeof st === "object") {
+          st.holding = true;
+          if (!st.name && name) st.name = name;
+          if (catApply) {
+            if (!st.profile || st.profile === "미분류") { if (catApply.profile) st.profile = catApply.profile; }
+            const ysSt = String(st.yieldStr || "").trim();
+            if (!(Number(st.yieldNum) > 0) && (!ysSt || ysSt === "-") && catApply.yieldStr) st.yieldStr = catApply.yieldStr;
+          }
+          localStorage.setItem(sKey, JSON.stringify(st));
+          return;
+        }
+        let live = null;
+        try { if (typeof getLiveStocks === "function") live = (getLiveStocks() || []).find(function (s) { return String(s.ticker || "").toUpperCase() === ticker.toUpperCase(); }) || null; } catch (e) { live = null; }
+        let baseObj = null;
+        try { if (live && typeof liveStockToLocal === "function") baseObj = liveStockToLocal(live); } catch (e2) { baseObj = null; }
+        let catYN = catApply ? ocrNum(catApply.yieldNum) : NaN;
+        if (!(catYN > 0) && catApply && catApply.yieldStr) { const ys = String(catApply.yieldStr).replace(/[^0-9.]/g, ""); catYN = ys ? parseFloat(ys) : NaN; }
+        if (!Number.isFinite(catYN)) catYN = 0;
+        const fallback = {
+          name: name || ticker,
+          ticker: ticker,
+          market: (catApply && catApply.market) || (typeof inferMarketFromTicker === "function" ? inferMarketFromTicker(ticker) : (/^[0-9]/.test(ticker) ? "kr" : "us")),
+          score: 0, grade: "-", price: avgCost ? String(avgCost) : "-", fair: "-",
+          yieldStr: (catApply && catApply.yieldStr && catApply.yieldStr !== "-") ? catApply.yieldStr : "-",
+          yieldNum: catYN,
+          profile: (catApply && catApply.profile) ? catApply.profile : "미분류",
+          date: today,
+          verdict: "신규 캡처 OCR 등록 · " + (typeof pendingAnalysisLabel === "function" ? pendingAnalysisLabel() : "분석 대기"),
+          holding: true
+        };
+        const obj = Object.assign(fallback, baseObj || {});
+        obj.name = name || obj.name || ticker;
+        obj.ticker = ticker;
+        obj.holding = true;
+        if (!obj.profile) obj.profile = fallback.profile;
+        if (obj.score === undefined || obj.score === null) obj.score = 0;
+        localStorage.setItem(sKey, JSON.stringify(obj));
+      }
+
+      function ocrRefreshAnalytics(today) {
+        const toNum = function (v) { if (typeof v === "string") v = v.replace(/[^0-9.\-]/g, ""); const n = Number(v); return Number.isFinite(n) ? n : NaN; };
+        const holdings = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || key.indexOf("dash_holding_") !== 0) continue;
+          try {
+            const h = JSON.parse(localStorage.getItem(key) || "null");
+            if (!h || typeof h !== "object") continue;
+            const hk = key.slice("dash_holding_".length);
+            const tk = String(h.ticker || hk || "").trim();
+            let value = toNum(h.value); if (!Number.isFinite(value)) value = toNum(h.valKrw); if (!Number.isFinite(value)) value = 0;
+            let cost = toNum(h.cost); if (!Number.isFinite(cost)) cost = toNum(h.costKrw);
+            if (!Number.isFinite(cost)) { const q = toNum(h.qty); const a = toNum(h.avgCost !== undefined ? h.avgCost : h.avg); cost = (Number.isFinite(q) && Number.isFinite(a)) ? q * a : value; }
+            holdings.push({ name: String(h.name || tk || "종목"), ticker: tk, value: value, cost: cost });
+          } catch (e) {}
+        }
+        const totalAsset = holdings.reduce(function (a, b) { return a + (b.value > 0 ? b.value : 0); }, 0);
+        const totalCost = holdings.reduce(function (a, b) { return a + (b.cost > 0 ? b.cost : 0); }, 0);
+        const totalGain = totalAsset - totalCost;
+        const totalGainPct = totalCost > 0 ? Number(((totalGain / totalCost) * 100).toFixed(2)) : 0;
+        const sorted = holdings.slice().sort(function (a, b) { return b.value - a.value; });
+        const comp = sorted.map(function (h) { return { name: h.name, ticker: h.ticker, value: Math.round(h.value), pct: totalAsset > 0 ? Number(((h.value / totalAsset) * 100).toFixed(2)) : 0 }; });
+        const top9 = comp.slice(0, 9);
+        const rest = comp.slice(9);
+        const restVal = rest.reduce(function (a, b) { return a + b.value; }, 0);
+        const weightStock = rest.length
+          ? top9.concat([{ name: "기타 (" + rest.length + "종목)", pct: totalAsset > 0 ? Number(((restVal / totalAsset) * 100).toFixed(2)) : 0, value: restVal, color: "#6B7280" }])
+          : top9;
+        const pending = (typeof pendingAnalysisLabel === "function" ? pendingAnalysisLabel() : "분석 대기");
+        let analytics = null;
+        try { analytics = JSON.parse(localStorage.getItem(AN_KEY) || "null"); } catch (e) { analytics = null; }
+        if (!analytics || typeof analytics !== "object") analytics = { fxRate: 1400, assets: {}, dividend: {}, trend: {}, weight: {} };
+        analytics.assets = Object.assign({}, analytics.assets || {}, {
+          totalAsset: Math.round(totalAsset), totalGain: Math.round(totalGain), totalGainPct: totalGainPct,
+          composition: comp, asOf: today,
+          note: "캡처 OCR 반영 기준 (" + today + ") · 자산·비중·유형·배당·추이 즉시 반영, 미분석 종목은 " + pending
+        });
+        const wAuto = (typeof computeWeightAutoFromHoldings === "function") ? computeWeightAutoFromHoldings() : null;
+        const wNext = Object.assign({}, analytics.weight || {}, {
+          stock: weightStock,
+          note: "캡처 OCR 반영 " + holdings.length + "종목 평가액 기준 (" + today + ") · 자산·비중·유형·배당·추이 즉시 반영, 미분석 종목은 " + pending
+        });
+        if (wAuto) { wNext.type = wAuto.type || []; wNext.profile = wAuto.profile || []; }
+        analytics.weight = wNext;
+        try { localStorage.setItem(AN_KEY, JSON.stringify(analytics)); } catch (e2) {}
+        try { if (typeof autoFillAnalyticsFromHoldings === "function") autoFillAnalyticsFromHoldings({ forceDividend: true, updateTrendPoint: true }); } catch (e3) {}
+      }
+
+      function ocrApplySelected() {
+        syncOcrRowsFromDom();
+        const picked = ocrRows.filter(function (r) { return r.sel; });
+        if (!picked.length) { if (typeof showToast === "function") showToast("반영할 종목을 선택해 주세요"); return; }
+        const today = ocrKstToday();
+        let ids = [];
+        try { ids = JSON.parse(localStorage.getItem("dash_custom_ids") || "[]"); } catch (e) { ids = []; }
+        if (!Array.isArray(ids)) ids = [];
+        const idSet = new Set(ids);
+        let applied = 0;
+        picked.forEach(function (r) {
+          let nm = String(r.name || "").trim();
+          let tk = String(r.ticker || "").trim();
+          if (!tk && nm) { const c0 = ocrFindCatalog("", nm); if (c0) tk = String(c0.ticker || "").trim(); }
+          if (!tk) return;
+          tk = ocrNormTk(tk);
+          const cat = ocrFindCatalog(tk, nm);
+          if (cat && cat.name && !nm) nm = cat.name;
+          if (cat && cat.name && nm && ocrNormName(cat.name) === ocrNormName(nm)) nm = cat.name;
+          if (!nm) nm = (cat && cat.name) || tk;
+          const qty = ocrNum(r.qty), avg = ocrNum(r.avg), cur = ocrNum(r.price);
+          if (!(qty > 0) || !(avg > 0)) return;
+          const usePrice = (cur > 0) ? cur : avg;
+          const value = Math.round(qty * usePrice);
+          const cost = Math.round(qty * avg);
+          const gain = value - cost;
+          const gainPct = cost > 0 ? Number(((gain / cost) * 100).toFixed(2)) : 0;
+          const holding = {
+            name: nm, ticker: tk, qty: qty, avgCost: avg, avg: avg,
+            value: value, valKrw: value, cost: cost, costKrw: cost,
+            gain: gain, gainKrw: gain, gainPct: gainPct, asOf: today, source: "캡처 OCR"
+          };
+          if (cur > 0) holding.currentPrice = cur;
+          localStorage.setItem("dash_holding_" + tk, JSON.stringify(holding));
+          localStorage.removeItem("dash_deleted_" + tk);
+          ocrUpsertStock(tk, nm, avg, today);
+          idSet.add(tk);
+          applied++;
+        });
+        if (!applied) { if (typeof showToast === "function") showToast("숫자나 종목명을 확인해 주세요"); return; }
+        localStorage.setItem("dash_custom_ids", JSON.stringify(Array.from(idSet)));
+        try { ocrRefreshAnalytics(today); } catch (e) {}
+        try { renderStocks(); } catch (e) {}
+        try { renderAssetsPanel(); } catch (e) {}
+        try { renderDividendPanel(); } catch (e) {}
+        try { renderTrendPanel(); } catch (e) {}
+        try { renderWeightPanel(); } catch (e) {}
+        try { renderPlanPanel(); } catch (e) {}
+        ocrRows = [];
+        ocrRawAll = "";
+        renderOcrRows();
+        ocrBackdrop.classList.remove("open");
+        if (typeof showToast === "function") showToast(applied + "개 종목을 반영했어요!");
+        if (typeof window.azcxShowSyncNudge === "function") window.azcxShowSyncNudge();
+        if (typeof window.azcxShowInviteNudge === "function") window.azcxShowInviteNudge();
+      }
+
+      // ---- 모달 열기/닫기 & 이벤트 ----
+      function ocrOpenModal() {
+        try { if (ocrAddBackdrop) ocrAddBackdrop.classList.remove("open"); } catch (e) {}
+        try { if (ocrBulkBackdrop) ocrBulkBackdrop.classList.remove("open"); } catch (e) {}
+        try { if (ocrPlusBackdrop) ocrPlusBackdrop.classList.remove("open"); } catch (e) {}
+        ocrBackdrop.classList.add("open");
+        renderOcrRows();
+      }
+      function ocrCloseModal() { ocrBackdrop.classList.remove("open"); }
+
+      if (ocrBtnFromAdd) ocrBtnFromAdd.addEventListener("click", ocrOpenModal);
+      if (ocrBtnFromBulk) ocrBtnFromBulk.addEventListener("click", ocrOpenModal);
+      if (ocrBtnClose) ocrBtnClose.addEventListener("click", ocrCloseModal);
+      ocrBackdrop.addEventListener("click", function (e) { if (e.target === ocrBackdrop) ocrCloseModal(); });
+      if (ocrFileInput) ocrFileInput.addEventListener("change", function (e) { const fs = e.target.files; if (fs && fs.length) ocrRunFiles(fs); });
+      if (ocrBtnAddRow) ocrBtnAddRow.addEventListener("click", ocrAddEmptyRow);
+      if (ocrRawToggle) ocrRawToggle.addEventListener("click", function () {
+        if (!ocrRawText) return;
+        ocrRawText.hidden = !ocrRawText.hidden;
+        ocrRawToggle.textContent = ocrRawText.hidden ? "인식된 원문 보기 ▾" : "인식된 원문 숨기기 ▴";
+      });
+      if (ocrBtnApply) ocrBtnApply.addEventListener("click", ocrApplySelected);
+
+      if (ocrRowsWrap) {
+        ocrRowsWrap.addEventListener("input", function (e) {
+          const rowEl = e.target.closest ? e.target.closest(".ocr-row") : null;
+          if (!rowEl) return;
+          const i = Number(rowEl.getAttribute("data-i"));
+          const row = ocrRows[i];
+          if (!row) return;
+          if (e.target.classList.contains("ocr-in-name")) {
+            const p = ocrParseNameInput(e.target.value);
+            row.name = p.name; row.ticker = p.ticker;
+          } else if (e.target.classList.contains("ocr-in-qty")) {
+            row.qty = e.target.value;
+          } else if (e.target.classList.contains("ocr-in-avg")) {
+            row.avg = e.target.value;
+          } else if (e.target.classList.contains("ocr-in-price")) {
+            row.price = e.target.value;
+          }
+          refreshOcrRowWarn(rowEl, row);
+          updateOcrApplyState();
+        });
+        ocrRowsWrap.addEventListener("change", function (e) {
+          if (!e.target.classList.contains("ocr-check")) return;
+          const rowEl = e.target.closest ? e.target.closest(".ocr-row") : null;
+          if (!rowEl) return;
+          const i = Number(rowEl.getAttribute("data-i"));
+          if (ocrRows[i]) ocrRows[i].sel = !!e.target.checked;
+          rowEl.classList.toggle("is-off", !e.target.checked);
+          updateOcrApplyState();
+        });
+        ocrRowsWrap.addEventListener("click", function (e) {
+          const del = e.target.closest ? e.target.closest(".ocr-del") : null;
+          if (!del) return;
+          const rowEl = del.closest(".ocr-row");
+          const i = Number(rowEl.getAttribute("data-i"));
+          ocrRows.splice(i, 1);
+          renderOcrRows();
+        });
+      }
+
+      // 테스트/검증용 (합성 OCR 텍스트 주입)
+      window.__azcxOcr = {
+        open: ocrOpenModal,
+        close: ocrCloseModal,
+        parse: parseOcrHoldingsText,
+        ingestText: function (text) { ocrOpenModal(); return ocrIngestText(text); },
+        rows: function () { return ocrRows.map(function (r) { return Object.assign({}, r); }); }
+      };
     })();
 
     let arActiveKey = "pension";
