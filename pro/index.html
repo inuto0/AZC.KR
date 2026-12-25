@@ -2753,7 +2753,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.2.1 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.2.2 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3148,7 +3148,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.1</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.2</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3820,7 +3820,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.2.1: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.2.2: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -3950,7 +3950,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.2.1 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.2.2 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -4170,7 +4170,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.2.1) ===
+    // === AZC X Live API (Google Apps Script, v3.2.2) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -4325,7 +4325,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.2.1 · ${cat.count || cat.stocks.length}종목` : "v3.2.1 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.2.2 · ${cat.count || cat.stocks.length}종목` : "v3.2.2 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -5630,8 +5630,9 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       localStorage.setItem("dash_tx_" + ticker, JSON.stringify(list));
     }
 
-    function computeHoldingStats(txs) {
-      const chronological = [...txs].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+function computeHoldingStats(txs) {
+const todayCut = (typeof anKstToday === "function") ? anKstToday() : "";
+const chronological = [...txs].filter(t => !todayCut || String((t && t.date) || "").slice(0, 10) <= todayCut).sort((a, b) => String(a.date).localeCompare(String(b.date)));
       let qty = 0;
       let cost = 0;
       for (const t of chronological) {
@@ -5755,7 +5756,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       document.getElementById("pfName").textContent = s.name;
       document.getElementById("pfSub").innerHTML = `${s.ticker} <strong>${s.price || "-"}</strong>`;
 
-      if (txs.length === 0 && snap && (Number(snap.valKrw) > 0 || parseSnapNumber(snap.qty) > 0)) {
+if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || parseSnapNumber(snap.qty) > 0)) {
         const valKrw = Number(snap.valKrw) || 0;
         const costKrw = Number(snap.costKrw) || 0;
         const gainKrw = Number(snap.gainKrw) || 0;
@@ -5940,7 +5941,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.2.1 Live API",
+        refreshSub: "v3.2.2 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -6003,7 +6004,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.2.1 Live API",
+        refreshSub: "v3.2.2 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -6065,7 +6066,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.2.1 Live API",
+        refreshSub: "v3.2.2 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6130,7 +6131,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         viz: {"scoreRanges": ["F~C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "X세대 (50대+)", "genZ": "Gen Z (20~30대)", "sexy": [{"ico": "🧤", "short": "안전 금고"}, {"ico": "🛡️", "short": "코어 기둥"}, {"ico": "⚽", "short": "배당"}, {"ico": "🚀", "short": "성장"}], "fun": {"x": "현금·배당은 든든하게, PX 배당 미드필더가 주력! 기둥 P3가 뒤를 받쳐요.", "genz": "성장 공격수 PY가 앞장서고, P3 기둥이 중심을 잡아요!"}, "momUp": "▲ +5 상승", "momDown": "▼ −4 하락", "momFilter": "±5점 필터", "dcaLabel": "1차 · 2차 · 3차 분할", "tiers": [{"name": "Free", "desc": "가입 1회 + 매월 1회"}, {"name": "Beta", "desc": "매주 1회"}, {"name": "Pro", "desc": "매일 1회"}], "csvFlow": ["파일 선택", "미리보기", "자동 반영"], "secPc": "PC", "secPhone": "폰", "secTag": "AES-256", "secAria": "PC → AES-256 암호화 → 폰", "secNote": "🔒 AES-256-GCM 암호화 · 암호는 서버로 전송되지 않아요.", "s3Title": "한눈에 보기 — 보안·동기화 & CSV 3단계", "s3Csv": "CSV 업로드 3단계", "prev": "이전 슬라이드", "next": "다음 슬라이드", "slidesAria": "해바 도우미 한눈에 보기 슬라이드", "linkSexy": "azc.kr SEXY 프로파일 자세히 보기", "s1Note": "점수가 높을수록 매수 매력이 커요. 90점대 A+, 70~80점대 B+·B, 60점 이하면 C~F예요."},
         aboutTitle: "해바가 알려주는 AZC X",
         aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
-        aboutMotto: "단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 증류 정제된 알짜 종목만 엄선해요. “쓰레기 정보 3만 개보다 정제된 정보 3백 개가 낫다.”",
+        aboutMotto: "단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 증류 정제된 알짜 종목만 엄선해요. “정보 3만 개보다 알짜 3백 개가 낫다.”",
         aboutLeagueTitle: "⚽ AZC X 3단 리그 자동 업데이트",
         aboutLeague: ["🇰🇷 국대 (80점+) · 매주 월·목 06:15 자동 업데이트", "🏆 1부 리그 (70~79점) · 매주 화 06:15 자동 업데이트 (보유·요청·관심)", "🥈 2부 리그 (60~69점) · 매월 15일 06:30 재채점 (70점+ 1부 · 80점+ 국대 자동 승격)"],
         aboutCards: [
@@ -6202,7 +6203,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         viz: {"scoreRanges": ["F–C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "Gen X (50s+)", "genZ": "Gen Z (20–30s)", "sexy": [{"ico": "🧤", "short": "Safe"}, {"ico": "🛡️", "short": "Core"}, {"ico": "⚽", "short": "Dividend"}, {"ico": "🚀", "short": "Growth"}], "fun": {"x": "Cash and dividends steady — PX the dividend midfielder leads, with P3 behind.", "genz": "Growth striker PY leads the line while P3 anchors the middle!"}, "momUp": "▲ +5 Up", "momDown": "▼ −4 Down", "momFilter": "±5pt filter", "dcaLabel": "3 split buys", "tiers": [{"name": "Free", "desc": "Sign-up + monthly"}, {"name": "Beta", "desc": "Weekly"}, {"name": "Pro", "desc": "Daily"}], "csvFlow": ["Pick file", "Preview", "Auto-apply"], "secPc": "PC", "secPhone": "Phone", "secTag": "AES-256", "secAria": "PC → AES-256 encrypted → phone", "secNote": "🔒 AES-256-GCM encrypted · the passphrase never leaves your device.", "s3Title": "At a glance — security & 3-step CSV", "s3Csv": "CSV upload in 3 steps", "prev": "Previous slide", "next": "Next slide", "slidesAria": "Haeba helper quick tour slides", "linkSexy": "See AZC X SEXY profiles", "s1Note": "Higher score means stronger buying appeal. 90s A+, 70–80s B+·B, 60 or below C–F."},
         aboutTitle: "Haeba explains AZC X",
         aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
-        aboutMotto: "Not a dump of thousands of tickers — we filter out low-quality and F-grade names and keep only the distilled, prime picks. “Better 300 refined facts than 30,000 pieces of junk.”",
+        aboutMotto: "Not a dump of thousands of tickers — we filter out low-quality and F-grade names and keep only the distilled, prime picks. “300 gems beat 30,000 pieces of information.”",
         aboutLeagueTitle: "⚽ AZC X 3-tier league auto-updates",
         aboutLeague: ["🇰🇷 National Team (80+) · auto-updated every Mon·Thu 06:15", "🏆 League 1 (70–79) · auto-updated every Tue 06:15 (holdings · requests · watchlist)", "🥈 League 2 (60–69) · re-scored on the 15th monthly 06:30 (70+ → League 1 · 80+ → National Team)"],
         aboutCards: [
@@ -6274,7 +6275,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         viz: {"scoreRanges": ["F~C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "X世代（50代+）", "genZ": "Gen Z（20〜30代）", "sexy": [{"ico": "🧤", "short": "安全金庫"}, {"ico": "🛡️", "short": "コア"}, {"ico": "⚽", "short": "配当"}, {"ico": "🚀", "short": "成長"}], "fun": {"x": "現金・配当はしっかり、PX 配当MFが主役！P3の柱が支えます。", "genz": "成長FWのPYが先頭に立ち、P3の柱が中心を守ります！"}, "momUp": "▲ +5 上昇", "momDown": "▼ −4 下落", "momFilter": "±5pt フィルター", "dcaLabel": "3回に分けて購入", "tiers": [{"name": "Free", "desc": "登録1回+毎月1回"}, {"name": "Beta", "desc": "毎週1回"}, {"name": "Pro", "desc": "毎日1回"}], "csvFlow": ["ファイル選択", "プレビュー", "自動反映"], "secPc": "PC", "secPhone": "スマホ", "secTag": "AES-256", "secAria": "PC → AES-256 暗号化 → スマホ", "secNote": "🔒 AES-256-GCM 暗号化 · パスワードはサーバーへ送信されません。", "s3Title": "ひと目でわかる — セキュリティ & CSV 3ステップ", "s3Csv": "CSV アップロード 3ステップ", "prev": "前のスライド", "next": "次のスライド", "slidesAria": "ヘバアシスタント ひと目でわかるスライド", "linkSexy": "azc.kr SEXY プロファイルを詳しく見る", "s1Note": "スコアが高いほど買いの魅力が大きいです。90点台 A+、70〜80点台 B+・B、60点以下は C〜F。"},
         aboutTitle: "ヘバが教える AZC X",
         aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
-        aboutMotto: "何千もの銘柄を並べるのではなく、低品質・F評価はできるだけふるい落とし、蒸留精製した厳選銘柄だけを管理しています。“ゴミ情報3万件より、精製された情報300件のほうがましだ。”",
+        aboutMotto: "何千もの銘柄を並べるのではなく、低品質・F評価はできるだけふるい落とし、蒸留精製した厳選銘柄だけを管理しています。“3万個の情報より、厳選された300個が勝る。”",
         aboutLeagueTitle: "⚽ AZC X 3部リーグ自動更新",
         aboutLeague: ["🇰🇷 国代（80点+）· 毎週 月・木 06:15 自動更新", "🏆 1部リーグ（70~79点）· 毎週 火 06:15 自動更新（保有・リクエスト・関心）", "🥈 2部リーグ（60~69点）· 毎月15日 06:30 再採点（70点+ 1部・80点+ 国代へ自動昇格）"],
         aboutCards: [
@@ -6418,7 +6419,7 @@ function pkBindSlides() {
       pkSetDots(dots);
     }
 
-    // v3.2.1: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    // v3.2.2: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
     const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
     let pkSexyHlTimer = 0;
     function pkRevealSexyProfile() {
@@ -6615,7 +6616,7 @@ function pkBindSlides() {
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
       });
-      // v3.2.1: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      // v3.2.2: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
         if (el("syncBackdrop")) return;
         const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
@@ -7100,7 +7101,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.2.1`,
+        `App: AZC X PRO v3.2.2`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -7267,7 +7268,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.1), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.2), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -9160,7 +9161,553 @@ function pkBindSlides() {
       return changed;
     }
 
-    function computeDividendSummary(data) {
+// ===== v3.2.2: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
+let anPlanInclude = true; // 예정 거래(오늘 이후 날짜) 포함 토글 (예정 거래가 없으면 UI 숨김)
+let anPlanFormOpen = false;
+let anPlanEditId = "";
+let anPlanEditTk = "";
+function anKstToday() {
+const kst = new Date(Date.now() + 9 * 3600 * 1000);
+const p2 = n => (n < 10 ? "0" + n : String(n));
+return kst.getUTCFullYear() + "-" + p2(kst.getUTCMonth() + 1) + "-" + p2(kst.getUTCDate());
+}
+function anDefaultPlanDate() {
+const kst = new Date(Date.now() + 9 * 3600 * 1000);
+let y = kst.getUTCFullYear(), m = kst.getUTCMonth() + 2;
+if (m > 12) { m -= 12; y += 1; }
+return y + "-" + (m < 10 ? "0" + m : String(m)) + "-15";
+}
+function anMonthLastDay(year, month) {
+const d = new Date(Date.UTC(Number(year), Number(month), 0));
+const p2 = n => (n < 10 ? "0" + n : String(n));
+return Number(year) + "-" + p2(Number(month)) + "-" + p2(d.getUTCDate());
+}
+function anResolveHolding(ticker) {
+const tk = String(ticker || "").trim();
+const tku = tk.toUpperCase();
+let key = "", holding = null;
+try { const raw = localStorage.getItem("dash_holding_" + tk); if (raw) { key = tk; holding = JSON.parse(raw); } } catch (_) {}
+if (!holding) {
+try {
+for (let i = 0; i < localStorage.length; i++) {
+const k = localStorage.key(i);
+if (!k || k.indexOf("dash_holding_") !== 0) continue;
+const h = JSON.parse(localStorage.getItem(k) || "null");
+if (!h) continue;
+const hk = k.slice("dash_holding_".length);
+const htk = String(h.ticker || hk || "").trim().toUpperCase();
+if (hk.toUpperCase() === tku || htk === tku) { key = hk; holding = h; break; }
+}
+} catch (_) {}
+}
+let stock = null;
+const sks = ["dash_stock_" + tk, "dash_stock_" + tku, key ? "dash_stock_" + key : ""];
+for (let i = 0; i < sks.length && !stock; i++) {
+if (!sks[i]) continue;
+try { const raw = localStorage.getItem(sks[i]); if (raw) stock = JSON.parse(raw); } catch (_) {}
+}
+if (!stock && typeof findCatalogStock === "function") { try { stock = findCatalogStock(tk, holding && holding.name); } catch (_) {} }
+const h = holding || {};
+const qty = Number(h.qty) || 0;
+const value = Number(h.value) > 0 ? Number(h.value) : (Number(h.valKrw) || 0);
+const cost = Number(h.cost) > 0 ? Number(h.cost) : (Number(h.costKrw) || 0);
+let price = Number(h.currentPriceKrw) || 0;
+if (!(price > 0) && h.currentPrice != null) price = Number(h.currentPrice) || 0;
+if (!(price > 0) && qty > 0 && value > 0) price = value / qty;
+if (!(price > 0) && stock && typeof parseNumPrice === "function") price = parseNumPrice(stock.price) || 0;
+let yieldNum = stock ? Number(stock.yieldNum) : 0;
+if (!(yieldNum > 0)) {
+const ys = String((stock && stock.yieldStr) || "").replace(/[^0-9.]/g, "");
+yieldNum = ys ? parseFloat(ys) : 0;
+if (!isFinite(yieldNum)) yieldNum = 0;
+}
+return {
+key: key || tk, canon: key || tk, ticker: String((holding && holding.ticker) || tk),
+name: String(h.name || (stock && stock.name) || tk),
+holding: holding, stock: stock, qty: qty, value: value, cost: cost, price: price, yieldNum: yieldNum
+};
+}
+function anTxSignedQty(tx) {
+const q = Number(tx && tx.qty) || 0;
+return tx && tx.type === "SELL" ? -q : q;
+}
+function anTxUnitPrice(tx, info) {
+const p = Number(tx && tx.price);
+if (p > 0) return p;
+return Number(info && info.price) || 0;
+}
+function anTxSignedValue(tx, info) {
+return Math.round(anTxSignedQty(tx) * anTxUnitPrice(tx, info));
+}
+function anAllTxs() {
+const out = [];
+const seenK = {};
+try {
+for (let i = 0; i < localStorage.length; i++) {
+const k = localStorage.key(i);
+if (!k || k.indexOf("dash_tx_") !== 0 || seenK[k]) continue;
+seenK[k] = 1;
+const tk = k.slice("dash_tx_".length);
+let arr = [];
+try { arr = JSON.parse(localStorage.getItem(k) || "[]"); } catch (_) { arr = []; }
+if (!Array.isArray(arr) || !arr.length) continue;
+const info = anResolveHolding(tk);
+arr.forEach(t => {
+if (!t || typeof t !== "object") return;
+const date = String(t.date || "").slice(0, 10);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+if (!(Number(t.qty) > 0)) return;
+out.push({ tk: tk, canon: info.canon, ticker: info.ticker, date: date, tx: t, info: info, deltaQty: anTxSignedQty(t), deltaValue: anTxSignedValue(t, info) });
+});
+}
+} catch (_) {}
+out.sort((a, b) => a.date.localeCompare(b.date));
+return out;
+}
+function anPlannedTxs() {
+const today = anKstToday();
+return anAllTxs().filter(x => x.date > today);
+}
+function anPlanGroupsByDate(planned) {
+const map = {};
+planned.forEach(x => {
+const d = x.date;
+if (!map[d]) map[d] = { date: d, label: d.slice(2).replace(/-/g, "."), deltaValue: 0, deltaQty: 0, items: [] };
+map[d].deltaValue += x.deltaValue;
+map[d].deltaQty += x.deltaQty;
+map[d].items.push(x);
+});
+return Object.keys(map).sort().map(k => map[k]);
+}
+function anFmtSignedKrw(n) {
+const v = Math.round(Number(n) || 0);
+return (v > 0 ? "+" : (v < 0 ? "-" : "")) + Math.abs(v).toLocaleString("ko-KR") + "원";
+}
+function anFmtSignedQty(n) {
+const v = Number(n) || 0;
+const s = v % 1 === 0 ? Math.abs(v).toLocaleString("ko-KR") : Math.abs(v).toLocaleString("ko-KR", { maximumFractionDigits: 2 });
+return (v > 0 ? "+" : (v < 0 ? "-" : "")) + s + "주";
+}
+function anPlanBadgeText(planned) {
+if (!planned || !planned.length) return "";
+const qty = planned.reduce((s, x) => s + x.deltaQty, 0);
+const val = planned.reduce((s, x) => s + x.deltaValue, 0);
+const dates = planned.map(x => x.date).sort();
+const mode = planned.length === 1 ? (planned[0].tx.type === "SELL" ? "매도" : "매수") : "";
+return "예정 " + mode + " " + anFmtSignedQty(qty) + " · " + anFmtSignedKrw(val) + (dates.length ? " (" + dates[0] + (dates[dates.length - 1] !== dates[0] ? "~" + dates[dates.length - 1] : "") + ")" : "");
+}
+function anPlanToggleHtml() {
+return `<span style="display:inline-flex;align-items:center;gap:3px;padding:2px;border-radius:999px;background:#1A1E26;border:1px solid #262C38;vertical-align:middle;flex-shrink:0;">
+<button type="button" class="an-plan-tg" data-plan="off" style="border:0;border-radius:999px;padding:3px 9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;background:${anPlanInclude ? "transparent" : "#3B82F6"};color:${anPlanInclude ? "#9CA3AF" : "#FFFFFF"};">현재</button>
+<button type="button" class="an-plan-tg" data-plan="on" style="border:0;border-radius:999px;padding:3px 9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;background:${anPlanInclude ? "#3B82F6" : "transparent"};color:${anPlanInclude ? "#FFFFFF" : "#9CA3AF"};">예정 포함</button>
+</span>`;
+}
+function anBindPlanToggle(wrap, rerender) {
+if (!wrap || !wrap.querySelectorAll) return;
+wrap.querySelectorAll(".an-plan-tg").forEach(btn => {
+btn.addEventListener("click", () => {
+const next = btn.dataset.plan === "on";
+if (next === anPlanInclude) return;
+anPlanInclude = next;
+rerender();
+});
+});
+}
+function anRefreshAnalyticsPanels() {
+try { renderAssetsPanel(); } catch (e) {}
+try { renderDividendPanel(); } catch (e) {}
+try { renderTrendPanel(); } catch (e) {}
+try { renderWeightPanel(); } catch (e) {}
+try { refreshHoldingViews(); } catch (e) {}
+}
+function anGoPlanForm() {
+const tb = document.querySelector('.tab-btn[data-tab="dividend"]');
+if (tb && typeof tb.click === "function") tb.click();
+anPlanFormOpen = true; anPlanEditId = ""; anPlanEditTk = "";
+renderDividendPanel();
+}
+function anSavePlannedTx(payload) {
+const tk = String(payload && payload.tk || "").trim();
+if (!tk) return false;
+if (payload.id && payload.oldTk && payload.oldTk !== tk) {
+const rest = getTxList(payload.oldTk).filter(x => x && x.id !== payload.id);
+if (rest.length) saveTxList(payload.oldTk, rest);
+else { try { localStorage.removeItem("dash_tx_" + payload.oldTk); } catch (_) {} }
+}
+const arr = getTxList(tk).slice();
+const rec = { id: payload.id || ("tx-" + Date.now()), type: payload.type === "SELL" ? "SELL" : "BUY", date: String(payload.date || "").slice(0, 10), qty: Number(payload.qty), price: Number(payload.price) || 0 };
+if (payload.id) {
+let found = false;
+for (let i = 0; i < arr.length; i++) { if (arr[i] && arr[i].id === payload.id) { arr[i] = rec; found = true; break; } }
+if (!found) arr.push(rec);
+} else arr.push(rec);
+saveTxList(tk, arr);
+return true;
+}
+function anDeleteTx(tk, id) {
+if (!tk || !id) return;
+const next = getTxList(tk).filter(x => x && x.id !== id);
+if (next.length) saveTxList(tk, next);
+else { try { localStorage.removeItem("dash_tx_" + tk); } catch (_) {} }
+}
+function anEffectiveComposition(as, planned) {
+const comp = ((as && as.composition) || []).map(c => Object.assign({}, c));
+const idx = {};
+comp.forEach((c, i) => { const tk = String(c.ticker || "").trim().toUpperCase(); if (tk) idx[tk] = i; });
+(planned || []).forEach(x => {
+const tk = String(x.ticker || x.canon || "").trim().toUpperCase();
+let i = idx[tk];
+if (i === undefined) {
+comp.push({ name: x.info && x.info.name || x.ticker, ticker: x.ticker || x.canon, value: 0, pct: 0 });
+i = comp.length - 1;
+idx[tk] = i;
+}
+comp[i].value = Number(comp[i].value || 0) + x.deltaValue;
+});
+const total = comp.reduce((s, c) => s + Math.max(0, Number(c.value) || 0), 0) || 1;
+comp.forEach(c => { c.pct = Number(((Math.max(0, Number(c.value) || 0) / total) * 100).toFixed(2)); });
+comp.sort((a, b) => Number(b.value || 0) - Number(a.value || 0));
+return comp;
+}
+function anSectorOf(ticker, name) {
+const info = anResolveHolding(ticker);
+const nmRaw = String(name || info.name || "");
+const nm = nmRaw.toUpperCase();
+const k = (nmRaw + " " + String((info.stock && info.stock.sector) || "") + " " + String(ticker || info.ticker || "")).toUpperCase();
+const isEtfName = /KODEX|TIGER|SOL |TIME |KOACT|ACE |PLUS |RISE|ARIRANG|HANARO|KBSTAR|TREX|히어로즈|에셋플러스|TRUSTON|BNK|마이티/.test(nm);
+if (/커버드콜/.test(k)) return "커버드콜 ETF";
+if (/BDC/.test(k)) return "금융/BDC";
+if (!isEtfName && /금융지주|증권|보험|은행/.test(k)) return "금융/보험";
+if (isEtfName) {
+if (/채권혼합/.test(k)) return "채권혼합/기타";
+if (/금현물|리츠/.test(k)) return "금/리츠/기타";
+if (/AI|반도체|로봇/.test(k)) return "AI/반도체 ETF";
+if (/배당|다우존스|배당귀족/.test(k)) return "배당/금융 ETF";
+if (/S&P500|나스닥|미국/.test(k)) return "해외주식형 ETF";
+}
+if (/배당/.test(k)) return "배당/금융 ETF";
+if (/리츠|금현물/.test(k)) return "금/리츠/기타";
+return "반도체/IT";
+}
+function anTypeBucketOf(ticker, name) {
+const tk = String(ticker || "").toUpperCase().trim();
+const nm = String(name || "").toUpperCase();
+const etfBrand = /KODEX|TIGER|SOL |TIME |KOACT|ACE |PLUS |RISE|ARIRANG|HANARO|KBSTAR|TREX|히어로즈|에셋플러스|TRUSTON|BNK|마이티/.test(nm);
+if (/^\d{4}[0-9A-Z]\d$/.test(tk) || /^\d{6}$/.test(tk)) return (etfBrand || /ETF|ETN/.test(nm)) ? "ETF" : "국내주식";
+if (/^[A-Z][A-Z0-9.\-]*$/.test(tk)) return (nm.indexOf("ETF") >= 0 || etfBrand) ? "ETF" : "해외주식";
+return "ETF";
+}
+function anEffectiveAssetsView(as, planned) {
+if (!as) return as;
+const delta = (planned || []).reduce((s, x) => s + x.deltaValue, 0);
+const comp = anEffectiveComposition(as, planned);
+const totalAsset = Number(as.totalAsset || 0) + delta;
+const totalCost = Number(as.totalCost || 0) + delta;
+const totalGain = totalAsset - totalCost;
+const totalGainPct = totalCost > 0 ? Number(((totalGain / totalCost) * 100).toFixed(2)) : 0;
+let sectors = as.sectors || [];
+if (sectors.length) {
+const colorByName = {};
+sectors.forEach(s => { colorByName[s.name] = s.color || "#3B82F6"; });
+const buckets = {};
+sectors.forEach(s => { buckets[s.name] = 0; });
+((as.composition) || []).forEach(c => {
+const b = anSectorOf(c.ticker, c.name);
+if (buckets[b] === undefined) buckets[b] = 0;
+buckets[b] += Number(c.value || 0);
+});
+(planned || []).forEach(x => {
+const b = anSectorOf(x.ticker, x.info && x.info.name);
+if (buckets[b] === undefined) buckets[b] = 0;
+buckets[b] += x.deltaValue;
+});
+sectors = Object.keys(buckets).filter(k => buckets[k] > 0)
+.map(k => ({ name: k, pct: Number(((buckets[k] / totalAsset) * 100).toFixed(2)), color: colorByName[k] || "#3B82F6" }))
+.sort((a, b) => b.pct - a.pct);
+}
+return Object.assign({}, as, {
+totalAsset: totalAsset, totalCost: totalCost, totalGain: totalGain, totalGainPct: totalGainPct,
+composition: comp, sectors: sectors
+});
+}
+function anDivCalendarFor(info) {
+const cal = findDividendPayoutCalendar(info.key, info.holding, info.stock);
+if (cal) {
+const months = Object.keys(cal.months).map(Number).filter(n => n >= 1 && n <= 12).sort((a, b) => a - b);
+if (months.length) return { cal: cal, months: months, tag: cal.tag };
+}
+return { cal: null, months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], tag: "예상" };
+}
+// 해당 연·월 말일(배당 기준일) 기준: 오늘 이후 ~ 그 달 말일까지의 예정 거래로 생기는 배당 증분
+function anDivMonthIncrements(year, month) {
+const today = anKstToday();
+const asOf = anMonthLastDay(year, month);
+const planned = anAllTxs().filter(x => x.date > today && x.date <= asOf);
+if (!planned.length) return [];
+const groups = {};
+planned.forEach(x => { if (!groups[x.canon]) groups[x.canon] = []; groups[x.canon].push(x); });
+const out = [];
+Object.keys(groups).forEach(canon => {
+const list = groups[canon];
+const info = list[list.length - 1].info;
+const yieldNum = Number(info.yieldNum) || 0;
+if (!(yieldNum > 0)) return;
+const deltaValue = list.reduce((s, x) => s + x.deltaValue, 0);
+const deltaQty = list.reduce((s, x) => s + x.deltaQty, 0);
+if (!deltaValue || !deltaQty) return;
+const calInfo = anDivCalendarFor(info);
+const months = calInfo.months;
+const idx = months.indexOf(Number(month));
+if (idx < 0) return;
+const n = months.length;
+const annual = Math.round(deltaValue * (yieldNum / 100));
+if (!annual) return;
+const per = Math.floor(annual / n);
+const amt = idx === n - 1 ? annual - per * (n - 1) : per;
+if (!amt) return;
+const meta = (calInfo.cal && calInfo.cal.months && calInfo.cal.months[String(month)]) || ["-", "추정"];
+out.push({
+canon: canon, ticker: info.ticker, name: (calInfo.cal && calInfo.cal.name) || info.name,
+qty: deltaQty, amount: amt, yieldNum: yieldNum,
+tag: (calInfo.cal && calInfo.cal.tag) || "예상",
+payDate: meta[0], dateSrc: meta[1]
+});
+});
+return out;
+}
+function anMergeDividendItems(baseItems, incs) {
+const out = (baseItems || []).map(it => Object.assign({}, it));
+if (!incs || !incs.length) return out;
+const byName = {};
+out.forEach((it, i) => { byName[String(it.name || "").trim()] = i; });
+incs.forEach(inc => {
+const nm = String(inc.name || "").trim();
+let i = byName[nm];
+if (i === undefined) {
+out.push({
+day: "예정", name: nm, detail: inc.yieldNum ? ("연 " + (Math.round(inc.yieldNum * 100) / 100) + "% (" + inc.tag + ")") : "예정 거래 반영",
+tag: inc.tag, amount: inc.amount, payDate: inc.payDate, dateSrc: inc.dateSrc,
+inc: inc.amount, incQty: inc.qty
+});
+byName[nm] = out.length - 1;
+return;
+}
+const it = out[i];
+const qm = /^([\d,.]+)주/.exec(String(it.detail || ""));
+let newQtyTxt = "";
+if (qm) {
+const bq = parseFloat(qm[1].replace(/,/g, ""));
+if (isFinite(bq)) newQtyTxt = (bq + Number(inc.qty || 0)).toLocaleString("ko-KR");
+}
+it.amount = Number(it.amount || 0) + Number(inc.amount || 0);
+it.inc = Number(it.inc || 0) + Number(inc.amount || 0);
+it.incQty = (Number(it.incQty) || 0) + Number(inc.qty || 0);
+if (newQtyTxt !== "") it.detail = String(it.detail).replace(/^[\d,.]+주/, newQtyTxt + "주");
+});
+out.sort((a, b) => Number(b.amount || 0) - Number(a.amount || 0));
+return out;
+}
+function anEffectiveDividendSummary(data, effAs) {
+const dv = (data && data.dividend) || {};
+const nameAmt = {};
+let totalYear = 0;
+for (let m = 1; m <= 12; m++) {
+const incs = anDivMonthIncrements(2027, m);
+const items = anMergeDividendItems((dv.itemsByMonth && dv.itemsByMonth[String(m)]) || [], incs);
+items.forEach(it => {
+const nm = String(it.name || "").trim();
+const amt = Number(it.amount || 0);
+if (!nm || !(amt > 0)) return;
+if (!nameAmt[nm]) nameAmt[nm] = { name: nm, amount: 0 };
+nameAmt[nm].amount += amt;
+totalYear += amt;
+});
+}
+const items = Object.keys(nameAmt).map(k => nameAmt[k]).filter(it => it.amount > 0)
+.sort((a, b) => b.amount - a.amount)
+.map(it => ({ name: it.name, amount: it.amount, pct: totalYear > 0 ? Number(((it.amount / totalYear) * 100).toFixed(2)) : 0 }));
+const totalAsset = Number((effAs && effAs.totalAsset) || 0);
+const totalCost = Number((effAs && effAs.totalCost) || 0);
+return {
+totalYear: totalYear,
+cost: totalCost,
+marketValue: totalAsset,
+yieldOnCost: totalCost > 0 && totalYear > 0 ? (totalYear / totalCost) * 100 : 0,
+marketYield: totalAsset > 0 && totalYear > 0 ? (totalYear / totalAsset) * 100 : 0,
+items: items
+};
+}
+function anPlanChipsHtml(planned) {
+if (!planned || !planned.length) return "";
+return `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+${planned.map(x => {
+const nm = x.info && x.info.name || x.ticker;
+const signTxt = x.tx.type === "SELL" ? "매도" : "매수";
+const dtxt = String(x.date || "").replace(/-/g, ".").slice(2);
+return `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 9px;border-radius:999px;background:#1E1635;border:1px solid #5B21B6;color:#E9D5FF;font-size:11.5px;font-weight:700;white-space:nowrap;">
+<button type="button" class="an-plan-edit" data-tk="${escapeHtml(x.tk)}" data-id="${escapeHtml(x.tx.id || "")}" style="border:0;background:transparent;color:inherit;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;padding:0;white-space:nowrap;">${escapeHtml(nm)} ${signTxt} ${anFmtSignedQty(x.deltaQty)} · ${dtxt} · ${anFmtSignedKrw(x.deltaValue)}</button>
+<button type="button" class="an-plan-del" data-tk="${escapeHtml(x.tk)}" data-id="${escapeHtml(x.tx.id || "")}" aria-label="예정 거래 삭제" style="border:0;border-radius:999px;background:#4C1D95;color:#F5F3FF;width:20px;height:20px;font-size:12px;font-weight:800;cursor:pointer;line-height:1;padding:0;">×</button>
+</span>`;
+}).join("")}
+</div>`;
+}
+function anPlanFormHtml(planned) {
+if (!anPlanFormOpen) return "";
+const stocks = (typeof loadActiveStocks === "function" ? loadActiveStocks() : []).slice();
+const edit = anPlanEditId ? (planned || []).filter(x => x.tx.id === anPlanEditId && x.tk === anPlanEditTk)[0] : null;
+const selTk = edit ? edit.tk : (anPlanEditTk || "");
+if (selTk && !stocks.some(s => String(s.ticker) === String(selTk))) {
+const inf = anResolveHolding(selTk);
+stocks.unshift({ ticker: selTk, name: inf.name });
+}
+const selDate = edit ? edit.date : anDefaultPlanDate();
+const selType = edit ? edit.tx.type : "BUY";
+const selQty = edit ? edit.tx.qty : "";
+const selPrice = edit && Number(edit.tx.price) > 0 ? edit.tx.price : "";
+const curInfo = selTk ? anResolveHolding(selTk) : (stocks[0] ? anResolveHolding(stocks[0].ticker) : null);
+const curPriceTxt = curInfo && Number(curInfo.price) > 0 ? Math.round(Number(curInfo.price)).toLocaleString("ko-KR") + "원" : "-";
+const opts = stocks.map(s => `<option value="${escapeHtml(s.ticker)}"${String(s.ticker) === String(selTk) ? " selected" : ""}>${escapeHtml(s.name)} (${escapeHtml(s.ticker)})</option>`).join("");
+const inp = "width:100%;box-sizing:border-box;min-height:36px;padding:7px 9px;border-radius:9px;border:1px solid #2D3545;background:#10141C;color:#F3F4F6;font-family:inherit;font-size:12.5px;outline:none;";
+return `<div id="anPlanFormBox" style="margin-top:10px;padding:12px;border-radius:14px;background:#171B24;border:1px solid #2B3242;display:flex;flex-direction:column;gap:8px;">
+<div style="font-size:12px;font-weight:800;color:#E9D5FF;">${edit ? "예정 거래 수정" : "매수·매도 예정 입력"} <span style="font-weight:600;color:#9CA3AF;">· 거래일이 속한 달 말일(배당 기준일) 이하이면 그 달 배당부터 반영</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+<select id="divPlanStock" aria-label="종목" style="${inp}">${opts}</select>
+<input id="divPlanDate" type="date" aria-label="거래일" value="${escapeHtml(selDate)}" style="${inp}">
+</div>
+<div style="display:grid;grid-template-columns:0.8fr 0.9fr 1fr;gap:6px;">
+<select id="divPlanType" aria-label="구분" style="${inp}"><option value="BUY"${selType === "BUY" ? " selected" : ""}>매수</option><option value="SELL"${selType === "SELL" ? " selected" : ""}>매도</option></select>
+<input id="divPlanQty" type="number" step="any" min="0" inputmode="decimal" placeholder="수량(주)" value="${escapeHtml(selQty)}" style="${inp}">
+<input id="divPlanPrice" type="number" step="any" min="0" inputmode="decimal" placeholder="단가(선택)" value="${escapeHtml(selPrice)}" style="${inp}">
+</div>
+<div id="divPlanHint" style="font-size:11px;color:#9CA3AF;">현재가 ${curPriceTxt} 기준 · 단가 미입력 시 현재가로 평가액·배당을 계산해요.</div>
+<div style="display:flex;gap:8px;justify-content:flex-end;">
+<button id="btnDivPlanCancel" type="button" style="min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #374151;background:#111827;color:#D1D5DB;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;">취소</button>
+<button id="btnDivPlanSave" type="button" style="min-height:36px;padding:0 16px;border-radius:999px;border:0;background:#7C3AED;color:#FFFFFF;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;">저장</button>
+</div>
+</div>`;
+}
+function anBindDivPlanEvents(wrap, planned) {
+if (!wrap) return;
+const addBtn = wrap.querySelector("#btnDivPlanAdd");
+if (addBtn) addBtn.addEventListener("click", () => {
+anPlanFormOpen = !anPlanFormOpen;
+anPlanEditId = ""; anPlanEditTk = "";
+renderDividendPanel();
+});
+wrap.querySelectorAll(".an-plan-del").forEach(btn => {
+btn.addEventListener("click", () => {
+anDeleteTx(btn.dataset.tk, btn.dataset.id);
+anRefreshAnalyticsPanels();
+if (typeof showToast === "function") showToast("예정 거래를 삭제했어요");
+});
+});
+wrap.querySelectorAll(".an-plan-edit").forEach(btn => {
+btn.addEventListener("click", () => {
+anPlanEditId = btn.dataset.id; anPlanEditTk = btn.dataset.tk; anPlanFormOpen = true;
+renderDividendPanel();
+const box = document.getElementById("anPlanFormBox");
+if (box && box.scrollIntoView) { try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} }
+});
+});
+const stockSel = wrap.querySelector("#divPlanStock");
+if (stockSel) stockSel.addEventListener("change", () => {
+const hint = wrap.querySelector("#divPlanHint");
+if (hint) {
+const info = anResolveHolding(stockSel.value);
+hint.textContent = "현재가 " + (Number(info.price) > 0 ? Math.round(Number(info.price)).toLocaleString("ko-KR") + "원" : "-") + " 기준 · 단가 미입력 시 현재가로 평가액·배당을 계산해요.";
+}
+});
+const cancelBtn = wrap.querySelector("#btnDivPlanCancel");
+if (cancelBtn) cancelBtn.addEventListener("click", () => { anPlanFormOpen = false; anPlanEditId = ""; anPlanEditTk = ""; renderDividendPanel(); });
+const saveBtn = wrap.querySelector("#btnDivPlanSave");
+if (saveBtn) saveBtn.addEventListener("click", () => {
+const tk = wrap.querySelector("#divPlanStock") ? wrap.querySelector("#divPlanStock").value : "";
+const type = wrap.querySelector("#divPlanType") ? wrap.querySelector("#divPlanType").value : "BUY";
+const date = wrap.querySelector("#divPlanDate") ? wrap.querySelector("#divPlanDate").value : "";
+const qty = parseFloat(wrap.querySelector("#divPlanQty") ? wrap.querySelector("#divPlanQty").value : "");
+const priceRaw = wrap.querySelector("#divPlanPrice") ? wrap.querySelector("#divPlanPrice").value : "";
+const price = priceRaw === "" ? 0 : parseFloat(priceRaw);
+if (!tk || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !(qty > 0) || !(price >= 0)) {
+if (typeof showToast === "function") showToast("종목·날짜·수량을 입력해 주세요");
+return;
+}
+anSavePlannedTx({ tk: tk, id: anPlanEditId || "", oldTk: anPlanEditTk || "", type: type, date: date, qty: qty, price: price });
+anPlanFormOpen = false; anPlanEditId = ""; anPlanEditTk = "";
+anRefreshAnalyticsPanels();
+if (typeof showToast === "function") showToast(date > anKstToday() ? "예정 거래를 저장했어요 · 배당·추이·비중·자산에 자동 반영" : "거래 내역을 저장했어요");
+});
+}
+function anPlanBarHtml(planned) {
+return `<div style="margin:0 0 10px;">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<button id="btnDivPlanAdd" type="button" style="display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid #7C3AED;background:#2E1065;color:#E9D5FF;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">${anPlanFormOpen ? "× 예정 입력 닫기" : "＋ 매수 예정"}</button>
+<span style="font-size:11px;color:#9CA3AF;font-weight:600;">거래일 이후 배당·추이·비중·자산에 자동 반영</span>
+</div>
+${anPlanChipsHtml(planned)}
+${anPlanFormHtml(planned)}
+</div>`;
+}
+function anFmtAxisKrw(v) {
+const n = Math.round(Number(v) || 0);
+const ab = Math.abs(n);
+if (ab >= 100000000) {
+const eok = Math.floor(n / 100000000);
+const rest = Math.round((n - eok * 100000000) / 10000);
+if (rest === 0) return eok.toLocaleString("ko-KR") + "억";
+return eok.toLocaleString("ko-KR") + "억 " + rest.toLocaleString("ko-KR") + "만";
+}
+if (ab >= 10000) return Math.round(n / 10000).toLocaleString("ko-KR") + "만";
+return n.toLocaleString("ko-KR");
+}
+function anNiceTicks(minV, maxV) {
+let lo0 = Number(minV) || 0, hi0 = Number(maxV) || 1;
+if (!(hi0 > lo0)) { hi0 = lo0 + Math.max(1, Math.abs(lo0) * 0.02); lo0 = lo0 - Math.max(1, Math.abs(lo0) * 0.02); }
+const span = hi0 - lo0;
+const rough = span / 2;
+const mag = Math.pow(10, Math.floor(Math.log10(Math.max(1, rough))));
+const cands = [1, 2, 2.5, 5, 10];
+let step = mag * 10;
+for (let i = 0; i < cands.length; i++) {
+if (span / (cands[i] * mag) <= 2.5) { step = cands[i] * mag; break; }
+}
+const lo = Math.floor(lo0 / step) * step;
+const hi = Math.ceil(hi0 / step) * step;
+let ticks = [];
+for (let v = lo; v <= hi + step * 0.001; v += step) ticks.push(Math.round(v));
+if (ticks.length > 4) {
+const k = Math.round((ticks.length - 1) / 2);
+ticks = [ticks[0], ticks[k], ticks[ticks.length - 1]];
+}
+return { lo: ticks[0], hi: ticks[ticks.length - 1], ticks: ticks, step: step };
+}
+function anFmtWon(n) {
+return "₩" + Math.round(Number(n) || 0).toLocaleString("ko-KR");
+}
+function anTrendPointDateText(p) {
+const d = String((p && p.date) || "");
+if (/^\d{4}-\d{2}-\d{2}$/.test(d)) { const a = d.split("-"); return a[0] + "년 " + Number(a[1]) + "월 " + Number(a[2]) + "일"; }
+const lbl = String((p && p.label) || "");
+let m = /^(\d{2})\.(\d{2})\.?$/.exec(lbl);
+if (m) return anKstToday().slice(0, 4) + "년 " + Number(m[1]) + "월 " + Number(m[2]) + "일";
+m = /^(\d{2})\.(\d{2})$/.exec(lbl);
+if (m) return "20" + m[1] + "년 " + Number(m[2]) + "월";
+m = /^(\d{4})$/.exec(lbl);
+if (m) return m[1] + "년";
+return lbl || "-";
+}
+function anTrendTipHtml(p, idx, series) {
+const prev = idx > 0 ? series[idx - 1] : null;
+const asset = Number(p && p.asset || 0), cost = Number(p && p.cost || 0);
+let pct = "";
+if (prev && Number(prev.asset) > 0) {
+const ch = ((asset - Number(prev.asset)) / Number(prev.asset)) * 100;
+pct = ` (${ch >= 0 ? "+" : ""}${ch.toFixed(1)}%)`;
+}
+return `<div style="font-size:11px;color:#CBD5E1;font-weight:700;margin-bottom:5px;white-space:nowrap;">${escapeHtml(anTrendPointDateText(p))}${p && p.planned ? `<span style="margin-left:6px;padding:1px 6px;border-radius:999px;background:#4C1D95;color:#E9D5FF;font-size:9.5px;font-weight:800;">예정 포함</span>` : ""}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11.5px;font-weight:700;color:#F3F4F6;white-space:nowrap;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:2px;background:#60A5FA;display:inline-block;"></span>자산</span><span>${anFmtWon(asset)}<span style="color:#94A3B8;font-weight:600;font-size:10.5px;">${pct}</span></span></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11.5px;font-weight:700;color:#F3F4F6;margin-top:3px;white-space:nowrap;"><span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:2px;background:#9CA3AF;display:inline-block;"></span>원금</span><span>${anFmtWon(cost)}</span></div>`;
+}
+function computeDividendSummary(data) {
       const as = (data && data.assets) || {};
       const dv = (data && data.dividend) || {};
       const toNum = (v) => {
@@ -9279,9 +9826,13 @@ function pkBindSlides() {
         const m = String(as.note || "").match(/\d{4}-\d{2}-\d{2}/);
         if (m) as.asOf = m[0];
       }
-      const isDivMode = anAssetsMode === "dividend";
-      const divSum = computeDividendSummary(data);
-      const rawItems = isDivMode ? divSum.items : (as.composition || []);
+const plannedTxs = anPlannedTxs();
+const hasPlan = plannedTxs.length > 0;
+const showPlan = hasPlan && anPlanInclude;
+const effAs = showPlan ? anEffectiveAssetsView(as, plannedTxs) : as;
+const isDivMode = anAssetsMode === "dividend";
+const divSum = showPlan ? anEffectiveDividendSummary(data, effAs) : computeDividendSummary(data);
+const rawItems = isDivMode ? divSum.items : (effAs.composition || []);
       const sortedItems = [...rawItems].sort((a, b) => Number(b.pct || 0) - Number(a.pct || 0));
       let items = sortedItems;
       let otherItems = [];
@@ -9349,7 +9900,7 @@ function pkBindSlides() {
         }).join("")}</div>
       </div>` : "";
 
-      const sectors = as.sectors || [];
+const sectors = effAs.sectors || [];
       const sectorBarHtml = sectors.map(sec =>
         `<div style="width:${Number(sec.pct || 0)}%;background:${sec.color || "#3B82F6"};height:100%;" title="${escapeHtml(sec.name)} ${sec.pct}%"></div>`
       ).join("");
@@ -9360,21 +9911,22 @@ function pkBindSlides() {
         </span>`
       ).join("");
 
-      const gainColor = Number(as.totalGain || 0) >= 0 ? "#F87171" : "#60A5FA";
-      const gainSign = Number(as.totalGain || 0) >= 0 ? "+" : "";
+const gainColor = Number(effAs.totalGain || 0) >= 0 ? "#F87171" : "#60A5FA";
+const gainSign = Number(effAs.totalGain || 0) >= 0 ? "+" : "";
       const centerText = isDivMode
-        ? (divSum.totalYear > 0 ? `₩${Math.round(divSum.totalYear).toLocaleString("ko-KR")}` : "—")
-        : `₩${Math.round(Number(as.totalAsset || 0)).toLocaleString("ko-KR")}`;
+? (divSum.totalYear > 0 ? `₩${Math.round(divSum.totalYear).toLocaleString("ko-KR")}` : "—")
+: `₩${Math.round(Number(effAs.totalAsset || 0)).toLocaleString("ko-KR")}`;
 
       wrap.innerHTML = `
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
           <div style="min-width:0;">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><div class="an-hero-label" style="font-size:16px;font-weight:700;color:#F3F4F6;">총 자산</div><span id="assetsAsOfBadge" style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:rgba(148,163,184,.16);border:1px solid rgba(148,163,184,.32);color:#CBD5E1;font-size:11px;font-weight:600;letter-spacing:-.1px;">기준일: ${as.asOf || "미지정"}</span></div>
-            <div class="an-hero-val" style="font-size:26px;">₩${Math.round(Number(as.totalAsset || 0)).toLocaleString("ko-KR")}</div>
+<div class="an-hero-val" style="font-size:26px;">₩${Math.round(Number(effAs.totalAsset || 0)).toLocaleString("ko-KR")}</div>
+${hasPlan ? `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px;"><span style="font-size:11.5px;font-weight:700;color:${showPlan ? "#C4B5FD" : "#9CA3AF"};">${escapeHtml(anPlanBadgeText(plannedTxs))}</span>${anPlanToggleHtml()}</div>` : ""}
           </div>
           <button id="btnAssetsAddTx" type="button" style="flex-shrink:0;padding:8px 13px;border-radius:999px;border:1px solid #3B82F6;background:#1E3A8A;color:#FFFFFF;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">+ 매매 입력</button>
         </div>
-        <div style="font-size:14.5px;font-weight:700;color:${gainColor};margin-top:4px;">총 수익 ${gainSign}₩${Math.round(Number(as.totalGain || 0)).toLocaleString("ko-KR")}(${gainSign}${Number(as.totalGainPct || 0).toFixed(2)}%)</div>
+<div style="font-size:14.5px;font-weight:700;color:${gainColor};margin-top:4px;">총 수익 ${gainSign}₩${Math.round(Number(effAs.totalGain || 0)).toLocaleString("ko-KR")}(${gainSign}${Number(effAs.totalGainPct || 0).toFixed(2)}%)</div>
 
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;padding:12px 0;border-top:1px solid #1F242E;border-bottom:1px solid #1F242E;">
           <div>
@@ -9414,7 +9966,8 @@ function pkBindSlides() {
           ${isDivMode ? "" : `<div style="display:flex;height:8px;border-radius:4px;overflow:hidden;gap:1px;margin:14px 0 10px;">${sectorBarHtml}</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px 12px;">${sectorLegendHtml}</div>`}
         </div>
-        ${as.note ? `<div class="an-note">${escapeHtml(as.note)}</div>` : ""}
+${as.note ? `<div class="an-note">${escapeHtml(as.note)}</div>` : ""}
+${showPlan ? `<div class="an-note" style="color:#C4B5FD;">예정 거래 반영 기준 · 연간 배당은 2027년 기준 예상입니다.</div>` : ""}
       `;
 
       wrap.querySelector("#btnAssetsAddTx").addEventListener("click", () => {
@@ -9425,7 +9978,8 @@ function pkBindSlides() {
         document.getElementById("plusBackdrop").classList.add("open");
       });
       wrap.querySelector("#btnAsAsset").addEventListener("click", () => { anAssetsMode = "asset"; renderAssetsPanel(); });
-      wrap.querySelector("#btnAsDiv").addEventListener("click", () => { anAssetsMode = "dividend"; renderAssetsPanel(); });
+wrap.querySelector("#btnAsDiv").addEventListener("click", () => { anAssetsMode = "dividend"; renderAssetsPanel(); });
+anBindPlanToggle(wrap, renderAssetsPanel);
       const otherToggle = wrap.querySelector("#btnAnOtherToggle");
       if (otherToggle) otherToggle.addEventListener("click", () => {
         const k = anOtherKey;
@@ -9452,20 +10006,22 @@ function pkBindSlides() {
       const safeTax = Number.isFinite(rawTax) && rawTax >= 0 ? (rawTax > 1 ? rawTax / 100 : rawTax) : 0.154;
       const taxRate = anDivAfterTax ? safeTax : 0;
       const mult = Math.max(0, 1 - taxRate);
-      const baseMonthly = dv.monthly || [];
-      const curYear = anDivYear;
+const baseMonthly = dv.monthly || [];
+const curYear = anDivYear;
+const planIncsByMonth = Array.from({ length: 12 }, (_, i) => anDivMonthIncrements(curYear, i + 1));
+const effMonthly = baseMonthly.map((v, i) => v + planIncsByMonth[i].reduce((s, x) => s + Number(x.amount || 0), 0));
       const isActualMode = anDivStatus === "actual";
       const isEstMode = anDivStatus === "est";
       // 2027년은 전체가 예상; 2026년 실적은 현재(12월) 기준 1~11월, 예상은 12월 기준(샘플/추정 구분)
-      const monthly = baseMonthly.map((v, i) => {
-        if (curYear === "2027") {
-          return isActualMode ? 0 : v;
-        }
-        if (isActualMode) return (i + 1) <= 11 ? v : 0;
-        if (isEstMode) return (i + 1) === 12 ? v : 0;
-        return v;
-      });
-      const maxVal = Math.max(1, ...baseMonthly.map(m => m * mult));
+const monthly = effMonthly.map((v, i) => {
+if (curYear === "2027") {
+return isActualMode ? 0 : v;
+}
+if (isActualMode) return (i + 1) <= 11 ? v : 0;
+if (isEstMode) return (i + 1) === 12 ? v : 0;
+return v;
+});
+const maxVal = Math.max(1, ...effMonthly.map(m => m * mult));
       const total = monthly.reduce((a, b) => a + b, 0) * mult;
       const statusMeta = {
         est: { label: "예상", bg: "#1E3A8A", fg: "#93C5FD", border: "#2563EB" },
@@ -9474,22 +10030,28 @@ function pkBindSlides() {
       };
       const st = statusMeta[anDivStatus] || statusMeta.mixed;
       const selMonthVal = (monthly[anDivMonth - 1] || 0) * mult;
-      const items = (dv.itemsByMonth && dv.itemsByMonth[String(anDivMonth)]) || [];
+const monthIncs = planIncsByMonth[anDivMonth - 1] || [];
+const items = anMergeDividendItems((dv.itemsByMonth && dv.itemsByMonth[String(anDivMonth)]) || [], monthIncs);
+const plannedTxList = anPlannedTxs();
+const monthIncTotal = monthIncs.reduce((s, x) => s + Number(x.amount || 0), 0);
+const monthIncQty = monthIncs.reduce((s, x) => s + Number(x.qty || 0), 0);
 
-      const barsHtml = Array.from({ length: 12 }, (_, i) => {
-        const m = i + 1;
-        const val = (monthly[i] || 0) * mult;
-        const pct = Math.max(4, Math.round((val / maxVal) * 100));
-        const lbl = anDivUsd ? ("$" + Math.round(val / rate)) : fmtShortKrw(val);
-        const isPast2026 = curYear === "2026" && m <= 11;
-        const isAct = m === anDivMonth;
-        const barColor = isAct ? "#FF5C93" : (isPast2026 ? "#2F7D63" : "#6B4352");
-        return `<button class="an-bar-col ${isAct ? "active" : ""}" data-m="${m}" type="button">
-          <span class="an-bar-top">${lbl}</span>
-          <span class="an-bar-fill" style="height:${pct}%;background:${barColor};"></span>
-          <span class="an-bar-lbl">${m}</span>
-        </button>`;
-      }).join("");
+const barsHtml = Array.from({ length: 12 }, (_, i) => {
+const m = i + 1;
+const val = (monthly[i] || 0) * mult;
+const pct = Math.max(4, Math.round((val / maxVal) * 100));
+const lbl = anDivUsd ? ("$" + Math.round(val / rate)) : fmtShortKrw(val);
+const isPast2026 = curYear === "2026" && m <= 11;
+const isAct = m === anDivMonth;
+const incAmt = (planIncsByMonth[i] || []).reduce((s, x) => s + Number(x.amount || 0), 0) * mult;
+const hasInc = incAmt > 0;
+const barColor = isAct ? "#FF5C93" : (hasInc ? "#8B5CF6" : (isPast2026 ? "#2F7D63" : "#6B4352"));
+return `<button class="an-bar-col ${isAct ? "active" : ""}${hasInc ? " has-inc" : ""}" data-m="${m}" type="button" title="${hasInc ? ("예정 거래 반영 " + (anDivUsd ? ("$" + Math.round(incAmt / rate)) : fmtShortKrw(incAmt))) : ""}">
+<span class="an-bar-top">${lbl}</span>
+<span class="an-bar-fill" style="height:${pct}%;background:${barColor};"></span>
+<span class="an-bar-lbl">${m}${hasInc ? `<span style="color:#C4B5FD;font-weight:800;"> +</span>` : ""}</span>
+</button>`;
+}).join("");
 
       const monthIsPast = curYear === "2026" && anDivMonth <= 11;
       const rowsHtml = items.length
@@ -9511,11 +10073,12 @@ function pkBindSlides() {
                 ${monthIsPast
                   ? `<span class="an-div-badge" style="background:#064E3B;color:#6EE7B7;">실적</span>`
                   : `<span class="an-div-badge" style="background:#1E3A8A;color:#93C5FD;">예상</span>`}
-                ${it.tag ? `<span class="an-div-badge">${escapeHtml(it.tag)}</span>` : ""}
-              </div>
-            </div>
-            <div style="font-size:14px;font-weight:700;color:#FFFFFF;white-space:nowrap;">${fmtAmt(it.amount * mult, anDivUsd, rate)}</div>
-          </div>`;
+${it.tag ? `<span class="an-div-badge">${escapeHtml(it.tag)}</span>` : ""}
+${Number(it.inc) ? `<span class="an-div-badge" style="background:#3B0764;color:#E9D5FF;">${Number(it.incQty) ? (anFmtSignedQty(it.incQty) + " 반영 · ") : ""}${anFmtSignedKrw(Number(it.inc) * mult)}</span>` : ""}
+</div>
+</div>
+<div style="font-size:14px;font-weight:700;color:${Number(it.inc) ? "#E9D5FF" : "#FFFFFF"};white-space:nowrap;">${fmtAmt(it.amount * mult, anDivUsd, rate)}</div>
+</div>`;
           }).join("")
         : `<div class="an-empty" style="padding:18px 0;">${anDivMonth}월 세부 배당 내역이 아직 등록되지 않았어요.</div>`;
 
@@ -9525,10 +10088,11 @@ function pkBindSlides() {
           <div class="an-toggles">
             <button class="an-chk ${anDivAfterTax ? "on" : ""}" id="btnDivTax" type="button"><span class="an-chk-dot">✓</span>실수령액</button>
             <button class="an-chk ${anDivUsd ? "on" : ""}" id="btnDivUsd" type="button"><span class="an-chk-dot">✓</span>외화보기</button>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div class="an-hero-val" style="font-size:28px;">${fmtAmt(total, anDivUsd, rate)}</div>
+</div>
+</div>
+${anPlanBarHtml(plannedTxList)}
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+<div class="an-hero-val" style="font-size:28px;">${fmtAmt(total, anDivUsd, rate)}</div>
           <span style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:${st.bg};color:${st.fg};border:1px solid ${st.border};">${st.label}</span>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;">
@@ -9544,12 +10108,13 @@ function pkBindSlides() {
           ${curYear === "2026"
             ? `<span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#2F7D63;margin-right:4px;"></span>실적 (1~11월)</span>
                <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#6B4352;margin-right:4px;"></span>예상 (12월)</span>`
-            : `<span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#6B4352;margin-right:4px;"></span>2027년 전체 예상</span>`}
-        </div>
-        <div class="an-divider"></div>
+: `<span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#6B4352;margin-right:4px;"></span>2027년 전체 예상</span>`}
+${planIncsByMonth.some(a => a.length) ? `<span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#8B5CF6;margin-right:4px;"></span>예정 거래 반영</span>` : ""}
+</div>
+<div class="an-divider"></div>
         <div class="an-sec-head">
-          <span class="an-sec-title">${anDivMonth}월 ${monthIsPast ? `<span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#064E3B;color:#6EE7B7;vertical-align:middle;margin-left:4px;">실적</span>` : `<span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#1E3A8A;color:#93C5FD;vertical-align:middle;margin-left:4px;">예상</span>`}</span>
-          <span class="an-sec-total">${fmtAmt(selMonthVal, anDivUsd, rate)}</span>
+<span class="an-sec-title">${anDivMonth}월 ${monthIsPast ? `<span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#064E3B;color:#6EE7B7;vertical-align:middle;margin-left:4px;">실적</span>` : `<span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#1E3A8A;color:#93C5FD;vertical-align:middle;margin-left:4px;">예상</span>`}</span>${monthIncTotal > 0 ? `<span style="font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#3B0764;color:#E9D5FF;vertical-align:middle;margin-left:5px;white-space:nowrap;">${anFmtSignedQty(monthIncQty)} 반영 · ${anFmtSignedKrw(monthIncTotal)}</span>` : ""}
+<span class="an-sec-total">${fmtAmt(selMonthVal, anDivUsd, rate)}</span>
         </div>
         <div>${rowsHtml}</div>
         ${dv.note ? `<div class="an-note">${escapeHtml(dv.note)}</div>` : ""}
@@ -9560,7 +10125,8 @@ function pkBindSlides() {
         btn.addEventListener("click", () => { anDivStatus = btn.dataset.st; renderDividendPanel(); });
       });
       wrap.querySelector("#btnDivTax").addEventListener("click", () => { anDivAfterTax = !anDivAfterTax; renderDividendPanel(); });
-      wrap.querySelector("#btnDivUsd").addEventListener("click", () => { anDivUsd = !anDivUsd; renderDividendPanel(); });
+wrap.querySelector("#btnDivUsd").addEventListener("click", () => { anDivUsd = !anDivUsd; renderDividendPanel(); });
+anBindDivPlanEvents(wrap, plannedTxList);
       wrap.querySelectorAll(".an-bar-col").forEach(btn => {
         btn.addEventListener("click", () => {
           const m = Number(btn.dataset.m);
@@ -9771,70 +10337,152 @@ function pkBindSlides() {
         wrap.innerHTML = `<div class="an-empty">아직 자산 추이 데이터가 등록되지 않았어요.<br>자산·원금 스냅샷이 저장되면 기간별 그래프가 표시됩니다.</div>`;
         return;
       }
-      const tr = data.trend;
-      const series = (tr.series && tr.series[anTrendPeriod]) || [];
-      const curAsset = anTrendHoverIdx !== null && series[anTrendHoverIdx] ? series[anTrendHoverIdx].asset : tr.currentAsset;
-      const curCost = anTrendHoverIdx !== null && series[anTrendHoverIdx] ? series[anTrendHoverIdx].cost : tr.currentCost;
-      const curDateLbl = anTrendHoverIdx !== null && series[anTrendHoverIdx] ? ` · ${series[anTrendHoverIdx].label}` : "";
-
-      const W = 320, H = 160, padL = 8, padR = 8, padT = 16, padB = 18;
-      const vals = series.flatMap(p => [p.asset, p.cost]);
-      const minV = vals.length ? Math.min(...vals) * 0.985 : 0;
-      const maxV = vals.length ? Math.max(...vals) * 1.01 : 1;
-      const range = Math.max(1, maxV - minV);
-      const sx = (i) => padL + (series.length > 1 ? (i / (series.length - 1)) * (W - padL - padR) : 0);
-      const sy = (v) => padT + (1 - (v - minV) / range) * (H - padT - padB);
-
-      const costPath = series.length
-        ? `M ${sx(0)} ${H - padB} ` + series.map((p, i) => `L ${sx(i).toFixed(1)} ${sy(p.cost).toFixed(1)}`).join(" ") + ` L ${sx(series.length - 1).toFixed(1)} ${H - padB} Z`
-        : "";
-      const assetLine = series.map((p, i) => `${sx(i).toFixed(1)},${sy(p.asset).toFixed(1)}`).join(" ");
-      const activeIdx = anTrendHoverIdx !== null ? anTrendHoverIdx : series.length - 1;
-      const activePt = series[activeIdx];
-      const lblIndices = series.length >= 4
-        ? [0, Math.floor((series.length - 1) * 0.25), Math.floor((series.length - 1) * 0.5), Math.floor((series.length - 1) * 0.75), series.length - 1]
-        : series.map((_, i) => i);
+const tr = data.trend;
+const plannedTxs = anPlannedTxs();
+const hasPlan = plannedTxs.length > 0;
+const showPlan = hasPlan && anPlanInclude;
+const planDelta = showPlan ? plannedTxs.reduce((s, x) => s + x.deltaValue, 0) : 0;
+let series = ((tr.series && tr.series[anTrendPeriod]) || []).map(p => Object.assign({}, p));
+if (showPlan) {
+const planGroups = anPlanGroupsByDate(plannedTxs);
+let cumA = series.length ? Number(series[series.length - 1].asset || 0) : Number(tr.currentAsset || 0);
+let cumC = series.length ? Number(series[series.length - 1].cost || 0) : Number(tr.currentCost || 0);
+planGroups.forEach(g => {
+cumA += g.deltaValue; cumC += g.deltaValue;
+series.push({ label: g.label, asset: cumA, cost: cumC, date: g.date, planned: true, delta: g.deltaValue });
+});
+}
+if (anTrendHoverIdx !== null && anTrendHoverIdx >= series.length) anTrendHoverIdx = null;
+const curAsset = anTrendHoverIdx !== null && series[anTrendHoverIdx] ? series[anTrendHoverIdx].asset : (showPlan ? Number(tr.currentAsset || 0) + planDelta : tr.currentAsset);
+const curCost = anTrendHoverIdx !== null && series[anTrendHoverIdx] ? series[anTrendHoverIdx].cost : (showPlan ? Number(tr.currentCost || 0) + planDelta : tr.currentCost);
+const curDateLbl = anTrendHoverIdx !== null && series[anTrendHoverIdx] ? ` · ${anTrendPointDateText(series[anTrendHoverIdx])}` : (showPlan ? " · 예정 포함" : "");
+const W = 320, H = 150, padL = 4, padR = 58, padT = 10, padB = 10;
+const vals = series.flatMap(p => [Number(p.asset || 0), Number(p.cost || 0)]);
+const tickInfo = anNiceTicks(vals.length ? Math.min(...vals) : 0, vals.length ? Math.max(...vals) : 1);
+const minV = tickInfo.lo, maxV = tickInfo.hi;
+const range = Math.max(1, maxV - minV);
+const sx = (i) => padL + (series.length > 1 ? (i / (series.length - 1)) * (W - padL - padR) : (W - padL - padR) / 2);
+const sy = (v) => padT + (1 - (v - minV) / range) * (H - padT - padB);
+const costPath = series.length
+? `M ${sx(0).toFixed(1)} ${(H - padB).toFixed(1)} ` + series.map((p, i) => `L ${sx(i).toFixed(1)} ${sy(p.cost).toFixed(1)}`).join(" ") + ` L ${sx(series.length - 1).toFixed(1)} ${(H - padB).toFixed(1)} Z`
+: "";
+const assetArea = series.length
+? `${sx(0).toFixed(1)},${(H - padB).toFixed(1)} ` + series.map((p, i) => `${sx(i).toFixed(1)},${sy(p.asset).toFixed(1)}`).join(" ") + ` ${sx(series.length - 1).toFixed(1)},${(H - padB).toFixed(1)}`
+: "";
+const baseCount = series.filter(p => !p.planned).length;
+const baseAssetPts = series.slice(0, baseCount).map((p, i) => `${sx(i).toFixed(1)},${sy(p.asset).toFixed(1)}`).join(" ");
+const planAssetPts = baseCount > 0 && series.length > baseCount ? series.slice(baseCount - 1).map((p, k) => `${sx(baseCount - 1 + k).toFixed(1)},${sy(p.asset).toFixed(1)}`).join(" ") : "";
+const gridSvg = tickInfo.ticks.map(t => `<line x1="${padL}" y1="${sy(t).toFixed(1)}" x2="${W - padR}" y2="${sy(t).toFixed(1)}" stroke="rgba(148,163,184,0.16)" stroke-width="0.8"></line>`).join("");
+const yLabelsHtml = tickInfo.ticks.map(t => `<span style="position:absolute;right:0;top:${((sy(t) / H) * 100).toFixed(2)}%;transform:translateY(-50%);font-size:10px;color:#8B93A3;font-weight:500;line-height:1;white-space:nowrap;letter-spacing:-0.01em;">${escapeHtml(anFmtAxisKrw(t))}</span>`).join("");
+const activeIdx = anTrendHoverIdx !== null ? anTrendHoverIdx : series.length - 1;
+const activePt = series[activeIdx];
+const lblIndices = series.length >= 4
+? [0, Math.floor((series.length - 1) * 0.25), Math.floor((series.length - 1) * 0.5), Math.floor((series.length - 1) * 0.75), series.length - 1]
+: series.map((_, i) => i);
+const baseDots = series.map((p, i) => `<circle cx="${sx(i).toFixed(1)}" cy="${sy(p.asset).toFixed(1)}" r="${p.planned ? 3.2 : (i === series.length - 1 ? 3.4 : 2.1)}" fill="${p.planned ? "#C4B5FD" : "#60A5FA"}" stroke="#0D0F13" stroke-width="1.1"></circle>`).join("");
+const focusDot = activePt ? `<circle cx="${sx(activeIdx).toFixed(1)}" cy="${sy(activePt.asset).toFixed(1)}" r="4.2" fill="${activePt.planned ? "#C4B5FD" : "#60A5FA"}" stroke="#1E3A8A" stroke-width="2"></circle>` : "";
 
       wrap.innerHTML = `
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
           <div>
-            <div class="an-hero-label">투자 자산${escapeHtml(curDateLbl)}</div>
-            <div class="an-hero-val">${fmtKrw(curAsset)}</div>
-            <div class="an-hero-sub">원금 ${fmtKrw(curCost)}</div>
-          </div>
-          ${headerSearchHtml}
-        </div>
-        <div class="an-legend">
-          <span><span class="an-legend-bar" style="background:#3B82F6;"></span>자산</span>
-          <span><span class="an-legend-bar" style="background:#6B7280;"></span>원금</span>
-        </div>
-        <div style="position:relative;margin-top:6px;">
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:visible;" aria-label="자산 추이 그래프">
-            <text x="${W - 4}" y="12" fill="#9CA3AF" font-size="9.5" text-anchor="end">${(maxV / 10000000).toFixed(1)}천만</text>
-            <text x="${W - 4}" y="${H - 4}" fill="#9CA3AF" font-size="9.5" text-anchor="end">${(minV / 10000000).toFixed(1)}천만</text>
-            ${costPath ? `<path d="${costPath}" fill="#262930" stroke="#4B5563" stroke-width="1"></path>` : ""}
-            ${assetLine ? `<polyline points="${assetLine}" fill="none" stroke="#3B82F6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline>` : ""}
-            ${activePt ? `<circle cx="${sx(activeIdx).toFixed(1)}" cy="${sy(activePt.asset).toFixed(1)}" r="5" fill="#60A5FA" stroke="#1E3A8A" stroke-width="3"></circle>` : ""}
-            ${series.map((p, i) => `<rect class="tr-hit" data-i="${i}" x="${(sx(i) - 14).toFixed(1)}" y="0" width="28" height="${H}" fill="transparent" style="cursor:pointer;"></rect>`).join("")}
-          </svg>
-          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#9CA3AF;margin-top:4px;padding:0 2px;">
-            ${lblIndices.map(idx => `<span>${series[idx] ? escapeHtml(series[idx].label) : ""}</span>`).join("")}
-          </div>
-        </div>
+<div class="an-hero-label" id="trendHeroLabel">투자 자산${escapeHtml(curDateLbl)}</div>
+<div class="an-hero-val" id="trendHeroAsset">${fmtKrw(curAsset)}</div>
+<div class="an-hero-sub">원금 <span id="trendHeroCost">${fmtKrw(curCost)}</span></div>
+</div>
+${headerSearchHtml}
+</div>
+${hasPlan ? `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:3px 0 2px;"><span style="font-size:11.5px;font-weight:700;color:${showPlan ? "#C4B5FD" : "#9CA3AF"};">${escapeHtml(anPlanBadgeText(plannedTxs))}</span>${anPlanToggleHtml()}<button id="btnTrendPlanAdd" type="button" style="display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;border:1px solid #7C3AED;background:#2E1065;color:#E9D5FF;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;">＋ 매수 예정</button></div>` : ""}
+<div class="an-legend" style="font-size:11px;gap:12px;margin:6px 0 2px;">
+<span><span class="an-legend-bar" style="background:#60A5FA;"></span>자산</span>
+<span><span class="an-legend-bar" style="background:#8B93A3;"></span>원금</span>
+${showPlan ? `<span><span class="an-legend-bar" style="background:#A78BFA;"></span>예정</span>` : ""}
+</div>
+<div style="max-width:560px;margin-left:auto;margin-right:auto;">
+<div style="position:relative;margin-top:8px;" id="trendChartBox">
+<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:visible;" aria-label="자산 추이 그래프">
+${gridSvg}
+${costPath ? `<path d="${costPath}" fill="rgba(107,114,128,0.10)" stroke="#6B7280" stroke-width="1.1"></path>` : ""}
+${assetArea ? `<polygon points="${assetArea}" fill="rgba(96,165,250,0.07)"></polygon>` : ""}
+${baseAssetPts ? `<polyline points="${baseAssetPts}" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></polyline>` : ""}
+${planAssetPts ? `<polyline points="${planAssetPts}" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"></polyline>` : ""}
+${baseDots}
+${focusDot}
+</svg>
+<div id="trendYLabels" style="position:absolute;top:0;right:0;bottom:0;width:56px;pointer-events:none;">${yLabelsHtml}</div>
+<div id="trendCross" style="display:none;position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(148,163,184,0.6);pointer-events:none;"></div>
+<div id="trendTip" style="display:none;position:absolute;top:6px;left:0;z-index:4;pointer-events:none;padding:8px 10px;border-radius:12px;background:rgba(18,22,32,0.95);border:1px solid rgba(148,163,184,0.24);box-shadow:0 10px 26px rgba(0,0,0,0.45);"></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:10px;color:#7C8494;margin-top:4px;padding:0 2px;padding-right:18.2%;letter-spacing:-0.01em;">
+${lblIndices.map(idx => `<span>${series[idx] ? escapeHtml(series[idx].label) : ""}</span>`).join("")}
+</div>
+</div>
         <div class="an-pills">
           ${periods.map(([k, l]) => `<button class="an-pill ${anTrendPeriod === k ? "active" : ""}" data-p="${k}" type="button">${l}</button>`).join("")}
         </div>
-        <div class="an-hint">👆 오른쪽 위 <strong>종목 검색</strong>에서 종목을 고르면 AZC X 점수 추이가 표시됩니다</div>
-        ${tr.note ? `<div class="an-note">${escapeHtml(tr.note)}</div>` : ""}
+<div class="an-hint" style="margin-top:12px;padding:10px 12px;font-size:11px;font-weight:500;background:#141821;border-color:#222732;color:#9CA3AF;">👆 그래프를 누르거나 마우스를 올리면 날짜별 자산·원금이 표시돼요 · <strong style="color:#CBD5E1;">종목 검색</strong>으로 AZC X 점수 추이 비교</div>
+${tr.note ? `<div class="an-note" style="font-size:10.5px;">${escapeHtml(tr.note)}</div>` : ""}
       `;
 
       bindSearch();
       wrap.querySelectorAll(".an-pill").forEach(btn => {
         btn.addEventListener("click", () => { anTrendPeriod = btn.dataset.p; anTrendHoverIdx = null; renderTrendPanel(); });
       });
-      wrap.querySelectorAll(".tr-hit").forEach(rect => {
-        rect.addEventListener("click", () => { anTrendHoverIdx = Number(rect.dataset.i); renderTrendPanel(); });
-      });
+const trendBox = wrap.querySelector("#trendChartBox");
+if (trendBox) {
+const crossEl = wrap.querySelector("#trendCross");
+const tipEl = wrap.querySelector("#trendTip");
+const heroAssetEl = wrap.querySelector("#trendHeroAsset");
+const heroCostEl = wrap.querySelector("#trendHeroCost");
+const heroLabelEl = wrap.querySelector("#trendHeroLabel");
+const baseHeroAsset = fmtKrw(curAsset);
+const baseHeroCost = fmtKrw(curCost);
+const baseHeroLabel = "투자 자산" + (showPlan ? " · 예정 포함" : "");
+const showTrendTip = (idx) => {
+if (idx < 0 || idx >= series.length || !crossEl || !tipEl) return;
+const boxW = trendBox.clientWidth || 1;
+const px = (sx(idx) / W) * boxW;
+crossEl.style.display = "block";
+crossEl.style.left = px.toFixed(1) + "px";
+tipEl.innerHTML = anTrendTipHtml(series[idx], idx, series);
+tipEl.style.display = "block";
+const tipW = tipEl.offsetWidth || 170;
+let left = px + 10;
+if (left + tipW > boxW - 4) left = px - tipW - 10;
+if (left < 4) left = 4;
+tipEl.style.left = left.toFixed(1) + "px";
+if (heroAssetEl) heroAssetEl.textContent = fmtKrw(series[idx].asset);
+if (heroCostEl) heroCostEl.textContent = fmtKrw(series[idx].cost);
+if (heroLabelEl) heroLabelEl.textContent = "투자 자산 · " + anTrendPointDateText(series[idx]);
+};
+const hideTrendTip = () => {
+if (crossEl) crossEl.style.display = "none";
+if (tipEl) tipEl.style.display = "none";
+if (heroAssetEl) heroAssetEl.textContent = baseHeroAsset;
+if (heroCostEl) heroCostEl.textContent = baseHeroCost;
+if (heroLabelEl) heroLabelEl.textContent = baseHeroLabel;
+};
+const idxFromClientX = (clientX) => {
+const r = trendBox.getBoundingClientRect();
+if (!(r.width > 0)) return -1;
+let best = 0, bestD = Infinity;
+for (let i = 0; i < series.length; i++) {
+const px = r.left + (sx(i) / W) * r.width;
+const d = Math.abs(px - clientX);
+if (d < bestD) { bestD = d; best = i; }
+}
+return best;
+};
+const onMove = (e) => { if (e && typeof e.clientX === "number") showTrendTip(idxFromClientX(e.clientX)); };
+trendBox.style.touchAction = "pan-y";
+trendBox.addEventListener("pointerdown", onMove);
+trendBox.addEventListener("pointermove", onMove);
+trendBox.addEventListener("touchmove", onMove, { passive: true });
+trendBox.addEventListener("pointerleave", (e) => { if (e && e.pointerType === "mouse") hideTrendTip(); });
+trendBox.addEventListener("pointercancel", hideTrendTip);
+}
+anBindPlanToggle(wrap, renderTrendPanel);
+const trendPlanAddBtn = wrap.querySelector("#btnTrendPlanAdd");
+if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     }
 
     function renderWeightPanel() {
@@ -9847,8 +10495,13 @@ function pkBindSlides() {
       }
       const w = data.weight;
       if (anWeightMode === "account") anWeightMode = "profile";
-      const isValidWeightList = (arr) => Array.isArray(arr) && arr.some(x => x && Number(x.value) > 0 && Number(x.pct) > 0);
-      let items = [];
+  const isValidWeightList = (arr) => Array.isArray(arr) && arr.some(x => x && Number(x.value) > 0 && Number(x.pct) > 0);
+  const plannedTxs = anPlannedTxs();
+  const hasPlan = plannedTxs.length > 0;
+  const showPlan = hasPlan && anPlanInclude;
+  const anEffComp = showPlan ? anEffectiveComposition(data.assets, plannedTxs) : ((data.assets && data.assets.composition) || []);
+  const anEffTotal = showPlan ? (Number((data.assets && data.assets.totalAsset) || 0) + plannedTxs.reduce((s, x) => s + x.deltaValue, 0)) : Number((data.assets && data.assets.totalAsset) || 0);
+  let items = [];
       if (anWeightMode === "profile") {
         // Dynamically group assets.composition by live AZC X primary profile (PS/P3/PX/PY)
         const stocksNow = typeof loadActiveStocks === "function" ? loadActiveStocks() : [];
@@ -9863,8 +10516,8 @@ function pkBindSlides() {
           if (tk) profMap[tk] = p;
           if (nm) profMap[nm] = p;
         });
-        const comp = (data.assets && data.assets.composition) || [];
-        const total = comp.reduce((a, b) => a + Number(b.value || 0), 0) || 1;
+    const comp = anEffComp;
+    const total = comp.reduce((a, b) => a + Number(b.value || 0), 0) || 1;
         const buckets = {};
         const counts = {};
         comp.forEach(c => {
@@ -9894,24 +10547,46 @@ function pkBindSlides() {
           const wAuto = computeWeightAutoFromHoldings(data);
           if (wAuto && wAuto.profile && wAuto.profile.length) items = wAuto.profile;
         }
-      } else if (anWeightMode === "type") {
-        // 저장된 유형별 비중이 유효하면 그대로, 없거나 모두 0이면 보유종목에서 자동 분류
-        if (isValidWeightList(w.type)) items = w.type.slice();
-        if (!items.length) {
-          const wAuto = computeWeightAutoFromHoldings(data);
-          if (wAuto && wAuto.type && wAuto.type.length) items = wAuto.type;
-        }
+  } else if (anWeightMode === "type") {
+    // 저장된 유형별 비중이 유효하면 그대로, 없거나 모두 0이면 보유종목에서 자동 분류
+    if (isValidWeightList(w.type)) items = w.type.slice();
+    if (showPlan && items.length) {
+      const typeColor = { "ETF": "#2563EB", "해외주식": "#F472B6", "국내주식": "#2DD4BF" };
+      const tmap = {};
+      items.forEach(x => { tmap[x.name] = { name: x.name, value: Number(x.value || 0), color: x.color || typeColor[x.name] || "#6B7280" }; });
+      plannedTxs.forEach(x => {
+        const b = anTypeBucketOf(x.ticker, x.info && x.info.name);
+        if (!tmap[b]) tmap[b] = { name: b, value: 0, color: typeColor[b] || "#6B7280" };
+        tmap[b].value += x.deltaValue;
+      });
+      items = Object.keys(tmap).map(k => ({ name: tmap[k].name, value: tmap[k].value, color: tmap[k].color, pct: Number(((tmap[k].value / (anEffTotal || 1)) * 100).toFixed(2)) })).sort((a, b) => b.value - a.value);
+    }
+    if (!items.length) {
+      const wAuto = computeWeightAutoFromHoldings(data);
+      if (wAuto && wAuto.type && wAuto.type.length) items = wAuto.type;
+    }
+  } else {
+    if (showPlan && anEffComp.length) {
+      const total = anEffComp.reduce((s, c) => s + Math.max(0, Number(c.value || 0)), 0) || 1;
+      if (anEffComp.length > 9) {
+        const top9 = anEffComp.slice(0, 9).map(c => ({ name: c.name, ticker: c.ticker, value: c.value, pct: c.pct }));
+        const rest = anEffComp.slice(9);
+        const restVal = rest.reduce((s, c) => s + Math.max(0, Number(c.value || 0)), 0);
+        items = top9.concat([{ name: "기타 (" + rest.length + "종목)", pct: Number(((restVal / total) * 100).toFixed(2)), value: restVal, color: "#6B7280" }]);
       } else {
-        if (Array.isArray(w.stock) && w.stock.length) items = w.stock.slice();
-        if (!items.length) {
-          const wAuto = computeWeightAutoFromHoldings(data);
-          if (wAuto && wAuto.stock && wAuto.stock.length) items = wAuto.stock;
-        }
-        if (!items.length) {
-          const comp = (data.assets && data.assets.composition) || [];
-          items = comp.slice();
-        }
+        items = anEffComp.map(c => ({ name: c.name, ticker: c.ticker, value: c.value, pct: c.pct }));
       }
+    }
+    if (!items.length && Array.isArray(w.stock) && w.stock.length) items = w.stock.slice();
+    if (!items.length) {
+      const wAuto = computeWeightAutoFromHoldings(data);
+      if (wAuto && wAuto.stock && wAuto.stock.length) items = wAuto.stock;
+    }
+    if (!items.length) {
+      const comp = (data.assets && data.assets.composition) || [];
+      items = comp.slice();
+    }
+  }
       if (anWeightSel >= items.length) anWeightSel = 0;
       const sel = items[anWeightSel] || { name: "-", pct: 0, value: 0, color: "#2563EB" };
       const palette = ["#2563EB", "#60A5FA", "#BAE6FD", "#F472B6", "#F9A8D4", "#FBCFE8", "#2DD4BF", "#A78BFA", "#6B7280", "#374151"];
@@ -9928,8 +10603,9 @@ function pkBindSlides() {
         return svg;
       }).join("");
 
-      wrap.innerHTML = `
-        <div class="an-seg">
+  wrap.innerHTML = `
+    ${hasPlan ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><span style="font-size:11.5px;font-weight:700;color:${showPlan ? "#C4B5FD" : "#9CA3AF"};">${escapeHtml(anPlanBadgeText(plannedTxs))}</span>${anPlanToggleHtml()}</div>` : ""}
+    <div class="an-seg">
           <button class="an-seg-btn ${anWeightMode === "stock" ? "active" : ""}" data-mode="stock" type="button">종목별</button>
           <button class="an-seg-btn ${anWeightMode === "type" ? "active" : ""}" data-mode="type" type="button">유형별</button>
           <button class="an-seg-btn ${anWeightMode === "profile" ? "active" : ""}" data-mode="profile" type="button">프로파일별</button>
@@ -9958,9 +10634,10 @@ function pkBindSlides() {
         ${w.note ? `<div class="an-note">${escapeHtml(w.note)}</div>` : ""}
       `;
 
-      wrap.querySelectorAll(".an-seg-btn").forEach(btn => {
-        btn.addEventListener("click", () => { anWeightMode = btn.dataset.mode; anWeightSel = 0; renderWeightPanel(); });
-      });
+  wrap.querySelectorAll(".an-seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => { anWeightMode = btn.dataset.mode; anWeightSel = 0; renderWeightPanel(); });
+  });
+  anBindPlanToggle(wrap, renderWeightPanel);
       wrap.querySelectorAll(".wt-arc, .an-weight-row").forEach(el => {
         el.addEventListener("click", () => { anWeightSel = Number(el.dataset.i); renderWeightPanel(); });
       });
@@ -10202,7 +10879,7 @@ function pkBindSlides() {
       });
     })();
 
-    // --- v3.2.1 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.2.2 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
