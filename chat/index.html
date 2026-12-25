@@ -846,7 +846,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.1.1</span>
+            <span class="ver">v1.1.2</span>
           </div>
         </div>
       </div>
@@ -972,7 +972,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.1.1 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) + 🔄 최신 정보 안내·14일 경과 칩 + 공유·링크·친구·설치·철학·정체성 자연어 즉답
+       해바 · v1.1.2 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) + 🔄 최신 정보 안내·14일 경과 칩 + 공유·링크·친구·설치·철학·정체성 자연어 즉답
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩
@@ -1140,11 +1140,10 @@
     function addFreshnessNote() {
       var s = state.lastStock;
       var d = s ? mmdd(s.date) : "";
-      var n = refinedStockCount();
-      var pool = n ? ("증류 정제된 " + n + "종목") : "증류 정제된 종목";
+      var pool = "정제된 종목들은";
       var msg = (s && d)
-        ? (esc(s.name) + "의 기준일은 <b>" + esc(d) + "</b>야! " + pool + "은 매주 화요일 자동 갱신되고, <b>AZC X pro</b>에서 바로 최신 분석을 요청할 수 있어.")
-        : (pool + "은 매주 화요일 자동 갱신돼! 급한 종목은 <b>AZC X pro</b>에서 바로 최신 분석을 요청할 수 있어.");
+        ? (esc(s.name) + "의 기준일은 <b>" + esc(d) + "</b>야! " + pool + " 매주 화요일 자동 갱신되고, <b>AZC X pro</b>에서 바로 최신 분석을 요청할 수 있어.")
+        : (pool + " 매주 화요일 자동 갱신돼! 급한 종목은 <b>AZC X pro</b>에서 바로 최신 분석을 요청할 수 있어.");
       var philosophy = '<br><span class="faq-dim">단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 <b>증류 정제된 알짜 종목</b>만 엄선해서 관리해.</span>';
       botRich(msg + philosophy + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>', "fresh");
     }
@@ -2579,8 +2578,7 @@
       botRich(installAskHtml(), "faq");
     }
     function philosophyAskHtml() {
-      var n = refinedStockCount();
-      var pool = n ? ("<b>증류 정제된 " + n + "종목</b>") : "<b>증류 정제된 종목</b>";
+      var pool = "<b>정제된 알짜 종목들</b>";
       return '<b>“쓰레기 정보 3만 개보다 정제된 정보 3백 개가 낫다.”</b><br>'
         + '이게 내 철학이야! 🌻 단순 수천 개 나열 대신, 저품질·F등급은 가급적 걸러 내고 ' + pool + '만 엄선해서 알려 줘. 매주 화요일 자동 갱신되고, 급한 종목은 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.'
         + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
