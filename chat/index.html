@@ -725,6 +725,7 @@
       gap: 10px;
     }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sheet-head { -webkit-tap-highlight-color: transparent; }
     .sheet-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
     .icon-btn {
       appearance: none;
@@ -787,6 +788,37 @@
       .chat { padding: 4px 20px 12px; }
       .composer { padding: 4px 18px 10px; }
       .sheet { max-width: 440px; }
+    }
+    /* ===== Desktop (720px+) : 메뉴는 뒤 대화를 가리지 않는 떠 있는 카드 ===== */
+    @media (min-width: 720px) {
+      .backdrop {
+        background: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        pointer-events: none;
+      }
+      .backdrop.open .sheet { pointer-events: auto; }
+      .sheet {
+        position: fixed;
+        top: 76px;
+        right: 24px;
+        left: auto;
+        bottom: auto;
+        width: 380px;
+        max-width: calc(100vw - 48px);
+        max-height: calc(100dvh - 100px);
+        box-shadow: 0 16px 40px rgba(70, 45, 0, 0.16), 0 4px 14px rgba(70, 45, 0, 0.10);
+      }
+      .sheet.dragging {
+        box-shadow: 0 22px 54px rgba(70, 45, 0, 0.24), 0 8px 20px rgba(70, 45, 0, 0.12);
+      }
+      .sheet-head {
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .sheet-head.dragging { cursor: grabbing; }
     }
     @media (max-width: 380px) {
       .sc-name { font-size: 16px; }
@@ -864,7 +896,7 @@
   <!-- ≡ Menu sheet -->
   <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
     <div class="sheet">
-      <div class="sheet-head">
+      <div class="sheet-head" id="menuHead">
         <h2 class="sheet-title" id="menuTitle">메뉴</h2>
         <button class="icon-btn" id="btnMenuClose" type="button" aria-label="닫기">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
@@ -2652,6 +2684,12 @@
     function openSheet(id) {
       var b = $(id);
       if (!b) return;
+      if (id === "menuBackdrop") {
+        var mSheet = b.querySelector(".sheet");
+        if (mSheet) { mSheet.style.left = ""; mSheet.style.top = ""; mSheet.style.right = ""; mSheet.style.bottom = ""; mSheet.classList.remove("dragging"); }
+        var isDesk = window.matchMedia ? window.matchMedia("(min-width: 720px)").matches : false;
+        b.setAttribute("aria-modal", isDesk ? "false" : "true");
+      }
       b.classList.add("open");
       var menuBtn = $("btnMenu");
       if (id === "menuBackdrop" && menuBtn) menuBtn.setAttribute("aria-expanded", "true");
@@ -2797,6 +2835,64 @@
       document.addEventListener("keydown", function (ev) {
         if (ev.key === "Escape") closeSheet("menuBackdrop");
       });
+
+      // 데스크톱(720px+) 메뉴 창: 헤더를 잡고 화면 안 어디든 드래그 이동 (뒤 대화는 그대로 보이고 스크롤됨)
+      var menuSheet = menuBackdrop ? menuBackdrop.querySelector(".sheet") : null;
+      var menuHead = $("menuHead") || (menuSheet ? menuSheet.querySelector(".sheet-head") : null);
+      var menuMq = window.matchMedia ? window.matchMedia("(min-width: 720px)") : null;
+      function menuClamp(left, top) {
+        var r = menuSheet.getBoundingClientRect();
+        var w = r.width || 380, h = r.height || 400;
+        var vw = window.innerWidth || document.documentElement.clientWidth || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        return {
+          left: Math.min(Math.max(8, left), Math.max(8, vw - w - 8)),
+          top: Math.min(Math.max(8, top), Math.max(8, vh - h - 8))
+        };
+      }
+      if (menuHead && menuSheet) {
+        var menuDrag = null;
+        menuHead.addEventListener("pointerdown", function (ev) {
+          if (!menuMq || !menuMq.matches) return;
+          if (ev.target && ev.target.closest && ev.target.closest("button, a")) return;
+          if (ev.pointerType === "mouse" && ev.button !== 0) return;
+          var r = menuSheet.getBoundingClientRect();
+          menuDrag = { id: ev.pointerId, dx: ev.clientX - r.left, dy: ev.clientY - r.top };
+          menuSheet.style.left = r.left + "px";
+          menuSheet.style.top = r.top + "px";
+          menuSheet.style.right = "auto";
+          menuSheet.style.bottom = "auto";
+          menuSheet.classList.add("dragging");
+          menuHead.classList.add("dragging");
+          try { menuHead.setPointerCapture(ev.pointerId); } catch (e) {}
+          ev.preventDefault();
+        });
+        menuHead.addEventListener("pointermove", function (ev) {
+          if (!menuDrag || ev.pointerId !== menuDrag.id) return;
+          var p = menuClamp(ev.clientX - menuDrag.dx, ev.clientY - menuDrag.dy);
+          menuSheet.style.left = p.left + "px";
+          menuSheet.style.top = p.top + "px";
+          ev.preventDefault();
+        });
+        var endMenuDrag = function (ev) {
+          if (!menuDrag) return;
+          if (ev && ev.pointerId !== undefined && ev.pointerId !== menuDrag.id) return;
+          menuDrag = null;
+          menuSheet.classList.remove("dragging");
+          menuHead.classList.remove("dragging");
+        };
+        menuHead.addEventListener("pointerup", endMenuDrag);
+        menuHead.addEventListener("pointercancel", endMenuDrag);
+        menuHead.addEventListener("lostpointercapture", endMenuDrag);
+        window.addEventListener("resize", function () {
+          if (menuMq && !menuMq.matches) return;
+          if (!menuBackdrop || !menuBackdrop.classList.contains("open")) return;
+          if (!menuSheet.style.left) return;
+          var p = menuClamp(parseFloat(menuSheet.style.left) || 0, parseFloat(menuSheet.style.top) || 0);
+          menuSheet.style.left = p.left + "px";
+          menuSheet.style.top = p.top + "px";
+        });
+      }
 
       // 입력 (한글 IME 조합 중 Enter 는 전송하지 않는다)
       var form = $("chatForm"), input = $("chatInput");
