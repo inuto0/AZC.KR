@@ -327,6 +327,32 @@
     .req-guide { display: block; margin-top: 6px; font-size: 12.5px; color: var(--quiet); line-height: 1.55; }
     .req-guide .req-line { display: block; }
     .req-guide .req-line + .req-line { margin-top: 2px; }
+    /* ===== 🔔 최신 분석 도착 알림 (v1.2.0) ===== */
+    .bubble.arrival { border: 1px solid var(--accent); background: var(--card); }
+    .bubble.arrival .arrival-lead { font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .bubble.arrival .arrival-lead b { font-weight: 800; }
+    .bubble.arrival .arrival-date { color: var(--accent); font-weight: 800; white-space: nowrap; }
+    .bubble.arrival .arrival-sub { display: block; margin-top: 3px; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+    .bubble.arrival .faq-actions { margin-top: 6px; }
+    .arrival-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .arrival-btn:active { transform: scale(0.97); }
+    .arrival-btn[disabled] { opacity: 0.55; cursor: default; transform: none; }
+    .arrival-btn .chev { font-size: 16px; line-height: 1; }
     .faq-list { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
     .faq-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .faq-share-btn, .faq-install-btn { color: var(--accent); border-color: var(--accent); background: var(--card); }
@@ -864,7 +890,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.1.9</span>
+            <span class="ver">v1.2.0</span>
           </div>
         </div>
       </div>
@@ -1005,7 +1031,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.1.9 — 🎨 배경 AZC X 워터마크 20mm 상향(하단 칩 줄·입력창 뒤 → 바로 위 여백으로 이동, bottom 40px→146px) + 💬 개선·피드백·버그·오류 자연어 즉답(의견 보내기 · 문제 신고 버튼, AZC 피드백 자동 선택) + v1.1.8 최신 분석 요청 접수 안내 보강(확인 방법·알림·빠른 조회 2줄 가이드 + AZC X pro 열기 링크 · 신규/중복 접수 공통) + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
+       해바 · v1.2.0 — 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(하루 5회 · 같은 종목 세션 중복 방지)
@@ -1295,8 +1321,175 @@
         return;
       }
       markRequested(s);
+      addWatch(s);
+      syncWatchTimer();
       if (j.duplicate === true) { freshReqBubble("dup", s); return; }
       freshReqBubble("done", s, bumpReqUsed());
+    }
+
+    /* ---------- 🔔 최신 분석 도착 감지 (v1.2.0) ----------
+       '최신 분석 요청' 접수 종목을 localStorage 대기열에 저장해 두고,
+       앱이 열려 있을 때만(초기 로드 직후 · 탭 복귀 시 · 대기열이 있을 때 60초 폴링)
+       기준일이 새 날짜로 바뀌었는지 조용히 확인해서 도착 말풍선을 띄운다.
+       서버비 0원 · 대기열이 0건이면 타이머를 완전히 정지해 네트워크 요청 0건. */
+    var WATCH_KEY = "haeba_pending_watches_v1";
+    var NOTIFIED_KEY = "haeba_notified_v1";
+    var WATCH_POLL_MS = 60000;
+    var WATCH_MIN_GAP_MS = 30000;
+    var WATCH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+    var WATCH_MAX = 10;
+    var watchPollTimer = null;
+    var watchBusy = false;
+    var lastWatchCheckAt = 0;
+
+    function normDateStr(d) {
+      var m = String(d || "").match(/^(\d{4}-\d{2}-\d{2})/);
+      return m ? m[1] : "";
+    }
+    function readWatches() {
+      try {
+        var arr = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
+        if (!Array.isArray(arr)) return [];
+        var now = Date.now();
+        var out = [];
+        arr.forEach(function (w) {
+          if (!w || !w.ticker) return;
+          var t = Number(w.requestedAt) || 0;
+          if (t && (now - t) > WATCH_TTL_MS) return; // 7일 지난 항목 자동 정리
+          out.push({ ticker: String(w.ticker), name: String(w.name || w.ticker), oldDate: normDateStr(w.oldDate), requestedAt: t });
+        });
+        if (out.length !== arr.length) writeWatches(out);
+        return out;
+      } catch (e) { return []; }
+    }
+    function writeWatches(arr) {
+      try { localStorage.setItem(WATCH_KEY, JSON.stringify(arr.slice(-WATCH_MAX))); } catch (e) {}
+    }
+    function addWatch(s) {
+      if (!s || !s.ticker) return;
+      var arr = readWatches();
+      var k = baseTicker(s.ticker);
+      for (var i = 0; i < arr.length; i++) {
+        if (baseTicker(arr[i].ticker) === k) return; // 중복 ticker는 덮어쓰지 않고 기존 oldDate 유지
+      }
+      arr.push({
+        ticker: String(s.ticker),
+        name: String(s.name || s.ticker),
+        oldDate: normDateStr(s.date),
+        requestedAt: Date.now()
+      });
+      while (arr.length > WATCH_MAX) arr.shift(); // 최대 10개 유지
+      writeWatches(arr);
+    }
+    function readNotified() {
+      try {
+        var o = JSON.parse(localStorage.getItem(NOTIFIED_KEY) || "{}");
+        return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
+      } catch (e) { return {}; }
+    }
+    function writeNotified(o) {
+      var now = Date.now(), out = {};
+      Object.keys(o || {}).forEach(function (k) {
+        var t = Number(o[k]) || 0;
+        if (t && (now - t) > 30 * 24 * 60 * 60 * 1000) return;
+        out[k] = t || now;
+      });
+      try { localStorage.setItem(NOTIFIED_KEY, JSON.stringify(out)); } catch (e) {}
+    }
+    function notifiedKey(tk, date) { return baseTicker(tk) + "|" + normDateStr(date); }
+    function findCatalogStockByTicker(cat, tk) {
+      if (!cat || !cat.unique) return null;
+      var k = baseTicker(tk);
+      for (var i = 0; i < cat.unique.length; i++) {
+        if (baseTicker(cat.unique[i].ticker) === k) return cat.unique[i];
+      }
+      return null;
+    }
+    function stopWatchTimer() {
+      if (watchPollTimer) { clearInterval(watchPollTimer); watchPollTimer = null; }
+    }
+    function syncWatchTimer() {
+      if (readWatches().length > 0) {
+        if (!watchPollTimer) watchPollTimer = setInterval(function () { checkPendingWatches(); }, WATCH_POLL_MS);
+      } else {
+        stopWatchTimer();
+      }
+    }
+    async function fetchWatchLatest() {
+      try {
+        if (IS_MINI) {
+          var r = await fetch("api/catalog?_=" + Date.now(), { cache: "no-store" });
+          if (!r || !r.ok) return null;
+          var j = await r.json();
+          if (!j || j.ok === false || !Array.isArray(j.stocks) || !j.stocks.length) return null;
+          return j;
+        }
+        var res = await fetch(API_URL + "?action=latest&_=" + Date.now(), { method: "GET", cache: "no-store" });
+        var json = await res.json();
+        if (!json || json.ok !== true || !Array.isArray(json.stocks) || !json.stocks.length) return null;
+        return json;
+      } catch (e) { return null; }
+    }
+    function detectArrivals(now) {
+      var watches = readWatches();
+      if (!watches.length || !state.catalog) return [];
+      var notified = readNotified();
+      var remaining = [], hits = [];
+      watches.forEach(function (w) {
+        var s = findCatalogStockByTicker(state.catalog, w.ticker);
+        var od = normDateStr(w.oldDate);
+        var nd = s ? normDateStr(s.date) : "";
+        var arrived = !!(s && (od ? (nd && nd > od) : true));
+        if (arrived) {
+          var nk = notifiedKey(w.ticker, nd);
+          if (!notified[nk]) { notified[nk] = now; hits.push({ stock: s, newDate: nd }); }
+        } else {
+          remaining.push(w);
+        }
+      });
+      if (hits.length) writeNotified(notified);
+      writeWatches(remaining); // 감지 즉시 대기열에서 제거
+      return hits;
+    }
+    async function checkPendingWatches(opts) {
+      opts = opts || {};
+      var watches = readWatches();
+      if (!watches.length) { stopWatchTimer(); return; }
+      syncWatchTimer();
+      if (watchBusy) return;
+      var now = Date.now();
+      if (opts.minGap && lastWatchCheckAt && (now - lastWatchCheckAt) < WATCH_MIN_GAP_MS) return;
+      watchBusy = true;
+      lastWatchCheckAt = now;
+      try {
+        if (opts.useCurrent) {
+          if (!state.catalog) return;
+        } else {
+          var payload = await fetchWatchLatest();
+          if (!payload) return;
+          applyLivePayload(payload, "live");
+        }
+        var hits = detectArrivals(lastWatchCheckAt);
+        hits.forEach(function (h) { showArrivalBubble(h.stock, h.newDate); });
+        syncWatchTimer();
+      } catch (e) {
+      } finally {
+        watchBusy = false;
+      }
+    }
+    function showArrivalBubble(s, newDate) {
+      var dstr = mmdd(newDate);
+      var html = '<div class="arrival-lead">🎉 <b>' + esc(s.name) + '</b> 최신 분석이 도착했어!'
+        + (dstr ? (' <span class="arrival-date">(' + dstr + ' 기준)</span>') : '') + '</div>'
+        + '<span class="arrival-sub">아래 버튼을 누르면 새 점수 카드를 바로 보여 줄게.</span>'
+        + '<div class="faq-actions"><button class="arrival-btn" type="button" data-arrival-ticker="' + esc(s.ticker) + '">📊 결과 보기 <span class="chev" aria-hidden="true">›</span></button></div>';
+      return pushRow("bot arrival-msg", '<div class="bubble bot arrival">' + html + '</div>');
+    }
+    function showArrivalResult(ticker) {
+      var s = findCatalogStockByTicker(state.catalog, ticker);
+      if (!s) return false;
+      addStockCard(s); // 새 점수 카드 + 2단계 해설 말풍선 + lastStock 갱신
+      return true;
     }
     function josaEunNeun(name) {
       var s = String(name || "").trim();
@@ -3207,15 +3400,20 @@
       updateMeta();
 
       if (IS_MINI) {
-        refreshMiniCatalog(false);
+        refreshMiniCatalog(false).then(function () { checkPendingWatches({ useCurrent: true }); });
         document.addEventListener("visibilitychange", function () {
-          if (document.visibilityState === "visible") refreshMiniCatalog(false);
+          if (document.visibilityState === "visible") {
+            refreshMiniCatalog(false).then(function () { checkPendingWatches({ minGap: true, useCurrent: true }); });
+          }
         });
         return;
       }
 
       // 웹: 로그인 없이도 실시간 증류 정제된 카탈로그를 바로 불러온다.
-      loadLiveCatalog();
+      loadLiveCatalog().then(function () { checkPendingWatches({ useCurrent: true }); });
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") checkPendingWatches({ minGap: true });
+      });
     }
 
     function bindEvents() {
@@ -3362,6 +3560,15 @@
         }
         var rowBtn = t.closest("[data-stock-name]");
         if (rowBtn) { submitUserText(rowBtn.getAttribute("data-stock-name")); return; }
+        var arrBtn = t.closest("[data-arrival-ticker]");
+        if (arrBtn) {
+          if (arrBtn.disabled || arrBtn.getAttribute("data-arrival-done") === "1") return;
+          arrBtn.setAttribute("data-arrival-done", "1");
+          arrBtn.disabled = true;
+          arrBtn.textContent = "확인 완료";
+          showArrivalResult(arrBtn.getAttribute("data-arrival-ticker"));
+          return;
+        }
         var pickBtn = t.closest("[data-pick-ticker]");
         if (pickBtn) { pickStockByTicker(pickBtn.getAttribute("data-pick-ticker")); return; }
         var sugBtn = t.closest("[data-suggest]");
