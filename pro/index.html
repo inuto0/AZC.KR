@@ -2589,6 +2589,9 @@
     .pk-gauge-legend i, .pk-wlegend i, .pk-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .pk-note { font-size: 11.5px; line-height: 1.5; color: var(--quiet); }
     .pk-motto { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--pk-gold-bg); color: var(--ink); font-size: 12px; font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; }
+    .pk-league { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: var(--pk-green-bg); color: var(--ink); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; display: grid; gap: 2px; }
+    .pk-league-title { font-weight: 800; }
+    .pk-league-row { font-weight: 600; }
     .pk-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .pk-chip { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
     .pk-chip.pk-red { color: var(--pk-red-t); background: var(--pk-red-bg); }
@@ -2748,7 +2751,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.1.9 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.2.0 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3133,7 +3136,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <span class="db-text db-slogan">🧭 한·미·일 주식·ETF의 나침반, AZC X pro</span>
         </span>
         <span class="db-slide" data-slide="2" aria-hidden="true">
-          <span class="db-text db-news">📢 신규 종목도 자동 분석·반영 (전체 268+종목 매주 화요일)</span>
+          <span class="db-text db-news">⚽ 국대(80+) 월·목 · 1부(70~79) 화 · 2부(60~69) 매월 15일 자동 업데이트</span>
         </span>
       </button>
       <div class="hero-top">
@@ -3143,7 +3146,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.1.9</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.0</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3815,7 +3818,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.1.9: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.2.0: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -3945,7 +3948,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.1.9 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.2.0 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -4165,7 +4168,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.1.9) ===
+    // === AZC X Live API (Google Apps Script, v3.2.0) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -4320,7 +4323,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.1.9 · ${cat.count || cat.stocks.length}종목` : "v3.1.9 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.2.0 · ${cat.count || cat.stocks.length}종목` : "v3.2.0 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -5910,7 +5913,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         langName: "한국어",
         disclaimer: "본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.",
         disclaimerSlogan: "🧭 한·미·일 주식·ETF의 나침반, AZC X pro",
-        disclaimerNews: "📢 신규 종목도 자동 분석·반영 (전체 268+종목 매주 화요일)",
+        disclaimerNews: "⚽ 국대(80+) 월·목 · 1부(70~79) 화 · 2부(60~69) 매월 15일 자동 업데이트",
         sexyBubbleIntro: "⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼(Safe·PS) · 든든한 기둥(Everyone·P3) · 미드필더(X세대·PX) · 공격수(Gen Z·PY)의 균형이 필요해요.",
         statDelta: "±5점 변동",
         statStrong: "강력매수",
@@ -5935,7 +5938,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.1.9 Live API",
+        refreshSub: "v3.2.0 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -5973,7 +5976,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         langName: "English",
         disclaimer: "For reference only. All investment decisions and risks are your own responsibility.",
         disclaimerSlogan: "🧭 Your Compass for KR · US · JP Stocks & ETFs, AZC X pro",
-        disclaimerNews: "📢 New tickers automatically analyzed & reflected (all 268+ updated weekly Tue)",
+        disclaimerNews: "⚽ National (80+) Mon·Thu · League 1 (70–79) Tue · League 2 (60–69) 15th monthly auto-update",
         sexyBubbleIntro: "⚽ Just as a football manager never fields 11 strikers, investing needs balance: goalkeeper (Safe·PS), pillar (Everyone·P3), midfielder (Gen X·PX) and striker (Gen Z·PY).",
         statDelta: "±5pt Move",
         statStrong: "Strong Buy",
@@ -5998,7 +6001,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.1.9 Live API",
+        refreshSub: "v3.2.0 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -6035,7 +6038,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         langName: "日本語",
         disclaimer: "本情報は投資参考資料であり、すべての投資責任はユーザーにあります。",
         disclaimerSlogan: "🧭 韓・米・日 株式・ETFの羅針盤、AZC X pro",
-        disclaimerNews: "📢 新規銘柄も自動分析・反映（全268+銘柄は毎週火曜更新）",
+        disclaimerNews: "⚽ 国代(80+) 月・木 · 1部(70~79) 火 · 2部(60~69) 毎月15日 自動更新",
         sexyBubbleIntro: "⚽ サッカーの監督が FW だけ 11 人並べないように、投資もゴールキーパー（Safe·PS）・柱（Everyone·P3）・ミッドフィルダー（X世代·PX）・フォワード（Gen Z·PY）のバランスが必要です。",
         statDelta: "±5点 変動",
         statStrong: "強力買い",
@@ -6060,7 +6063,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.1.9 Live API",
+        refreshSub: "v3.2.0 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6126,6 +6129,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         aboutTitle: "해바가 알려주는 AZC X",
         aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
         aboutMotto: "단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 증류 정제된 알짜 종목만 엄선해요. “쓰레기 정보 3만 개보다 정제된 정보 3백 개가 낫다.”",
+        aboutLeagueTitle: "⚽ AZC X 3단 리그 자동 업데이트",
+        aboutLeague: ["🇰🇷 국대 (80점+) · 매주 월·목 06:15 자동 업데이트", "🏆 1부 리그 (70~79점) · 매주 화 06:15 자동 업데이트 (보유·요청·관심)", "🥈 2부 리그 (60~69점) · 매월 15일 06:30 재채점 (70점+ 1부 · 80점+ 국대 자동 승격)"],
         aboutCards: [
           { t: "점수 (0~100) · 등급 (A+~F)", d: "점수가 높을수록 매수 매력이 커요. 90점대는 A+·A, 70~80점대는 B+·B, 60점 이하는 C~F로 표시되고, 점수 옆에 AI 판정(강력매수·분할매수·관망 등)이 붙어요." },
           { t: "SEXY 프로파일 — 축구 포지션으로 이해하기 (PS · P3 · PX · PY)", d: "축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼·수비수·미드필더·공격수 균형이 필요해요. S = Safe(PS · 🧤 골키퍼 / 안전 금고): 폭락장에서 내 계좌를 지키는 최후의 수문장 — 현금·단기자금·안전채권(예: X세대 기준 5~10% 확보). E = Everyone(P3 · 🛡️ 든든한 기둥): 모든 세대가 기본으로 꼭 가져야 하는 중심 기둥 — 지수·코어. X = X Generation(PX · ⚽ 배당·월세형): 60·70년생, 50대 이상·은퇴 준비 세대를 위한 꾸준한 월배당·인컴(예: X세대 약 50% 비중). Y = Young / Gen Z(PY · 🚀 공격수 / 성장형): 젊은 세대(Gen Z)를 위해 크게 오르는 공격적 종목(예: 50~60% 이상 비중). 목록의 PS·P3·PX·PY를 누르면 설명 풍선이 열려요." },
@@ -6194,6 +6199,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         aboutTitle: "Haeba explains AZC X",
         aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
         aboutMotto: "Not a dump of thousands of tickers — we filter out low-quality and F-grade names and keep only the distilled, prime picks. “Better 300 refined facts than 30,000 pieces of junk.”",
+        aboutLeagueTitle: "⚽ AZC X 3-tier league auto-updates",
+        aboutLeague: ["🇰🇷 National Team (80+) · auto-updated every Mon·Thu 06:15", "🏆 League 1 (70–79) · auto-updated every Tue 06:15 (holdings · requests · watchlist)", "🥈 League 2 (60–69) · re-scored on the 15th monthly 06:30 (70+ → League 1 · 80+ → National Team)"],
         aboutCards: [
           { t: "Score (0–100) · Grade (A+–F)", d: "A higher score means stronger buying appeal. 90s show A+·A, 70–80s B+·B, 60 or below C–F, with an AI verdict beside it (Strong Buy, Split Buy, Watch, etc.)." },
           { t: "SEXY Profile — think football positions (PS · P3 · PX · PY)", d: "A football manager never fields 11 strikers; investing also needs a balanced mix of goalkeeper, defenders, midfielders and strikers. S = Safe (PS · 🧤 Goalkeeper / safe vault): the last line of defence in a crash — cash, short-term money and safe bonds (e.g. 5–10% for Gen X). E = Everyone (P3 · 🛡️ Solid pillar): the core every generation should hold — index funds and core holdings. X = X Generation (PX · ⚽ Dividend / monthly rent): steady monthly dividends and income for the 50s+ and retirement-prep generation (e.g. about 50%). Y = Young / Gen Z (PY · 🚀 Striker / growth): aggressive high-growth stocks for the younger generation (e.g. 50–60% or more). Tap PS·P3·PX·PY in the list to open the explanation bubble." },
@@ -6262,6 +6269,8 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         aboutTitle: "ヘバが教える AZC X",
         aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
         aboutMotto: "何千もの銘柄を並べるのではなく、低品質・F評価はできるだけふるい落とし、蒸留精製した厳選銘柄だけを管理しています。“ゴミ情報3万件より、精製された情報300件のほうがましだ。”",
+        aboutLeagueTitle: "⚽ AZC X 3部リーグ自動更新",
+        aboutLeague: ["🇰🇷 国代（80点+）· 毎週 月・木 06:15 自動更新", "🏆 1部リーグ（70~79点）· 毎週 火 06:15 自動更新（保有・リクエスト・関心）", "🥈 2部リーグ（60~69点）· 毎月15日 06:30 再採点（70点+ 1部・80点+ 国代へ自動昇格）"],
         aboutCards: [
           { t: "スコア (0~100) · グレード (A+~F)", d: "スコアが高いほど買いの魅力が大きいという意味です。90点台は A+・A、70~80点台は B+・B、60点以下は C~F で表示され、横に AI 判定（強力買い・分割買い・様子見など）が付きます。" },
           { t: "SEXY プロファイル — サッカーのポジションで理解 (PS · P3 · PX · PY)", d: "サッカーの監督が FW だけ 11 人並べないように、投資も GK・DF・MF・FW のバランスが必要です。S = Safe（PS · 🧤 ゴールキーパー / 安全金庫）: 暴落相場で口座を守る最後の守護神 — 現金・短期資金・安全債券（例: X世代 5〜10%）。E = Everyone（P3 · 🛡️ 頼れる柱）: すべての世代が基本として持つべき中心の柱 — 指数・コア。X = X Generation（PX · ⚽ 配当・家賃型）: 60・70年生まれ、50代以上・退職準備世代のための安定した月配当・インカム（例: 約 50%）。Y = Young / Gen Z（PY · 🚀 フォワード / 成長型）: 若い世代のための大きく伸びる攻撃的な銘柄（例: 50〜60% 以上）。一覧の PS・P3・PX・PY を押すと説明バブルが開きます。" },
@@ -6443,7 +6452,8 @@ function pkBindSlides() {
         + `<div class="pk-slide-dots">${[0, 1, 2].map(i => `<span class="pk-dot${i === pkSlide ? " on" : ""}"></span>`).join("")}</div>`
         + `<button type="button" class="pk-slide-btn pk-slide-next" aria-label="${esc(v.next || "")}">›</button></div></div>`;
       const links = `<div class="pk-linkrow"><a class="pk-link" href="https://www.azc.kr/#sexy-profiles" target="_blank" rel="noopener noreferrer">🧭 ${esc(v.linkSexy || "")} ↗</a></div>`;
-      const intro = `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.aboutTitle)}</div><div>${esc(d.aboutIntro)}</div>${d.aboutMotto ? `<div class="pk-motto">${esc(d.aboutMotto)}</div>` : ""}</div>`;
+      const league = d.aboutLeague ? `<div class="pk-league"><div class="pk-league-title">${esc(d.aboutLeagueTitle || "")}</div>${d.aboutLeague.map(ln => `<div class="pk-league-row">${esc(ln)}</div>`).join("")}</div>` : "";
+      const intro = `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.aboutTitle)}</div><div>${esc(d.aboutIntro)}</div>${d.aboutMotto ? `<div class="pk-motto">${esc(d.aboutMotto)}</div>` : ""}${league}</div>`;
       const scoreCard = ac[0] ? `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(ac[0].t)}</div><div>${esc(ac[0].d)}</div></div>` : "";
       const mom = ac[2] ? `<div class="pickle-helper-card pk-row"><span class="pk-ico-b pk-red pk-ico-txt" aria-hidden="true">Δ</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(ac[2].t)}</div><div>${esc(ac[2].d)}</div><div class="pk-chips"><span class="pk-chip pk-red">${esc(v.momUp || "")}</span><span class="pk-chip pk-blue">${esc(v.momDown || "")}</span><span class="pk-chip pk-ghost">${esc(v.momFilter || "")}</span></div></div></div>` : "";
       const dca = ac[3] ? `<div class="pickle-helper-card pk-row"><span class="pk-ico-b pk-blue pk-ico-txt pk-ico-sm" aria-hidden="true">DCA</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(ac[3].t)}</div><div>${esc(ac[3].d)}</div><div class="pk-dca" aria-hidden="true"><span style="height:7px"></span><span style="height:11px"></span><span style="height:15px"></span><em>${esc(v.dcaLabel || "")}</em></div></div></div>` : "";
@@ -7033,7 +7043,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.1.9`,
+        `App: AZC X PRO v3.2.0`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -7200,7 +7210,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.9), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.0), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -10135,7 +10145,7 @@ function pkBindSlides() {
       });
     })();
 
-    // --- v3.1.9 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.2.0 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;

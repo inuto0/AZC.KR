@@ -1,0 +1,90 @@
+{
+  "updated": "2026-12-25",
+  "notices": [
+    {
+      "id": "2026-12-25-league-3tier",
+      "date": "2026-12-25",
+      "version": "AZC X pro v3.2.0",
+      "ko": {
+        "title": "⚽ AZC X 3단 리그 운영 안내 — 국대(80+, 월·목 06:15) · 1부(70~79, 화 06:15) · 2부(60~69, 매월 15일 06:30) 자동 업데이트 + 구독자 BCC 리포트",
+        "summary": "국대(80점+, A·A+)는 매주 월·목 06:15, 1부 리그(70~79점, B·B+)는 매주 화 06:15, 2부 리그(60~69점, C)는 매월 15일 06:30 재채점해요. 70점+ 1부 · 80점+ 국대 자동 승격, 구독자 리포트는 contact@azc.kr BCC 자동 발송."
+      },
+      "en": {
+        "title": "⚽ AZC X 3-tier league notice — National Team (80+, Mon·Thu 06:15) · League 1 (70–79, Tue 06:15) · League 2 (60–69, 15th monthly 06:30) auto-updates + subscriber BCC report",
+        "summary": "National Team (80+, A·A+) re-scores weekly Mon·Thu 06:15, League 1 (70–79, B·B+) weekly Tue 06:15, and League 2 (60–69, C) monthly on the 15th 06:30. 70+ promotes to League 1 and 80+ to National Team automatically. Subscriber reports go out via BCC from contact@azc.kr."
+      },
+      "ja": {
+        "title": "⚽ AZC X 3部リーグ運営のご案内 — 国代(80点+、月・木 06:15) · 1部(70~79、火 06:15) · 2部(60~69、毎月15日 06:30) 自動更新 + 購読者BCCレポート",
+        "summary": "国代(80点+、A・A+)は毎週 月・木 06:15、1部リーグ(70~79点、B・B+)は毎週 火 06:15、2部リーグ(60~69点、C)は毎月15日 06:30に再採点します。70点+ は1部、80点+ は国代へ自動昇格。購読者レポートは contact@azc.kr から BCC で自動送信されます。"
+      }
+    },
+    {
+      "id": "2026-12-25-ocr-haeba",
+      "date": "2026-12-25",
+      "version": "AZC X pro v3.1.8 · 해바 v1.1.7",
+      "ko": {
+        "title": "📷 잔고 캡처 로컬 OCR 추가 (AZC X pro v3.1.8) & 해바 3단 리그 배지 · 마이크/인사 즉답",
+        "summary": "잔고 캡처 사진은 기기 안에서만 로컬 OCR(Tesseract.js 지연 로딩)로 읽어 미리보기 표로 확인한 뒤 한 번에 반영해요. 해바는 🎤 마이크·음성 입력과 인사 즉답, 종목 말풍선 3단 리그 배지를 새로 달았어요."
+      },
+      "en": {
+        "title": "📷 Local OCR for balance captures (AZC X pro v3.1.8) & Haeba league badges · mic/greeting quick replies",
+        "summary": "Balance screenshots are read only on your device with local OCR (lazy-loaded Tesseract.js), checked in an editable preview table, then applied at once. Haeba adds 🎤 mic/voice input, greeting quick replies and 3-tier league badges on stock bubbles."
+      },
+      "ja": {
+        "title": "📷 残高キャプチャのローカルOCR追加（AZC X pro v3.1.8）& ヘバ 3部リーグバッジ・マイク/挨拶即答",
+        "summary": "残高キャプチャ画像は端末内だけでローカルOCR（Tesseract.js 遅延読み込み）で読み取り、プレビュー表で確認してから一括反映します。ヘバには 🎤 マイク・音声入力、挨拶即答、銘柄吹き出しの3部リーグバッジを追加しました。"
+      }
+    },
+    {
+      "id": "2026-12-25-auto-analyze-feedback",
+      "date": "2026-12-25",
+      "version": "azc.kr v3.1.9",
+      "ko": {
+        "title": "🔄 신규 종목 자동 분석·반영 안내 & AZC 피드백 통합 폼 오픈",
+        "summary": "[+ 종목 추가]로 요청한 미등록 종목도 자동 분석·반영되고, 전체 268+종목은 기존처럼 매주 화요일 정기 업데이트돼요. /pro/·/chat/·/sheet/ ≡ 메뉴의 문제 신고·의견 보내기가 통합 AZC 피드백 폼으로 연결됐어요."
+      },
+      "en": {
+        "title": "🔄 Auto-analysis for newly requested tickers & unified AZC feedback form",
+        "summary": "Tickers requested via [+ Add stock] are auto-analyzed and reflected, while all 268+ tickers update every Tuesday as before. Bug report and feedback in the ≡ menu of /pro/·/chat/·/sheet/ now go to the unified AZC feedback form."
+      },
+      "ja": {
+        "title": "🔄 新規銘柄の自動分析・反映のご案内 & AZCフィードバック統合フォーム公開",
+        "summary": "[+ 銘柄追加] でリクエストした未登録銘柄も自動で分析・反映され、登録済みの全268+銘柄は従来どおり毎週火曜日に更新されます。/pro/・/chat/・/sheet/ の ≡ メニューの問題報告・意見送信が統合AZCフィードバックフォームにつながりました。"
+      }
+    },
+    {
+      "id": "2026-12-24-beta100-gift-mail",
+      "date": "2026-12-24",
+      "version": "azc.kr v2.4 · beta100",
+      "ko": {
+        "title": "📝 beta100 자체 신청 폼 전환 · AZC 악보집 선물 코드 발급 · contact@azc.kr 발신 연동",
+        "summary": "beta100.html이 자체 HTML 신청 폼으로 접수하고, AZC 악보집 1회용 선물 코드(YT-XXXX-XXXX)를 발급해요. 자동 메일은 contact@azc.kr 주소로 발송돼요."
+      },
+      "en": {
+        "title": "📝 beta100 native signup form · AZC Sheet Library gift codes · contact@azc.kr sender linked",
+        "summary": "beta100.html now takes applications through its own HTML form, and AZC Sheet Library issues one-time gift codes (YT-XXXX-XXXX). Automated mail is sent from contact@azc.kr."
+      },
+      "ja": {
+        "title": "📝 beta100 独自申込フォームへ移行 · AZC 楽譜集 ギフトコード発行 · contact@azc.kr 送信連携",
+        "summary": "beta100.html は独自のHTML申込フォームで受付し、AZC 楽譜集の1回限りギフトコード（YT-XXXX-XXXX）を発行します。自動メールは contact@azc.kr から送信されます。"
+      }
+    },
+    {
+      "id": "2026-12-23-login-gate",
+      "date": "2026-12-23",
+      "version": "AZC X pro",
+      "ko": {
+        "title": "🔐 AZC X pro 회원 전용 로그인 게이트 오픈",
+        "summary": "AZC X pro는 등록된 이메일과 개인 로그인 코드(AZC-XXXX)로만 들어갈 수 있어요. 공개 초대 링크는 로그인 코드와 분리된 ?ref=R-XXXXXX 형식이에요."
+      },
+      "en": {
+        "title": "🔐 AZC X pro members-only login gate opened",
+        "summary": "AZC X pro is accessible only with a registered email and personal login code (AZC-XXXX). Public invite links use a separate ?ref=R-XXXXXX format."
+      },
+      "ja": {
+        "title": "🔐 AZC X pro 会員専用ログインゲート公開",
+        "summary": "AZC X pro は登録メールアドレスと個人ログインコード（AZC-XXXX）でのみ利用できます。公開招待リンクはログインコードと分離した ?ref=R-XXXXXX 形式です。"
+      }
+    }
+  ]
+}

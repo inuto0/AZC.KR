@@ -772,10 +772,10 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
         </div>
 
         <div class="azc-pro-panel reveal">
-          <a class="azc-pro-preview" href="https://www.azc.kr/pro/" aria-label="AZC X Pro v3.1.9 미리보기 — AZC X Pro 열기" data-i18n-aria="pro.previewAria">
+          <a class="azc-pro-preview" href="https://www.azc.kr/pro/" aria-label="AZC X Pro v3.2.0 미리보기 — AZC X Pro 열기" data-i18n-aria="pro.previewAria">
             <div class="azc-pv-chrome" aria-hidden="true">
               <span class="azc-pv-dots"><i></i><i></i><i></i></span>
-              <span translate="no" class="notranslate">AZC X Pro v3.1.9</span>
+              <span translate="no" class="notranslate">AZC X Pro v3.2.0</span>
               <span class="azc-pv-live" data-i18n="pro.live"><span translate="no" class="notranslate">AZCx_Master</span> 실시간</span>
             </div>
             <div class="azc-pv-body" aria-hidden="true">
@@ -801,7 +801,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
           </a>
 
           <div class="azc-pro-copy">
-            <p class="eyebrow"><span translate="no" class="notranslate">AZC X Pro · v3.1.9</span></p>
+            <p class="eyebrow"><span translate="no" class="notranslate">AZC X Pro · v3.2.0</span></p>
             <h3 data-i18n="pro.title">점수 · 공정가 · 배당 · 위험요인까지<br>한 화면에서.</h3>
             <p class="azc-pro-lead" data-i18n="pro.lead">한·미·일 주식과 ETF를 실시간 <span translate="no" class="notranslate">AZCx_Master</span> 데이터로 분석하는 투자 대시보드입니다. 설치 없이 브라우저에서 바로 열고, 홈 화면에 추가해 앱처럼 쓸 수 있습니다.</p>
             <ul class="azc-pro-points">
@@ -928,18 +928,53 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
     </section>
 
     <div class="azc-upd reveal" id="azcUpdateCard">
-      <details class="azc-upd-card">
+      <details class="azc-upd-card" id="azcNoticeDetails">
         <summary>
-          <span class="azc-upd-sum" data-i18n="upd.summary">📢 2026.12.25 · 미등록 종목 자동 분석·반영 (매주 화요일 → 수시 자동 반영)</span>
+          <span class="azc-upd-sum" data-i18n="upd.summary">⚽ AZC X 3단 리그 운영 안내 — 국대(월·목) · 1부(화) · 2부(매월 15일) 자동 업데이트</span>
           <span class="azc-upd-chev" aria-hidden="true">▾</span>
         </summary>
         <div class="azc-upd-body">
-          <ul>
-            <li data-i18n="upd.li1">신규 요청 종목 (마스터 미등록): <strong>[+ 종목 추가]</strong> 시 <strong>자동 분석·반영</strong></li>
-            <li data-i18n="upd.li2">전체 등록 종목 (268+종목): 기존과 동일하게 <strong>매주 화요일 정기 업데이트</strong></li>
-            <li data-i18n="upd.note">시장 휴장·종목 확인이 필요한 경우 다소 지연될 수 있습니다.</li>
-          </ul>
-          <a class="azc-upd-btn" href="/pro/" data-i18n="upd.cta">AZC X pro 열기 →</a>
+          <div class="azc-upd-table-wrap">
+            <table class="azc-upd-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="upd.thTier">구분</th>
+                  <th scope="col" data-i18n="upd.thScore">점수</th>
+                  <th scope="col" data-i18n="upd.thAuto">자동 업데이트</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="upd.r1tier">🇰🇷 국대</th>
+                  <td data-i18n="upd.r1score">80점+ · A·A+</td>
+                  <td data-i18n="upd.r1auto">매주 월·목 06:15</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="upd.r2tier">🏆 1부 리그</th>
+                  <td data-i18n="upd.r2score">70~79점 · B·B+</td>
+                  <td data-i18n="upd.r2auto">매주 화 06:15 <small>(보유·요청·관심)</small></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="upd.r3tier">🥈 2부 리그</th>
+                  <td data-i18n="upd.r3score">60~69점 · C</td>
+                  <td data-i18n="upd.r3auto">매월 15일 06:30 재채점 <small>(70점+ 1부 · 80점+ 국대 자동 승격)</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="azc-upd-report" data-i18n="upd.report">📧 구독자 리포트: <strong>contact@azc.kr</strong> BCC 자동 발송 — <strong>화</strong> 주간 통합 · <strong>월/목</strong> 국대 변동 시 · <strong>15일</strong> 월간 2부</p>
+          <p class="azc-upd-quote" data-i18n="upd.quote">“쓰레기 정보 3만 개보다 정제된 정보 3백 개가 낫다.”</p>
+          <div class="azc-upd-actions">
+            <a class="azc-upd-btn" href="/pro/" data-i18n="upd.cta">AZC X pro 열기 →</a>
+            <a class="azc-upd-btn azc-upd-btn-ghost" href="/chat/" data-i18n="upd.ctaChat"><span translate="no" class="notranslate">해바</span>에게 묻기 →</a>
+          </div>
+          <div class="azc-upd-past">
+            <button class="azc-upd-past-btn" id="azcPastToggle" type="button" aria-expanded="false" aria-controls="azcPastPanel">
+              <span class="azc-upd-past-label" id="azcPastLabel">📋 지난 공지 (5건)</span>
+              <span class="azc-upd-past-chev" aria-hidden="true">›</span>
+            </button>
+            <ol class="azc-upd-past-list" id="azcPastPanel" hidden></ol>
+          </div>
         </div>
       </details>
     </div>
@@ -954,7 +989,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
 
         <div class="service-grid">
           <article class="service-card service-x reveal">
-            <div class="card-topline"><span>APP 01</span><b><span translate="no" class="notranslate">AZC X Pro</span> <em translate="no" class="notranslate">v3.1.9</em></b></div>
+            <div class="card-topline"><span>APP 01</span><b><span translate="no" class="notranslate">AZC X Pro</span> <em translate="no" class="notranslate">v3.2.0</em></b></div>
             <p class="service-kicker notranslate" translate="no">Investment Analytics PWA</p>
             <h3 translate="no" class="notranslate">AZC X Pro</h3>
             <p data-i18n="app1.desc">한·미·일 주식과 ETF의 <span translate="no" class="notranslate">AZC X</span> 점수, 공정가, 배당·모멘텀, 위험요인과 2027 플랜을 한 화면에서 관리하는 대시보드 웹앱입니다.</p>
@@ -1338,7 +1373,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
         </div>
 
         <div class="azc-pop-item">
-          <h3 data-i18n="popup.item1Title">3. <span translate="no" class="notranslate">AZC X pro v3.1.9</span> — 회원 전용 보유종목 대시보드 · 로컬 OCR</h3>
+          <h3 data-i18n="popup.item1Title">3. <span translate="no" class="notranslate">AZC X pro v3.2.0</span> — 회원 전용 보유종목 대시보드 · 로컬 OCR</h3>
           <ul>
             <li data-i18n="app1.f1"><span translate="no" class="notranslate">AZCx_Master</span> 연동 · 268+종목 즉시 조회 · 신규 종목 자동 반영</li>
             <li data-i18n="app1.f2">샘플 22종목 즉시 체험 · 내 종목 추가/삭제</li>
@@ -1475,7 +1510,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "profile.py.t1": "성장주",
       "profile.py.t2": "모멘텀",
       "profile.py.t3": "텐배거",
-      "pro.previewAria": "AZC X Pro v3.1.9 미리보기 — AZC X Pro 열기",
+      "pro.previewAria": "AZC X Pro v3.2.0 미리보기 — AZC X Pro 열기",
       "pro.live": "<span translate=\"no\" class=\"notranslate\">AZCx_Master</span> 실시간",
       "pro.pvHead": "보유종목",
       "pro.pvSample": "샘플 미리보기",
@@ -1555,11 +1590,23 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "pricing.note": "* 실제 비용은 페이지 수, 디자인, 콘텐츠, API·DB 연동 범위에 따라 달라집니다.",
       "apps.title": "설치 없이 바로 쓰는<br><span translate=\"no\" class=\"notranslate\">AZC</span> 웹앱.",
       "apps.lead": "모바일과 PC 브라우저에서 바로 열고, 홈 화면에 추가해 앱처럼 사용할 수 있습니다.",
-      "upd.summary": "📢 2026.12.25 · 미등록 종목 자동 분석·반영 (매주 화요일 → 수시 자동 반영)",
-      "upd.li1": "신규 요청 종목 (마스터 미등록): <strong>[+ 종목 추가]</strong> 시 <strong>자동 분석·반영</strong>",
-      "upd.li2": "전체 등록 종목 (268+종목): 기존과 동일하게 <strong>매주 화요일 정기 업데이트</strong>",
-      "upd.note": "시장 휴장·종목 확인이 필요한 경우 다소 지연될 수 있습니다.",
+      "upd.summary": "⚽ AZC X 3단 리그 운영 안내 — 국대(월·목) · 1부(화) · 2부(매월 15일) 자동 업데이트",
+      "upd.thTier": "구분",
+      "upd.thScore": "점수",
+      "upd.thAuto": "자동 업데이트",
+      "upd.r1tier": "🇰🇷 국대",
+      "upd.r1score": "80점+ · A·A+",
+      "upd.r1auto": "매주 월·목 06:15",
+      "upd.r2tier": "🏆 1부 리그",
+      "upd.r2score": "70~79점 · B·B+",
+      "upd.r2auto": "매주 화 06:15 <small>(보유·요청·관심)</small>",
+      "upd.r3tier": "🥈 2부 리그",
+      "upd.r3score": "60~69점 · C",
+      "upd.r3auto": "매월 15일 06:30 재채점 <small>(70점+ 1부 · 80점+ 국대 자동 승격)</small>",
+      "upd.report": "📧 구독자 리포트: <strong>contact@azc.kr</strong> BCC 자동 발송 — <strong>화</strong> 주간 통합 · <strong>월/목</strong> 국대 변동 시 · <strong>15일</strong> 월간 2부",
+      "upd.quote": "“쓰레기 정보 3만 개보다 정제된 정보 3백 개가 낫다.”",
       "upd.cta": "AZC X pro 열기 →",
+      "upd.ctaChat": "<span translate=\"no\" class=\"notranslate\">해바</span>에게 묻기 →",
       "app1.desc": "한·미·일 주식과 ETF의 <span translate=\"no\" class=\"notranslate\">AZC X</span> 점수, 공정가, 배당·모멘텀, 위험요인과 2027 플랜을 한 화면에서 관리하는 대시보드 웹앱입니다.",
       "app1.f1": "<span translate=\"no\" class=\"notranslate\">AZCx_Master</span> 연동 · 268+종목 즉시 조회 · 신규 종목 자동 반영",
       "app1.f2": "샘플 22종목 즉시 체험 · 내 종목 추가/삭제",
@@ -1645,7 +1692,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "popup.chatLi3": "한국 · 미국 · 일본 주식·ETF 업종 <span translate=\"no\" class=\"notranslate\">TOP 5</span> 즉답",
       "popup.chatBtn": "<span translate=\"no\" class=\"notranslate\">해바</span> 열기 <span aria-hidden=\"true\">→</span>",
       "popup.lead": "브라우저에서 바로 열고, 홈 화면에 추가해 앱처럼 사용할 수 있어요.",
-      "popup.item1Title": "3. <span translate=\"no\" class=\"notranslate\">AZC X pro v3.1.9</span> — 회원 전용 보유종목 대시보드 · 로컬 OCR",
+      "popup.item1Title": "3. <span translate=\"no\" class=\"notranslate\">AZC X pro v3.2.0</span> — 회원 전용 보유종목 대시보드 · 로컬 OCR",
       "popup.item1li3": "한국어 · English · 日本語 · 위험요인 · 2027 플랜",
       "popup.item1li4": "보유/관심 토글 · 잔고 캡처 로컬 OCR(베타)",
       "popup.note": "* 본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.",
@@ -1739,7 +1786,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "profile.py.t1": "Growth stocks",
       "profile.py.t2": "Momentum",
       "profile.py.t3": "Ten-bagger",
-      "pro.previewAria": "AZC X Pro v3.1.9 preview — open AZC X Pro",
+      "pro.previewAria": "AZC X Pro v3.2.0 preview — open AZC X Pro",
       "pro.live": "<span translate=\"no\" class=\"notranslate\">AZCx_Master</span> live",
       "pro.pvHead": "Holdings",
       "pro.pvSample": "Sample preview",
@@ -1819,11 +1866,23 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "pricing.note": "* Actual cost varies with the number of pages, design, content, and the scope of API/DB integration.",
       "apps.title": "<span translate=\"no\" class=\"notranslate\">AZC</span> web apps<br>you can use without installing.",
       "apps.lead": "Open them right in your mobile or PC browser and add them to your home screen to use them like an app.",
-      "upd.summary": "📢 2026.12.25 · Unlisted tickers auto-analyzed &amp; reflected (weekly Tue → anytime automatic)",
-      "upd.li1": "Newly requested tickers (not in Master): after <strong>[+ Add stock]</strong>, <strong>auto-analyzed and reflected</strong>",
-      "upd.li2": "All registered tickers (268+): <strong>weekly Tuesday update</strong> as before",
-      "upd.note": "May be slightly delayed on market holidays or when a ticker needs verification.",
+      "upd.summary": "⚽ AZC X 3-tier league notice — National Team (Mon·Thu) · League 1 (Tue) · League 2 (15th monthly) auto-updates",
+      "upd.thTier": "Tier",
+      "upd.thScore": "Score",
+      "upd.thAuto": "Auto update",
+      "upd.r1tier": "🇰🇷 National Team",
+      "upd.r1score": "80+ · A·A+",
+      "upd.r1auto": "Weekly Mon·Thu 06:15",
+      "upd.r2tier": "🏆 League 1",
+      "upd.r2score": "70–79 · B·B+",
+      "upd.r2auto": "Weekly Tue 06:15 <small>(holdings · requests · watchlist)</small>",
+      "upd.r3tier": "🥈 League 2",
+      "upd.r3score": "60–69 · C",
+      "upd.r3auto": "Re-scored 15th monthly 06:30 <small>(70+ → League 1 · 80+ → National Team)</small>",
+      "upd.report": "📧 Subscriber report: auto-sent via BCC to <strong>contact@azc.kr</strong> — <strong>Tue</strong> weekly digest · <strong>Mon/Thu</strong> on National Team changes · <strong>15th</strong> monthly League 2",
+      "upd.quote": "“Better 300 refined facts than 30,000 pieces of junk.”",
       "upd.cta": "Open AZC X pro →",
+      "upd.ctaChat": "Ask <span translate=\"no\" class=\"notranslate\">해바</span> →",
       "app1.desc": "A dashboard web app that manages <span translate=\"no\" class=\"notranslate\">AZC X</span> scores, fair value, dividend and momentum, risk factors and the 2027 plan for Korean, US and Japanese stocks and ETFs on one screen.",
       "app1.f1": "<span translate=\"no\" class=\"notranslate\">AZCx_Master</span> sync · 268+ stocks instant lookup · new stocks auto-reflected",
       "app1.f2": "Try 22 sample stocks right away · add/remove your own stocks",
@@ -1909,7 +1968,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "popup.chatLi3": "KR · US · JP stocks &amp; ETFs — instant sector <span translate=\"no\" class=\"notranslate\">TOP 5</span>",
       "popup.chatBtn": "Open <span translate=\"no\" class=\"notranslate\">해바</span> <span aria-hidden=\"true\">→</span>",
       "popup.lead": "Open them right in your browser and add them to your home screen to use them like an app.",
-      "popup.item1Title": "3. <span translate=\"no\" class=\"notranslate\">AZC X pro v3.1.9</span> — members-only holdings dashboard · local OCR",
+      "popup.item1Title": "3. <span translate=\"no\" class=\"notranslate\">AZC X pro v3.2.0</span> — members-only holdings dashboard · local OCR",
       "popup.item1li3": "Korean · English · Japanese · risk factors · 2027 plan",
       "popup.item1li4": "Holdings/Watchlist toggle · Local OCR for balance screenshots (beta)",
       "popup.note": "* This information is for investment reference only. All investment decisions and their responsibility rest with the user.",
@@ -2003,7 +2062,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "profile.py.t1": "成長株",
       "profile.py.t2": "モメンタム",
       "profile.py.t3": "テンバガー",
-      "pro.previewAria": "AZC X Pro v3.1.9 プレビュー — AZC X Pro を開く",
+      "pro.previewAria": "AZC X Pro v3.2.0 プレビュー — AZC X Pro を開く",
       "pro.live": "<span translate=\"no\" class=\"notranslate\">AZCx_Master</span> リアルタイム",
       "pro.pvHead": "保有銘柄",
       "pro.pvSample": "サンプルプレビュー",
@@ -2083,11 +2142,23 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "pricing.note": "※ 実際の費用はページ数・デザイン・コンテンツ・API・DB連携の範囲によって変わります。",
       "apps.title": "インストール不要ですぐ使える<br><span translate=\"no\" class=\"notranslate\">AZC</span> Webアプリ。",
       "apps.lead": "スマホやPCのブラウザからすぐに開け、ホーム画面に追加してアプリのように使えます。",
-      "upd.summary": "📢 2026.12.25 · 未登録銘柄を自動分析・反映（毎週火曜 → 随時自動反映）",
-      "upd.li1": "新規リクエスト銘柄（マスター未登録）：<strong>[+ 銘柄追加]</strong> で<strong>自動分析・反映</strong>",
-      "upd.li2": "登録済み全銘柄（268+銘柄）：従来どおり<strong>毎週火曜日に定期更新</strong>",
-      "upd.note": "市場休場時や銘柄確認が必要な場合は、少し遅れることがあります。",
+      "upd.summary": "⚽ AZC X 3部リーグ運営のご案内 — 国代(月・木) · 1部(火) · 2部(毎月15日) 自動更新",
+      "upd.thTier": "区分",
+      "upd.thScore": "スコア",
+      "upd.thAuto": "自動更新",
+      "upd.r1tier": "🇰🇷 国代",
+      "upd.r1score": "80点+ · A・A+",
+      "upd.r1auto": "毎週 月・木 06:15",
+      "upd.r2tier": "🏆 1部リーグ",
+      "upd.r2score": "70~79点 · B・B+",
+      "upd.r2auto": "毎週 火 06:15 <small>（保有・リクエスト・関心）</small>",
+      "upd.r3tier": "🥈 2部リーグ",
+      "upd.r3score": "60~69点 · C",
+      "upd.r3auto": "毎月15日 06:30 再採点 <small>（70点+ 1部・80点+ 国代へ自動昇格）</small>",
+      "upd.report": "📧 購読者レポート: <strong>contact@azc.kr</strong> へ BCC 自動送信 — <strong>火</strong> 週次統合 · <strong>月/木</strong> 国代変動時 · <strong>15日</strong> 月次2部",
+      "upd.quote": "“ゴミ情報3万件より、精製された情報300件のほうがましだ。”",
       "upd.cta": "AZC X pro を開く →",
+      "upd.ctaChat": "<span translate=\"no\" class=\"notranslate\">해바</span> に聞く →",
       "app1.desc": "韓国・米国・日本の株式とETFの<span translate=\"no\" class=\"notranslate\">AZC X</span>スコア、適正価格、配当・モメンタム、リスク要因、2027プランをひとつの画面で管理するダッシュボードWebアプリです。",
       "app1.f1": "<span translate=\"no\" class=\"notranslate\">AZCx_Master</span> 連携・268+銘柄を即時照会・新規銘柄は自動反映",
       "app1.f2": "サンプル22銘柄をすぐ体験・自分の銘柄を追加/削除",
@@ -2173,7 +2244,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "popup.chatLi3": "韓国・米国・日本の株式・ETF 業種 <span translate=\"no\" class=\"notranslate\">TOP 5</span> を即回答",
       "popup.chatBtn": "<span translate=\"no\" class=\"notranslate\">해바</span> を開く <span aria-hidden=\"true\">→</span>",
       "popup.lead": "ブラウザからすぐに開け、ホーム画面に追加してアプリのように使えます。",
-      "popup.item1Title": "3. <span translate=\"no\" class=\"notranslate\">AZC X pro v3.1.9</span> — 会員専用 保有銘柄ダッシュボード・ローカルOCR",
+      "popup.item1Title": "3. <span translate=\"no\" class=\"notranslate\">AZC X pro v3.2.0</span> — 会員専用 保有銘柄ダッシュボード・ローカルOCR",
       "popup.item1li3": "韓国語・English・日本語・リスク要因・2027プラン",
       "popup.item1li4": "保有/関心トグル・残高キャプチャのローカルOCR（ベータ）",
       "popup.note": "※ 本情報は投資の参考資料であり、投資の判断と責任はすべて利用者にあります。",
@@ -2280,6 +2351,77 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       });
     }
   })();
+  </script>
+  <script>
+    /* AZC X 지난 공지 아카이브 — notices.json (실패 시 내장 fallback 배열) */
+    (function () {
+      var FALLBACK = [{"id": "2026-12-25-league-3tier", "date": "2026-12-25", "version": "AZC X pro v3.2.0", "ko": {"title": "⚽ AZC X 3단 리그 운영 안내 — 국대(80+, 월·목 06:15) · 1부(70~79, 화 06:15) · 2부(60~69, 매월 15일 06:30) 자동 업데이트 + 구독자 BCC 리포트", "summary": "국대(80점+, A·A+)는 매주 월·목 06:15, 1부 리그(70~79점, B·B+)는 매주 화 06:15, 2부 리그(60~69점, C)는 매월 15일 06:30 재채점해요. 70점+ 1부 · 80점+ 국대 자동 승격, 구독자 리포트는 contact@azc.kr BCC 자동 발송."}, "en": {"title": "⚽ AZC X 3-tier league notice — National Team (80+, Mon·Thu 06:15) · League 1 (70–79, Tue 06:15) · League 2 (60–69, 15th monthly 06:30) auto-updates + subscriber BCC report", "summary": "National Team (80+, A·A+) re-scores weekly Mon·Thu 06:15, League 1 (70–79, B·B+) weekly Tue 06:15, and League 2 (60–69, C) monthly on the 15th 06:30. 70+ promotes to League 1 and 80+ to National Team automatically. Subscriber reports go out via BCC from contact@azc.kr."}, "ja": {"title": "⚽ AZC X 3部リーグ運営のご案内 — 国代(80点+、月・木 06:15) · 1部(70~79、火 06:15) · 2部(60~69、毎月15日 06:30) 自動更新 + 購読者BCCレポート", "summary": "国代(80点+、A・A+)は毎週 月・木 06:15、1部リーグ(70~79点、B・B+)は毎週 火 06:15、2部リーグ(60~69点、C)は毎月15日 06:30に再採点します。70点+ は1部、80点+ は国代へ自動昇格。購読者レポートは contact@azc.kr から BCC で自動送信されます。"}}, {"id": "2026-12-25-ocr-haeba", "date": "2026-12-25", "version": "AZC X pro v3.1.8 · 해바 v1.1.7", "ko": {"title": "📷 잔고 캡처 로컬 OCR 추가 (AZC X pro v3.1.8) & 해바 3단 리그 배지 · 마이크/인사 즉답", "summary": "잔고 캡처 사진은 기기 안에서만 로컬 OCR(Tesseract.js 지연 로딩)로 읽어 미리보기 표로 확인한 뒤 한 번에 반영해요. 해바는 🎤 마이크·음성 입력과 인사 즉답, 종목 말풍선 3단 리그 배지를 새로 달았어요."}, "en": {"title": "📷 Local OCR for balance captures (AZC X pro v3.1.8) & Haeba league badges · mic/greeting quick replies", "summary": "Balance screenshots are read only on your device with local OCR (lazy-loaded Tesseract.js), checked in an editable preview table, then applied at once. Haeba adds 🎤 mic/voice input, greeting quick replies and 3-tier league badges on stock bubbles."}, "ja": {"title": "📷 残高キャプチャのローカルOCR追加（AZC X pro v3.1.8）& ヘバ 3部リーグバッジ・マイク/挨拶即答", "summary": "残高キャプチャ画像は端末内だけでローカルOCR（Tesseract.js 遅延読み込み）で読み取り、プレビュー表で確認してから一括反映します。ヘバには 🎤 マイク・音声入力、挨拶即答、銘柄吹き出しの3部リーグバッジを追加しました。"}}, {"id": "2026-12-25-auto-analyze-feedback", "date": "2026-12-25", "version": "azc.kr v3.1.9", "ko": {"title": "🔄 신규 종목 자동 분석·반영 안내 & AZC 피드백 통합 폼 오픈", "summary": "[+ 종목 추가]로 요청한 미등록 종목도 자동 분석·반영되고, 전체 268+종목은 기존처럼 매주 화요일 정기 업데이트돼요. /pro/·/chat/·/sheet/ ≡ 메뉴의 문제 신고·의견 보내기가 통합 AZC 피드백 폼으로 연결됐어요."}, "en": {"title": "🔄 Auto-analysis for newly requested tickers & unified AZC feedback form", "summary": "Tickers requested via [+ Add stock] are auto-analyzed and reflected, while all 268+ tickers update every Tuesday as before. Bug report and feedback in the ≡ menu of /pro/·/chat/·/sheet/ now go to the unified AZC feedback form."}, "ja": {"title": "🔄 新規銘柄の自動分析・反映のご案内 & AZCフィードバック統合フォーム公開", "summary": "[+ 銘柄追加] でリクエストした未登録銘柄も自動で分析・反映され、登録済みの全268+銘柄は従来どおり毎週火曜日に更新されます。/pro/・/chat/・/sheet/ の ≡ メニューの問題報告・意見送信が統合AZCフィードバックフォームにつながりました。"}}, {"id": "2026-12-24-beta100-gift-mail", "date": "2026-12-24", "version": "azc.kr v2.4 · beta100", "ko": {"title": "📝 beta100 자체 신청 폼 전환 · AZC 악보집 선물 코드 발급 · contact@azc.kr 발신 연동", "summary": "beta100.html이 자체 HTML 신청 폼으로 접수하고, AZC 악보집 1회용 선물 코드(YT-XXXX-XXXX)를 발급해요. 자동 메일은 contact@azc.kr 주소로 발송돼요."}, "en": {"title": "📝 beta100 native signup form · AZC Sheet Library gift codes · contact@azc.kr sender linked", "summary": "beta100.html now takes applications through its own HTML form, and AZC Sheet Library issues one-time gift codes (YT-XXXX-XXXX). Automated mail is sent from contact@azc.kr."}, "ja": {"title": "📝 beta100 独自申込フォームへ移行 · AZC 楽譜集 ギフトコード発行 · contact@azc.kr 送信連携", "summary": "beta100.html は独自のHTML申込フォームで受付し、AZC 楽譜集の1回限りギフトコード（YT-XXXX-XXXX）を発行します。自動メールは contact@azc.kr から送信されます。"}}, {"id": "2026-12-23-login-gate", "date": "2026-12-23", "version": "AZC X pro", "ko": {"title": "🔐 AZC X pro 회원 전용 로그인 게이트 오픈", "summary": "AZC X pro는 등록된 이메일과 개인 로그인 코드(AZC-XXXX)로만 들어갈 수 있어요. 공개 초대 링크는 로그인 코드와 분리된 ?ref=R-XXXXXX 형식이에요."}, "en": {"title": "🔐 AZC X pro members-only login gate opened", "summary": "AZC X pro is accessible only with a registered email and personal login code (AZC-XXXX). Public invite links use a separate ?ref=R-XXXXXX format."}, "ja": {"title": "🔐 AZC X pro 会員専用ログインゲート公開", "summary": "AZC X pro は登録メールアドレスと個人ログインコード（AZC-XXXX）でのみ利用できます。公開招待リンクはログインコードと分離した ?ref=R-XXXXXX 形式です。"}}];
+      var toggle = document.getElementById("azcPastToggle");
+      var panel = document.getElementById("azcPastPanel");
+      var label = document.getElementById("azcPastLabel");
+      if (!toggle || !panel) return;
+      var items = FALLBACK.slice();
+      var fetched = false, busy = false;
+
+      function curLang() {
+        var l = String(document.documentElement.getAttribute("lang") || "ko").toLowerCase().split("-")[0];
+        return (l === "en" || l === "ja") ? l : "ko";
+      }
+      function labelFor(n, l) {
+        if (l === "en") return "📋 Past notices (" + n + ")";
+        if (l === "ja") return "📋 過去のお知らせ（" + n + "件）";
+        return "📋 지난 공지 (" + n + "건)";
+      }
+      function render() {
+        var l = curLang();
+        if (label) label.textContent = labelFor(items.length, l);
+        panel.textContent = "";
+        if (!items.length) return;
+        var frag = document.createDocumentFragment();
+        items.forEach(function (it) {
+          var o = (it && (it[l] || it.ko)) || {};
+          var li = document.createElement("li");
+          li.className = "azc-upd-past-item";
+          var d = document.createElement("span");
+          d.className = "azc-upd-past-date";
+          d.textContent = (it && it.date) || "";
+          var t = document.createElement("strong");
+          t.className = "azc-upd-past-title";
+          t.textContent = o.title || "";
+          var sm = document.createElement("span");
+          sm.className = "azc-upd-past-sum";
+          sm.textContent = o.summary || "";
+          li.appendChild(d); li.appendChild(t); li.appendChild(sm);
+          frag.appendChild(li);
+        });
+        panel.appendChild(frag);
+      }
+      function load() {
+        if (fetched || busy) return;
+        busy = true;
+        try {
+          fetch("notices.json", { cache: "no-cache" })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+              var list = data && (Array.isArray(data) ? data : data.notices);
+              if (Array.isArray(list) && list.length) { items = list; fetched = true; render(); }
+            })
+            .catch(function () {})
+            .then(function () { busy = false; });
+        } catch (e) { busy = false; }
+      }
+      toggle.addEventListener("click", function () {
+        var open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", open ? "false" : "true");
+        panel.hidden = open;
+        if (!open) load();
+      });
+      var langBtns = document.querySelectorAll(".azc-lang-btn");
+      for (var i = 0; i < langBtns.length; i++) {
+        langBtns[i].addEventListener("click", function () { setTimeout(render, 0); });
+      }
+      render();
+    })();
   </script>
 </body>
 </html>
