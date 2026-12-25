@@ -2762,7 +2762,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.2.3 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.2.4 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3060,7 +3060,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 .azcx-auth-desc{margin:0 0 20px;font-size:13.5px;line-height:1.55;color:#a9bbd6;}
 .azcx-auth-field{text-align:left;margin-bottom:12px;}
 .azcx-auth-field label{display:block;font-size:12.5px;font-weight:700;color:#cbd5e1;margin-bottom:6px;}
-.azcx-auth-field input{width:100%;box-sizing:border-box;padding:12px 13px;border-radius:11px;border:1px solid rgba(148,163,184,0.3);background:#0b1426;color:#f8fafc;font-size:15px;outline:none;transition:border-color .15s;}
+.azcx-auth-field input{width:100%;box-sizing:border-box;padding:12px 13px;border-radius:11px;border:1px solid rgba(148,163,184,0.3);background:#0b1426;color:#f8fafc;font-size:16px;outline:none;transition:border-color .15s;}
 .azcx-auth-field input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,0.2);}
 .azcx-auth-btn{width:100%;margin-top:6px;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#1670e8 0%,#2563eb 100%);color:#fff;font-size:15px;font-weight:800;cursor:pointer;}
 .azcx-auth-btn:disabled{opacity:0.65;cursor:wait;}
@@ -3080,7 +3080,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 .azcx-auth-desc{margin-bottom:8px;font-size:12px;line-height:1.42;}
 .azcx-auth-field{margin-bottom:6px;}
 .azcx-auth-field label{margin-bottom:3px;font-size:12px;}
-.azcx-auth-field input{padding:7px 11px;font-size:14px;}
+.azcx-auth-field input{padding:7px 11px;font-size:16px;}
 .azcx-auth-btn{margin-top:3px;padding:11px;min-height:44px;font-size:14.5px;}
 .azcx-auth-err{min-height:12px;margin:4px 0 1px;font-size:12px;}
 .azcx-auth-divider{margin:7px 0 5px;}
@@ -3099,9 +3099,11 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 #azcxAuthInstallBtn{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:10px 12px;border-radius:11px;border:1px solid rgba(96,165,250,0.35);background:rgba(22,112,232,0.12);color:#bfdbfe;font-size:13px;font-weight:700;cursor:pointer;}
 #azcxAuthInstallBtn:hover{background:rgba(22,112,232,0.22);}
 #azcxAuthInstallBtn[hidden]{display:none!important;}
-#azcxInstallGuide{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,18,0.72);backdrop-filter:blur(4px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;}
+#azcxInstallGuide{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:12px;width:100%;max-width:100vw;box-sizing:border-box;background:rgba(3,7,18,0.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;}
 #azcxInstallGuide.open{display:flex;}
-.azcx-install-card{width:100%;max-width:390px;max-height:84vh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;padding:0;border-radius:20px;background:#111c30;border:1px solid rgba(120,165,255,0.22);box-shadow:0 24px 60px rgba(0,0,0,0.45);color:#e8eef8;text-align:left;}
+body:has(#azcxInstallGuide.open){overflow:hidden;}
+#azcxInstallGuide *{box-sizing:border-box;}
+.azcx-install-card{width:100%;max-width:min(390px,calc(100vw - 24px));max-height:min(84vh,84dvh);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;padding:0;border-radius:20px;background:#111c30;border:1px solid rgba(120,165,255,0.22);box-shadow:0 24px 60px rgba(0,0,0,0.45);color:#e8eef8;text-align:left;}
 .azcx-install-head{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 10px;}
 .azcx-install-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 18px 6px;}
 .azcx-install-foot{flex-shrink:0;padding:10px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(148,163,184,0.18);background:#111c30;}
@@ -3157,7 +3159,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.3</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.4</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3829,7 +3831,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.2.3: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.2.4: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -3906,6 +3908,17 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           <span class="guide-banner-cta" id="guideBannerCta">사용 가이드 ›</span>
         </button>
 
+        <button class="tr-menu-item" id="btnMenuInstall" type="button" hidden>
+          <div class="tr-menu-left">
+            <span aria-hidden="true" style="font-size:17px;line-height:1;flex-shrink:0;">📲</span>
+            <div>
+              <div class="tr-menu-title" id="menuInstallTitle">앱으로 설치하기</div>
+              <div class="tr-menu-sub" id="menuInstallSub">홈 화면 · 작업 표시줄에 AZC X pro 아이콘 추가</div>
+            </div>
+          </div>
+          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        </button>
+
         <button class="tr-menu-item" id="btnMenuTax" type="button">
           <div class="tr-menu-left">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-tag"></use></svg>
@@ -3959,7 +3972,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.2.3 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.2.4 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -4179,7 +4192,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.2.3) ===
+    // === AZC X Live API (Google Apps Script, v3.2.4) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -4334,7 +4347,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.2.3 · ${cat.count || cat.stocks.length}종목` : "v3.2.3 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.2.4 · ${cat.count || cat.stocks.length}종목` : "v3.2.4 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -5950,7 +5963,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.2.3 Live API",
+        refreshSub: "v3.2.4 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -6013,7 +6026,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.2.3 Live API",
+        refreshSub: "v3.2.4 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -6075,7 +6088,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.2.3 Live API",
+        refreshSub: "v3.2.4 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6428,7 +6441,7 @@ function pkBindSlides() {
       pkSetDots(dots);
     }
 
-    // v3.2.3: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    // v3.2.4: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
     const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
     let pkSexyHlTimer = 0;
     function pkRevealSexyProfile() {
@@ -6625,7 +6638,7 @@ function pkBindSlides() {
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
       });
-      // v3.2.3: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      // v3.2.4: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
         if (el("syncBackdrop")) return;
         const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
@@ -6910,6 +6923,7 @@ function pkBindSlides() {
       });
       if (typeof window.azcxSyncApplyLang === "function") window.azcxSyncApplyLang();
       if (typeof window.azcxPinLockApplyLang === "function") window.azcxPinLockApplyLang();
+      if (typeof window.azcxInstallApplyLang === "function") window.azcxInstallApplyLang();
     }
 
     function getTaxRate() {
@@ -7111,7 +7125,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.2.3`,
+        `App: AZC X PRO v3.2.4`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -7278,7 +7292,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.3), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.4), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -7309,6 +7323,16 @@ function pkBindSlides() {
             <div class="guide-step"><span class="guide-num">1</span><div><strong>⋮ 메뉴 스크롤</strong>: PC나 화면이 작을 때는 <strong>⋮</strong> 메뉴 하단의 고정된 <strong>▲ / ▼ 스크롤 버튼</strong> 또는 얇은 스크롤바로 내려가 <strong>문제 신고 · 의견 보내기 · 제휴 문의 · 계정 정보 복사</strong>까지 닿을 수 있습니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>무료 회원 가입 (Beta 신청)</strong>: 로그인 화면에서 이메일과 개인 코드(<code>AZC-XXXX</code>)를 입력해 시작합니다. 아직 회원이 아니면 로그인 화면 아래 <strong>무료 회원 가입 (Beta 신청)</strong> 링크로 신청하세요 — 같은 단계에서 이메일과 <code>AZC-XXXX</code> 코드가 발급됩니다.</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div><strong>📲 홈 화면 앱 설치</strong>: <strong>📲 앱 설치</strong> 버튼(로그인 화면에도 있음)을 누르면 설치 방법이 뜹니다. Android Chrome은 오른쪽 위 <code>⋮</code> → <code>홈 화면에 추가</code> 또는 <code>앱 설치</code>, iPhone Safari는 아래 <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>. 설치 후에는 설치 버튼이 사라지고 앱처럼 전체 화면으로 열립니다.</div></div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">📲 앱으로 설치하기 (Android Chrome · iPhone Safari · PC Chrome/Edge)</div>
+            <div class="guide-kv">
+              <div class="guide-kv-row"><span class="guide-kv-k">진입</span><span class="guide-kv-v"><strong>⋮ 메뉴 → 📲 앱으로 설치하기</strong> (로그인 화면·좌측 하단 📲 앱 설치 버튼도 같은 기능). 설치 창을 바로 띄울 수 있는 브라우저면 한 번에 설치됩니다.</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Android · Chrome</span><span class="guide-kv-v">오른쪽 위 <code>⋮</code> → <code>앱 설치</code> 또는 <code>홈 화면에 추가</code> → <code>설치</code></span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">iPhone · Safari</span><span class="guide-kv-v">아래 <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code></span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">PC · Chrome / Edge</span><span class="guide-kv-v">주소창 오른쪽 <code>⊕ 설치</code> 아이콘 → <code>설치</code> → 작업 표시줄 아이콘 우클릭 → <code>작업 표시줄에 고정</code></span></div>
+            </div>
+            <div class="guide-tip"><strong>한 번만 설치하면</strong> 주소창 없이 전체 화면으로 열리고, 설치 후에는 설치 버튼이 자동으로 사라집니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">5. 데이터 관리 및 기기 이전</div>
@@ -7469,6 +7493,16 @@ function pkBindSlides() {
             <div class="guide-step"><span class="guide-num">3</span><div><strong>Mobile refresh tip</strong>: pull down in Chrome / Samsung Internet, tap <code>↻</code> in the KakaoTalk in-app browser, or swipe-close the installed app and reopen its icon to load the latest screen.</div></div>
           </div>
           <div class="guide-card">
+            <div class="guide-card-title">📲 Install as app (Android Chrome · iPhone Safari · PC Chrome/Edge)</div>
+            <div class="guide-kv">
+              <div class="guide-kv-row"><span class="guide-kv-k">Entry</span><span class="guide-kv-v"><strong>⋮ menu → 📲 Install as app</strong> (the login-screen and bottom-left 📲 buttons do the same). Browsers that support the install prompt open it in one tap.</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Android · Chrome</span><span class="guide-kv-v">Top-right <code>⋮</code> → <code>Install app</code> or <code>Add to Home screen</code> → <code>Install</code></span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">iPhone · Safari</span><span class="guide-kv-v"><code>Share □↑</code> → <code>Add to Home Screen</code> → <code>Add</code></span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">PC · Chrome / Edge</span><span class="guide-kv-v">Click the <code>⊕ Install</code> icon at the right of the address bar → <code>Install</code> → right-click the taskbar icon → <code>Pin to taskbar</code></span></div>
+            </div>
+            <div class="guide-tip"><strong>Install once</strong> to open it full screen without the address bar; the install button disappears after installing.</div>
+          </div>
+          <div class="guide-card">
             <div class="guide-card-title">3. Data Storage & Moving Devices</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>Stored only in this browser</strong>: by default, holdings, quantities, average cost, valuation, CSV contents and notes stay in this browser's <code>localStorage</code>. If you turn on <strong>PC↔Phone AES-256 Encrypted Sync</strong> in the ⋮ menu, only ciphertext encrypted in your browser is uploaded to the server (<code>UserSync</code> sheet); other members and the operator cannot read it.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>What the server sees</strong>: login verification (email + personal code), ticker names only for quotes and scores (no quantities or amounts), the requested ticker when adding an unlisted stock, and — when sync is on — only an <strong>AES-256-GCM ciphertext</strong>.</div></div>
@@ -7610,6 +7644,16 @@ function pkBindSlides() {
             <div class="guide-step"><span class="guide-num">1</span><div><strong>무료 회원 가입 (Beta 신청)</strong>：ログイン画面でメールアドレスと個人コード（<code>AZC-XXXX</code>）を入力して開始します。未登録の方はログイン画面下の <strong>무료 회원 가입 (Beta 신청)</strong> から申し込み — 同じ手順でメールアドレスと <code>AZC-XXXX</code> コードが発行されます。</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>📲 ホーム画面にアプリをインストール</strong>：<strong>📲 앱 설치</strong> ボタン（ログイン画面にもあり）を押すと手順が表示されます。Android Chrome は右上 <code>⋮</code> → <code>홈 화면에 추가</code> または <code>앱 설치</code>、iPhone Safari は下の <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>。インストール後はボタンが消え、アプリのように全画面で開きます。</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div><strong>モバイル更新のヒント</strong>：Chrome・Samsung Internet は画面を下に引っぱって更新、KakaoTalk アプリ内ブラウザは右上の <code>↻</code>、ホーム画面アプリは最近使ったアプリからスワイプで閉じてアイコンを再度開くと最新画面を読み込みます。</div></div>
+          </div>
+          <div class="guide-card">
+            <div class="guide-card-title">📲 アプリとしてインストール（Android Chrome・iPhone Safari・PC Chrome/Edge）</div>
+            <div class="guide-kv">
+              <div class="guide-kv-row"><span class="guide-kv-k">入口</span><span class="guide-kv-v"><strong>⋮ メニュー → 📲 アプリとしてインストール</strong>（ログイン画面・左下の 📲 ボタンも同じ）。インストール画面に対応するブラウザでは1タップでインストールできます。</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Android · Chrome</span><span class="guide-kv-v">右上の <code>⋮</code> → <code>アプリをインストール</code> または <code>ホーム画面に追加</code> → <code>インストール</code></span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">iPhone · Safari</span><span class="guide-kv-v">下の <code>共有 □↑</code> → <code>ホーム画面に追加</code> → <code>追加</code></span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">PC · Chrome / Edge</span><span class="guide-kv-v">アドレスバー右の <code>⊕ インストール</code> アイコン → <code>インストール</code> → タスクバーのアイコンを右クリック → <code>タスクバーにピン留め</code></span></div>
+            </div>
+            <div class="guide-tip"><strong>一度インストールするだけ</strong>でアドレスバーなしの全画面で開け、インストール後はボタンが自動的に消えます。</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">3. データ管理と端末の移行</div>
@@ -9171,7 +9215,7 @@ function pkBindSlides() {
       return changed;
     }
 
-// ===== v3.2.3: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
+// ===== v3.2.4: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
 let anPlanInclude = true; // 예정 거래(오늘 이후 날짜) 포함 토글 (예정 거래가 없으면 UI 숨김)
 let anPlanFormOpen = false;
 let anPlanEditId = "";
@@ -10889,7 +10933,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       });
     })();
 
-    // --- v3.2.3 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.2.4 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
@@ -11807,7 +11851,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 })();
 </script>
 <script id="azcx-pin-lock-js">
-/* === v3.2.3 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
+/* === v3.2.4 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
  * - opt-in: PIN을 등록하지 않은 사용자는 기존과 100% 동일하게 동작 (갑자기 잠기지 않음)
  * - 저장: azc_pro_pin_v1 {v,email,algo,salt,hash,createdAt} — 평문 PIN 절대 저장 안 함(SHA-256 + 16바이트 랜덤 salt)
  *         azc_pro_bio_v1 {v,email,credId,createdAt} — 이 기기(플랫폼 인증기) credentialId (base64url)
@@ -12173,13 +12217,13 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 
   // ---------------- DOM injection ----------------
   var CSS = "" +
-    "#azcxPinLock,#azcxPinSetup,#azcxPinLogout,#azcxPinPrompt,#azcxPinConfirm{position:fixed;inset:0;z-index:100100;display:none;align-items:flex-start;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(circle at top,#142544 0%,#0b1324 55%,#070c18 100%);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans KR\",sans-serif;color:#e8eef8;box-sizing:border-box;}" +
+    "#azcxPinLock,#azcxPinSetup,#azcxPinLogout,#azcxPinPrompt,#azcxPinConfirm{position:fixed;inset:0;z-index:100100;display:none;align-items:flex-start;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(circle at top,#142544 0%,#0b1324 55%,#070c18 100%);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans KR\",sans-serif;color:#e8eef8;box-sizing:border-box;width:100%;max-width:100vw;}" +
     "#azcxPinSetup{z-index:100110;}" +
     "#azcxPinLogout,#azcxPinPrompt,#azcxPinConfirm{z-index:100120;background:rgba(3,7,18,0.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;}" +
     "#azcxPinLock.show,#azcxPinSetup.show,#azcxPinLogout.show,#azcxPinPrompt.show,#azcxPinConfirm.show{display:flex;}" +
     "#azcxPinLock *,#azcxPinSetup *,#azcxPinLogout *,#azcxPinPrompt *,#azcxPinConfirm *{box-sizing:border-box;}" +
     "body:has(#azcxPinLock.show),body:has(#azcxPinSetup.show),body:has(#azcxPinLogout.show),body:has(#azcxPinPrompt.show){overflow:hidden;}" +
-    ".azcx-pin-card{width:100%;max-width:372px;margin:auto 0;flex-shrink:0;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}" +
+    ".azcx-pin-card{width:100%;max-width:min(372px,calc(100vw - 24px));margin:auto 0;flex-shrink:0;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}" +
     ".azcx-pin-logo{display:inline-flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:800;font-size:19px;letter-spacing:-0.02em;color:#fff;}" +
     ".azcx-pin-logo img{width:auto;height:32px;max-width:100px;padding:2px 6px;border-radius:9px;object-fit:contain;background:#fff;}" +
     ".azcx-pin-badge{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(22,112,232,0.18);border:1px solid rgba(96,165,250,0.35);color:#93c5fd;font-size:12px;font-weight:700;}" +
@@ -12201,7 +12245,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     ".azcx-pin-pad button.azcx-pin-bio{font-size:12.5px;font-weight:700;line-height:1.2;color:#bfdbfe;background:rgba(22,112,232,0.2);border-color:rgba(96,165,250,0.4);}" +
     ".azcx-pin-pad button.azcx-pin-off{visibility:hidden;pointer-events:none;}" +
     ".azcx-pin-pad button.azcx-pin-del{font-size:18px;}" +
-    ".azcx-pin-btn{display:block;width:100%;box-sizing:border-box;margin-top:8px;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,0.3);background:rgba(148,163,184,0.12);color:#e2e8f0;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}" +
+    ".azcx-pin-btn{display:block;width:100%;box-sizing:border-box;margin-top:8px;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,0.3);background:rgba(148,163,184,0.12);color:#e2e8f0;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer;}" +
     ".azcx-pin-btn:active{transform:scale(0.985);}" +
     ".azcx-pin-btn.primary{border:none;background:linear-gradient(135deg,#1670e8 0%,#2563eb 100%);color:#fff;}" +
     ".azcx-pin-btn.danger{border-color:rgba(244,63,94,0.45);background:rgba(244,63,94,0.12);color:#fda4af;}" +
@@ -12217,7 +12261,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     ".azcx-pin-chip.on{background:rgba(34,197,94,0.16);color:#86efac;border:1px solid rgba(74,222,128,0.35);}" +
     ".azcx-pin-note{margin:6px 0 2px;padding:9px 11px;border-radius:10px;background:rgba(245,200,91,0.12);border:1px solid rgba(245,200,91,0.3);color:#fde68a;font-size:12px;line-height:1.45;text-align:left;}" +
     ".azcx-pin-note[hidden]{display:none!important;}" +
-    ".azcx-pin-msg-card{width:100%;max-width:372px;flex-shrink:0;background:#111c30;border:1px solid rgba(120,165,255,0.22);border-radius:18px;padding:20px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}" +
+    ".azcx-pin-msg-card{width:100%;max-width:min(372px,calc(100vw - 24px));flex-shrink:0;background:#111c30;border:1px solid rgba(120,165,255,0.22);border-radius:18px;padding:20px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}" +
     ".azcx-pin-msg-card h3{margin:0 0 8px;font-size:16.5px;font-weight:800;color:#fff;line-height:1.35;}" +
     ".azcx-pin-msg-card p{margin:0 0 8px;font-size:13px;line-height:1.5;color:#a9bbd6;white-space:pre-line;}" +
     "#menuPinBox .btn-row{display:flex;flex-direction:column;gap:8px;}" +
@@ -12385,6 +12429,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     set("azcxPinSetupDesc", t.setupDesc);
     set("azcxPinSetupClose", t.close);
     set("azcxPinSetupCancel", t.cancel);
+    set("azcxPinBtnRemove", t.removePin); /* azcxPinBtnRemoveLabel324: v3.2.4에서 라벨 누락 → 빈 빨간 버튼 */
     set("azcxPinLogoutTitle", t.logoutTitle);
     set("azcxPinLogoutDesc", t.logoutDesc);
     set("azcxPinLogoutLock", t.logoutLock);
@@ -12455,7 +12500,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     }
     if (note) note.hidden = !!bioAvailable;
     var btnRemove = R("azcxPinBtnRemove");
-    if (btnRemove) btnRemove.hidden = !hasPin;
+    if (btnRemove) { btnRemove.hidden = !hasPin; btnRemove.textContent = t.removePin; }
     // lock screen bio button + desc
     var bioBtn = R("azcxPinLockPadBio");
     var showBio = !!(hasBio && bioAvailable);
@@ -12478,8 +12523,8 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var sw = R("azcxPinLockSwitch"); if (sw) sw.hidden = !isWeb;
     var foot = R("azcxPinLockFoot"); if (foot) foot.hidden = !isWeb;
     renderWho(); refreshUI();
+    settleViewport(lockEl);
     lockEl.classList.add("show"); lockEl.setAttribute("aria-hidden", "false");
-    try { lockEl.scrollTop = 0; } catch (e) {}
   }
   function hideLock() {
     if (!lockEl) return;
@@ -12572,6 +12617,16 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var mb = el("menuBackdrop"); if (mb) mb.classList.remove("open");
   }
 
+  // ---------------- viewport safety (v3.2.4) ----------------
+  function settleViewport(ov, resetPage) {
+    try {
+      var ae = document.activeElement;
+      if (ae && ae !== document.body && typeof ae.blur === "function") ae.blur();
+      if (resetPage) window.scrollTo(0, 0);
+      if (ov) ov.scrollTop = 0;
+    } catch (e) {}
+  }
+
   // ---------------- setup modal ----------------
   function openSetup(startNew) {
     ensureInit(); applyTexts(); refreshUI();
@@ -12579,6 +12634,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     setupMsg("");
     setupMain.hidden = false; setupPadWrap.hidden = true;
     padState.active = false;
+    settleViewport(setupEl);
     setupEl.classList.add("show"); setupEl.setAttribute("aria-hidden", "false");
     if (startNew) startPad("new", { then: "save" });
   }
@@ -12674,6 +12730,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       R("azcxPinConfirmMsg").textContent = String(msg || "");
       R("azcxPinConfirmOk").textContent = okLabel || T().confirmOk;
       R("azcxPinConfirmCancel").textContent = T().cancel;
+      settleViewport(confirmEl);
       confirmEl.classList.add("show"); confirmEl.setAttribute("aria-hidden", "false");
     });
   }
@@ -12689,6 +12746,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     logoutCb = onLogout || function () {};
     var btnLock = R("azcxPinLogoutLock");
     if (btnLock) btnLock.hidden = !currentLockApplicable();
+    settleViewport(logoutEl);
     logoutEl.classList.add("show"); logoutEl.setAttribute("aria-hidden", "false");
   }
   function closeLogoutDialog() {
@@ -12702,6 +12760,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     lsDel(K_LOCKED); setFail(0);
     if (pinApplies(loadPin())) { refreshUI(); return; }
     ensureInit(); applyTexts();
+    settleViewport(promptEl, true);
     promptEl.classList.add("show"); promptEl.setAttribute("aria-hidden", "false");
   }
   function closePrompt() {
@@ -12973,20 +13032,21 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 <div id="azcxInstallGuide" role="dialog" aria-modal="true" aria-labelledby="azcxInstallGuideTitle">
   <div class="azcx-install-card">
     <div class="azcx-install-head">
-      <h3 id="azcxInstallGuideTitle">📲 홈 화면에 앱 설치</h3>
+      <h3 id="azcxInstallGuideTitle">📲 앱으로 설치하기</h3>
       <button id="azcxInstallGuideX" class="azcx-install-x" type="button" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="azcx-install-body">
-      <p class="azcx-install-sub">AZC X Pro를 홈 화면 아이콘으로 추가하면 앱처럼 전체 화면으로 바로 열 수 있습니다.</p>
+      <p class="azcx-install-sub" id="azcxInstallSub">AZC X Pro를 홈 화면(PC는 작업 표시줄)에 앱처럼 설치하면 주소창 없이 전체 화면으로 바로 열 수 있습니다.</p>
       <div class="azcx-install-step">
-        <strong>Android · Chrome</strong>
-        오른쪽 위 <code>⋮</code> 메뉴 → <code>홈 화면에 추가</code> 또는 <code>앱 설치</code>를 눌러 주세요.
+        <strong id="azcxInstallStep1Title">Android · Chrome</strong><span id="azcxInstallStep1Body">오른쪽 위 <code>⋮</code> → <code>앱 설치</code> 또는 <code>홈 화면에 추가</code> → <code>설치</code>를 눌러 주세요.</span>
       </div>
       <div class="azcx-install-step">
-        <strong>iPhone · Safari</strong>
-        아래 <code>공유 □↑</code> 버튼 → <code>홈 화면에 추가</code> → <code>추가</code>를 눌러 주세요.
+        <strong id="azcxInstallStep2Title">iPhone · Safari</strong><span id="azcxInstallStep2Body">아래 <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>를 눌러 주세요.</span>
       </div>
-      <p class="azcx-install-tip">설치한 뒤에는 이 버튼이 자동으로 사라집니다.</p>
+      <div class="azcx-install-step">
+        <strong id="azcxInstallStep3Title">PC · Chrome / Edge</strong><span id="azcxInstallStep3Body">주소창 오른쪽 <code>⊕ 설치</code> 아이콘 → <code>설치</code>. 설치 후 작업 표시줄 아이콘을 우클릭 → <code>작업 표시줄에 고정</code>을 누르면 앱처럼 바로 열 수 있어요.</span>
+      </div>
+      <p class="azcx-install-tip" id="azcxInstallTip">설치한 뒤에는 이 설치 버튼이 자동으로 사라집니다. 스마트폰·PC 브라우저에서 <b>https://www.azc.kr/pro/</b>를 열어 한 번만 설치해 두면 돼요.</p>
     </div>
     <div class="azcx-install-foot">
       <button id="azcxInstallGuideClose" type="button">닫기</button>
@@ -13000,11 +13060,65 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   var installed = false;
   var pill = document.getElementById("azcxInstallPill");
   var gateBtn = document.getElementById("azcxAuthInstallBtn");
+  var menuBtn = document.getElementById("btnMenuInstall");
   var gate = document.getElementById("azcxAuthGate");
   var guide = document.getElementById("azcxInstallGuide");
   var guideClose = document.getElementById("azcxInstallGuideClose");
   var guideX = document.getElementById("azcxInstallGuideX");
   var KEY = "azcx_member_session_v1";
+
+  var INSTALL_T = {
+    ko: {
+      menuTitle: "앱으로 설치하기", menuSub: "홈 화면 · 작업 표시줄에 AZC X pro 아이콘 추가",
+      gateBtn: "📲 앱으로 설치하기", pill: "📲 앱 설치",
+      title: "📲 앱으로 설치하기",
+      sub: "AZC X Pro를 홈 화면(PC는 작업 표시줄)에 앱처럼 설치하면 주소창 없이 전체 화면으로 바로 열 수 있습니다.",
+      s1t: "Android · Chrome", s1b: "오른쪽 위 <code>⋮</code> → <code>앱 설치</code> 또는 <code>홈 화면에 추가</code> → <code>설치</code>. <b>⋮ 메뉴 → 📲 앱으로 설치하기</b>를 누르면 설치 창이 바로 뜹니다.",
+      s2t: "iPhone · Safari", s2b: "아래 <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>를 눌러 주세요.",
+      s3t: "PC · Chrome / Edge", s3b: "주소창 오른쪽 <code>⊕ 설치</code> 아이콘 → <code>설치</code>. 설치 후 작업 표시줄 아이콘을 우클릭 → <code>작업 표시줄에 고정</code>을 누르면 앱처럼 바로 열 수 있어요.",
+      tip: "설치한 뒤에는 이 설치 버튼이 자동으로 사라집니다. 스마트폰·PC 브라우저에서 <b>https://www.azc.kr/pro/</b>를 열어 한 번만 설치해 두면 돼요.",
+      close: "닫기", xAria: "닫기"
+    },
+    en: {
+      menuTitle: "Install as app", menuSub: "Add AZC X pro to your home screen · taskbar",
+      gateBtn: "📲 Install as app", pill: "📲 Install app",
+      title: "📲 Install as app",
+      sub: "Install AZC X Pro like an app on your home screen (or taskbar on PC) to open it full screen without the address bar.",
+      s1t: "Android · Chrome", s1b: "Top-right <code>⋮</code> → <code>Install app</code> or <code>Add to Home screen</code> → <code>Install</code>. Tap <b>⋮ menu → 📲 Install as app</b> to open the install prompt directly.",
+      s2t: "iPhone · Safari", s2b: "Tap <code>Share □↑</code> → <code>Add to Home Screen</code> → <code>Add</code>.",
+      s3t: "PC · Chrome / Edge", s3b: "Click the <code>⊕ Install</code> icon at the right of the address bar → <code>Install</code>. Then right-click the taskbar icon → <code>Pin to taskbar</code>.",
+      tip: "Once installed, this install button disappears automatically. Open <b>https://www.azc.kr/pro/</b> once on your phone or PC to install it.",
+      close: "Close", xAria: "Close"
+    },
+    ja: {
+      menuTitle: "アプリとしてインストール", menuSub: "ホーム画面・タスクバーに AZC X pro アイコンを追加",
+      gateBtn: "📲 アプリとしてインストール", pill: "📲 アプリをインストール",
+      title: "📲 アプリとしてインストール",
+      sub: "AZC X Pro をホーム画面（PC はタスクバー）にアプリのようにインストールすると、アドレスバーなしの全画面ですぐ開けます。",
+      s1t: "Android · Chrome", s1b: "右上の <code>⋮</code> → <code>アプリをインストール</code> または <code>ホーム画面に追加</code> → <code>インストール</code>。<b>⋮ メニュー → 📲 アプリとしてインストール</b> を押すとインストール画面がすぐ開きます。",
+      s2t: "iPhone · Safari", s2b: "下の <code>共有 □↑</code> → <code>ホーム画面に追加</code> → <code>追加</code> を押します。",
+      s3t: "PC · Chrome / Edge", s3b: "アドレスバー右の <code>⊕ インストール</code> アイコン → <code>インストール</code>。インストール後、タスクバーのアイコンを右クリック → <code>タスクバーにピン留め</code>。",
+      tip: "インストール後はこのボタンが自動的に消えます。スマートフォン・PC のブラウザで <b>https://www.azc.kr/pro/</b> を一度開いてインストールしてください。",
+      close: "閉じる", xAria: "閉じる"
+    }
+  };
+  function curLang() { try { var l = localStorage.getItem("dash_lang"); return (l === "en" || l === "ja") ? l : "ko"; } catch (e) { return "ko"; } }
+  function applyInstallLang() {
+    var t = INSTALL_T[curLang()] || INSTALL_T.ko;
+    function setText(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
+    function setHtml(id, v) { var e = document.getElementById(id); if (e) e.innerHTML = v; }
+    setText("menuInstallTitle", t.menuTitle); setText("menuInstallSub", t.menuSub);
+    if (gateBtn) gateBtn.textContent = t.gateBtn;
+    if (pill) pill.textContent = t.pill;
+    setText("azcxInstallGuideTitle", t.title); setText("azcxInstallSub", t.sub);
+    setText("azcxInstallStep1Title", t.s1t); setHtml("azcxInstallStep1Body", t.s1b);
+    setText("azcxInstallStep2Title", t.s2t); setHtml("azcxInstallStep2Body", t.s2b);
+    setText("azcxInstallStep3Title", t.s3t); setHtml("azcxInstallStep3Body", t.s3b);
+    setHtml("azcxInstallTip", t.tip); setText("azcxInstallGuideClose", t.close);
+    if (guideX) guideX.setAttribute("aria-label", t.xAria);
+  }
+  window.azcxInstallApplyLang = applyInstallLang;
+  window.azcxInstallOpen = function () { openGuide("api", true); };
 
   function isStandalone() {
     try {
@@ -13022,16 +13136,24 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   function isLoggedIn() {
     return !!gate && gate.classList.contains("hidden") && hasSession();
   }
+  function isMini() { return !gate; } /* 게이트 없는 피클 미니앱은 설치 UI 숨김 */
   function sync() {
     var standalone = isStandalone();
-    var showPill = !standalone && !installed && isLoggedIn();
+    var webOk = !isMini();
+    var showPill = webOk && !standalone && !installed && isLoggedIn();
     if (pill) pill.classList.toggle("show", showPill);
-    if (gateBtn) gateBtn.hidden = standalone || installed;
+    if (gateBtn) gateBtn.hidden = !webOk || standalone || installed;
+    if (menuBtn) menuBtn.hidden = !webOk || standalone || installed;
   }
-  function openGuide() {
+  function track(name, params) {
+    try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {}
+  }
+  function openGuide(source, skipTrack) {
     if (!guide) return;
+    applyInstallLang();
     guide.classList.add("open");
-    if (guideClose) guideClose.focus();
+    if (guideClose && guideClose.focus) try { guideClose.focus(); } catch (e) {}
+    if (!skipTrack) track("pwa_install_click", { source: source || "unknown", mode: "guide" });
   }
   function closeGuide() {
     if (guide) guide.classList.remove("open");
@@ -13041,9 +13163,17 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     deferredPrompt = null;
     if (pill) pill.classList.remove("show");
     if (gateBtn) gateBtn.hidden = true;
+    if (menuBtn) menuBtn.hidden = true;
     closeGuide();
   }
-  function installClick() {
+  function closeMenuSheet() {
+    var mb = document.getElementById("menuBackdrop");
+    if (mb) mb.classList.remove("open");
+  }
+  function installClick(source) {
+    closeMenuSheet();
+    var mode = deferredPrompt ? "prompt" : "guide";
+    track("pwa_install_click", { source: source || "unknown", mode: mode });
     if (deferredPrompt) {
       var evt = deferredPrompt;
       deferredPrompt = null;
@@ -13051,22 +13181,26 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
         evt.prompt();
         if (evt.userChoice && evt.userChoice.then) {
           evt.userChoice.then(function(choice) {
-            if (choice && choice.outcome === "accepted") hideAll();
+            if (choice && choice.outcome === "accepted") { hideAll(); track("pwa_installed", { source: source || "unknown" }); }
           }).catch(function() {});
         }
-      } catch (e) { openGuide(); }
+      } catch (e) { openGuide(source, true); }
       return;
     }
-    openGuide();
+    openGuide(source, true);
   }
 
   window.addEventListener("beforeinstallprompt", function(ev) {
     ev.preventDefault();
     deferredPrompt = ev;
   });
-  window.addEventListener("appinstalled", hideAll);
-  if (pill) pill.addEventListener("click", installClick);
-  if (gateBtn) gateBtn.addEventListener("click", installClick);
+  window.addEventListener("appinstalled", function() {
+    hideAll();
+    track("pwa_installed", { source: "appinstalled" });
+  });
+  if (pill) pill.addEventListener("click", function() { installClick("pill"); });
+  if (gateBtn) gateBtn.addEventListener("click", function() { installClick("auth_gate"); });
+  if (menuBtn) menuBtn.addEventListener("click", function() { installClick("menu"); });
   if (guideClose) guideClose.addEventListener("click", closeGuide);
   if (guideX) guideX.addEventListener("click", closeGuide);
   if (guide) {
@@ -13083,6 +13217,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     obs.observe(gate, { attributes: true, attributeFilter: ["class"] });
   }
   window.addEventListener("storage", sync);
+  applyInstallLang();
   sync();
 })();
 </script>
