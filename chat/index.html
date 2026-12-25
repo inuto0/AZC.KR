@@ -855,7 +855,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.1.5</span>
+            <span class="ver">v1.1.6</span>
           </div>
         </div>
       </div>
@@ -996,7 +996,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.1.5 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) + 🔄 최신 분석 요청 → Requested_Tickers 자동 접수(하루 5회·중복 방지) + 공유·링크·친구·설치·철학·정체성 자연어 즉답 + 📲 안드로이드 PWA 설치(manifest·SW·beforeinstallprompt)
+       해바 · v1.1.6 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력(미니앱 🎤 탭·"마이크·음성" 질문 시 자연어 즉답 말풍선 + azc.kr/chat/ 링크) + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) + 🔄 최신 분석 요청 → Requested_Tickers 자동 접수(하루 5회·중복 방지) + 공유·링크·친구·설치·철학·정체성 자연어 즉답 + 📲 안드로이드 PWA 설치(manifest·SW·beforeinstallprompt)
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(하루 5회 · 같은 종목 세션 중복 방지)
@@ -2314,6 +2314,7 @@
     var SHARE_ASK_RE = /공유|링크|친구|카톡|전달|보내\s*주|보내\s*줄|주소/;
     var INSTALL_ASK_RE = /설치|홈\s*화면|바탕\s*화면|앱으로|다운|아이폰|갤럭시|안드로이드|스마트폰|핸드폰|핸펀|폰에/;
     var PHILOSOPHY_ASK_RE = /철학|원칙|신념|모토|가치관|소신|증류|정제|(?:넌|너는|너) ?누구|자기 ?소개|정체(?:가)? ?뭐|뭐하는 ?(?:앱|애|거|곳)|해바(?:가|는)? ?뭐/;
+    var MIC_ASK_RE = /마이크(?!로소프트|론)|음성\s*(?:입력|인식|으로|인식기|안|이|이 ?안)|음성(?:으로|을|이|도)|말로\s*(?:물어|입력|해|하면|하기|질문|물어봐)|녹음|보이스\s*(?:입력|인식|로)|voice\s*input|\bmic\b/i;
     var GENERAL_FAQ_RE = /^(per|pbr|roe|eps|payout|exdiv|etf|reits|coveredcall|bondmix|rate|fx|inflation|mcap|dca|averaging|cutprofit|diversify|leverage|inverse|divyield|activeetf|short|tenbagger)$/;
 
     /* 한글 기업명·별칭 정규화 (엘지→LG, 에스케이→SK, 테슬라→TSLA …) */
@@ -2576,9 +2577,16 @@
       }
 
       // 2) 인사 — 앞뒤 공백/문장부호만 허용하는 전체 일치일 때만, 그리고 종목이 안 잡혔을 때만
-      var GREET_RE = /^(?:안녕(?:하세요|하십니까|하시어요|하세용)?|하이(?:요|용)?|헬로(?:우)?|hello|hi|반가(?:워|와)?요?|좋은\s*(?:아침|하루)(?:이야|이에요)?)[\s!.~?]*$/i;
+      var GREET_RE = /^(?:(?:아이고|아이구|어머|어머나|오|우와|와|아)\s*)?(?:안녕(?:하세요|하십니까|하시어요|하시죠|하세용|하시게|하신가요|하십니까요|들)?|하이(?:요|용)?|헬로(?:우)?|hello|hi|hey|반가(?:워|와|웡|워요|와요|워용)?요?|반갑(?:습니다|네|네요|소|소서|사와요|아요|어요)?|오랜만(?:이야|이에요|이네|이다|요)?|처음\s*뵙(?:겠습니다|겠어요|어요|는다|는군요)?|잘\s*지내[가-힣]*|좋은\s*(?:아침|오후|저녁|하루)(?:이야|이에요|입니다|보내세요|보내)?|굿모닝|good\s*morning)[\s!.,~?]*$/i;
       if (!matches.length && GREET_RE.test(low)) {
-        botText("안녕! 종목명이나 티커를 보내 줘. 예: 삼성전자 · NVDA");
+        botText("반가워! 오늘도 좋은 하루 보내 🌻 궁금한 종목이나 투자 질문 있으면 편하게 물어봐!");
+        return;
+      }
+
+      // 2-0) 감사·수고 — 앞뒤 공백/문장부호만 허용하는 전체 일치일 때만, 그리고 종목이 안 잡혔을 때만
+      var THANKS_RE = /^(?:(?:정말|진짜|너무|아주|매우|참|늘|항상|또)\s*)?(?:고마워(?:요|용|유|서|습니다)?|고맙(?:습니다|네요|네|고|어요|어|다)?|감사(?:합니다|해요|해|해여|해용|하오|드려요)?|땡큐|thank(?:s|\s*you)?|thx|수고(?:했어요|했어|하셨|하세요|했습|고생|많았|요)?|잘했어(?:요)?|최고(?:야|예요|입니다|다)?|굿|짱)[\s!.,~?]*$/i;
+      if (!matches.length && THANKS_RE.test(low)) {
+        botText("고마워! 더 궁금한 종목 있으면 언제든 불러 줘 🌻");
         return;
       }
 
@@ -2651,6 +2659,9 @@
 
       // 2-3d) 해바 철학·정체성 자연어 질문 (예: "너의 철학은?", "넌 누구야?", "증류 정제가 뭐야?") — 종목이 매칭된 경우는 위 카드가 우선
       if (PHILOSOPHY_ASK_RE.test(low)) { answerPhilosophyAsk(); return; }
+
+      // 2-3e) 마이크·음성 입력 안내 (예: "마이크 안 돼?", "음성 입력 어떻게 해?", "말로 물어볼 수 있어?") — 종목이 매칭된 경우는 위 카드가 우선
+      if (MIC_ASK_RE.test(low)) { answerMicAsk(); return; }
 
       // 2-4) 최신 정보·갱신·재분석 자연어 의도 (예: "너무 오래되었다 최신 정보로", "언제꺼야?") — 분석 소요 시간 FAQ는 제외
       var FRESH_RE = /최신|오래|업데이트|갱신|언제\s*꺼|옛날|재분석/;
@@ -2870,6 +2881,34 @@
 
     function micUnsupportedText() { return "이 환경에선 키보드 마이크를 써 줘!"; }
 
+    function micAskHtml() {
+      if (IS_MINI) {
+        return '<b>피클 미니앱 안에서는 보안 정책상 마이크 권한이 막혀 있어서, 입력창을 눌러 나오는 <u>키보드 위 🎤 마이크 버튼</u>을 쓰면 말로 바로 입력할 수 있어!</b><br>'
+          + '웹 브라우저(<b>azc.kr/chat/</b>)에서 열면 내 🎤 버튼도 바로 작동해.'
+          + '<div class="faq-actions"><a class="sc-link" href="' + CHAT_URL + '" target="_blank" rel="noopener noreferrer">azc.kr/chat/ 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
+      }
+      if (SpeechRec) {
+        return '<b>오른쪽 아래 🎤 버튼을 누르면 바로 말로 물어볼 수 있어!</b><br>'
+          + '안 되면 주소창 왼쪽 🔒에서 마이크를 허용해 줘.';
+      }
+      return '<b>이 브라우저에선 내 🎤 버튼(음성 인식)이 안 돼.</b><br>'
+        + '입력창을 눌러 나오는 <b>키보드 위 🎤 마이크 버튼</b>을 쓰면 말로 바로 입력할 수 있어!<br>'
+        + '크롬·사파리로 <b>azc.kr/chat/</b>을 열면 내 🎤 버튼도 바로 작동해.'
+        + '<div class="faq-actions"><a class="sc-link" href="' + CHAT_URL + '" target="_blank" rel="noopener noreferrer">azc.kr/chat/ 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
+    }
+    function answerMicAsk() {
+      if (messagesEl && messagesEl.lastElementChild && messagesEl.lastElementChild.getAttribute("data-mic-ask") === "1") {
+        scrollToBottom();
+        return;
+      }
+      var row = botRich(micAskHtml(), "faq");
+      if (row) row.setAttribute("data-mic-ask", "1");
+    }
+    function micFallback() {
+      if (IS_MINI) { answerMicAsk(); return; }
+      showToast(micUnsupportedText());
+    }
+
     function setMicListening(on) {
       micListening = !!on;
       var btn = $("btnMic"), row = $("chatForm"), input = $("chatInput");
@@ -2895,12 +2934,12 @@
     }
 
     function startMic() {
-      if (!SpeechRec) { showToast(micUnsupportedText()); return; }
+      if (!SpeechRec) { micFallback(); return; }
       if (state.busy) return;
       if (micRec) { stopMic(); return; }
       micFinalSent = false;
       var rec;
-      try { rec = new SpeechRec(); } catch (e) { showToast(micUnsupportedText()); return; }
+      try { rec = new SpeechRec(); } catch (e) { micFallback(); return; }
       rec.lang = "ko-KR";
       rec.interimResults = true;
       rec.continuous = false;
@@ -2941,6 +2980,7 @@
         var err = ev && ev.error ? ev.error : "";
         if (err === "aborted") return;
         if (err === "no-speech") { showToast("잘 안 들렸어. 한 번 더 말해 줘!"); return; }
+        if (IS_MINI || err === "not-allowed" || err === "service-not-allowed") { answerMicAsk(); return; }
         showToast(micUnsupportedText());
       };
       rec.onend = function () {
@@ -2955,7 +2995,7 @@
       } catch (e) {
         micRec = null;
         setMicListening(false);
-        showToast(micUnsupportedText());
+        micFallback();
       }
     }
 
@@ -2963,13 +3003,15 @@
       var btn = $("btnMic"), input = $("chatInput");
       if (!btn) return;
       if (input) micBasePlaceholder = input.getAttribute("placeholder") || "";
-      // 미지원 환경: 웹은 탭하면 안내 토스트, 피클 미니앱 샌드박스는 버튼을 숨긴다
-      if (!SpeechRec) {
-        if (IS_MINI) { btn.hidden = true; }
-        else btn.classList.add("mic-na");
-      }
+      // 미지원 환경: 웹은 탭하면 안내 토스트, 피클 미니앱은 탭하면 채팅에 키보드 마이크·azc.kr/chat/ 안내 말풍선
+      if (!SpeechRec && !IS_MINI) btn.classList.add("mic-na");
       btn.addEventListener("click", function (ev) {
         ev.preventDefault();
+        if (IS_MINI) {
+          if (micListening || micRec) stopMic();
+          answerMicAsk();
+          return;
+        }
         if (micListening || micRec) stopMic(); else startMic();
       });
       // 버튼 탭으로 키보드가 튀어나오지 않게
