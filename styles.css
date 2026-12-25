@@ -400,6 +400,13 @@ button { color: inherit; }
 @media (max-width: 980px) { #azc-apps > .container > .azc-upd { margin-bottom: 92px; } }
 @media (max-width: 680px) { #azc-apps > .container > .azc-upd { margin-bottom: 72px; } }
 
+/* 2026-12-25 fix: JA(360px) 가로 넘침 — word-break: keep-all이 공백 없는 일본어 문장을
+   한 덩어리로 묶어 .contact-copy(448px)·프로파일 카드(250px)가 360px 뷰포트를 밀어내고,
+   그 결과 fixed 헤더·언어 전환(KO EN JA)·팝업까지 463px로 늘어나던 문제.
+   일본어 활성화(html[lang=ja]) 시에만 normal로 되돌려 정상 줄바꿈 허용 (KO/EN 영향 없음). */
+html[lang^="ja"] body,
+html[lang^="ja"] body * { word-break: normal !important; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
