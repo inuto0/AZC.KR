@@ -552,6 +552,76 @@
     .send-btn:active { transform: scale(0.93); }
     .send-btn:disabled { opacity: 0.45; }
     .send-btn .glyph { width: 20px; height: 20px; }
+    .mic-btn {
+      flex: 0 0 44px;
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bubble);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+    }
+    .mic-btn:active { transform: scale(0.93); }
+    .mic-btn .glyph { width: 20px; height: 20px; }
+    .mic-btn.mic-na { opacity: 0.6; }
+    .mic-btn.listening {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--card);
+      animation: micPulse 1.35s ease-out infinite;
+    }
+    .mic-btn.listening::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--card);
+      box-shadow: 0 0 0 2px var(--red);
+      animation: micDot 0.9s ease-in-out infinite;
+    }
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.38); }
+      70% { box-shadow: 0 0 0 12px rgba(185, 28, 28, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
+    }
+    @keyframes micDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .input-row.listening {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px var(--red-bg), 0 6px 20px rgba(120, 80, 10, 0.12);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--sponsor-h) + env(safe-area-inset-bottom) + 104px);
+      z-index: 400;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      padding: 10px 16px;
+      border-radius: 22px;
+      background: rgba(32, 33, 36, 0.94);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      transition: opacity 160ms ease-out, transform 160ms ease-out;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .disclaimer { font-size: 10.5px; line-height: 1.4; color: var(--quiet); text-align: center; padding: 0 4px 1px; }
 
     /* ===== Sponsor bar (fixed bottom) ===== */
@@ -692,6 +762,7 @@
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
     <symbol id="glyph-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="glyph-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+    <symbol id="glyph-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
     <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   </svg>
 
@@ -703,7 +774,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.0.1</span>
+            <span class="ver">v1.0.2</span>
           </div>
           <div class="byline">by AZC X</div>
         </div>
@@ -726,8 +797,6 @@
         <div class="hero" id="hero">
           <img class="hero-ico" src="haeba-helper.png" alt="해바">
           <div class="hero-name">해바</div>
-          <div class="hero-sub">종목 점수, 한 줄로 바로.</div>
-          <div class="hero-meta" id="heroMeta">전체 종목 불러오는 중…</div>
         </div>
         <div id="messages"></div>
       </div>
@@ -737,10 +806,12 @@
       <div class="quick-chips" id="quickChips" role="group" aria-label="빠른 질문">
         <button class="chip" type="button" data-q="🏆 고득점 TOP 5">🏆 고득점 TOP 5</button>
         <button class="chip" type="button" data-q="⚖️ 종목 비교">⚖️ 종목 비교</button>
-        <button class="chip" type="button" data-q="🔍 신규 분석 요청">🔍 신규 분석 요청</button>
       </div>
       <form class="input-row" id="chatForm" autocomplete="off">
-        <input class="chat-input" id="chatInput" type="text" inputmode="text" placeholder="종목명 · 티커 (예: 삼성전자)" enterkeyhint="send" maxlength="200" aria-label="메시지 입력">
+        <input class="chat-input" id="chatInput" type="text" inputmode="text" lang="ko" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="해바에게 물어보세요" enterkeyhint="send" maxlength="200" aria-label="메시지 입력">
+        <button class="mic-btn" id="btnMic" type="button" aria-label="음성 입력" aria-pressed="false">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-mic"></use></svg>
+        </button>
         <button class="send-btn" id="btnSend" type="submit" aria-label="보내기">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-send"></use></svg>
         </button>
@@ -752,6 +823,7 @@
   <div class="sponsor-bar" role="contentinfo" aria-label="제작지원 azc.kr">
     <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">제작지원 · azc.kr</a>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- ≡ Menu sheet -->
   <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
@@ -822,7 +894,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.0.1 — AZC X 초심플 종목 조회 (완전 오픈)
+       해바 · v1.0.2 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력
        · 로그인 없이 전체 카탈로그(205종목): API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교
        · AZC X 용어·FAQ 즉답 사전 (SLTI · SEXY · 공정가 · 모멘텀 · KIND · 15분)
@@ -1081,9 +1153,18 @@
       "475150": ["sk이터닉스"],
       "298040": ["효성중공업"],
       "010120": ["ls일렉트릭", "ls일렉"],
-      "011070": ["lg이노텍"],
-      "034220": ["lg디스플레이", "lg디스플"],
-      "011790": ["skc"]
+      "011070": ["lg이노텍", "엘지이노텍"],
+      "034220": ["lg디스플레이", "lg디스플", "엘지디스플레이"],
+      "011790": ["skc"],
+      "051910": ["lg화학", "엘지화학"],
+      "373220": ["lg엔솔", "lg에너지솔루션", "엘지에너지솔루션", "엘지엔솔"],
+      "000660": ["하이닉스", "닉스", "sk hynix", "hynix", "에스케이하이닉스"],
+      "017670": ["skt", "sk텔레콤", "에스케이텔레콤", "에스케이텔레콤"],
+      "034730": ["sk", "sk㈜", "에스케이"],
+      "402340": ["sk스퀘어", "에스케이스퀘어"],
+      "SPCX": ["스페이스x", "spacex", "스페이스 엑스"],
+      "AAPL": ["애플", "apple"],
+      "TSLA": ["테슬라", "tesla"]
     };
 
     /* ---------- catalog ---------- */
@@ -1117,6 +1198,8 @@
       function add(key, ticker, kind) {
         var low = String(key || "").trim().toLowerCase();
         if (low.length < 2) return;
+        // 'ETF'·'다수' 처럼 종목 티커가 아닌 값은 티커 색인에서 뺀다
+        if (kind === "ticker" && !/^[a-z0-9]{1,6}(\.[a-z]{1,3})?$/.test(low) || (kind === "ticker" && /^(etf|etn|top|vs|ai|ok|llm)$/.test(low))) return;
         var id = low + "|" + ticker;
         if (seenKey[id]) return;
         seenKey[id] = 1;
@@ -1332,7 +1415,6 @@
     var state = {
       catalog: null,
       lastStock: null,
-      awaitingRequest: false,
       busy: false
     };
 
@@ -1395,6 +1477,11 @@
       if (!c) return "";
       var when = fmtUpdated(c.updatedAt);
       return "전체 " + c.unique.length + "종목" + (when ? " · " + when + " 기준" : "");
+    }
+    function asOfLabel() {
+      var c = state.catalog;
+      var when = c ? fmtUpdated(c.updatedAt) : "";
+      return when ? (when + " 기준") : "";
     }
     function updateMeta() {
       var el = $("heroMeta");
@@ -1621,7 +1708,7 @@
       var titles = { high: "🏆 고득점 TOP 5", dividend: "💰 배당률 TOP 5", strong: "🔥 강력매수 TOP 5", risk: "⚠️ 주의 종목 TOP 5" };
       var rows = rankingRows(kind);
       if (!rows.length) { botText("조건에 맞는 종목을 찾지 못했어."); return; }
-      addListCard({ title: titles[kind] || titles.high, sub: sourceLabel(), rows: rows, foot: "행을 누르면 종목 카드가 열려." });
+      addListCard({ title: titles[kind] || titles.high, sub: asOfLabel(), rows: rows, foot: "행을 누르면 종목 카드가 열려." });
     }
 
     /* ---------- profile TOP 3 ---------- */
@@ -1645,7 +1732,7 @@
       if (!pool.length) { botText("아직 " + t + " 프로파일 종목이 없어."); return; }
       addListCard({
         title: info.ico + " " + t + " 프로파일 TOP 3",
-        sub: info.name + " · " + sourceLabel(),
+        sub: info.name + (asOfLabel() ? (" · " + asOfLabel()) : ""),
         rows: pool.slice(0, 3).map(function (s) { return { stock: s, right: rightScoreHtml(s) }; }),
         foot: "행을 누르면 종목 카드가 열려."
       });
@@ -1705,94 +1792,9 @@
         + '</div>');
     }
 
-    /* ---------- unregistered stock request (비로그인 오픈 · 브라우저당 하루 5회) ---------- */
-    var REQ_LIMIT = 5;
-    function reqCountKey() {
-      var d = new Date();
-      var m = String(d.getMonth() + 1); if (m.length < 2) m = "0" + m;
-      var dd = String(d.getDate()); if (dd.length < 2) dd = "0" + dd;
-      return "haeba_req_count_" + d.getFullYear() + "-" + m + "-" + dd;
-    }
-    function getReqUsed() {
-      try { var n = parseInt(localStorage.getItem(reqCountKey()) || "0", 10); return (isFinite(n) && n > 0) ? n : 0; } catch (e) { return 0; }
-    }
-    function getReqLeft() { return Math.max(0, REQ_LIMIT - getReqUsed()); }
-    function bumpReqUsed() {
-      try { localStorage.setItem(reqCountKey(), String(getReqUsed() + 1)); } catch (e) {}
-    }
-    function reqLeftText() { return "오늘 무료 요청 " + getReqLeft() + "/" + REQ_LIMIT + " 남음"; }
-    function reqLimitText() { return "오늘 무료 요청(" + REQ_LIMIT + "회)을 다 썼어. 내일 다시 요청하거나 AZC X pro를 이용해 줘."; }
-
-    function addRequestBubble(guess) {
-      var label = guess.name || guess.ticker;
-      var left = getReqLeft();
-      var disabled = left <= 0;
-      return pushRow("bot card-msg", ''
-        + '<div class="gate-card">'
-        +   '<div class="gate-msg"><b>' + esc(label) + '</b>' + josaEunNeun(label) + ' 아직 AZC X 마스터에 없어.<br>약 15~30분 내 자동 분석·반영되도록 접수할까?</div>'
-        +   '<div class="gate-actions">'
-        +     '<button class="btn-primary req-btn" type="button" data-req-ticker="' + esc(guess.ticker || "") + '" data-req-name="' + esc(guess.name || "") + '"' + (disabled ? ' disabled' : '') + '>' + (disabled ? '오늘 무료 요청 한도 도달' : '⏱ 15~30분 자동 분석 요청') + '</button>'
-        +   '</div>'
-        +   (disabled
-              ? '<div class="gate-err req-left">' + esc(reqLimitText()) + '</div>'
-              : '<div class="gate-note req-left">' + esc(reqLeftText()) + ' · 접수하면 약 15~30분 내 자동 반영돼</div>')
-        + '</div>');
-    }
-    async function doRequest(btn) {
-      if (btn.disabled) return;
-      var card = btn.closest ? btn.closest(".gate-card") : null;
-      if (getReqLeft() <= 0) {
-        btn.disabled = true;
-        btn.textContent = "오늘 무료 요청 한도 도달";
-        var nl = card && card.querySelector(".req-left");
-        if (nl) { nl.className = "gate-err req-left"; nl.textContent = reqLimitText(); }
-        scrollToBottom();
-        return;
-      }
-      var tk = btn.getAttribute("data-req-ticker") || "";
-      var nm = btn.getAttribute("data-req-name") || "";
-      btn.disabled = true;
-      btn.textContent = "접수 중…";
-      var ok = false;
-      try {
-        if (IS_MINI) {
-          var r = await fetch("api/request?ticker=" + encodeURIComponent(tk) + "&name=" + encodeURIComponent(nm) + "&_=" + Date.now(), { cache: "no-store" });
-          var j = await r.json();
-          ok = !!(j && j.ok);
-        } else {
-          var url = API_URL + "?action=request&ticker=" + encodeURIComponent(tk) + "&name=" + encodeURIComponent(nm) + "&source=haeba-guest&_=" + Date.now();
-          try {
-            var r2 = await fetch(url, { method: "GET", cache: "no-store" });
-            var j2 = await r2.json();
-            ok = !!(j2 && j2.ok !== false);
-          } catch (e2) {
-            fetch(url, { method: "GET", mode: "no-cors", cache: "no-store" }).catch(function () {});
-            ok = true;
-          }
-        }
-      } catch (e) { ok = false; }
-      if (ok) {
-        bumpReqUsed();
-        btn.classList.add("done");
-        btn.textContent = "✅ 접수 완료";
-        if (card) {
-          var note = card.querySelector(".req-left");
-          if (note) {
-            note.className = "gate-done req-left";
-            note.textContent = "접수됐어. 약 15~30분 내 자동 분석·반영돼. · " + reqLeftText();
-          }
-        }
-      } else {
-        btn.disabled = false;
-        btn.textContent = "다시 요청하기";
-        if (card) {
-          var err = document.createElement("div");
-          err.className = "gate-err";
-          err.textContent = "요청을 보내지 못했어. 잠시 후 다시 시도해 줘.";
-          card.appendChild(err);
-        }
-      }
-      scrollToBottom();
+    /* ---------- 미등록 종목 안내 (신규 분석 요청 기능은 삭제) ---------- */
+    function addUnregisteredNote() {
+      return pushRow("bot", '<div class="bubble bot quiet">아직 등록되지 않은 종목이야. 다른 종목이나 궁금한 걸 자유롭게 물어봐 줘!<br><a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 ›</a></div>');
     }
 
     /* ---------- AZC X 용어·FAQ 즉답 사전 (pro 해바 도우미 기준) ---------- */
@@ -1807,14 +1809,38 @@
       var low = String(t || "").toLowerCase();
       var tagRe = /(^|[^a-z0-9])(ps|p3|px|py)(?![a-z0-9])/;
       if (tagRe.test(low)) return "profile:" + low.match(tagRe)[2].toUpperCase();
+      if (/배당성향|배당 ?성향|payout/.test(low)) return "payout";
       if (/sexy|섹시|프로파일|성향/.test(low)) return "sexy";
       if (/15\s*분|30\s*분|왜 ?오래|오래 ?걸|자동 ?분석.*(시간|언제|왜)|신규 ?종목.*(시간|걸|반영)/.test(low)) return "fast";
       if (/slti|채점|점수 ?산출|점수 ?기준|점수 ?등급|등급 ?기준|점수 ?뭐|등급 ?뭐|점수는 ?어떻게|등급은 ?어떻게|점수가 ?어떻게|azc ?x ?점수/.test(low)) return "score";
       if (/공정가|bear|base|bull|안전마진|적정가|목표가/.test(low)) return "fair";
       if (/모멘텀|rsi|r²|\br2\b|결정계수|macd|회귀/.test(low)) return "mom";
       if (/kind|밸류업|value ?up/.test(low)) return "kind";
-      if (/\bdca\b|달러 ?비용|분할매수.*(뭐|뜻|이란|의미)|적립식.*(뭐|뜻|이란)/.test(low)) return "dca";
+      if (/\bdca\b|달러 ?비용|분할\s*매수|적립식/.test(low)) return "dca";
       if (/전월비.*(뭐|뜻|의미|이란)|델타.*(뭐|뜻|의미|이란)|Δ.*(뭐|뜻)/.test(low)) return "delta";
+      if (/텐\s*[배버]거|텐버거|배거|10\s*배/.test(low)) return "tenbagger";
+      /* ---- 일반 경제·투자 용어 (비용 0원 즉답) ---- */
+      if (/\bper\b|주가수익비율/.test(low)) return "per";
+      if (/\bpbr\b|주가순자산비율/.test(low)) return "pbr";
+      if (/\broe\b|자기자본이익률/.test(low)) return "roe";
+      if (/\beps\b|주당순이익/.test(low)) return "eps";
+      if (/배당락/.test(low)) return "exdiv";
+      if (/상장지수펀드|(^|\s)etf\s*(는|란|이|가|은)?\s*(뭐|뜻|의미|이란|무슨|설명)|^(etf|이티에프)\s*(란|이란)/.test(low)) return "etf";
+      if (/리츠\s*(는|란|이|가|은)?\s*(뭐|뜻|의미|이란|무슨|설명)|^(리츠|reits?)\s*(란|이란|뭐|뜻)|reits?\s*(뭐|뜻|의미|이란)/.test(low)) return "reits";
+      if (/커버드콜|covered ?call/.test(low)) return "coveredcall";
+      if (/채권혼합|채권 ?혼합/.test(low)) return "bondmix";
+      if (/기준금리|기준 ?금리/.test(low)) return "rate";
+      if (/환율/.test(low)) return "fx";
+      if (/인플레이션|물가 ?상승|물가\s*(란|뭐|뜻|이란)|^물가/.test(low)) return "inflation";
+      if (/시가총액|시총/.test(low)) return "mcap";
+      if (/물타기|물 ?타기/.test(low)) return "averaging";
+      if (/손절|익절/.test(low)) return "cutprofit";
+      if (/분산\s*투자/.test(low)) return "diversify";
+      if (/레버리지|leverage/.test(low)) return "leverage";
+      if (/인버스|inverse/.test(low)) return "inverse";
+      if (/배당\s*수익률|배당률/.test(low)) return "divyield";
+      if (/액티브\s*etf|active\s*etf/.test(low)) return "activeetf";
+      if (/공매도|short ?selling/.test(low)) return "short";
       if (/도움말|뭐 ?할 ?수|무엇을 ?할|사용법|기능|how ?to|\bhelp\b|명령어/.test(low)) return "help";
       return null;
     }
@@ -1871,11 +1897,192 @@
         botRich('<b>전월비(Δ) · 점수 변화</b><br>전월비는 약 20~30일 전 평균 점수와 비교한 점수 변화야. ▲는 상승, ▼는 하락이고 ±5점 이상 큰 변동을 따로 볼 수 있어.', "faq");
         return;
       }
+      if (id === "tenbagger") {
+        botRich('<b>텐배거(Ten-Bagger)</b><br>텐배거(Ten-Bagger)는 장기적으로 <b>주가가 10배 이상 오를 잠재력</b>이 있는 성장주 신호야! AZC X에서는 매출 성장·해자·시장 규모 등을 점수·등급(S/A/B/C/F)으로 보조 표시해.', "faq");
+        return;
+      }
+      var GEN_FAQ = {
+        per: ['PER (주가수익비율)', '주가를 1주당 순이익(EPS)으로 나눈 값이야. 낮을수록 이익 대비 싸다는 뜻이고, 비슷한 업종끼리 비교해야 해!'],
+        pbr: ['PBR (주가순자산비율)', '주가를 1주당 순자산으로 나눈 값이야. 1보다 작으면 회사가 가진 순자산보다 주가가 싸다는 뜻이야!'],
+        roe: ['ROE (자기자본이익률)', '회사가 자기 자본으로 1년에 이익을 얼마나 냈는지 보여 주는 지표야. 높을수록 돈을 잘 굴리는 회사야!'],
+        eps: ['EPS (주당순이익)', '회사의 순이익을 주식 수로 나눈 값이야. 클수록 주주 몫의 이익이 많다는 뜻이고, 꾸준히 늘면 좋아!'],
+        payout: ['배당성향', '회사가 번 순이익 중에서 배당금으로 얼마나 나눠 줬는지 보여 주는 비율이야. 30~50%면 무난하고, 너무 높으면 재투자 여력이 적을 수 있어!'],
+        exdiv: ['배당락', '배당금을 받을 권리가 사라지는 순간이라, 그날 주가가 배당금만큼 떨어지는 것처럼 보여. 실제 손해가 아니라 배당을 주가에서 떼어 놓은 거야!'],
+        etf: ['ETF (상장지수펀드)', '주식처럼 사고팔 수 있는 바구니 펀드야! 한 종목 대신 여러 회사에 한 번에 분산 투자할 수 있어.'],
+        reits: ['리츠 (REITs)', '오피스·물류창고 같은 부동산을 사서 임대 수익을 배당으로 나눠 주는 회사야. 배당이 꾸준하지만 금리·공실 영향을 받아!'],
+        coveredcall: ['커버드콜', '가지고 있는 주식에 콜옵션을 팔아서 그 프리미엄을 배당으로 나눠 주는 ETF야. 배당은 높지만 주가 상승 폭은 제한될 수 있어!'],
+        bondmix: ['채권혼합', '채권 비중을 크게 넣고 주식을 조금 섞은 안정형 상품이야. 주식보다 덜 흔들려서 예금 대신 굴리기 좋아!'],
+        rate: ['기준금리', '중앙은행이 정하는 나라의 대표 금리야. 오르면 예금·대출 금리가 따라 오르고 주식·부동산에는 부담이 돼. 내리면 반대야!'],
+        fx: ['환율', '원화와 다른 나라 돈의 교환 비율이야. 환율이 오르면(원화 약세) 해외 이익이 원화로 커지고 수입 물가는 비싸져!'],
+        inflation: ['인플레이션 (물가 상승)', '같은 돈으로 살 수 있는 물건이 줄어드는 현상이야. 물가가 오르면 현금 가치는 떨어져서 성장·배당 자산이 방어에 도움이 돼!'],
+        mcap: ['시가총액 (시총)', '주가 × 발행 주식 수로 회사의 시장 가치를 보여 줘. 시총이 크면 대형주, 작으면 소형주라고 불러!'],
+        averaging: ['물타기', '주가가 떨어졌을 때 같은 종목을 더 사서 평단가를 낮추는 거야. 하락 추세에 무리하면 손실이 커질 수 있으니 조심해!'],
+        cutprofit: ['손절 · 익절', '손절은 손실을 더 키우기 전에 파는 것, 익절은 이익이 났을 때 파는 거야! 미리 기준(예: -10%, +20%)을 정해 두면 흔들리지 않아.'],
+        diversify: ['분산투자', '한 종목·한 업종에 몰아넣지 않고 여러 자산에 나눠 담는 거야. 하나가 망해도 전체 타격을 줄여 줘!'],
+        leverage: ['레버리지', '지수 수익률을 2배처럼 키워서 따라가는 상품이야. 오를 때도 2배지만 떨어질 때도 2배라 위험해!'],
+        inverse: ['인버스', '지수가 떨어지면 오르는 반대 방향 상품이야. 하락장 헤지용인데 장기 보유하면 비용이 녹아내려!'],
+        divyield: ['배당수익률 (배당률)', '1년 배당금이 현재 주가의 몇 %인지 보여 줘. 주가가 떨어지면 배당수익률은 오르지만, 배당이 줄어든 건 아닌지도 봐야 해!'],
+        activeetf: ['액티브 ETF', '지수를 그대로 따라가지 않고 운용사가 직접 종목을 골라 담는 ETF야. 운용 역량에 따라 성과가 갈려!'],
+        short: ['공매도', '빌린 주식을 먼저 팔고 나중에 사서 갚는 투자법이야. 주가가 떨어져야 이익이라 하락 압력이 커질 수 있어!']
+      };
+      if (GEN_FAQ[id]) {
+        botRich('<b>' + GEN_FAQ[id][0] + '</b><br>' + GEN_FAQ[id][1], "faq");
+        return;
+      }
       botRich('<b>해바 사용법</b><br>종목명·티커를 보내면 점수·등급·공정가를 바로 알려 줘.<br>「삼성전자」 → 이어서 「최근 어때?」「배당은?」「공정가 얼마야?」「SK하이닉스랑 비교해」처럼 이어서 물어봐.<br>「고득점 TOP 5」「배당률」「강력매수」「위험 종목」, 「SEXY가 뭐야?」 같은 용어 질문도 바로 답해.', "faq");
     }
 
     /* ---------- intent helpers ---------- */
     var COMPARE_RE = /비교|대비|vs\.?|versus|against|차이|어느 ?게|어느 ?쪽|뭐가 ?나|뭐가 ?좋/;
+    var GENERAL_FAQ_RE = /^(per|pbr|roe|eps|payout|exdiv|etf|reits|coveredcall|bondmix|rate|fx|inflation|mcap|dca|averaging|cutprofit|diversify|leverage|inverse|divyield|activeetf|short|tenbagger)$/;
+
+    /* 한글 기업명·별칭 정규화 (엘지→LG, 에스케이→SK, 테슬라→TSLA …) */
+    var KO_ALIAS_REPL = [
+      ["에스케이", "SK"], ["엘지", "LG"],
+      ["마이크로소프트", "MSFT"], ["엔비디아", "NVDA"],
+      ["알파벳", "GOOGL"], ["구글", "GOOGL"],
+      ["아레스캐피탈", "ARCC"], ["아레스", "ARCC"], ["마소", "MSFT"],
+      ["애플", "AAPL"], ["테슬라", "TSLA"]
+    ];
+    function normalizeQueryText(t) {
+      var s = String(t || "");
+      for (var i = 0; i < KO_ALIAS_REPL.length; i++) {
+        s = s.split(KO_ALIAS_REPL[i][0]).join(KO_ALIAS_REPL[i][1]);
+      }
+      return s;
+    }
+
+    /* 업종·테마 키워드 사전 — q: 질문에서 찾는 말, s: 종목(이름·업종·요약)에서 찾는 말 */
+    var SECTOR_TERMS = [
+      { key: "보험", label: "보험", q: /보험/, s: /보험|생명보험|손해보험/ },
+      { key: "반도체", label: "반도체", q: /반도체/, s: /반도체|hbm|메모리|파운드리/ },
+      { key: "금융", label: "금융", q: /금융/, s: /금융|은행|증권|보험|지주/ },
+      { key: "은행", label: "은행", q: /은행/, s: /은행|금융지주|뱅크/ },
+      { key: "증권", label: "증권", q: /증권/, s: /증권/ },
+      { key: "배당", label: "배당", q: /배당/, s: /배당|고배당|인컴|커버드콜/ },
+      { key: "etf", label: "ETF", q: /(^|[^a-z])etf([^a-z]|$)|이티에프/, s: /(^|[^a-z])etf([^a-z]|$)|kodex|tiger|ace |plus |sol |time |koact|rise |hanaro|kbstar|arirang|히어로즈/ },
+      { key: "리츠", label: "리츠", q: /리츠|reit/, s: /(^|[^메])리츠|reit/ },
+      { key: "ai", label: "AI", q: /(^|[^a-z])ai([^a-z]|$)|인공지능/, s: /(^|[^a-z])ai([^a-z]|$)|인공지능/ },
+      { key: "방산", label: "방산", q: /방산|방위/, s: /방산|방위산업|현대로템|항공우주/ },
+      { key: "머스크", label: "머스크·테슬라", q: /머스크|일론|테슬라|스페이스\s*[x엑스]|space\s*x|spacex|tsla/, s: /(^|[^a-z])(spacex|tsla)([^a-z]|$)|테슬라|머스크|스페이스\s*x/ },
+      { key: "바이오", label: "바이오", q: /바이오|제약|헬스케어/, s: /바이오|제약|헬스케어/ },
+      { key: "화학", label: "화학", q: /화학/, s: /화학/ },
+      { key: "통신", label: "통신", q: /통신|텔레콤/, s: /통신|텔레콤/ },
+      { key: "에너지", label: "에너지", q: /에너지|전력|원자력|원전|태양광/, s: /에너지|전력|원자력|원전|태양광/ },
+      { key: "조선", label: "조선", q: /조선/, s: /조선/ },
+      { key: "자동차", label: "자동차", q: /자동차|완성차/, s: /자동차|완성차|모빌리티/ },
+      { key: "2차전지", label: "2차전지", q: /2차전지|배터리/, s: /2차전지|배터리|에너지솔루션/ },
+      { key: "로봇", label: "로봇", q: /로봇|휴머노이드/, s: /로봇|휴머노이드/ },
+      { key: "인터넷", label: "인터넷", q: /인터넷|플랫폼/, s: /인터넷|플랫폼/ },
+      { key: "지주", label: "지주", q: /지주/, s: /지주/ },
+      { key: "음식료", label: "음식료", q: /음식료|식품/, s: /음식료|식품/ },
+      { key: "건설", label: "건설", q: /건설|건축/, s: /건설|건축/ },
+      { key: "유통", label: "유통", q: /유통/, s: /유통/ },
+      { key: "철강", label: "철강", q: /철강|금속/, s: /철강|금속/ },
+      { key: "게임", label: "게임", q: /게임/, s: /게임/ },
+      { key: "엔터", label: "엔터", q: /엔터|콘텐츠/, s: /엔터|콘텐츠/ },
+      { key: "우주", label: "우주·항공", q: /우주|항공우주|위성/, s: /우주|항공우주|위성/ },
+      { key: "항공", label: "항공", q: /항공/, s: /항공/ },
+      { key: "해운", label: "해운", q: /해운|운송/, s: /해운|운송/ }
+    ];
+
+    function sectorQueryFor(t) {
+      var low = String(t || "").toLowerCase().trim();
+      if (!low) return null;
+      var found = [];
+      for (var i = 0; i < SECTOR_TERMS.length; i++) {
+        if (SECTOR_TERMS[i].q.test(low)) found.push(SECTOR_TERMS[i]);
+      }
+      if (!found.length) return null;
+      // '배당' 하나만 있으면 기존 배당수익률 순위에 맡긴다
+      if (found.length === 1 && found[0].key === "배당") return null;
+      var wantsRank = /(탑|top|상위|순위|랭킹|베스트|best)/.test(low);
+      var leftover = low;
+      found.forEach(function (term) {
+        leftover = leftover.replace(new RegExp(term.q.source, "g"), " ");
+      });
+      leftover = leftover
+        .replace(/(알려\s*줘|알려\s*주세요|알려|보여\s*줘|보여|줘|주세요|좀|요|해|뭐|뭐야|있어|있나|어때|대해|관련주|관련|업종|섹터|테마|종목|주식|리스트|목록|추천|궁금|알고\s*싶어|볼래|볼까|거|것|들|please|show|me|list|pls)/g, " ")
+        .replace(/(탑|top|상위|순위|랭킹|베스트|best|개|\d+)/gi, " ")
+        .replace(/[?？!.,~\/·]/g, " ")
+        .replace(/\s+/g, " ").trim();
+      if (!wantsRank && leftover.length > 3) return null;
+      if (/고득점|최고점|강력\s*매수|위험\s*종목|주의\s*종목|저점수/.test(low) && !wantsRank) return null;
+      var numM = low.match(/(?:탑|top|상위|랭킹|베스트|best)\s*(\d+)/i) || low.match(/(\d+)\s*(?:개|종목)/);
+      var limit = numM ? parseInt(numM[1], 10) : 5;
+      if (!isFinite(limit) || limit < 1) limit = 5;
+      if (limit > 10) limit = 10;
+      var joiner = /[\/,·]|또는|이나|\bor\b/.test(low) ? "or" : "and";
+      var labels = [];
+      found.forEach(function (x) { if (labels.indexOf(x.label) < 0) labels.push(x.label); });
+      return { terms: found, limit: limit, joiner: joiner, label: labels.join("·") };
+    }
+
+    function sectorMatches(q) {
+      var pool = rankPool();
+      var out = pool.filter(function (s) {
+        var hay = (String(s.name || "") + " " + String(s.sector || "") + " " + String(s.verdict || "")).toLowerCase();
+        if (q.joiner === "or") return q.terms.some(function (term) { return term.s.test(hay); });
+        return q.terms.every(function (term) { return term.s.test(hay); });
+      });
+      out.sort(function (a, b) { return (b.score - a.score) || (b.yieldNum - a.yieldNum); });
+      return out;
+    }
+
+    function addSectorTopCard(q) {
+      var all = sectorMatches(q);
+      if (!all.length) {
+        botText("아직 마스터에 " + q.label + " 관련 종목이 없어. 다른 키워드로 물어봐 줘!");
+        return;
+      }
+      var rows = all.slice(0, q.limit).map(function (s) { return { stock: s, right: rightScoreHtml(s) }; });
+      if (all.length < q.limit) {
+        botText("마스터에 " + q.label + " 관련 " + all.length + "종목이 등록돼 있어!");
+      }
+      addListCard({
+        title: "📊 " + q.label + " TOP " + rows.length,
+        sub: asOfLabel(),
+        rows: rows,
+        foot: "행을 누르면 종목 카드가 열려."
+      });
+    }
+
+    function cleanCompareOther(rest) {
+      var s = String(rest || "").replace(/[?？!.,~]+/g, " ");
+      var skip = /^(이랑|랑|와|과|하고|및|\/|vs\.?|versus|against|비교|대비|비교해|비교해줘|비교해봐|비교좀|차이|차이점|어느|어느게|어느쪽|게|쪽|뭐가|뭐|좋아|좋을까|나아|나을까|더|무엇|어떤|중|중에|골라|추천|알려줘|알려|보여줘|해줘|해봐|줘|좀|요|부탁해|같이|함께|어때|뭐야)$/;
+      var toks = s.split(/\s+/).filter(Boolean);
+      var out = [];
+      toks.forEach(function (w) {
+        var orig = w.replace(/^[,·]+|[,·]+$/g, "");
+        var lw = orig.toLowerCase();
+        if (!lw || skip.test(lw)) return;
+        if (/^비교/.test(lw) && lw.length <= 8) return;
+        if (lw.length >= 3) {
+          var partRe = /(이랑|랑|와|과|하고|이|가|을|를|은|는|의|도|만|란)$/;
+          lw = lw.replace(partRe, "");
+          orig = orig.replace(partRe, "");
+        }
+        if (lw && !skip.test(lw)) out.push(orig);
+      });
+      return out.join(" ").trim();
+    }
+
+    function strippedOriginalText(text, spans) {
+      var s = String(text || "").replace(/\s+/g, " ");
+      var orig = (" " + s + " ").split("");
+      (spans || []).forEach(function (sp) { for (var i = sp.start; i < sp.end; i++) orig[i] = " "; });
+      var rest = orig.join("").replace(/\s+/g, " ").trim();
+      rest = rest.replace(/^(이랑|랑|와|과|하고|및|,|·)\s*/g, "").replace(/\s*(비교|대비|vs\.?)\s*$/gi, "").trim();
+      return rest;
+    }
+
+    function prettyOtherName(name) {
+      var s = String(name || "").trim();
+      if (/^[a-z0-9.&\s-]+$/i.test(s)) {
+        return s.replace(/[a-z]+/g, function (m) { return m.length <= 5 ? m.toUpperCase() : (m.charAt(0).toUpperCase() + m.slice(1)); });
+      }
+      return s;
+    }
 
     function topicsFromText(text) {
       var low = String(text || "").toLowerCase();
@@ -1967,17 +2174,10 @@
 
     async function respond(text) {
       var t = String(text || "").trim();
+      // 한글 기업명·별칭 정규화 (엘지→LG, 에스케이→SK, 테슬라→TSLA …)
+      t = normalizeQueryText(t);
       var low = t.toLowerCase();
       var cat = state.catalog;
-
-      // 0) 대기 중인 신규 분석 요청
-      if (state.awaitingRequest) {
-        state.awaitingRequest = false;
-        var pre = findMatches(t, cat);
-        if (pre.matches.length) { addStockCard(pre.matches[0]); return; }
-        var gg1 = guessStock(t);
-        if (gg1) { addRequestBubble(gg1); return; }
-      }
 
       // 0-1) 대화 종목 해제
       if (/^(해제|초기화|리셋|취소)$/.test(t)) {
@@ -2000,17 +2200,29 @@
       var pm = t.match(/^\s*(ps|p3|px|py)\s*(top|탑|순위|종목|3)/i);
       if (pm) { addProfileTopCard(pm[1].toUpperCase()); return; }
 
+      // 2-1b) 용어 정의 질문 (예: "PBR 뭐야?", "PER 뜻") — 종목 티커와 겹쳐도 개념 설명을 먼저
+      var faqPre = faqIdFor(t);
+      var defCue = /(뭐|무엇|뜻|의미|이란|설명|정의|무슨)/.test(low);
+      if (faqPre && defCue && GENERAL_FAQ_RE.test(faqPre)) { answerFaq(faqPre); return; }
+
       // 2-2) 비교
       if (matches.length >= 2 && (COMPARE_RE.test(low) || matches.length === 2)) {
         addCompareCard(matches[0], matches[1]);
         return;
       }
       if (COMPARE_RE.test(low) && matches.length === 1) {
-        if (state.lastStock && baseTicker(state.lastStock.ticker) !== baseTicker(matches[0].ticker)) {
-          addCompareCard(state.lastStock, matches[0]);
+        var stOne = matches[0];
+        // 한쪽만 등록된 비교 질문 — 등록된 종목 카드 + 안내를 먼저 보여 준다
+        var otherName = cleanCompareOther(strippedOriginalText(t, m.spans));
+        if (otherName && otherName.length >= 2 && otherName.length <= 20) {
+          otherName = prettyOtherName(otherName);
+          addStockCard(stOne);
+          botText(otherName + josaEunNeun(otherName) + " 아직 마스터에 없어! " + otherName + "가 추가되면 나란히 비교해 줄게!");
+        } else if (state.lastStock && baseTicker(state.lastStock.ticker) !== baseTicker(stOne.ticker)) {
+          addCompareCard(state.lastStock, stOne);
         } else {
-          setLastStock(matches[0]);
-          botText(matches[0].name + josaGwaWa(matches[0].name) + " 비교할 다른 종목을 함께 보내 줘. 예: " + matches[0].name + " SK하이닉스 비교");
+          setLastStock(stOne);
+          botText(stOne.name + josaGwaWa(stOne.name) + " 비교할 다른 종목을 함께 보내 줘. 예: " + stOne.name + " SK하이닉스 비교");
         }
         return;
       }
@@ -2042,8 +2254,12 @@
       if (faqId) {
         var defQ = /(뭐|무엇|뜻|의미|이란|설명|정의|무슨)/.test(low);
         var fq = topicsFromText(t);
-        if (defQ || !state.lastStock || !topicsFromFlags(fq).length) { answerFaq(faqId); return; }
+        if (defQ || faqId === "tenbagger" || GENERAL_FAQ_RE.test(faqId) || !state.lastStock || !topicsFromFlags(fq).length) { answerFaq(faqId); return; }
       }
+
+      // 3-1) 업종·테마 TOP N (예: "보험 탑 5를 알려줘", "반도체 TOP 5", "증권", "AI")
+      var sq = sectorQueryFor(t);
+      if (sq) { addSectorTopCard(sq); return; }
 
       // 4) 전역 순위 (lastStock 있으면 명확한 전역 키워드일 때만)
       var k = rankingKindFor(t, !!state.lastStock);
@@ -2059,14 +2275,6 @@
       // 6) 내 보유종목
       if (/보유|내 ?종목|관심|포트폴리오|내꺼|연동/.test(low)) { addHoldingsCard(); return; }
 
-      // 7) 신규 분석 요청
-      if (/신규 ?분석|분석 ?요청|미등록|종목 ?요청|등록 ?요청|신규 ?종목/.test(low)) {
-        state.awaitingRequest = true;
-        botText("어떤 종목을 분석할까? 종목명이나 티커를 보내 줘. (예: 테슬라, TSLA)");
-        try { $("chatInput").focus(); } catch (e) {}
-        return;
-      }
-
       // 8) 종목처럼 보이는 입력 → 미등록 종목 안내
       var tickerTok = t.match(/(?:^|\s)([A-Z]{2,6}(?:\.[A-Z]{1,3})?)(?=\s|$|[?？])/);
       var looksStock = false;
@@ -2077,14 +2285,19 @@
         var llmAns2 = await tryLLM(t, { stock: null });
         if (llmAns2) { botText(llmAns2); return; }
         var gg = guessStock(t);
-        if (gg) { addRequestBubble(gg); return; }
+        if (gg) { addUnregisteredNote(); return; }
       }
 
       // 9) 자유 질문 fallback
       var llmAns3 = await tryLLM(t, { stock: null });
       if (llmAns3) { botText(llmAns3); return; }
-      botText("종목명이나 티커를 보내 봐. 예: 삼성전자 · NVDA · 「고득점 TOP 5」");
-      botQuiet('더 자세한 리포트는 <a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro</a>에서 볼 수 있어.');
+      botText("그건 내 사전에는 없어. 종목명·티커·업종이나「PER」「공정가」같은 용어를 물어봐 줘!");
+      if (IS_MINI) {
+        var promptMsg = '해바에서 답을 못 찾은 질문이야: ' + t + ' — 피클아, 이거 쉽게 알려 줘!';
+        botQuiet('더 궁금하면 <a href="prompt:' + esc(promptMsg) + '">피클에게 물어보기 ›</a>');
+      } else {
+        botQuiet('더 궁금한 게 있으면 <a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 ›</a>도 해 봐!');
+      }
     }
 
     /* ---------- submit flow ---------- */
@@ -2108,6 +2321,131 @@
         if (btnSend) btnSend.disabled = false;
         scrollToBottom();
       }
+    }
+
+    /* ---------- voice input (Web Speech API) ---------- */
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    var micRec = null;
+    var micListening = false;
+    var micFinalSent = false;
+    var micBasePlaceholder = "";
+    var toastTimer = null;
+
+    function showToast(msg) {
+      var el = $("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+    }
+
+    function micUnsupportedText() { return "이 환경에선 키보드 마이크를 써 줘!"; }
+
+    function setMicListening(on) {
+      micListening = !!on;
+      var btn = $("btnMic"), row = $("chatForm"), input = $("chatInput");
+      if (btn) {
+        btn.classList.toggle("listening", micListening);
+        btn.setAttribute("aria-pressed", micListening ? "true" : "false");
+        btn.setAttribute("aria-label", micListening ? "음성 입력 중지" : "음성 입력");
+      }
+      if (row) row.classList.toggle("listening", micListening);
+      if (input) {
+        if (micListening) input.setAttribute("placeholder", "듣고 있어...");
+        else input.setAttribute("placeholder", micBasePlaceholder || "해바에게 물어보세요");
+      }
+    }
+
+    function stopMic() {
+      var rec = micRec;
+      micRec = null;
+      if (rec) {
+        try { if (rec.abort) rec.abort(); else rec.stop(); } catch (e) { try { rec.stop(); } catch (e2) {} }
+      }
+      setMicListening(false);
+    }
+
+    function startMic() {
+      if (!SpeechRec) { showToast(micUnsupportedText()); return; }
+      if (state.busy) return;
+      if (micRec) { stopMic(); return; }
+      micFinalSent = false;
+      var rec;
+      try { rec = new SpeechRec(); } catch (e) { showToast(micUnsupportedText()); return; }
+      rec.lang = "ko-KR";
+      rec.interimResults = true;
+      rec.continuous = false;
+      try { rec.maxAlternatives = 1; } catch (e) {}
+      rec.onresult = function (ev) {
+        if (micRec !== rec || micFinalSent) return;
+        var interim = "", finalText = "";
+        try {
+          for (var i = ev.resultIndex || 0; i < ev.results.length; i++) {
+            var r = ev.results[i];
+            var txt = r && r[0] ? r[0].transcript : "";
+            if (r && r.isFinal) finalText += txt; else interim += txt;
+          }
+        } catch (e) { return; }
+        var input = $("chatInput");
+        var shown = (finalText || interim).trim();
+        if (input && shown) input.value = shown;
+        if (finalText.trim()) {
+          // 최종 결과: 입력창에 채운 뒤 바로 전송
+          micFinalSent = true;
+          var text = finalText.trim();
+          micRec = null;
+          try { rec.stop(); } catch (e) {}
+          setMicListening(false);
+          var inp = $("chatInput");
+          if (inp) inp.value = text;
+          setTimeout(function () {
+            var cur = $("chatInput");
+            if (cur && cur.value.trim() === text) cur.value = "";
+            submitUserText(text);
+          }, 220);
+        }
+      };
+      rec.onerror = function (ev) {
+        if (micRec !== rec) return;
+        micRec = null;
+        setMicListening(false);
+        var err = ev && ev.error ? ev.error : "";
+        if (err === "aborted") return;
+        if (err === "no-speech") { showToast("잘 안 들렸어. 한 번 더 말해 줘!"); return; }
+        showToast(micUnsupportedText());
+      };
+      rec.onend = function () {
+        if (micRec !== rec) return;
+        micRec = null;
+        if (!micFinalSent) setMicListening(false);
+      };
+      micRec = rec;
+      try {
+        rec.start();
+        setMicListening(true);   // onstart 전에도 즉시 듣는 중 표시
+      } catch (e) {
+        micRec = null;
+        setMicListening(false);
+        showToast(micUnsupportedText());
+      }
+    }
+
+    function initMic() {
+      var btn = $("btnMic"), input = $("chatInput");
+      if (!btn) return;
+      if (input) micBasePlaceholder = input.getAttribute("placeholder") || "";
+      // 미지원 환경: 웹은 탭하면 안내 토스트, 피클 미니앱 샌드박스는 버튼을 숨긴다
+      if (!SpeechRec) {
+        if (IS_MINI) { btn.hidden = true; }
+        else btn.classList.add("mic-na");
+      }
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        if (micListening || micRec) stopMic(); else startMic();
+      });
+      // 버튼 탭으로 키보드가 튀어나오지 않게
+      btn.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
     }
 
     /* ---------- sheets ---------- */
@@ -2254,14 +2592,28 @@
         if (ev.key === "Escape") closeSheet("menuBackdrop");
       });
 
-      // 입력
+      // 입력 (한글 IME 조합 중 Enter 는 전송하지 않는다)
       var form = $("chatForm"), input = $("chatInput");
+      var composing = false;
+      if (input) {
+        input.addEventListener("compositionstart", function () { composing = true; });
+        input.addEventListener("compositionend", function () { composing = false; });
+        input.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" && (composing || ev.isComposing || ev.keyCode === 229)) {
+            ev.preventDefault();
+          }
+        });
+      }
       if (form) form.addEventListener("submit", function (ev) {
         ev.preventDefault();
+        if (composing) return;
         var v = input.value;
         input.value = "";
         submitUserText(v);
       });
+
+      // 음성 입력 (Web Speech API)
+      initMic();
 
       // 빠른 버튼
       var chips = $("quickChips");
@@ -2271,7 +2623,7 @@
         submitUserText(c.getAttribute("data-q") || c.textContent);
       });
 
-      // 메시지 내 동작 (종목 행 클릭 / 요청 버튼 / 프로파일 TOP 3)
+      // 메시지 내 동작 (종목 행 클릭 / 프로파일 TOP 3)
       messagesEl.addEventListener("click", function (ev) {
         var t = ev.target;
         if (!t || !t.closest) return;
@@ -2279,8 +2631,6 @@
         if (rowBtn) { submitUserText(rowBtn.getAttribute("data-stock-name")); return; }
         var sugBtn = t.closest("[data-suggest]");
         if (sugBtn) { submitUserText(sugBtn.getAttribute("data-suggest")); return; }
-        var reqBtn = t.closest(".req-btn");
-        if (reqBtn) { doRequest(reqBtn); return; }
         var profBtn = t.closest("[data-faq-profile]");
         if (profBtn) { addProfileTopCard(profBtn.getAttribute("data-faq-profile")); return; }
       });
