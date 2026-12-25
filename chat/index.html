@@ -315,6 +315,7 @@
     .faq-dim { display: block; margin-top: 5px; font-size: 12px; color: var(--quiet); line-height: 1.5; }
     .faq-list { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
     .faq-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .faq-share-btn { color: var(--accent); border-color: var(--accent); background: var(--card); }
     .typing { display: inline-flex; align-items: center; gap: 4px; padding: 13px 15px; }
     .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); animation: tdot 1.1s infinite ease-in-out; }
     .typing span:nth-child(2) { animation-delay: 0.15s; }
@@ -810,7 +811,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.0.7</span>
+            <span class="ver">v1.0.8</span>
           </div>
         </div>
       </div>
@@ -936,7 +937,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.0.7 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) + 🔄 최신 정보 안내·14일 경과 칩
+       해바 · v1.0.8 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) + 🔄 최신 정보 안내·14일 경과 칩 + 공유·링크·친구·설치 자연어 즉답
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩
@@ -2031,6 +2032,8 @@
 
     /* ---------- intent helpers ---------- */
     var COMPARE_RE = /비교|대비|vs\.?|versus|against|차이|어느 ?게|어느 ?쪽|뭐가 ?나|뭐가 ?좋/;
+    var SHARE_ASK_RE = /공유|링크|친구|카톡|전달|보내\s*주|보내\s*줄|주소/;
+    var INSTALL_ASK_RE = /설치|홈\s*화면|바탕\s*화면|앱으로|다운|아이폰|갤럭시|안드로이드|스마트폰|핸드폰|핸펀|폰에/;
     var GENERAL_FAQ_RE = /^(per|pbr|roe|eps|payout|exdiv|etf|reits|coveredcall|bondmix|rate|fx|inflation|mcap|dca|averaging|cutprofit|diversify|leverage|inverse|divyield|activeetf|short|tenbagger)$/;
 
     /* 한글 기업명·별칭 정규화 (엘지→LG, 에스케이→SK, 테슬라→TSLA …) */
@@ -2346,6 +2349,12 @@
         return;
       }
 
+      // 2-3b) 해바 자체 공유 문의 (예: "친구에게 이거 공유하고 싶은데", "카톡으로 보내줄래?") — 종목이 매칭된 경우(예: "삼성전자 공유")는 위 카드가 우선
+      if (SHARE_ASK_RE.test(low)) { answerShareAsk(); return; }
+
+      // 2-3c) 스마트폰·PC 설치 안내 (예: "내 스마트폰에 설치하는 방법은?", "홈 화면에 추가") — 종목이 매칭된 경우는 위 카드가 우선
+      if (INSTALL_ASK_RE.test(low)) { answerInstallAsk(); return; }
+
       // 2-4) 최신 정보·갱신·재분석 자연어 의도 (예: "너무 오래되었다 최신 정보로", "언제꺼야?") — 분석 소요 시간 FAQ는 제외
       var FRESH_RE = /최신|오래|업데이트|갱신|언제\s*꺼|옛날|재분석/;
       if (FRESH_RE.test(low) && !/왜\s*오래|오래\s*걸|15\s*분|30\s*분/.test(low)) { addFreshnessNote(); return; }
@@ -2511,6 +2520,24 @@
     function shareStockText(text) {
       var line = String(text || "").split("\n")[0];
       shareOrCopy({ title: line || SHARE_TITLE, text: text }, text, "종목 요약이 복사됐어! 카톡에 붙여 넣어 줘.");
+    }
+    function shareAskHtml() {
+      return '고마워! 오른쪽 위 <b>≡ 메뉴 → 해바 친구에게 공유하기</b>를 누르거나, 아래 버튼으로 바로 복사해서 카톡에 붙여 넣어 줘! '
+        + '종목 카드 아래 <b>🔗 공유</b>를 누르면 그 종목 요약도 한 번에 복사돼.'
+        + '<div class="faq-actions"><button class="btn-ghost faq-share-btn" type="button" data-share-haeba="1">🔗 해바 링크 복사 / 공유</button></div>';
+    }
+    function answerShareAsk() {
+      botRich(shareAskHtml(), "faq");
+    }
+    function installAskHtml() {
+      return '<b>📲 스마트폰·PC에 해바 설치하기</b><br>'
+        + '· <b>갤럭시(안드로이드 · Chrome)</b>: 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → 추가!<br>'
+        + '· <b>아이폰(Safari)</b>: 아래 <b>□↑</b>(공유) → <b>홈 화면에 추가</b> → 추가!<br>'
+        + '· <b>PC(Chrome · Edge)</b>: 주소창 오른쪽 <b>⊕(설치)</b> 아이콘 → 설치!'
+        + '<span class="faq-dim"><b>https://www.azc.kr/chat/</b> 열어서 한 번만 해 두면 진짜 앱처럼 아이콘으로 바로 열려!</span>';
+    }
+    function answerInstallAsk() {
+      botRich(installAskHtml(), "faq");
     }
 
     function micUnsupportedText() { return "이 환경에선 키보드 마이크를 써 줘!"; }
@@ -2806,6 +2833,8 @@
       messagesEl.addEventListener("click", function (ev) {
         var t = ev.target;
         if (!t || !t.closest) return;
+        var haebaShareBtn = t.closest("[data-share-haeba]");
+        if (haebaShareBtn) { shareHaeba(); return; }
         var shareBtn = t.closest("[data-share-msg]");
         if (shareBtn) {
           var shareMsg = "";
