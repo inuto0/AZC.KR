@@ -497,6 +497,35 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
   .azc-facts { grid-template-columns: 1fr; }
 }
 
+/* ---------- Hero: Beta 100 special benefit (gold) ---------- */
+.azc-beta-benefit {
+  display: block;
+  max-width: 580px;
+  margin: 0 0 16px;
+  padding: 11px 16px;
+  border: 1.5px solid #E0A82E;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF6D6 0%, #FFFBEF 52%, #FFEFB8 100%);
+  box-shadow: 0 8px 20px rgba(212, 160, 23, .16);
+  color: #6B4400;
+  font-size: .86rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  text-align: left;
+  text-decoration: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.azc-beta-benefit strong { color: #7A3E00; font-weight: 900; }
+.azc-beta-benefit .azc-beta-benefit-sub { color: #8A6A1F; font-weight: 700; }
+.azc-beta-benefit:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(212, 160, 23, .24); border-color: #C4891A; }
+.azc-beta-benefit:focus-visible { outline: 2px solid #B45309; outline-offset: 2px; }
+@media (max-width: 680px) {
+  .azc-beta-benefit { margin: 0 auto 14px; padding: 10px 13px; font-size: .8rem; text-align: center; }
+}
+
 /* ---------- AZC X: Beta referral CTA + referral event banner ---------- */
 .azc-pro-cta .azc-referral-cta {
   min-height: 50px;
@@ -655,6 +684,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
           <p class="eyebrow"><span class="eyebrow-mark"></span> <span data-i18n="hero.eyebrow">Digital solutions &amp; data intelligence</span></p>
           <h1 id="hero-title" translate="no" class="notranslate">Analyze. Build.<br><span>Connect.</span></h1>
           <p class="hero-lead" data-i18n="hero.lead">홈페이지 · AI 자동화는 <strong><span translate="no" class="notranslate">AZC I</span></strong>,<br>주식 · ETF 데이터 분석은 <strong><span translate="no" class="notranslate">AZC X</span></strong>.<br>두 엔진으로 아이디어와 데이터를 <br class="mobile-break">실행 가능한 가치로.</p>
+          <a class="azc-beta-benefit" href="/beta100.html" data-i18n="hero.betaBenefit" data-i18n-aria="hero.betaBenefitAria" aria-label="Beta 100 특별 혜택 — 무료 회원 가입 신청">🎁 <strong><span translate="no" class="notranslate">Beta 100</span> 특별 혜택</strong>: 정식 오픈 후 <span translate="no" class="notranslate">Pro</span> 6개월 무료 + 이후 50% 할인 <span class="azc-beta-benefit-sub">(기존 가입자 동일 적용)</span></a>
           <div class="hero-actions azc-hero-paths">
             <a class="button button-primary azc-path azc-path-pro" href="/pro/">
               <span class="azc-path-text"><strong data-i18n="hero.pathProTitle"><span translate="no" class="notranslate">AZC X Pro</span> 바로 열기</strong><small data-i18n="hero.pathProSub">주식 · ETF <span translate="no" class="notranslate">AZC X</span> 점수와 리포트</small></span>
@@ -1469,6 +1499,8 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "hero.proof4": "Analytics",
       "hero.signup": "회원가입",
       "hero.signupAria": "AZC X 회원가입 (새 창)",
+      "hero.betaBenefit": "🎁 <strong><span translate=\"no\" class=\"notranslate\">Beta 100</span> 특별 혜택</strong>: 정식 오픈 후 <span translate=\"no\" class=\"notranslate\">Pro</span> 6개월 무료 + 이후 50% 할인 <span class=\"azc-beta-benefit-sub\">(기존 가입자 동일 적용)</span>",
+      "hero.betaBenefitAria": "Beta 100 특별 혜택 — 무료 회원 가입 신청",
       "hero.scroll": "Scroll",
       "hero.scrollAria": "서비스 영역으로 이동",
       "svc.eyebrow": "Two engines. One vision.",
@@ -1746,6 +1778,8 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "hero.proof4": "Analytics",
       "hero.signup": "Sign up",
       "hero.signupAria": "Sign up for AZC X (new window)",
+      "hero.betaBenefit": "🎁 <strong><span translate=\"no\" class=\"notranslate\">Beta 100</span> Special Benefit</strong>: <span translate=\"no\" class=\"notranslate\">Pro</span> free for 6 months after official launch + 50% off afterward <span class=\"azc-beta-benefit-sub\">(same for existing members)</span>",
+      "hero.betaBenefitAria": "Beta 100 special benefit — apply for free membership",
       "hero.scroll": "Scroll",
       "hero.scrollAria": "Go to services",
       "svc.eyebrow": "Two engines. One vision.",
@@ -2023,6 +2057,8 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "hero.proof4": "データ分析",
       "hero.signup": "会員登録",
       "hero.signupAria": "AZC X 会員登録（新しいウィンドウ）",
+      "hero.betaBenefit": "🎁 <strong><span translate=\"no\" class=\"notranslate\">Beta 100</span> 特別特典</strong>: 正式オープン後 <span translate=\"no\" class=\"notranslate\">Pro</span> 6か月無料 + 以降 50%割引 <span class=\"azc-beta-benefit-sub\">（既存会員も同様に適用）</span>",
+      "hero.betaBenefitAria": "Beta 100 特別特典 — 無料会員登録の申し込み",
       "hero.scroll": "スクロール",
       "hero.scrollAria": "サービスセクションへ移動",
       "svc.eyebrow": "2つのエンジン。1つのビジョン。",
