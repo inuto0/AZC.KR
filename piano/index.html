@@ -46,8 +46,8 @@
     header a, header span, header nav a { white-space: nowrap; }
     /* 2종 자동 교대 배너 (5.5초 · 겹침 그리드로 높이 흔들림 0) */
     .azc-banner-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .azc-banner-slide { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; min-width: 0; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s ease; }
-    .azc-banner-slide.is-on { opacity: 1; visibility: visible; }
+    .azc-banner-slide { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; min-width: 0; text-decoration: none; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+    .azc-banner-slide.is-on { opacity: 1; pointer-events: auto; }
     .azc-banner-inner { display: block; width: 100%; padding: 8px 0; text-align: center; font-size: 11px; line-height: 1.375; color: #451a03; word-break: keep-all; }
     @media (min-width: 640px) { .azc-banner-inner { font-size: 14px; } }
     .azc-banner-slide:hover .azc-banner-inner { background-color: rgba(253, 230, 138, .45); }
