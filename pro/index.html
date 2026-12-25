@@ -349,6 +349,35 @@
       color: var(--on-key);
     }
 
+    /* Add sheet: 보유 / 관심 2-segment toggle */
+    .add-kind-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--fill);
+    }
+    .add-kind-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 0 10px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease;
+    }
+    .add-kind-btn:active { transform: scale(0.97); }
+    .add-kind-btn.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
     /* Stock rows */
     .list {
       display: flex;
@@ -2829,7 +2858,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.1.6</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.1.7</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3294,7 +3323,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
   <div class="backdrop" id="addBackdrop" role="dialog" aria-modal="true" aria-labelledby="addTitle">
     <div class="sheet">
       <div class="sheet-head">
-        <h2 class="sheet-title" id="addTitle">보유종목 추가</h2>
+        <h2 class="sheet-title" id="addTitle">보유 / 관심 종목 추가</h2>
         <button class="icon-btn" id="btnCloseAdd" type="button" aria-label="닫기">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
@@ -3372,7 +3401,12 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       </div>
       </div>
 
-      <button class="btn-primary" id="btnSubmitAdd" type="button">보유종목에 추가하기</button>
+      <div class="add-kind-toggle" id="addKindToggle" role="group" aria-label="추가할 종목 구분">
+        <button class="add-kind-btn active" id="btnAddKindHolding" type="button" aria-pressed="true">보유</button>
+        <button class="add-kind-btn" id="btnAddKindWatch" type="button" aria-pressed="false">관심</button>
+      </div>
+
+      <button class="btn-primary" id="btnSubmitAdd" type="button">보유 종목에 추가하기</button>
     </div>
   </div>
 
@@ -3585,7 +3619,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.1.6 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.1.7 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -3797,7 +3831,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.1.6) ===
+    // === AZC X Live API (Google Apps Script, v3.1.7) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -3952,7 +3986,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.1.6 · ${cat.count || cat.stocks.length}종목` : "v3.1.6 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.1.7 · ${cat.count || cat.stocks.length}종목` : "v3.1.7 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -4802,6 +4836,20 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       }
     }
 
+    let addKind = "holding";
+    function syncAddKind(kind) {
+      addKind = kind === "watch" ? "watch" : "holding";
+      const hb = document.getElementById("btnAddKindHolding");
+      const wb = document.getElementById("btnAddKindWatch");
+      if (!hb || !wb) return;
+      hb.classList.toggle("active", addKind === "holding");
+      wb.classList.toggle("active", addKind === "watch");
+      hb.setAttribute("aria-pressed", addKind === "holding" ? "true" : "false");
+      wb.setAttribute("aria-pressed", addKind === "watch" ? "true" : "false");
+      const submit = document.getElementById("btnSubmitAdd");
+      if (submit) submit.textContent = addKind === "holding" ? "보유 종목에 추가하기" : "관심 종목에 추가하기";
+    }
+
     function openAddSheet() {
       document.getElementById("aName").value = "";
       document.getElementById("aTicker").value = "";
@@ -4816,6 +4864,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       document.getElementById("addSuggestBox").classList.remove("open");
       document.getElementById("addSuggestBox").innerHTML = "";
       document.getElementById("addGenBanner").classList.remove("open");
+      syncAddKind("holding");
       document.getElementById("addBackdrop").classList.add("open");
     }
 
@@ -4846,6 +4895,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       let prevScoreVal = null;
       let yieldNumVal = null;
       let pendingRequest = false;
+      const addAsWatch = addKind === "watch";
 
       // 1) Match the live 229-stock catalog first
       const liveList = getLiveStocks();
@@ -4932,7 +4982,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 
       const stockObj = {
         order: prevOrder || Date.now(),
-        holding: prevHolding,
+        holding: !addAsWatch,
         market: marketVal,
         name,
         ticker,
@@ -4955,6 +5005,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 
       localStorage.removeItem("dash_deleted_" + ticker);
       localStorage.setItem("dash_stock_" + ticker, JSON.stringify(stockObj));
+      if (addAsWatch) localStorage.setItem("dash_star_" + ticker, "1");
       const ids = getCustomTickers();
       if (!ids.includes(ticker)) {
         ids.push(ticker);
@@ -4962,13 +5013,14 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       }
       closeAddSheet();
       renderStocks();
+      const addedLabel = addAsWatch ? "관심 종목에 추가했어요" : "추가했어요";
       if (pendingRequest) {
         logTickerRequest(ticker, name);
         showToast("AZCx_Master에 분석 요청이 접수되었어요 (약 15~30분 내 자동 분석·반영)");
       } else if (liveMatch) {
-        showToast(`${name} 추가했어요 · 실시간 ${scoreVal}점 ${gradeVal || ""}`.trim());
+        showToast(`${name} ${addedLabel} · 실시간 ${scoreVal}점 ${gradeVal || ""}`.trim());
       } else {
-        showToast(`${name} 추가했어요`);
+        showToast(`${name} ${addedLabel}`);
       }
     }
 
@@ -5549,7 +5601,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.1.6 Live API",
+        refreshSub: "v3.1.7 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -5611,7 +5663,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.1.6 Live API",
+        refreshSub: "v3.1.7 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -5673,7 +5725,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.1.6 Live API",
+        refreshSub: "v3.1.7 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6645,7 +6697,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.1.6`,
+        `App: AZC X PRO v3.1.7`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -6706,7 +6758,7 @@ function pkBindSlides() {
             <div class="guide-card-title">1. 종목 직접 추가</div>
             <div class="guide-step"><span class="guide-num">1</span><div>우측 상단 <strong>+</strong> 버튼 → <strong>종목 직접 추가</strong>를 누릅니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div>화면에는 <strong>종목명</strong>과 <strong>티커 / 종목코드</strong> 2개 칸만 보입니다. 둘 중 하나만 입력해도 바로 아래 유사 종목이 나타납니다. (예: <code>삼성</code> → 삼성전자 · 삼성증권 · 삼성화재)</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div>추천 종목을 누르면 시장·점수·공정가·배당·프로파일 정보가 자동으로 채워져 <strong>보유종목에 추가하기</strong> 한 번으로 완료됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div>추천 종목을 누르면 시장·점수·공정가·배당·프로파일 정보가 자동으로 채워집니다. 아래 <strong>보유 / 관심</strong> 토글을 고른 뒤 <strong>보유 종목에 추가하기</strong> · <strong>관심 종목에 추가하기</strong> 한 번으로 완료됩니다.</div></div>
             <div class="guide-step"><span class="guide-num">4</span><div>목록에 없는 신규 종목은 자동으로 <strong>AZCx_Master에 분석 요청</strong>이 접수되고, 약 15~30분 내 자동 분석·반영됩니다.</div></div>
           </div>
           <div class="guide-card">
@@ -6812,7 +6864,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.6), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.1.7), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -7309,6 +7361,8 @@ function pkBindSlides() {
       if (e.target.id === "addBackdrop") closeAddSheet();
     });
     document.getElementById("btnSubmitAdd").addEventListener("click", submitAddStock);
+    document.getElementById("btnAddKindHolding").addEventListener("click", () => syncAddKind("holding"));
+    document.getElementById("btnAddKindWatch").addEventListener("click", () => syncAddKind("watch"));
 
     document.getElementById("btnStar").addEventListener("click", () => {
       if (!activeTicker) return;
