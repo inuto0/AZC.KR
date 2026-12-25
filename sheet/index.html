@@ -593,6 +593,24 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    /* v2.5: 긴 안내 토스트(공용 선물 코드 YT2027 축하/만료) — 좁은 화면에서도 잘리지 않게 여러 줄 허용 */
+    .toast.toast-long {
+      left: 12px;
+      right: 12px;
+      width: auto;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      white-space: normal;
+      transform: translateY(16px);
+    }
+    .toast.toast-long.show {
+      transform: translateY(0);
+    }
     .lv-badge {
       display: inline-flex;
       align-items: center;
@@ -2070,12 +2088,13 @@
       }[s]));
     }
 
-    function showToast(msg) {
+    function showToast(msg, ms, cls) {
       const el = document.getElementById("toast");
       el.textContent = msg;
+      el.classList.toggle("toast-long", cls === "toast-long");
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 1600);
+      el._t = setTimeout(() => el.classList.remove("show"), (typeof ms === "number" && ms > 0) ? ms : 1600);
     }
 
     function renderSongs() {
@@ -3619,6 +3638,8 @@
         giftGsArrowDone: `완료`,
         giftGs3Title: `3. 평생 이용권 활성`,
         giftGs3Sub: `🎁 내 곡 무제한 초록 배지 ON!`,
+        giftCampaignOk: `🎁 영통피아노조율 새해 선물! AZC 악보집 확장팩이 활성화됐어요. (2027-01-31까지 등록 무료)`,
+        giftCampaignExpired: `새해 선물 코드(YT2027) 등록 기간(2027-01-31)이 종료됐어요.`,
       },
       en: {
         title: `Haeba Helper`,
@@ -3725,6 +3746,8 @@
         giftGsArrowDone: `Done`,
         giftGs3Title: `3. Lifetime pass active`,
         giftGs3Sub: `🎁 Unlimited own songs — green badge ON!`,
+        giftCampaignOk: `🎁 Yeongtong Piano Tuning New Year gift! The AZC Sheet Expansion Pack is now active. (Free registration until 2027-01-31)`,
+        giftCampaignExpired: `The New Year gift code (YT2027) registration period (ended 2027-01-31) is over.`,
       },
       ja: {
         title: `ヘバアシスタント`,
@@ -3831,6 +3854,8 @@
         giftGsArrowDone: `完了`,
         giftGs3Title: `3. 生涯利用券 有効`,
         giftGs3Sub: `🎁 マイ曲 無制限 緑バッジ ON！`,
+        giftCampaignOk: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 拡張パックが有効になりました。（2027-01-31まで無料登録）`,
+        giftCampaignExpired: `新年ギフトコード（YT2027）の登録期間（2027-01-31）が終了しました。`,
       }
     };
 
@@ -3929,9 +3954,12 @@
     }
 
     // ---- v2.4 AZC 악보집 선물 코드 (1회용 YT-XXXX-XXXX · 확장팩 평생 무료 이용권) ----
+    // ---- v2.5 영통피아노조율 연말·새해 공용 선물 코드 YT2027 (2027-01-31 23:59:59 KST까지 · 매직 링크 ?gift=YT2027) ----
     const PS_LIFETIME_KEY = "ps_lifetime_unlocked";
     const PS_LIFETIME_CODE_KEY = "ps_lifetime_code";
     const PS_GIFT_RE = /^YT-[A-Z0-9]{4,8}(?:-[A-Z0-9]{4})?$/;
+    const PS_CAMPAIGN_CODE = "YT2027";
+    const PS_CAMPAIGN_END_MS = Date.parse("2027-02-01T00:00:00+09:00"); // 2027-01-31 23:59:59 KST까지 등록 유효
     let psGiftPending = "";
     let psGiftInputVal = "";
     let psGiftBusy = false;
@@ -3945,6 +3973,7 @@
     }
     function psNormGiftCode(v) {
       const s = String(v == null ? "" : v).trim().toUpperCase();
+      if (s === PS_CAMPAIGN_CODE) return s;
       return PS_GIFT_RE.test(s) ? s : "";
     }
     function psGiftFromUrl() {
@@ -3953,6 +3982,43 @@
         if (!m) return "";
         return psNormGiftCode(decodeURIComponent(m[1].replace(/\+/g, " ")));
       } catch (e) { return ""; }
+    }
+    // v2.5: 공용 캠페인 코드 YT2027 — 서버 1회용 코드와 달리 기간 내 누구나 localStorage 즉시 활성화
+    function psCampaignOpen() {
+      return Date.now() < PS_CAMPAIGN_END_MS;
+    }
+    function psCleanGiftUrl() {
+      try {
+        const qs = location.search || "";
+        if (!/[?&]gift=/.test(qs)) return;
+        const params = new URLSearchParams(qs);
+        params.delete("gift");
+        const rest = params.toString();
+        history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + (location.hash || ""));
+      } catch (e) {}
+    }
+    function psCampaignToast(ok) {
+      const d = pkT();
+      return ok
+        ? (d.giftCampaignOk || "🎁 영통피아노조율 새해 선물! AZC 악보집 확장팩이 활성화됐어요. (2027-01-31까지 등록 무료)")
+        : (d.giftCampaignExpired || "새해 선물 코드(YT2027) 등록 기간(2027-01-31)이 종료됐어요.");
+    }
+    function psTrackGiftRedeem(source) {
+      try {
+        if (typeof gtag === "function") gtag("event", "gift_redeem", { code: PS_CAMPAIGN_CODE, source: source });
+      } catch (e) {}
+    }
+    function psRedeemCampaignGift(source) {
+      if (!psCampaignOpen()) {
+        const expired = psCampaignToast(false);
+        psSetGiftMsg(expired, false);
+        showToast(expired, 4200, "toast-long");
+        return;
+      }
+      psApplyLifetimeUnlock(PS_CAMPAIGN_CODE);
+      if (source === "magic_link") psCleanGiftUrl();
+      showToast(psCampaignToast(true), 4200, "toast-long");
+      psTrackGiftRedeem(source || "manual");
     }
     // 무료 내 곡 한도: 20곡 + 이번 달 초대 보너스(+5곡씩) · 평생 이용권 활성 시 무제한
     function psMineFreeLimit() {
@@ -4077,6 +4143,7 @@
         if (input) { try { input.focus(); } catch (e) {} }
         return;
       }
+      if (code === PS_CAMPAIGN_CODE) { psRedeemCampaignGift("manual"); return; }
       if (!psVisitorId) psEnsureRefIdentity();
       if (!psVisitorId) { psSetGiftMsg(d.giftErrNet || "", false); return; }
       psSetGiftMsg("", true);
@@ -4105,6 +4172,21 @@
     }
     function psInitGift() {
       const g = psGiftFromUrl();
+      if (g === PS_CAMPAIGN_CODE) {
+        if (psLifetimeUnlocked()) {
+          psCleanGiftUrl();
+        } else if (psCampaignOpen()) {
+          psApplyLifetimeUnlock(PS_CAMPAIGN_CODE);
+          psCleanGiftUrl();
+          showToast(psCampaignToast(true), 4200, "toast-long");
+          psTrackGiftRedeem("magic_link");
+        } else {
+          psCleanGiftUrl();
+          showToast(psCampaignToast(false), 4200, "toast-long");
+        }
+        psUpdateLifetimeDom();
+        return;
+      }
       if (g && !psLifetimeUnlocked()) {
         psGiftPending = g;
         psGiftInputVal = g;
