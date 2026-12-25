@@ -42,6 +42,17 @@
     .font-serif-title { font-family: 'Playfair Display', serif; }
     .bg-naver { background-color: #03C75A; }
     .hover-bg-naver:hover { background-color: #02b150; }
+    /* 헤더 1줄 고정 규칙 — 어떤 폭에서도 버튼·제목 세로 꺾임 금지 */
+    header a, header span, header nav a { white-space: nowrap; }
+    /* 2종 자동 교대 배너 (5.5초 · 겹침 그리드로 높이 흔들림 0) */
+    .azc-banner-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .azc-banner-slide { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; min-width: 0; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s ease; }
+    .azc-banner-slide.is-on { opacity: 1; visibility: visible; }
+    .azc-banner-inner { display: block; width: 100%; padding: 8px 0; text-align: center; font-size: 11px; line-height: 1.375; color: #451a03; word-break: keep-all; }
+    @media (min-width: 640px) { .azc-banner-inner { font-size: 14px; } }
+    .azc-banner-slide:hover .azc-banner-inner { background-color: rgba(253, 230, 138, .45); }
+    .azc-banner-slide:focus-visible { outline: 2px solid #b45309; outline-offset: -2px; }
+    @media (prefers-reduced-motion: reduce) { .azc-banner-slide { transition: none; } }
     section[id] { scroll-margin-top: 150px; }
     @media (min-width: 640px) { section[id] { scroll-margin-top: 136px; } }
   </style>
@@ -50,45 +61,59 @@
 
   <!-- 1. HEADER / NAVIGATION -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200">
-    <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <i class="fa-solid fa-music text-amber-800 text-2xl"></i>
-        <div>
-          <span class="text-xl font-bold tracking-tight text-stone-900 block leading-tight">영통 피아노</span>
-          <span class="text-xs uppercase font-serif-title tracking-wider text-stone-500">YoungTong Piano Center</span>
+    <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0" aria-label="영통 피아노 홈">
+        <i class="fa-solid fa-music text-amber-800 text-xl sm:text-2xl shrink-0" aria-hidden="true"></i>
+        <div class="min-w-0">
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-stone-900 block leading-tight whitespace-nowrap">영통 피아노</span>
+          <span class="hidden sm:block text-[10px] sm:text-xs uppercase font-serif-title tracking-wider text-stone-500 whitespace-nowrap leading-tight">YoungTong Piano Center</span>
         </div>
       </a>
-      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-stone-700">
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-stone-700 shrink-0">
         <a href="#about" class="hover:text-amber-800 transition">센터소개</a>
         <a href="#services" class="hover:text-amber-800 transition">전문 서비스</a>
         <a href="#process" class="hover:text-amber-800 transition">진행절차</a>
         <a href="#blog" class="hover:text-amber-800 transition">시공후기</a>
         <a href="#contact" class="hover:text-amber-800 transition">예약·문의</a>
       </nav>
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- 네이버 블로그 바로가기 버튼 (상단) -->
-        <a href="https://blog.naver.com/topp1128" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-naver hover-bg-naver text-white px-3.5 py-2 rounded-full text-xs font-semibold transition shadow-sm">
-          <i class="fa-solid fa-blog"></i>
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <!-- 네이버 블로그 바로가기 버튼 (상단 · 모바일 컴팩트 알약, 세로 꺾임 금지) -->
+        <a href="https://blog.naver.com/topp1128" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그" title="네이버 블로그" class="inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-naver hover-bg-naver text-white px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition shadow-sm">
+          <i class="fa-solid fa-blog" aria-hidden="true"></i>
           <span>블로그</span>
         </a>
         <!-- 온라인 신청서 버튼 -->
-        <a href="https://forms.gle/aiJp4xpV9s2LBPHQ8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-amber-900 text-amber-50 px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap hover:bg-stone-900 transition shadow-sm">
+        <a href="https://forms.gle/aiJp4xpV9s2LBPHQ8" target="_blank" rel="noopener noreferrer" aria-label="조율·수리 신청" class="inline-flex items-center gap-1 sm:gap-1.5 bg-amber-900 text-amber-50 px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 hover:bg-stone-900 transition shadow-sm">
           <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-          <span>조율/수리 신청→</span>
+          <span class="sm:hidden">신청 →</span>
+          <span class="hidden sm:inline">조율/수리 신청 →</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- 1.5 AZC 악보집 선물 배너 (헤더 바로 아래 · above the fold) -->
-  <div id="azcGiftBanner" class="sticky top-20 z-40 bg-gradient-to-r from-amber-100 via-amber-50 to-amber-100 border-b border-amber-300/80">
-    <a id="azcGiftLink" href="https://www.azc.kr/sheet/?gift=YT2027" target="_blank" rel="noopener noreferrer"
-       class="block max-w-6xl mx-auto px-3 sm:px-4 py-2 text-center text-[11px] sm:text-sm leading-snug text-amber-950 [word-break:keep-all] hover:bg-amber-200/40 transition">
-      <span class="font-bold text-amber-900">🎁 영통피아노조율 연말·새해 선물!</span>
-      <span><strong class="font-semibold text-amber-800 underline underline-offset-2 decoration-amber-700/60">[AZC 악보집] 무료 이용하기</strong></span>
-      <span class="text-amber-700">(2027.01.31까지 확장팩 무료)</span>
-      <i class="fa-solid fa-chevron-right text-[9px] text-amber-700" aria-hidden="true"></i>
-    </a>
+  <!-- 1.5 2종 자동 교대 배너 (헤더 바로 아래 · above the fold · 5.5초 교대)
+       슬라이드 1: AZC 악보집 선물 (먼저 노출) / 슬라이드 2: 해바 주식 AI -->
+  <div id="azcGiftBanner" class="sticky top-20 z-40 bg-gradient-to-r from-amber-100 via-amber-50 to-amber-100 border-b border-amber-300/80" data-rotate-ms="5500">
+    <div class="azc-banner-grid max-w-6xl mx-auto px-3 sm:px-4">
+      <a id="azcGiftLink" href="https://www.azc.kr/sheet/?gift=YT2027" target="_blank" rel="noopener noreferrer"
+         class="azc-banner-slide is-on" data-ga-source="piano" data-ga-target="sheet_from_piano">
+        <span class="azc-banner-inner">
+          <span class="font-bold text-amber-900">🎁 영통피아노조율 연말·새해 선물!</span>
+          <span><strong class="font-semibold text-amber-800 underline underline-offset-2 decoration-amber-700/60">[AZC 악보집] 무료 이용하기</strong></span>
+          <span class="text-amber-700">(2027.01.31까지 확장팩 무료)</span>
+          <i class="fa-solid fa-chevron-right text-[9px] text-amber-700" aria-hidden="true"></i>
+        </span>
+      </a>
+      <a id="azcHaebaLink" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer"
+         class="azc-banner-slide" data-ga-source="piano" data-ga-target="chat_from_piano" aria-hidden="true" tabindex="-1">
+        <span class="azc-banner-inner">
+          <span class="font-bold text-amber-900">🌻 부자로 가는 나침반</span>
+          <span class="text-amber-800">· 로그인 없이 묻는 주식 AI <strong class="font-semibold text-amber-900">해바</strong></span>
+          <i class="fa-solid fa-chevron-right text-[9px] text-amber-700" aria-hidden="true"></i>
+        </span>
+      </a>
+    </div>
   </div>
 
   <!-- 2. HERO SECTION -->
@@ -405,20 +430,44 @@
   </div>
 
 
-  <!-- AZC 악보집 선물 배너 클릭 → GA4 house_promo_click -->
+  <!-- 2종 자동 교대 배너 (5.5초) + 클릭 → GA4 house_promo_click -->
   <script>
     (function () {
-      var link = document.getElementById('azcGiftLink');
-      if (!link) return;
-      link.addEventListener('click', function () {
-        if (typeof gtag === 'function') {
-          try {
-            gtag('event', 'house_promo_click', {
-              target: 'sheet_from_piano',
-              link_url: link.href
-            });
-          } catch (e) {}
-        }
+      var bar = document.getElementById('azcGiftBanner');
+      if (!bar) return;
+      var slides = Array.prototype.slice.call(bar.querySelectorAll('.azc-banner-slide'));
+      if (!slides.length) return;
+      var ROTATE_MS = parseInt(bar.getAttribute('data-rotate-ms'), 10) || 5500;
+      var idx = 0;
+      var timer = null;
+      function show(i) {
+        idx = ((i % slides.length) + slides.length) % slides.length;
+        slides.forEach(function (s, n) {
+          var on = n === idx;
+          s.classList.toggle('is-on', on);
+          s.setAttribute('aria-hidden', on ? 'false' : 'true');
+          s.tabIndex = on ? 0 : -1;
+        });
+      }
+      show(0);
+      if (slides.length > 1) {
+        timer = setInterval(function () {
+          if (document.hidden) return;
+          show(idx + 1);
+        }, ROTATE_MS);
+      }
+      slides.forEach(function (a) {
+        a.addEventListener('click', function () {
+          if (typeof gtag === 'function') {
+            try {
+              gtag('event', 'house_promo_click', {
+                source: a.getAttribute('data-ga-source') || 'piano',
+                target: a.getAttribute('data-ga-target') || '',
+                link_url: a.href
+              });
+            } catch (e) {}
+          }
+        });
       });
     })();
   </script>
