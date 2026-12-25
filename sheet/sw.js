@@ -1,5 +1,5 @@
-/* AZC 악보집 v1.1.3 service worker — network-first with cache fallback (offline shell). */
-const CACHE_NAME = "azc-sheet-v1.1.3";
+/* AZC 악보집 v1.1.4 service worker — network-first with cache fallback (offline shell). */
+const CACHE_NAME = "azc-sheet-v1.1.4";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -7,7 +7,10 @@ const PRECACHE = [
   "./azc-logo.jpg",
   "./haeba-helper.png",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./icon-maskable-512.png",
+  "./apple-touch-icon.png",
+  "./favicon.png"
 ];
 
 self.addEventListener("install", (event) => {

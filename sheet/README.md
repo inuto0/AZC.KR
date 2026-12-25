@@ -9,10 +9,13 @@
 |---|---|
 | `index.html` | AZC 악보집 본체 (단일 파일, 인라인 CSS·JS·SVG 아이콘 포함) |
 | `azc-logo.jpg` | 상단 로고 이미지 (원본 그대로) |
-| `icon-192.png` | 192×192 PWA 아이콘 (흰 배경, 로고 중앙 패딩) |
-| `icon-512.png` | 512×512 PWA 아이콘 (흰 배경, 로고 중앙 패딩) |
+| `icon-192.png` | 192×192 PWA 아이콘 (네이비·골드 피아노 음표 엠블럼, v1.1.4~) |
+| `icon-512.png` | 512×512 PWA 아이콘 (네이비·골드 피아노 음표 엠블럼, v1.1.4~) |
+| `icon-maskable-512.png` | 512×512 maskable 아이콘 (네이비 배경 + 중앙 70% 안전 영역 · 여백 15%) |
+| `apple-touch-icon.png` | 180×180 iOS 홈 화면 아이콘 |
+| `favicon.png` | 64×64 파비콘 |
 | `manifest.json` | PWA 매니페스트 (`name`/`short_name`: AZC 악보집, `display`: standalone, 테마 `#0B2149`) |
-| `sw.js` | 서비스 워커 (네트워크 우선 + 캐시 폴백, 캐시 키 `azc-sheet-v1`) |
+| `sw.js` | 서비스 워커 (네트워크 우선 + 캐시 폴백, 캐시 키 `azc-sheet-v1.1.4`) |
 | `README.md` | 이 안내 문서 |
 
 > `azc-sheet-pwa.zip` 압축 파일에는 위 7개 파일이 **폴더 없이 루트에 바로** 들어 있습니다. 압축을 풀어 사이트 폴더에 그대로 올리면 됩니다.
