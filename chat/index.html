@@ -324,6 +324,9 @@
     .suggest-chip:active { transform: scale(0.97); background: var(--accent-soft); }
     .suggest-chip.pick-chip { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .faq-dim { display: block; margin-top: 5px; font-size: 12px; color: var(--quiet); line-height: 1.5; }
+    .req-guide { display: block; margin-top: 6px; font-size: 12.5px; color: var(--quiet); line-height: 1.55; }
+    .req-guide .req-line { display: block; }
+    .req-guide .req-line + .req-line { margin-top: 2px; }
     .faq-list { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
     .faq-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .faq-share-btn, .faq-install-btn { color: var(--accent); border-color: var(--accent); background: var(--card); }
@@ -861,7 +864,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.1.7</span>
+            <span class="ver">v1.1.8</span>
           </div>
         </div>
       </div>
@@ -1002,7 +1005,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.1.7 — AZC X 3단 리그(🇰🇷 국대 80+ · 🏆 1부 리그 70~79 · 🥈 2부 리그 60~69) 자연어 즉답 말풍선 + 종목 카드·2단계 해설 말풍선 리그 배지 + 기존 v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
+       해바 · v1.1.8 — ✅ 최신 분석 요청 접수 안내 보강(확인 방법·알림·빠른 조회 2줄 가이드 + AZC X pro 열기 링크 · 신규/중복 접수 공통) + v1.1.7 AZC X 3단 리그(🇰🇷 국대 80+ · 🏆 1부 리그 70~79 · 🥈 2부 리그 60~69) 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(하루 5회 · 같은 종목 세션 중복 방지)
@@ -1246,16 +1249,25 @@
     function reqKey(s) { return baseTicker(s && s.ticker) || String((s && s.name) || "").trim(); }
     function alreadyRequested(s) { try { return !!state.reqSent[reqKey(s)]; } catch (e) { return false; } }
     function markRequested(s) { try { state.reqSent[reqKey(s)] = true; } catch (e) {} }
+    function freshReqGuide(label) {
+      var nm = esc(label);
+      return '<span class="req-guide">'
+        + '<span class="req-line">자동으로 분석해서 최신 점수랑 공정가를 반영해 둘게.</span>'
+        + '<span class="req-line">• 확인 방법: 잠시 뒤 새로고침 후 "<b>' + nm + '</b>" 다시 물어봐 줘!</span>'
+        + '<span class="req-line">• 알림 · 빠른 조회: 이메일 알림과 더 빠르고 편한 조회는 <b>AZC X pro</b>에서 이용할 수 있어!</span>'
+        + '</span>';
+    }
     function freshReqBubble(kind, s, n) {
       var label = (s && (s.name || s.ticker)) || "";
       var nm = esc(label);
       var pro = '<div class="faq-actions">' + proLinkHtml("AZC X pro 열기") + '</div>';
       if (kind === "done") {
         return botRich('✅ <b>' + nm + '</b> 최신 분석 요청이 접수됐어! (오늘 ' + n + '/' + REQ_LIMIT + '회)'
-          + '<span class="faq-dim">자동으로 분석해서 최신 점수와 공정가를 반영해 둘게. 기다리는 동안 다른 종목도 물어봐!</span>', "fresh");
+          + freshReqGuide(label) + pro, "fresh");
       }
       if (kind === "dup") {
-        return botRich('<b>' + nm + '</b>' + josaEunNeun(label) + ' 이미 접수했어! 반영될 때까지 잠시만 기다려 줘.', "fresh");
+        return botRich('<b>' + nm + '</b>' + josaEunNeun(label) + ' 이미 접수했어! 반영될 때까지 잠시만 기다려 줘.'
+          + freshReqGuide(label) + pro, "fresh");
       }
       if (kind === "limit") {
         return botRich('오늘의 무료 분석 요청 ' + REQ_LIMIT + '회를 다 썼어! 내일 다시 요청하거나 AZC X pro에서 확인해 줘.' + pro, "fresh");
