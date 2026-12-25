@@ -2644,6 +2644,8 @@
     .pk-sec-line { flex: 1 1 0; min-width: 4px; height: 0; border-top: 2px dashed var(--faint); opacity: 0.8; }
     .pk-sec-tag { flex: 0 0 auto; padding: 3px 7px; border-radius: 999px; background: var(--pk-green-bg); color: var(--pk-green-t); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
     .pk-pitch-wrap { display: flex; flex-direction: column; gap: 8px; }
+    @keyframes pkSexyHl { 0% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.9); background-color: rgba(212, 160, 23, 0.18); } 35% { box-shadow: 0 0 0 5px rgba(212, 160, 23, 0.55); background-color: rgba(212, 160, 23, 0.1); } 100% { box-shadow: 0 0 0 12px rgba(212, 160, 23, 0); background-color: rgba(212, 160, 23, 0); } }
+    .pk-pitch-wrap.pk-sexy-hl { border-radius: 14px; animation: pkSexyHl 1.6s ease-out; }
     .pk-gen-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .pk-gen-btn { appearance: none; border: 1.5px solid transparent; background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 12px; font-weight: 700; padding: 8px 6px; min-height: 38px; border-radius: 10px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease-out; }
     .pk-gen-btn:active { transform: scale(0.97); }
@@ -2751,7 +2753,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.2.0 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.2.1 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3146,7 +3148,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.0</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.1</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3818,7 +3820,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.2.0: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.2.1: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -3948,7 +3950,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.2.0 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.2.1 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -4168,7 +4170,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.2.0) ===
+    // === AZC X Live API (Google Apps Script, v3.2.1) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -4323,7 +4325,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.2.0 · ${cat.count || cat.stocks.length}종목` : "v3.2.0 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.2.1 · ${cat.count || cat.stocks.length}종목` : "v3.2.1 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -5938,7 +5940,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.2.0 Live API",
+        refreshSub: "v3.2.1 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -6001,7 +6003,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.2.0 Live API",
+        refreshSub: "v3.2.1 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -6063,7 +6065,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.2.0 Live API",
+        refreshSub: "v3.2.1 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6173,7 +6175,9 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         btnGuide: "전체 가이드",
         inviteTip: "더 세부적인 설명은 피클을 활용하세요.",
         inviteBtn: "🎁 피클 무료 시작하기",
-        shareAzcx: "친구에게 AZC X 알려주기 · 공개 초대 링크 복사"
+        shareAzcx: "친구에게 AZC X 알려주기 · 공개 초대 링크 복사",
+        sexyOpenCopied: "아래 SEXY 프로파일을 펼쳐 보여 드려요! (링크도 복사했어요)",
+        sexyOpenNoCopy: "아래 SEXY 프로파일을 봐 주세요 · azc.kr/#sexy-profiles"
       },
       en: {
         title: "Haeba Helper",
@@ -6243,7 +6247,9 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         btnGuide: "Full guide",
         inviteTip: "Use Pickle for more detailed explanations.",
         inviteBtn: "🎁 Try Pickle for Free",
-        shareAzcx: "Tell a friend about AZC X · Copy public invite link"
+        shareAzcx: "Tell a friend about AZC X · Copy public invite link",
+        sexyOpenCopied: "Here are the SEXY profiles below! (Link copied too)",
+        sexyOpenNoCopy: "See the SEXY profiles below · azc.kr/#sexy-profiles"
       },
       ja: {
         title: "ヘバアシスタント",
@@ -6313,7 +6319,9 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         btnGuide: "全体ガイド",
         inviteTip: "より詳しい説明はPickleをご利用ください。",
         inviteBtn: "🎁 Pickleを無料で始める",
-        shareAzcx: "友達に AZC X を教える · 公開招待リンクをコピー"
+        shareAzcx: "友達に AZC X を教える · 公開招待リンクをコピー",
+        sexyOpenCopied: "下のSEXYプロフィールを表示します！(リンクもコピーしました)",
+        sexyOpenNoCopy: "下のSEXYプロフィールをご覧ください · azc.kr/#sexy-profiles"
       }
     };
 
@@ -6408,6 +6416,47 @@ function pkBindSlides() {
       dots.forEach((d, i) => { d.onclick = () => goTo(i, true); });
       if (pkSlide > 0) { try { track.scrollLeft = center(pkSlide); } catch (e) {} }
       pkSetDots(dots);
+    }
+
+    // v3.2.1: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
+    let pkSexyHlTimer = 0;
+    function pkRevealSexyProfile() {
+      const lang = (typeof getLang === "function") ? getLang() : "ko";
+      const d = PICKLE_HELPER_I18N[lang] || PICKLE_HELPER_I18N.ko;
+      const dot = document.querySelector("#pickleHelperBody .pk-slide-dots .pk-dot:nth-child(2)");
+      if (dot && typeof dot.click === "function") dot.click();
+      const track = document.querySelector("#pickleHelperBody .pk-slide-track");
+      const target = document.querySelector("#pickleHelperBody .pk-pitch-wrap");
+      if (target) {
+        const scrollToTarget = () => {
+          if (!target.scrollIntoView) return;
+          try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) { target.scrollIntoView(); }
+        };
+        // 슬라이드 가로 전환이 끝난 뒤 세로 스크롤해야 부드러운 스크롤이 취소되지 않는다
+        if (track && typeof requestAnimationFrame === "function") {
+          let lastLeft = -1, stable = 0, tries = 0;
+          const waitTrack = () => {
+            tries++;
+            const cur = track.scrollLeft;
+            if (Math.abs(cur - lastLeft) < 0.5) stable++; else stable = 0;
+            lastLeft = cur;
+            if (stable >= 2 || tries > 60) { scrollToTarget(); return; }
+            requestAnimationFrame(waitTrack);
+          };
+          requestAnimationFrame(waitTrack);
+        } else scrollToTarget();
+        target.classList.remove("pk-sexy-hl");
+        void target.offsetWidth;
+        target.classList.add("pk-sexy-hl");
+        clearTimeout(pkSexyHlTimer);
+        pkSexyHlTimer = setTimeout(() => target.classList.remove("pk-sexy-hl"), 1800);
+      }
+      const done = (ok) => { if (typeof showToast === "function") showToast(ok ? (d.sexyOpenCopied || PK_SEXY_PROFILE_URL) : (d.sexyOpenNoCopy || PK_SEXY_PROFILE_URL)); };
+      try {
+        if (typeof rpCopyText === "function") { rpCopyText(PK_SEXY_PROFILE_URL).then(done, () => done(false)); return; }
+      } catch (err) {}
+      done(false);
     }
 
     function renderPickleHelperBody(d, tab, isWeb) {
@@ -6565,6 +6614,14 @@ function pkBindSlides() {
         if (!gb) return;
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
+      });
+      // v3.2.1: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
+        if (el("syncBackdrop")) return;
+        const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
+        if (!sexyLink) return;
+        e.preventDefault();
+        pkRevealSexyProfile();
       });
       const closeBtn = el("btnPickleHelperClose");
       if (closeBtn) closeBtn.addEventListener("click", close);
@@ -7043,7 +7100,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.2.0`,
+        `App: AZC X PRO v3.2.1`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -7210,7 +7267,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.0), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.1), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -10145,7 +10202,7 @@ function pkBindSlides() {
       });
     })();
 
-    // --- v3.2.0 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.2.1 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
