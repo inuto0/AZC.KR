@@ -1,5 +1,5 @@
-/* 월 1천만원 수익 플래너 v1.1.3 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
-const CACHE_NAME = "azc-10m-v1.1.3";
+/* 월 1천만원 수익 플래너 v1.2.0 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
+const CACHE_NAME = "azc-10m-v1.2.0";
 const SCOPE_PATH = "/10m/";
 const SHELL = [
   "/10m/",
