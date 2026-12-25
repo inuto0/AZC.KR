@@ -2762,7 +2762,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.2.2 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.2.3 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3157,7 +3157,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.2</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.3</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3829,7 +3829,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.2.2: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.2.3: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -3959,7 +3959,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.2.2 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.2.3 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -4179,7 +4179,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.2.2) ===
+    // === AZC X Live API (Google Apps Script, v3.2.3) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -4334,7 +4334,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.2.2 · ${cat.count || cat.stocks.length}종목` : "v3.2.2 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.2.3 · ${cat.count || cat.stocks.length}종목` : "v3.2.3 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -5950,7 +5950,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.2.2 Live API",
+        refreshSub: "v3.2.3 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -6013,7 +6013,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.2.2 Live API",
+        refreshSub: "v3.2.3 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -6075,7 +6075,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.2.2 Live API",
+        refreshSub: "v3.2.3 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6428,7 +6428,7 @@ function pkBindSlides() {
       pkSetDots(dots);
     }
 
-    // v3.2.2: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    // v3.2.3: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
     const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
     let pkSexyHlTimer = 0;
     function pkRevealSexyProfile() {
@@ -6625,7 +6625,7 @@ function pkBindSlides() {
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
       });
-      // v3.2.2: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      // v3.2.3: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
         if (el("syncBackdrop")) return;
         const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
@@ -6909,6 +6909,7 @@ function pkBindSlides() {
         b.classList.toggle("active", b.dataset.lang === lang);
       });
       if (typeof window.azcxSyncApplyLang === "function") window.azcxSyncApplyLang();
+      if (typeof window.azcxPinLockApplyLang === "function") window.azcxPinLockApplyLang();
     }
 
     function getTaxRate() {
@@ -7110,7 +7111,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.2.2`,
+        `App: AZC X PRO v3.2.3`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -7277,7 +7278,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.2), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.3), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -9170,7 +9171,7 @@ function pkBindSlides() {
       return changed;
     }
 
-// ===== v3.2.2: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
+// ===== v3.2.3: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
 let anPlanInclude = true; // 예정 거래(오늘 이후 날짜) 포함 토글 (예정 거래가 없으면 UI 숨김)
 let anPlanFormOpen = false;
 let anPlanEditId = "";
@@ -10888,7 +10889,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       });
     })();
 
-    // --- v3.2.2 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.2.3 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
@@ -11805,6 +11806,1002 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   }
 })();
 </script>
+<script id="azcx-pin-lock-js">
+/* === v3.2.3 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
+ * - opt-in: PIN을 등록하지 않은 사용자는 기존과 100% 동일하게 동작 (갑자기 잠기지 않음)
+ * - 저장: azc_pro_pin_v1 {v,email,algo,salt,hash,createdAt} — 평문 PIN 절대 저장 안 함(SHA-256 + 16바이트 랜덤 salt)
+ *         azc_pro_bio_v1 {v,email,credId,createdAt} — 이 기기(플랫폼 인증기) credentialId (base64url)
+ *         azc_pro_locked = "1" · azc_pro_pin_fail = 연속 실패 횟수
+ * - 서버/외부 통신 0건 · 오프라인 안전 · alert()/confirm()/prompt() 사용 안 함(인앱 모달만)
+ * - 웹(azc.kr/pro/): 기존 이메일+코드 게이트(#azcxAuthGate)와 세션(azcx_member_session_v1) 위에 얹음
+ * - 피클 미니앱(WebView, 오프라인): 로컬 앱 잠금 전용 — 생체 버튼 숨김 + 안내 문구, 5회 실패 시 기기 PIN 삭제 폴백
+ */
+(function () {
+  "use strict";
+  if (window.azcxPinLock) return;
+
+  var K_PIN = "azc_pro_pin_v1";
+  var K_BIO = "azc_pro_bio_v1";
+  var K_LOCKED = "azc_pro_locked";
+  var K_FAIL = "azc_pro_pin_fail";
+  var SESSION_KEY = "azcx_member_session_v1";
+  var MAX_FAIL = 5;
+  var isWeb = !!document.getElementById("azcxAuthGate");
+
+  // ---------------- i18n ----------------
+  var TXT = {
+    ko: {
+      menuTitle: "간편 재로그인 (PIN · 생체)",
+      menuBadgeOn: "ON", menuBadgeOff: "OFF",
+      menuStatusNone: "미설정 · 지금은 이메일 + 코드로 로그인해요",
+      menuStatusPin: "PIN 4자리 설정됨",
+      menuStatusPinBio: "PIN 4자리 + 생체인증 설정됨",
+      setupBtn: "🔑 간편 PIN · 생체 설정",
+      lockNowBtn: "🔒 지금 잠그기",
+      setupTitle: "간편 재로그인 설정 (PIN · 생체)",
+      setupDesc: "이 기기에 4자리 PIN을 등록하면 다음부터 이메일 + 코드 없이 1초 만에 잠금을 풀 수 있어요. PIN은 솔트 해시로 변환해 이 기기에만 저장합니다.",
+      regPin: "4자리 PIN 등록", changePin: "PIN 변경", removePin: "PIN 해제",
+      bioReg: "지문 · 얼굴 등록", bioRemove: "생체인증 해제",
+      chipPinOn: "PIN 설정됨", chipPinOff: "PIN 미설정",
+      chipBioOn: "생체인증 등록됨", chipBioOff: "생체인증 미등록",
+      bioUnsupported: "웹(azc.kr/pro/)에서 지원돼요 · 여기서는 PIN 4자리를 써 주세요",
+      close: "닫기", cancel: "취소",
+      stepNew: "새 PIN 4자리 입력", stepNewSub: "숫자 4자리를 눌러 주세요",
+      stepConfirm: "한 번 더 입력해 확인", stepConfirmSub: "같은 숫자를 다시 눌러 주세요",
+      stepCur: "현재 PIN 입력", stepCurSub: "변경·해제 전에 현재 PIN을 확인해요",
+      pinMismatch: "PIN이 서로 달라요. 다시 입력해 주세요.",
+      pinSaved: "✅ 간편 PIN을 등록했어요", pinChanged: "✅ PIN을 변경했어요",
+      pinRemoved: "✅ 간편 PIN을 해제했어요",
+      curWrong: "현재 PIN이 맞지 않아요 ({n}회 남음)",
+      curWrongMax: "현재 PIN을 5회 틀려 설정을 닫았어요.",
+      bioRegOk: "✅ 생체인증을 등록했어요", bioRegFail: "생체인증 등록을 완료하지 못했어요.",
+      bioRemoved: "생체인증을 해제했어요", bioUnlockFail: "생체인증에 실패했어요. PIN 4자리를 입력해 주세요.",
+      lockBadge: "간편 잠금", lockTitle: "PIN 4자리로 잠금 해제",
+      lockDesc: "등록해 둔 4자리 PIN을 입력해 주세요.",
+      lockDescBio: "4자리 PIN 또는 지문 · 얼굴로 1초 만에 잠금을 풀 수 있어요.",
+      lockBio: "👆 지문·얼굴", lockBioAria: "지문 · 얼굴로 잠금 해제",
+      lockSwitch: "이메일 + 코드로 다시 로그인",
+      lockFoot: "PIN 5회 연속 오류 시 이메일 + 코드 로그인으로 전환됩니다.",
+      lockWrong: "PIN이 맞지 않아요",
+      lockWrongLeft: "PIN이 맞지 않아요 · {n}회 더 틀리면 이메일 + 코드 로그인으로 전환됩니다",
+      lockWrongLeftMini: "PIN이 맞지 않아요 · {n}회 더 틀리면 간편 잠금 해제 안내로 전환됩니다",
+      lockFallback: "PIN을 5회 연속 틀렸어요. 이메일 + 코드로 다시 로그인해 주세요.",
+      lockFallbackMini: "PIN을 5회 연속 틀렸어요 · 간편 잠금을 해제하려면 아래 버튼을 눌러 주세요.",
+      lockFallbackMiniBtn: "간편 잠금 해제 (기기 PIN 삭제)",
+      lockUnlocked: "🔓 잠금 해제",
+      lockNowToast: "🔒 잠갔어요 · PIN 4자리로 바로 풀 수 있어요",
+      whoSuffix: " 님",
+      logoutTitle: "로그아웃",
+      logoutDesc: "AZC X Pro에서 로그아웃하시겠습니까?\n(저장하신 종목·메모는 기기에 그대로 남습니다.)",
+      logoutLock: "🔒 잠그기 (PIN으로 바로 풀기)", logoutFull: "완전 로그아웃", logoutCancel: "취소",
+      promptTitle: "다음부터 4자리 PIN으로 1초 만에 열까요?",
+      promptDesc: "이 기기에 간편 PIN을 등록해 두면 이메일 + 코드를 다시 치지 않고 잠금을 풀 수 있어요. 지문 · 얼굴도 함께 등록할 수 있습니다.",
+      promptYes: "PIN 등록하기", promptNo: "나중에"
+    },
+    en: {
+      menuTitle: "Quick re-login (PIN · biometric)",
+      menuBadgeOn: "ON", menuBadgeOff: "OFF",
+      menuStatusNone: "Not set · signing in with email + code",
+      menuStatusPin: "4-digit PIN set",
+      menuStatusPinBio: "4-digit PIN + biometric set",
+      setupBtn: "🔑 Set up quick PIN · biometric",
+      lockNowBtn: "🔒 Lock now",
+      setupTitle: "Quick re-login settings (PIN · biometric)",
+      setupDesc: "Register a 4-digit PIN on this device to unlock in a second without typing email + code. Only a salted hash is stored on this device.",
+      regPin: "Set 4-digit PIN", changePin: "Change PIN", removePin: "Remove PIN",
+      bioReg: "Add fingerprint · face", bioRemove: "Remove biometric",
+      chipPinOn: "PIN set", chipPinOff: "PIN not set",
+      chipBioOn: "Biometric registered", chipBioOff: "Biometric not registered",
+      bioUnsupported: "Available on the web (azc.kr/pro/) · please use the 4-digit PIN here",
+      close: "Close", cancel: "Cancel",
+      stepNew: "Enter a new 4-digit PIN", stepNewSub: "Tap 4 digits",
+      stepConfirm: "Enter it once more", stepConfirmSub: "Tap the same digits again",
+      stepCur: "Enter your current PIN", stepCurSub: "Confirm your current PIN before changing or removing",
+      pinMismatch: "The PINs don't match. Please try again.",
+      pinSaved: "✅ Quick PIN registered", pinChanged: "✅ PIN changed",
+      pinRemoved: "✅ Quick PIN removed",
+      curWrong: "Wrong current PIN ({n} left)",
+      curWrongMax: "Wrong current PIN 5 times. Settings closed.",
+      bioRegOk: "✅ Biometric registered", bioRegFail: "Could not complete biometric registration.",
+      bioRemoved: "Biometric removed", bioUnlockFail: "Biometric failed. Enter your 4-digit PIN.",
+      lockBadge: "Quick lock", lockTitle: "Unlock with your 4-digit PIN",
+      lockDesc: "Enter your 4-digit PIN.",
+      lockDescBio: "Unlock in a second with your 4-digit PIN or fingerprint / face.",
+      lockBio: "👆 Bio", lockBioAria: "Unlock with fingerprint / face",
+      lockSwitch: "Sign in again with email + code",
+      lockFoot: "After 5 wrong PINs in a row, you'll switch to email + code sign-in.",
+      lockWrong: "Wrong PIN",
+      lockWrongLeft: "Wrong PIN · {n} more wrong tries will switch to email + code sign-in",
+      lockWrongLeftMini: "Wrong PIN · {n} more wrong tries will show the unlock help on this device",
+      lockFallback: "Wrong PIN 5 times in a row. Please sign in again with email + code.",
+      lockFallbackMini: "Wrong PIN 5 times in a row · tap below to remove the quick lock on this device.",
+      lockFallbackMiniBtn: "Unlock and remove quick PIN",
+      lockUnlocked: "🔓 Unlocked",
+      lockNowToast: "🔒 Locked · unlock in a second with your PIN",
+      whoSuffix: "",
+      logoutTitle: "Log out",
+      logoutDesc: "Log out of AZC X Pro?\n(Your saved holdings and notes stay on this device.)",
+      logoutLock: "🔒 Lock (unlock with PIN)", logoutFull: "Log out completely", logoutCancel: "Cancel",
+      promptTitle: "Unlock in a second with a 4-digit PIN next time?",
+      promptDesc: "Register a quick PIN on this device to skip email + code when unlocking. You can add fingerprint / face too.",
+      promptYes: "Set up PIN", promptNo: "Later"
+    },
+    ja: {
+      menuTitle: "かんたん再ログイン (PIN・生体)",
+      menuBadgeOn: "ON", menuBadgeOff: "OFF",
+      menuStatusNone: "未設定 · 現在はメール + コードでログイン",
+      menuStatusPin: "4桁 PIN 設定済み",
+      menuStatusPinBio: "4桁 PIN + 生体認証 設定済み",
+      setupBtn: "🔑 かんたん PIN・生体 設定",
+      lockNowBtn: "🔒 今すぐロック",
+      setupTitle: "かんたん再ログイン設定 (PIN・生体)",
+      setupDesc: "この端末に4桁 PIN を登録すると、次からはメール + コードなしで1秒でロック解除できます。PIN はソルト付きハッシュにしてこの端末にのみ保存します。",
+      regPin: "4桁 PIN を登録", changePin: "PIN を変更", removePin: "PIN を解除",
+      bioReg: "指紋・顔を登録", bioRemove: "生体認証を解除",
+      chipPinOn: "PIN 設定済み", chipPinOff: "PIN 未設定",
+      chipBioOn: "生体認証 登録済み", chipBioOff: "生体認証 未登録",
+      bioUnsupported: "ウェブ (azc.kr/pro/) で対応しています · ここでは4桁 PIN をご利用ください",
+      close: "閉じる", cancel: "キャンセル",
+      stepNew: "新しい4桁 PIN を入力", stepNewSub: "数字4桁をタップしてください",
+      stepConfirm: "もう一度入力して確認", stepConfirmSub: "同じ数字をもう一度タップしてください",
+      stepCur: "現在の PIN を入力", stepCurSub: "変更・解除の前に現在の PIN を確認します",
+      pinMismatch: "PIN が一致しません。もう一度入力してください。",
+      pinSaved: "✅ かんたん PIN を登録しました", pinChanged: "✅ PIN を変更しました",
+      pinRemoved: "✅ かんたん PIN を解除しました",
+      curWrong: "現在の PIN が違います（残り {n}回）",
+      curWrongMax: "現在の PIN を5回間違えたため設定を閉じました。",
+      bioRegOk: "✅ 生体認証を登録しました", bioRegFail: "生体認証の登録を完了できませんでした。",
+      bioRemoved: "生体認証を解除しました", bioUnlockFail: "生体認証に失敗しました。4桁 PIN を入力してください。",
+      lockBadge: "かんたんロック", lockTitle: "4桁 PIN でロック解除",
+      lockDesc: "登録した4桁 PIN を入力してください。",
+      lockDescBio: "4桁 PIN または指紋・顔で1秒でロック解除できます。",
+      lockBio: "👆 生体", lockBioAria: "指紋・顔でロック解除",
+      lockSwitch: "メール + コードで再ログイン",
+      lockFoot: "PIN を5回連続で間違えると、メール + コード ログインに切り替わります。",
+      lockWrong: "PIN が違います",
+      lockWrongLeft: "PIN が違います · あと {n}回間違えるとメール + コード ログインに切り替わります",
+      lockWrongLeftMini: "PIN が違います · あと {n}回間違えると、この端末のロック解除案内に切り替わります",
+      lockFallback: "PIN を5回連続で間違えました。メール + コードで再ログインしてください。",
+      lockFallbackMini: "PIN を5回連続で間違えました · 下のボタンでこの端末のかんたんロックを解除できます。",
+      lockFallbackMiniBtn: "かんたんロックを解除（端末の PIN を削除）",
+      lockUnlocked: "🔓 ロック解除",
+      lockNowToast: "🔒 ロックしました · PIN 4桁ですぐ解除できます",
+      whoSuffix: " さん",
+      logoutTitle: "ログアウト",
+      logoutDesc: "AZC X Pro からログアウトしますか？\n（保存した銘柄・メモは端末に残ります。）",
+      logoutLock: "🔒 ロック（PIN ですぐ解除）", logoutFull: "完全にログアウト", logoutCancel: "キャンセル",
+      promptTitle: "次から4桁 PIN で1秒で開きますか？",
+      promptDesc: "この端末に かんたん PIN を登録すると、メール + コードを入力せずにロック解除できます。指紋・顔も一緒に登録できます。",
+      promptYes: "PIN を登録する", promptNo: "あとで"
+    }
+  };
+
+  function lang() {
+    try { var l = localStorage.getItem("dash_lang"); return (l === "en" || l === "ja") ? l : "ko"; } catch (e) { return "ko"; }
+  }
+  function T() { return TXT[lang()] || TXT.ko; }
+  function fmt(s, n) { return String(s).replace("{n}", String(n)); }
+  function el(id) { return document.getElementById(id); }
+  function toast(msg) { try { if (typeof window.showToast === "function") { window.showToast(msg); return; } } catch (e) {} }
+
+  // ---------------- storage ----------------
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function loadPin() {
+    try { var r = JSON.parse(lsGet(K_PIN) || "null"); return (r && r.v === 1 && r.salt && r.hash) ? r : null; } catch (e) { return null; }
+  }
+  function loadBio() {
+    try { var r = JSON.parse(lsGet(K_BIO) || "null"); return (r && r.v === 1 && r.credId) ? r : null; } catch (e) { return null; }
+  }
+  function getSession() {
+    try { var s = JSON.parse(lsGet(SESSION_KEY) || "null"); return (s && s.email) ? s : null; } catch (e) { return null; }
+  }
+  function currentEmail() { var s = getSession(); return (s && s.email) ? String(s.email).toLowerCase() : ""; }
+  function pinApplies(pin) {
+    if (!pin) return false;
+    if (!isWeb) return true;
+    var em = currentEmail();
+    return !!(em && String(pin.email || "").toLowerCase() === em);
+  }
+  function bioApplies(bio) {
+    if (!bio) return false;
+    if (!isWeb) return true;
+    var em = currentEmail();
+    return !!(em && String(bio.email || "").toLowerCase() === em);
+  }
+  function getFail() { var n = parseInt(lsGet(K_FAIL) || "0", 10); return (n > 0) ? n : 0; }
+  function setFail(n) { if (n > 0) lsSet(K_FAIL, String(n)); else lsDel(K_FAIL); }
+
+  // ---------------- hashing (WebCrypto + pure JS fallback) ----------------
+  function toHex(u8) {
+    var s = "";
+    for (var i = 0; i < u8.length; i++) s += (u8[i] < 16 ? "0" : "") + u8[i].toString(16);
+    return s;
+  }
+  function randHex(bytes) {
+    var u8 = new Uint8Array(bytes);
+    try {
+      if (window.crypto && window.crypto.getRandomValues) { window.crypto.getRandomValues(u8); return toHex(u8); }
+    } catch (e) {}
+    for (var i = 0; i < bytes; i++) u8[i] = Math.floor(Math.random() * 256);
+    return toHex(u8);
+  }
+  function sha256FallbackHex(str) {
+    var K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var b = [], i, c, c2;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 128) b.push(c);
+      else if (c < 2048) b.push(192 | (c >> 6), 128 | (c & 63));
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+        c2 = str.charCodeAt(i + 1);
+        c = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        b.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        i++;
+      } else b.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+    }
+    var bl = b.length;
+    b.push(0x80);
+    while (b.length % 64 !== 56) b.push(0);
+    var bits = bl * 8, hi = Math.floor(bits / 4294967296), lo = bits >>> 0;
+    b.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var W = new Array(64);
+    for (var off = 0; off < b.length; off += 64) {
+      for (i = 0; i < 16; i++) W[i] = (b[off + i * 4] << 24) | (b[off + i * 4 + 1] << 16) | (b[off + i * 4 + 2] << 8) | b[off + i * 4 + 3];
+      for (i = 16; i < 64; i++) {
+        var s0 = ((W[i - 15] >>> 7) | (W[i - 15] << 25)) ^ ((W[i - 15] >>> 18) | (W[i - 15] << 14)) ^ (W[i - 15] >>> 3);
+        var s1 = ((W[i - 2] >>> 17) | (W[i - 2] << 15)) ^ ((W[i - 2] >>> 19) | (W[i - 2] << 13)) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) | 0;
+      }
+      var a = H[0], bb = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ ((~e) & g);
+        var t1 = (h + S1 + ch + K[i] + W[i]) | 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & bb) ^ (a & cc) ^ (bb & cc);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = bb; bb = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + bb) | 0; H[2] = (H[2] + cc) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = "";
+    for (i = 0; i < 8; i++) out += ("00000000" + (H[i] >>> 0).toString(16)).slice(-8);
+    return out;
+  }
+  function sha256Hex(str) {
+    return new Promise(function (resolve) {
+      try {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+            resolve(toHex(new Uint8Array(buf)));
+          }).catch(function () { resolve(sha256FallbackHex(str)); });
+          return;
+        }
+      } catch (e) {}
+      resolve(sha256FallbackHex(str));
+    });
+  }
+  function pinHash(salt, pin) { return sha256Hex(String(salt) + ":" + String(pin)); }
+
+  // ---------------- WebAuthn (platform authenticator) ----------------
+  function b64urlFromBuf(buf) {
+    var u8 = new Uint8Array(buf), s = "";
+    for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function bufFromB64url(str) {
+    str = String(str).replace(/-/g, "+").replace(/_/g, "/");
+    while (str.length % 4) str += "=";
+    var bin = atob(str), u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8.buffer;
+  }
+  function bioApiSupported() {
+    try {
+      return !!(window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.create === "function" &&
+        typeof window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === "function" && window.isSecureContext !== false);
+    } catch (e) { return false; }
+  }
+  var bioAvailable = false;
+  function checkPlatformAuth() {
+    if (!bioApiSupported()) { bioAvailable = false; refreshUI(); return; }
+    try {
+      window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function (ok) {
+        bioAvailable = !!ok; refreshUI();
+      }).catch(function () { bioAvailable = false; refreshUI(); });
+    } catch (e) { bioAvailable = false; refreshUI(); }
+  }
+  function registerBio() {
+    if (!bioAvailable) { toast(T().bioUnsupported); return; }
+    try {
+      var challenge = new Uint8Array(32); window.crypto.getRandomValues(challenge);
+      var uid = new Uint8Array(16); window.crypto.getRandomValues(uid);
+      var sess = getSession();
+      var uname = (sess && sess.email) ? sess.email : ("azc-" + Math.random().toString(36).slice(2, 10));
+      navigator.credentials.create({
+        publicKey: {
+          challenge: challenge,
+          rp: { name: "AZC X pro", id: location.hostname },
+          user: { id: uid, name: uname, displayName: "AZC X pro" },
+          pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
+          timeout: 60000,
+          attestation: "none"
+        }
+      }).then(function (cred) {
+        if (!cred || !cred.rawId) throw new Error("no_credential");
+        lsSet(K_BIO, JSON.stringify({ v: 1, email: currentEmail(), credId: b64urlFromBuf(cred.rawId), createdAt: new Date().toISOString() }));
+        setupMsg(T().bioRegOk);
+        refreshUI();
+      }).catch(function () { setupMsg(T().bioRegFail, true); });
+    } catch (e) { setupMsg(T().bioRegFail, true); }
+  }
+  function bioUnlock() {
+    var bio = loadBio();
+    if (!bioApplies(bio) || !bioAvailable) return;
+    try {
+      var ch = new Uint8Array(32); window.crypto.getRandomValues(ch);
+      navigator.credentials.get({
+        publicKey: {
+          challenge: ch,
+          allowCredentials: [{ type: "public-key", id: bufFromB64url(bio.credId) }],
+          userVerification: "required",
+          timeout: 60000
+        }
+      }).then(function (cred) {
+        if (!cred || b64urlFromBuf(cred.rawId) !== bio.credId) throw new Error("mismatch");
+        unlockSuccess();
+      }).catch(function () {
+        lockErrEl.textContent = T().bioUnlockFail;
+        lockDots.classList.add("err"); renderDots(lockDots, lockDigits.length, true);
+      });
+    } catch (e) { lockErrEl.textContent = T().bioUnlockFail; }
+  }
+
+  // ---------------- DOM injection ----------------
+  var CSS = "" +
+    "#azcxPinLock,#azcxPinSetup,#azcxPinLogout,#azcxPinPrompt{position:fixed;inset:0;z-index:100100;display:none;align-items:flex-start;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(circle at top,#142544 0%,#0b1324 55%,#070c18 100%);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans KR\",sans-serif;color:#e8eef8;box-sizing:border-box;}" +
+    "#azcxPinSetup{z-index:100110;}" +
+    "#azcxPinLogout,#azcxPinPrompt{z-index:100120;background:rgba(3,7,18,0.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;}" +
+    "#azcxPinLock.show,#azcxPinSetup.show,#azcxPinLogout.show,#azcxPinPrompt.show{display:flex;}" +
+    "#azcxPinLock *,#azcxPinSetup *,#azcxPinLogout *,#azcxPinPrompt *{box-sizing:border-box;}" +
+    "body:has(#azcxPinLock.show),body:has(#azcxPinSetup.show),body:has(#azcxPinLogout.show),body:has(#azcxPinPrompt.show){overflow:hidden;}" +
+    ".azcx-pin-card{width:100%;max-width:372px;margin:auto 0;flex-shrink:0;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}" +
+    ".azcx-pin-logo{display:inline-flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:800;font-size:19px;letter-spacing:-0.02em;color:#fff;}" +
+    ".azcx-pin-logo img{width:auto;height:32px;max-width:100px;padding:2px 6px;border-radius:9px;object-fit:contain;background:#fff;}" +
+    ".azcx-pin-badge{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(22,112,232,0.18);border:1px solid rgba(96,165,250,0.35);color:#93c5fd;font-size:12px;font-weight:700;}" +
+    ".azcx-pin-card h2{margin:0 0 6px;font-size:19px;font-weight:800;color:#fff;line-height:1.3;}" +
+    ".azcx-pin-desc{margin:0 0 10px;font-size:13px;line-height:1.5;color:#a9bbd6;}" +
+    ".azcx-pin-who{display:inline-block;max-width:100%;margin:0 auto 8px;padding:3px 10px;border-radius:999px;background:rgba(148,163,184,0.14);color:#cbd5e1;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}" +
+    ".azcx-pin-who[hidden]{display:none!important;}" +
+    ".azcx-pin-dots{display:flex;justify-content:center;gap:14px;margin:8px 0 4px;}" +
+    ".azcx-pin-dots span{width:16px;height:16px;border-radius:999px;border:2px solid rgba(148,163,184,0.55);background:transparent;transition:background .12s,border-color .12s,transform .12s;}" +
+    ".azcx-pin-dots span.on{background:#60a5fa;border-color:#60a5fa;transform:scale(1.08);}" +
+    ".azcx-pin-dots.err span{border-color:#f87171;}" +
+    ".azcx-pin-dots.err span.on{background:#f87171;border-color:#f87171;}" +
+    ".azcx-pin-err{min-height:18px;margin:2px 0 8px;font-size:12.5px;line-height:1.4;color:#fca5a5;}" +
+    ".azcx-pin-err.ok{color:#86efac;}" +
+    ".azcx-pin-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:270px;margin:0 auto 10px;}" +
+    ".azcx-pin-pad button{appearance:none;-webkit-appearance:none;border:1px solid rgba(148,163,184,0.26);border-radius:14px;background:rgba(148,163,184,0.12);color:#f8fafc;font-family:inherit;font-size:22px;font-weight:700;min-height:56px;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s,background .12s;}" +
+    ".azcx-pin-pad button:active{transform:scale(0.96);background:rgba(148,163,184,0.24);}" +
+    ".azcx-pin-pad button:focus-visible{outline:2px solid #60a5fa;outline-offset:2px;}" +
+    ".azcx-pin-pad button.azcx-pin-bio{font-size:12.5px;font-weight:700;line-height:1.2;color:#bfdbfe;background:rgba(22,112,232,0.2);border-color:rgba(96,165,250,0.4);}" +
+    ".azcx-pin-pad button.azcx-pin-off{visibility:hidden;pointer-events:none;}" +
+    ".azcx-pin-pad button.azcx-pin-del{font-size:18px;}" +
+    ".azcx-pin-btn{display:block;width:100%;box-sizing:border-box;margin-top:8px;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,0.3);background:rgba(148,163,184,0.12);color:#e2e8f0;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}" +
+    ".azcx-pin-btn:active{transform:scale(0.985);}" +
+    ".azcx-pin-btn.primary{border:none;background:linear-gradient(135deg,#1670e8 0%,#2563eb 100%);color:#fff;}" +
+    ".azcx-pin-btn.danger{border-color:rgba(244,63,94,0.45);background:rgba(244,63,94,0.12);color:#fda4af;}" +
+    ".azcx-pin-btn[hidden]{display:none!important;}" +
+    ".azcx-pin-switch{display:block;width:100%;margin-top:2px;padding:10px 8px;border:0;border-radius:10px;background:transparent;color:#93c5fd;font-family:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;}" +
+    ".azcx-pin-switch[hidden]{display:none!important;}" +
+    ".azcx-pin-foot{margin:6px 0 0;font-size:11px;line-height:1.45;color:#7e93b0;}" +
+    ".azcx-pin-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;text-align:left;}" +
+    ".azcx-pin-head h2{font-size:17px;margin:0;}" +
+    ".azcx-pin-x{width:36px;height:36px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:rgba(148,163,184,0.14);color:#e2e8f0;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;}" +
+    ".azcx-pin-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 10px;}" +
+    ".azcx-pin-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(148,163,184,0.14);color:#cbd5e1;}" +
+    ".azcx-pin-chip.on{background:rgba(34,197,94,0.16);color:#86efac;border:1px solid rgba(74,222,128,0.35);}" +
+    ".azcx-pin-note{margin:6px 0 2px;padding:9px 11px;border-radius:10px;background:rgba(245,200,91,0.12);border:1px solid rgba(245,200,91,0.3);color:#fde68a;font-size:12px;line-height:1.45;text-align:left;}" +
+    ".azcx-pin-note[hidden]{display:none!important;}" +
+    ".azcx-pin-msg-card{width:100%;max-width:372px;flex-shrink:0;background:#111c30;border:1px solid rgba(120,165,255,0.22);border-radius:18px;padding:20px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}" +
+    ".azcx-pin-msg-card h3{margin:0 0 8px;font-size:16.5px;font-weight:800;color:#fff;line-height:1.35;}" +
+    ".azcx-pin-msg-card p{margin:0 0 8px;font-size:13px;line-height:1.5;color:#a9bbd6;white-space:pre-line;}" +
+    "#menuPinBox .btn-row{display:flex;flex-direction:column;gap:8px;}" +
+    "#menuPinBox .btn-ghost{min-height:44px;}" +
+    "#btnPinLockNow[hidden]{display:none!important;}" +
+    "@media (max-width:380px){.azcx-pin-card{padding:18px 14px 14px;}.azcx-pin-pad{gap:7px;}.azcx-pin-pad button{min-height:52px;font-size:21px;}}";
+
+  function menuHTML() {
+    return '<div class="tr-sub-box open" id="menuPinBox" style="gap:8px;margin-top:4px;">' +
+      '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">' +
+      '<div class="tr-menu-title" id="menuPinTitle"></div>' +
+      '<span class="card-cap" id="menuPinBadge">OFF</span>' +
+      '</div>' +
+      '<div class="card-cap" id="menuPinStatus" style="line-height:1.45;"></div>' +
+      '<div class="btn-row" style="flex-direction:column;">' +
+      '<button class="btn-ghost" id="btnPinSetup" type="button" style="justify-content:center;"><span id="btnPinSetupLabel"></span></button>' +
+      '<button class="btn-ghost" id="btnPinLockNow" type="button" style="justify-content:center;background:var(--key);color:var(--on-key);" hidden><span id="btnPinLockNowLabel"></span></button>' +
+      '</div></div>';
+  }
+
+  function padHTML(padId, includeBio) {
+    var h = '<div class="azcx-pin-pad" id="' + padId + '">';
+    for (var n = 1; n <= 9; n++) h += '<button type="button" data-pin="' + n + '">' + n + '</button>';
+    if (includeBio) h += '<button type="button" class="azcx-pin-bio azcx-pin-off" id="' + padId + 'Bio" aria-label="">👆</button>';
+    else h += '<button type="button" class="azcx-pin-off" tabindex="-1" aria-hidden="true">·</button>';
+    h += '<button type="button" data-pin="0">0</button>' +
+      '<button type="button" class="azcx-pin-del" data-pin="del" aria-label="del">⌫</button></div>';
+    return h;
+  }
+
+  function overlaysHTML() {
+    return '' +
+      // ---- Lock screen ----
+      '<div id="azcxPinLock" role="dialog" aria-modal="true" aria-labelledby="azcxPinLockTitle" aria-hidden="true">' +
+      '<div class="azcx-pin-card">' +
+      '<div class="azcx-pin-logo"><img src="azc-logo.jpg" alt="AZC" onerror="this.style.display=\'none\'"><span>AZC X Pro</span></div>' +
+      '<div><span class="azcx-pin-badge" id="azcxPinLockBadge">간편 잠금</span></div>' +
+      '<h2 id="azcxPinLockTitle">PIN 4자리로 잠금 해제</h2>' +
+      '<p class="azcx-pin-desc" id="azcxPinLockDesc"></p>' +
+      '<div class="azcx-pin-who" id="azcxPinLockWho" hidden></div>' +
+      '<div class="azcx-pin-dots" id="azcxPinLockDots" aria-label="PIN"><span></span><span></span><span></span><span></span></div>' +
+      '<div class="azcx-pin-err" id="azcxPinLockErr" role="alert"></div>' +
+      padHTML("azcxPinLockPad", true) +
+      '<div class="azcx-pin-note" id="azcxPinLockFallback" hidden style="text-align:center;"><span id="azcxPinLockFallbackText"></span>' +
+      '<button type="button" class="azcx-pin-btn primary" id="azcxPinLockFallbackBtn" style="margin-top:8px;"></button></div>' +
+      '<button type="button" id="azcxPinLockSwitch" class="azcx-pin-switch"></button>' +
+      '<p class="azcx-pin-foot" id="azcxPinLockFoot"></p>' +
+      '</div></div>' +
+      // ---- Setup modal ----
+      '<div id="azcxPinSetup" role="dialog" aria-modal="true" aria-labelledby="azcxPinSetupTitle" aria-hidden="true">' +
+      '<div class="azcx-pin-card">' +
+      '<div class="azcx-pin-head"><h2 id="azcxPinSetupTitle"></h2>' +
+      '<button type="button" id="azcxPinSetupX" class="azcx-pin-x" aria-label="close">×</button></div>' +
+      '<div id="azcxPinSetupMain">' +
+      '<p class="azcx-pin-desc" id="azcxPinSetupDesc" style="text-align:left;"></p>' +
+      '<div class="azcx-pin-chips"><span class="azcx-pin-chip" id="azcxPinChipPin"></span><span class="azcx-pin-chip" id="azcxPinChipBio"></span></div>' +
+      '<button type="button" id="azcxPinBtnSet" class="azcx-pin-btn primary"></button>' +
+      '<button type="button" id="azcxPinBtnBio" class="azcx-pin-btn"></button>' +
+      '<div class="azcx-pin-note" id="azcxPinBioNote" hidden></div>' +
+      '<button type="button" id="azcxPinBtnRemove" class="azcx-pin-btn danger"></button>' +
+      '<button type="button" id="azcxPinSetupClose" class="azcx-pin-btn"></button>' +
+      '<div class="azcx-pin-err" id="azcxPinSetupMsg" role="status" aria-live="polite" style="margin-top:8px;margin-bottom:0;text-align:center;"></div>' +
+      '</div>' +
+      '<div id="azcxPinSetupPadWrap" hidden>' +
+      '<p class="azcx-pin-desc" id="azcxPinStepTitle" style="font-size:15px;font-weight:800;color:#fff;margin:4px 0 2px;"></p>' +
+      '<p class="azcx-pin-desc" id="azcxPinStepSub" style="margin:0 0 4px;"></p>' +
+      '<div class="azcx-pin-dots" id="azcxPinSetupDots"><span></span><span></span><span></span><span></span></div>' +
+      '<div class="azcx-pin-err" id="azcxPinSetupErr" role="alert"></div>' +
+      padHTML("azcxPinSetupPad", false) +
+      '<button type="button" id="azcxPinSetupCancel" class="azcx-pin-btn"></button>' +
+      '</div>' +
+      '</div></div>' +
+      // ---- Logout dialog ----
+      '<div id="azcxPinLogout" role="dialog" aria-modal="true" aria-labelledby="azcxPinLogoutTitle" aria-hidden="true">' +
+      '<div class="azcx-pin-msg-card">' +
+      '<h3 id="azcxPinLogoutTitle"></h3>' +
+      '<p id="azcxPinLogoutDesc"></p>' +
+      '<button type="button" id="azcxPinLogoutLock" class="azcx-pin-btn primary"></button>' +
+      '<button type="button" id="azcxPinLogoutFull" class="azcx-pin-btn danger"></button>' +
+      '<button type="button" id="azcxPinLogoutCancel" class="azcx-pin-btn"></button>' +
+      '</div></div>' +
+      // ---- Post-login prompt ----
+      '<div id="azcxPinPrompt" role="dialog" aria-modal="true" aria-labelledby="azcxPinPromptTitle" aria-hidden="true">' +
+      '<div class="azcx-pin-msg-card">' +
+      '<h3 id="azcxPinPromptTitle"></h3>' +
+      '<p id="azcxPinPromptDesc"></p>' +
+      '<button type="button" id="azcxPinPromptYes" class="azcx-pin-btn primary"></button>' +
+      '<button type="button" id="azcxPinPromptNo" class="azcx-pin-btn"></button>' +
+      '</div></div>';
+  }
+
+  function inject() {
+    try {
+      if (!document.getElementById("azcx-pin-lock-style")) {
+        var st = document.createElement("style");
+        st.id = "azcx-pin-lock-style";
+        st.textContent = CSS;
+        (document.head || document.documentElement).appendChild(st);
+      }
+      var sup = el("menuSupportLabel");
+      if (sup && !el("menuPinBox")) sup.insertAdjacentHTML("beforebegin", menuHTML());
+      if (!el("azcxPinLock")) document.body.insertAdjacentHTML("beforeend", overlaysHTML());
+    } catch (e) {}
+  }
+
+  // ---------------- state / element refs ----------------
+  var lockEl, lockDots, lockErrEl, lockDigits = "", lockBusy = false, lockFallbackMode = false;
+  var setupEl, setupMain, setupPadWrap, setupDots, setupErrEl, setupMsgEl;
+  var logoutEl, promptEl;
+  var padState = { active: false, step: "", first: "", buf: "", then: "", curTries: 0 };
+  var logoutCb = null;
+  var refs = {};
+
+  function cacheRefs() {
+    var ids = ["azcxPinLock", "azcxPinLockBadge", "azcxPinLockTitle", "azcxPinLockDesc", "azcxPinLockWho", "azcxPinLockDots",
+      "azcxPinLockErr", "azcxPinLockPad", "azcxPinLockPadBio", "azcxPinLockFallback", "azcxPinLockFallbackText", "azcxPinLockFallbackBtn",
+      "azcxPinLockSwitch", "azcxPinLockFoot", "azcxPinSetup", "azcxPinSetupTitle", "azcxPinSetupX", "azcxPinSetupMain", "azcxPinSetupDesc",
+      "azcxPinChipPin", "azcxPinChipBio", "azcxPinBtnSet", "azcxPinBtnBio", "azcxPinBioNote", "azcxPinBtnRemove", "azcxPinSetupClose",
+      "azcxPinSetupMsg", "azcxPinSetupPadWrap", "azcxPinStepTitle", "azcxPinStepSub", "azcxPinSetupDots", "azcxPinSetupErr", "azcxPinSetupPad",
+      "azcxPinSetupCancel", "azcxPinLogout", "azcxPinLogoutTitle", "azcxPinLogoutDesc", "azcxPinLogoutLock", "azcxPinLogoutFull",
+      "azcxPinLogoutCancel", "azcxPinPrompt", "azcxPinPromptTitle", "azcxPinPromptDesc", "azcxPinPromptYes", "azcxPinPromptNo",
+      "menuPinTitle", "menuPinBadge", "menuPinStatus", "btnPinSetup", "btnPinSetupLabel", "btnPinLockNow", "btnPinLockNowLabel"];
+    for (var i = 0; i < ids.length; i++) refs[ids[i]] = el(ids[i]);
+    lockEl = refs.azcxPinLock; lockDots = refs.azcxPinLockDots; lockErrEl = refs.azcxPinLockErr;
+    setupEl = refs.azcxPinSetup; setupMain = refs.azcxPinSetupMain; setupPadWrap = refs.azcxPinSetupPadWrap;
+    setupDots = refs.azcxPinSetupDots; setupErrEl = refs.azcxPinSetupErr; setupMsgEl = refs.azcxPinSetupMsg;
+    logoutEl = refs.azcxPinLogout; promptEl = refs.azcxPinPrompt;
+  }
+  function R(id) { return refs[id] || (refs[id] = el(id)); }
+
+  function renderDots(wrap, n, isErr) {
+    if (!wrap) return;
+    var sp = wrap.querySelectorAll("span");
+    for (var i = 0; i < sp.length; i++) sp[i].classList.toggle("on", i < n);
+    wrap.classList.toggle("err", !!isErr);
+  }
+  function setupMsg(text, isErr) {
+    var m = setupMsgEl || el("azcxPinSetupMsg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.classList.toggle("ok", !isErr);
+  }
+
+  // ---------------- texts ----------------
+  function applyTexts() {
+    var t = T();
+    function set(id, v) { var e = R(id); if (e) e.textContent = v; }
+    set("menuPinTitle", t.menuTitle);
+    set("btnPinSetupLabel", t.setupBtn);
+    set("btnPinLockNowLabel", t.lockNowBtn);
+    set("azcxPinLockBadge", t.lockBadge);
+    set("azcxPinLockTitle", t.lockTitle);
+    set("azcxPinLockFooter", "");
+    set("azcxPinLockFoot", t.lockFoot);
+    set("azcxPinLockSwitch", t.lockSwitch);
+    set("azcxPinSetupTitle", t.setupTitle);
+    set("azcxPinSetupDesc", t.setupDesc);
+    set("azcxPinSetupClose", t.close);
+    set("azcxPinSetupCancel", t.cancel);
+    set("azcxPinLogoutTitle", t.logoutTitle);
+    set("azcxPinLogoutDesc", t.logoutDesc);
+    set("azcxPinLogoutLock", t.logoutLock);
+    set("azcxPinLogoutFull", t.logoutFull);
+    set("azcxPinLogoutCancel", t.logoutCancel);
+    set("azcxPinPromptTitle", t.promptTitle);
+    set("azcxPinPromptDesc", t.promptDesc);
+    set("azcxPinPromptYes", t.promptYes);
+    set("azcxPinPromptNo", t.promptNo);
+    set("azcxPinBioNote", t.bioUnsupported);
+    var bioBtn = R("azcxPinLockPadBio");
+    if (bioBtn) { bioBtn.textContent = t.lockBio; bioBtn.setAttribute("aria-label", t.lockBioAria); }
+    var delBtns = document.querySelectorAll("#azcxPinLockPad .azcx-pin-del,#azcxPinSetupPad .azcx-pin-del");
+    for (var i = 0; i < delBtns.length; i++) delBtns[i].setAttribute("aria-label", t.lockDel || "del");
+    if (refs.azcxPinSetupTitle && refs.menuPinBadge) { /* noop */ }
+    applyStepTexts();
+    renderWho();
+  }
+
+  function applyStepTexts() {
+    var t = T();
+    if (!padState.active) return;
+    var titleId = "azcxPinStepTitle", subId = "azcxPinStepSub";
+    var tt = R(titleId), ss = R(subId);
+    if (padState.step === "new") { if (tt) tt.textContent = t.stepNew; if (ss) ss.textContent = t.stepNewSub; }
+    else if (padState.step === "confirm") { if (tt) tt.textContent = t.stepConfirm; if (ss) ss.textContent = t.stepConfirmSub; }
+    else if (padState.step === "cur") { if (tt) tt.textContent = t.stepCur; if (ss) ss.textContent = t.stepCurSub; }
+  }
+
+  function renderWho() {
+    var w = R("azcxPinLockWho");
+    if (!w) return;
+    var s = getSession();
+    var who = "";
+    if (s && (s.name || s.email)) who = (s.name || String(s.email).split("@")[0]) + T().whoSuffix;
+    if (!isWeb) who = "";
+    w.textContent = who;
+    w.hidden = !who;
+  }
+
+  // ---------------- refresh menu / buttons ----------------
+  function refreshUI() {
+    var t = T();
+    var pin = loadPin();
+    var hasPin = pinApplies(pin);
+    var bio = loadBio();
+    var hasBio = hasPin && bioApplies(bio);
+    var badge = R("menuPinBadge"), status = R("menuPinStatus");
+    if (badge) { badge.textContent = hasPin ? t.menuBadgeOn : t.menuBadgeOff; }
+    if (status) status.textContent = hasPin ? (hasBio ? t.menuStatusPinBio : t.menuStatusPin) : t.menuStatusNone;
+    var lockBtn = R("btnPinLockNow");
+    if (lockBtn) lockBtn.hidden = !hasPin;
+    // setup modal main view
+    var chipPin = R("azcxPinChipPin"), chipBio = R("azcxPinChipBio");
+    if (chipPin) { chipPin.textContent = hasPin ? t.chipPinOn : t.chipPinOff; chipPin.classList.toggle("on", hasPin); }
+    if (chipBio) { chipBio.textContent = hasBio ? t.chipBioOn : t.chipBioOff; chipBio.classList.toggle("on", hasBio); }
+    var btnSet = R("azcxPinBtnSet");
+    if (btnSet) btnSet.textContent = hasPin ? t.changePin : t.regPin;
+    var btnBio = R("azcxPinBtnBio"), note = R("azcxPinBioNote");
+    if (btnBio) {
+      if (bioAvailable) {
+        btnBio.hidden = !hasPin;
+        btnBio.textContent = hasBio ? t.bioRemove : t.bioReg;
+        btnBio.dataset.bioAction = hasBio ? "remove" : "add";
+      } else {
+        btnBio.hidden = true;
+      }
+    }
+    if (note) note.hidden = !!bioAvailable;
+    var btnRemove = R("azcxPinBtnRemove");
+    if (btnRemove) btnRemove.hidden = !hasPin;
+    // lock screen bio button + desc
+    var bioBtn = R("azcxPinLockPadBio");
+    var showBio = !!(hasBio && bioAvailable);
+    if (bioBtn) { bioBtn.classList.toggle("azcx-pin-off", !showBio); bioBtn.disabled = !showBio; }
+    var desc = R("azcxPinLockDesc");
+    if (desc) desc.textContent = showBio ? t.lockDescBio : t.lockDesc;
+  }
+
+  // ---------------- lock screen ----------------
+  function currentLockApplicable() { return pinApplies(loadPin()); }
+
+  function showLock(sess) {
+    if (!currentLockApplicable()) return;
+    ensureInit(); applyTexts();
+    lockDigits = ""; lockBusy = false; lockFallbackMode = false;
+    renderDots(lockDots, 0, false);
+    lockErrEl.textContent = ""; lockErrEl.classList.remove("ok");
+    var fb = R("azcxPinLockFallback"); if (fb) fb.hidden = true;
+    var pad = R("azcxPinLockPad"); if (pad) pad.style.display = "";
+    var sw = R("azcxPinLockSwitch"); if (sw) sw.hidden = !isWeb;
+    var foot = R("azcxPinLockFoot"); if (foot) foot.hidden = !isWeb;
+    renderWho(); refreshUI();
+    lockEl.classList.add("show"); lockEl.setAttribute("aria-hidden", "false");
+    try { lockEl.scrollTop = 0; } catch (e) {}
+  }
+  function hideLock() {
+    if (!lockEl) return;
+    lockEl.classList.remove("show"); lockEl.setAttribute("aria-hidden", "true");
+    lockDigits = ""; lockBusy = false;
+  }
+  function unlockSuccess() {
+    lsDel(K_LOCKED); setFail(0);
+    hideLock();
+    var errEl = el("azcxAuthErr"); if (errEl) errEl.textContent = "";
+    toast(T().lockUnlocked);
+    refreshUI();
+  }
+  function pressLockDigit(d) {
+    if (lockBusy || lockFallbackMode) return;
+    if (d === "del") lockDigits = lockDigits.slice(0, -1);
+    else if (lockDigits.length < 4) lockDigits += d;
+    lockErrEl.textContent = "";
+    renderDots(lockDots, lockDigits.length, false);
+    if (lockDigits.length === 4) {
+      lockBusy = true;
+      var entered = lockDigits;
+      var pin = loadPin();
+      if (!pin || !pinApplies(pin)) { lockBusy = false; hideLock(); return; }
+      pinHash(pin.salt, entered).then(function (h) {
+        lockBusy = false;
+        if (h === pin.hash) { lockDigits = ""; renderDots(lockDots, 0, false); unlockSuccess(); }
+        else {
+          lockDigits = ""; renderDots(lockDots, 0, true);
+          var fail = getFail() + 1; setFail(fail);
+          if (fail >= MAX_FAIL) { pinFallback(); }
+          else {
+            var left = MAX_FAIL - fail;
+            lockErrEl.textContent = left >= 1 ? fmt(isWeb ? T().lockWrongLeft : T().lockWrongLeftMini, left) : T().lockWrong;
+            setTimeout(function () { renderDots(lockDots, 0, false); }, 900);
+          }
+        }
+      });
+    }
+  }
+  function pinFallback() {
+    setFail(0);
+    if (isWeb) {
+      lsDel(K_LOCKED); hideLock();
+      var s = getSession();
+      var emEl = el("azcxAuthEmail"), codeEl = el("azcxAuthCode"), errEl = el("azcxAuthErr"), gate = el("azcxAuthGate"), pill = el("azcxLogoutPill");
+      if (emEl && s && s.email) emEl.value = s.email;
+      if (codeEl) codeEl.value = "";
+      if (errEl) errEl.textContent = T().lockFallback;
+      if (pill) pill.classList.remove("show");
+      if (gate) gate.classList.remove("hidden");
+    } else {
+      // 미니앱: 이메일+코드 게이트가 없으므로 기기 PIN 삭제 폴백을 안내
+      lockFallbackMode = true;
+      lockDigits = ""; renderDots(lockDots, 0, true);
+      lockErrEl.textContent = "";
+      var pad = R("azcxPinLockPad"); if (pad) pad.style.display = "none";
+      var fb = R("azcxPinLockFallback"); if (fb) fb.hidden = false;
+      var fbt = R("azcxPinLockFallbackText"); if (fbt) fbt.textContent = T().lockFallbackMini;
+      var fbb = R("azcxPinLockFallbackBtn"); if (fbb) fbb.textContent = T().lockFallbackMiniBtn;
+    }
+  }
+  function escapeToCodeLogin() {
+    if (!isWeb) return;
+    setFail(0); lsDel(K_LOCKED); hideLock();
+    var s = getSession();
+    var emEl = el("azcxAuthEmail"), codeEl = el("azcxAuthCode"), errEl = el("azcxAuthErr"), gate = el("azcxAuthGate"), pill = el("azcxLogoutPill");
+    if (emEl && s && s.email) emEl.value = s.email;
+    if (codeEl) codeEl.value = "";
+    if (errEl) errEl.textContent = "";
+    if (pill) pill.classList.remove("show");
+    if (gate) gate.classList.remove("hidden");
+  }
+  function miniUnlockRemovePin() {
+    lsDel(K_PIN); lsDel(K_BIO); lsDel(K_LOCKED); setFail(0);
+    lockFallbackMode = false;
+    hideLock(); refreshUI();
+    toast(T().lockUnlocked);
+  }
+
+  function lockNow() {
+    var pin = loadPin();
+    if (!pinApplies(pin)) return;
+    lsSet(K_LOCKED, "1"); setFail(0);
+    closeMenu();
+    showLock(getSession());
+    toast(T().lockNowToast);
+  }
+  function closeMenu() {
+    var mb = el("menuBackdrop"); if (mb) mb.classList.remove("open");
+  }
+
+  // ---------------- setup modal ----------------
+  function openSetup(startNew) {
+    ensureInit(); applyTexts(); refreshUI();
+    closeMenu();
+    setupMsg("");
+    setupMain.hidden = false; setupPadWrap.hidden = true;
+    padState.active = false;
+    setupEl.classList.add("show"); setupEl.setAttribute("aria-hidden", "false");
+    if (startNew) startPad("new", { then: "save" });
+  }
+  function closeSetup() {
+    if (!setupEl) return;
+    setupEl.classList.remove("show"); setupEl.setAttribute("aria-hidden", "true");
+    padState.active = false; setupMsg("");
+    refreshUI();
+  }
+  function startPad(step, opts) {
+    padState.active = true; padState.step = step; padState.buf = ""; padState.curTries = 0;
+    if (step === "new") padState.first = "";
+    padState.then = (opts && opts.then) || padState.then || "save";
+    setupMain.hidden = true; setupPadWrap.hidden = false;
+    setupErrEl.textContent = "";
+    renderDots(setupDots, 0, false);
+    applyStepTexts();
+  }
+  function backToMain() {
+    padState.active = false; padState.buf = ""; padState.first = "";
+    setupPadWrap.hidden = true; setupMain.hidden = false;
+    refreshUI();
+  }
+  function pressSetupDigit(d) {
+    if (!padState.active) return;
+    if (d === "del") padState.buf = padState.buf.slice(0, -1);
+    else if (padState.buf.length < 4) padState.buf += d;
+    setupErrEl.textContent = "";
+    renderDots(setupDots, padState.buf.length, false);
+    if (padState.buf.length === 4) {
+      var entered = padState.buf; padState.buf = "";
+      handlePadComplete(entered);
+    }
+  }
+  function handlePadComplete(entered) {
+    var t = T();
+    if (padState.step === "new") {
+      padState.first = entered;
+      startPad("confirm", { then: padState.then });
+      renderDots(setupDots, 0, false);
+    } else if (padState.step === "confirm") {
+      if (entered !== padState.first) {
+        setupErrEl.textContent = t.pinMismatch;
+        renderDots(setupDots, 0, true);
+        padState.step = "new"; padState.first = ""; padState.buf = "";
+        applyStepTexts();
+        return;
+      }
+      var isChange = !!loadPin();
+      savePin(entered, isChange);
+    } else if (padState.step === "cur") {
+      var pin = loadPin();
+      if (!pin || !pinApplies(pin)) { backToMain(); return; }
+      pinHash(pin.salt, entered).then(function (h) {
+        if (h === pin.hash) {
+          if (padState.then === "remove") { removePin(); setupMsg(t.pinRemoved); backToMain(); }
+          else { padState.first = ""; startPad("new", { then: padState.then }); }
+        } else {
+          padState.curTries = (padState.curTries || 0) + 1;
+          var left = MAX_FAIL - padState.curTries;
+          if (left <= 0) { closeSetup(); toast(t.curWrongMax); return; }
+          setupErrEl.textContent = fmt(t.curWrong, left);
+          renderDots(setupDots, 0, true);
+        }
+      });
+    }
+  }
+  function savePin(pinCode, isChange) {
+    var salt = randHex(16);
+    pinHash(salt, pinCode).then(function (hash) {
+      var prev = loadPin();
+      var em = currentEmail();
+      lsSet(K_PIN, JSON.stringify({ v: 1, email: em, algo: "sha256-salt-v1", salt: salt, hash: hash, createdAt: new Date().toISOString() }));
+      if (isChange && prev && String(prev.email || "") !== em) lsDel(K_BIO);
+      setFail(0); lsDel(K_LOCKED);
+      backToMain();
+      setupMsg(isChange ? T().pinChanged : T().pinSaved);
+      refreshUI();
+    });
+  }
+  function removePin() {
+    lsDel(K_PIN); lsDel(K_BIO); lsDel(K_LOCKED); setFail(0);
+    refreshUI();
+  }
+
+  // ---------------- logout dialog (web) ----------------
+  function openLogoutDialog(onLogout) {
+    ensureInit(); applyTexts(); refreshUI();
+    logoutCb = onLogout || function () {};
+    var btnLock = R("azcxPinLogoutLock");
+    if (btnLock) btnLock.hidden = !currentLockApplicable();
+    logoutEl.classList.add("show"); logoutEl.setAttribute("aria-hidden", "false");
+  }
+  function closeLogoutDialog() {
+    if (!logoutEl) return;
+    logoutEl.classList.remove("show"); logoutEl.setAttribute("aria-hidden", "true");
+  }
+
+  // ---------------- post-login prompt (web) ----------------
+  function promptAfterLogin(sess) {
+    if (!isWeb) return;
+    lsDel(K_LOCKED); setFail(0);
+    if (pinApplies(loadPin())) { refreshUI(); return; }
+    ensureInit(); applyTexts();
+    promptEl.classList.add("show"); promptEl.setAttribute("aria-hidden", "false");
+  }
+  function closePrompt() {
+    if (!promptEl) return;
+    promptEl.classList.remove("show"); promptEl.setAttribute("aria-hidden", "true");
+  }
+
+  function shouldShowOnLoad(sess) {
+    if (!currentLockApplicable()) return false;
+    if (lsGet(K_LOCKED) !== "1") return false;
+    if (isWeb) return !!(sess && sess.email);
+    return true;
+  }
+
+  // ---------------- wire events ----------------
+  function wire() {
+    var lockPad = R("azcxPinLockPad");
+    if (lockPad) lockPad.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("button[data-pin]") : null;
+      if (b) pressLockDigit(b.getAttribute("data-pin"));
+    });
+    var bioBtn = R("azcxPinLockPadBio");
+    if (bioBtn) bioBtn.addEventListener("click", bioUnlock);
+    var sw = R("azcxPinLockSwitch");
+    if (sw) sw.addEventListener("click", escapeToCodeLogin);
+    var fbb = R("azcxPinLockFallbackBtn");
+    if (fbb) fbb.addEventListener("click", miniUnlockRemovePin);
+
+    var setupPad = R("azcxPinSetupPad");
+    if (setupPad) setupPad.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("button[data-pin]") : null;
+      if (b) pressSetupDigit(b.getAttribute("data-pin"));
+    });
+    var x = R("azcxPinSetupX"), cl = R("azcxPinSetupClose"), cancel = R("azcxPinSetupCancel");
+    if (x) x.addEventListener("click", closeSetup);
+    if (cl) cl.addEventListener("click", closeSetup);
+    if (cancel) cancel.addEventListener("click", backToMain);
+    if (setupEl) setupEl.addEventListener("click", function (ev) { if (ev.target === setupEl) closeSetup(); });
+    var btnSetup = R("btnPinSetup");
+    if (btnSetup) btnSetup.addEventListener("click", function () { openSetup(false); });
+    var btnLockNow = R("btnPinLockNow");
+    if (btnLockNow) btnLockNow.addEventListener("click", lockNow);
+    var btnSet = R("azcxPinBtnSet");
+    if (btnSet) btnSet.addEventListener("click", function () {
+      setupMsg("");
+      if (pinApplies(loadPin())) startPad("cur", { then: "save" });
+      else startPad("new", { then: "save" });
+    });
+    var btnBio = R("azcxPinBtnBio");
+    if (btnBio) btnBio.addEventListener("click", function () {
+      setupMsg("");
+      if (btnBio.dataset.bioAction === "remove") { lsDel(K_BIO); setupMsg(T().bioRemoved); refreshUI(); }
+      else registerBio();
+    });
+    var btnRemove = R("azcxPinBtnRemove");
+    if (btnRemove) btnRemove.addEventListener("click", function () {
+      setupMsg("");
+      if (pinApplies(loadPin())) startPad("cur", { then: "remove" });
+    });
+
+    var lLock = R("azcxPinLogoutLock"), lFull = R("azcxPinLogoutFull"), lCancel = R("azcxPinLogoutCancel");
+    if (lLock) lLock.addEventListener("click", function () {
+      closeLogoutDialog();
+      lsSet(K_LOCKED, "1"); setFail(0);
+      showLock(getSession());
+    });
+    if (lFull) lFull.addEventListener("click", function () {
+      closeLogoutDialog();
+      lsDel(K_LOCKED); setFail(0);
+      if (typeof logoutCb === "function") logoutCb();
+    });
+    if (lCancel) lCancel.addEventListener("click", closeLogoutDialog);
+    if (logoutEl) logoutEl.addEventListener("click", function (ev) { if (ev.target === logoutEl) closeLogoutDialog(); });
+
+    var pYes = R("azcxPinPromptYes"), pNo = R("azcxPinPromptNo");
+    if (pYes) pYes.addEventListener("click", function () { closePrompt(); openSetup(true); });
+    if (pNo) pNo.addEventListener("click", closePrompt);
+    if (promptEl) promptEl.addEventListener("click", function (ev) { if (ev.target === promptEl) closePrompt(); });
+
+    document.addEventListener("keydown", function (ev) {
+      if (lockEl && lockEl.classList.contains("show") && !lockFallbackMode) {
+        if (/^[0-9]$/.test(ev.key)) { pressLockDigit(ev.key); ev.preventDefault(); }
+        else if (ev.key === "Backspace") { pressLockDigit("del"); ev.preventDefault(); }
+        else if (ev.key === "Escape" && isWeb) escapeToCodeLogin();
+      } else if (setupEl && setupEl.classList.contains("show") && padState.active) {
+        if (/^[0-9]$/.test(ev.key)) { pressSetupDigit(ev.key); ev.preventDefault(); }
+        else if (ev.key === "Backspace") { pressSetupDigit("del"); ev.preventDefault(); }
+        else if (ev.key === "Escape") backToMain();
+      }
+    });
+  }
+
+  // ---------------- public API ----------------
+  window.azcxPinLock = {
+    show: showLock,
+    hide: hideLock,
+    shouldShowOnLoad: shouldShowOnLoad,
+    promptAfterLogin: promptAfterLogin,
+    openLogoutDialog: openLogoutDialog,
+    openSetup: openSetup,
+    refreshUI: refreshUI,
+    applyLang: function () { applyTexts(); refreshUI(); },
+    // 테스트용(공개): 해시 폴백 검증
+    _sha256FallbackHex: sha256FallbackHex,
+    _sha256Hex: sha256Hex
+  };
+  window.azcxPinLockApplyLang = function () {
+    try { applyTexts(); refreshUI(); } catch (e) {}
+  };
+
+  var inited = false;
+  function ensureInit() {
+    if (inited) return;
+    inited = true;
+    inject();
+    cacheRefs();
+    wire();
+    applyTexts();
+    refreshUI();
+    checkPlatformAuth();
+    // 미니앱(게이트 없음): 새로고침 시 잠금 상태면 잠금 화면부터
+    if (!isWeb && shouldShowOnLoad(null)) showLock(getSession());
+  }
+  function init() { ensureInit(); }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 <script id="azcx-auth-gate-js">
 (function() {
   var AUTH_URL = "https://script.google.com/macros/s/AKfycbx1hGatPrcolXkkwiLDOfkKMm8hDxxBlQRGec_CsxLTQR-pio5yHKYUYQqHjJoSq15qTQ/exec";
@@ -11857,17 +12854,26 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   });
 
   pill.addEventListener("click", function() {
-    if (confirm("AZC X Pro에서 로그아웃하시겠습니까?\n(저장하신 종목·메모는 기기에 그대로 남습니다.)")) {
+    var doLogout = function () {
       clearSession();
+      try { localStorage.removeItem("azc_pro_locked"); localStorage.removeItem("azc_pro_pin_fail"); } catch (e) {}
       errEl.textContent = "";
       codeEl.value = "";
       showGate();
+    };
+    if (window.azcxPinLock && typeof window.azcxPinLock.openLogoutDialog === "function") {
+      window.azcxPinLock.openLogoutDialog(doLogout);
+    } else {
+      doLogout();
     }
   });
 
   var existing = loadSession();
   if (existing) {
     hideGate(existing);
+    if (window.azcxPinLock && window.azcxPinLock.shouldShowOnLoad && window.azcxPinLock.shouldShowOnLoad(existing)) {
+      window.azcxPinLock.show(existing);
+    }
     verify(existing.email, existing.myCode).then(function(res) {
       if (res && res.ok && res.valid) {
         existing.name = res.name || existing.name || "";
@@ -11878,6 +12884,8 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
         hideGate(existing);
       } else if (res && res.ok && res.valid === false) {
         clearSession();
+        try { localStorage.removeItem("azc_pro_locked"); localStorage.removeItem("azc_pro_pin_fail"); } catch (e) {}
+        if (window.azcxPinLock) window.azcxPinLock.hide();
         errEl.textContent = res.reason || "세션이 만료되었습니다. 다시 로그인해 주세요.";
         showGate();
       }
@@ -11910,6 +12918,9 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
         };
         saveSession(sess);
         hideGate(sess);
+        if (window.azcxPinLock && typeof window.azcxPinLock.promptAfterLogin === "function") {
+          window.azcxPinLock.promptAfterLogin(sess);
+        }
       } else {
         errEl.textContent = (res && res.reason) ? res.reason : "인증에 실패했습니다. 이메일과 코드를 다시 확인해 주세요.";
       }
