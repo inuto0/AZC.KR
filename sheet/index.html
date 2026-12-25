@@ -1275,6 +1275,83 @@
     .hero-lifetime-bar { display: none; margin-top: 9px; padding: 7px 11px; border-radius: 11px; background: #DCFCE7; border: 1px solid #86EFAC; color: #166534; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; overflow-wrap: anywhere; }
     .hero-lifetime-bar.show { display: block; }
     @media (prefers-color-scheme: dark) { .hero-lifetime-bar { background: rgba(31, 157, 87, 0.18); border-color: rgba(61, 214, 140, 0.45); color: #6FE0A8; } }
+    /* ===== v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 .promo-bar 감성 · 2개 교대 5초 · × 닫기 sessionStorage) ===== */
+    .yt-ad-bar {
+      display: flex;
+      align-items: stretch;
+      min-width: 0;
+      min-height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(186, 142, 54, 0.34);
+      background: linear-gradient(180deg, #FFFDF7 0%, #FBF3DF 100%);
+      box-shadow: 0 1px 3px rgba(120, 80, 10, 0.06);
+      overflow: hidden;
+    }
+    .yt-ad-bar[hidden] { display: none; }
+    .yt-ad-track { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: stretch; }
+    .yt-ad-slide {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 7px 2px 7px 10px;
+      color: #54462A;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .yt-ad-slide.is-on { display: flex; }
+    .yt-ad-slide:active { opacity: 0.72; }
+    .yt-ad-badge {
+      flex: 0 0 auto;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #8A6112;
+      background: rgba(224, 176, 71, 0.18);
+      border: 1px solid rgba(186, 142, 54, 0.34);
+    }
+    .yt-ad-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      color: #54462A;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .yt-ad-text b { font-weight: 800; color: #2E2311; }
+    .yt-ad-go { flex: 0 0 auto; font-size: 14px; font-weight: 800; line-height: 1; color: #8A6112; }
+    .yt-ad-close {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #9B8B68;
+      width: 36px;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .yt-ad-close:active { background: rgba(0, 0, 0, 0.06); }
+    .yt-ad-close .glyph { width: 13px; height: 13px; }
+    @media (prefers-color-scheme: dark) {
+      .yt-ad-bar { border-color: rgba(251, 191, 36, 0.28); background: linear-gradient(180deg, rgba(251, 191, 36, 0.10) 0%, rgba(251, 191, 36, 0.05) 100%); }
+      .yt-ad-slide, .yt-ad-text { color: #E9D5A4; }
+      .yt-ad-text b { color: #FDE9B8; }
+      .yt-ad-badge { color: #FBBF24; background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.28); }
+      .yt-ad-go { color: #FBBF24; }
+      .yt-ad-close { color: #A89267; }
+    }
     #pickleHelperBackdrop.vv-fit .pickle-helper-sheet { max-height: 100%; }
     @container (max-width: 300px) {
       .pickle-helper-tabs { gap: 0; }
@@ -1487,7 +1564,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.1</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.2</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1514,6 +1591,29 @@
         </button>
       </div>
     </section>
+
+    <!-- v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 promo-bar 감성) · 5초 교대 3개(영통피아노조율 → 해바 → 월 1천만원 수익 플래너) · × 닫기 sessionStorage
+         교대 확장: .yt-ad-slide 1개 추가 + 해바 도우미 i18n(adPiano/adHaeba/adPlanner) 만 넣으면 5초 로테이션에 자동 편입 -->
+    <div class="yt-ad-bar" id="ytPianoAdBar" role="complementary" aria-label="AD · 영통피아노조율 · 해바 · 월 1천만원 수익 플래너">
+      <div class="yt-ad-track" id="ytAdTrack">
+        <a class="yt-ad-slide is-on" data-ad="piano" data-ga-target="piano_from_sheet" href="https://www.azc.kr/piano/" target="_blank" rel="noopener noreferrer">
+          <span class="yt-ad-badge" aria-hidden="true">AD</span>
+          <span class="yt-ad-text" data-ad-text="piano">수원·영통·망포 출장 피아노 조율 · <b>영통피아노조율</b></span>
+          <span class="yt-ad-go" aria-hidden="true">›</span>
+        </a>
+        <a class="yt-ad-slide" data-ad="haeba" data-ga-target="haeba_from_sheet" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+          <span class="yt-ad-badge" aria-hidden="true">AD</span>
+          <span class="yt-ad-text" data-ad-text="haeba">부자로 가는 나침반 · <b>로그인 없이 묻는 주식 AI 해바</b></span>
+          <span class="yt-ad-go" aria-hidden="true">›</span>
+        </a>
+        <a class="yt-ad-slide" data-ad="planner" data-ga-target="planner_from_sheet" href="https://www.azc.kr/10m/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+          <span class="yt-ad-badge" aria-hidden="true">AD</span>
+          <span class="yt-ad-text" data-ad-text="planner">목표 월수익 역산 · <b>월 1천만원 수익 플래너</b></span>
+          <span class="yt-ad-go" aria-hidden="true">›</span>
+        </a>
+      </div>
+      <button class="yt-ad-close" id="ytAdClose" type="button" aria-label="광고 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
 
     <div class="source-switch" id="sourceSwitch" role="tablist" aria-label="악보 보기 전환">
       <button class="source-tab active" id="tabMine" data-src="mine" type="button" role="tab" aria-selected="true">내 악보 (<span id="myCount">0</span>)</button>
@@ -1556,7 +1656,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.1</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.2</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2433,6 +2533,7 @@
         pdPackLocked: "나머지 20곡은 확장팩(₩10,000)에서 열려요.",
         pdNote: "무료 PD 50곡 (입문 20 · 초급 20 · 중급 5 · 고급 5) · 확장팩에서 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
         pdNoteUnlocked: "평생 이용권 활성 · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
+        pdNoteYearUnlocked: "1년 무료 이용권 활성 ({date}까지) · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
         pdTabFree: "PD 50곡", pdTabAll: "PD 100곡+",
         emptyMineTitle: "아직 내 악보가 없어요",
         emptyMineDesc: "오른쪽 위 + 버튼으로 내 곡을 추가하거나, 위의 PD 50곡 탭에서 무료 악보를 골라 보세요.",
@@ -2468,6 +2569,7 @@
         pdPackLocked: "The remaining 20 songs open with the Expansion Pack (₩10,000).",
         pdNote: "Free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) · The Expansion Pack opens all PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25). Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
         pdNoteUnlocked: "Lifetime pass active · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
+        pdNoteYearUnlocked: "1-year free pass active (until {date}) · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
         pdTabFree: "PD 50 songs", pdTabAll: "PD 100+ songs",
         emptyMineTitle: "No sheets yet",
         emptyMineDesc: "Tap + at the top right to add your own song, or open the PD 50 tab to pick free sheet music.",
@@ -2503,6 +2605,7 @@
         pdPackLocked: "残りの20曲は拡張パック（₩10,000）で公開されます。",
         pdNote: "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）· 拡張パックで全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されます。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
         pdNoteUnlocked: "生涯利用券 有効 · 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
+        pdNoteYearUnlocked: "1年間無料利用券 有効（{date}まで）· 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
         pdTabFree: "PD 50曲", pdTabAll: "PD 100曲+",
         emptyMineTitle: "マイ楽譜はまだありません",
         emptyMineDesc: "右上の + ボタンでマイ曲を追加するか、上の PD 50曲 タブから無料楽譜を選んでください。",
@@ -2577,6 +2680,7 @@
       if (typeof renderPdCounts === "function") renderPdCounts();
       if (typeof renderPdSongs === "function" && typeof currentSource !== "undefined" && currentSource === "pd") renderPdSongs();
       if (typeof renderPickleHelper === "function") renderPickleHelper();
+      if (typeof ytAdApplyLang === "function") ytAdApplyLang();
     }
 
     // ≡ 메뉴 시트
@@ -2981,7 +3085,13 @@
     function pdRenderNote() {
       const tU = UI_LANG[currentLang] || UI_LANG.ko;
       const el = document.getElementById("pdNote");
-      if (el) el.textContent = pdExpansionUnlocked() ? tU.pdNoteUnlocked : tU.pdNote;
+      if (el) {
+        if (pdExpansionUnlocked() && typeof psCampaignActive === "function" && psCampaignActive()) {
+          el.textContent = psGiftYearTxt(tU.pdNoteYearUnlocked || tU.pdNoteUnlocked);
+        } else {
+          el.textContent = pdExpansionUnlocked() ? tU.pdNoteUnlocked : tU.pdNote;
+        }
+      }
       const tab = document.getElementById("tabPd");
       if (tab) tab.textContent = pdExpansionUnlocked() ? (tU.pdTabAll || "PD 100곡+") : (tU.pdTabFree || "PD 50곡");
     }
@@ -3640,6 +3750,15 @@
         giftGs3Sub: `🎁 내 곡 무제한 초록 배지 ON!`,
         giftCampaignOk: `🎁 영통피아노조율 새해 선물! AZC 악보집 확장팩이 활성화됐어요. (2027-01-31까지 등록 무료)`,
         giftCampaignExpired: `새해 선물 코드(YT2027) 등록 기간(2027-01-31)이 종료됐어요.`,
+        giftYearBadge: `🎁 1년 무료 이용권 활성 · 내 곡 무제한 ({date}까지)`,
+        giftYearOnTitle: `🎁 1년 무료 이용권이 활성화되어 있어요`,
+        giftYearOnDesc: `영통피아노조율 새해 선물 — 확장팩(₩10,000)을 1년 무료로 이용할 수 있어요. ({date}까지 · 내 곡 무제한)`,
+        giftYearMenuSub: `조율 고객 감사 선물 · 1년 무료 이용권 ({date}까지)`,
+        giftYearToast: `🎁 영통피아노조율 새해 선물! AZC 악보집 1년 무료 확장팩이 활성화됐어요. ({date}까지)`,
+        giftYearExpiredToast: `🎁 1년 무료 이용권 기간({date})이 끝나 무료 이용으로 돌아갔어요.`,
+        adPiano: `수원·영통·망포 출장 피아노 조율 · <b>영통피아노조율</b>`,
+        adHaeba: `부자로 가는 나침반 · <b>로그인 없이 묻는 주식 AI 해바</b>`,
+        adPlanner: `목표 월수익 역산 · <b>월 1천만원 수익 플래너</b>`,
       },
       en: {
         title: `Haeba Helper`,
@@ -3748,6 +3867,15 @@
         giftGs3Sub: `🎁 Unlimited own songs — green badge ON!`,
         giftCampaignOk: `🎁 Yeongtong Piano Tuning New Year gift! The AZC Sheet Expansion Pack is now active. (Free registration until 2027-01-31)`,
         giftCampaignExpired: `The New Year gift code (YT2027) registration period (ended 2027-01-31) is over.`,
+        giftYearBadge: `🎁 1-year free pass active · unlimited own songs (until {date})`,
+        giftYearOnTitle: `🎁 Your 1-year free pass is active`,
+        giftYearOnDesc: `Yeongtong Piano Tuning New Year gift — the ₩10,000 Expansion Pack is free for 1 year on this device. (until {date} · unlimited own songs)`,
+        giftYearMenuSub: `Thank-you gift for tuning customers · 1-year free pass (until {date})`,
+        giftYearToast: `🎁 Yeongtong Piano Tuning New Year gift! Your AZC Sheet 1-year free Expansion Pack is now active. (until {date})`,
+        giftYearExpiredToast: `🎁 Your 1-year free pass ({date}) has ended. You're back on the free plan.`,
+        adPiano: `Piano tuning in Suwon/Yeongtong · <b>Yeongtong Piano</b>`,
+        adHaeba: `A compass to wealth · <b>Stock AI Haeba, no login needed</b>`,
+        adPlanner: `Work backwards from your monthly goal · <b>₩10M Monthly Income Planner</b>`,
       },
       ja: {
         title: `ヘバアシスタント`,
@@ -3856,6 +3984,15 @@
         giftGs3Sub: `🎁 マイ曲 無制限 緑バッジ ON！`,
         giftCampaignOk: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 拡張パックが有効になりました。（2027-01-31まで無料登録）`,
         giftCampaignExpired: `新年ギフトコード（YT2027）の登録期間（2027-01-31）が終了しました。`,
+        giftYearBadge: `🎁 1年間無料利用券 有効 · マイ曲 無制限（{date}まで）`,
+        giftYearOnTitle: `🎁 1年間無料利用券が有効です`,
+        giftYearOnDesc: `ヨントン・ピアノ調律 新年ギフト — 拡張パック（₩10,000）を1年間無料でご利用いただけます。（{date}まで・マイ曲 無制限）`,
+        giftYearMenuSub: `調律のお客様への感謝ギフト · 1年間無料利用券（{date}まで）`,
+        giftYearToast: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 1年間無料 拡張パックが有効になりました。（{date}まで）`,
+        giftYearExpiredToast: `🎁 1年間無料利用券の期間（{date}）が終了し、無料プランに戻りました。`,
+        adPiano: `水原・ヨントン・マンポ 出張ピアノ調律 · <b>ヨントン・ピアノ調律</b>`,
+        adHaeba: `お金持ちへの羅針盤 · <b>ログイン不要の株式AI ヘバ</b>`,
+        adPlanner: `目標月収から逆算 · <b>月1千万ウォン収益プランナー</b>`,
       }
     };
 
@@ -3960,6 +4097,9 @@
     const PS_GIFT_RE = /^YT-[A-Z0-9]{4,8}(?:-[A-Z0-9]{4})?$/;
     const PS_CAMPAIGN_CODE = "YT2027";
     const PS_CAMPAIGN_END_MS = Date.parse("2027-02-01T00:00:00+09:00"); // 2027-01-31 23:59:59 KST까지 등록 유효
+    const PS_GIFT_EXPIRES_KEY = "ps_gift_expires_at"; // v1.1.2: YT2027 1년 무료 만료 시각(ms) = 등록 시각 + 365일
+    const PS_GIFT_EXPIRED_NOTICE_KEY = "ps_gift_expired_notice";
+    const PS_GIFT_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
     let psGiftPending = "";
     let psGiftInputVal = "";
     let psGiftBusy = false;
@@ -3970,6 +4110,50 @@
     }
     function psLifetimeCode() {
       try { return String(localStorage.getItem(PS_LIFETIME_CODE_KEY) || "").trim().toUpperCase(); } catch (e) { return ""; }
+    }
+    function psGiftExpiresAt() {
+      try { const v = Number(localStorage.getItem(PS_GIFT_EXPIRES_KEY) || 0); return (isFinite(v) && v > 0) ? v : 0; } catch (e) { return 0; }
+    }
+    function psFmtGiftDate(ms) {
+      const d = new Date(Number(ms) || Date.now());
+      const p = (n) => String(n).padStart(2, "0");
+      return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate());
+    }
+    function psGiftYearTxt(tpl, exp) {
+      const e = (exp == null) ? psGiftExpiresAt() : exp;
+      return String(tpl == null ? "" : tpl).split("{date}").join(psFmtGiftDate(e));
+    }
+    // v1.1.2: YT2027 1년 무료 — ps_lifetime_code === "YT2027" 이면 기존 ps_lifetime_unlocked="1" 과 함께 ps_gift_expires_at(등록+365일)을 쓴다. 1회용 YT-XXXX 코드는 기간 없음(기존 그대로).
+    function psCampaignExpiresAt() {
+      if (!(psLifetimeUnlocked() && psLifetimeCode() === PS_CAMPAIGN_CODE)) return 0;
+      let exp = psGiftExpiresAt();
+      if (!exp) { exp = Date.now() + PS_GIFT_YEAR_MS; try { localStorage.setItem(PS_GIFT_EXPIRES_KEY, String(exp)); } catch (e) {} }
+      return exp;
+    }
+    function psCampaignActive() {
+      const exp = psCampaignExpiresAt();
+      return !!exp && Date.now() < exp;
+    }
+    // 앱 열 때: YT2027 인데 ps_gift_expires_at 이 지났으면 자동 잠금 해제 취소 + 만료 안내 1회
+    function psCheckGiftExpiry() {
+      if (!(psLifetimeUnlocked() && psLifetimeCode() === PS_CAMPAIGN_CODE)) return false;
+      const exp = psGiftExpiresAt();
+      if (!exp) { psCampaignExpiresAt(); return false; }
+      if (Date.now() < exp) return false;
+      try {
+        localStorage.removeItem(PS_LIFETIME_KEY);
+        localStorage.removeItem(PS_LIFETIME_CODE_KEY);
+        localStorage.removeItem(PS_GIFT_EXPIRES_KEY);
+      } catch (e) {}
+      let seen = "";
+      try { seen = localStorage.getItem(PS_GIFT_EXPIRED_NOTICE_KEY) || ""; } catch (e) {}
+      if (seen !== String(exp)) {
+        try { localStorage.setItem(PS_GIFT_EXPIRED_NOTICE_KEY, String(exp)); } catch (e) {}
+        const d = (typeof pkT === "function") ? pkT() : {};
+        const msg = psGiftYearTxt(d.giftYearExpiredToast || "🎁 1년 무료 이용권 기간({date})이 끝나 무료 이용으로 돌아갔어요.", exp);
+        try { showToast(msg, 4200, "toast-long"); } catch (e) {}
+      }
+      return true;
     }
     function psNormGiftCode(v) {
       const s = String(v == null ? "" : v).trim().toUpperCase();
@@ -4000,7 +4184,7 @@
     function psCampaignToast(ok) {
       const d = pkT();
       return ok
-        ? (d.giftCampaignOk || "🎁 영통피아노조율 새해 선물! AZC 악보집 확장팩이 활성화됐어요. (2027-01-31까지 등록 무료)")
+        ? psGiftYearTxt(d.giftYearToast || "🎁 영통피아노조율 새해 선물! AZC 악보집 1년 무료 확장팩이 활성화됐어요. ({date}까지)")
         : (d.giftCampaignExpired || "새해 선물 코드(YT2027) 등록 기간(2027-01-31)이 종료됐어요.");
     }
     function psTrackGiftRedeem(source) {
@@ -4028,15 +4212,20 @@
     function psUpdateLifetimeDom() {
       const d = (typeof pkT === "function") ? pkT() : {};
       const on = psLifetimeUnlocked();
+      const camp = psCampaignActive();
       const bar = document.getElementById("heroLifetimeBar");
       if (bar) {
-        bar.textContent = d.giftHeroBar || "🎁 평생 이용권 활성 · 내 곡 무제한";
+        bar.textContent = camp
+          ? psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 이용권 활성 · 내 곡 무제한 ({date}까지)")
+          : (d.giftHeroBar || "🎁 평생 이용권 활성 · 내 곡 무제한");
         bar.classList.toggle("show", on);
       }
       const mt = document.getElementById("menuGiftTitle");
       if (mt) mt.textContent = d.giftMenuTitle || "🎁 선물 코드로 활성화";
       const ms = document.getElementById("menuGiftSub");
-      if (ms) ms.textContent = d.giftMenuSub || "조율 고객 감사 선물 · 평생 이용권";
+      if (ms) ms.textContent = camp
+        ? psGiftYearTxt(d.giftYearMenuSub || "조율 고객 감사 선물 · 1년 무료 이용권 ({date}까지)")
+        : (d.giftMenuSub || "조율 고객 감사 선물 · 평생 이용권");
     }
     function psOpenGiftTab() {
       try {
@@ -4072,12 +4261,16 @@
     function pkGiftCardHtml(d) {
       if (psLifetimeUnlocked()) {
         const code = psLifetimeCode();
+        const camp = psCampaignActive();
         const codeLine = code ? '<div class="pk-gift-code">' + pkEsc(String(d.giftOnCode || "등록 코드: {code}").split("{code}").join(code)) + '</div>' : "";
+        const onTitle = camp ? psGiftYearTxt(d.giftYearOnTitle || "🎁 1년 무료 이용권이 활성화되어 있어요") : (d.giftOnTitle || "");
+        const onDesc = camp ? psGiftYearTxt(d.giftYearOnDesc || "") : (d.giftOnDesc || "");
+        const onBadge = camp ? psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 이용권 활성 · 내 곡 무제한 ({date}까지)") : (d.giftBadgeOn || "");
         return '<div class="pk-gift pk-gift-on" id="pkGiftCard">'
-          + '<div class="pk-gift-head">' + pkEsc(d.giftOnTitle || "") + '</div>'
-          + '<div class="pk-gift-desc">' + pkEsc(d.giftOnDesc || "") + '</div>'
+          + '<div class="pk-gift-head">' + pkEsc(onTitle) + '</div>'
+          + '<div class="pk-gift-desc">' + pkEsc(onDesc) + '</div>'
           + codeLine
-          + '<span class="pk-gs-badge ok">' + pkEsc(d.giftBadgeOn || "") + '</span>'
+          + '<span class="pk-gs-badge ok">' + pkEsc(onBadge) + '</span>'
           + '</div>';
       }
       const showBanner = !!psGiftPending || !!psGiftFromUrl();
@@ -4118,9 +4311,16 @@
       }
     }
     function psApplyLifetimeUnlock(code) {
+      const isCampaign = String(code || "").trim().toUpperCase() === PS_CAMPAIGN_CODE;
       try {
         localStorage.setItem(PS_LIFETIME_KEY, "1");
         localStorage.setItem(PS_LIFETIME_CODE_KEY, code || "");
+        if (isCampaign) {
+          localStorage.setItem(PS_GIFT_EXPIRES_KEY, String(Date.now() + PS_GIFT_YEAR_MS));
+          localStorage.removeItem(PS_GIFT_EXPIRED_NOTICE_KEY);
+        } else {
+          localStorage.removeItem(PS_GIFT_EXPIRES_KEY);
+        }
       } catch (e) {}
       psGiftPending = "";
       psGiftInputVal = "";
@@ -4171,6 +4371,7 @@
       });
     }
     function psInitGift() {
+      psCheckGiftExpiry();
       const g = psGiftFromUrl();
       if (g === PS_CAMPAIGN_CODE) {
         if (psLifetimeUnlocked()) {
@@ -4474,6 +4675,68 @@
       });
       syncFab();
       renderPickleHelper();
+    })();
+    // ---- v1.1.2 상단 슬림 광고 배너 (영통피아노조율 ↔ 해바 2개 교대 · 5초 · × 닫기 sessionStorage) ----
+    const YT_AD_CLOSED_KEY = "ps_yt_ad_closed";
+    const YT_AD_ROTATE_MS = 5000;
+    let ytAdTimer = null;
+    let ytAdIdx = 0;
+    function ytAdSlides() { return Array.prototype.slice.call(document.querySelectorAll("#ytPianoAdBar .yt-ad-slide")); }
+    function ytAdClosed() { try { return sessionStorage.getItem(YT_AD_CLOSED_KEY) === "1"; } catch (e) { return false; } }
+    function ytAdApplyLang() {
+      const t = (typeof pkT === "function" ? pkT() : null) || UI_LANG[currentLang] || UI_LANG.ko;
+      const p = document.querySelector('#ytPianoAdBar .yt-ad-slide[data-ad="piano"] .yt-ad-text');
+      if (p && t.adPiano) p.innerHTML = t.adPiano;
+      const h = document.querySelector('#ytPianoAdBar .yt-ad-slide[data-ad="haeba"] .yt-ad-text');
+      if (h && t.adHaeba) h.innerHTML = t.adHaeba;
+      const l = document.querySelector('#ytPianoAdBar .yt-ad-slide[data-ad="planner"] .yt-ad-text');
+      if (l && t.adPlanner) l.innerHTML = t.adPlanner;
+    }
+    function ytAdShow(idx) {
+      const slides = ytAdSlides();
+      if (!slides.length) return;
+      ytAdIdx = ((idx % slides.length) + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === ytAdIdx;
+        s.classList.toggle("is-on", on);
+        s.setAttribute("aria-hidden", on ? "false" : "true");
+        s.tabIndex = on ? 0 : -1;
+      });
+    }
+    function ytAdStart() {
+      const bar = document.getElementById("ytPianoAdBar");
+      if (!bar) return;
+      if (ytAdClosed()) { bar.hidden = true; return; }
+      bar.hidden = false;
+      ytAdApplyLang();
+      ytAdShow(0);
+      if (ytAdTimer) clearInterval(ytAdTimer);
+      if (ytAdSlides().length > 1) {
+        ytAdTimer = setInterval(() => {
+          if (document.hidden) return;
+          ytAdShow(ytAdIdx + 1);
+        }, YT_AD_ROTATE_MS);
+      }
+    }
+    (function initYtAd() {
+      const bar = document.getElementById("ytPianoAdBar");
+      if (!bar) return;
+      const closeBtn = document.getElementById("ytAdClose");
+      if (closeBtn) closeBtn.addEventListener("click", () => {
+        bar.hidden = true;
+        try { sessionStorage.setItem(YT_AD_CLOSED_KEY, "1"); } catch (e) {}
+        if (ytAdTimer) { clearInterval(ytAdTimer); ytAdTimer = null; }
+      });
+      bar.querySelectorAll(".yt-ad-slide").forEach((a) => {
+        a.addEventListener("click", () => {
+          try {
+            if (typeof gtag === "function") {
+              gtag("event", "house_promo_click", { target: a.getAttribute("data-ga-target") || "piano_from_sheet", link_url: a.href });
+            }
+          } catch (e) {}
+        });
+      });
+      ytAdStart();
     })();
     psInitSheetRef();
     psInitGift();
