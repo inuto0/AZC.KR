@@ -113,7 +113,7 @@
     .watermark {
       position: absolute;
       right: 6px;
-      bottom: 40px;
+      bottom: 146px; /* v1.1.9 — 하단 칩 줄·입력창 위 여백으로 상향(기존 40px → 146px) */
       z-index: 0;
       font-size: 74px;
       font-weight: 900;
@@ -864,7 +864,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.1.8</span>
+            <span class="ver">v1.1.9</span>
           </div>
         </div>
       </div>
@@ -1005,7 +1005,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.1.8 — ✅ 최신 분석 요청 접수 안내 보강(확인 방법·알림·빠른 조회 2줄 가이드 + AZC X pro 열기 링크 · 신규/중복 접수 공통) + v1.1.7 AZC X 3단 리그(🇰🇷 국대 80+ · 🏆 1부 리그 70~79 · 🥈 2부 리그 60~69) 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
+       해바 · v1.1.9 — 🎨 배경 AZC X 워터마크 20mm 상향(하단 칩 줄·입력창 뒤 → 바로 위 여백으로 이동, bottom 40px→146px) + 💬 개선·피드백·버그·오류 자연어 즉답(의견 보내기 · 문제 신고 버튼, AZC 피드백 자동 선택) + v1.1.8 최신 분석 요청 접수 안내 보강(확인 방법·알림·빠른 조회 2줄 가이드 + AZC X pro 열기 링크 · 신규/중복 접수 공통) + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(하루 5회 · 같은 종목 세션 중복 방지)
@@ -1020,6 +1020,8 @@
     var PRO_URL = "https://www.azc.kr/pro/";
     var BETA_URL = "https://www.azc.kr/beta100.html";
     var CHAT_URL = "https://www.azc.kr/chat/";
+    var FEEDBACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&entry.1775273684=%ED%95%B4%EB%B0%94&entry.1774707205=%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88";
+    var BUG_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&entry.1775273684=%ED%95%B4%EB%B0%94&entry.1774707205=%EC%98%A4%EB%A5%98%C2%B7%EB%B2%84%EA%B7%B8%20%EC%A0%9C%EB%B3%B4";
 
     /* ---------- PWA install (web only) ---------- */
     var deferredInstallPrompt = null;
@@ -2359,6 +2361,7 @@
     var PHILOSOPHY_ASK_RE = /철학|원칙|신념|모토|가치관|소신|증류|정제|(?:넌|너는|너) ?누구|자기 ?소개|정체(?:가)? ?뭐|뭐하는 ?(?:앱|애|거|곳)|해바(?:가|는)? ?뭐/;
     var LEAGUE_ASK_RE = /(?:1|2)\s*부(?!터)|예비군|리그|국대(?!학)|국가대표|승격|강등|업데이트\s*기준|관리\s*기준|정제\s*기준|왜\s*(?:60|70|80)\s*점|(?:60|70|80)\s*점\s*(?:이상|부터|기준|컷|넘)/;
     var MIC_ASK_RE = /마이크(?!로소프트|론)|음성\s*(?:입력|인식|으로|인식기|안|이|이 ?안)|음성(?:으로|을|이|도)|말로\s*(?:물어|입력|해|하면|하기|질문|물어봐)|녹음|보이스\s*(?:입력|인식|로)|voice\s*input|\bmic\b/i;
+    var FEEDBACK_ASK_RE = /개선|피드백|건의|제안|의견\s*(?:보내|남기|주)|버그|오류|에러|고장|안\s*돼|안\s*되|이상해|불편|신고|제보|문의/;
     var GENERAL_FAQ_RE = /^(per|pbr|roe|eps|payout|exdiv|etf|reits|coveredcall|bondmix|rate|fx|inflation|mcap|dca|averaging|cutprofit|diversify|leverage|inverse|divyield|activeetf|short|tenbagger)$/;
 
     /* 한글 기업명·별칭 정규화 (엘지→LG, 에스케이→SK, 테슬라→TSLA …) */
@@ -2710,6 +2713,9 @@
       // 2-3e) 마이크·음성 입력 안내 (예: "마이크 안 돼?", "음성 입력 어떻게 해?", "말로 물어볼 수 있어?") — 종목이 매칭된 경우는 위 카드가 우선
       if (MIC_ASK_RE.test(low)) { answerMicAsk(); return; }
 
+      // 2-3f) 개선·피드백·버그·오류 즉답 (예: "개선사항 요청하고 싶어", "버그 있어", "피드백 남길래") — "마이크 안 돼?"는 위 MIC_ASK_RE가 먼저 잡고, 종목이 매칭된 질문은 위 종목 카드가 우선
+      if (FEEDBACK_ASK_RE.test(low)) { answerFeedbackAsk(); return; }
+
       // 2-4) 최신 정보·갱신·재분석 자연어 의도 (예: "너무 오래되었다 최신 정보로", "언제꺼야?") — 분석 소요 시간 FAQ는 제외
       var FRESH_RE = /최신|오래|업데이트|갱신|언제\s*꺼|옛날|재분석/;
       if (FRESH_RE.test(low) && !/왜\s*오래|오래\s*걸|15\s*분|30\s*분/.test(low)) { addFreshnessNote(); return; }
@@ -2962,6 +2968,17 @@
       }
       var row = botRich(micAskHtml(), "faq");
       if (row) row.setAttribute("data-mic-ask", "1");
+    }
+    function feedbackAskHtml() {
+      return '<b>의견 고마워! 🌻</b><br>'
+        + '개선 제안이나 오류는 아래 버튼으로 바로 남겨 주면 돼. (해바가 자동으로 선택돼 있어!)'
+        + '<div class="faq-actions">'
+        + '<a class="sc-link" href="' + FEEDBACK_URL + '" target="_blank" rel="noopener noreferrer">💬 의견 보내기 <span class="chev" aria-hidden="true">›</span></a>'
+        + '<a class="sc-link" href="' + BUG_URL + '" target="_blank" rel="noopener noreferrer">🐞 문제 신고 <span class="chev" aria-hidden="true">›</span></a>'
+        + '</div>';
+    }
+    function answerFeedbackAsk() {
+      botRich(feedbackAskHtml(), "faq");
     }
     function micFallback() {
       if (IS_MINI) { answerMicAsk(); return; }
