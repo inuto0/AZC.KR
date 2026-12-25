@@ -11876,7 +11876,8 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       logoutLock: "🔒 잠그기 (PIN으로 바로 풀기)", logoutFull: "완전 로그아웃", logoutCancel: "취소",
       promptTitle: "다음부터 4자리 PIN으로 1초 만에 열까요?",
       promptDesc: "이 기기에 간편 PIN을 등록해 두면 이메일 + 코드를 다시 치지 않고 잠금을 풀 수 있어요. 지문 · 얼굴도 함께 등록할 수 있습니다.",
-      promptYes: "PIN 등록하기", promptNo: "나중에"
+      promptYes: "PIN 등록하기", promptNo: "나중에",
+      confirmOk: "확인"
     },
     en: {
       menuTitle: "Quick re-login (PIN · biometric)",
@@ -11924,7 +11925,8 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       logoutLock: "🔒 Lock (unlock with PIN)", logoutFull: "Log out completely", logoutCancel: "Cancel",
       promptTitle: "Unlock in a second with a 4-digit PIN next time?",
       promptDesc: "Register a quick PIN on this device to skip email + code when unlocking. You can add fingerprint / face too.",
-      promptYes: "Set up PIN", promptNo: "Later"
+      promptYes: "Set up PIN", promptNo: "Later",
+      confirmOk: "OK"
     },
     ja: {
       menuTitle: "かんたん再ログイン (PIN・生体)",
@@ -12171,11 +12173,11 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 
   // ---------------- DOM injection ----------------
   var CSS = "" +
-    "#azcxPinLock,#azcxPinSetup,#azcxPinLogout,#azcxPinPrompt{position:fixed;inset:0;z-index:100100;display:none;align-items:flex-start;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(circle at top,#142544 0%,#0b1324 55%,#070c18 100%);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans KR\",sans-serif;color:#e8eef8;box-sizing:border-box;}" +
+    "#azcxPinLock,#azcxPinSetup,#azcxPinLogout,#azcxPinPrompt,#azcxPinConfirm{position:fixed;inset:0;z-index:100100;display:none;align-items:flex-start;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:radial-gradient(circle at top,#142544 0%,#0b1324 55%,#070c18 100%);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans KR\",sans-serif;color:#e8eef8;box-sizing:border-box;}" +
     "#azcxPinSetup{z-index:100110;}" +
-    "#azcxPinLogout,#azcxPinPrompt{z-index:100120;background:rgba(3,7,18,0.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;}" +
-    "#azcxPinLock.show,#azcxPinSetup.show,#azcxPinLogout.show,#azcxPinPrompt.show{display:flex;}" +
-    "#azcxPinLock *,#azcxPinSetup *,#azcxPinLogout *,#azcxPinPrompt *{box-sizing:border-box;}" +
+    "#azcxPinLogout,#azcxPinPrompt,#azcxPinConfirm{z-index:100120;background:rgba(3,7,18,0.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;}" +
+    "#azcxPinLock.show,#azcxPinSetup.show,#azcxPinLogout.show,#azcxPinPrompt.show,#azcxPinConfirm.show{display:flex;}" +
+    "#azcxPinLock *,#azcxPinSetup *,#azcxPinLogout *,#azcxPinPrompt *,#azcxPinConfirm *{box-sizing:border-box;}" +
     "body:has(#azcxPinLock.show),body:has(#azcxPinSetup.show),body:has(#azcxPinLogout.show),body:has(#azcxPinPrompt.show){overflow:hidden;}" +
     ".azcx-pin-card{width:100%;max-width:372px;margin:auto 0;flex-shrink:0;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}" +
     ".azcx-pin-logo{display:inline-flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:800;font-size:19px;letter-spacing:-0.02em;color:#fff;}" +
@@ -12304,6 +12306,13 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       '<p id="azcxPinPromptDesc"></p>' +
       '<button type="button" id="azcxPinPromptYes" class="azcx-pin-btn primary"></button>' +
       '<button type="button" id="azcxPinPromptNo" class="azcx-pin-btn"></button>' +
+      '</div></div>' +
+      // ---- Generic in-app confirm (alert()/confirm() 대체) ----
+      '<div id="azcxPinConfirm" role="dialog" aria-modal="true" aria-labelledby="azcxPinConfirmMsg" aria-hidden="true">' +
+      '<div class="azcx-pin-msg-card">' +
+      '<p id="azcxPinConfirmMsg" style="font-size:14px;color:#e8eef8;"></p>' +
+      '<button type="button" id="azcxPinConfirmOk" class="azcx-pin-btn primary"></button>' +
+      '<button type="button" id="azcxPinConfirmCancel" class="azcx-pin-btn"></button>' +
       '</div></div>';
   }
 
@@ -12324,7 +12333,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   // ---------------- state / element refs ----------------
   var lockEl, lockDots, lockErrEl, lockDigits = "", lockBusy = false, lockFallbackMode = false;
   var setupEl, setupMain, setupPadWrap, setupDots, setupErrEl, setupMsgEl;
-  var logoutEl, promptEl;
+  var logoutEl, promptEl, confirmEl = null, confirmResolve = null;
   var padState = { active: false, step: "", first: "", buf: "", then: "", curTries: 0 };
   var logoutCb = null;
   var refs = {};
@@ -12337,12 +12346,13 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       "azcxPinSetupMsg", "azcxPinSetupPadWrap", "azcxPinStepTitle", "azcxPinStepSub", "azcxPinSetupDots", "azcxPinSetupErr", "azcxPinSetupPad",
       "azcxPinSetupCancel", "azcxPinLogout", "azcxPinLogoutTitle", "azcxPinLogoutDesc", "azcxPinLogoutLock", "azcxPinLogoutFull",
       "azcxPinLogoutCancel", "azcxPinPrompt", "azcxPinPromptTitle", "azcxPinPromptDesc", "azcxPinPromptYes", "azcxPinPromptNo",
+      "azcxPinConfirm", "azcxPinConfirmMsg", "azcxPinConfirmOk", "azcxPinConfirmCancel",
       "menuPinTitle", "menuPinBadge", "menuPinStatus", "btnPinSetup", "btnPinSetupLabel", "btnPinLockNow", "btnPinLockNowLabel"];
     for (var i = 0; i < ids.length; i++) refs[ids[i]] = el(ids[i]);
     lockEl = refs.azcxPinLock; lockDots = refs.azcxPinLockDots; lockErrEl = refs.azcxPinLockErr;
     setupEl = refs.azcxPinSetup; setupMain = refs.azcxPinSetupMain; setupPadWrap = refs.azcxPinSetupPadWrap;
     setupDots = refs.azcxPinSetupDots; setupErrEl = refs.azcxPinSetupErr; setupMsgEl = refs.azcxPinSetupMsg;
-    logoutEl = refs.azcxPinLogout; promptEl = refs.azcxPinPrompt;
+    logoutEl = refs.azcxPinLogout; promptEl = refs.azcxPinPrompt; confirmEl = refs.azcxPinConfirm;
   }
   function R(id) { return refs[id] || (refs[id] = el(id)); }
 
@@ -12654,6 +12664,25 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     refreshUI();
   }
 
+  // ---------------- generic in-app confirm (alert/confirm 대체) ----------------
+  function inAppConfirm(msg, okLabel) {
+    ensureInit(); applyTexts();
+    return new Promise(function (resolve) {
+      if (confirmResolve) { try { confirmResolve(false); } catch (e) {} confirmResolve = null; }
+      confirmResolve = resolve;
+      confirmEl = R("azcxPinConfirm");
+      R("azcxPinConfirmMsg").textContent = String(msg || "");
+      R("azcxPinConfirmOk").textContent = okLabel || T().confirmOk;
+      R("azcxPinConfirmCancel").textContent = T().cancel;
+      confirmEl.classList.add("show"); confirmEl.setAttribute("aria-hidden", "false");
+    });
+  }
+  function closeConfirm(v) {
+    if (confirmEl) { confirmEl.classList.remove("show"); confirmEl.setAttribute("aria-hidden", "true"); }
+    var r = confirmResolve; confirmResolve = null;
+    if (r) r(!!v);
+  }
+
   // ---------------- logout dialog (web) ----------------
   function openLogoutDialog(onLogout) {
     ensureInit(); applyTexts(); refreshUI();
@@ -12747,6 +12776,11 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     if (lCancel) lCancel.addEventListener("click", closeLogoutDialog);
     if (logoutEl) logoutEl.addEventListener("click", function (ev) { if (ev.target === logoutEl) closeLogoutDialog(); });
 
+    var cOk = R("azcxPinConfirmOk"), cNo = R("azcxPinConfirmCancel");
+    if (cOk) cOk.addEventListener("click", function () { closeConfirm(true); });
+    if (cNo) cNo.addEventListener("click", function () { closeConfirm(false); });
+    if (el("azcxPinConfirm")) el("azcxPinConfirm").addEventListener("click", function (ev) { if (ev.target === el("azcxPinConfirm")) closeConfirm(false); });
+
     var pYes = R("azcxPinPromptYes"), pNo = R("azcxPinPromptNo");
     if (pYes) pYes.addEventListener("click", function () { closePrompt(); openSetup(true); });
     if (pNo) pNo.addEventListener("click", closePrompt);
@@ -12774,6 +12808,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     openLogoutDialog: openLogoutDialog,
     openSetup: openSetup,
     refreshUI: refreshUI,
+    confirm: inAppConfirm,
     applyLang: function () { applyTexts(); refreshUI(); },
     // 테스트용(공개): 해시 폴백 검증
     _sha256FallbackHex: sha256FallbackHex,
@@ -12782,6 +12817,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   window.azcxPinLockApplyLang = function () {
     try { applyTexts(); refreshUI(); } catch (e) {}
   };
+  window.azcxInAppConfirm = inAppConfirm;
 
   var inited = false;
   function ensureInit() {
@@ -13564,7 +13600,10 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var pass = currentPass();
     if (!pass || pass.length < 4) { setSyncMsg(tx.msgPassShort, "err"); return false; }
     if (!hasCrypto()) { setSyncMsg(tx.msgNoCrypto, "err"); return false; }
-    if (confirmFirst && !window.confirm(tx.msgPullConfirm)) return false;
+    if (confirmFirst) {
+      var okPull = await window.azcxPinLock.confirm(tx.msgPullConfirm, tx.pullBtn);
+      if (!okPull) return false;
+    }
     if (busy) return false;
     busy = true;
     try {
@@ -13604,7 +13643,8 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       if (!serverIso) return;
       var seen = meta.serverUpdatedAt || "";
       if (seen && Date.parse(serverIso) <= Date.parse(seen)) return;
-      if (window.confirm(t().msgNewer + " (" + fmtSyncTime(serverIso) + ")")) {
+      var okNewer = await window.azcxPinLock.confirm(t().msgNewer + " (" + fmtSyncTime(serverIso) + ")", t().pullBtn);
+      if (okNewer) {
         await azcxSyncPull(false);
       }
     } catch (e) {}
@@ -13647,12 +13687,13 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     if (!file) return;
     var tx = t();
     var reader = new FileReader();
-    reader.onload = function () {
+    reader.onload = async function () {
       var parsed;
       try { parsed = JSON.parse(String(reader.result || "")); } catch (e) { showSyncToast(tx.importInvalid); return; }
       var snap = azcxNormalizeSnapshot(parsed);
       if (!snap) { showSyncToast(tx.importInvalid); return; }
-      if (!window.confirm(tx.importConfirm)) return;
+      var okImp = await window.azcxPinLock.confirm(tx.importConfirm);
+      if (!okImp) return;
       try { azcxApplySnapshot(snap); } catch (e) { showSyncToast(tx.importInvalid); return; }
       showSyncToast(tx.imported);
       setTimeout(function () { location.reload(); }, 600);
