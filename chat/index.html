@@ -1426,7 +1426,13 @@
       var usedTerm = compact;
       if (!chosen.length) { chosen = collect(toks); usedTerm = toks.join(" "); }
       chosen.sort(function (a, b) { return (Number(b.score) || 0) - (Number(a.score) || 0); });
-      return { candidates: chosen, term: usedTerm || toks[0], total: chosen.length };
+      var termKey = usedTerm || toks[0];
+      var termDisplay = termKey;
+      try {
+        var tm = String(text || "").match(new RegExp(termKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
+        if (tm) termDisplay = tm[0];
+      } catch (e) {}
+      return { candidates: chosen, term: termDisplay, total: chosen.length };
     }
 
     /* 입력이 종목의 전체 이름·티커·별칭과 정확히 같은지 (KODEX → KODEX 200 같은 첫 단어 부분 일치와 구분) */
@@ -1626,7 +1632,7 @@
         var label = s.name + " · " + fmtNum(s.score) + "점 " + (s.grade || "");
         return '<button class="suggest-chip pick-chip" type="button" data-pick-ticker="' + esc(s.ticker) + '" title="' + esc(label) + '">' + esc(label) + '</button>';
       }).join("");
-      var lead = "‘" + esc(amb.term) + "’으로 찾은 종목이야. 어느 종목을 찾았어? 눌러 봐!";
+      var lead = "‘" + esc(amb.term) + "’ 검색 결과야. 어느 종목을 찾았어? 눌러 봐!";
       if (all.length > 6) lead += '<span class="faq-dim">점수순으로 ' + all.length + '개 중 상위 6개만 보여 줘. 이름을 더 자세히 적으면 바로 찾아 줄게.</span>';
       var row = document.createElement("div");
       row.className = "msg bot col note-msg";
