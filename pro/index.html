@@ -2762,7 +2762,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.2.4 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.2.5 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3159,7 +3159,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.4</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.2.5</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -3831,7 +3831,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.2.4: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.2.5: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -3972,7 +3972,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.2.4 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.2.5 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -4192,7 +4192,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.2.4) ===
+    // === AZC X Live API (Google Apps Script, v3.2.5) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -4347,7 +4347,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.2.4 · ${cat.count || cat.stocks.length}종목` : "v3.2.4 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.2.5 · ${cat.count || cat.stocks.length}종목` : "v3.2.5 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -5963,7 +5963,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.2.4 Live API",
+        refreshSub: "v3.2.5 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -6026,7 +6026,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.2.4 Live API",
+        refreshSub: "v3.2.5 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -6088,7 +6088,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.2.4 Live API",
+        refreshSub: "v3.2.5 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6441,7 +6441,7 @@ function pkBindSlides() {
       pkSetDots(dots);
     }
 
-    // v3.2.4: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    // v3.2.5: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
     const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
     let pkSexyHlTimer = 0;
     function pkRevealSexyProfile() {
@@ -6638,7 +6638,7 @@ function pkBindSlides() {
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
       });
-      // v3.2.4: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      // v3.2.5: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
         if (el("syncBackdrop")) return;
         const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
@@ -7125,7 +7125,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.2.4`,
+        `App: AZC X PRO v3.2.5`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -7292,7 +7292,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.4), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.2.5), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -9215,7 +9215,7 @@ function pkBindSlides() {
       return changed;
     }
 
-// ===== v3.2.4: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
+// ===== v3.2.5: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
 let anPlanInclude = true; // 예정 거래(오늘 이후 날짜) 포함 토글 (예정 거래가 없으면 UI 숨김)
 let anPlanFormOpen = false;
 let anPlanEditId = "";
@@ -10933,7 +10933,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       });
     })();
 
-    // --- v3.2.4 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.2.5 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
@@ -11851,7 +11851,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 })();
 </script>
 <script id="azcx-pin-lock-js">
-/* === v3.2.4 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
+/* === v3.2.5 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
  * - opt-in: PIN을 등록하지 않은 사용자는 기존과 100% 동일하게 동작 (갑자기 잠기지 않음)
  * - 저장: azc_pro_pin_v1 {v,email,algo,salt,hash,createdAt} — 평문 PIN 절대 저장 안 함(SHA-256 + 16바이트 랜덤 salt)
  *         azc_pro_bio_v1 {v,email,credId,createdAt} — 이 기기(플랫폼 인증기) credentialId (base64url)
@@ -11917,7 +11917,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       whoSuffix: " 님",
       logoutTitle: "로그아웃",
       logoutDesc: "AZC X Pro에서 로그아웃하시겠습니까?\n(저장하신 종목·메모는 기기에 그대로 남습니다.)",
-      logoutLock: "🔒 잠그기 (PIN으로 바로 풀기)", logoutFull: "완전 로그아웃", logoutCancel: "취소",
+      logoutLock: "🔒 잠그기 (PIN · 생체로 바로 풀기)", logoutFull: "완전 로그아웃", logoutCancel: "취소",
       promptTitle: "다음부터 4자리 PIN으로 1초 만에 열까요?",
       promptDesc: "이 기기에 간편 PIN을 등록해 두면 이메일 + 코드를 다시 치지 않고 잠금을 풀 수 있어요. 지문 · 얼굴도 함께 등록할 수 있습니다.",
       promptYes: "PIN 등록하기", promptNo: "나중에",
@@ -11966,7 +11966,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       whoSuffix: "",
       logoutTitle: "Log out",
       logoutDesc: "Log out of AZC X Pro?\n(Your saved holdings and notes stay on this device.)",
-      logoutLock: "🔒 Lock (unlock with PIN)", logoutFull: "Log out completely", logoutCancel: "Cancel",
+      logoutLock: "🔒 Lock (unlock with PIN · biometric)", logoutFull: "Log out completely", logoutCancel: "Cancel",
       promptTitle: "Unlock in a second with a 4-digit PIN next time?",
       promptDesc: "Register a quick PIN on this device to skip email + code when unlocking. You can add fingerprint / face too.",
       promptYes: "Set up PIN", promptNo: "Later",
@@ -12015,7 +12015,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       whoSuffix: " さん",
       logoutTitle: "ログアウト",
       logoutDesc: "AZC X Pro からログアウトしますか？\n（保存した銘柄・メモは端末に残ります。）",
-      logoutLock: "🔒 ロック（PIN ですぐ解除）", logoutFull: "完全にログアウト", logoutCancel: "キャンセル",
+      logoutLock: "🔒 ロック（PIN・生体認証で解除）", logoutFull: "完全にログアウト", logoutCancel: "キャンセル",
       promptTitle: "次から4桁 PIN で1秒で開きますか？",
       promptDesc: "この端末に かんたん PIN を登録すると、メール + コードを入力せずにロック解除できます。指紋・顔も一緒に登録できます。",
       promptYes: "PIN を登録する", promptNo: "あとで"
@@ -12617,7 +12617,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var mb = el("menuBackdrop"); if (mb) mb.classList.remove("open");
   }
 
-  // ---------------- viewport safety (v3.2.4) ----------------
+  // ---------------- viewport safety (v3.2.5) ----------------
   function settleViewport(ov, resetPage) {
     try {
       var ae = document.activeElement;
