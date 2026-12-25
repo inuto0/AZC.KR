@@ -74,6 +74,9 @@
       --promo-badge-ink: #8A6112;
       --promo-badge-bg: rgba(224, 176, 71, 0.18);
       --promo-close: #9B8B68;
+      --mkt-up: #C62828;
+      --mkt-down: #1D4ED8;
+      --mkt-flat: #54462A;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -105,6 +108,9 @@
         --promo-badge-ink: #FBBF24;
         --promo-badge-bg: rgba(251, 191, 36, 0.14);
         --promo-close: #A89267;
+        --mkt-up: #FF8A7A;
+        --mkt-down: #7FB2FF;
+        --mkt-flat: #E9D5A4;
       }
     }
     * { box-sizing: border-box; }
@@ -211,7 +217,7 @@
     .menu-btn:active { transform: scale(0.94); }
     .menu-btn .glyph { width: 21px; height: 21px; }
 
-    /* ===== Top promo bar (자체 1줄 홍보 배너 · v1.2.4) ===== */
+    /* ===== Top promo bar (코스피·코스닥 지수 + AZC 소식 1줄 배너 · v1.2.5) ===== */
     .promo-bar {
       position: relative;
       z-index: 2;
@@ -317,6 +323,28 @@
     }
     .promo-close:active { background: rgba(0, 0, 0, 0.06); }
     .promo-close .glyph { width: 13px; height: 13px; }
+    /* v1.2.5 — 코스피·코스닥 지수 슬라이드 (한국 증시 색: 상승 빨강 / 하락 파랑) */
+    .promo-mkt-val { color: var(--promo-strong); font-variant-numeric: tabular-nums; }
+    .promo-mkt-chg {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .promo-date {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: var(--promo-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .promo-slide.is-up .promo-mkt-val, .promo-slide.is-up .promo-mkt-chg { color: var(--mkt-up); }
+    .promo-slide.is-down .promo-mkt-val, .promo-slide.is-down .promo-mkt-chg { color: var(--mkt-down); }
+    .promo-slide.is-flat .promo-mkt-val, .promo-slide.is-flat .promo-mkt-chg { color: var(--mkt-flat); }
 
     /* ===== Context bar (lastStock) ===== */
     .ctx-wrap {
@@ -1021,7 +1049,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.2.4</span>
+            <span class="ver">v1.2.5</span>
           </div>
         </div>
       </div>
@@ -1030,19 +1058,34 @@
       </button>
     </header>
 
-    <!-- Top promo bar — 자체 1줄 홍보 배너 (AZC X pro ↔ AZC 악보집 교대 · v1.2.4) -->
-    <div class="promo-bar" id="promoBar" role="complementary" aria-label="AZC 추천">
-      <a class="promo-link" id="promoLink" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer" data-slide="pro">
-        <span class="promo-badge" aria-hidden="true">AZC</span>
+    <!-- Top promo bar — 코스피·코스닥 지수 + AZC 소식 5개 슬라이드 교대 (v1.2.5) -->
+    <div class="promo-bar" id="promoBar" role="complementary" aria-label="코스피·코스닥 지수와 AZC 추천">
+      <a class="promo-link" id="promoLink" href="#kospi" data-slide="kospi">
+        <span class="promo-badge" id="promoBadge" aria-hidden="true">코스피</span>
         <span class="promo-slides" id="promoSlides">
-          <span class="promo-slide is-on" data-key="pro" data-href="https://www.azc.kr/pro/">
+          <span class="promo-slide is-on is-up" data-key="kospi" data-badge="코스피" data-query="KODEX 200">
+            <b class="promo-cta promo-mkt-val" id="mktKospiVal">5,246.43</b>
+            <span class="promo-mkt-chg" id="mktKospiChg">+0.44%</span>
+            <span class="promo-date" id="mktKospiDate">(12.24)</span>
+          </span>
+          <span class="promo-slide is-down" data-key="kosdaq" data-badge="코스닥" data-query="코스닥 지수" aria-hidden="true">
+            <b class="promo-cta promo-mkt-val" id="mktKosdaqVal">737.23</b>
+            <span class="promo-mkt-chg" id="mktKosdaqChg">-0.45%</span>
+            <span class="promo-date" id="mktKosdaqDate">(12.24)</span>
+          </span>
+          <span class="promo-slide" data-key="pro" data-badge="AZC" data-href="https://www.azc.kr/pro/" aria-hidden="true">
             <span class="promo-text">내 보유종목·배당·추이·비중까지</span>
             <b class="promo-cta">AZC X pro</b>
             <span class="promo-go" aria-hidden="true">›</span>
           </span>
-          <span class="promo-slide" data-key="sheet" data-href="https://www.azc.kr/sheet/" aria-hidden="true">
+          <span class="promo-slide" data-key="sheet" data-badge="AZC" data-href="https://www.azc.kr/sheet/" aria-hidden="true">
             <span class="promo-text">무료 피아노 악보·메트로놈·연습장</span>
             <b class="promo-cta">AZC 악보집</b>
+            <span class="promo-go" aria-hidden="true">›</span>
+          </span>
+          <span class="promo-slide" data-key="ad_inquiry" data-badge="제휴" data-href="https://docs.google.com/forms/d/e/1FAIpQLSewgmKYAy2xFoHUHR50dhoVXyXfJNZFCWzF2LDIHN2Zcf33KA/viewform" aria-hidden="true">
+            <span class="promo-text">이 자리에 광고를 넣고 싶다면?</span>
+            <b class="promo-cta">광고 문의</b>
             <span class="promo-go" aria-hidden="true">›</span>
           </span>
         </span>
@@ -1052,18 +1095,85 @@
       </button>
     </div>
     <script>
+      /* v1.2.5 — 코스피·코스닥 최신 종가 인라인 초기값 (build_chat.py가 chat/market.json 값을 주입 · 미니앱 오프라인 폴백) */
+      window.__MARKET_FALLBACK__ = {"updated_at":"2026-12-25T21:33:42+09:00","source":"Yahoo Finance (^KS11, ^KQ11)","kospi":{"price":5246.43,"change":22.99,"pct":0.44,"date":"2026-12-24"},"kosdaq":{"price":737.23,"change":-3.3,"pct":-0.45,"date":"2026-12-24"}};
+    </script>
+    <script>
       (function () {
         var KEY = "haeba_promo_closed_v1";
         var INTERVAL = 5500;
+        var IS_MINI = "web" === "mini";
         var bar = document.getElementById("promoBar");
         var link = document.getElementById("promoLink");
         var closeBtn = document.getElementById("promoClose");
+        var badge = document.getElementById("promoBadge");
         if (!bar || !link) return;
         var slides = Array.prototype.slice.call(link.querySelectorAll(".promo-slide"));
         var timer = null;
         var idx = 0;
+        var marketFetchedAt = 0;
+
+        /* ---- 코스피·코스닥 지수 렌더 (실제 값만 표시 · 실패 시 빌드 시점 인라인 폴백 유지) ---- */
+        function fmtPrice(v) {
+          var n = Number(v);
+          if (!isFinite(n)) return "";
+          return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function fmtPct(v) {
+          var n = Number(v);
+          if (!isFinite(n)) return "";
+          var s = Math.abs(n).toFixed(2) + "%";
+          return n > 0 ? "+" + s : (n < 0 ? "-" + s : s);
+        }
+        function fmtDate(d) {
+          var m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(d || ""));
+          return m ? m[1] + "." + m[2] : "";
+        }
+        function renderMarket(m) {
+          if (!m || typeof m !== "object") return;
+          [["kospi", "mktKospi"], ["kosdaq", "mktKosdaq"]].forEach(function (pair) {
+            var q = m[pair[0]];
+            if (!q || typeof q.price !== "number" || !isFinite(q.price)) return;
+            var val = document.getElementById(pair[1] + "Val");
+            var chg = document.getElementById(pair[1] + "Chg");
+            var dt = document.getElementById(pair[1] + "Date");
+            var dirVal = typeof q.change === "number" ? q.change : (typeof q.pct === "number" ? q.pct : 0);
+            var dir = dirVal > 0 ? "is-up" : (dirVal < 0 ? "is-down" : "is-flat");
+            var slide = link.querySelector('.promo-slide[data-key="' + pair[0] + '"]');
+            if (val && typeof q.price === "number") val.textContent = fmtPrice(q.price);
+            if (chg && typeof q.pct === "number") chg.textContent = fmtPct(q.pct);
+            if (dt) dt.textContent = "(" + fmtDate(q.date) + ")";
+            if (slide) {
+              slide.classList.remove("is-up", "is-down", "is-flat");
+              slide.classList.add(dir);
+            }
+          });
+          if (idx === 0 || idx === 1) syncAria(slides[idx]);
+        }
+        function refreshMarket() {
+          if (IS_MINI) return;
+          if (typeof fetch !== "function") return;
+          marketFetchedAt = Date.now();
+          try {
+            fetch("market.json", { cache: "no-store" })
+              .then(function (r) { return r && r.ok ? r.json() : null; })
+              .then(function (m) { if (m) renderMarket(m); })
+              .catch(function () {});
+          } catch (e) {}
+        }
+
         function isClosed() {
           try { return window.sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+        }
+        function syncAria(s) {
+          if (!s) return;
+          var query = s.getAttribute("data-query") || "";
+          if (query) {
+            var bdg = s.getAttribute("data-badge") || "";
+            link.setAttribute("aria-label", (bdg + " " + s.textContent).replace(/\s+/g, " ").trim() + " — 눌러서 바로 조회");
+          } else {
+            link.removeAttribute("aria-label");
+          }
         }
         function apply(i) {
           if (!slides.length) return;
@@ -1075,7 +1185,21 @@
           });
           var s = slides[idx];
           var href = s.getAttribute("data-href") || "";
-          if (href) link.setAttribute("href", href);
+          var query = s.getAttribute("data-query") || "";
+          var bdg = s.getAttribute("data-badge") || "";
+          if (bdg && badge) badge.textContent = bdg;
+          if (query) {
+            link.setAttribute("href", "#");
+            link.removeAttribute("target");
+            link.removeAttribute("rel");
+            link.setAttribute("data-action", "query");
+          } else if (href) {
+            link.setAttribute("href", href);
+            link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener noreferrer");
+            link.setAttribute("data-action", "link");
+          }
+          syncAria(s);
           link.setAttribute("data-slide", s.getAttribute("data-key") || "");
         }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -1092,13 +1216,17 @@
           try { window.sessionStorage.setItem(KEY, "1"); } catch (e) {}
           hide();
         }
+        renderMarket(window.__MARKET_FALLBACK__);
         if (isClosed()) {
           hide();
         } else {
           apply(0);
           start();
+          refreshMarket();
           document.addEventListener("visibilitychange", function () {
-            if (!document.hidden && !bar.hidden) start();
+            if (document.hidden) return;
+            if (!bar.hidden) start();
+            if (Date.now() - marketFetchedAt > 60000) refreshMarket();
           });
         }
         if (closeBtn) closeBtn.addEventListener("click", function (ev) {
@@ -1106,10 +1234,18 @@
           ev.stopPropagation();
           close();
         });
-        link.addEventListener("click", function () {
-          var key = (slides[idx] && slides[idx].getAttribute("data-key")) || "";
+        link.addEventListener("click", function (ev) {
+          var s = slides[idx];
+          var key = (s && s.getAttribute("data-key")) || "";
+          var query = (s && s.getAttribute("data-query")) || "";
+          if (query) ev.preventDefault();
           if (typeof gtag === "function") {
-            try { gtag("event", "house_promo_click", { target: key, link_url: link.href }); } catch (e) {}
+            try {
+              gtag("event", "house_promo_click", {
+                target: key,
+                link_url: query ? location.href.split("#")[0] : link.href
+              });
+            } catch (e) {}
           }
         });
       })();
@@ -1247,7 +1383,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
+       해바 · v1.2.5 — 📈 상단 1줄 바에 실제 코스피·코스닥 지수 슬라이드 추가: 5개 슬라이드 5.5초 교대(코스피 → 코스닥 → AZC X pro → AZC 악보집 → 광고 문의 · 상승 빨강/하락 파랑 · 클릭 시 코스피=KODEX 200 즉시 조회·코스닥=코스닥 지수 안내 · GA4 house_promo_click target kospi/kosdaq/ad_inquiry) · chat/market.json(Yahoo Finance ^KS11·^KQ11 · GitHub Actions 평일 장중·마감 자동 갱신 · 빌드 시 인라인 폴백 window.__MARKET_FALLBACK__) + v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(하루 5회 · 같은 종목 세션 중복 방지)
@@ -3470,7 +3606,7 @@
         return '<b>배당 세금</b><br>일반 계좌면 국내 배당은 <b>15.4%</b>(소득세 14% + 지방세 1.4%), 미국 배당은 <b>15%</b>가 원천징수돼. ISA·연금저축 같은 절세 계좌를 쓰면 세금을 줄일 수 있어! 세부 기준은 증권사·세법에 따라 다를 수 있어. <span class="faq-dim">투자 참고용이야.</span>';
       }
       if (id === "index") {
-        return '<b>코스피 지수</b><br>해바는 개별 종목 정제 점수 전문이라 실시간 지수 시세는 안 다뤄! 대신 시장 대표 ETF인 <b>KODEX 200</b>·<b>TIGER 200</b>을 보내면 점수·등급·공정가를 바로 보여 줄게. 🌻';
+        return '<b>코스피·코스닥 지수</b><br>해바는 개별 종목 정제 점수 전문이라 실시간 지수 시세는 안 다뤄! 대신 시장 대표 ETF인 <b>KODEX 200</b>·<b>TIGER 200</b>을 보내면 점수·등급·공정가를 바로 보여 줄게. 🌻';
       }
       if (id === "dividend") {
         return '<b>배당금</b><br>배당이 궁금하면 「배당률」이라고 보내서 <b>💰 배당률 TOP 5</b>를 보거나, 「삼성전자 배당은?」처럼 종목명을 넣어 물어봐 줘! 그 종목의 배당수익률을 바로 알려 줄게.';
@@ -3850,6 +3986,17 @@
         var c = ev.target && ev.target.closest ? ev.target.closest(".chip") : null;
         if (!c) return;
         submitUserText(c.getAttribute("data-q") || c.textContent);
+      });
+
+      // 상단 지수 바(v1.2.5) — 코스피(→ KODEX 200) · 코스닥(→ 코스닥 지수) 슬라이드 클릭 시 바로 조회
+      // (.promo-slide 는 pointer-events:none 이라 클릭 대상은 .promo-slides 래퍼 → 현재 보이는 슬라이드 기준)
+      var promoSlidesWrap = $("promoSlides");
+      if (promoSlidesWrap) promoSlidesWrap.addEventListener("click", function (ev) {
+        var sl = promoSlidesWrap.querySelector(".promo-slide.is-on");
+        var q = sl && sl.getAttribute("data-query");
+        if (!q) return;
+        ev.preventDefault();
+        submitUserText(q);
       });
 
       // 메시지 내 동작 (종목 행 클릭 / 프로파일 TOP 3)

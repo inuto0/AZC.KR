@@ -1,5 +1,5 @@
-/* 해바 v1.2.4 service worker — 앱 셸만 경량 캐시, /exec API 요청은 항상 network pass-through */
-const CACHE_NAME = "haeba-v1.2.4";
+/* 해바 v1.2.5 service worker — 앱 셸만 경량 캐시, /exec API 요청은 항상 network pass-through */
+const CACHE_NAME = "haeba-v1.2.5";
 const SHELL = [
   "/chat/",
   "/chat/index.html",
@@ -44,6 +44,8 @@ self.addEventListener("fetch", (event) => {
   // 외부 요청(Apps Script /exec API 포함)은 절대 캐시하지 않고 네트워크로 그대로 통과시킨다.
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf("/exec") !== -1) return;
+  // v1.2.5 — 시장 지수(코스피·코스닥)는 항상 최신이어야 하므로 캐시하지 않고 네트워크로 통과
+  if (url.pathname.indexOf("/chat/market.json") !== -1) return;
   if (url.pathname.indexOf("/chat/") !== 0) return;
 
   // HTML 문서(내비게이션)는 network-first: 항상 새 버전을 먼저 받고, 오프라인일 때만 캐시 앱 셸로 폴백

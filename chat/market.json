@@ -1,0 +1,16 @@
+{
+  "updated_at": "2026-12-25T21:33:42+09:00",
+  "source": "Yahoo Finance (^KS11, ^KQ11)",
+  "kospi": {
+    "price": 5246.43,
+    "change": 22.99,
+    "pct": 0.44,
+    "date": "2026-12-24"
+  },
+  "kosdaq": {
+    "price": 737.23,
+    "change": -3.3,
+    "pct": -0.45,
+    "date": "2026-12-24"
+  }
+}
