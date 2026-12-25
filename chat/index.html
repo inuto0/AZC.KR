@@ -811,7 +811,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.0.8</span>
+            <span class="ver">v1.0.9</span>
           </div>
         </div>
       </div>
@@ -937,7 +937,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.0.8 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) + 🔄 최신 정보 안내·14일 경과 칩 + 공유·링크·친구·설치 자연어 즉답
+       해바 · v1.0.9 — AZC X 초심플 종목 조회 (완전 오픈) + 🎤 음성 입력 + 🔗 1탭 공유 (PC는 클립보드 즉시 복사) + 🔄 최신 정보 안내·14일 경과 칩 + 공유·링크·친구·설치 자연어 즉답
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩
@@ -2515,14 +2515,14 @@
       }
     }
     function shareHaeba() {
-      shareOrCopy({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }, SHARE_URL, "링크가 복사됐어! 카톡에 붙여 넣어 줘.");
+      shareOrCopy({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }, SHARE_URL, "링크가 복사됐어! 카톡이나 문자 등에 붙여 넣어 줘.");
     }
     function shareStockText(text) {
       var line = String(text || "").split("\n")[0];
-      shareOrCopy({ title: line || SHARE_TITLE, text: text }, text, "종목 요약이 복사됐어! 카톡에 붙여 넣어 줘.");
+      shareOrCopy({ title: line || SHARE_TITLE, text: text }, text, "종목 요약이 복사됐어! 카톡이나 문자 등에 붙여 넣어 줘.");
     }
     function shareAskHtml() {
-      return '고마워! 오른쪽 위 <b>≡ 메뉴 → 해바 친구에게 공유하기</b>를 누르거나, 아래 버튼으로 바로 복사해서 카톡에 붙여 넣어 줘! '
+      return '고마워! 오른쪽 위 <b>≡ 메뉴 → 해바 친구에게 공유하기</b>를 누르거나, 아래 버튼으로 바로 복사해서 카톡이나 문자 등에 붙여 넣어 줘! '
         + '종목 카드 아래 <b>🔗 공유</b>를 누르면 그 종목 요약도 한 번에 복사돼.'
         + '<div class="faq-actions"><button class="btn-ghost faq-share-btn" type="button" data-share-haeba="1">🔗 해바 링크 복사 / 공유</button></div>';
     }
