@@ -1,0 +1,1882 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <!-- Google tag (gtag.js) — GA4 AZC.KR (G-29HEFGZH80) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-29HEFGZH80"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-29HEFGZH80');
+  </script>
+  <title>피아노조율사</title>
+  <meta name="description" content="조율사를 위한 고객·방문·조율 기록 관리 도구">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.azc.kr/tuner/">
+  <link rel="icon" type="image/png" href="https://www.azc.kr/assets/favicon.png">
+  <meta name="theme-color" content="#F6F7F9">
+
+  <!-- Open Graph / 카카오톡 공유 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="AZC">
+  <meta property="og:title" content="피아노조율사">
+  <meta property="og:description" content="조율사를 위한 고객·방문·조율 기록 관리 도구">
+  <meta property="og:url" content="https://www.azc.kr/tuner/">
+  <meta property="og:image" content="https://www.azc.kr/tuner/azc-logo.jpg">
+  <meta property="og:image:alt" content="피아노조율사 — AZC">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="피아노조율사">
+  <meta name="twitter:description" content="조율사를 위한 고객·방문·조율 기록 관리 도구">
+  <meta name="twitter:image" content="https://www.azc.kr/tuner/azc-logo.jpg">
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --red: #D9383A;
+      --red-bg: rgba(217, 56, 58, 0.10);
+      --amber: #B4690E;
+      --amber-bg: rgba(180, 105, 14, 0.11);
+      --green: #177E49;
+      --green-bg: rgba(23, 126, 73, 0.11);
+      --blue: #1D63D8;
+      --blue-bg: rgba(29, 99, 216, 0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, 0.07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --red: #FF6B6D;
+        --red-bg: rgba(255, 107, 109, 0.16);
+        --amber: #F5A623;
+        --amber-bg: rgba(245, 166, 35, 0.16);
+        --green: #3DD68C;
+        --green-bg: rgba(61, 214, 140, 0.16);
+        --blue: #6EA8FF;
+        --blue-bg: rgba(110, 168, 255, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      /* 하단 고정 제작지원 바 + 해바 도우미 버튼이 마지막 내용을 가리지 않도록 여유 확보 */
+      padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .glyph {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Hero card with single backdrop */
+    .hero {
+      background: #14181F linear-gradient(135deg, #14181F 0%, #1F2733 55%, #2E3947 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .hero-pic {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .hero-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-wrap: balance;
+      color: #FFFFFF;
+    }
+    .ver-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 2px 8px;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+    .hero-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .hero-actions {
+      display: flex;
+    }
+    .hero-add {
+      appearance: none;
+      border: 0;
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: #111214;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 46px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 120ms ease-out;
+    }
+    .hero-add:active { transform: scale(0.97); }
+
+    /* ===== AZC 패밀리룩: 로고 배지 + ≡ 메뉴 버튼 ===== */
+    .hero-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 9px;
+      padding: 2px 4px;
+      width: 68px;
+      height: 32px;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .hero-logo-link:active { transform: scale(0.96); }
+    .hero-logo-link:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .hero-menu-btn {
+      appearance: none;
+      border: 0;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .hero-menu-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .hero-menu-btn:active { transform: scale(0.94); }
+    .hero-menu-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-menu-btn .glyph { width: 22px; height: 22px; }
+    @media (max-width: 640px) {
+      .hero-logo-link { width: 54px; height: 28px; }
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .stat-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      margin-left: 2px;
+    }
+
+    /* Segmented navigation */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 120ms ease-out;
+    }
+    .tab-btn:active { transform: scale(0.97); }
+    .tab-btn.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    /* Main panels */
+    .panel { display: none; flex-direction: column; gap: 14px; }
+    .panel.active { display: flex; }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .card-cap {
+      font-size: 13px;
+      color: var(--quiet);
+    }
+
+    /* Search & filter */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box .glyph {
+      position: absolute;
+      left: 14px;
+      color: var(--quiet);
+      pointer-events: none;
+    }
+    .input, .select, .textarea {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px 14px;
+      min-height: 44px;
+      outline: none;
+    }
+    .search-box .input {
+      padding-left: 40px;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+    .textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 0 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 120ms ease-out;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    /* Customer list */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .row-btn {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      border-radius: 14px;
+      padding: 12px 10px;
+      min-height: 56px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .row-btn:hover { background: var(--fill); }
+    .row-btn:active { transform: scale(0.985); background: var(--fill); }
+    .row-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .row-addr {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .row-meta {
+      font-size: 13px;
+      color: var(--quiet);
+      line-height: 1.4;
+    }
+    .row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+    .st-new { color: var(--amber); background: var(--amber-bg); }
+    .st-confirmed { color: var(--blue); background: var(--blue-bg); }
+    .st-done { color: var(--green); background: var(--green-bg); }
+    .st-hold { color: var(--quiet); background: var(--fill); }
+    .row-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Quote calculator & Price table */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .calc-total-box {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .calc-total-num {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .chk {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid var(--quiet);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .chk:checked {
+      border-color: var(--key);
+      background: var(--key);
+    }
+    .chk:checked::after {
+      content: "";
+      width: 6px;
+      height: 10px;
+      border: solid var(--on-key);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+    .price-name { color: var(--text); font-weight: 500; }
+    .price-note { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+    .price-val { font-weight: 600; text-align: right; white-space: nowrap; }
+
+    /* Info & Reviews */
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 46px;
+      padding: 6px 0;
+    }
+    .info-label { font-size: 13px; color: var(--quiet); }
+    .info-val { font-size: 14px; font-weight: 600; text-align: right; }
+    .btn-ghost {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 0 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 120ms ease-out;
+    }
+    .btn-ghost:active { transform: scale(0.97); }
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 48px;
+      padding: 0 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      transition: transform 120ms ease-out;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-danger {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--red-bg);
+      color: var(--red);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    .review-item {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .review-text {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    /* Bottom sheet / Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9000;
+    }
+    .backdrop.open { display: flex; }
+    @media (min-width: 680px) {
+      .backdrop { align-items: center; padding: 20px; }
+    }
+    .sheet {
+      background: var(--card);
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .sheet { border-radius: 24px; padding-bottom: 22px; }
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .icon-btn {
+      appearance: none;
+      border: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+    }
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .status-pill {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      min-height: 42px;
+      background: var(--fill);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status-pill.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .sheet-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(58px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--key);
+      color: var(--on-key);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease-out, transform 150ms ease-out;
+      z-index: 9200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== 하단 제작지원 바 (모든 화면 폭에서 하단 고정 · 소프트크림 1줄) ===== */
+    .sponsor-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 8900;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+      background: #F3F0E8;
+      border-top: 1px solid rgba(120, 110, 90, 0.28);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.10);
+      color: #33302A;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .sponsor-bar a {
+      color: #33302A;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    .sponsor-bar a:active { opacity: .6; }
+    .sponsor-bar .sp-home { text-decoration: underline; text-underline-offset: 3px; }
+    .sponsor-bar .sp-dot { opacity: .55; }
+    @media (max-width: 640px) {
+      .sponsor-bar { gap: 6px; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); font-size: 12.5px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .sponsor-bar {
+        background: #1A1B1E;
+        border-top-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+        color: #D6D1C5;
+      }
+      .sponsor-bar a { color: #D6D1C5; }
+    }
+
+    /* ===== ≡ 메뉴 시트 ===== */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-item {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      font-family: inherit;
+      text-align: left;
+      text-decoration: none;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .menu-item:hover { background: var(--fill-2, rgba(128, 128, 128, 0.16)); }
+    .menu-item:active { transform: scale(0.985); background: var(--fill-2, rgba(128, 128, 128, 0.16)); }
+    .menu-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .menu-item-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .menu-item-sub {
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.4;
+    }
+    .menu-section-label {
+      margin: 6px 4px 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--quiet);
+    }
+    .menu-item-chev {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--quiet);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .menu-credit {
+      margin: 2px 0 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+      line-height: 1.5;
+    }
+    .menu-credit a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 3px;
+    }
+
+    /* 내 안내 정보 */
+    .info-display {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-display:empty { display: none; }
+    .info-empty { font-size: 13px; color: var(--quiet); line-height: 1.45; }
+
+    /* ===== 해바 도우미: 떠 있는 버튼 + 3탭 안내 모달 ===== */
+    #btnPickleHelper {
+      position: fixed;
+      right: 14px;
+      bottom: calc(52px + env(safe-area-inset-bottom));
+      z-index: 9050;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid #E0B34C;
+      background: radial-gradient(circle at 30% 25%, #1F2733 0%, #10141B 70%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(224, 179, 76, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    #btnPickleHelper:active { transform: scale(0.94); }
+    #btnPickleHelper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
+    body:has(.backdrop.open) #btnPickleHelper { display: none !important; }
+    .pickle-helper-sheet {
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .pickle-helper-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .pickle-helper-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #10141B;
+      border: 2px solid #E0B34C;
+      flex-shrink: 0;
+    }
+    .pickle-helper-ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
+    .pickle-helper-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      overflow-x: visible;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .pickle-helper-tabs::-webkit-scrollbar { display: none; }
+    .pickle-helper-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 10px 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .pickle-helper-tab.active { color: var(--text); font-weight: 800; }
+    @media (max-width: 420px) {
+      .pickle-helper-tabs { gap: 2px; }
+      .pickle-helper-tab { font-size: 12.5px; padding: 8px 6px 10px; flex: 1 0 auto; text-align: center; }
+    }
+    .pickle-helper-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -4px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--text);
+    }
+    .pickle-helper-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .pickle-helper-card { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; }
+    .pickle-helper-card-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .pickle-helper-step { display: flex; gap: 9px; align-items: flex-start; }
+    .pickle-helper-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--key);
+      color: var(--on-key);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    @media (max-width: 640px) {
+      #btnPickleHelper { width: 44px; height: 44px; right: 12px; bottom: calc(52px + env(safe-area-inset-bottom)); }
+      #btnPickleHelper img { width: 26px; height: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="glyph-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="glyph-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="glyph-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9L3.5 9.7l5.9-.8L12 3.5z"/></symbol>
+    <symbol id="glyph-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="glyph-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  </svg>
+  <div class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <a class="hero-logo-link" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr 홈페이지로 이동">
+            <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
+          </a>
+          <div>
+            <div class="hero-title-wrap">
+              <h1 class="hero-title">피아노조율사</h1>
+              <span class="ver-badge">v1.1.2</span>
+            </div>
+            <p class="hero-sub">1인 피아노 조율사를 위한 고객 접수 · 현장 기록 · 간편 견적</p>
+          </div>
+        </div>
+        <button class="hero-menu-btn" id="btnMenu" type="button" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="menuBackdrop" aria-expanded="false">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">대기·확정</div>
+          <div class="stat-val" id="statPending">0<span class="stat-unit">건</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">완료</div>
+          <div class="stat-val" id="statDone">0<span class="stat-unit">건</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">전체 접수</div>
+          <div class="stat-val" id="statTotal">0<span class="stat-unit">건</span></div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="hero-add" id="btnNewEntry" type="button">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          새 접수
+        </button>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs" aria-label="화면 전환">
+      <button class="tab-btn active" data-tab="bookings" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
+        접수 · 기록
+      </button>
+      <button class="tab-btn" data-tab="pricing" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg>
+        간편 견적 · 가격표
+      </button>
+      <button class="tab-btn" data-tab="info" type="button">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
+        후기 · 안내
+      </button>
+    </nav>
+
+    <!-- Panel 1: Bookings -->
+    <section class="panel active" id="panel-bookings">
+      <div class="card">
+        <div class="controls">
+          <div class="search-box">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+            <input class="input" id="searchInput" type="search" placeholder="주소, 지역, 피아노 종류, 증상 검색">
+          </div>
+          <div class="chips" id="filterChips">
+            <button class="chip active" data-filter="all" type="button">전체</button>
+            <button class="chip" data-filter="new" type="button">접수 대기</button>
+            <button class="chip" data-filter="confirmed" type="button">방문 확정</button>
+            <button class="chip" data-filter="done" type="button">작업 완료</button>
+          </div>
+        </div>
+        <div class="list" id="bookingList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">사용 팁</h2>
+        </div>
+        <div class="card-cap">새 접수로 고객을 등록하고, 상태를 <b>접수 대기 → 방문 확정 → 작업 완료</b>로 바꿔 기록하세요.</div>
+        <div class="card-cap"><b>간편 견적 · 가격표</b> 탭에서 피아노 종류와 할증을 골라 예상 금액을 바로 계산할 수 있어요.</div>
+        <div class="card-cap"><b>후기 · 안내</b> 탭에서 내 차량·계좌·신청 폼 링크를 입력해 두면 현장에서 바로 복사할 수 있어요.</div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Pricing & Calculator -->
+    <section class="panel" id="panel-pricing">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">현장 간편 견적</h2>
+            <span class="card-cap">2025.01 가격표 기준</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calcType">피아노 · 조율 종류</label>
+            <select class="select" id="calcType">
+              <option value="100000">업라이트 일반 조율 (100,000원)</option>
+              <option value="150000">그랜드 일반 조율 (150,000원)</option>
+              <option value="250000">그랜드 콘서트용 (250,000원)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calcPitch">피치 이탈 할증 (오래된 피아노)</label>
+            <select class="select" id="calcPitch">
+              <option value="0">정상 범위 (추가 없음)</option>
+              <option value="0.5">20센트 이상 (+50%)</option>
+              <option value="0.6">40센트 이상 (+60%)</option>
+            </select>
+          </div>
+          <label class="check-row">
+            <span class="check-left"><input class="chk" type="checkbox" id="chkTrip" checked> 기본 출장비 (+20,000원)</span>
+          </label>
+          <label class="check-row">
+            <span class="check-left"><input class="chk" type="checkbox" id="chkHoliday"> 휴일 / 평일 17시 이후 (+50%)</span>
+          </label>
+          <label class="check-row">
+            <span class="check-left"><input class="chk" type="checkbox" id="chkBeginner"> 초보 13~75건반만 조율 (-30% 할인)</span>
+          </label>
+          <label class="check-row">
+            <span class="check-left"><input class="chk" type="checkbox" id="chkClean"> 기본 내부 청소 (+20,000원)</span>
+          </label>
+          <div class="calc-total-box">
+            <span class="card-cap">예상 청구 금액</span>
+            <span class="calc-total-num" id="calcTotal">120,000원</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">조율 · 조정 · 부품 단가표</h2>
+            <span class="card-cap">출장·부품 별도</span>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">조율 (업라이트 / 그랜드)</div></div>
+            <div class="price-val">10만 / 15만</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">조정 (액션·댐퍼·페달)</div><div class="price-note">업라이트 / 그랜드</div></div>
+            <div class="price-val">15~30만 / 30~45만</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">정음 (파일링·니들링)</div><div class="price-note">새 해머 +50%</div></div>
+            <div class="price-val">15~30만 / 30~45만</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">내부 청소 (기본 / 심층)</div></div>
+            <div class="price-val">1~3만 / 20~30만</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">건반 안 올라옴</div><div class="price-note">키이징 2천 · 스프링 5천</div></div>
+            <div class="price-val">개당 2~5천원</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">핀·벨트·브라이들테이프</div><div class="price-note">해드핀 · 센터핀 · 버튼</div></div>
+            <div class="price-val">개당 10,000원</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">해머 / 생크 (업라이트)</div></div>
+            <div class="price-val">1만 / 2만원</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">동선 / 페달 (업라이트)</div></div>
+            <div class="price-val">6만 / 7.5만원</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">전체 복원 (Restoration)</div></div>
+            <div class="price-val">50만원~</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Reviews & Info -->
+    <section class="panel" id="panel-info">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">자주 쓰는 안내 정보</h2>
+            <span class="card-cap">길게 눌러 복사</span>
+          </div>
+          <div class="info-display" id="infoDisplay"></div>
+          <div class="info-empty" id="infoEmpty">아직 입력한 안내 정보가 없어요. 아래에 차량·계좌·신청 폼 링크를 입력해 두면 여기에 표시돼요.</div>
+          <div class="field-group">
+            <label class="field-label" for="pfVehicle">방문 차량 (주차 등록)</label>
+            <input class="input" id="pfVehicle" type="text" placeholder="차량 번호를 입력하세요" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pfAccount">입금 계좌</label>
+            <input class="input" id="pfAccount" type="text" placeholder="은행 · 계좌를 입력하세요" autocomplete="off">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pfFormUrl">신청서 폼 링크</label>
+            <input class="input" id="pfFormUrl" type="url" placeholder="신청 폼 주소를 붙여넣으세요" autocomplete="off" inputmode="url">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pfReviewUrl">만족도 설문 링크</label>
+            <input class="input" id="pfReviewUrl" type="url" placeholder="설문 주소를 붙여넣으세요" autocomplete="off" inputmode="url">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pfBlogUrl">블로그 · 홈페이지 링크</label>
+            <input class="input" id="pfBlogUrl" type="url" placeholder="홈페이지 주소를 붙여넣으세요" autocomplete="off" inputmode="url">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pfNote">자주 쓰는 안내 문구</label>
+            <textarea class="textarea" id="pfNote" placeholder="예: 작업 후 계좌 입금 안내"></textarea>
+          </div>
+          <div class="card-cap">입력한 내용은 이 기기에만 저장돼요.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">고객 후기 (예시)</h2>
+            <span class="card-cap">미리보기용 샘플 3건</span>
+          </div>
+          <div class="review-item">
+            <div class="review-top"><span>2026-12-02</span><span>품질 5 · 전문성 5 · 추천 5</span></div>
+            <div class="review-text">샘플 후기 1 · 소리가 한결 맑아졌어요</div>
+          </div>
+          <div class="review-item">
+            <div class="review-top"><span>2026-11-18</span><span>품질 5 · 전문성 5 · 추천 5</span></div>
+            <div class="review-text">샘플 후기 2 · 설명이 꼼꼼해서 좋았어요</div>
+          </div>
+          <div class="review-item">
+            <div class="review-top"><span>2026-10-30</span><span>품질 4 · 전문성 5 · 추천 4</span></div>
+            <div class="review-text">샘플 후기 3 · 예약 시간에 맞춰 방문해 주셨어요</div>
+          </div>
+          <div class="card-cap">예시 데이터로, 실제 고객 후기가 아니에요.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 하단 제작지원 바 (모든 화면 폭에서 하단 고정) -->
+  <div class="sponsor-bar" role="contentinfo" aria-label="제작지원 azc.kr">
+    <a class="sp-name" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">제작지원 · azc.kr</a>
+    <span class="sp-dot" aria-hidden="true">·</span>
+    <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
+  </div>
+
+  <!-- Detail / Add Sheet -->
+  <div class="backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="sheetTitle">접수 상세</h2>
+        <button class="icon-btn" id="btnCloseSheet" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">진행 상태</span>
+        <div class="status-pills" id="statusPills">
+          <button class="status-pill" data-st="new" type="button">접수 대기</button>
+          <button class="status-pill" data-st="confirmed" type="button">방문 확정</button>
+          <button class="status-pill" data-st="done" type="button">작업 완료</button>
+          <button class="status-pill" data-st="hold" type="button">보류</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="fAddress">방문 주소 · 고객명</label>
+        <input class="input" id="fAddress" type="text" placeholder="예: 서울시 ○○구 ○○아파트 101동 101호">
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label" for="fDate">접수일 / 방문 예정일</label>
+          <input class="input" id="fDate" type="date">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="fTime">방문 시간 (2시간 전 알림)</label>
+          <input class="input" id="fTime" type="time">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="fPhone">연락처</label>
+        <input class="input" id="fPhone" type="tel" placeholder="연락처 (선택)">
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label" for="fPiano">피아노 종류 · 모델</label>
+          <input class="input" id="fPiano" type="text" placeholder="예: 업라이트 (영창 / 야마하)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="fAmount">청구 금액 (원)</label>
+          <input class="input" id="fAmount" type="number" inputmode="numeric" placeholder="예: 120000">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="fPurpose">연주 목적 · 이전 조율</label>
+        <input class="input" id="fPurpose" type="text" placeholder="예: 취미/중급 1~88건반 · 3년 전">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="fIssue">고장 · 작업 메모</label>
+        <textarea class="textarea" id="fIssue" placeholder="증상, 특이사항, 주차 메모 등"></textarea>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn-danger" id="btnDeleteEntry" type="button" style="display:none;">삭제</button>
+        <button class="btn-primary" id="btnSaveEntry" type="button">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="btnPickleHelper" type="button" aria-label="해바 도우미" title="해바 도우미">
+    <img src="haeba-helper.png" alt="" aria-hidden="true">
+  </button>
+
+  <div class="backdrop" id="pickleHelperBackdrop" role="dialog" aria-modal="true" aria-labelledby="pickleHelperTitle">
+    <div class="sheet pickle-helper-sheet">
+      <div class="sheet-head">
+        <div class="pickle-helper-head">
+          <span class="pickle-helper-ico" aria-hidden="true"><img src="haeba-helper.png" alt="" aria-hidden="true"></span>
+          <h2 class="sheet-title" id="pickleHelperTitle">해바 도우미</h2>
+        </div>
+        <button class="icon-btn" id="btnPickleHelperClose" type="button" aria-label="닫기" style="width:36px;height:36px;border-radius:10px;border:1px solid #D1D5DB;background:#F3F4F6;color:#111827;font-size:20px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="pickle-helper-tabs" id="pickleHelperTabs" role="tablist">
+        <button class="pickle-helper-tab active" type="button" role="tab" data-phtab="guide">사용법</button>
+        <button class="pickle-helper-tab" type="button" role="tab" data-phtab="setup">내 설정 팁</button>
+        <button class="pickle-helper-tab" type="button" role="tab" data-phtab="faq">자주 묻는 질문</button>
+      </div>
+      <div class="pickle-helper-body" id="pickleHelperBody"></div>
+    </div>
+  </div>
+
+  <!-- ≡ 메뉴 시트 -->
+  <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="menuTitle">메뉴</h2>
+        <button class="icon-btn" id="btnCloseMenu" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <nav class="menu-list" aria-label="피아노조율사 메뉴">
+        <div class="menu-section-label">지원</div>
+        <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSewgmKYAy2xFoHUHR50dhoVXyXfJNZFCWzF2LDIHN2Zcf33KA/viewform" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🤝 업무 제휴</span>
+            <span class="menu-item-sub">제휴 · 협업 제안하기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=%ED%94%BC%EC%95%84%EB%85%B8%EC%A1%B0%EC%9C%A8%EC%82%AC&amp;entry.1774707205=%EC%98%A4%EB%A5%98%C2%B7%EB%B2%84%EA%B7%B8%20%EC%A0%9C%EB%B3%B4" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🐞 문제 신고</span>
+            <span class="menu-item-sub">버그 · 오류 제보하기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=%ED%94%BC%EC%95%84%EB%85%B8%EC%A1%B0%EC%9C%A8%EC%82%AC&amp;entry.1774707205=%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">💬 의견 보내기</span>
+            <span class="menu-item-sub">기능 제안 · 피드백 보내기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🔒 개인정보 처리방침</span>
+            <span class="menu-item-sub">azc.kr 개인정보 처리방침</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">📄 이용약관</span>
+            <span class="menu-item-sub">azc.kr 이용약관</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🌐 azc.kr 홈페이지</span>
+            <span class="menu-item-sub">www.azc.kr 열기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <button class="menu-item" id="menuHelper" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title">🌻 해바 도우미 (사용설명서)</span>
+            <span class="menu-item-sub">사용법 · 내 설정 팁 · 자주 묻는 질문</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+      </nav>
+      <p class="menu-credit">제작 자문: <a href="https://resplendent-bavarois-725ec1.netlify.app/" target="_blank" rel="noopener noreferrer">영통피아노조율</a></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SEED = [
+      {
+        id: "sample-2026-12-18",
+        source: "샘플",
+        date: "2026-12-18",
+        address: "서울시 ○○구 샘플아파트 101동 101호",
+        phone: "",
+        piano: "업라이트 피아노",
+        purpose: "취미/중급(1~88 전체) · 2년 전",
+        issue: "고장 없음",
+        amount: "110000",
+        status: "new"
+      },
+      {
+        id: "sample-2026-12-10",
+        source: "샘플",
+        date: "2026-12-10",
+        address: "경기도 ○○시 연습실",
+        phone: "",
+        piano: "그랜드 피아노",
+        purpose: "입시/연주용 · 1년 전",
+        issue: "건반 소음 점검",
+        amount: "150000",
+        status: "confirmed"
+      },
+      {
+        id: "sample-2026-11-28",
+        source: "샘플",
+        date: "2026-11-28",
+        address: "○○동 문화센터 2층",
+        phone: "",
+        piano: "업라이트 피아노",
+        purpose: "초보입문(13~75건반) · 3년 전",
+        issue: "조율 완료",
+        amount: "120000",
+        status: "done"
+      }
+    ];
+
+    const STATUS_LABEL = {
+      new: "접수 대기",
+      confirmed: "방문 확정",
+      done: "작업 완료",
+      hold: "보류"
+    };
+
+    const STATUS_CLASS = {
+      new: "st-new",
+      confirmed: "st-confirmed",
+      done: "st-done",
+      hold: "st-hold"
+    };
+
+    function getCustomIds() {
+      try {
+        const raw = localStorage.getItem("pts_custom_ids");
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function loadAllItems() {
+      const customIds = getCustomIds();
+      const map = new Map();
+      for (const s of SEED) {
+        const saved = localStorage.getItem("pts_item_" + s.id);
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            if (!parsed._deleted) map.set(s.id, parsed);
+          } catch {
+            map.set(s.id, s);
+          }
+        } else {
+          map.set(s.id, s);
+        }
+      }
+      for (const cid of customIds) {
+        const saved = localStorage.getItem("pts_item_" + cid);
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            if (!parsed._deleted) map.set(cid, parsed);
+          } catch {}
+        }
+      }
+      return Array.from(map.values()).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    }
+
+    let currentFilter = "all";
+    let editingId = null;
+    let editingStatus = "new";
+    let pendingDeleteId = null;
+
+    function formatWon(v) {
+      const n = Number(v);
+      if (!n) return "";
+      return n.toLocaleString("ko-KR") + "원";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function renderBookings() {
+      const items = loadAllItems();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const pendingCount = items.filter(i => i.status === "new" || i.status === "confirmed").length;
+      const doneCount = items.filter(i => i.status === "done").length;
+      document.getElementById("statPending").innerHTML = `${pendingCount}<span class="stat-unit">건</span>`;
+      document.getElementById("statDone").innerHTML = `${doneCount}<span class="stat-unit">건</span>`;
+      document.getElementById("statTotal").innerHTML = `${items.length}<span class="stat-unit">건</span>`;
+
+      const filtered = items.filter(item => {
+        if (currentFilter !== "all" && item.status !== currentFilter) return false;
+        if (!q) return true;
+        const hay = [item.address, item.piano, item.purpose, item.issue, item.phone, item.date].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      const listEl = document.getElementById("bookingList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card-cap" style="padding: 18px 8px;">조건에 맞는 접수 내역이 없어요.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <button class="row-btn" data-id="${item.id}" type="button">
+          <div class="row-main">
+            <div class="row-top">
+              <span class="row-addr">${escapeHtml(item.address || "주소 미입력")}</span>
+            </div>
+            <div class="row-meta">${escapeHtml(item.date || "")}${item.time ? ` ${escapeHtml(item.time)}` : ""} · ${escapeHtml(item.piano || "")} · ${escapeHtml(item.issue || item.purpose || "")}</div>
+          </div>
+          <div class="row-right">
+            <span class="badge ${STATUS_CLASS[item.status] || "st-hold"}"><span class="badge-dot"></span>${STATUS_LABEL[item.status] || "보류"}</span>
+            ${item.amount ? `<span class="row-price">${formatWon(item.amount)}</span>` : ""}
+          </div>
+        </button>
+      `).join("");
+
+      listEl.querySelectorAll(".row-btn").forEach(btn => {
+        btn.addEventListener("click", () => openSheet(btn.dataset.id));
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function syncStatusPills() {
+      document.querySelectorAll("#statusPills .status-pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.st === editingStatus);
+      });
+    }
+
+    function openSheet(id) {
+      pendingDeleteId = null;
+      const btnDel = document.getElementById("btnDeleteEntry");
+      btnDel.textContent = "삭제";
+
+      if (id) {
+        const items = loadAllItems();
+        const item = items.find(i => i.id === id);
+        if (!item) return;
+        editingId = id;
+        editingStatus = item.status || "new";
+        document.getElementById("sheetTitle").textContent = "접수 · 작업 기록";
+        document.getElementById("fAddress").value = item.address || "";
+        document.getElementById("fDate").value = item.date || "";
+        document.getElementById("fTime").value = item.time || "";
+        document.getElementById("fPhone").value = item.phone || "";
+        document.getElementById("fPiano").value = item.piano || "";
+        document.getElementById("fAmount").value = item.amount || "";
+        document.getElementById("fPurpose").value = item.purpose || "";
+        document.getElementById("fIssue").value = item.issue || "";
+        btnDel.style.display = "inline-flex";
+      } else {
+        editingId = null;
+        editingStatus = "new";
+        document.getElementById("sheetTitle").textContent = "새 접수 추가";
+        document.getElementById("fAddress").value = "";
+        document.getElementById("fDate").value = new Date().toISOString().slice(0, 10);
+        document.getElementById("fTime").value = "";
+        document.getElementById("fPhone").value = "";
+        document.getElementById("fPiano").value = "업라이트 피아노";
+        document.getElementById("fAmount").value = "";
+        document.getElementById("fPurpose").value = "";
+        document.getElementById("fIssue").value = "";
+        btnDel.style.display = "none";
+      }
+      syncStatusPills();
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+
+    function closeSheet() {
+      document.getElementById("sheetBackdrop").classList.remove("open");
+      pendingDeleteId = null;
+    }
+
+    function saveSheet() {
+      const address = document.getElementById("fAddress").value.trim();
+      if (!address) {
+        showToast("주소나 고객명을 입력해 주세요");
+        return;
+      }
+      const isNew = !editingId;
+      const id = editingId || ("custom-" + Date.now());
+      const entry = {
+        id,
+        source: isNew ? "직접 입력" : "기록장",
+        date: document.getElementById("fDate").value || new Date().toISOString().slice(0, 10),
+        time: document.getElementById("fTime").value || "",
+        address,
+        phone: document.getElementById("fPhone").value.trim(),
+        piano: document.getElementById("fPiano").value.trim(),
+        amount: document.getElementById("fAmount").value.trim(),
+        purpose: document.getElementById("fPurpose").value.trim(),
+        issue: document.getElementById("fIssue").value.trim(),
+        status: editingStatus
+      };
+      localStorage.setItem("pts_item_" + id, JSON.stringify(entry));
+      if (isNew) {
+        const customIds = getCustomIds();
+        if (!customIds.includes(id)) {
+          customIds.unshift(id);
+          localStorage.setItem("pts_custom_ids", JSON.stringify(customIds));
+        }
+      }
+      closeSheet();
+      renderBookings();
+      showToast("저장했어요");
+    }
+
+    function deleteSheetEntry() {
+      if (!editingId) return;
+      const btnDel = document.getElementById("btnDeleteEntry");
+      if (pendingDeleteId !== editingId) {
+        pendingDeleteId = editingId;
+        btnDel.textContent = "한 번 더 누르면 삭제";
+        return;
+      }
+      localStorage.setItem("pts_item_" + editingId, JSON.stringify({ id: editingId, _deleted: true }));
+      closeSheet();
+      renderBookings();
+      showToast("삭제했어요");
+    }
+
+    function updateCalc() {
+      let base = Number(document.getElementById("calcType").value);
+      const pitch = Number(document.getElementById("calcPitch").value);
+      if (document.getElementById("chkBeginner").checked) {
+        base = base * 0.7;
+      }
+      let tuning = base * (1 + pitch);
+      if (document.getElementById("chkHoliday").checked) {
+        tuning = tuning * 1.5;
+      }
+      let extra = 0;
+      if (document.getElementById("chkTrip").checked) extra += 20000;
+      if (document.getElementById("chkClean").checked) extra += 20000;
+      const total = Math.round(tuning + extra);
+      document.getElementById("calcTotal").textContent = total.toLocaleString("ko-KR") + "원";
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("#filterChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderBookings();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderBookings);
+    document.getElementById("btnNewEntry").addEventListener("click", () => openSheet(null));
+    document.getElementById("btnCloseSheet").addEventListener("click", closeSheet);
+    document.getElementById("sheetBackdrop").addEventListener("click", e => {
+      if (e.target.id === "sheetBackdrop") closeSheet();
+    });
+    document.querySelectorAll("#statusPills .status-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        editingStatus = pill.dataset.st;
+        syncStatusPills();
+      });
+    });
+    document.getElementById("btnSaveEntry").addEventListener("click", saveSheet);
+    document.getElementById("btnDeleteEntry").addEventListener("click", deleteSheetEntry);
+
+    ["calcType", "calcPitch", "chkTrip", "chkHoliday", "chkBeginner", "chkClean"].forEach(id => {
+      document.getElementById(id).addEventListener("change", updateCalc);
+    });
+
+    // 내 안내 정보 (이 기기에만 저장)
+    const PROFILE_FIELDS = [
+      { id: "pfVehicle", key: "pts_profile_vehicle", label: "방문 차량 (주차 등록)" },
+      { id: "pfAccount", key: "pts_profile_account", label: "입금 계좌" },
+      { id: "pfFormUrl", key: "pts_profile_form_url", label: "신청서 폼 링크" },
+      { id: "pfReviewUrl", key: "pts_profile_review_url", label: "만족도 설문 링크" },
+      { id: "pfBlogUrl", key: "pts_profile_blog_url", label: "블로그 · 홈페이지" },
+      { id: "pfNote", key: "pts_profile_note", label: "자주 쓰는 안내 문구" }
+    ];
+
+    function renderProfileDisplay() {
+      const rows = [];
+      for (const f of PROFILE_FIELDS) {
+        const v = (localStorage.getItem(f.key) || "").trim();
+        if (!v) continue;
+        rows.push(`<div class="info-row" style="min-height:auto;padding:2px 0;align-items:flex-start;"><span class="info-label">${escapeHtml(f.label)}</span><span class="info-val" style="user-select:text;-webkit-user-select:text;white-space:pre-wrap;text-align:right;">${escapeHtml(v)}</span></div>`);
+      }
+      document.getElementById("infoDisplay").innerHTML = rows.join("");
+      document.getElementById("infoEmpty").style.display = rows.length ? "none" : "";
+    }
+
+    PROFILE_FIELDS.forEach(f => {
+      const el = document.getElementById(f.id);
+      el.value = localStorage.getItem(f.key) || "";
+      el.addEventListener("input", () => {
+        localStorage.setItem(f.key, el.value);
+        renderProfileDisplay();
+      });
+    });
+
+    // 해바 도우미
+    const PICKLE_HELPER_TABS = {
+      guide: [
+        {
+          t: "① 새 접수 추가",
+          steps: [
+            "화면 맨 위 <b>새 접수</b> 버튼을 눌러요.",
+            "방문 주소·고객명, 날짜·시간, 피아노 종류, 청구 금액, 작업 메모를 적어요.",
+            "<b>저장하기</b>를 누르면 목록 맨 위에 <b>접수 대기</b> 상태로 추가돼요."
+          ]
+        },
+        {
+          t: "② 진행 상태 관리",
+          steps: [
+            "목록에서 고객을 누르면 상세 시트가 열려요.",
+            "상태를 <b>접수 대기 → 방문 확정 → 작업 완료</b>로 바꿔 가며 기록해요.",
+            "필요 없는 기록은 시트 아래 <b>삭제</b>를 두 번 누르면 지워져요."
+          ]
+        },
+        {
+          t: "③ 견적 · 메모 흐름",
+          steps: [
+            "<b>간편 견적 · 가격표</b> 탭에서 피아노 종류와 할증 항목을 고르면 예상 금액이 바로 나와요.",
+            "현장에서 받은 금액은 접수 상세의 <b>청구 금액</b>에 적어 둬요.",
+            "작업을 마치면 상태를 <b>작업 완료</b>로 바꾸고, 고장·작업 내용은 <b>고장 · 작업 메모</b>에 남겨요."
+          ]
+        }
+      ],
+      setup: [
+        {
+          t: "내 안내 정보 채우기",
+          steps: [
+            "<b>후기 · 안내</b> 탭 아래쪽 <b>자주 쓰는 안내 정보</b>에서 입력칸을 찾아요.",
+            "방문 차량(주차 등록), 입금 계좌, 신청서 폼 링크, 만족도 설문 링크, 블로그 · 홈페이지 링크, 안내 문구를 내 것으로 채워요.",
+            "입력한 값은 같은 카드 위쪽에 바로 표시되고, 길게 눌러 복사할 수 있어요."
+          ]
+        },
+        {
+          t: "링크 넣는 방법",
+          steps: [
+            "고객이 신청할 폼(구글 폼·네이버 폼 등) 주소를 복사해 <b>신청서 폼 링크</b> 칸에 붙여넣어요.",
+            "설문 주소는 <b>만족도 설문 링크</b> 칸에 넣어요.",
+            "주소는 내 화면에 표시만 되고 다른 곳으로 보내지지 않아요."
+          ]
+        }
+      ],
+      faq: [
+        { t: "데이터는 어디에 저장되나요?", d: "이 기기의 이 앱 안에만 저장돼요. 서버로 보내지 않아요." },
+        { t: "백업은 어떻게 하나요?", d: "자동 백업은 없어요. 기기를 바꾸거나 앱을 지우기 전에 중요한 주소·메모를 길게 눌러 복사해 따로 적어 두세요." },
+        { t: "처음 상태로 초기화하려면?", d: "접수 항목은 상세 시트의 <b>삭제</b>를 두 번 눌러 하나씩 지울 수 있어요. 안내 정보 입력칸을 비우면 그 값도 지워져요." }
+      ]
+    };
+
+    let pickleHelperTab = "guide";
+
+    function renderPickleHelper() {
+      const body = document.getElementById("pickleHelperBody");
+      if (!body) return;
+      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(b => {
+        const on = b.dataset.phtab === pickleHelperTab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      const items = PICKLE_HELPER_TABS[pickleHelperTab] || [];
+      body.innerHTML = items.map(card => {
+        if (card.steps) {
+          return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + card.t + '</div>' +
+            card.steps.map((s, i) => '<div class="pickle-helper-step"><span class="pickle-helper-num">' + (i + 1) + '</span><div>' + s + '</div></div>').join("") +
+            '</div>';
+        }
+        return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + card.t + '</div><div>' + card.d + '</div></div>';
+      }).join("");
+    }
+
+    function openPickleHelper() {
+      renderPickleHelper();
+      document.getElementById("pickleHelperBackdrop").classList.add("open");
+    }
+    function closePickleHelper() {
+      document.getElementById("pickleHelperBackdrop").classList.remove("open");
+    }
+    (function initPickleHelper() {
+      const fab = document.getElementById("btnPickleHelper");
+      const backdrop = document.getElementById("pickleHelperBackdrop");
+      if (!fab || !backdrop) return;
+      fab.addEventListener("click", openPickleHelper);
+      const closeBtn = document.getElementById("btnPickleHelperClose");
+      if (closeBtn) closeBtn.addEventListener("click", closePickleHelper);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closePickleHelper(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop.classList.contains("open")) closePickleHelper(); });
+      document.querySelectorAll("#pickleHelperTabs .pickle-helper-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          pickleHelperTab = btn.dataset.phtab;
+          renderPickleHelper();
+          const b = document.getElementById("pickleHelperBody");
+          if (b) b.scrollTop = 0;
+        });
+      });
+      renderPickleHelper();
+    })();
+
+    // ≡ 메뉴 시트
+    function openMenu() {
+      document.getElementById("menuBackdrop").classList.add("open");
+      document.getElementById("btnMenu").setAttribute("aria-expanded", "true");
+    }
+    function closeMenu() {
+      document.getElementById("menuBackdrop").classList.remove("open");
+      document.getElementById("btnMenu").setAttribute("aria-expanded", "false");
+    }
+    document.getElementById("btnMenu").addEventListener("click", openMenu);
+    document.getElementById("btnCloseMenu").addEventListener("click", closeMenu);
+    document.getElementById("menuBackdrop").addEventListener("click", (e) => { if (e.target.id === "menuBackdrop") closeMenu(); });
+    document.getElementById("menuHelper").addEventListener("click", () => { closeMenu(); openPickleHelper(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.getElementById("menuBackdrop").classList.contains("open")) closeMenu();
+    });
+
+    renderProfileDisplay();
+    renderBookings();
+    updateCalc();
+  </script>
+</body>
+</html>
