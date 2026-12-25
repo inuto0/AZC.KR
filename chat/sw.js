@@ -1,5 +1,5 @@
-/* 해바 v1.2.1 service worker — 앱 셸만 경량 캐시, /exec API 요청은 항상 network pass-through */
-const CACHE_NAME = "haeba-v1.2.1";
+/* 해바 v1.2.2 service worker — 앱 셸만 경량 캐시, /exec API 요청은 항상 network pass-through */
+const CACHE_NAME = "haeba-v1.2.2";
 const SHELL = [
   "/chat/",
   "/chat/index.html",

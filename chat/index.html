@@ -890,7 +890,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.2.1</span>
+            <span class="ver">v1.2.2</span>
           </div>
         </div>
       </div>
@@ -1031,7 +1031,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.2.1 — 💻 PC 설치·작업표시줄 고정 안내 보강(INSTALL_ASK_RE에 작업줄·작업표시줄·바로가기·북마크·즐겨찾기·고정·PC·컴퓨터 확장 + PC 안내에 '설치 후 작업표시줄 아이콘 우클릭 → "작업 표시줄에 고정"' 추가) + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
+       해바 · v1.2.2 — 🐛 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(하루 5회 · 같은 종목 세션 중복 방지)
@@ -1543,7 +1543,7 @@
     }
     var ALIASES = {
       "005930": ["삼전", "samsung"],
-      "000660": ["하이닉스", "닉스", "sk하이닉스", "sk하닉", "에스케이하이닉스", "sk hynix", "hynix"],
+      "000660": ["하이닉스", "하닉", "닉스", "sk하이닉스", "sk하닉", "에스케이하이닉스", "sk hynix", "hynix"],
       "NVDA": ["엔비디아", "엔비", "nvidia"],
       "MSFT": ["마이크로소프트", "마소", "microsoft"],
       "GOOGL": ["구글", "알파벳", "google", "alphabet"],
@@ -1803,6 +1803,32 @@
         for (var j = 0; j < arr.length; j++) {
           if (String(arr[j]).toLowerCase().replace(/\s+/g, "") === compact) return true;
         }
+      }
+      return false;
+    }
+
+    /* 입력 안에 이 종목의 전체 이름·티커·별칭이 통째로 들어 있는지 — "삼성전자 어때?"(전체 이름 O)와 "KODEX"(KODEX 200의 첫 단어일 뿐, 전체 이름 X)를 구분 */
+    function containsWholeStockName(text, s) {
+      if (!s) return false;
+      var low = " " + String(text || "").toLowerCase().replace(/\s+/g, " ") + " ";
+      var compact = low.replace(/\s+/g, "");
+      function has(h) {
+        var hy = String(h || "").toLowerCase().replace(/\s+/g, " ").trim();
+        if (hy.length < 2) return false;
+        if (low.indexOf(hy) >= 0) return true;
+        var hyc = hy.replace(/\s+/g, "");
+        return hyc.length >= 2 && compact.indexOf(hyc) >= 0;
+      }
+      var base = cleanName(s.name);
+      if (has(base)) return true;
+      var tkRaw = String(s.ticker || "").toLowerCase();
+      if (has(tkRaw) || has(baseTicker(s.ticker).toLowerCase())) return true;
+      var keys = Object.keys(ALIASES);
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys[k];
+        if (key.toUpperCase() !== String(s.ticker).toUpperCase() && key.toUpperCase() !== baseTicker(s.ticker)) continue;
+        var arr = ALIASES[key] || [];
+        for (var j = 0; j < arr.length; j++) { if (has(arr[j])) return true; }
       }
       return false;
     }
@@ -2557,6 +2583,22 @@
     var FEEDBACK_ASK_RE = /개선|피드백|건의|제안|의견\s*(?:보내|남기|주)|버그|오류|에러|고장|안\s*돼|안\s*되|이상해|불편|신고|제보|문의/;
     var GENERAL_FAQ_RE = /^(per|pbr|roe|eps|payout|exdiv|etf|reits|coveredcall|bondmix|rate|fx|inflation|mcap|dca|averaging|cutprofit|diversify|leverage|inverse|divyield|activeetf|short|tenbagger)$/;
 
+    /* 해바 서비스 안내 (무료·회원가입·다국어·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) */
+    function serviceFaqIdFor(low) {
+      if (/배당\s*(?:세금|소득세|과세|원천)|배당세|배당소득세/.test(low)) return "taxdiv";
+      if (/배당금|배당\s*(?:일정|지급|날짜|언제|받)/.test(low)) return "dividend";
+      if (/수수료|거래\s*비용|거래세|증권거래세|양도세|양도소득세|세금|절세/.test(low)) return "fee";
+      if (/다크\s*모드|다크\s*테마|다크테마|어두운\s*(?:테마|모드)|테마\s*전환/.test(low)) return "dark";
+      if (/글씨\s*(?:크기|크게|작게)|글자\s*(?:크기|크게|작게)|화면\s*확대|돋보기|접근성/.test(low)) return "fontsize";
+      if (/^(?:영어|일본어|중국어|외국어|다국어)\s*(?:지원|서비스|버전|가능|되나요|돼|할\s*수\s*있어|로\s*(?:도|나|볼|물어|해|질문))?\s*[?？]?$/.test(low.trim()) || /(?:영어|일본어|중국어|외국어|다국어)\s*(?:지원|서비스|버전|로\s*도?\s*(?:물어|질문|사용|이용|볼|해|돼|가능))/.test(low)) return "lang";
+      if (/회원\s*가입|가입\s*(?:해야|필요|없이|안\s*하고)|계정\s*(?:만들|필요|없)|로그인\s*(?:해야|필요|필수|없이)/.test(low)) return "signup";
+      if (/유료|무료|요금|구독|결제|돈\s*(?:내|받|들)|가격\s*(?:얼마|있어|있나|은\s*얼마)|비용\s*(?:있어|있나|얼마)/.test(low)) return "pricing";
+      if (/어제\s*(?:종가|주가|시세|마감|가격)|전일\s*(?:종가|주가)|전날\s*종가|종가\s*(?:얼마|보여|알려)/.test(low)) return "close";
+      if (/단타|데이트레이딩|day\s*trading|스캘핑|초단기\s*매매|분봉/.test(low)) return "scalp";
+      if (/코스피|코스닥|kospi|kosdaq|시장\s*지수|종합\s*지수|(?:다우|나스닥|s&p|닛케이)\s*지수|지수\s*(?:가|는|도|야|를)?\s*(?:얼마|알려|보여|시세|현재|어때|추이|전망|떨어|올라)/.test(low)) return "index";
+      return null;
+    }
+
     /* 한글 기업명·별칭 정규화 (엘지→LG, 에스케이→SK, 테슬라→TSLA …) */
     var KO_ALIAS_REPL = [
       ["에스케이", "SK"], ["엘지", "LG"],
@@ -2811,7 +2853,8 @@
       var m = findMatches(t, cat);
       var matches = m.matches;
       // 공용 짧은 이름(예: KODEX·TIGER의 첫 단어) 하나만 잡혔는데 전체 이름이 아니면 선택 칩 후보로 넘긴다
-      if (matches.length === 1 && !isExactStockQuery(t, matches[0])) {
+      // 단, "삼성전자 어때?"처럼 종목 전체 이름 뒤에 질문·의도어가 붙은 경우(더 긴 삼성전자우와는 다름)는 대표 종목으로 바로 답한다
+      if (matches.length === 1 && !isExactStockQuery(t, matches[0]) && !containsWholeStockName(t, matches[0])) {
         var ambPeek = findAmbiguousMatches(t, cat);
         if (ambPeek.candidates.length >= 2) matches = [];
       }
@@ -2824,7 +2867,7 @@
       }
 
       // 2-0) 감사·수고 — 앞뒤 공백/문장부호만 허용하는 전체 일치일 때만, 그리고 종목이 안 잡혔을 때만
-      var THANKS_RE = /^(?:(?:정말|진짜|너무|아주|매우|참|늘|항상|또)\s*)?(?:고마워(?:요|용|유|서|습니다)?|고맙(?:습니다|네요|네|고|어요|어|다)?|감사(?:합니다|해요|해|해여|해용|하오|드려요)?|땡큐|thank(?:s|\s*you)?|thx|수고(?:했어요|했어|하셨|하세요|했습|고생|많았|요)?|잘했어(?:요)?|최고(?:야|예요|입니다|다)?|굿|짱)[\s!.,~?]*$/i;
+      var THANKS_RE = /^(?:(?:정말|진짜|너무|아주|매우|참|늘|항상|또)\s*)?(?:고마워(?:요|용|유|서|습니다)?|고맙(?:습니다|네요|네|고|어요|어|다)?|감사(?:합니다|해요|해|해여|해용|하오|드려요)?|땡큐|thank(?:s|\s*you)?|thx|수고(?:하(?:셨(?:습니다|어요|어|다)?|세요|시어요|시죠)|했(?:어요|어|습니다|네요|네)?|해(?:요|용|여)?|고생|많았(?:어요|어|습니다|네요|네)?|요)?|고생(?:하(?:셨(?:습니다|어요|어|다)?|세요)|했(?:어요|어|습니다|네요|네)?|해(?:요|용|여)?|많(?:았|이)(?:어요|어|습니다|네요|네)?)?|잘했어(?:요)?|최고(?:야|예요|입니다|다)?|굿|짱)[\s!.,~?]*$/i;
       if (!matches.length && THANKS_RE.test(low)) {
         botText("고마워! 더 궁금한 종목 있으면 언제든 불러 줘 🌻");
         return;
@@ -2906,7 +2949,11 @@
       // 2-3e) 마이크·음성 입력 안내 (예: "마이크 안 돼?", "음성 입력 어떻게 해?", "말로 물어볼 수 있어?") — 종목이 매칭된 경우는 위 카드가 우선
       if (MIC_ASK_RE.test(low)) { answerMicAsk(); return; }
 
-      // 2-3f) 개선·피드백·버그·오류 즉답 (예: "개선사항 요청하고 싶어", "버그 있어", "피드백 남길래") — "마이크 안 돼?"는 위 MIC_ASK_RE가 먼저 잡고, 종목이 매칭된 질문은 위 종목 카드가 우선
+      // 2-3f) 해바 서비스 안내 즉답 (무료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) — 종목이 매칭된 질문은 위 종목 카드가 우선
+      var svcId = serviceFaqIdFor(low);
+      if (svcId) { answerServiceFaq(svcId); return; }
+
+      // 2-3g) 개선·피드백·버그·오류 즉답 (예: "개선사항 요청하고 싶어", "버그 있어", "피드백 남길래") — "마이크 안 돼?"는 위 MIC_ASK_RE가 먼저 잡고, 종목이 매칭된 질문은 위 종목 카드가 우선
       if (FEEDBACK_ASK_RE.test(low)) { answerFeedbackAsk(); return; }
 
       // 2-4) 최신 정보·갱신·재분석 자연어 의도 (예: "너무 오래되었다 최신 정보로", "언제꺼야?") — 분석 소요 시간 FAQ는 제외
@@ -2926,6 +2973,8 @@
       var faqId = faqIdFor(t);
       if (faqId) {
         var defQ = /(뭐|무엇|뜻|의미|이란|설명|정의|무슨)/.test(low);
+        // 배당률·배당수익률 목록/순위 질문은 용어 설명(FAQ)보다 💰 배당률 TOP 5 목록을 먼저 보여 준다 ("배당률 뜻" 같은 용어 질문은 FAQ 유지)
+        if (faqId === "divyield" && !defQ && /배당률|순위|랭킹|top|탑|상위|베스트|best|추천|목록|리스트|\d+\s*(?:개|종목)/i.test(low)) { addRankingCard("dividend"); return; }
         var fq = topicsFromText(t);
         if (defQ || faqId === "tenbagger" || GENERAL_FAQ_RE.test(faqId) || !state.lastStock || !topicsFromFlags(fq).length) { answerFaq(faqId); return; }
       }
@@ -3172,6 +3221,49 @@
     }
     function answerFeedbackAsk() {
       botRich(feedbackAskHtml(), "faq");
+    }
+    function serviceFaqHtml(id) {
+      if (id === "pricing") {
+        return '<b>유료야?</b><br>해바는 <b>완전 무료</b>야! 로그인 없이 바로 쓸 수 있고 종목 점수·등급·공정가·배당률 순위까지 공짜야. 🌻 보유종목 관리나 최신 분석 요청처럼 더 깊은 기능은 <b>AZC X pro</b>에서 쓸 수 있어.'
+          + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
+      }
+      if (id === "signup") {
+        return '<b>회원가입</b><br>해바는 <b>회원가입도 로그인도 없이</b> 바로 쓸 수 있어! 🌻 보유종목 관리·최신 분석 요청 같은 기능을 쓰고 싶으면 <b>AZC X pro</b> 회원으로 가입하면 돼.'
+          + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
+      }
+      if (id === "lang") {
+        return '<b>영어 지원</b><br>해바는 지금 <b>한국어 중심</b>이야! <b>AZC X pro</b>는 한국어·영어·일본어(KO/EN/JA)를 지원해. 해바도 영어로 쓸 수 있으면 좋겠으면 의견으로 남겨 줘, 챙겨 볼게!';
+      }
+      if (id === "dark") {
+        return '<b>다크 모드</b><br>아직은 <b>라이트 모드만</b> 지원하고 있어! 🌻 다크 모드가 필요하면 아래 의견 보내기로 한 번 알려 줘 — 많이 찾으면 챙길게.'
+          + '<div class="faq-actions"><a class="sc-link" href="' + FEEDBACK_URL + '" target="_blank" rel="noopener noreferrer">💬 의견 보내기 <span class="chev" aria-hidden="true">›</span></a></div>';
+      }
+      if (id === "fontsize") {
+        return '<b>글씨 크기</b><br>글씨가 작게 느껴지면 휴대폰 <b>설정 → 디스플레이 → 글꼴 크기</b>에서 키우거나, 브라우저 <b>설정 → 글꼴 크기</b>를 조절하면 돼! PC에서는 <b>Ctrl + / Ctrl -</b>로 확대·축소할 수 있어. 해바 화면도 그 설정을 따라가.';
+      }
+      if (id === "close") {
+        return '<b>어제 종가</b><br>해바 카드에는 <b>최신 기준일 종가</b>가 표시돼! 실시간 시세가 아니라 정제 데이터의 기준일 종가라서, 종목명을 보내 주면 그 기준일 종가와 Base 공정가를 바로 보여 줄게. 더 최신 숫자는 <b>AZC X pro</b>에서 확인할 수 있어.';
+      }
+      if (id === "scalp") {
+        return '<b>단타</b><br>해바와 AZC X는 단타용이 아니라 <b>중장기 정제 데이터</b>로 밸류·모멘텀·주주환원을 분석하는 도구야. 점수·등급·공정가 여력으로 천천히 판단하는 쪽에 잘 맞아! 🌻';
+      }
+      if (id === "fee") {
+        return '<b>수수료</b><br>거래 수수료는 증권사마다 달라(국내 온라인 주식은 보통 0.015% 안팎, 해외는 증권사별로 다름). 국내 주식에는 거래세도 붙어. 정확한 요율은 쓰는 증권사 앱에서 확인해 줘! <span class="faq-dim">투자 참고용이야.</span>';
+      }
+      if (id === "taxdiv") {
+        return '<b>배당 세금</b><br>일반 계좌면 국내 배당은 <b>15.4%</b>(소득세 14% + 지방세 1.4%), 미국 배당은 <b>15%</b>가 원천징수돼. ISA·연금저축 같은 절세 계좌를 쓰면 세금을 줄일 수 있어! 세부 기준은 증권사·세법에 따라 다를 수 있어. <span class="faq-dim">투자 참고용이야.</span>';
+      }
+      if (id === "index") {
+        return '<b>코스피 지수</b><br>해바는 개별 종목 정제 점수 전문이라 실시간 지수 시세는 안 다뤄! 대신 시장 대표 ETF인 <b>KODEX 200</b>·<b>TIGER 200</b>을 보내면 점수·등급·공정가를 바로 보여 줄게. 🌻';
+      }
+      if (id === "dividend") {
+        return '<b>배당금</b><br>배당이 궁금하면 「배당률」이라고 보내서 <b>💰 배당률 TOP 5</b>를 보거나, 「삼성전자 배당은?」처럼 종목명을 넣어 물어봐 줘! 그 종목의 배당수익률을 바로 알려 줄게.';
+      }
+      return '';
+    }
+    function answerServiceFaq(id) {
+      var html = serviceFaqHtml(id);
+      if (html) botRich(html, "faq");
     }
     function micFallback() {
       if (IS_MINI) { answerMicAsk(); return; }
