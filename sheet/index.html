@@ -859,6 +859,15 @@
     .guide-body { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     .guide-card { background: var(--fill); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5; }
     .guide-card-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    /* v1.1.5 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
+    .azc-app-link { display: flex; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 16px; background: var(--card); border: 1px solid rgba(128, 128, 128, 0.22); color: var(--text); text-decoration: none; min-width: 0; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, border-color 150ms ease-out; }
+    .azc-app-link:active { transform: scale(0.985); }
+    .azc-app-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .azc-app-link img { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; display: block; object-fit: cover; box-shadow: 0 2px 8px rgba(11, 33, 73, 0.18); }
+    .azc-app-link .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .azc-app-link .nm { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .azc-app-link .url { font-size: 12.5px; font-weight: 700; color: var(--blue); line-height: 1.3; word-break: break-all; }
+    .azc-app-link .go { font-size: 16px; font-weight: 700; color: var(--quiet); flex-shrink: 0; }
     /* v1.1.3 PWA 설치 안내 시트 */
     .install-sheet { max-height: 90vh; display: flex; flex-direction: column; gap: 12px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
     .install-body { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
@@ -1574,7 +1583,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.4</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.5</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -2588,6 +2597,7 @@
         installMenuSub: "홈 화면에 악보집 아이콘으로 추가",
         installTitle: "📲 AZC 악보집 앱으로 설치하기",
         installLead: "한 번만 설치해 두면 홈 화면 아이콘으로 진짜 앱처럼 바로 열려요. (오프라인에서도 열려요)",
+        installCardName: "AZC 악보집",
         installStandalone: "📲 이미 악보집 앱으로 실행 중이에요! 홈 화면의 악보집 아이콘으로 열고 있어요. 다른 기기에도 설치하려면 https://www.azc.kr/sheet/ 를 열어 주세요.",
         installAndroidTitle: "갤럭시 · 안드로이드 (Chrome)",
         installAndroidSteps: "오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → 추가!",
@@ -2607,7 +2617,7 @@
           practice: `<div class="guide-card"><div class="guide-card-title">2. 연습 횟수·난이도·메모</div>곡을 눌러 상세창에서 상태(미연습·연습중·완곡), 난이도(초급·중급·고급), <b>+1 오늘 연습</b> 버튼과 BPM·마디 메모를 저장할 수 있어요.</div><div class="guide-card"><div class="guide-card-title">연습 진행 모드 (속도 · 채점)</div>상세창의 <b>연습 진행 모드</b>에서 느리게(60)·보통(90)·빠르게(120)와 16·24·32구간을 고르세요.<br>• <b>악보 사진</b>을 불러오면 왼쪽 위부터 145% 줌인해 진행에 맞춰 자동 스크롤돼요.<br>• 지나간 구간은 <b>파랑</b>, <b>음이탈·지연 표시</b> 버튼이나 칸 터치로 <b>빨강</b> 표시!<br>• 완료 시 <b>파랑/빨강 개수 · %</b>와 5등급(🏆 마에스트로 · 🌟 참 잘했어요 · 👏 좋아요 · 💪 노력이 필요해요 · 🐢 천천히 다시 도전)이 표시돼요.</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 새 악보 추가·Drive 열기</div>오른쪽 위 <b>+</b> 버튼으로 곡명·아티스트·분류·난이도·URL을 등록하세요. 상세창의 Google Drive 버튼이나 아래 원본 주소로 악보를 열 수 있어요.</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>≡</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 선물 코드, 해바 도우미, 문제 신고 · 의견 보내기, 업무 제휴, 약관을 이용할 수 있어요.</div>`,
-          install: `<div class="guide-card"><div class="guide-card-title">5. 📲 앱으로 설치하기 (Android · iPhone · PC)</div><div><b>한 번만 설치해 두면 홈 화면 아이콘으로 진짜 앱처럼 바로 열려요.</b><br>• <b>갤럭시(안드로이드 · Chrome)</b>: 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → 추가!<br>• <b>아이폰(Safari)</b>: 아래 <b>□↑</b>(공유) → <b>홈 화면에 추가</b> → 추가!<br>• <b>PC(Chrome · Edge)</b>: 주소창 오른쪽 <b>⊕(설치)</b> 아이콘 → 설치 후 <b>작업표시줄 아이콘 우클릭 → "작업 표시줄에 고정"</b>!</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 지금 바로 설치하기</button></div><span class="card-cap">https://www.azc.kr/sheet/ 를 열어 한 번만 설치해 두면 진짜 앱처럼 아이콘으로 바로 열려요!</span></div>`
+          install: `<div class="guide-card"><a class="azc-app-link" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener"><img src="icon-192.png" alt="" width="56" height="56"><span class="txt"><span class="nm">AZC 악보집</span><span class="url">www.azc.kr/sheet/</span></span><span class="go" aria-hidden="true">↗</span></a><div class="guide-card-title">5. 📲 앱으로 설치하기 (Android · iPhone · PC)</div><div><b>한 번만 설치해 두면 홈 화면 아이콘으로 진짜 앱처럼 바로 열려요.</b><br>• <b>갤럭시(안드로이드 · Chrome)</b>: 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → 추가!<br>• <b>아이폰(Safari)</b>: 아래 <b>□↑</b>(공유) → <b>홈 화면에 추가</b> → 추가!<br>• <b>PC(Chrome · Edge)</b>: 주소창 오른쪽 <b>⊕(설치)</b> 아이콘 → 설치 후 <b>작업표시줄 아이콘 우클릭 → "작업 표시줄에 고정"</b>!</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 지금 바로 설치하기</button></div><span class="card-cap">https://www.azc.kr/sheet/ 를 열어 한 번만 설치해 두면 진짜 앱처럼 아이콘으로 바로 열려요!</span></div>`
         }
       },
       en: {
@@ -2644,6 +2654,7 @@
         installMenuSub: "Add the Sheet Music icon to your home screen",
         installTitle: "📲 Install AZC Sheet Music as an app",
         installLead: "Install once and it opens from your home screen icon like a real app. (Works offline too)",
+        installCardName: "AZC Sheet Music",
         installStandalone: "📲 You're already running the Sheet Music app! It was opened from the home screen icon. To install on another device, open https://www.azc.kr/sheet/ there.",
         installAndroidTitle: "Android · Galaxy (Chrome)",
         installAndroidSteps: "Top right <b>⋮</b> → <b>Add to Home screen</b> (or <b>Install app</b>) → Add!",
@@ -2663,7 +2674,7 @@
           practice: `<div class="guide-card"><div class="guide-card-title">2. Practice & Difficulty</div>Open any song to update its status, level, tap <b>+1 Practice</b>, and save BPM/bar notes.</div><div class="guide-card"><div class="guide-card-title">Practice Progress Mode</div>Pick Slow(60) / Normal(90) / Fast(120) and 16/24/32 segments.<br>• Attach a sheet photo to zoom in from top-left and auto-scroll.<br>• Passed bars turn <b>blue</b>; tap <b>Miss/Delay</b> (or any bar) to mark <b>red</b>.<br>• Finish to see counts, %, and a witty 5-tier grade (🏆 🌟 👏 💪 🐢).</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. Add Sheets & Drive Links</div>Tap <b>+</b> at the top right to add new sheet music with a Drive URL. Open files via the Drive button or URL box in the detail sheet.</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, report an issue, send feedback, or open guides from the <b>≡</b> menu at the top right.</div>`,
-          install: `<div class="guide-card"><div class="guide-card-title">5. 📲 Install as an app (Android · iPhone · PC)</div><div><b>Install once and it opens from your home screen icon like a real app.</b><br>• <b>Android · Galaxy (Chrome)</b>: top right <b>⋮</b> → <b>Add to Home screen</b> (or <b>Install app</b>) → Add!<br>• <b>iPhone (Safari)</b>: bottom <b>□↑</b> (Share) → <b>Add to Home Screen</b> → Add!<br>• <b>PC (Chrome · Edge)</b>: click <b>⊕ (Install)</b> on the right of the address bar → right-click the taskbar icon → <b>"Pin to taskbar"</b>!</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 Install now</button></div><span class="card-cap">Open https://www.azc.kr/sheet/ and install once — it will then open straight from its icon like a real app!</span></div>`
+          install: `<div class="guide-card"><a class="azc-app-link" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener"><img src="icon-192.png" alt="" width="56" height="56"><span class="txt"><span class="nm">AZC Sheet Music</span><span class="url">www.azc.kr/sheet/</span></span><span class="go" aria-hidden="true">↗</span></a><div class="guide-card-title">5. 📲 Install as an app (Android · iPhone · PC)</div><div><b>Install once and it opens from your home screen icon like a real app.</b><br>• <b>Android · Galaxy (Chrome)</b>: top right <b>⋮</b> → <b>Add to Home screen</b> (or <b>Install app</b>) → Add!<br>• <b>iPhone (Safari)</b>: bottom <b>□↑</b> (Share) → <b>Add to Home Screen</b> → Add!<br>• <b>PC (Chrome · Edge)</b>: click <b>⊕ (Install)</b> on the right of the address bar → right-click the taskbar icon → <b>"Pin to taskbar"</b>!</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 Install now</button></div><span class="card-cap">Open https://www.azc.kr/sheet/ and install once — it will then open straight from its icon like a real app!</span></div>`
         }
       },
       ja: {
@@ -2700,6 +2711,7 @@
         installMenuSub: "ホーム画面に楽譜アイコンを追加",
         installTitle: "📲 AZC 楽譜集をアプリとしてインストール",
         installLead: "一度インストールすれば、ホーム画面のアイコンから本物のアプリのようにすぐ開けます。（オフラインでもOK）",
+        installCardName: "AZC 楽譜集",
         installStandalone: "📲 すでに楽譜集アプリとして実行中です！ホーム画面のアイコンから開いています。他の端末にも入れるには https://www.azc.kr/sheet/ を開いてください。",
         installAndroidTitle: "Android・Galaxy（Chrome）",
         installAndroidSteps: "右上の <b>⋮</b> → <b>ホーム画面に追加</b>（または <b>アプリをインストール</b>）→ 追加！",
@@ -2719,7 +2731,7 @@
           practice: `<div class="guide-card"><div class="guide-card-title">2. 練習回数・難易度・メモ</div>曲を開いて状態・難易度・<b>+1 今日の練習</b>・BPMメモを保存できます。</div><div class="guide-card"><div class="guide-card-title">練習進行モード（速度・採点）</div>ゆっくり(60)・ふつう(90)・はやい(120)と16/24/32区間を選択できます。<br>• 楽譜写真を読み込むと左上から145%ズームで自動スクロール。<br>• 通過した区間は<b>青</b>、ミス・遅れボタンやマスをタッチで<b>赤</b>に記録！<br>• 終了時に<b>青/赤の数・%</b>と5段階評価（🏆 🌟 👏 💪 🐢）が表示されます。</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜追加・Driveリンク</div>右上の<b>+</b>ボタンから曲を追加できます。詳細画面のGoogle DriveボタンまたはURLから楽譜を開けます。</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>右上の<b>≡</b>メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、不具合の報告・ご意見の送信、アプリ情報のコピーができます。</div>`,
-          install: `<div class="guide-card"><div class="guide-card-title">5. 📲 アプリとしてインストール（Android・iPhone・PC）</div><div><b>一度インストールすれば、ホーム画面のアイコンから本物のアプリのようにすぐ開けます。</b><br>• <b>Android・Galaxy（Chrome）</b>: 右上の <b>⋮</b> → <b>ホーム画面に追加</b>（または <b>アプリをインストール</b>）→ 追加！<br>• <b>iPhone（Safari）</b>: 下の <b>□↑</b>（共有）→ <b>ホーム画面に追加</b> → 追加！<br>• <b>PC（Chrome・Edge）</b>: アドレスバー右の <b>⊕（インストール）</b> アイコン → インストール後、<b>タスクバーのアイコンを右クリック →「タスクバーにピン留め」</b>！</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 今すぐインストール</button></div><span class="card-cap">https://www.azc.kr/sheet/ を開いて一度インストールすれば、本物のアプリのようにアイコンからすぐ開けます！</span></div>`
+          install: `<div class="guide-card"><a class="azc-app-link" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener"><img src="icon-192.png" alt="" width="56" height="56"><span class="txt"><span class="nm">AZC 楽譜集</span><span class="url">www.azc.kr/sheet/</span></span><span class="go" aria-hidden="true">↗</span></a><div class="guide-card-title">5. 📲 アプリとしてインストール（Android・iPhone・PC）</div><div><b>一度インストールすれば、ホーム画面のアイコンから本物のアプリのようにすぐ開けます。</b><br>• <b>Android・Galaxy（Chrome）</b>: 右上の <b>⋮</b> → <b>ホーム画面に追加</b>（または <b>アプリをインストール</b>）→ 追加！<br>• <b>iPhone（Safari）</b>: 下の <b>□↑</b>（共有）→ <b>ホーム画面に追加</b> → 追加！<br>• <b>PC（Chrome・Edge）</b>: アドレスバー右の <b>⊕（インストール）</b> アイコン → インストール後、<b>タスクバーのアイコンを右クリック →「タスクバーにピン留め」</b>！</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 今すぐインストール</button></div><span class="card-cap">https://www.azc.kr/sheet/ を開いて一度インストールすれば、本物のアプリのようにアイコンからすぐ開けます！</span></div>`
         }
       }
     };
@@ -4879,6 +4891,8 @@
       const body = document.getElementById("installBody");
       if (!body) return;
       let html = "";
+      const cardName = t.installCardName || "AZC 악보집";
+      html += '<a class="azc-app-link" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener"><img src="icon-192.png" alt="" width="56" height="56"><span class="txt"><span class="nm">' + escapeHtml(cardName) + '</span><span class="url">www.azc.kr/sheet/</span></span><span class="go" aria-hidden="true">↗</span></a>';
       if (installStandalone) {
         html += '<div class="guide-card install-standalone">' + escapeHtml(t.installStandalone || "") + '</div>';
       } else {
