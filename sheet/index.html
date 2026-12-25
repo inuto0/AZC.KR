@@ -856,6 +856,13 @@
     .guide-body { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     .guide-card { background: var(--fill); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.5; }
     .guide-card-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    /* v1.1.3 PWA 설치 안내 시트 */
+    .install-sheet { max-height: 90vh; display: flex; flex-direction: column; gap: 12px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+    .install-body { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .install-body .guide-card { font-size: 13px; line-height: 1.55; }
+    .install-body .guide-card b { font-weight: 800; }
+    .guide-install-btn { max-width: 340px; margin-top: 4px; }
+    #btnInstallPrompt[hidden] { display: none; }
     .sheet-title-chev { font-size: 18px; color: var(--quiet); font-weight: 600; flex-shrink: 0; }
     .pr-sheet { max-height: 92vh; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
     .pr-seg-bar { display: grid; gap: 4px; width: 100%; }
@@ -1564,7 +1571,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.2</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.3</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1575,7 +1582,7 @@
           </button>
         </div>
       </div>
-      <div class="hero-lifetime-bar" id="heroLifetimeBar">🎁 평생 이용권 활성 · 내 곡 무제한</div>
+      <div class="hero-lifetime-bar" id="heroLifetimeBar">🎁 1년 무료 이용권 활성 · 내 곡 무제한</div>
       <div class="hero-stats">
         <button class="stat-box" id="boxAll" type="button">
           <div class="stat-label">전체 악보</div>
@@ -1656,7 +1663,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.2</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.3</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -1799,6 +1806,14 @@
           <span class="guide-banner-cta" id="guideBannerCta">사용 가이드 ›</span>
         </button>
 
+        <button class="menu-item" id="menuInstall" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuInstallTitle">📲 앱으로 설치하기</span>
+            <span class="menu-item-sub" id="menuInstallSub">홈 화면에 악보집 아이콘으로 추가</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+
         <button class="menu-item" id="btnMenuTitle" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuTitleEditLabel">악보장 이름 수정</span>
@@ -1816,7 +1831,7 @@
         <button class="menu-item" id="btnMenuGift" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuGiftTitle">🎁 선물 코드로 활성화</span>
-            <span class="menu-item-sub" id="menuGiftSub">조율 고객 감사 선물 · 평생 이용권</span>
+            <span class="menu-item-sub" id="menuGiftSub">조율 고객 감사 선물 · 1년 무료 이용권</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -1909,8 +1924,24 @@
         <button class="guide-tab" type="button" data-gtab="practice">연습·난이도</button>
         <button class="guide-tab" type="button" data-gtab="add">추가·링크</button>
         <button class="guide-tab" type="button" data-gtab="settings">설정·문의</button>
+        <button class="guide-tab" type="button" data-gtab="install">📲 앱 설치</button>
       </div>
       <div class="guide-body" id="guideBody"></div>
+    </div>
+  </div>
+
+  <!-- v1.1.3 PWA Install Guide Sheet -->
+  <div class="backdrop" id="installBackdrop" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="sheet install-sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="installTitle">📲 AZC 악보집 앱으로 설치하기</h2>
+        <button class="icon-btn" id="btnCloseInstall" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="install-body" id="installBody"></div>
+      <button class="btn-primary" id="btnInstallPrompt" type="button" hidden>📲 지금 바로 설치하기</button>
+      <div class="card-cap" id="installNote" style="font-size:11.5px;line-height:1.45;"></div>
     </div>
   </div>
 
@@ -2532,7 +2563,7 @@
         titleRequired: "곡명을 입력해 주세요",
         pdPackLocked: "나머지 20곡은 확장팩(₩10,000)에서 열려요.",
         pdNote: "무료 PD 50곡 (입문 20 · 초급 20 · 중급 5 · 고급 5) · 확장팩에서 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
-        pdNoteUnlocked: "평생 이용권 활성 · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
+        pdNoteUnlocked: "1년 무료 이용권 활성 · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
         pdNoteYearUnlocked: "1년 무료 이용권 활성 ({date}까지) · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
         pdTabFree: "PD 50곡", pdTabAll: "PD 100곡+",
         emptyMineTitle: "아직 내 악보가 없어요",
@@ -2549,11 +2580,31 @@
         famPrivacyTitle: "🔒 개인정보 처리방침", famPrivacySub: "azc.kr 개인정보 처리방침",
         famTermsTitle: "📄 이용약관", famTermsSub: "azc.kr 이용약관",
         famHomeTitle: "🌐 azc.kr 홈페이지", famHomeSub: "www.azc.kr 열기",
+        guideTabs: { list: "악보 목록", practice: "연습·난이도", add: "추가·링크", settings: "설정·문의", install: "📲 앱 설치" },
+        installMenuTitle: "📲 앱으로 설치하기",
+        installMenuSub: "홈 화면에 악보집 아이콘으로 추가",
+        installTitle: "📲 AZC 악보집 앱으로 설치하기",
+        installLead: "한 번만 설치해 두면 홈 화면 아이콘으로 진짜 앱처럼 바로 열려요. (오프라인에서도 열려요)",
+        installStandalone: "📲 이미 악보집 앱으로 실행 중이에요! 홈 화면의 악보집 아이콘으로 열고 있어요. 다른 기기에도 설치하려면 https://www.azc.kr/sheet/ 를 열어 주세요.",
+        installAndroidTitle: "갤럭시 · 안드로이드 (Chrome)",
+        installAndroidSteps: "오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → 추가!",
+        installIosTitle: "아이폰 · iPad (Safari)",
+        installIosSteps: "아래 <b>□↑</b>(공유) → <b>홈 화면에 추가</b> → 추가!",
+        installPcTitle: "PC (Chrome · Edge)",
+        installPcSteps: "주소창 오른쪽 <b>⊕(설치)</b> 아이콘 → 설치 후 <b>작업표시줄 아이콘 우클릭 → \"작업 표시줄에 고정\"</b>!",
+        installPromptHint: "아래 버튼을 누르면 설치 창이 바로 떠요.",
+        installNow: "📲 지금 바로 설치하기",
+        installNote: "https://www.azc.kr/sheet/ 를 열어 한 번만 설치해 두면 진짜 앱처럼 아이콘으로 바로 열려요!",
+        installToastAccepted: "설치를 시작했어! 잠시 뒤 홈 화면에 악보집 아이콘이 생겨.",
+        installToastDismissed: "설치는 언제든 다시 할 수 있어. 메뉴의 📲 앱으로 설치하기를 다시 눌러 줘.",
+        installToastFail: "지금은 설치 창을 열 수 없어. 브라우저 메뉴에서 ‘홈 화면에 추가’를 눌러 줘.",
+        installToastDone: "악보집 앱 설치 완료! 홈 화면에서 바로 열 수 있어.",
         guides: {
           list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 <b>내 악보 | PD 50곡</b> 탭으로 오가고, 박스(전체·연습중·완곡)와 장르·난이도(🌱 입문·📘 초급·🔥 중급·👑 고급) 칩, 검색창으로 원하는 곡을 찾아요.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 연습 횟수·난이도·메모</div>곡을 눌러 상세창에서 상태(미연습·연습중·완곡), 난이도(초급·중급·고급), <b>+1 오늘 연습</b> 버튼과 BPM·마디 메모를 저장할 수 있어요.</div><div class="guide-card"><div class="guide-card-title">연습 진행 모드 (속도 · 채점)</div>상세창의 <b>연습 진행 모드</b>에서 느리게(60)·보통(90)·빠르게(120)와 16·24·32구간을 고르세요.<br>• <b>악보 사진</b>을 불러오면 왼쪽 위부터 145% 줌인해 진행에 맞춰 자동 스크롤돼요.<br>• 지나간 구간은 <b>파랑</b>, <b>음이탈·지연 표시</b> 버튼이나 칸 터치로 <b>빨강</b> 표시!<br>• 완료 시 <b>파랑/빨강 개수 · %</b>와 5등급(🏆 마에스트로 · 🌟 참 잘했어요 · 👏 좋아요 · 💪 노력이 필요해요 · 🐢 천천히 다시 도전)이 표시돼요.</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 새 악보 추가·Drive 열기</div>오른쪽 위 <b>+</b> 버튼으로 곡명·아티스트·분류·난이도·URL을 등록하세요. 상세창의 Google Drive 버튼이나 아래 원본 주소로 악보를 열 수 있어요.</div>`,
-          settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>≡</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 선물 코드, 해바 도우미, 문제 신고 · 의견 보내기, 업무 제휴, 약관을 이용할 수 있어요.</div>`
+          settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>≡</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 선물 코드, 해바 도우미, 문제 신고 · 의견 보내기, 업무 제휴, 약관을 이용할 수 있어요.</div>`,
+          install: `<div class="guide-card"><div class="guide-card-title">5. 📲 앱으로 설치하기 (Android · iPhone · PC)</div><div><b>한 번만 설치해 두면 홈 화면 아이콘으로 진짜 앱처럼 바로 열려요.</b><br>• <b>갤럭시(안드로이드 · Chrome)</b>: 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → 추가!<br>• <b>아이폰(Safari)</b>: 아래 <b>□↑</b>(공유) → <b>홈 화면에 추가</b> → 추가!<br>• <b>PC(Chrome · Edge)</b>: 주소창 오른쪽 <b>⊕(설치)</b> 아이콘 → 설치 후 <b>작업표시줄 아이콘 우클릭 → "작업 표시줄에 고정"</b>!</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 지금 바로 설치하기</button></div><span class="card-cap">https://www.azc.kr/sheet/ 를 열어 한 번만 설치해 두면 진짜 앱처럼 아이콘으로 바로 열려요!</span></div>`
         }
       },
       en: {
@@ -2568,7 +2619,7 @@
         titleRequired: "Please enter a title",
         pdPackLocked: "The remaining 20 songs open with the Expansion Pack (₩10,000).",
         pdNote: "Free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) · The Expansion Pack opens all PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25). Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
-        pdNoteUnlocked: "Lifetime pass active · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
+        pdNoteUnlocked: "1-year free pass active · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
         pdNoteYearUnlocked: "1-year free pass active (until {date}) · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
         pdTabFree: "PD 50 songs", pdTabAll: "PD 100+ songs",
         emptyMineTitle: "No sheets yet",
@@ -2585,11 +2636,31 @@
         famPrivacyTitle: "🔒 Privacy Policy", famPrivacySub: "azc.kr privacy policy",
         famTermsTitle: "📄 Terms of Service", famTermsSub: "azc.kr terms of service",
         famHomeTitle: "🌐 azc.kr Homepage", famHomeSub: "Open www.azc.kr",
+        guideTabs: { list: "My Sheets", practice: "Practice & Levels", add: "Add & Links", settings: "Settings & Help", install: "📲 Install App" },
+        installMenuTitle: "📲 Install as an app",
+        installMenuSub: "Add the Sheet Music icon to your home screen",
+        installTitle: "📲 Install AZC Sheet Music as an app",
+        installLead: "Install once and it opens from your home screen icon like a real app. (Works offline too)",
+        installStandalone: "📲 You're already running the Sheet Music app! It was opened from the home screen icon. To install on another device, open https://www.azc.kr/sheet/ there.",
+        installAndroidTitle: "Android · Galaxy (Chrome)",
+        installAndroidSteps: "Top right <b>⋮</b> → <b>Add to Home screen</b> (or <b>Install app</b>) → Add!",
+        installIosTitle: "iPhone · iPad (Safari)",
+        installIosSteps: "Bottom <b>□↑</b> (Share) → <b>Add to Home Screen</b> → Add!",
+        installPcTitle: "PC (Chrome · Edge)",
+        installPcSteps: "Click the <b>⊕ (Install)</b> icon on the right of the address bar → after install, right-click the taskbar icon → <b>\"Pin to taskbar\"</b>!",
+        installPromptHint: "Tap the button below to open the install prompt.",
+        installNow: "📲 Install now",
+        installNote: "Open https://www.azc.kr/sheet/ and install once — it will then open straight from its icon like a real app!",
+        installToastAccepted: "Install started! The Sheet Music icon will appear on your home screen soon.",
+        installToastDismissed: "You can install anytime — tap 📲 Install as an app in the menu again.",
+        installToastFail: "The install prompt can't open right now. Use ‘Add to Home screen’ from your browser menu.",
+        installToastDone: "Sheet Music app installed! Open it from your home screen.",
         guides: {
           list: `<div class="guide-card"><div class="guide-card-title">1. Summary & Filters</div>Switch between the top <b>My Sheets</b> and <b>PD</b> tabs; tap the boxes (All / Practicing / Mastered) or filter chips (genre & level: 🌱 입문 / 📘 초급 / 🔥 중급 / 👑 고급) to narrow your list.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. Practice & Difficulty</div>Open any song to update its status, level, tap <b>+1 Practice</b>, and save BPM/bar notes.</div><div class="guide-card"><div class="guide-card-title">Practice Progress Mode</div>Pick Slow(60) / Normal(90) / Fast(120) and 16/24/32 segments.<br>• Attach a sheet photo to zoom in from top-left and auto-scroll.<br>• Passed bars turn <b>blue</b>; tap <b>Miss/Delay</b> (or any bar) to mark <b>red</b>.<br>• Finish to see counts, %, and a witty 5-tier grade (🏆 🌟 👏 💪 🐢).</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. Add Sheets & Drive Links</div>Tap <b>+</b> at the top right to add new sheet music with a Drive URL. Open files via the Drive button or URL box in the detail sheet.</div>`,
-          settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, report an issue, send feedback, or open guides from the <b>≡</b> menu at the top right.</div>`
+          settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, report an issue, send feedback, or open guides from the <b>≡</b> menu at the top right.</div>`,
+          install: `<div class="guide-card"><div class="guide-card-title">5. 📲 Install as an app (Android · iPhone · PC)</div><div><b>Install once and it opens from your home screen icon like a real app.</b><br>• <b>Android · Galaxy (Chrome)</b>: top right <b>⋮</b> → <b>Add to Home screen</b> (or <b>Install app</b>) → Add!<br>• <b>iPhone (Safari)</b>: bottom <b>□↑</b> (Share) → <b>Add to Home Screen</b> → Add!<br>• <b>PC (Chrome · Edge)</b>: click <b>⊕ (Install)</b> on the right of the address bar → right-click the taskbar icon → <b>"Pin to taskbar"</b>!</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 Install now</button></div><span class="card-cap">Open https://www.azc.kr/sheet/ and install once — it will then open straight from its icon like a real app!</span></div>`
         }
       },
       ja: {
@@ -2604,7 +2675,7 @@
         titleRequired: "曲名を入力してください",
         pdPackLocked: "残りの20曲は拡張パック（₩10,000）で公開されます。",
         pdNote: "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）· 拡張パックで全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されます。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
-        pdNoteUnlocked: "生涯利用券 有効 · 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
+        pdNoteUnlocked: "1年間無料利用券 有効 · 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
         pdNoteYearUnlocked: "1年間無料利用券 有効（{date}まで）· 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
         pdTabFree: "PD 50曲", pdTabAll: "PD 100曲+",
         emptyMineTitle: "マイ楽譜はまだありません",
@@ -2621,11 +2692,31 @@
         famPrivacyTitle: "🔒 プライバシーポリシー", famPrivacySub: "azc.kr プライバシーポリシー",
         famTermsTitle: "📄 利用規約", famTermsSub: "azc.kr 利用規約",
         famHomeTitle: "🌐 azc.kr ホームページ", famHomeSub: "www.azc.kr を開く",
+        guideTabs: { list: "楽譜リスト", practice: "練習・難易度", add: "追加・リンク", settings: "設定・お問い合わせ", install: "📲 アプリをインストール" },
+        installMenuTitle: "📲 アプリとしてインストール",
+        installMenuSub: "ホーム画面に楽譜アイコンを追加",
+        installTitle: "📲 AZC 楽譜集をアプリとしてインストール",
+        installLead: "一度インストールすれば、ホーム画面のアイコンから本物のアプリのようにすぐ開けます。（オフラインでもOK）",
+        installStandalone: "📲 すでに楽譜集アプリとして実行中です！ホーム画面のアイコンから開いています。他の端末にも入れるには https://www.azc.kr/sheet/ を開いてください。",
+        installAndroidTitle: "Android・Galaxy（Chrome）",
+        installAndroidSteps: "右上の <b>⋮</b> → <b>ホーム画面に追加</b>（または <b>アプリをインストール</b>）→ 追加！",
+        installIosTitle: "iPhone・iPad（Safari）",
+        installIosSteps: "下の <b>□↑</b>（共有）→ <b>ホーム画面に追加</b> → 追加！",
+        installPcTitle: "PC（Chrome・Edge）",
+        installPcSteps: "アドレスバー右の <b>⊕（インストール）</b> アイコン → インストール後、<b>タスクバーのアイコンを右クリック →「タスクバーにピン留め」</b>！",
+        installPromptHint: "下のボタンを押すとインストール画面がすぐ開きます。",
+        installNow: "📲 今すぐインストール",
+        installNote: "https://www.azc.kr/sheet/ を開いて一度インストールすれば、本物のアプリのようにアイコンからすぐ開けます！",
+        installToastAccepted: "インストールを開始しました！まもなくホーム画面に楽譜集のアイコンが表示されます。",
+        installToastDismissed: "インストールはいつでもできます。メニューの 📲 アプリとしてインストール を再度押してください。",
+        installToastFail: "今はインストール画面を開けません。ブラウザのメニューから「ホーム画面に追加」を押してください。",
+        installToastDone: "楽譜集アプリをインストールしました！ホーム画面からすぐ開けます。",
         guides: {
           list: `<div class="guide-card"><div class="guide-card-title">1. 絞り込み・検索</div>上部の<b>내 악보 | PD</b>タブで切り替え、カード（全体・練習中・完奏）やジャンル・難易度（🌱 입문・📘 초급・🔥 중급・👑 고급）チップで素早く検索できます。</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 練習回数・難易度・メモ</div>曲を開いて状態・難易度・<b>+1 今日の練習</b>・BPMメモを保存できます。</div><div class="guide-card"><div class="guide-card-title">練習進行モード（速度・採点）</div>ゆっくり(60)・ふつう(90)・はやい(120)と16/24/32区間を選択できます。<br>• 楽譜写真を読み込むと左上から145%ズームで自動スクロール。<br>• 通過した区間は<b>青</b>、ミス・遅れボタンやマスをタッチで<b>赤</b>に記録！<br>• 終了時に<b>青/赤の数・%</b>と5段階評価（🏆 🌟 👏 💪 🐢）が表示されます。</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜追加・Driveリンク</div>右上の<b>+</b>ボタンから曲を追加できます。詳細画面のGoogle DriveボタンまたはURLから楽譜を開けます。</div>`,
-          settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>右上の<b>≡</b>メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、不具合の報告・ご意見の送信、アプリ情報のコピーができます。</div>`
+          settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>右上の<b>≡</b>メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、不具合の報告・ご意見の送信、アプリ情報のコピーができます。</div>`,
+          install: `<div class="guide-card"><div class="guide-card-title">5. 📲 アプリとしてインストール（Android・iPhone・PC）</div><div><b>一度インストールすれば、ホーム画面のアイコンから本物のアプリのようにすぐ開けます。</b><br>• <b>Android・Galaxy（Chrome）</b>: 右上の <b>⋮</b> → <b>ホーム画面に追加</b>（または <b>アプリをインストール</b>）→ 追加！<br>• <b>iPhone（Safari）</b>: 下の <b>□↑</b>（共有）→ <b>ホーム画面に追加</b> → 追加！<br>• <b>PC（Chrome・Edge）</b>: アドレスバー右の <b>⊕（インストール）</b> アイコン → インストール後、<b>タスクバーのアイコンを右クリック →「タスクバーにピン留め」</b>！</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 今すぐインストール</button></div><span class="card-cap">https://www.azc.kr/sheet/ を開いて一度インストールすれば、本物のアプリのようにアイコンからすぐ開けます！</span></div>`
         }
       }
     };
@@ -2675,7 +2766,12 @@
       const aUrlErrEl = document.getElementById("aUrlErr"); if (aUrlErrEl && !aUrlErrEl.hidden) aUrlErrEl.textContent = t.urlErr;
       const aLvAutoEl = document.getElementById("aLevelAuto"); if (aLvAutoEl && !aLvAutoEl.hidden) aLvAutoEl.textContent = t.levelAuto;
       document.querySelectorAll("#langSeg .tr-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
+      document.querySelectorAll("#guideTabs .guide-tab").forEach(tab => {
+        const k = tab.dataset.gtab;
+        if (t.guideTabs && t.guideTabs[k]) tab.textContent = t.guideTabs[k];
+      });
       document.getElementById("guideBody").innerHTML = t.guides[currentGuideTab] || t.guides.list;
+      if (typeof psInstallApplyLang === "function") psInstallApplyLang();
       if (typeof psUpdateLifetimeDom === "function") psUpdateLifetimeDom();
       if (typeof renderPdCounts === "function") renderPdCounts();
       if (typeof renderPdSongs === "function" && typeof currentSource !== "undefined" && currentSource === "pd") renderPdSongs();
@@ -3717,28 +3813,28 @@
         inviteTip: `더 세부적인 설명은 피클을 활용하세요.`,
         inviteBtn: `🎁 피클 무료 시작하기`,
         giftTitle: `🎁 선물 코드로 활성화`,
-        giftDesc: `영통피아노조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000)을 1회용 코드로 이 기기에서 평생 무료로 이용하실 수 있어요. (내 곡 무제한)`,
+        giftDesc: `영통피아노조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000)을 선물 코드로 등록일부터 1년 무료로 이용하실 수 있어요. (내 곡 무제한)`,
         giftPlaceholder: `YT-XXXX-XXXX`,
         giftBtn: `활성화`,
         giftBusy: `확인 중…`,
         giftOneLine: `※ 1회용 — 실제 사용하실 기기(예: 자녀분 폰)에서 눌러 주세요.`,
         giftExample: `예) 부모님이 받으신 경우, 1회용 코드이므로 실제 사용하실 자녀분 핸드폰으로 링크를 전달해 열어 활성화해 주세요. (부모님 폰에서 먼저 누르시면 자녀분 폰에서는 '이미 사용됨'으로 뜹니다.)`,
         giftUrlBanner: `🎁 선물 코드가 입력되었어요. 실제 사용하실 기기(예: 자녀분 폰)인지 확인 후 [활성화]를 눌러 주세요.`,
-        giftOnTitle: `🎁 평생 이용권이 활성화되어 있어요`,
+        giftOnTitle: `🎁 1년 무료 이용권이 활성화되어 있어요`,
         giftOnDesc: `조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000) 무료 이용권이 이 기기에 적용되었어요. 내 곡이 무제한으로 열려요.`,
         giftOnCode: `등록 코드: {code}`,
-        giftBadgeOn: `🎁 평생 이용권 활성`,
-        giftHeroBar: `🎁 평생 이용권 활성 · 내 곡 무제한`,
+        giftBadgeOn: `🎁 1년 무료 이용권 활성`,
+        giftHeroBar: `🎁 1년 무료 이용권 활성 · 내 곡 무제한`,
         giftMenuTitle: `🎁 선물 코드로 활성화`,
-        giftMenuSub: `조율 고객 감사 선물 · 평생 이용권`,
+        giftMenuSub: `조율 고객 감사 선물 · 1년 무료 이용권`,
         giftErrInvalid: `유효하지 않은 코드입니다. 코드를 다시 확인해 주세요.`,
         giftErrUsed: `이미 사용된 선물 코드입니다. (다른 기기에서 활성화됨)`,
         giftErrRevoked: `사용 중지된 코드입니다.`,
         giftErrNet: `확인에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.`,
         giftErrNetMini: `확인에 실패했어요. 미니앱에서는 연결이 제한될 수 있으니 azc.kr/sheet/ 웹에서 같은 코드를 입력해 주세요.`,
-        giftOkToast: `🎁 평생 이용권이 활성화되었어요! 내 곡 무제한`,
+        giftOkToast: `🎁 1년 무료 이용권이 활성화되었어요! 내 곡 무제한`,
         giftLimitToast: `무료 내 곡 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 곡을 무제한으로 열어 보세요.`,
-        giftStepsAria: `선물 코드 사용 순서: 1 부모님 폰에서 받기, 2 자녀분 폰에서 열기, 3 평생 이용권 활성`,
+        giftStepsAria: `선물 코드 사용 순서: 1 부모님 폰에서 받기, 2 자녀분 폰에서 열기, 3 1년 무료 이용권 활성`,
         giftGs1Title: `1. 부모님 폰 — 링크 받기`,
         giftGs1Sub: `카톡·문자로 선물 링크 받기`,
         giftGs1Badge: `여기서 누르지 않기!`,
@@ -3746,7 +3842,7 @@
         giftGs2Title: `2. 자녀분 폰 — 링크 열기`,
         giftGs2Sub: `링크 열기 → 「🎁 선물 코드로 활성화」에서 [활성화] 1번 탭`,
         giftGsArrowDone: `완료`,
-        giftGs3Title: `3. 평생 이용권 활성`,
+        giftGs3Title: `3. 1년 무료 이용권 활성`,
         giftGs3Sub: `🎁 내 곡 무제한 초록 배지 ON!`,
         giftCampaignOk: `🎁 영통피아노조율 새해 선물! AZC 악보집 확장팩이 활성화됐어요. (2027-01-31까지 등록 무료)`,
         giftCampaignExpired: `새해 선물 코드(YT2027) 등록 기간(2027-01-31)이 종료됐어요.`,
@@ -3834,28 +3930,28 @@
         inviteTip: `Use Pickle for more detailed explanations.`,
         inviteBtn: `🎁 Try Pickle for Free`,
         giftTitle: `🎁 Activate with a Gift Code`,
-        giftDesc: `A thank-you gift from Yeongtong Piano Tuning — use this one-time code on this device to enjoy the planned ₩10,000 Expansion Pack free for life. (Unlimited own songs)`,
+        giftDesc: `A thank-you gift from Yeongtong Piano Tuning — enter a gift code to enjoy the planned ₩10,000 Expansion Pack free for 1 year from registration. (Unlimited own songs)`,
         giftPlaceholder: `YT-XXXX-XXXX`,
         giftBtn: `Activate`,
         giftBusy: `Checking…`,
         giftOneLine: `※ One-time use — tap on the device that will actually use it (e.g. your child's phone).`,
         giftExample: `e.g. If a parent received it: the code works only once, so forward the link to your child's phone and open and activate it there. (If it is tapped first on the parent's phone, the child's phone will show 'already used'.)`,
         giftUrlBanner: `🎁 Your gift code is filled in. Please check this is the device that will use it (e.g. your child's phone), then tap [Activate].`,
-        giftOnTitle: `🎁 Lifetime pass is active`,
+        giftOnTitle: `🎁 Your 1-year free pass is active`,
         giftOnDesc: `Thank-you gift — your free pass for the planned ₩10,000 Expansion Pack is active on this device. Unlimited own songs are unlocked.`,
         giftOnCode: `Registered code: {code}`,
-        giftBadgeOn: `🎁 Lifetime pass ON`,
-        giftHeroBar: `🎁 Lifetime pass active · unlimited own songs`,
+        giftBadgeOn: `🎁 1-year free pass ON`,
+        giftHeroBar: `🎁 1-year free pass active · unlimited own songs`,
         giftMenuTitle: `🎁 Activate with a Gift Code`,
-        giftMenuSub: `Thank-you gift for tuning customers · lifetime pass`,
+        giftMenuSub: `Thank-you gift for tuning customers · 1-year free pass`,
         giftErrInvalid: `Invalid code. Please check the code again.`,
         giftErrUsed: `This gift code has already been used. (Activated on another device)`,
         giftErrRevoked: `This code has been revoked.`,
         giftErrNet: `Could not verify. Check your internet connection and try again.`,
         giftErrNetMini: `Could not verify. The mini-app may be offline — enter the same code at azc.kr/sheet/ on the web.`,
-        giftOkToast: `🎁 Lifetime pass activated! Unlimited own songs`,
+        giftOkToast: `🎁 Your 1-year free pass is activated! Unlimited own songs`,
         giftLimitToast: `You've reached the free limit of 20 own songs. Unlock unlimited own songs with an Expansion Pack gift code.`,
-        giftStepsAria: `Gift code steps: 1 receive on the parent's phone, 2 open on the child's phone, 3 lifetime pass active`,
+        giftStepsAria: `Gift code steps: 1 receive on the parent's phone, 2 open on the child's phone, 3 1-year free pass active`,
         giftGs1Title: `1. Parent's phone — receive the link`,
         giftGs1Sub: `Receive the gift link by KakaoTalk or text`,
         giftGs1Badge: `Don't tap here!`,
@@ -3863,7 +3959,7 @@
         giftGs2Title: `2. Child's phone — open the link`,
         giftGs2Sub: `Open the link → tap [Activate] once in 「🎁 Activate with a Gift Code」`,
         giftGsArrowDone: `Done`,
-        giftGs3Title: `3. Lifetime pass active`,
+        giftGs3Title: `3. 1-year free pass active`,
         giftGs3Sub: `🎁 Unlimited own songs — green badge ON!`,
         giftCampaignOk: `🎁 Yeongtong Piano Tuning New Year gift! The AZC Sheet Expansion Pack is now active. (Free registration until 2027-01-31)`,
         giftCampaignExpired: `The New Year gift code (YT2027) registration period (ended 2027-01-31) is over.`,
@@ -3951,28 +4047,28 @@
         inviteTip: `より詳しい説明はPickleをご利用ください。`,
         inviteBtn: `🎁 Pickleを無料で始める`,
         giftTitle: `🎁 ギフトコードで有効化`,
-        giftDesc: `ヨントン・ピアノ調律のお客様への感謝ギフト — 1回限りのコードで、この端末で正式有料化予定の拡張パック（₩10,000）を生涯無料でご利用いただけます。（マイ曲 無制限）`,
+        giftDesc: `ヨントン・ピアノ調律のお客様への感謝ギフト — ギフトコードを入力すると、正式有料化予定の拡張パック（₩10,000）を登録日から1年間無料でご利用いただけます。（マイ曲 無制限）`,
         giftPlaceholder: `YT-XXXX-XXXX`,
         giftBtn: `有効化`,
         giftBusy: `確認中…`,
         giftOneLine: `※ 1回限り — 実際に使う端末（例：お子様のスマホ）で押してください。`,
         giftExample: `例）ご両親が受け取った場合、コードは1回限りなので、実際に使うお子様のスマホにリンクを転送して開き、有効化してください。（ご両親のスマホで先に押すと、お子様のスマホでは「すでに使用済み」と表示されます。）`,
         giftUrlBanner: `🎁 ギフトコードが入力されました。実際に使う端末（例：お子様のスマホ）か確認してから［有効化］を押してください。`,
-        giftOnTitle: `🎁 生涯利用券が有効です`,
+        giftOnTitle: `🎁 1年間無料利用券が有効です`,
         giftOnDesc: `感謝ギフト — 正式有料化予定の拡張パック（₩10,000）の無料利用券がこの端末に適用されました。マイ曲が無制限に開きます。`,
         giftOnCode: `登録コード: {code}`,
-        giftBadgeOn: `🎁 生涯利用券 有効`,
-        giftHeroBar: `🎁 生涯利用券 有効 · マイ曲 無制限`,
+        giftBadgeOn: `🎁 1年間無料利用券 有効`,
+        giftHeroBar: `🎁 1年間無料利用券 有効 · マイ曲 無制限`,
         giftMenuTitle: `🎁 ギフトコードで有効化`,
-        giftMenuSub: `調律のお客様への感謝ギフト · 生涯利用券`,
+        giftMenuSub: `調律のお客様への感謝ギフト · 1年間無料利用券`,
         giftErrInvalid: `無効なコードです。コードをもう一度確認してください。`,
         giftErrUsed: `すでに使用されたギフトコードです。（別の端末で有効化済み）`,
         giftErrRevoked: `使用停止されたコードです。`,
         giftErrNet: `確認に失敗しました。インターネット接続を確認して再試行してください。`,
         giftErrNetMini: `確認に失敗しました。ミニアプリでは接続が制限される場合があります。azc.kr/sheet/ のウェブで同じコードを入力してください。`,
-        giftOkToast: `🎁 生涯利用券が有効になりました！マイ曲 無制限`,
+        giftOkToast: `🎁 1年間無料利用券が有効になりました！マイ曲 無制限`,
         giftLimitToast: `無料のマイ曲20曲の上限に達しました。拡張パックのギフトコードでマイ曲を無制限にしましょう。`,
-        giftStepsAria: `ギフトコードの手順：1 ご両親のスマホで受け取る、2 お子様のスマホで開く、3 生涯利用券 有効`,
+        giftStepsAria: `ギフトコードの手順：1 ご両親のスマホで受け取る、2 お子様のスマホで開く、3 1年間無料利用券 有効`,
         giftGs1Title: `1. ご両親のスマホ — リンクを受け取る`,
         giftGs1Sub: `カカオトーク・SMSでギフトリンクを受け取る`,
         giftGs1Badge: `ここで押さないで！`,
@@ -3980,7 +4076,7 @@
         giftGs2Title: `2. お子様のスマホ — リンクを開く`,
         giftGs2Sub: `リンクを開く → 「🎁 ギフトコードで有効化」で［有効化］を1回タップ`,
         giftGsArrowDone: `完了`,
-        giftGs3Title: `3. 生涯利用券 有効`,
+        giftGs3Title: `3. 1年間無料利用券 有効`,
         giftGs3Sub: `🎁 マイ曲 無制限 緑バッジ ON！`,
         giftCampaignOk: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 拡張パックが有効になりました。（2027-01-31まで無料登録）`,
         giftCampaignExpired: `新年ギフトコード（YT2027）の登録期間（2027-01-31）が終了しました。`,
@@ -4217,7 +4313,7 @@
       if (bar) {
         bar.textContent = camp
           ? psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 이용권 활성 · 내 곡 무제한 ({date}까지)")
-          : (d.giftHeroBar || "🎁 평생 이용권 활성 · 내 곡 무제한");
+          : (d.giftHeroBar || "🎁 1년 무료 이용권 활성 · 내 곡 무제한");
         bar.classList.toggle("show", on);
       }
       const mt = document.getElementById("menuGiftTitle");
@@ -4225,7 +4321,7 @@
       const ms = document.getElementById("menuGiftSub");
       if (ms) ms.textContent = camp
         ? psGiftYearTxt(d.giftYearMenuSub || "조율 고객 감사 선물 · 1년 무료 이용권 ({date}까지)")
-        : (d.giftMenuSub || "조율 고객 감사 선물 · 평생 이용권");
+        : (d.giftMenuSub || "조율 고객 감사 선물 · 1년 무료 이용권");
     }
     function psOpenGiftTab() {
       try {
@@ -4356,7 +4452,7 @@
         psSetGiftBusy(false);
         if (res && res.ok && res.plan === "lifetime") {
           psApplyLifetimeUnlock(code);
-          showToast(d.giftOkToast || "🎁 평생 이용권이 활성화되었어요! 내 곡 무제한");
+          showToast(d.giftOkToast || "🎁 1년 무료 이용권이 활성화되었어요! 내 곡 무제한");
           return;
         }
         const err = res && res.error;
@@ -4737,6 +4833,129 @@
         });
       });
       ytAdStart();
+    })();
+    // ---- v1.1.3 PWA '앱으로 설치하기' (해바와 동일 UX: beforeinstallprompt 원클릭 + 기기별 설치 안내 시트) ----
+    var deferredInstallPrompt = null;
+    var installStandalone = false;
+    try {
+      installStandalone = !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    } catch (e) { installStandalone = false; }
+    function psInstallLang() { return UI_LANG[currentLang] || UI_LANG.ko; }
+    function psInstallCanPrompt() { return !!deferredInstallPrompt && !installStandalone; }
+    function psInstallTrack(source, extra) {
+      try {
+        if (typeof gtag === "function") {
+          var p = { source: source || "menu" };
+          if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) p[k] = extra[k]; } }
+          gtag("event", "pwa_install_click", p);
+        }
+      } catch (e) {}
+    }
+    function psInstallApplyLang() {
+      const t = psInstallLang();
+      const mt = document.getElementById("menuInstallTitle");
+      if (mt) mt.textContent = t.installMenuTitle || "📲 앱으로 설치하기";
+      const ms = document.getElementById("menuInstallSub");
+      if (ms) ms.textContent = t.installMenuSub || "홈 화면에 악보집 아이콘으로 추가";
+      const cl = document.getElementById("btnCloseInstall");
+      if (cl) cl.setAttribute("aria-label", t.close || "닫기");
+      psInstallRenderGuide();
+    }
+    function psInstallRenderGuide() {
+      const t = psInstallLang();
+      const title = document.getElementById("installTitle");
+      if (title) title.textContent = t.installTitle || "📲 AZC 악보집 앱으로 설치하기";
+      const note = document.getElementById("installNote");
+      if (note) note.textContent = t.installNote || "";
+      const btn = document.getElementById("btnInstallPrompt");
+      const can = psInstallCanPrompt();
+      if (btn) {
+        btn.hidden = !can;
+        btn.textContent = t.installNow || "📲 지금 바로 설치하기";
+      }
+      const body = document.getElementById("installBody");
+      if (!body) return;
+      let html = "";
+      if (installStandalone) {
+        html += '<div class="guide-card install-standalone">' + escapeHtml(t.installStandalone || "") + '</div>';
+      } else {
+        html += '<div class="guide-card"><div class="guide-card-title">' + escapeHtml(t.installMenuTitle || "📲 앱으로 설치하기") + '</div><div>' + escapeHtml(t.installLead || "") + (can ? '<br><span class="card-cap">' + escapeHtml(t.installPromptHint || "") + '</span>' : '') + '</div></div>';
+      }
+      html += '<div class="guide-card"><div class="guide-card-title">🤖 ' + escapeHtml(t.installAndroidTitle || "Android · Chrome") + '</div><div>' + (t.installAndroidSteps || "") + '</div></div>';
+      html += '<div class="guide-card"><div class="guide-card-title">🍎 ' + escapeHtml(t.installIosTitle || "iPhone · Safari") + '</div><div>' + (t.installIosSteps || "") + '</div></div>';
+      html += '<div class="guide-card"><div class="guide-card-title">💻 ' + escapeHtml(t.installPcTitle || "PC · Chrome/Edge") + '</div><div>' + (t.installPcSteps || "") + '</div></div>';
+      body.innerHTML = html;
+    }
+    function psOpenInstallGuide(source) {
+      psInstallRenderGuide();
+      psInstallTrack(source || "menu", { method: installStandalone ? "standalone" : (psInstallCanPrompt() ? "guide_with_prompt" : "guide") });
+      const bd = document.getElementById("installBackdrop");
+      if (bd) bd.classList.add("open");
+    }
+    function psCloseInstallGuide() {
+      const bd = document.getElementById("installBackdrop");
+      if (bd) bd.classList.remove("open");
+    }
+    async function psPromptInstall(source) {
+      const t = psInstallLang();
+      if (installStandalone || !deferredInstallPrompt) { psOpenInstallGuide(source); return; }
+      const ev = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        ev.prompt();
+        const choice = await ev.userChoice;
+        const accepted = !!(choice && choice.outcome === "accepted");
+        psInstallTrack(source || "menu", { method: "prompt", outcome: accepted ? "accepted" : "dismissed" });
+        showToast(accepted ? (t.installToastAccepted || "설치를 시작했어!") : (t.installToastDismissed || "설치는 언제든 다시 할 수 있어."));
+      } catch (e) {
+        psInstallTrack(source || "menu", { method: "prompt_fail" });
+        showToast(t.installToastFail || "브라우저 메뉴에서 ‘홈 화면에 추가’를 눌러 줘.");
+      }
+      psCloseInstallGuide();
+      psInstallApplyLang();
+    }
+    (function initPwaInstall() {
+      window.addEventListener("beforeinstallprompt", function (ev) {
+        ev.preventDefault();
+        deferredInstallPrompt = ev;
+        if (installStandalone) installStandalone = false;
+        psInstallApplyLang();
+      });
+      window.addEventListener("appinstalled", function () {
+        deferredInstallPrompt = null;
+        installStandalone = true;
+        psCloseInstallGuide();
+        psInstallApplyLang();
+        psInstallTrack("app", { method: "installed" });
+        showToast(psInstallLang().installToastDone || "악보집 앱 설치 완료! 홈 화면에서 바로 열 수 있어.");
+      });
+      const mi = document.getElementById("menuInstall");
+      if (mi) mi.addEventListener("click", function () {
+        closeMenu();
+        if (installStandalone) { psOpenInstallGuide("menu"); return; }
+        if (deferredInstallPrompt) { psPromptInstall("menu"); return; }
+        psOpenInstallGuide("menu");
+      });
+      const btnPrompt = document.getElementById("btnInstallPrompt");
+      if (btnPrompt) btnPrompt.addEventListener("click", function () { psPromptInstall("guide_sheet"); });
+      const btnClose = document.getElementById("btnCloseInstall");
+      if (btnClose) btnClose.addEventListener("click", psCloseInstallGuide);
+      const bd = document.getElementById("installBackdrop");
+      if (bd) bd.addEventListener("click", function (e) { if (e.target === bd) psCloseInstallGuide(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && bd && bd.classList.contains("open")) psCloseInstallGuide();
+      });
+      const gb = document.getElementById("guideBody");
+      if (gb) gb.addEventListener("click", function (e) {
+        const t = (e.target && e.target.closest) ? e.target.closest("[data-install-cta]") : null;
+        if (!t) return;
+        const gd = document.getElementById("guideBackdrop");
+        if (gd) gd.classList.remove("open");
+        if (installStandalone) { psOpenInstallGuide("guide"); return; }
+        if (deferredInstallPrompt) { psPromptInstall("guide"); return; }
+        psOpenInstallGuide("guide");
+      });
+      psInstallApplyLang();
     })();
     psInitSheetRef();
     psInitGift();
