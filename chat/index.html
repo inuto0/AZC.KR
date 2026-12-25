@@ -526,6 +526,51 @@
     .faq-list { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
     .faq-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .faq-share-btn, .faq-install-btn { color: var(--accent); border-color: var(--accent); background: var(--card); }
+    /* ===== 해바 앱 아이콘 카드 (v1.2.8 — 설치 안내 답변 · 아이콘 우선 링크 카드) ===== */
+    .haeba-app-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 9px 0 4px;
+      padding: 10px 12px;
+      min-height: 66px;
+      box-sizing: border-box;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 2px 10px rgba(120, 80, 10, 0.08);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .haeba-app-card:active { transform: scale(0.985); background: var(--accent-soft); }
+    .haeba-app-card .hac-ico {
+      flex: 0 0 auto;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow: 0 4px 12px rgba(245, 179, 1, 0.24);
+    }
+    .haeba-app-card .hac-txt { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; }
+    .haeba-app-card .hac-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); line-height: 1.3; }
+    .haeba-app-card .hac-url { font-size: 12.5px; font-weight: 700; color: var(--accent); line-height: 1.35; overflow-wrap: anywhere; }
+    .haeba-app-card .hac-go {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
     .typing { display: inline-flex; align-items: center; gap: 4px; padding: 12px 14px; }
     .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); animation: tdot 1.1s infinite ease-in-out; }
     .typing span:nth-child(2) { animation-delay: 0.15s; }
@@ -1049,6 +1094,8 @@
       z-index: 2;
       flex: 0 0 auto;
       display: flex;
+      flex-direction: column;
+      gap: 2px;
       align-items: center;
       justify-content: center;
       min-width: 0;
@@ -1069,6 +1116,8 @@
       -webkit-tap-highlight-color: transparent;
     }
     .azc-web-strip:active { opacity: 0.78; }
+    .azc-web-strip-main { display: block; }
+    .azc-web-strip-sub { display: block; font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; color: #3D2C00; }
     @media (min-width: 820px) { .azc-web-strip { margin: 2px 18px 0; } }
   </style>
 </head>
@@ -1090,7 +1139,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.2.7</span>
+            <span class="ver">v1.2.8</span>
           </div>
         </div>
       </div>
@@ -1425,7 +1474,8 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.2.7 — 🖼️ 헤더 좌측 해바라기 아이콘 → AZC 패밀리 공통 로고(azc-logo.jpg · https://www.azc.kr/ 링크) 교체 · 상단 자체 웹 안내 띠(azc.kr/chat/, 피클 미니앱 전용) 추가
+       해바 · v1.2.8 — 📲 설치 안내 답변을 아이콘 우선 카드로 개선: 둥근 해바 앱 아이콘(웹 icon-192.png · 미니앱 haeba-helper.png) + '해바 · 주식 AI' + 'www.azc.kr/chat/' 탭 가능한 카드(standalone '이미 해바 앱으로 실행 중이야!' · 일반 설치 안내 둘 다) · 기존 설치 버튼·기기별 안내 문구 유지
+       + v1.2.7 — 🖼️ 헤더 좌측 해바라기 아이콘 → AZC 패밀리 공통 로고(azc-logo.jpg · https://www.azc.kr/ 링크) 교체 · 상단 자체 웹 안내 띠(azc.kr/chat/, 피클 미니앱 전용) 추가 + 미니앱 띠 확인창 [열기] 예고 1줄
        + v1.2.6 — 🎉 상단 바 5번째 슬라이드(광고 문의 ›) 링크를 공식 오픈 프로모션 페이지 https://www.azc.kr/ad.html 로 변경(단가·오픈 특가 확인 후 그 안에서 사전 신청 · GA4 house_promo_click target ad_inquiry 유지)
        + v1.2.5 — 📈 상단 1줄 바에 실제 코스피·코스닥 지수 슬라이드 추가: 5개 슬라이드 5.5초 교대(코스피 → 코스닥 → AZC X pro → AZC 악보집 → 광고 문의 · 상승 빨강/하락 파랑 · 클릭 시 코스피=KODEX 200 즉시 조회·코스닥=코스닥 지수 안내 · GA4 house_promo_click target kospi/kosdaq/ad_inquiry) · chat/market.json(Yahoo Finance ^KS11·^KQ11 · GitHub Actions 평일 장중·마감 자동 갱신 · 빌드 시 인라인 폴백 window.__MARKET_FALLBACK__) + v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
@@ -3541,9 +3591,17 @@
     function answerShareAsk() {
       botRich(shareAskHtml(), "faq");
     }
+    function installAppCardHtml() {
+      var iconSrc = IS_MINI ? "haeba-helper.png" : "icon-192.png";
+      return '<a class="haeba-app-card" data-haeba-app-card="1" href="' + CHAT_URL + '" target="_blank" rel="noopener noreferrer" aria-label="해바 앱 열기 — www.azc.kr/chat/">'
+        + '<img class="hac-ico" src="' + iconSrc + '" alt="해바 앱 아이콘" width="54" height="54">'
+        + '<span class="hac-txt"><b class="hac-name">해바 · 주식 AI</b><span class="hac-url">www.azc.kr/chat/</span></span>'
+        + '<span class="hac-go" aria-hidden="true">열기 ›</span></a>';
+    }
     function installAskHtml() {
       if (isStandalone) {
-        return '<b>📲 이미 해바 앱으로 실행 중이야!</b><br>홈 화면의 해바 아이콘으로 바로 열고 있어. 다른 기기에도 설치하려면 <b>https://www.azc.kr/chat/</b>를 열어 줘.';
+        return '<b>📲 이미 해바 앱으로 실행 중이야!</b><br>홈 화면의 해바 아이콘으로 바로 열고 있어. 다른 기기에도 설치하려면 아래 카드를 눌러 열어 줘.'
+          + installAppCardHtml();
       }
       var promptBtn = canPromptInstall()
         ? '<b>📲 지금 바로 앱으로 설치할 수 있어!</b><br>아래 버튼을 누르면 설치 창이 바로 떠.'
@@ -3551,11 +3609,12 @@
           + '<span class="faq-dim">버튼이 안 보이는 환경(아이폰·PC 등)은 아래 방법을 써 줘.</span>'
         : '';
       return promptBtn
-        + '<b>📲 스마트폰·PC에 해바 설치하기</b><br>'
+        + '<b>📲 스마트폰·PC에 해바 설치하기</b>'
+        + installAppCardHtml()
         + '· <b>갤럭시(안드로이드 · Chrome)</b>: 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → 추가!<br>'
         + '· <b>아이폰(Safari)</b>: 아래 <b>□↑</b>(공유) → <b>홈 화면에 추가</b> → 추가!<br>'
         + '· <b>PC(Chrome · Edge)</b>: 주소창 오른쪽 <b>⊕(설치)</b> 아이콘 → 설치 후 <b>작업표시줄 아이콘 우클릭 → "작업 표시줄에 고정"</b>!'
-        + '<span class="faq-dim"><b>https://www.azc.kr/chat/</b> 열어서 한 번만 해 두면 진짜 앱처럼 아이콘으로 바로 열려!</span>';
+        + '<span class="faq-dim">위 카드의 <b>www.azc.kr/chat/</b>을 열어서 한 번만 해 두면 진짜 앱처럼 아이콘으로 바로 열려!</span>';
     }
     function answerInstallAsk() {
       botRich(installAskHtml(), "faq");
