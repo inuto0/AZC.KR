@@ -167,15 +167,27 @@
       min-width: 0;
     }
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .brand-ico {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: #FFFFFF;
-      object-fit: cover;
+    /* v1.2.7 — 헤더 좌측: 해바라기 → AZC 패밀리 공통 로고 링크(azc.kr) */
+    .brand-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 9px;
+      padding: 2px 4px;
+      width: 68px;
+      height: 32px;
       flex-shrink: 0;
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 2px 8px rgba(120, 80, 10, 0.16);
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .brand-logo-link:active { transform: scale(0.96); }
+    .brand-logo-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .brand-txt { min-width: 0; }
     .brand-line { display: flex; align-items: center; gap: 6px; }
@@ -1031,6 +1043,33 @@
       .sc-score { font-size: 27px; }
       .hero-ico { width: 66px; height: 66px; border-radius: 20px; }
     }
+    /* ===== 상단 자체 웹 안내 띠 (피클 미니앱 전용 · azc.kr/chat/) ===== */
+    .azc-web-strip {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      box-sizing: border-box;
+      margin: 2px 12px 4px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid #E3B23C;
+      background: linear-gradient(90deg, #FFF3D1 0%, #F8D77E 100%);
+      color: #2A1E00;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .azc-web-strip:active { opacity: 0.78; }
+    @media (min-width: 820px) { .azc-web-strip { margin: 2px 18px 0; } }
   </style>
 </head>
 <body>
@@ -1045,11 +1084,13 @@
     <div class="watermark" aria-hidden="true">AZC X</div>
     <header class="topbar">
       <div class="brand">
-        <img class="brand-ico" src="haeba-helper.png" alt="해바" width="40" height="40">
+        <a class="brand-logo-link" id="brandLogo" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr 홈페이지로 이동">
+          <img class="brand-logo" src="azc-logo.jpg" alt="AZC" width="68" height="32">
+        </a>
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.2.6</span>
+            <span class="ver">v1.2.7</span>
           </div>
         </div>
       </div>
@@ -1057,6 +1098,7 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
       </button>
     </header>
+
 
     <!-- Top promo bar — 코스피·코스닥 지수 + AZC 소식 5개 슬라이드 교대 (v1.2.5) -->
     <div class="promo-bar" id="promoBar" role="complementary" aria-label="코스피·코스닥 지수와 AZC 추천">
@@ -1383,7 +1425,8 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.2.6 — 🎉 상단 바 5번째 슬라이드(광고 문의 ›) 링크를 공식 오픈 프로모션 페이지 https://www.azc.kr/ad.html 로 변경(단가·오픈 특가 확인 후 그 안에서 사전 신청 · GA4 house_promo_click target ad_inquiry 유지)
+       해바 · v1.2.7 — 🖼️ 헤더 좌측 해바라기 아이콘 → AZC 패밀리 공통 로고(azc-logo.jpg · https://www.azc.kr/ 링크) 교체 · 상단 자체 웹 안내 띠(azc.kr/chat/, 피클 미니앱 전용) 추가
+       + v1.2.6 — 🎉 상단 바 5번째 슬라이드(광고 문의 ›) 링크를 공식 오픈 프로모션 페이지 https://www.azc.kr/ad.html 로 변경(단가·오픈 특가 확인 후 그 안에서 사전 신청 · GA4 house_promo_click target ad_inquiry 유지)
        + v1.2.5 — 📈 상단 1줄 바에 실제 코스피·코스닥 지수 슬라이드 추가: 5개 슬라이드 5.5초 교대(코스피 → 코스닥 → AZC X pro → AZC 악보집 → 광고 문의 · 상승 빨강/하락 파랑 · 클릭 시 코스피=KODEX 200 즉시 조회·코스닥=코스닥 지수 안내 · GA4 house_promo_click target kospi/kosdaq/ad_inquiry) · chat/market.json(Yahoo Finance ^KS11·^KQ11 · GitHub Actions 평일 장중·마감 자동 갱신 · 빌드 시 인라인 폴백 window.__MARKET_FALLBACK__) + v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)

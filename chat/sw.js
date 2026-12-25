@@ -1,5 +1,5 @@
-/* 해바 v1.2.6 service worker — 앱 셸만 경량 캐시, /exec API 요청은 항상 network pass-through */
-const CACHE_NAME = "haeba-v1.2.6";
+/* 해바 v1.2.7 service worker — 앱 셸만 경량 캐시, /exec API 요청은 항상 network pass-through */
+const CACHE_NAME = "haeba-v1.2.7";
 const SHELL = [
   "/chat/",
   "/chat/index.html",
@@ -8,7 +8,8 @@ const SHELL = [
   "/chat/icon-512.png",
   "/chat/icon-maskable-512.png",
   "/chat/apple-touch-icon.png",
-  "/chat/haeba-helper.png"
+  "/chat/haeba-helper.png",
+  "/chat/azc-logo.jpg"
 ];
 
 self.addEventListener("install", (event) => {
