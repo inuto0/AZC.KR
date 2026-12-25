@@ -3978,12 +3978,20 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
           </div>
         </div>
 
-        <div id="menuSupportLabel" style="margin:12px 4px 2px;font-size:16px;font-weight:800;color:var(--text);">문의</div>
+        <div id="menuSupportLabel" style="margin:12px 4px 2px;font-size:16px;font-weight:800;color:var(--text);">지원</div>
 
-        <a class="tr-menu-item" id="btnMenuFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform" target="_blank" rel="noopener noreferrer">
+        <a class="tr-menu-item" id="btnMenuBugReport" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=AZC%20X%20pro&amp;entry.1774707205=%EC%98%A4%EB%A5%98%C2%B7%EB%B2%84%EA%B7%B8%20%EC%A0%9C%EB%B3%B4" target="_blank" rel="noopener noreferrer">
+          <div class="tr-menu-left">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>
+            <div class="tr-menu-title" id="menuBugReportTitle">문제 신고</div>
+          </div>
+          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        </a>
+
+        <a class="tr-menu-item" id="btnMenuFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=AZC%20X%20pro&amp;entry.1774707205=%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88" target="_blank" rel="noopener noreferrer">
           <div class="tr-menu-left">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-mail"></use></svg>
-            <div class="tr-menu-title" id="menuFeedbackTitle">피드백 보내기</div>
+            <div class="tr-menu-title" id="menuFeedbackTitle">의견 보내기</div>
           </div>
           <span class="sheet-title-chev" aria-hidden="true">›</span>
         </a>
@@ -4014,7 +4022,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         </div>
       </div>
       <div class="menu-scroll-bar" id="menuScrollBar" hidden>
-        <span class="menu-scroll-hint" id="menuScrollHint">아래에 더 있어요 · 피드백 · 제휴 문의</span>
+        <span class="menu-scroll-hint" id="menuScrollHint">아래에 더 있어요 · 문제 신고 · 의견 보내기</span>
         <div class="menu-scroll-btns">
           <button class="menu-scroll-btn" id="btnMenuScrollUp" type="button" aria-label="위로 스크롤" title="위로 스크롤">▲</button>
           <button class="menu-scroll-btn" id="btnMenuScrollDown" type="button" aria-label="아래로 스크롤" title="아래로 스크롤">▼</button>
@@ -5942,8 +5950,9 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
         taxBefore: "세전 0%",
         taxAfter: "세후",
         toastLang: "한국어로 전환했어요",
-        supportLabel: "문의",
-        feedbackTitle: "피드백 보내기",
+        supportLabel: "지원",
+        bugReportTitle: "문제 신고",
+        feedbackTitle: "의견 보내기",
         feedbackSub: "구글 폼으로 기능 제안·오류 제보하기",
         feedbackPh: "개선 아이디어, 오류 내용 등을 적어 주세요.",
         feedbackSave: "임시 저장",
@@ -6800,6 +6809,7 @@ function pkBindSlides() {
       setText("#btnSaveTax", d.apply);
       setText("#btnSaveTitle", d.save);
       setText("#menuSupportLabel", d.supportLabel);
+      setText("#menuBugReportTitle", d.bugReportTitle);
       setText("#menuFeedbackTitle", d.feedbackTitle);
       const fbIn = document.getElementById("menuFeedbackInput");
       if (fbIn) fbIn.placeholder = d.feedbackPh;
@@ -6935,7 +6945,7 @@ function pkBindSlides() {
       down.disabled = top >= maxScroll - 1;
       if (hint) {
         hint.textContent = top <= 1
-          ? "아래에 더 있어요 · 피드백 · 제휴 문의"
+          ? "아래에 더 있어요 · 문제 신고 · 의견 보내기"
           : (top >= maxScroll - 1 ? "맨 아래입니다" : "더 볼 내용이 있어요");
       }
     }
@@ -7218,7 +7228,7 @@ function pkBindSlides() {
           </div>
           <div class="guide-card">
             <div class="guide-card-title">4. 무료 회원 가입 · 홈 화면 앱 설치 · ⋮ 메뉴 스크롤</div>
-            <div class="guide-step"><span class="guide-num">1</span><div><strong>⋮ 메뉴 스크롤</strong>: PC나 화면이 작을 때는 <strong>⋮</strong> 메뉴 하단의 고정된 <strong>▲ / ▼ 스크롤 버튼</strong> 또는 얇은 스크롤바로 내려가 <strong>피드백 보내기 · 제휴 문의 · 계정 정보 복사</strong>까지 닿을 수 있습니다.</div></div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>⋮ 메뉴 스크롤</strong>: PC나 화면이 작을 때는 <strong>⋮</strong> 메뉴 하단의 고정된 <strong>▲ / ▼ 스크롤 버튼</strong> 또는 얇은 스크롤바로 내려가 <strong>문제 신고 · 의견 보내기 · 제휴 문의 · 계정 정보 복사</strong>까지 닿을 수 있습니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>무료 회원 가입 (Beta 신청)</strong>: 로그인 화면에서 이메일과 개인 코드(<code>AZC-XXXX</code>)를 입력해 시작합니다. 아직 회원이 아니면 로그인 화면 아래 <strong>무료 회원 가입 (Beta 신청)</strong> 링크로 신청하세요 — 같은 단계에서 이메일과 <code>AZC-XXXX</code> 코드가 발급됩니다.</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div><strong>📲 홈 화면 앱 설치</strong>: <strong>📲 앱 설치</strong> 버튼(로그인 화면에도 있음)을 누르면 설치 방법이 뜹니다. Android Chrome은 오른쪽 위 <code>⋮</code> → <code>홈 화면에 추가</code> 또는 <code>앱 설치</code>, iPhone Safari는 아래 <code>공유 □↑</code> → <code>홈 화면에 추가</code> → <code>추가</code>. 설치 후에는 설치 버튼이 사라지고 앱처럼 전체 화면으로 열립니다.</div></div>
           </div>
@@ -7231,9 +7241,10 @@ function pkBindSlides() {
             <div class="guide-tip"><strong>주의</strong> 공용 PC·같은 브라우저 프로필에서는 보일 수 있으며, 브라우저의 사이트 데이터·캐시를 삭제하면 등록한 자산이 초기화됩니다. 등록한 CSV 원본을 구글 드라이브나 본인 메모장에 보관해 두면 기기 변경·초기화 시 10초 만에 복구할 수 있습니다.</div>
           </div>
           <div class="guide-card">
-            <div class="guide-card-title">6. 문의 (피드백 · 제휴 · 정보 복사)</div>
+            <div class="guide-card-title">6. 문의 (문제 신고 · 의견 보내기 · 제휴 · 정보 복사)</div>
             <div class="guide-kv">
-              <div class="guide-kv-row"><span class="guide-kv-k">피드백 보내기</span><span class="guide-kv-v">구글 폼으로 기능 제안·오류 제보</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">문제 신고</span><span class="guide-kv-v">구글 폼으로 오류·버그 제보 (앱·유형 자동 선택)</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">의견 보내기</span><span class="guide-kv-v">구글 폼으로 기능 제안·피드백 (앱·유형 자동 선택)</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">제휴 문의</span><span class="guide-kv-v">구글 폼으로 협업·제휴 문의 접수</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">계정 정보 복사</span><span class="guide-kv-v">버전·언어·통화·배당세·종목 수 확인</span></div>
             </div>
@@ -7362,7 +7373,7 @@ function pkBindSlides() {
               <div class="guide-kv-row"><span class="guide-kv-k">TAX</span><span class="guide-kv-v">0% / 15.4% / Custom % (updates dividend math)</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">Currency</span><span class="guide-kv-v">Switch KRW / USD</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">Support</span><span class="guide-kv-v">Feedback Form · Partnership Form · Copy App Info</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">⋮ menu scroll</span><span class="guide-kv-v">On PC or small screens, use the pinned <strong>▲ / ▼</strong> scroll buttons at the bottom of the ⋮ menu or its thin scrollbar to reach <strong>피드백 보내기 · 제휴 문의 · 계정 정보 복사</strong></span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">⋮ menu scroll</span><span class="guide-kv-v">On PC or small screens, use the pinned <strong>▲ / ▼</strong> scroll buttons at the bottom of the ⋮ menu or its thin scrollbar to reach <strong>문제 신고 · 의견 보내기 · 제휴 문의 · 계정 정보 복사</strong></span></div>
             </div>
           </div>
           <div class="guide-card">
@@ -7505,7 +7516,7 @@ function pkBindSlides() {
               <div class="guide-kv-row"><span class="guide-kv-k">TAX設定</span><span class="guide-kv-v">税引前 0% / 税引後 15.4% / 任意入力</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">通貨設定</span><span class="guide-kv-v">KRW / USD</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">お問い合わせ</span><span class="guide-kv-v">フィードバック・提携フォーム・情報コピー</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">⋮ メニュースクロール</span><span class="guide-kv-v">PCや小さい画面では、⋮ メニュー下端の固定 <strong>▲ / ▼</strong> スクロールボタンまたは細いスクロールバーで <strong>피드백 보내기 · 제휴 문의 · 계정 정보 복사</strong> まで移動できます</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">⋮ メニュースクロール</span><span class="guide-kv-v">PCや小さい画面では、⋮ メニュー下端の固定 <strong>▲ / ▼</strong> スクロールボタンまたは細いスクロールバーで <strong>문제 신고 · 의견 보내기 · 제휴 문의 · 계정 정보 복사</strong> まで移動できます</span></div>
             </div>
           </div>
           <div class="guide-card">

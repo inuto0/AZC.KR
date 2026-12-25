@@ -1411,6 +1411,13 @@
       color: var(--quiet);
       line-height: 1.4;
     }
+    .menu-section-label {
+      margin: 6px 4px 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--quiet);
+    }
     .menu-item-chev {
       font-size: 20px;
       font-weight: 700;
@@ -1706,6 +1713,7 @@
         </div>
 
         <div class="menu-divider" aria-hidden="true"></div>
+        <div class="menu-section-label">지원</div>
         <button class="menu-item" id="menuHelper" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuHelperTitle">🌻 해바 도우미 (사용설명서)</span>
@@ -1713,17 +1721,24 @@
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
-        <a class="menu-item" id="btnMenuPartner" href="https://docs.google.com/forms/d/e/1FAIpQLSc12VIsqlkV5MXnt4mGY0XUDlSIqzg7vjysI50oyAoQrShamg/viewform" target="_blank" rel="noopener noreferrer">
+        <a class="menu-item" id="btnMenuPartner" href="https://docs.google.com/forms/d/e/1FAIpQLSewgmKYAy2xFoHUHR50dhoVXyXfJNZFCWzF2LDIHN2Zcf33KA/viewform" target="_blank" rel="noopener noreferrer">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuPartnerTitle">🤝 업무 제휴</span>
             <span class="menu-item-sub" id="menuPartnerSub">제휴 · 협업 제안하기</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </a>
-        <a class="menu-item" id="btnMenuFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfM_v6Cu_JvhgTyYeOC6Qn8uEtcAeplsPSJvBedGWiibVkPXw/viewform" target="_blank" rel="noopener noreferrer">
+        <a class="menu-item" id="btnMenuBugReport" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=AZC%20%EC%95%85%EB%B3%B4%EC%A7%91&amp;entry.1774707205=%EC%98%A4%EB%A5%98%C2%B7%EB%B2%84%EA%B7%B8%20%EC%A0%9C%EB%B3%B4" target="_blank" rel="noopener noreferrer">
           <span class="menu-item-main">
-            <span class="menu-item-title" id="menuFeedbackTitle">💬 문의 · 피드백</span>
-            <span class="menu-item-sub" id="menuFeedbackSub">의견 · 불편 남기기</span>
+            <span class="menu-item-title" id="menuBugReportTitle">🐞 문제 신고</span>
+            <span class="menu-item-sub" id="menuBugReportSub">버그 · 오류 제보하기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" id="btnMenuFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=AZC%20%EC%95%85%EB%B3%B4%EC%A7%91&amp;entry.1774707205=%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuFeedbackTitle">💬 의견 보내기</span>
+            <span class="menu-item-sub" id="menuFeedbackSub">기능 제안 · 피드백 보내기</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </a>
@@ -2381,7 +2396,7 @@
         langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "메뉴",
         guideBanner: "한눈에 보는 AZC 악보집", guideCta: "사용 가이드 ›", guideTitle: "AZC 악보집 사용 가이드",
         titleEdit: "악보장 이름 수정", titleSub: "상단 제목 변경", save: "저장",
-        quickLabel: "빠른 연결", quickNote: "무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이 기본으로 들어 있어요. 내 곡은 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "문의",
+        quickLabel: "빠른 연결", quickNote: "무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이 기본으로 들어 있어요. 내 곡은 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "지원",
         levelAuto: "자동 추천 (직접 변경 가능)",
         urlLabel: "악보 링크 *",
         urlHelp: "파일 직접 업로드가 아니라 Google Drive 등 공유 링크를 연결하는 방식입니다 (링크 공개 설정 확인).",
@@ -2396,7 +2411,8 @@
         emptyMineCta: "＋ 내 곡 추가하기",
         emptyPdCta: "PD 50곡 보기",
         emptyFiltered: "조건에 맞는 악보가 없어요.",
-        fbTitle: "💬 문의 · 피드백", fbSub: "의견 · 불편 남기기",
+        bugTitle: "🐞 문제 신고", bugSub: "버그 · 오류 제보하기",
+        fbTitle: "💬 의견 보내기", fbSub: "기능 제안 · 피드백 보내기",
         ptTitle: "🤝 업무 제휴", ptSub: "제휴 · 협업 제안하기",
         cpTitle: "앱 정보 복사", cpSub: "언어·악보 수·연습 현황 확인",
         cpHint: "위 내용을 길게 눌러 복사하세요.",
@@ -2408,7 +2424,7 @@
           list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 <b>내 악보 | PD 50곡</b> 탭으로 오가고, 박스(전체·연습중·완곡)와 장르·난이도(🌱 입문·📘 초급·🔥 중급·👑 고급) 칩, 검색창으로 원하는 곡을 찾아요.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 연습 횟수·난이도·메모</div>곡을 눌러 상세창에서 상태(미연습·연습중·완곡), 난이도(초급·중급·고급), <b>+1 오늘 연습</b> 버튼과 BPM·마디 메모를 저장할 수 있어요.</div><div class="guide-card"><div class="guide-card-title">연습 진행 모드 (속도 · 채점)</div>상세창의 <b>연습 진행 모드</b>에서 느리게(60)·보통(90)·빠르게(120)와 16·24·32구간을 고르세요.<br>• <b>악보 사진</b>을 불러오면 왼쪽 위부터 145% 줌인해 진행에 맞춰 자동 스크롤돼요.<br>• 지나간 구간은 <b>파랑</b>, <b>음이탈·지연 표시</b> 버튼이나 칸 터치로 <b>빨강</b> 표시!<br>• 완료 시 <b>파랑/빨강 개수 · %</b>와 5등급(🏆 마에스트로 · 🌟 참 잘했어요 · 👏 좋아요 · 💪 노력이 필요해요 · 🐢 천천히 다시 도전)이 표시돼요.</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 새 악보 추가·Drive 열기</div>오른쪽 위 <b>+</b> 버튼으로 곡명·아티스트·분류·난이도·URL을 등록하세요. 상세창의 Google Drive 버튼이나 아래 원본 주소로 악보를 열 수 있어요.</div>`,
-          settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>≡</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 선물 코드, 해바 도우미, 피드백·제휴, 약관을 이용할 수 있어요.</div>`
+          settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>≡</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 선물 코드, 해바 도우미, 문제 신고 · 의견 보내기, 업무 제휴, 약관을 이용할 수 있어요.</div>`
         }
       },
       en: {
@@ -2430,7 +2446,8 @@
         emptyMineCta: "＋ Add my song",
         emptyPdCta: "Browse PD 50",
         emptyFiltered: "No sheets match this filter.",
-        fbTitle: "💬 Contact · Feedback", fbSub: "Share ideas or report an issue",
+        bugTitle: "🐞 Report an issue", bugSub: "Report a bug or error",
+        fbTitle: "💬 Send feedback", fbSub: "Suggest a feature or share feedback",
         ptTitle: "🤝 Business Partnership", ptSub: "Partnership & collaboration proposals",
         cpTitle: "Copy App Info", cpSub: "View language, song count & progress",
         cpHint: "Press and hold the text above to copy.",
@@ -2442,14 +2459,14 @@
           list: `<div class="guide-card"><div class="guide-card-title">1. Summary & Filters</div>Switch between the top <b>My Sheets</b> and <b>PD</b> tabs; tap the boxes (All / Practicing / Mastered) or filter chips (genre & level: 🌱 입문 / 📘 초급 / 🔥 중급 / 👑 고급) to narrow your list.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. Practice & Difficulty</div>Open any song to update its status, level, tap <b>+1 Practice</b>, and save BPM/bar notes.</div><div class="guide-card"><div class="guide-card-title">Practice Progress Mode</div>Pick Slow(60) / Normal(90) / Fast(120) and 16/24/32 segments.<br>• Attach a sheet photo to zoom in from top-left and auto-scroll.<br>• Passed bars turn <b>blue</b>; tap <b>Miss/Delay</b> (or any bar) to mark <b>red</b>.<br>• Finish to see counts, %, and a witty 5-tier grade (🏆 🌟 👏 💪 🐢).</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. Add Sheets & Drive Links</div>Tap <b>+</b> at the top right to add new sheet music with a Drive URL. Open files via the Drive button or URL box in the detail sheet.</div>`,
-          settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, send feedback, or open guides from the <b>≡</b> menu at the top right.</div>`
+          settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, report an issue, send feedback, or open guides from the <b>≡</b> menu at the top right.</div>`
         }
       },
       ja: {
         langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "メニュー",
         guideBanner: "ピアノ練習帳ガイド", guideCta: "ガイド ›", guideTitle: "ピアノ楽譜・練習帳 ガイド",
         titleEdit: "タイトル編集", titleSub: "上部のタイトルを変更", save: "保存",
-        quickLabel: "クイック操作", quickNote: "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5） + マイ曲 20曲が基本で収録されています。マイ曲は右上の+ボタンで追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "お問い合わせ",
+        quickLabel: "クイック操作", quickNote: "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5） + マイ曲 20曲が基本で収録されています。マイ曲は右上の+ボタンで追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "サポート",
         levelAuto: "自動おすすめ（変更可）",
         urlLabel: "楽譜リンク *",
         urlHelp: "ファイル直接アップロードではなく、Google ドライブ等の共有リンクを接続します（共有設定をご確認ください）。",
@@ -2464,7 +2481,8 @@
         emptyMineCta: "＋ マイ曲を追加",
         emptyPdCta: "PD 50曲 を見る",
         emptyFiltered: "条件に合う楽譜がありません。",
-        fbTitle: "💬 お問い合わせ・フィードバック", fbSub: "ご意見・不具合のご報告",
+        bugTitle: "🐞 不具合の報告", bugSub: "バグ・エラーのご報告",
+        fbTitle: "💬 ご意見を送る", fbSub: "機能の提案・フィードバック",
         ptTitle: "🤝 業務提携", ptSub: "提携・コラボのご提案",
         cpTitle: "アプリ情報をコピー", cpSub: "言語・楽譜数・練習状況を確認",
         cpHint: "上のテキストを長押ししてコピーしてください。",
@@ -2476,7 +2494,7 @@
           list: `<div class="guide-card"><div class="guide-card-title">1. 絞り込み・検索</div>上部の<b>내 악보 | PD</b>タブで切り替え、カード（全体・練習中・完奏）やジャンル・難易度（🌱 입문・📘 초급・🔥 중급・👑 고급）チップで素早く検索できます。</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 練習回数・難易度・メモ</div>曲を開いて状態・難易度・<b>+1 今日の練習</b>・BPMメモを保存できます。</div><div class="guide-card"><div class="guide-card-title">練習進行モード（速度・採点）</div>ゆっくり(60)・ふつう(90)・はやい(120)と16/24/32区間を選択できます。<br>• 楽譜写真を読み込むと左上から145%ズームで自動スクロール。<br>• 通過した区間は<b>青</b>、ミス・遅れボタンやマスをタッチで<b>赤</b>に記録！<br>• 終了時に<b>青/赤の数・%</b>と5段階評価（🏆 🌟 👏 💪 🐢）が表示されます。</div>`,
           add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜追加・Driveリンク</div>右上の<b>+</b>ボタンから曲を追加できます。詳細画面のGoogle DriveボタンまたはURLから楽譜を開けます。</div>`,
-          settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>右上の<b>≡</b>メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、フィードバック送信、アプリ情報のコピーができます。</div>`
+          settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>右上の<b>≡</b>メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、不具合の報告・ご意見の送信、アプリ情報のコピーができます。</div>`
         }
       }
     };
@@ -2503,6 +2521,9 @@
       document.getElementById("menuQuickLabel").textContent = t.quickLabel;
       document.getElementById("menuQuickNote").textContent = t.quickNote;
       document.getElementById("menuDriveLink").textContent = t.quickBtn;
+      document.getElementById("menuSupportLabel").textContent = t.support;
+      document.getElementById("menuBugReportTitle").textContent = t.bugTitle;
+      document.getElementById("menuBugReportSub").textContent = t.bugSub;
       document.getElementById("menuFeedbackTitle").textContent = t.fbTitle;
       document.getElementById("menuFeedbackSub").textContent = t.fbSub;
       document.getElementById("menuPartnerTitle").textContent = t.ptTitle;
