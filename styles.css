@@ -44,8 +44,8 @@ button { color: inherit; }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 28px; }
 .brand { flex: 0 0 auto; display: flex; align-items: center; width: 138px; }
 .brand img { width: 100%; height: auto; }
-.site-nav { margin-left: auto; display: flex; align-items: center; gap: 28px; }
-.site-nav a { position: relative; color: #3f556b; font-size: .9rem; font-weight: 700; letter-spacing: -.01em; transition: color .2s ease; }
+.site-nav { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.site-nav a { position: relative; color: #3f556b; font-size: .9rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; transition: color .2s ease; }
 .site-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -9px; height: 2px; background: var(--blue-600); transition: right .25s ease; }
 .site-nav a:hover, .site-nav a.active { color: var(--navy-900); }
 .site-nav a:hover::after, .site-nav a.active::after { right: 0; }
@@ -407,6 +407,8 @@ a.store-badge:hover { background: #d6efef; border-color: rgba(11, 110, 117, .5);
 .azc-upd-past-item { padding: 9px 11px; border-radius: 10px; background: #FFFBEF; border: 1px solid #F0DDAE; }
 .azc-upd-past-date { display: block; font-size: .72rem; font-weight: 800; color: #9A6B00; letter-spacing: .02em; }
 .azc-upd-past-title { display: block; margin-top: 2px; font-size: .84rem; font-weight: 800; color: #3E2E05; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.azc-upd-past-link { color: #0f5ec9; text-decoration: underline; text-underline-offset: 3px; }
+.azc-upd-past-link:hover { color: #073568; }
 .azc-upd-past-sum { display: block; margin-top: 2px; font-size: .78rem; color: #5A4A1E; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
 @media (max-width: 680px) {
   .azc-upd { width: min(calc(100% - 32px), var(--container)); }

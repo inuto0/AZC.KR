@@ -346,9 +346,14 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
 .site-header .header-inner { gap: 18px; }
 .site-header .header-inner > .azc-lang { order: 3; }
 .site-header .header-inner > .header-cta { order: 4; }
-@media (min-width: 981px) and (max-width: 1120px) {
-  .site-header .header-inner { gap: 12px; }
-  .site-header .site-nav { gap: 15px; }
+@media (min-width: 981px) and (max-width: 1220px) {
+  .site-header .header-inner { gap: 10px; }
+  .site-header .site-nav { gap: 10px; }
+  .site-header .site-nav a { font-size: .82rem; letter-spacing: -.02em; }
+}
+@media (min-width: 981px) and (max-width: 1050px) {
+  html[lang="ja"] .site-header .site-nav { gap: 6px; }
+  html[lang="ja"] .site-header .site-nav a { font-size: .76rem; letter-spacing: -.03em; }
 }
 @media (max-width: 980px) {
   .site-header .header-inner { gap: 8px; }
@@ -714,6 +719,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
         <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="/board/" data-i18n="nav.board">게시판</a>
         <a href="/beta100.html" class="nav-invite" data-i18n="nav.invite">🎁 무료 초대 받기</a>
       </nav>
 
@@ -1355,7 +1361,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
         <div><strong data-i18n="footer.services">Services</strong><a href="#azc-i" translate="no" class="notranslate">AZC I</a><a href="#azc-x" translate="no" class="notranslate">AZC X</a><a href="#pricing" data-i18n="footer.pricing">Pricing</a><a href="/ad.html" data-i18n="footer.ad">광고 · 오픈 프로모션 안내</a><a href="/beta100.html" data-i18n="footer.beta"><span translate="no" class="notranslate">Beta 100</span></a></div>
         <div><strong data-i18n="footer.apps">Apps</strong><a href="/chat/" data-i18n="footer.appChat"><span translate="no" class="notranslate">해바</span></a><a href="/dividend/" data-i18n="footer.appDividend"><span translate="no" class="notranslate">배당금월급계산기</span></a><a href="/pro/" translate="no" class="notranslate">AZC X Pro</a><a href="/sheet/" data-i18n="footer.sheet"><span translate="no" class="notranslate">AZC 악보집</span></a><a href="/10m/" data-i18n="footer.app10m"><span translate="no" class="notranslate">월1천수익플래너</span></a><a href="/boss/" data-i18n="footer.appBoss"><span translate="no" class="notranslate">1인 사장님 비서</span></a><a href="/tuner/" data-i18n="footer.appTuner"><span translate="no" class="notranslate">피아노조율사</span></a></div>
         <div><strong data-i18n="footer.company">Company</strong><a href="#portfolio" data-i18n="footer.portfolio">Portfolio</a><a href="#about" data-i18n="footer.about">About</a><a href="#contact" data-i18n="footer.contact">Contact</a></div>
-        <div><strong data-i18n="footer.community">Community</strong><a href="#research" data-i18n="footer.research">Research</a><a href="https://cafe.naver.com/f-e/cafes/31244729/menus/14?viewType=L" target="_blank" rel="noopener noreferrer" data-i18n="footer.naver"><span translate="no" class="notranslate">네이버 카페</span></a><a href="https://www.youtube.com/@AZC-kr" target="_blank" rel="noopener noreferrer" translate="no" class="notranslate">YouTube</a></div>
+        <div><strong data-i18n="footer.community">Community</strong><a href="#research" data-i18n="footer.research">Research</a><a href="/board/" data-i18n="footer.board">게시판</a><a href="https://cafe.naver.com/f-e/cafes/31244729/menus/14?viewType=L" target="_blank" rel="noopener noreferrer" data-i18n="footer.naver"><span translate="no" class="notranslate">네이버 카페</span></a><a href="https://www.youtube.com/@AZC-kr" target="_blank" rel="noopener noreferrer" translate="no" class="notranslate">YouTube</a></div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1736,6 +1742,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "nav.portfolio": "Portfolio",
       "nav.about": "About",
       "nav.contact": "Contact",
+      "nav.board": "게시판",
       "nav.invite": "🎁 무료 초대 받기",
       "header.cta": "<span translate=\"no\" class=\"notranslate\">AZC X Pro</span> <span aria-hidden=\"true\">↗</span>",
       "header.ctaAria": "AZC X Pro 열기",
@@ -2019,6 +2026,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "footer.contact": "Contact",
       "footer.community": "Community",
       "footer.research": "Research",
+      "footer.board": "게시판",
       "footer.naver": "<span translate=\"no\" class=\"notranslate\">네이버 카페</span>",
       "footer.rights": "All rights reserved.",
       "footer.backTop": "Back to top ↑",
@@ -2073,6 +2081,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "nav.portfolio": "Portfolio",
       "nav.about": "About",
       "nav.contact": "Contact",
+      "nav.board": "Board",
       "nav.invite": "🎁 Get a free invite",
       "header.cta": "<span translate=\"no\" class=\"notranslate\">AZC X Pro</span> <span aria-hidden=\"true\">↗</span>",
       "header.ctaAria": "Open AZC X Pro",
@@ -2356,6 +2365,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "footer.contact": "Contact",
       "footer.community": "Community",
       "footer.research": "Research",
+      "footer.board": "Board",
       "footer.naver": "<span translate=\"no\" class=\"notranslate\">Naver Cafe</span>",
       "footer.rights": "All rights reserved.",
       "footer.backTop": "Back to top ↑",
@@ -2410,6 +2420,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "nav.portfolio": "ポートフォリオ",
       "nav.about": "概要",
       "nav.contact": "お問い合わせ",
+      "nav.board": "掲示板",
       "nav.invite": "🎁 無料招待を受ける",
       "header.cta": "<span translate=\"no\" class=\"notranslate\">AZC X Pro</span> <span aria-hidden=\"true\">↗</span>",
       "header.ctaAria": "AZC X Pro を開く",
@@ -2693,6 +2704,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "footer.contact": "お問い合わせ",
       "footer.community": "コミュニティ",
       "footer.research": "リサーチ",
+      "footer.board": "掲示板",
       "footer.naver": "<span translate=\"no\" class=\"notranslate\">NAVERカフェ</span>",
       "footer.rights": "All rights reserved.",
       "footer.backTop": "ページ最上部へ ↑",
@@ -2831,7 +2843,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
   <script>
     /* AZC X 지난 공지 아카이브 — notices.json (실패 시 내장 fallback 배열) */
     (function () {
-      var FALLBACK = [{"id": "2026-12-25-league-3tier", "date": "2026-12-25", "version": "AZC X pro v3.2.0", "ko": {"title": "⚽ AZC X 3단 리그 운영 안내 — 국대(80+, 월·목 06:15) · 1부(70~79, 화 06:15) · 2부(60~69, 매월 15일 06:30) 자동 업데이트 + 구독자 BCC 리포트", "summary": "국대(80점+, A·A+)는 매주 월·목 06:15, 1부 리그(70~79점, B·B+)는 매주 화 06:15, 2부 리그(60~69점, C)는 매월 15일 06:30 재채점해요. 70점+ 1부 · 80점+ 국대 자동 승격, 구독자 리포트는 contact@azc.kr BCC 자동 발송."}, "en": {"title": "⚽ AZC X 3-tier league notice — National Team (80+, Mon·Thu 06:15) · League 1 (70–79, Tue 06:15) · League 2 (60–69, 15th monthly 06:30) auto-updates + subscriber BCC report", "summary": "National Team (80+, A·A+) re-scores weekly Mon·Thu 06:15, League 1 (70–79, B·B+) weekly Tue 06:15, and League 2 (60–69, C) monthly on the 15th 06:30. 70+ promotes to League 1 and 80+ to National Team automatically. Subscriber reports go out via BCC from contact@azc.kr."}, "ja": {"title": "⚽ AZC X 3部リーグ運営のご案内 — 国代(80点+、月・木 06:15) · 1部(70~79、火 06:15) · 2部(60~69、毎月15日 06:30) 自動更新 + 購読者BCCレポート", "summary": "国代(80点+、A・A+)は毎週 月・木 06:15、1部リーグ(70~79点、B・B+)は毎週 火 06:15、2部リーグ(60~69点、C)は毎月15日 06:30に再採点します。70点+ は1部、80点+ は国代へ自動昇格。購読者レポートは contact@azc.kr から BCC で自動送信されます。"}}, {"id": "2026-12-25-ocr-haeba", "date": "2026-12-25", "version": "AZC X pro v3.1.8 · 해바 v1.1.7", "ko": {"title": "📷 잔고 캡처 로컬 OCR 추가 (AZC X pro v3.1.8) & 해바 3단 리그 배지 · 마이크/인사 즉답", "summary": "잔고 캡처 사진은 기기 안에서만 로컬 OCR(Tesseract.js 지연 로딩)로 읽어 미리보기 표로 확인한 뒤 한 번에 반영해요. 해바는 🎤 마이크·음성 입력과 인사 즉답, 종목 말풍선 3단 리그 배지를 새로 달았어요."}, "en": {"title": "📷 Local OCR for balance captures (AZC X pro v3.1.8) & Haeba league badges · mic/greeting quick replies", "summary": "Balance screenshots are read only on your device with local OCR (lazy-loaded Tesseract.js), checked in an editable preview table, then applied at once. Haeba adds 🎤 mic/voice input, greeting quick replies and 3-tier league badges on stock bubbles."}, "ja": {"title": "📷 残高キャプチャのローカルOCR追加（AZC X pro v3.1.8）& ヘバ 3部リーグバッジ・マイク/挨拶即答", "summary": "残高キャプチャ画像は端末内だけでローカルOCR（Tesseract.js 遅延読み込み）で読み取り、プレビュー表で確認してから一括反映します。ヘバには 🎤 マイク・音声入力、挨拶即答、銘柄吹き出しの3部リーグバッジを追加しました。"}}, {"id": "2026-12-25-auto-analyze-feedback", "date": "2026-12-25", "version": "azc.kr v3.1.9", "ko": {"title": "🔄 신규 종목 자동 분석·반영 안내 & AZC 피드백 통합 폼 오픈", "summary": "[+ 종목 추가]로 요청한 미등록 종목도 자동 분석·반영되고, 전체 268+종목은 기존처럼 매주 화요일 정기 업데이트돼요. /pro/·/chat/·/sheet/ ≡ 메뉴의 문제 신고·의견 보내기가 통합 AZC 피드백 폼으로 연결됐어요."}, "en": {"title": "🔄 Auto-analysis for newly requested tickers & unified AZC feedback form", "summary": "Tickers requested via [+ Add stock] are auto-analyzed and reflected, while all 268+ tickers update every Tuesday as before. Bug report and feedback in the ≡ menu of /pro/·/chat/·/sheet/ now go to the unified AZC feedback form."}, "ja": {"title": "🔄 新規銘柄の自動分析・反映のご案内 & AZCフィードバック統合フォーム公開", "summary": "[+ 銘柄追加] でリクエストした未登録銘柄も自動で分析・反映され、登録済みの全268+銘柄は従来どおり毎週火曜日に更新されます。/pro/・/chat/・/sheet/ の ≡ メニューの問題報告・意見送信が統合AZCフィードバックフォームにつながりました。"}}, {"id": "2026-12-24-beta100-gift-mail", "date": "2026-12-24", "version": "azc.kr v2.4 · beta100", "ko": {"title": "📝 beta100 자체 신청 폼 전환 · AZC 악보집 선물 코드 발급 · contact@azc.kr 발신 연동", "summary": "beta100.html이 자체 HTML 신청 폼으로 접수하고, AZC 악보집 1회용 선물 코드(YT-XXXX-XXXX)를 발급해요. 자동 메일은 contact@azc.kr 주소로 발송돼요."}, "en": {"title": "📝 beta100 native signup form · AZC Sheet Library gift codes · contact@azc.kr sender linked", "summary": "beta100.html now takes applications through its own HTML form, and AZC Sheet Library issues one-time gift codes (YT-XXXX-XXXX). Automated mail is sent from contact@azc.kr."}, "ja": {"title": "📝 beta100 独自申込フォームへ移行 · AZC 楽譜集 ギフトコード発行 · contact@azc.kr 送信連携", "summary": "beta100.html は独自のHTML申込フォームで受付し、AZC 楽譜集の1回限りギフトコード（YT-XXXX-XXXX）を発行します。自動メールは contact@azc.kr から送信されます。"}}, {"id": "2026-12-23-login-gate", "date": "2026-12-23", "version": "AZC X pro", "ko": {"title": "🔐 AZC X pro 회원 전용 로그인 게이트 오픈", "summary": "AZC X pro는 등록된 이메일과 개인 로그인 코드(AZC-XXXX)로만 들어갈 수 있어요. 공개 초대 링크는 로그인 코드와 분리된 ?ref=R-XXXXXX 형식이에요."}, "en": {"title": "🔐 AZC X pro members-only login gate opened", "summary": "AZC X pro is accessible only with a registered email and personal login code (AZC-XXXX). Public invite links use a separate ?ref=R-XXXXXX format."}, "ja": {"title": "🔐 AZC X pro 会員専用ログインゲート公開", "summary": "AZC X pro は登録メールアドレスと個人ログインコード（AZC-XXXX）でのみ利用できます。公開招待リンクはログインコードと分離した ?ref=R-XXXXXX 形式です。"}}];
+      var FALLBACK = [{"id": "beta-awards-2027", "date": "2026-12-27", "version": "AWARD", "url": "/board/#beta-awards-2027", "ko": {"title": "🏆 AZC X BETA AWARDS 2027 — 최고 기여자에게 AZC X Pro 10년 무료 사용권", "summary": "베타 기간의 의견·버그 발견·분석 피드백·친구 초대에 감사드리며 AZC X BETA AWARDS 2027을 개최합니다. 총 최대 20명, 약 303만 원 상당. 베타 활동 인정 2027.01.01~03.21, 수상자 발표 2027.03.31(수) 20시."}, "en": {"title": "🏆 AZC X BETA AWARDS 2027 — Top contributor gets a 10-year AZC X Pro free pass", "summary": "With thanks for beta feedback, bug reports, analysis reviews and friend invites, AZC X BETA AWARDS 2027 opens. Up to 20 winners, about KRW 3.03 million in benefits. Beta activity 2027.01.01–03.21; winners announced 2027.03.31 (Wed) 8 PM."}, "ja": {"title": "🏆 AZC X BETA AWARDS 2027 — 最高の貢献者に AZC X Pro 10年間無料利用権", "summary": "ベータ期間中のご意見・バグ発見・分析フィードバック・友人招待に感謝し AZC X BETA AWARDS 2027 を開催します。合計最大20名、約303万ウォン相当。ベータ活動認定 2027.01.01~03.21、受賞者発表 2027.03.31（水）20時。"}}, {"id": "haeba-awards-2026", "date": "2026-12-26", "version": "AWARD", "url": "/board/#haeba-awards-2026", "ko": {"title": "🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026 — AZC X TOP 10: 올해 가장 빛난 기업들에게", "summary": "2026년 한 해 가장 꾸준히 빛을 향한 기업에게 ‘금빛 해바라기’를 드립니다. AZC X App에서 여러분이 직접 분석한 기업과 점수가 수상 기업을 정합니다. 발표는 2027년 1월 초."}, "en": {"title": "🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026 — AZC X TOP 10: For the companies that shone brightest this year", "summary": "The Golden Sunflower goes to the companies that followed the light most steadily through 2026. The companies you analyze in the AZC X App and their scores decide the winners. Announced early January 2027."}, "ja": {"title": "🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026 — AZC X TOP 10：今年最も輝いた企業へ", "summary": "2026年に最も着実に光を追った企業に「黄金のひまわり」を贈ります。AZC X Appであなたが直接分析した企業とスコアが受賞企業を決めます。発表は2027年1月初旬。"}}, {"id": "2026-12-25-league-3tier", "date": "2026-12-25", "version": "AZC X pro v3.2.0", "ko": {"title": "⚽ AZC X 3단 리그 운영 안내 — 국대(80+, 월·목 06:15) · 1부(70~79, 화 06:15) · 2부(60~69, 매월 15일 06:30) 자동 업데이트 + 구독자 BCC 리포트", "summary": "국대(80점+, A·A+)는 매주 월·목 06:15, 1부 리그(70~79점, B·B+)는 매주 화 06:15, 2부 리그(60~69점, C)는 매월 15일 06:30 재채점해요. 70점+ 1부 · 80점+ 국대 자동 승격, 구독자 리포트는 contact@azc.kr BCC 자동 발송."}, "en": {"title": "⚽ AZC X 3-tier league notice — National Team (80+, Mon·Thu 06:15) · League 1 (70–79, Tue 06:15) · League 2 (60–69, 15th monthly 06:30) auto-updates + subscriber BCC report", "summary": "National Team (80+, A·A+) re-scores weekly Mon·Thu 06:15, League 1 (70–79, B·B+) weekly Tue 06:15, and League 2 (60–69, C) monthly on the 15th 06:30. 70+ promotes to League 1 and 80+ to National Team automatically. Subscriber reports go out via BCC from contact@azc.kr."}, "ja": {"title": "⚽ AZC X 3部リーグ運営のご案内 — 国代(80点+、月・木 06:15) · 1部(70~79、火 06:15) · 2部(60~69、毎月15日 06:30) 自動更新 + 購読者BCCレポート", "summary": "国代(80点+、A・A+)は毎週 月・木 06:15、1部リーグ(70~79点、B・B+)は毎週 火 06:15、2部リーグ(60~69点、C)は毎月15日 06:30に再採点します。70点+ は1部、80点+ は国代へ自動昇格。購読者レポートは contact@azc.kr から BCC で自動送信されます。"}}, {"id": "2026-12-25-ocr-haeba", "date": "2026-12-25", "version": "AZC X pro v3.1.8 · 해바 v1.1.7", "ko": {"title": "📷 잔고 캡처 로컬 OCR 추가 (AZC X pro v3.1.8) & 해바 3단 리그 배지 · 마이크/인사 즉답", "summary": "잔고 캡처 사진은 기기 안에서만 로컬 OCR(Tesseract.js 지연 로딩)로 읽어 미리보기 표로 확인한 뒤 한 번에 반영해요. 해바는 🎤 마이크·음성 입력과 인사 즉답, 종목 말풍선 3단 리그 배지를 새로 달았어요."}, "en": {"title": "📷 Local OCR for balance captures (AZC X pro v3.1.8) & Haeba league badges · mic/greeting quick replies", "summary": "Balance screenshots are read only on your device with local OCR (lazy-loaded Tesseract.js), checked in an editable preview table, then applied at once. Haeba adds 🎤 mic/voice input, greeting quick replies and 3-tier league badges on stock bubbles."}, "ja": {"title": "📷 残高キャプチャのローカルOCR追加（AZC X pro v3.1.8）& ヘバ 3部リーグバッジ・マイク/挨拶即答", "summary": "残高キャプチャ画像は端末内だけでローカルOCR（Tesseract.js 遅延読み込み）で読み取り、プレビュー表で確認してから一括反映します。ヘバには 🎤 マイク・音声入力、挨拶即答、銘柄吹き出しの3部リーグバッジを追加しました。"}}, {"id": "2026-12-25-auto-analyze-feedback", "date": "2026-12-25", "version": "azc.kr v3.1.9", "ko": {"title": "🔄 신규 종목 자동 분석·반영 안내 & AZC 피드백 통합 폼 오픈", "summary": "[+ 종목 추가]로 요청한 미등록 종목도 자동 분석·반영되고, 전체 268+종목은 기존처럼 매주 화요일 정기 업데이트돼요. /pro/·/chat/·/sheet/ ≡ 메뉴의 문제 신고·의견 보내기가 통합 AZC 피드백 폼으로 연결됐어요."}, "en": {"title": "🔄 Auto-analysis for newly requested tickers & unified AZC feedback form", "summary": "Tickers requested via [+ Add stock] are auto-analyzed and reflected, while all 268+ tickers update every Tuesday as before. Bug report and feedback in the ≡ menu of /pro/·/chat/·/sheet/ now go to the unified AZC feedback form."}, "ja": {"title": "🔄 新規銘柄の自動分析・反映のご案内 & AZCフィードバック統合フォーム公開", "summary": "[+ 銘柄追加] でリクエストした未登録銘柄も自動で分析・反映され、登録済みの全268+銘柄は従来どおり毎週火曜日に更新されます。/pro/・/chat/・/sheet/ の ≡ メニューの問題報告・意見送信が統合AZCフィードバックフォームにつながりました。"}}, {"id": "2026-12-24-beta100-gift-mail", "date": "2026-12-24", "version": "azc.kr v2.4 · beta100", "ko": {"title": "📝 beta100 자체 신청 폼 전환 · AZC 악보집 선물 코드 발급 · contact@azc.kr 발신 연동", "summary": "beta100.html이 자체 HTML 신청 폼으로 접수하고, AZC 악보집 1회용 선물 코드(YT-XXXX-XXXX)를 발급해요. 자동 메일은 contact@azc.kr 주소로 발송돼요."}, "en": {"title": "📝 beta100 native signup form · AZC Sheet Library gift codes · contact@azc.kr sender linked", "summary": "beta100.html now takes applications through its own HTML form, and AZC Sheet Library issues one-time gift codes (YT-XXXX-XXXX). Automated mail is sent from contact@azc.kr."}, "ja": {"title": "📝 beta100 独自申込フォームへ移行 · AZC 楽譜集 ギフトコード発行 · contact@azc.kr 送信連携", "summary": "beta100.html は独自のHTML申込フォームで受付し、AZC 楽譜集の1回限りギフトコード（YT-XXXX-XXXX）を発行します。自動メールは contact@azc.kr から送信されます。"}}, {"id": "2026-12-23-login-gate", "date": "2026-12-23", "version": "AZC X pro", "ko": {"title": "🔐 AZC X pro 회원 전용 로그인 게이트 오픈", "summary": "AZC X pro는 등록된 이메일과 개인 로그인 코드(AZC-XXXX)로만 들어갈 수 있어요. 공개 초대 링크는 로그인 코드와 분리된 ?ref=R-XXXXXX 형식이에요."}, "en": {"title": "🔐 AZC X pro members-only login gate opened", "summary": "AZC X pro is accessible only with a registered email and personal login code (AZC-XXXX). Public invite links use a separate ?ref=R-XXXXXX format."}, "ja": {"title": "🔐 AZC X pro 会員専用ログインゲート公開", "summary": "AZC X pro は登録メールアドレスと個人ログインコード（AZC-XXXX）でのみ利用できます。公開招待リンクはログインコードと分離した ?ref=R-XXXXXX 形式です。"}}];
       var toggle = document.getElementById("azcPastToggle");
       var panel = document.getElementById("azcPastPanel");
       var label = document.getElementById("azcPastLabel");
@@ -2861,9 +2873,17 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
           var d = document.createElement("span");
           d.className = "azc-upd-past-date";
           d.textContent = (it && it.date) || "";
-          var t = document.createElement("strong");
-          t.className = "azc-upd-past-title";
-          t.textContent = o.title || "";
+          var t;
+          if (it && it.url) {
+            t = document.createElement("a");
+            t.className = "azc-upd-past-title azc-upd-past-link";
+            t.href = it.url;
+            t.textContent = (o.title || "") + " →";
+          } else {
+            t = document.createElement("strong");
+            t.className = "azc-upd-past-title";
+            t.textContent = o.title || "";
+          }
           var sm = document.createElement("span");
           sm.className = "azc-upd-past-sum";
           sm.textContent = o.summary || "";

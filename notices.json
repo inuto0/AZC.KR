@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "notices": [
+    {
+      "id": "beta-awards-2027",
+      "date": "2026-12-27",
+      "version": "AWARD",
+      "url": "/board/#beta-awards-2027",
+      "ko": {
+        "title": "🏆 AZC X BETA AWARDS 2027 — 최고 기여자에게 AZC X Pro 10년 무료 사용권",
+        "summary": "베타 기간의 의견·버그 발견·분석 피드백·친구 초대에 감사드리며 AZC X BETA AWARDS 2027을 개최합니다. 총 최대 20명, 약 303만 원 상당. 베타 활동 인정 2027.01.01~03.21, 수상자 발표 2027.03.31(수) 20시."
+      },
+      "en": {
+        "title": "🏆 AZC X BETA AWARDS 2027 — Top contributor gets a 10-year AZC X Pro free pass",
+        "summary": "With thanks for beta feedback, bug reports, analysis reviews and friend invites, AZC X BETA AWARDS 2027 opens. Up to 20 winners, about KRW 3.03 million in benefits. Beta activity 2027.01.01–03.21; winners announced 2027.03.31 (Wed) 8 PM."
+      },
+      "ja": {
+        "title": "🏆 AZC X BETA AWARDS 2027 — 最高の貢献者に AZC X Pro 10年間無料利用権",
+        "summary": "ベータ期間中のご意見・バグ発見・分析フィードバック・友人招待に感謝し AZC X BETA AWARDS 2027 を開催します。合計最大20名、約303万ウォン相当。ベータ活動認定 2027.01.01~03.21、受賞者発表 2027.03.31（水）20時。"
+      }
+    },
+    {
+      "id": "haeba-awards-2026",
+      "date": "2026-12-26",
+      "version": "AWARD",
+      "url": "/board/#haeba-awards-2026",
+      "ko": {
+        "title": "🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026 — AZC X TOP 10: 올해 가장 빛난 기업들에게",
+        "summary": "2026년 한 해 가장 꾸준히 빛을 향한 기업에게 ‘금빛 해바라기’를 드립니다. AZC X App에서 여러분이 직접 분석한 기업과 점수가 수상 기업을 정합니다. 발표는 2027년 1월 초."
+      },
+      "en": {
+        "title": "🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026 — AZC X TOP 10: For the companies that shone brightest this year",
+        "summary": "The Golden Sunflower goes to the companies that followed the light most steadily through 2026. The companies you analyze in the AZC X App and their scores decide the winners. Announced early January 2027."
+      },
+      "ja": {
+        "title": "🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026 — AZC X TOP 10：今年最も輝いた企業へ",
+        "summary": "2026年に最も着実に光を追った企業に「黄金のひまわり」を贈ります。AZC X Appであなたが直接分析した企業とスコアが受賞企業を決めます。発表は2027年1月初旬。"
+      }
+    },
     {
       "id": "2026-12-25-league-3tier",
       "date": "2026-12-25",

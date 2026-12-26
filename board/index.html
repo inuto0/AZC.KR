@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google tag (gtag.js) — GA4 AZC.KR (G-29HEFGZH80) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-29HEFGZH80"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-29HEFGZH80');
+  </script>
+
+  <title>게시판 | AZC</title>
+  <meta name="description" content="AZC X 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요. — AZC Board">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#F7F9FC">
+  <link rel="canonical" href="https://www.azc.kr/board/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="AZC">
+  <meta property="og:title" content="게시판 | AZC">
+  <meta property="og:description" content="AZC X 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.">
+  <meta property="og:url" content="https://www.azc.kr/board/">
+  <meta property="og:image" content="https://www.azc.kr/assets/azc-logo-full.png">
+  <meta property="og:image:width" content="948">
+  <meta property="og:image:height" content="397">
+  <meta property="og:image:alt" content="AZC — Analyze. Build. Connect.">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="게시판 | AZC">
+  <meta name="twitter:description" content="AZC X 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.">
+  <meta name="twitter:image" content="https://www.azc.kr/assets/azc-logo-full.png">
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon.png">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --navy-950: #031a33; --navy-900: #073568; --navy-800: #0b477f;
+      --blue-700: #0f5ec9; --blue-600: #1670e8; --blue-100: #e6f0ff; --blue-050: #f1f6ff;
+      --red-700: #cf1515; --red-600: #f32020; --red-100: #ffe9e9;
+      --gold: #7a4a05; --gold-bright: #f5c542; --gold-bg: #fcefc7; --gold-line: #e7c566;
+      --surface: #ffffff; --bg: #f7f9fc; --bg-alt: #eef3f8; --line: #dbe4ee;
+      --text: #102a43; --muted: #5d7185;
+      --wrap: 1120px; --radius: 20px;
+      --shadow: 0 18px 50px rgba(7, 53, 104, .10); --shadow-sm: 0 8px 24px rgba(7, 53, 104, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+      line-height: 1.6; word-break: keep-all; -webkit-text-size-adjust: 100%;
+    }
+    html[lang="ja"] body, html[lang="en"] body { word-break: normal; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--blue-600); outline-offset: 3px; border-radius: 8px; }
+    .wrap { width: min(calc(100% - 32px), var(--wrap)); margin-inline: auto; }
+    @media (min-width: 768px) { .wrap { width: min(calc(100% - 48px), var(--wrap)); } }
+    .skip-link { position: absolute; left: -9999px; top: 0; padding: 10px 14px; background: var(--navy-950); color: #fff; border-radius: 0 0 10px 0; font-size: 13px; font-weight: 800; z-index: 99; }
+    .skip-link:focus { left: 0; }
+
+    /* ---------- Top bar (same as x-analysis / x-report) ---------- */
+    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .topbar-in { display: flex; align-items: center; gap: 10px; min-height: 56px; min-width: 0; }
+    .logo { display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .logo img { height: 24px; width: auto; }
+    .topbar-title { min-width: 0; flex: 1 1 auto; font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .azc-lang { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; height: 34px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-alt); white-space: nowrap; }
+    .azc-lang-btn { appearance: none; -webkit-appearance: none; margin: 0; border: 0; padding: 6px 8px; border-radius: 999px; background: transparent; color: #5d7185; font: inherit; font-size: .66rem; font-weight: 800; line-height: 1; cursor: pointer; }
+    .azc-lang-btn:hover { color: var(--navy-900); }
+    .azc-lang-btn[aria-pressed="true"] { background: var(--blue-600); color: #fff; box-shadow: 0 4px 12px rgba(22, 112, 232, .28); }
+    .topbar-link { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--navy-900); padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; background: #fff; white-space: nowrap; }
+    .topbar-link:hover { border-color: var(--blue-600); color: var(--blue-700); }
+    @media (max-width: 760px) { .topbar-title { display: none; } .topbar-in > .azc-lang { margin-left: auto; } }
+
+    /* ---------- Board head ---------- */
+    .eyebrow { display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-700); line-height: 1.4; }
+    .bhead { padding: 38px 0 28px; text-align: center; background: radial-gradient(70% 60% at 12% 0%, rgba(22, 112, 232, .10), transparent 62%), radial-gradient(60% 55% at 92% 8%, rgba(243, 32, 32, .08), transparent 66%), #fff; border-bottom: 1px solid var(--line); }
+    .bhead h1 { margin-top: 8px; color: var(--navy-950); font-size: clamp(28px, 4.6vw, 44px); line-height: 1.12; letter-spacing: -.04em; font-weight: 900; }
+    .bhead-lead { margin: 10px auto 0; max-width: 620px; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+    .cafe-line { max-width: 100%; margin: 12px auto 0; color: var(--muted); font-size: 12.5px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
+    .cafe-line a { color: var(--blue-700); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ---------- Board main ---------- */
+    .bmain { padding: 28px 0 56px; }
+    .bwrap { max-width: 920px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { appearance: none; -webkit-appearance: none; border: 1px solid var(--line); background: #fff; color: var(--navy-900); border-radius: 999px; padding: 8px 14px; font-size: 13.5px; font-weight: 800; line-height: 1.2; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+    .chip:hover { border-color: var(--blue-600); color: var(--blue-700); }
+    .chip[aria-pressed="true"] { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .search-box { position: relative; flex: 1 1 220px; min-width: 0; display: flex; align-items: center; }
+    .search-ico { position: absolute; left: 13px; color: var(--muted); font-size: 15px; line-height: 1; pointer-events: none; }
+    .search-box input { width: 100%; min-height: 40px; padding: 8px 14px 8px 34px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text); font-size: 14px; outline: 0; }
+    .search-box input:focus { border-color: var(--blue-600); box-shadow: 0 0 0 4px rgba(22, 112, 232, .11); }
+    .list-count { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+    .post-cards { display: grid; gap: 12px; }
+    .post-card { display: block; position: relative; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow-sm); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; overflow-wrap: anywhere; }
+    .post-card:hover { transform: translateY(-2px); border-color: #b9cdea; box-shadow: var(--shadow); }
+    .pc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
+    .cat { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; border: 1px solid transparent; font-size: 11.5px; font-weight: 900; line-height: 1.4; letter-spacing: .01em; white-space: nowrap; }
+    .cat-awards { background: var(--gold-bg); border-color: var(--gold-line); color: var(--gold); }
+    .cat-notice { background: var(--red-100); border-color: #f7bcbc; color: var(--red-700); }
+    .cat-update { background: var(--blue-100); border-color: #c9ddfb; color: var(--blue-700); }
+    .pin { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: var(--navy-950); color: #fff; font-size: 11px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+    .pc-date { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pc-title { color: var(--navy-950); font-size: clamp(16.5px, 2.2vw, 19px); font-weight: 900; line-height: 1.4; letter-spacing: -.025em; }
+    .post-card:hover .pc-title { color: var(--blue-700); }
+    .pc-sum { margin-top: 6px; color: var(--muted); font-size: 13.5px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .empty, .load-err { margin: 28px 0; text-align: center; color: var(--muted); font-size: 14px; font-weight: 700; }
+    .load-err { color: var(--red-700); }
+
+    /* ---------- Article detail ---------- */
+    .art-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .art-btn { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy-900); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .art-btn:hover { border-color: var(--blue-600); color: var(--blue-700); }
+    .art-btn-copy { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .art-btn-copy:hover { background: var(--blue-700); border-color: var(--blue-700); color: #fff; }
+    .article { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; box-shadow: var(--shadow-sm); }
+    .art-head { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .art-head h1 { color: var(--navy-950); font-size: clamp(22px, 3.6vw, 34px); line-height: 1.25; letter-spacing: -.035em; font-weight: 900; overflow-wrap: anywhere; }
+    .art-sub { margin-top: 8px; color: var(--gold); font-size: clamp(14px, 2vw, 16px); font-weight: 800; line-height: 1.55; }
+    .art-sub:empty { display: none; }
+    .art-meta { margin-top: 8px; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+    .art-body { padding-top: 6px; }
+    .art-body p { margin: 10px 0; color: #334b60; font-size: 15px; line-height: 1.85; }
+    .art-body strong { color: var(--navy-950); font-weight: 800; }
+    .art-body h2 { margin: 34px 0 12px; padding-top: 22px; border-top: 1px dashed var(--line); color: var(--navy-950); font-size: clamp(18px, 2.4vw, 22px); line-height: 1.3; letter-spacing: -.03em; font-weight: 900; scroll-margin-top: 70px; }
+    .art-body > h2:first-child { margin-top: 10px; padding-top: 0; border-top: 0; }
+    .art-body a { color: var(--blue-700); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .art-body .post-callout { margin: 16px 0; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--gold-line); background: var(--gold-bg); color: var(--gold); font-size: 15px; line-height: 1.6; }
+    .art-body .post-callout strong { color: var(--gold); }
+    .art-body .post-total { margin: 10px 0 8px; color: var(--navy-950); font-size: 15px; }
+    .post-notes { margin: 8px 0 4px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+    .post-notes li + li { margin-top: 2px; }
+    .art-body .post-note { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+    .art-body .post-list { margin: 10px 0 14px; padding-left: 20px; list-style: disc; color: #334b60; font-size: 14.5px; line-height: 1.8; }
+    .post-list li::marker { color: var(--blue-600); }
+    .post-list li + li { margin-top: 2px; }
+    .post-table-wrap { margin: 12px 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .post-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+    .post-table th, .post-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); word-break: keep-all; overflow-wrap: anywhere; }
+    .post-table thead th { background: var(--bg-alt); color: var(--navy-900); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+    .post-table tbody th { width: 1%; color: var(--navy-950); font-weight: 800; white-space: nowrap; background: var(--bg); }
+    .post-table tbody tr:last-child td, .post-table tbody tr:last-child th { border-bottom: 0; }
+    .post-table small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .post-table .row-total td { background: var(--bg); }
+    .post-table .row-hl td { background: #fff8e1; }
+    .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .score-item { min-width: 0; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .score-wide { grid-column: 1 / -1; }
+    .score-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .score-head strong { color: var(--navy-950); font-size: 14px; font-weight: 900; line-height: 1.4; }
+    .score-pts { flex: 0 0 auto; padding: 3px 10px; border-radius: 999px; background: var(--navy-950); color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1.4; }
+    .score-item ul { margin: 0; padding-left: 16px; list-style: disc; color: #4d6178; font-size: 13px; line-height: 1.7; }
+    .score-item ul li::marker { color: var(--blue-600); }
+    .score-item .score-sub { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .chip-list li { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy-900); font-size: 13px; font-weight: 700; line-height: 1.4; }
+    .post-box { margin: 14px 0; padding: 14px 16px; border: 1px solid #c9ddfb; border-radius: 16px; background: var(--blue-050); }
+    .post-box > strong { display: block; margin-bottom: 4px; color: var(--navy-950); font-size: 14.5px; }
+    .post-box ul { padding-left: 18px; list-style: disc; color: #385168; font-size: 13.5px; line-height: 1.75; }
+    .post-box li::marker { color: var(--blue-600); }
+    .award-list { display: grid; gap: 12px; margin: 12px 0 6px; }
+    .award-item { border: 1px solid var(--line); border-left: 4px solid var(--blue-600); border-radius: 16px; background: #fff; padding: 14px 16px; }
+    .award-item.gold { border-left-color: #d9a616; background: linear-gradient(180deg, #fffdf4 0%, #fff9e3 100%); }
+    .award-item.silver { border-left-color: #94a3b8; }
+    .award-item.sun { border-left-color: #f0b429; }
+    .award-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--navy-950); font-size: 15px; font-weight: 900; line-height: 1.4; }
+    .award-tier { display: inline-flex; padding: 3px 9px; border-radius: 999px; background: var(--navy-900); color: #fff; font-size: 11px; font-weight: 800; line-height: 1.4; }
+    .award-item.gold .award-tier { background: #a16207; }
+    .art-body .award-motto { margin: 8px 0 4px; color: var(--gold); font-size: 13.5px; font-weight: 800; line-height: 1.55; }
+    .art-body .award-item p { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+    .art-body .post-sign { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--navy-950); font-size: 14.5px; line-height: 1.85; }
+    .art-body .post-disclaimer { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--bg-alt); color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+    .art-bottom { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 11px 20px; border-radius: 999px; border: 1px solid transparent; font-size: 14px; font-weight: 800; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; word-break: keep-all; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-outline { background: #fff; color: var(--navy-900); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--blue-600); color: var(--blue-700); }
+    .btn-primary { background: linear-gradient(135deg, var(--navy-900) 0%, var(--blue-600) 100%); color: #fff; box-shadow: 0 10px 24px rgba(15, 94, 201, .24); }
+
+    /* ---------- Footer ---------- */
+    .site-foot { border-top: 1px solid var(--line); background: var(--bg-alt); }
+    .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 60px; padding: 12px 0 16px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .foot-back { color: var(--navy-900); font-weight: 800; white-space: nowrap; }
+    .foot-back:hover { color: var(--blue-700); }
+
+    /* ---------- Toast ---------- */
+    .toast { position: fixed; left: 50%; bottom: 26px; z-index: 100; max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 999px; background: var(--navy-950); color: #fff; font-size: 13px; font-weight: 800; line-height: 1.4; text-align: center; box-shadow: 0 14px 32px rgba(3, 26, 51, .28); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
+    .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (max-width: 720px) {
+      .score-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .bhead { padding: 26px 0 20px; }
+      .bmain { padding: 18px 0 40px; }
+      .post-card { padding: 15px 15px 14px; border-radius: 16px; }
+      .article { padding: 18px 16px 20px; border-radius: 18px; }
+      .art-body p { font-size: 14.5px; }
+      .post-table { font-size: 13px; }
+      .post-table th, .post-table td { padding: 8px 9px; }
+      .score-item { padding: 12px 13px 10px; }
+      .chip { padding: 7px 12px; font-size: 13px; }
+    }
+    @media (max-width: 420px) {
+      .award-table { font-size: 12px; }
+      .award-table th, .award-table td { padding: 7px 6px; }
+      .art-body .post-callout { padding: 12px 14px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">본문으로 바로가기</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="logo" href="https://www.azc.kr/" aria-label="azc.kr 홈페이지" data-i18n-aria="bar.logoAria"><img src="/assets/azc-logo-header.png" alt="AZC" width="940" height="280"></a>
+      <span class="topbar-title" data-i18n="bar.title">AZC 게시판</span>
+      <div class="azc-lang notranslate" role="group" aria-label="Language" data-i18n-aria="lang.aria" translate="no"><button type="button" class="azc-lang-btn" data-lang="ko" lang="ko" aria-pressed="true">KO</button><button type="button" class="azc-lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button><button type="button" class="azc-lang-btn" data-lang="ja" lang="ja" aria-pressed="false">JA</button></div>
+      <a class="topbar-link" href="https://www.azc.kr/" data-i18n="bar.home">azc.kr ↗</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="bhead">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="head.eyebrow">AZC BOARD</p>
+        <h1 data-i18n="head.h1">게시판</h1>
+        <p class="bhead-lead" data-i18n="head.lead">AZC X의 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.</p>
+        <p class="cafe-line" data-i18n="head.cafe">네이버 카페(<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>)와 병행 운영 중 · 2027년 7월부터 azc.kr 단독 제공</p>
+      </div>
+    </section>
+
+    <section class="bmain">
+      <div class="wrap bwrap">
+        <div id="listView">
+          <div class="toolbar">
+            <div class="chips" role="group" aria-label="카테고리 필터" data-i18n-aria="filter.aria">
+              <button type="button" class="chip" data-cat="" aria-pressed="true" data-i18n="filter.all">전체</button>
+              <button type="button" class="chip" data-cat="어워드" aria-pressed="false" data-i18n="filter.awards">어워드</button>
+              <button type="button" class="chip" data-cat="공지" aria-pressed="false" data-i18n="filter.notice">공지</button>
+              <button type="button" class="chip" data-cat="업데이트" aria-pressed="false" data-i18n="filter.update">업데이트</button>
+            </div>
+            <div class="search-box">
+              <span class="search-ico" aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" autocomplete="off" placeholder="제목·내용 검색" aria-label="게시물 검색" data-i18n-ph="search.ph" data-i18n-aria="search.aria">
+            </div>
+          </div>
+          <p class="list-count" id="listCount" aria-live="polite"></p>
+          <div class="post-cards" id="postList"></div>
+          <p class="empty" id="emptyMsg" hidden data-i18n="list.empty">조건에 맞는 글이 없습니다.</p>
+          <p class="load-err" id="loadErr" hidden data-i18n="list.error">게시물을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>
+        </div>
+
+        <article id="postView" class="article" hidden>
+          <div class="art-top">
+            <button type="button" class="art-btn" id="backTop"><span aria-hidden="true">←</span> <span data-i18n="art.back">목록으로</span></button>
+            <button type="button" class="art-btn art-btn-copy" id="copyTop"><span aria-hidden="true">🔗</span> <span data-i18n="art.copy">링크 복사</span></button>
+          </div>
+          <header class="art-head">
+            <div class="pc-top" id="artTop"></div>
+            <h1 id="artTitle"></h1>
+            <p class="art-sub" id="artSub"></p>
+            <p class="art-meta" id="artMeta"></p>
+          </header>
+          <div class="art-body" id="artBody"></div>
+          <div class="art-bottom">
+            <button type="button" class="btn btn-outline" id="backBottom"><span aria-hidden="true">←</span> <span data-i18n="art.back">목록으로</span></button>
+            <button type="button" class="btn btn-primary" id="copyBottom"><span aria-hidden="true">🔗</span> <span data-i18n="art.copy">링크 복사</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-in">
+        <span data-i18n="foot.support">제작지원 · azc.kr</span>
+        <a class="foot-back" href="https://www.azc.kr/" data-i18n="foot.back">← AZC 메인으로</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var UI = {
+        ko: {
+          'doc.title': '게시판 | AZC',
+          'lang.aria': '언어 선택',
+          'skip': '본문으로 바로가기',
+          'bar.logoAria': 'azc.kr 홈페이지',
+          'bar.title': 'AZC 게시판',
+          'bar.home': 'azc.kr ↗',
+          'head.eyebrow': 'AZC BOARD',
+          'head.h1': '게시판',
+          'head.lead': 'AZC X의 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.',
+          'head.cafe': '네이버 카페(<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>)와 병행 운영 중 · 2027년 7월부터 azc.kr 단독 제공',
+          'filter.aria': '카테고리 필터',
+          'filter.all': '전체',
+          'filter.awards': '어워드',
+          'filter.notice': '공지',
+          'filter.update': '업데이트',
+          'search.aria': '게시물 검색',
+          'search.ph': '제목·내용 검색',
+          'list.count': '게시물 {n}건',
+          'list.pin': '📌 고정',
+          'list.empty': '조건에 맞는 글이 없습니다.',
+          'list.error': '게시물을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.',
+          'art.back': '목록으로',
+          'art.copy': '링크 복사',
+          'toast.copied': '링크가 복사되었습니다',
+          'toast.copyFail': '링크를 복사하지 못했습니다. 주소창의 링크를 복사해 주세요.',
+          'foot.support': '제작지원 · azc.kr',
+          'foot.back': '← AZC 메인으로'
+        },
+        en: {
+          'doc.title': 'Board | AZC',
+          'lang.aria': 'Select language',
+          'skip': 'Skip to content',
+          'bar.logoAria': 'azc.kr homepage',
+          'bar.title': 'AZC Board',
+          'bar.home': 'azc.kr ↗',
+          'head.eyebrow': 'AZC BOARD',
+          'head.h1': 'Board',
+          'head.lead': 'AZC X awards, notices and updates in one place.',
+          'head.cafe': 'Running alongside Naver Cafe (<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>) · azc.kr only from July 2027',
+          'filter.aria': 'Category filter',
+          'filter.all': 'All',
+          'filter.awards': 'Awards',
+          'filter.notice': 'Notices',
+          'filter.update': 'Updates',
+          'search.aria': 'Search posts',
+          'search.ph': 'Search title and content',
+          'list.count': '{n} posts',
+          'list.pin': '📌 Pinned',
+          'list.empty': 'No posts found.',
+          'list.error': 'Could not load posts. Please refresh in a moment.',
+          'art.back': 'Back to list',
+          'art.copy': 'Copy link',
+          'toast.copied': 'Link copied',
+          'toast.copyFail': 'Could not copy the link. Please copy the address bar URL.',
+          'foot.support': 'Made with · azc.kr',
+          'foot.back': '← Back to AZC'
+        },
+        ja: {
+          'doc.title': '掲示板 | AZC',
+          'lang.aria': '言語の選択',
+          'skip': '本文へスキップ',
+          'bar.logoAria': 'azc.kr ホームページ',
+          'bar.title': 'AZC 掲示板',
+          'bar.home': 'azc.kr ↗',
+          'head.eyebrow': 'AZC BOARD',
+          'head.h1': '掲示板',
+          'head.lead': 'AZC X のアワード・お知らせ・アップデートをひとつの場所で。',
+          'head.cafe': 'Naverカフェ（<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>）と並行運営中 · 2027年7月から azc.kr 単独提供',
+          'filter.aria': 'カテゴリフィルター',
+          'filter.all': 'すべて',
+          'filter.awards': 'アワード',
+          'filter.notice': 'お知らせ',
+          'filter.update': 'アップデート',
+          'search.aria': '投稿を検索',
+          'search.ph': 'タイトル・本文を検索',
+          'list.count': '{n}件',
+          'list.pin': '📌 固定',
+          'list.empty': '条件に合う投稿がありません。',
+          'list.error': '投稿を読み込めませんでした。しばらくしてから再読み込みしてください。',
+          'art.back': '一覧へ',
+          'art.copy': 'リンクをコピー',
+          'toast.copied': 'リンクをコピーしました',
+          'toast.copyFail': 'リンクをコピーできませんでした。アドレスバーのURLをコピーしてください。',
+          'foot.support': '制作協力 · azc.kr',
+          'foot.back': '← AZC メインへ'
+        }
+      };
+
+      var CAT_LABEL = {
+        ko: { '어워드': '어워드', '공지': '공지', '업데이트': '업데이트' },
+        en: { '어워드': 'Awards', '공지': 'Notices', '업데이트': 'Updates' },
+        ja: { '어워드': 'アワード', '공지': 'お知らせ', '업데이트': 'アップデート' }
+      };
+
+      var DEFAULT_LANG = 'ko';
+      var SUPPORTED = ['ko', 'en', 'ja'];
+      var STORAGE_KEY = 'azc_lang';
+
+      var current = DEFAULT_LANG;
+      var posts = [];
+      var loaded = false;
+      var filterCat = 'all';
+      var query = '';
+      var currentPost = null;
+      var savedScroll = 0;
+      var toastTimer = null;
+      var routeTimer = null;
+
+      function $(id) { return document.getElementById(id); }
+      function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+      function normalize(value) {
+        if (!value) return null;
+        var v = String(value).toLowerCase().split('-')[0].split('_')[0];
+        return SUPPORTED.indexOf(v) !== -1 ? v : null;
+      }
+      function readParam() {
+        try { return normalize(new URLSearchParams(window.location.search).get('lang')); } catch (e) { return null; }
+      }
+      function readStored() {
+        try { return normalize(window.localStorage.getItem(STORAGE_KEY)); } catch (e) { return null; }
+      }
+      function store(lang) { try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (e) {} }
+      function tr(key) {
+        var d = UI[current] || UI.ko;
+        return has(d, key) ? d[key] : (UI.ko[key] || '');
+      }
+      function loc(post) { return (post && (post[current] || post.ko)) || {}; }
+      function catLabel(c) {
+        var m = CAT_LABEL[current] || CAT_LABEL.ko;
+        return m[c] || c;
+      }
+      function catClass(c) {
+        if (c === '어워드') return 'cat-awards';
+        if (c === '공지') return 'cat-notice';
+        return 'cat-update';
+      }
+      function stripHtml(html) {
+        var d = document.createElement('div');
+        d.innerHTML = html || '';
+        return d.textContent || '';
+      }
+      function metaText(post) {
+        var o = loc(post);
+        var parts = [];
+        if (o.author) parts.push(o.author);
+        if (post.date) parts.push(post.date);
+        if (post.version) parts.push(post.version);
+        return parts.join(' · ');
+      }
+
+      function applyLang(lang, persist) {
+        lang = normalize(lang) || DEFAULT_LANG;
+        current = lang;
+        document.documentElement.setAttribute('lang', lang);
+        var dict = UI[lang] || UI.ko;
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n');
+          if (has(dict, key)) nodes[i].innerHTML = dict[key];
+        }
+        var arias = document.querySelectorAll('[data-i18n-aria]');
+        for (var j = 0; j < arias.length; j++) {
+          var ak = arias[j].getAttribute('data-i18n-aria');
+          if (has(dict, ak)) arias[j].setAttribute('aria-label', dict[ak]);
+        }
+        var phs = document.querySelectorAll('[data-i18n-ph]');
+        for (var p = 0; p < phs.length; p++) {
+          var pk = phs[p].getAttribute('data-i18n-ph');
+          if (has(dict, pk)) phs[p].setAttribute('placeholder', dict[pk]);
+        }
+        var btns = document.querySelectorAll('.azc-lang-btn');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].setAttribute('aria-pressed', btns[b].getAttribute('data-lang') === lang ? 'true' : 'false');
+        }
+        if (persist) store(lang);
+        if (loaded) {
+          if (currentPost) showPost(currentPost);
+          else { document.title = tr('doc.title'); renderList(); }
+        } else {
+          document.title = tr('doc.title');
+        }
+      }
+
+      function syncUrl(lang) {
+        try {
+          if (window.history && typeof URL === 'function') {
+            var url = new URL(window.location.href);
+            if (url.searchParams.has('lang')) {
+              url.searchParams.set('lang', lang);
+              window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+            }
+          }
+        } catch (e) {}
+      }
+
+      function renderList() {
+        var box = $('postList');
+        if (!box) return;
+        var q = String(query || '').trim().toLowerCase();
+        var list = posts.filter(function (p) {
+          if (filterCat !== 'all' && p.category !== filterCat) return false;
+          if (!q) return true;
+          var o = loc(p);
+          var hay = [o.title || '', o.summary || '', stripHtml(o.body || ''), catLabel(p.category)].join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+        list.sort(function (a, b) {
+          var pa = a.pinned ? 1 : 0, pb = b.pinned ? 1 : 0;
+          if (pa !== pb) return pb - pa;
+          if (a.date === b.date) return 0;
+          return a.date < b.date ? 1 : -1;
+        });
+        box.textContent = '';
+        var count = $('listCount');
+        if (count) count.textContent = tr('list.count').replace('{n}', list.length);
+        var empty = $('emptyMsg');
+        if (empty) empty.hidden = list.length > 0;
+        var frag = document.createDocumentFragment();
+        list.forEach(function (p) {
+          var o = loc(p);
+          var a = document.createElement('a');
+          a.className = 'post-card';
+          a.href = '#' + encodeURIComponent(p.id);
+          var top = document.createElement('div');
+          top.className = 'pc-top';
+          var cat = document.createElement('span');
+          cat.className = 'cat ' + catClass(p.category);
+          cat.textContent = catLabel(p.category);
+          top.appendChild(cat);
+          if (p.pinned) {
+            var pin = document.createElement('span');
+            pin.className = 'pin';
+            pin.textContent = tr('list.pin');
+            top.appendChild(pin);
+          }
+          var dt = document.createElement('span');
+          dt.className = 'pc-date';
+          dt.textContent = p.date || '';
+          top.appendChild(dt);
+          var h = document.createElement('h2');
+          h.className = 'pc-title';
+          h.textContent = o.title || '';
+          var s = document.createElement('p');
+          s.className = 'pc-sum';
+          s.textContent = o.summary || '';
+          a.appendChild(top);
+          a.appendChild(h);
+          a.appendChild(s);
+          frag.appendChild(a);
+        });
+        box.appendChild(frag);
+      }
+
+      function showPost(post) {
+        currentPost = post;
+        $('listView').hidden = true;
+        $('postView').hidden = false;
+        var o = loc(post);
+        var top = $('artTop');
+        top.textContent = '';
+        var cat = document.createElement('span');
+        cat.className = 'cat ' + catClass(post.category);
+        cat.textContent = catLabel(post.category);
+        top.appendChild(cat);
+        if (post.pinned) {
+          var pin = document.createElement('span');
+          pin.className = 'pin';
+          pin.textContent = tr('list.pin');
+          top.appendChild(pin);
+        }
+        var dt = document.createElement('span');
+        dt.className = 'pc-date';
+        dt.textContent = post.date || '';
+        top.appendChild(dt);
+        $('artTitle').textContent = o.title || '';
+        $('artSub').textContent = o.subtitle || '';
+        $('artMeta').textContent = metaText(post);
+        $('artBody').innerHTML = o.body || '';
+        document.title = (o.title ? o.title + ' | AZC' : tr('doc.title'));
+      }
+
+      function showList(restoreScroll) {
+        var wasArticle = !$('postView').hidden;
+        $('postView').hidden = true;
+        $('listView').hidden = false;
+        currentPost = null;
+        document.title = tr('doc.title');
+        renderList();
+        if (restoreScroll && wasArticle) window.scrollTo(0, savedScroll || 0);
+      }
+
+      function route(isInitial) {
+        if (!loaded) return;
+        var id = '';
+        try { id = decodeURIComponent((window.location.hash || '').replace(/^#/, '')); }
+        catch (e) { id = (window.location.hash || '').replace(/^#/, ''); }
+        var post = null;
+        for (var i = 0; i < posts.length; i++) {
+          if (posts[i].id === id) { post = posts[i]; break; }
+        }
+        if (post) {
+          if (isInitial !== true && $('postView').hidden) savedScroll = window.scrollY || 0;
+          showPost(post);
+          window.scrollTo(0, 0);
+        } else {
+          showList(true);
+        }
+      }
+
+      function scheduleRoute() {
+        window.clearTimeout(routeTimer);
+        routeTimer = window.setTimeout(function () { route(false); }, 0);
+      }
+
+      function goList() {
+        if (window.location.hash) {
+          window.history.pushState(null, '', window.location.pathname + window.location.search);
+        }
+        route(false);
+      }
+
+      function showToast(msg) {
+        var t = $('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { t.classList.remove('show'); }, 2200);
+      }
+
+      function legacyCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      function copyLink() {
+        if (!currentPost) return;
+        var url = window.location.origin + window.location.pathname + '#' + encodeURIComponent(currentPost.id);
+        var ok = function () { showToast(tr('toast.copied')); };
+        var fail = function () { showToast(tr('toast.copyFail')); };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(ok, function () { if (legacyCopy(url)) ok(); else fail(); });
+        } else {
+          if (legacyCopy(url)) ok(); else fail();
+        }
+      }
+
+      function initControls() {
+        var chips = document.querySelectorAll('.chip');
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].addEventListener('click', function () {
+            filterCat = this.getAttribute('data-cat') || 'all';
+            for (var j = 0; j < chips.length; j++) {
+              chips[j].setAttribute('aria-pressed', chips[j] === this ? 'true' : 'false');
+            }
+            renderList();
+          });
+        }
+        var input = $('searchInput');
+        if (input) input.addEventListener('input', function () { query = this.value || ''; renderList(); });
+        $('backTop').addEventListener('click', goList);
+        $('backBottom').addEventListener('click', goList);
+        $('copyTop').addEventListener('click', copyLink);
+        $('copyBottom').addEventListener('click', copyLink);
+      }
+
+      function loadPosts() {
+        var err = $('loadErr');
+        fetch('posts.json', { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (data) {
+            var arr = data && (Array.isArray(data) ? data : data.posts);
+            if (!Array.isArray(arr)) throw new Error('bad posts.json');
+            posts = arr;
+            loaded = true;
+            if (err) err.hidden = true;
+            route(true);
+          })
+          .catch(function () {
+            loaded = false;
+            if (err) err.hidden = false;
+          });
+      }
+
+      function init() {
+        initControls();
+        var param = readParam();
+        applyLang(param || readStored() || DEFAULT_LANG, false);
+        if (param) store(param);
+        var btns = document.querySelectorAll('.azc-lang-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener('click', function () {
+            var lang = normalize(this.getAttribute('data-lang')) || DEFAULT_LANG;
+            applyLang(lang, true);
+            syncUrl(lang);
+          });
+        }
+        window.addEventListener('hashchange', scheduleRoute);
+        window.addEventListener('popstate', scheduleRoute);
+        loadPosts();
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
