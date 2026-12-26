@@ -300,6 +300,45 @@
     .price-table tr.is-promo td { background: color-mix(in srgb, var(--gold-soft) 34%, transparent); }
     .price-note { padding: 14px 18px 18px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
 
+    /* ---------- Contract terms ---------- */
+    .terms-card {
+      margin-top: 14px;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); overflow: hidden;
+    }
+    .terms-head {
+      padding: 16px 18px 13px; border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--gold-soft) 55%, var(--card));
+    }
+    .terms-head h3 { color: var(--navy); font-size: 16.5px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.4; }
+    .terms-list { padding: 0 18px; }
+    .terms-list li {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 12px 0; color: var(--text); font-size: 14.5px; line-height: 1.65; font-weight: 600;
+      min-width: 0;
+    }
+    .terms-list li + li { border-top: 1px solid var(--line); }
+    .terms-list li::before {
+      content: "✦"; flex: 0 0 auto; color: var(--gold); font-size: 14px; line-height: 1.7;
+    }
+    .terms-text { flex: 1 1 auto; min-width: 0; }
+    .terms-list b { color: var(--navy); font-weight: 800; }
+    .terms-list .sub { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+    .terms-formula {
+      display: inline-block; padding: 1px 7px; border-radius: 7px;
+      background: var(--gold-soft); color: var(--gold); font-weight: 800;
+    }
+    .terms-foot {
+      padding: 11px 18px 14px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 12.5px; line-height: 1.65;
+    }
+    @media (max-width: 679px) {
+      .terms-head { padding: 14px 14px 11px; }
+      .terms-list { padding: 0 14px; }
+      .terms-list li { font-size: 14px; gap: 8px; }
+      .terms-foot { padding: 10px 14px 12px; }
+    }
+
     /* mobile: table → stacked cards */
     @media (max-width: 679px) {
       .price-card { background: transparent; border: 0; box-shadow: none; overflow: visible; }
@@ -551,6 +590,18 @@
             ※ 표의 금액은 월 단가 기준이며, 패밀리 3개월 선결제는 3개월분 총액입니다.
             오픈 프로모션은 첫 3개월 한정 · 첫 파트너 3곳 한정입니다.
           </p>
+        </div>
+
+        <div class="terms-card" aria-labelledby="terms-title">
+          <div class="terms-head">
+            <h3 id="terms-title">약정 기간 · 중도 해지 기준</h3>
+          </div>
+          <ul class="terms-list">
+            <li><span class="terms-text"><b>기본 약정:</b> 최소 <b>3개월 약정</b> 또는 <b>1년(12개월) 약정</b> <span class="sub">(연장 시 첫해 특가 동결)</span></span></li>
+            <li><span class="terms-text"><b>3개월 선결제:</b> 광고 집행 시작 후 단순 변심 환불 불가 <span class="sub">(월 1회 소재 교체 무료)</span></span></li>
+            <li><span class="terms-text"><b>1년 약정 중도 해지 (할인 반환금):</b> 할인가로 이용 중 해지 시 <b class="terms-formula">이용 개월 수 × (정가 − 할인가)</b> 차액 정산 <span class="sub">(해지 요청 시 다음 결제일 전 서면/메일 안내 기준)</span></span></li>
+          </ul>
+          <p class="terms-foot">※ 제공자 귀책·노출 장애 시 해당 기간 연장 또는 일할 환불</p>
         </div>
       </div>
     </section>
