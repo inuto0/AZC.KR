@@ -1250,7 +1250,7 @@
           <button class="chip chip-direct" type="button" id="targetDirect" data-i18n="calc.direct">직접 입력</button>
         </div>
         <div class="input-row">
-          <input class="input num" id="targetInput" type="number" inputmode="numeric" min="0" step="10000" value="1000000" aria-label="목표 월 배당금" data-i18n-aria="calc.targetLabel">
+          <input class="input num" id="targetInput" type="text" inputmode="numeric" value="1,000,000" aria-label="목표 월 배당금" data-i18n-aria="calc.targetLabel">
           <span class="input-suffix unit-suffix">원</span>
         </div>
         <input class="slider" id="targetSlider" type="range" min="100000" max="5000000" step="50000" value="1000000" aria-label="목표 월 배당금 슬라이더" data-i18n-aria="calc.targetLabel">
@@ -2402,7 +2402,7 @@
       var yIn = el("yieldInput");
       var cIn = el("dripCur");
       var aIn = el("dripAdd");
-      if (document.activeElement !== tIn) tIn.value = String(state.target);
+      if (document.activeElement !== tIn) tIn.value = nf(state.target);
       if (document.activeElement !== yIn) yIn.value = String(state.yieldPct);
       if (document.activeElement !== cIn) cIn.value = String(state.cur);
       if (document.activeElement !== aIn) aIn.value = String(state.add);
@@ -2684,6 +2684,27 @@
       });
       inp.addEventListener("blur", function () { inp.value = String(state[key]); });
     }
+    function bindTargetInput() {
+      var inp = el("targetInput");
+      inp.addEventListener("input", function () {
+        var caret = inp.selectionStart || 0;
+        var digitsBeforeCaret = inp.value.slice(0, caret).replace(/\D/g, "").length;
+        var digits = inp.value.replace(/\D/g, "");
+        var v = digits ? Number(digits) : 0;
+        v = Math.max(0, Math.min(1e12, Math.round(v)));
+        state.target = v;
+        lsSet(LS.target, String(v));
+        inp.value = digits ? nf(v) : "";
+        render();
+        var nextCaret = 0, seen = 0;
+        while (nextCaret < inp.value.length && seen < digitsBeforeCaret) {
+          if (/\d/.test(inp.value.charAt(nextCaret))) seen++;
+          nextCaret++;
+        }
+        inp.setSelectionRange(nextCaret, nextCaret);
+      });
+      inp.addEventListener("blur", function () { inp.value = nf(state.target); });
+    }
     function bindYieldInput(id) {
       var inp = el(id);
       inp.addEventListener("input", function () {
@@ -2715,6 +2736,7 @@
       var cfg = CURRENCIES[code] || CURRENCIES.KRW;
       state.currency = cfg.code;
       state.target = cfg.defaults.target;
+      el("targetInput").value = nf(state.target);
       state.cur = cfg.defaults.cur;
       state.add = cfg.defaults.add;
       state.taxPct = cfg.tax;
@@ -2747,7 +2769,6 @@
       ts.min = String(cfg.slider.min);
       ts.max = String(cfg.slider.max);
       ts.step = String(cfg.slider.step);
-      el("targetInput").step = String(cfg.steps.target);
       el("dripCur").step = String(cfg.steps.cur);
       el("dripAdd").step = String(cfg.steps.add);
       var us = document.querySelectorAll(".unit-suffix");
@@ -2943,7 +2964,7 @@
     }
 
     function bindEvents() {
-      bindMonthInput("targetInput", "target");
+      bindTargetInput();
       bindYieldInput("yieldInput");
       bindMonthInput("dripCur", "cur");
       bindMonthInput("dripAdd", "add");
