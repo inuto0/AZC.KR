@@ -144,12 +144,13 @@
       right: 6px;
       bottom: 146px; /* v1.1.9 — 하단 칩 줄·입력창 위 여백으로 상향(기존 40px → 146px) */
       z-index: 0;
-      font-size: 74px;
+      /* v1.2.9 — 배경 워터마크 AZC X → azc.kr/chat (문자 11개) · 360px 모바일 ~ 1280px 데스크톱(앱 폭 680px) 양쪽에 맞게 유동 크기 */
+      font-size: clamp(40px, 12vw, 62px);
       font-weight: 900;
-      letter-spacing: -0.05em;
+      letter-spacing: -0.04em;
       line-height: 1;
       color: var(--ink);
-      opacity: 0.045;
+      opacity: 0.06;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
@@ -703,7 +704,8 @@
     .lc-asof { flex: 0 0 auto; font-size: 11px; font-weight: 600; color: var(--faint); white-space: nowrap; letter-spacing: -0.01em; }
     .lc-sub { display: block; font-size: 11px; font-weight: 600; color: var(--faint); margin: 0 2px 8px; line-height: 1.4; }
     .lc-head + .lc-rows { margin-top: 8px; }
-    .lc-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .lc-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; } /* v1.2.9 — 긴 펀드명(배당률 TOP 5 등)도 360px 가로 넘침 0 */
+    .lc-rows > li { min-width: 0; }
     .lc-row {
       appearance: none;
       border: 0;
@@ -711,6 +713,8 @@
       border-radius: 14px;
       min-height: 48px;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1130,7 +1134,7 @@
   </svg>
 
   <div class="app" id="app">
-    <div class="watermark" aria-hidden="true">AZC X</div>
+    <div class="watermark" aria-hidden="true">azc.kr/chat</div>
     <header class="topbar">
       <div class="brand">
         <a class="brand-logo-link" id="brandLogo" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr 홈페이지로 이동">
@@ -1139,7 +1143,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.2.8</span>
+            <span class="ver">v1.2.9</span>
           </div>
         </div>
       </div>
@@ -1474,7 +1478,8 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.2.8 — 📲 설치 안내 답변을 아이콘 우선 카드로 개선: 둥근 해바 앱 아이콘(웹 icon-192.png · 미니앱 haeba-helper.png) + '해바 · 주식 AI' + 'www.azc.kr/chat/' 탭 가능한 카드(standalone '이미 해바 앱으로 실행 중이야!' · 일반 설치 안내 둘 다) · 기존 설치 버튼·기기별 안내 문구 유지
+       해바 · v1.2.9 — 🏷️ 배경 워터마크 AZC X → azc.kr/chat 교체(우하단 은은한 6% · 360px/1280px 유동 크기) + 🍂 "이번 달 배당락 있는 것 중 최상위" 같은 배당락+종목 탐색·랭킹 질문이 용어 FAQ로 가로채이지 않게 수정(배당락은 용어 질문만 FAQ · 탐색 질문은 배당률 TOP 5 + 정확한 배당락 날짜는 공시·증권사 확인 안내)
+       + v1.2.8 — 📲 설치 안내 답변을 아이콘 우선 카드로 개선: 둥근 해바 앱 아이콘(웹 icon-192.png · 미니앱 haeba-helper.png) + '해바 · 주식 AI' + 'www.azc.kr/chat/' 탭 가능한 카드(standalone '이미 해바 앱으로 실행 중이야!' · 일반 설치 안내 둘 다) · 기존 설치 버튼·기기별 안내 문구 유지
        + v1.2.7 — 🖼️ 헤더 좌측 해바라기 아이콘 → AZC 패밀리 공통 로고(azc-logo.jpg · https://www.azc.kr/ 링크) 교체 · 상단 자체 웹 안내 띠(azc.kr/chat/, 피클 미니앱 전용) 추가 + 미니앱 띠 확인창 [열기] 예고 1줄
        + v1.2.6 — 🎉 상단 바 5번째 슬라이드(광고 문의 ›) 링크를 공식 오픈 프로모션 페이지 https://www.azc.kr/ad.html 로 변경(단가·오픈 특가 확인 후 그 안에서 사전 신청 · GA4 house_promo_click target ad_inquiry 유지)
        + v1.2.5 — 📈 상단 1줄 바에 실제 코스피·코스닥 지수 슬라이드 추가: 5개 슬라이드 5.5초 교대(코스피 → 코스닥 → AZC X pro → AZC 악보집 → 광고 문의 · 상승 빨강/하락 파랑 · 클릭 시 코스피=KODEX 200 즉시 조회·코스닥=코스닥 지수 안내 · GA4 house_promo_click target kospi/kosdaq/ad_inquiry) · chat/market.json(Yahoo Finance ^KS11·^KQ11 · GitHub Actions 평일 장중·마감 자동 갱신 · 빌드 시 인라인 폴백 window.__MARKET_FALLBACK__) + v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
@@ -2891,6 +2896,23 @@
         + '<span class="faq-dim">가중치 — ' + esc(p.weights) + '</span>'
         + '<div class="faq-actions"><button class="btn-ghost faq-profile-btn" type="button" data-faq-profile="' + nxt + '">' + tag + ' 프로파일 TOP 3 보기 ›</button></div>';
     }
+    /* v1.2.9 — 배당락 + 종목 탐색·랭킹 조건 결합 판별 (단순 용어 질문 "배당락이 뭐야"·"배당락 뜻"·"배당락"은 FAQ 유지) */
+    var EXDIV_EXPLORE_RE = /최상위|최고|최선|\btop\b|탑|추천|고득점|높은|가장\s*좋|제일\s*좋|이번\s*달|이번달|이달|당월|있는\s*(?:것|거|종목|놈)|종목|순위|랭킹|상위|베스트|best|리스트|목록|골라|사도|매수|알려|보여|뭐가|어떤\s*게|어느\s*게/;
+    function isExdivExploreQuery(t) {
+      var low = String(t || "").toLowerCase();
+      if (!/배당락|ex[- ]?dividend/.test(low)) return false;
+      return EXDIV_EXPLORE_RE.test(low);
+    }
+    /* 배당락 탐색 질문 답변 — 실제 배당락 일정은 해바 DB에 없으므로 지어내지 않고, 배당률 TOP 5 + 공시 확인 안내 */
+    function answerExdivExplore() {
+      botRich(
+        '<b>🍂 배당락 · 이번 달 배당락 종목</b><br>'
+        + '배당락은 배당금을 받을 권리가 사라지는 날이라, 그날 주가가 배당금만큼 떨어지는 것처럼 보여. 실제 손해가 아니라 배당을 주가에서 떼어 놓은 거야!<br>'
+        + '다만 해바 데이터에는 종목별 <b>배당락 날짜(실시간 공시)</b>가 없어서 이번 달 배당락이 언제인지 지어내지 않을게. 정확한 배당락 날짜는 <b>DART·증권사 공시</b>에서 확인해 줘!<br>'
+        + '대신 배당을 많이 주는 <b>배당수익률 상위</b> 종목부터 보여 줄게. AZC X 점수까지 높은 쪽은 「고득점 TOP 5」라고 따로 물어봐 줘.',
+        "faq");
+      addRankingCard("dividend");
+    }
     function faqIdFor(t) {
       var low = String(t || "").toLowerCase();
       var tagRe = /(^|[^a-z0-9])(ps|p3|px|py)(?![a-z0-9])/;
@@ -2910,7 +2932,7 @@
       if (/\bpbr\b|주가순자산비율/.test(low)) return "pbr";
       if (/\broe\b|자기자본이익률/.test(low)) return "roe";
       if (/\beps\b|주당순이익/.test(low)) return "eps";
-      if (/배당락/.test(low)) return "exdiv";
+      if (/배당락/.test(low) && !isExdivExploreQuery(low)) return "exdiv"; /* v1.2.9 — 종목 탐색·랭킹 조건이 결합되면 용어 FAQ로 가로채지 않음 */
       if (/상장지수펀드|(^|\s)etf\s*(는|란|이|가|은)?\s*(뭐|뜻|의미|이란|무슨|설명)|^(etf|이티에프)\s*(란|이란)/.test(low)) return "etf";
       if (/리츠\s*(는|란|이|가|은)?\s*(뭐|뜻|의미|이란|무슨|설명)|^(리츠|reits?)\s*(란|이란|뭐|뜻)|reits?\s*(뭐|뜻|의미|이란)/.test(low)) return "reits";
       if (/커버드콜|covered ?call/.test(low)) return "coveredcall";
@@ -3379,6 +3401,9 @@
         if (llmAns1) { botText(llmAns1); return; }
         return;
       }
+
+      // 2-3a) 배당락 + 종목 탐색·랭킹 조건 결합 (v1.2.9 — 예: "오늘 이번 달에 배당락이 있는 것 중에서 최상위") — 용어 FAQ로 끝내지 않고 배당률 TOP 5 + 공시 확인 안내
+      if (isExdivExploreQuery(low)) { answerExdivExplore(); return; }
 
       // 2-3b) 해바 자체 공유 문의 (예: "친구에게 이거 공유하고 싶은데", "카톡으로 보내줄래?") — 종목이 매칭된 경우(예: "삼성전자 공유")는 위 카드가 우선
       if (SHARE_ASK_RE.test(low)) { answerShareAsk(); return; }
