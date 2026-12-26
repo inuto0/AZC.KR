@@ -88,7 +88,7 @@
       word-break: keep-all;
       overflow-wrap: break-word;
       -webkit-tap-highlight-color: transparent;
-      padding: 14px 14px calc(70px + env(safe-area-inset-bottom));
+      padding: 14px 14px calc(112px + env(safe-area-inset-bottom));
     }
     .wrap {
       max-width: 720px;
@@ -1018,6 +1018,125 @@
     .azc-web-strip:active { transform: scale(0.99); filter: brightness(0.97); }
     .azc-web-strip-main { display: block; }
     .azc-web-strip-sub { display: block; font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; color: #3D2C00; }
+
+    /* ===== v1.1.0: 통화 스위처 · 국가별 세율 칩 · 세율 직접 수정 ===== */
+    .cur-seg .seg-btn { font-size: 13.5px; letter-spacing: -0.01em; }
+    .tax-rate-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .tax-rate-label { font-size: 12px; font-weight: 700; color: var(--quiet); }
+    .tax-rate-box { display: inline-flex; align-items: center; gap: 3px; background: var(--fill); border-radius: 10px; padding: 0 8px; min-height: 36px; }
+    .tax-rate-box:focus-within { box-shadow: 0 0 0 2px var(--brand); }
+    .tax-rate-input { appearance: textfield; -moz-appearance: textfield; border: 0; background: transparent; color: var(--text); font-family: inherit; font-size: 14px; font-weight: 800; width: 62px; text-align: right; padding: 6px 0; outline: none; font-variant-numeric: tabular-nums; }
+    .tax-rate-input::-webkit-outer-spin-button,
+    .tax-rate-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .tax-rate-pct { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+    .tax-rate-reset { appearance: none; border: 1px dashed var(--faint); background: transparent; color: var(--quiet); font-family: inherit; font-size: 11.5px; font-weight: 700; min-height: 32px; padding: 0 9px; border-radius: 999px; cursor: pointer; }
+    .tax-rate-reset[hidden] { display: none !important; }
+    .tax-rate-reset:active { transform: scale(0.96); }
+    .tax-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+    .tax-chip {
+      appearance: none; border: 1px solid transparent; background: var(--fill); color: var(--text);
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1.2; min-height: 36px; padding: 0 10px;
+      border-radius: 999px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+      transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+    }
+    .tax-chip .flag { width: 16px; height: 11px; border-radius: 2px; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .16); display: block; }
+    .tax-chip:active { transform: scale(0.96); }
+    .tax-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .tax-chip[aria-pressed="true"] { background: var(--brand); color: #FFFFFF; }
+
+    /* ===== v1.1.0: 🌻 해바 도우미 — 떠 있는 버튼 + 1줄 FAQ 즉답 모달 ===== */
+    #btnHaebaHelper {
+      position: fixed;
+      right: 14px;
+      bottom: calc(46px + env(safe-area-inset-bottom));
+      z-index: 9050;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid #E0B34C;
+      background: radial-gradient(circle at 30% 25%, #1F2733 0%, #10141B 70%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30), 0 0 0 3px rgba(224, 179, 76, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #btnHaebaHelper:active { transform: scale(0.94); }
+    #btnHaebaHelper:focus-visible { outline: 2px solid #E0B34C; outline-offset: 2px; }
+    #btnHaebaHelper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
+    body:has(.backdrop.open) #btnHaebaHelper { display: none !important; }
+    @media (max-width: 640px) {
+      #btnHaebaHelper { width: 44px; height: 44px; right: 12px; bottom: calc(44px + env(safe-area-inset-bottom)); }
+    }
+    .haeba-sheet {
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .haeba-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .haeba-ico {
+      width: 34px; height: 34px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #10141B; border: 2px solid #E0B34C; flex-shrink: 0;
+    }
+    .haeba-ico img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
+    .haeba-lead { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+    .haeba-search-row { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 12px; padding: 0 12px; min-height: 46px; min-width: 0; flex-shrink: 0; }
+    .haeba-search-row:focus-within { box-shadow: 0 0 0 2px var(--brand); }
+    .haeba-search-ico { flex: 0 0 auto; font-size: 15px; line-height: 1; }
+    .haeba-search {
+      flex: 1 1 auto; min-width: 0; width: 100%; border: 0; background: transparent;
+      color: var(--text); font-family: inherit; font-size: 15px; font-weight: 700;
+      padding: 11px 0; outline: none;
+    }
+    .haeba-search::placeholder { color: var(--faint); font-weight: 600; }
+    .haeba-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; flex-shrink: 0; }
+    .haeba-chip {
+      appearance: none; border: 1px solid transparent; background: var(--fill); color: var(--text);
+      font-family: inherit; font-size: 12px; font-weight: 700; min-height: 34px; padding: 0 11px;
+      border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .haeba-chip:active { transform: scale(0.96); }
+    .haeba-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .haeba-faq {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain; display: flex; flex-direction: column; gap: 7px; padding-right: 2px;
+    }
+    .haeba-item { background: var(--fill); border-radius: 13px; overflow: hidden; flex-shrink: 0; }
+    .haeba-q {
+      appearance: none; border: 0; width: 100%; background: transparent; color: var(--text);
+      font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.4; text-align: left;
+      padding: 11px 12px; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .haeba-q:active { opacity: 0.75; }
+    .haeba-q:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+    .haeba-chev { flex: 0 0 auto; font-size: 14px; font-weight: 800; color: var(--quiet); transition: transform 140ms ease-out; }
+    .haeba-item.open .haeba-chev { transform: rotate(90deg); }
+    .haeba-a {
+      padding: 0 12px 12px; font-size: 12.8px; line-height: 1.6; color: var(--quiet);
+      overflow-wrap: anywhere; word-break: keep-all;
+    }
+    .haeba-a[hidden] { display: none !important; }
+    .haeba-empty { padding: 14px 12px; border-radius: 13px; background: var(--fill); font-size: 12.8px; line-height: 1.55; color: var(--quiet); text-align: center; flex-shrink: 0; }
+    .haeba-empty[hidden] { display: none !important; }
+    .haeba-actions { flex-shrink: 0; display: flex; flex-direction: column; gap: 7px; }
+    .haeba-cta {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 12px;
+      border-radius: 12px; font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .haeba-cta:active { transform: scale(0.98); }
+    .haeba-cta.primary { background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; }
+    .haeba-cta.secondary { background: var(--fill); color: var(--text); border: 1px solid rgba(128, 128, 128, .22); }
+    .haeba-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); text-align: center; }
   </style>
 </head>
 <body>
@@ -1052,7 +1171,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title" data-i18n="docTitle">배당금월급계산기</h1>
-          <span class="ver-badge">v1.0.0</span>
+          <span class="ver-badge">v1.1.0</span>
         </div>
         <p class="hero-sub" data-i18n="hero.sub">목표 월 배당금까지 필요한 투자 원금과 잠자는 동안 버는 배당월급을 1초에 계산해요.</p>
       </div>
@@ -1108,21 +1227,31 @@
       </div>
 
       <div class="field">
+        <span class="field-lbl" data-i18n="currency.label">통화</span>
+        <div class="seg cur-seg" id="currencyToggle" role="group" aria-label="통화" data-i18n-aria="currency.label">
+          <button class="seg-btn" type="button" data-cur="KRW" aria-pressed="true">₩ KRW</button>
+          <button class="seg-btn" type="button" data-cur="USD" aria-pressed="false">$ USD</button>
+          <button class="seg-btn" type="button" data-cur="JPY" aria-pressed="false">¥ JPY</button>
+        </div>
+        <p class="hint" data-i18n="currency.hint">통화를 바꾸면 프리셋·단위·기본 세율이 그 나라 기준으로 자동으로 바뀌어요.</p>
+      </div>
+
+      <div class="field">
         <div class="field-head">
           <label class="field-lbl" for="targetInput" data-i18n="calc.targetLabel">목표 월 배당금</label>
           <span class="field-val" id="targetValLabel">100만원</span>
         </div>
         <div class="chips" id="targetPresets" role="group" aria-label="목표 월 배당금 프리셋">
-          <button class="chip" type="button" data-target="300000" data-i18n="chip.t30">30만</button>
-          <button class="chip" type="button" data-target="500000" data-i18n="chip.t50">50만</button>
-          <button class="chip" type="button" data-target="1000000" data-i18n="chip.t100">100만</button>
-          <button class="chip" type="button" data-target="2000000" data-i18n="chip.t200">200만</button>
-          <button class="chip" type="button" data-target="3000000" data-i18n="chip.t300">300만</button>
+          <button class="chip" type="button" data-target="300000">30만</button>
+          <button class="chip" type="button" data-target="500000">50만</button>
+          <button class="chip" type="button" data-target="1000000">100만</button>
+          <button class="chip" type="button" data-target="2000000">200만</button>
+          <button class="chip" type="button" data-target="3000000">300만</button>
           <button class="chip chip-direct" type="button" id="targetDirect" data-i18n="calc.direct">직접 입력</button>
         </div>
         <div class="input-row">
           <input class="input num" id="targetInput" type="number" inputmode="numeric" min="0" step="10000" value="1000000" aria-label="목표 월 배당금" data-i18n-aria="calc.targetLabel">
-          <span class="input-suffix" data-i18n="unit.won">원</span>
+          <span class="input-suffix unit-suffix">원</span>
         </div>
         <input class="slider" id="targetSlider" type="range" min="100000" max="5000000" step="50000" value="1000000" aria-label="목표 월 배당금 슬라이더" data-i18n-aria="calc.targetLabel">
       </div>
@@ -1147,12 +1276,27 @@
       </div>
 
       <div class="field">
-        <span class="field-lbl" data-i18n="tax.label">배당소득세</span>
+        <div class="field-head">
+          <span class="field-lbl" data-i18n="tax.label">배당소득세</span>
+          <span class="tax-rate-row">
+            <label class="tax-rate-label" for="taxRateInput" data-i18n="tax.rateLabel">세율</label>
+            <span class="tax-rate-box">
+              <input class="tax-rate-input" id="taxRateInput" type="number" inputmode="decimal" min="0" max="99.9" step="0.001" value="15.4" aria-label="배당소득세율" data-i18n-aria="tax.rateAria">
+              <span class="tax-rate-pct">%</span>
+            </span>
+            <button class="tax-rate-reset" id="taxRateReset" type="button" hidden>↺ 15.4%</button>
+          </span>
+        </div>
         <div class="seg" id="taxToggle" role="group" aria-label="세전 · 세후">
           <button class="seg-btn" id="taxGross" type="button" data-val="gross" aria-pressed="true" data-i18n="tax.gross">세전</button>
-          <button class="seg-btn" id="taxNet" type="button" data-val="net" aria-pressed="false" data-i18n="tax.net">세후 (15.4%)</button>
+          <button class="seg-btn" id="taxNet" type="button" data-val="net" aria-pressed="false">세후 (15.4%)</button>
         </div>
-        <p class="hint" data-i18n="tax.desc">세후를 고르면 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 자동 차감한 세후 실수령 기준으로 계산해요.</p>
+        <div class="tax-chips" id="taxCountryChips" role="group" aria-label="국가별 기본 세율">
+          <button class="tax-chip" type="button" data-tax="15.4" data-tax-cur="KRW" aria-pressed="true"><svg class="flag" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" rx="1.5" fill="#fff"/><circle cx="8" cy="5.5" r="2.5" fill="#CD2E3A"/><path d="M8 3a2.5 2.5 0 0 1 0 5a1.25 1.25 0 0 1 0-2.5a1.25 1.25 0 0 0 0-2.5z" fill="#0047A0"/><g stroke="#111" stroke-width="0.7"><path d="M2.1 2.3l1.5 1M1.5 3.1l1.5 1M2.3 3.9l1.4.9"/><path d="M12.4 2.3l-1.5 1M13 3.1l-1.5 1M12.2 3.9l-1.4.9"/><path d="M2.1 8.7l1.5-1M1.5 7.9l1.5-1M2.3 7.1l1.4-.9"/><path d="M12.4 8.7l-1.5-1M13 7.9l-1.5-1M12.2 7.1l-1.4-.9"/></g></svg><span>KR 15.4%</span></button>
+          <button class="tax-chip" type="button" data-tax="15" data-tax-cur="USD" aria-pressed="false"><svg class="flag" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" fill="#fff"/><g fill="#B22234"><rect y="0" width="16" height="1.2"/><rect y="2.4" width="16" height="1.2"/><rect y="4.8" width="16" height="1.2"/><rect y="7.2" width="16" height="1.2"/><rect y="9.6" width="16" height="1.4"/></g><rect width="7" height="6" fill="#3C3B6E"/></svg><span>US 15%</span></button>
+          <button class="tax-chip" type="button" data-tax="20.315" data-tax-cur="JPY" aria-pressed="false"><svg class="flag" viewBox="0 0 16 11" aria-hidden="true"><rect width="16" height="11" rx="1.5" fill="#fff"/><circle cx="8" cy="5.5" r="3" fill="#BC002D"/></svg><span>JP 20.315%</span></button>
+        </div>
+        <p class="hint" id="taxHint">세후를 고르면 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 자동 차감한 세후 실수령 기준으로 계산해요.</p>
       </div>
 
       <div class="field">
@@ -1179,14 +1323,14 @@
           <label class="field-lbl" for="dripCur" data-i18n="drip.curLabel">현재 투자금</label>
           <div class="input-row">
             <input class="input num" id="dripCur" type="number" inputmode="numeric" min="0" step="100000" value="10000000" aria-label="현재 투자금" data-i18n-aria="drip.curLabel">
-            <span class="input-suffix" data-i18n="unit.won">원</span>
+            <span class="input-suffix unit-suffix">원</span>
           </div>
         </div>
         <div class="field">
           <label class="field-lbl" for="dripAdd" data-i18n="drip.addLabel">매월 추가 투자금</label>
           <div class="input-row">
             <input class="input num" id="dripAdd" type="number" inputmode="numeric" min="0" step="50000" value="500000" aria-label="매월 추가 투자금" data-i18n-aria="drip.addLabel">
-            <span class="input-suffix" data-i18n="unit.won">원</span>
+            <span class="input-suffix unit-suffix">원</span>
           </div>
         </div>
       </div>
@@ -1234,7 +1378,7 @@
       </div>
     </section>
 
-    <p class="disclaimer" data-i18n="disclaimer">※ 본 계산기는 투자 참고용 정보 도구이며 수익을 보장하지 않습니다. 배당소득세 15.4%는 일반적인 원천징수 기준으로, 금융소득 종합과세 등 실제 세금은 달라질 수 있어요. 투자 판단과 책임은 투자자 본인에게 있습니다.</p>
+    <p class="disclaimer" data-i18n="disclaimer">※ 본 계산기는 투자 참고용 정보 도구이며 수익을 보장하지 않습니다. 세율은 통화·국가별 기본값(KR 15.4% · US 15% · JP 20.315%)을 쓰며, 금융소득 종합과세·계좌 유형 등에 따라 실제 세금은 달라질 수 있어요. 투자 판단과 책임은 투자자 본인에게 있습니다.</p>
   </div>
 
   <!-- 하단 제작지원 바 -->
@@ -1327,7 +1471,7 @@
       </div>
       <ol class="guide-list">
         <li><b data-i18n="guide.s1h">1. 목표 월 배당금 · 연 배당수익률</b><p data-i18n="guide.s1p">프리셋 칩·슬라이더·직접 입력으로 목표 월 배당금과 연 배당수익률을 고르세요. 대표 배당 예시 칩은 참고용 수익률 예시예요.</p></li>
-        <li><b data-i18n="guide.s2h">2. 세전 / 세후(15.4%) 토글</b><p data-i18n="guide.s2p">세후를 고르면 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 자동 차감한 세후 실수령 기준으로 필요한 투자 원금을 계산해요.</p></li>
+        <li><b data-i18n="guide.s2h">2. 통화 · 세전 / 세후(국가별 세율) 토글</b><p data-i18n="guide.s2p">통화(KRW·USD·JPY)를 고르면 프리셋·단위와 기본 세율(KR 15.4% · US 15% · JP 20.315%)이 자동으로 바뀌고, 세율 옆 입력칸이나 국가별 세율 칩으로 직접 바꿀 수도 있어요. 세후를 고르면 그 세율을 차감한 실수령 기준으로 필요한 투자 원금을 계산해요.</p></li>
         <li><b data-i18n="guide.s3h">3. 필요 투자 원금 · 잠자는 동안 배당</b><p data-i18n="guide.s3p">필요한 투자 원금을 억/만 단위로 보여 주고, 연·월·일·시급(24시간 기준)으로 환산해 보여 줘요.</p></li>
         <li><b data-i18n="guide.s4h">4. 복리(DRIP) 도달 시뮬레이터</b><p data-i18n="guide.s4p">현재 투자금·매월 추가 투자금·배당 재투자 ON/OFF를 넣으면 목표 월 배당금까지 걸리는 년/개월 수와 성장 차트를 보여 줘요.</p></li>
         <li><b data-i18n="guide.s5h">5. 공유하기</b><p data-i18n="guide.s5p">결과 복사하기를 누르면 azc.kr/dividend 주소가 포함된 결과 텍스트가 복사돼요.</p></li>
@@ -1391,13 +1535,50 @@
     </div>
   </div>
 
+  <!-- v1.1.0: 🌻 해바 도우미 — 우하단 떠 있는 버튼 + 1줄 FAQ 즉답 모달 -->
+  <button id="btnHaebaHelper" type="button" aria-label="해바 도우미" title="해바 도우미">
+    <img src="haeba-helper.png" alt="" aria-hidden="true">
+  </button>
+  <div class="backdrop" id="helperBackdrop" role="dialog" aria-modal="true" aria-labelledby="helperTitle">
+    <div class="sheet haeba-sheet">
+      <div class="sheet-head">
+        <div class="haeba-head">
+          <span class="haeba-ico" aria-hidden="true"><img src="haeba-helper.png" alt="" aria-hidden="true"></span>
+          <h2 class="sheet-title" id="helperTitle" data-i18n="helper.title">🌻 해바 도우미</h2>
+        </div>
+        <button class="icon-btn" id="btnCloseHelper" type="button" aria-label="닫기" data-i18n-aria="aria.close">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <p class="haeba-lead" data-i18n="helper.lead">궁금한 것을 1줄로 검색하면 바로 답해 드려요.</p>
+      <div class="haeba-search-row">
+        <span class="haeba-search-ico" aria-hidden="true">🔎</span>
+        <input class="haeba-search" id="haebaSearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="질문 검색 (예: 15.4, DRIP, 시급, 카톡, 설치)" aria-label="질문 검색" data-i18n-aria="helper.searchAria">
+      </div>
+      <div class="haeba-chips" id="haebaChips" role="group" aria-label="빠른 검색">
+        <button class="haeba-chip" type="button" data-q="15.4">15.4%</button>
+        <button class="haeba-chip" type="button" data-q="DRIP">DRIP</button>
+        <button class="haeba-chip" type="button" data-q-key="helper.chipHourly">시급</button>
+        <button class="haeba-chip" type="button" data-q-key="helper.chipShare">공유</button>
+        <button class="haeba-chip" type="button" data-q-key="helper.chipInstall">설치</button>
+      </div>
+      <div class="haeba-faq" id="haebaFaq" aria-live="polite"></div>
+      <div class="haeba-empty" id="haebaEmpty" hidden></div>
+      <div class="haeba-actions">
+        <a class="haeba-cta primary" id="helperAskHaeba" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer"><span data-i18n="helper.askHaeba">해바에게 종목 묻기 →</span></a>
+        <a class="haeba-cta secondary" id="helperTryPro" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer"><span data-i18n="helper.tryPro">AZC X pro 무료 체험 →</span></a>
+      </div>
+      <p class="haeba-note" data-i18n="helper.note">※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.</p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
   (function () {
     "use strict";
 
-    var TAX_RATE = 0.154;
+    var TAX_RATE = 0.154; // v1.1.0부터는 state.taxPct(통화·국가별 기본 세율)를 사용해요
     var STORE_MODE = false;
     var APP_SLUG = "dividend";
     var APP_URL = "https://www.azc.kr/dividend/";
@@ -1412,7 +1593,7 @@
         "mode.net": "세후 기준",
         "result.captionGross": "목표 월 {m} (세전) · 연 배당수익률 {y}%",
         "result.captionNet": "목표 월 {m} (세후) · 연 배당수익률 {y}%",
-        "result.grossNet": "세전 월 {g} → 세후 월 {n} (배당소득세 15.4% 차감)",
+        "result.grossNet": "세전 월 {g} → 세후 월 {n} · 배당소득세 {r}% 차감",
         "result.sleepTitle": "🌙 잠자는 동안에도 들어오는 배당",
         "result.annual": "연",
         "result.monthly": "월",
@@ -1431,8 +1612,17 @@
         "unit.won": "원",
         "tax.label": "배당소득세",
         "tax.gross": "세전",
-        "tax.net": "세후 (15.4%)",
-        "tax.desc": "세후를 고르면 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 자동 차감한 세후 실수령 기준으로 계산해요.",
+        "tax.netRate": "세후 ({r}%)",
+        "tax.rateLabel": "세율",
+        "tax.rateAria": "배당소득세율 (%)",
+        "tax.resetText": "↺ 기본값 {r}%",
+        "tax.resetAria": "기본 세율로 되돌리기",
+        "tax.customNote": "(지금은 직접 수정한 세율 {r}%로 계산 중이에요.)",
+        "tax.desc.KRW": "KR Tax 15.4% — 배당소득세 14% + 지방소득세 1.4% 기준으로 세후 실수령액을 계산해요. 세율 옆 입력칸에서 직접 고칠 수 있어요.",
+        "tax.desc.USD": "US Tax 15% — 연방 적격배당 표준 구간(15%) 예시예요. 소득에 따라 0%·15%·20%가 적용되고 주세는 별도로 붙을 수 있어요. 세율 옆 입력칸에서 직접 고칠 수 있어요.",
+        "tax.desc.JPY": "JP Tax 20.315% — 소득세 15% + 부흥특별소득세 0.315% + 주민세 5% 기준이에요. 일반 과세 계좌 기준이며 NISA는 과세 대상에서 빠져요. 세율 옆 입력칸에서 직접 고칠 수 있어요.",
+        "currency.label": "통화",
+        "currency.hint": "통화를 바꾸면 프리셋·단위·기본 세율이 그 나라 기준으로 자동으로 바뀌어요.",
         "examples.title": "대표 배당 참고 예시",
         "examples.e1": "예금/채권 3.5%",
         "examples.e2": "배당성장(예: SCHD) 3.8%",
@@ -1472,7 +1662,7 @@
         "funnel.chatSub": "종목 점수·배당·실적을 바로 물어보세요",
         "funnel.proTitle": "AZC X pro 무료 체험",
         "funnel.proSub": "내 종목 AZC X 점수·비중·배당을 한 화면에",
-        "disclaimer": "※ 본 계산기는 투자 참고용 정보 도구이며 수익을 보장하지 않습니다. 배당소득세 15.4%는 일반적인 원천징수 기준으로, 금융소득 종합과세 등 실제 세금은 달라질 수 있어요. 투자 판단과 책임은 투자자 본인에게 있습니다.",
+        "disclaimer": "※ 본 계산기는 투자 참고용 정보 도구이며 수익을 보장하지 않습니다. 세율은 통화·국가별 기본값(KR 15.4% · US 15% · JP 20.315%)을 쓰며, 금융소득 종합과세·계좌 유형 등에 따라 실제 세금은 달라질 수 있어요. 투자 판단과 책임은 투자자 본인에게 있습니다.",
         "menu.title": "메뉴",
         "menu.sectionApp": "앱",
         "menu.install": "📲 앱으로 설치하기",
@@ -1497,10 +1687,10 @@
         "guide.title": "📖 사용 가이드",
         "guide.s1h": "1. 목표 월 배당금 · 연 배당수익률",
         "guide.s1p": "프리셋 칩·슬라이더·직접 입력으로 목표 월 배당금과 연 배당수익률을 고르세요. 대표 배당 예시 칩은 참고용 수익률 예시예요.",
-        "guide.s2h": "2. 세전 / 세후(15.4%) 토글",
-        "guide.s2p": "세후를 고르면 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 자동 차감한 세후 실수령 기준으로 필요한 투자 원금을 계산해요.",
+        "guide.s2h": "2. 통화 · 세전 / 세후(국가별 세율) 토글",
+        "guide.s2p": "통화(KRW·USD·JPY)를 고르면 프리셋·단위와 기본 세율(KR 15.4% · US 15% · JP 20.315%)이 자동으로 바뀌고, 세율 옆 입력칸이나 국가별 세율 칩으로 직접 바꿀 수도 있어요. 세후를 고르면 그 세율을 차감한 실수령 기준으로 필요한 투자 원금을 계산해요.",
         "guide.s3h": "3. 필요 투자 원금 · 잠자는 동안 배당",
-        "guide.s3p": "필요한 투자 원금을 억/만 단위로 보여 주고, 연·월·일·시급(24시간 기준)으로 환산해 보여 줘요.",
+        "guide.s3p": "필요한 투자 원금을 보기 쉬운 단위로 보여 주고, 연·월·일·시급(24시간 기준)으로 환산해 보여 줘요.",
         "guide.s4h": "4. 복리(DRIP) 도달 시뮬레이터",
         "guide.s4p": "현재 투자금·매월 추가 투자금·배당 재투자 ON/OFF를 넣으면 목표 월 배당금까지 걸리는 년/개월 수와 성장 차트를 보여 줘요.",
         "guide.s5h": "5. 공유하기",
@@ -1526,7 +1716,43 @@
         "install.toastInstalled": "설치 완료! 홈 화면에서 배당금월급계산기 아이콘으로 바로 열 수 있어.",
         "install.toastFailed": "지금은 설치 창을 열 수 없어. 안내 방법을 확인해 줘.",
         "aria.menuOpen": "메뉴 열기",
-        "aria.close": "닫기"
+        "aria.close": "닫기",
+        "helper.fab": "해바 도우미",
+        "helper.title": "해바 도우미",
+        "helper.lead": "궁금한 것을 1줄로 검색하면 바로 답해 드려요.",
+        "helper.search": "질문 검색 (예: 15.4, DRIP, 시급, 카톡, 설치)",
+        "helper.searchAria": "질문 검색",
+        "helper.chipHourly": "시급",
+        "helper.chipShare": "공유",
+        "helper.chipInstall": "설치",
+        "helper.empty": "검색 결과가 없어요. 아래 버튼으로 해바에게 직접 물어보세요.",
+        "helper.askHaeba": "해바에게 종목 묻기 →",
+        "helper.tryPro": "AZC X pro 무료 체험 →",
+        "helper.note": "※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.",
+        "helper.faq1.q": "세전/세후 차이가 뭐예요? 나라마다 세율이 다른가요?",
+        "helper.faq1.a": "세전은 세금 떼기 전, 세후는 배당소득세를 뗀 실수령액이에요. 계산기는 통화에 따라 기본 세율이 자동으로 바뀌어요 — 한국 KRW 15.4%(소득세 14% + 지방소득세 1.4%), 일본 JPY 20.315%(소득세 15% + 부흥특별소득세 0.315% + 주민세 5%, 일반 계좌 기준 · NISA 제외), 미국 USD 15%(연방 적격배당 표준 구간 예시, 소득에 따라 0/15/20% · 주세 별도). 세율 옆 입력칸에서 직접 고칠 수도 있어요.",
+        "helper.faq1.k": "15.4 20.315 15 세전 세후 세금 배당소득세 원천징수 세율 나라 KRW USD JPY",
+        "helper.faq2.q": "DRIP(배당 재투자)는 어떻게 계산되나요?",
+        "helper.faq2.a": "DRIP는 받은 배당금으로 같은 종목을 다시 사서 배당 받는 주식을 늘리는 방식이에요. 이 계산기는 매월 추가 투자금을 넣고, 재투자 ON이면 그 달의 세후 배당금을 투자 원금에 다시 더해 다음 달 배당이 눈덩이처럼 불어나요. OFF면 배당을 다시 넣지 않고 추가 투자금만 더해요.",
+        "helper.faq2.k": "DRIP 배당 재투자 복리 reinvest 재투자 눈덩이 compound",
+        "helper.faq3.q": "잠자는 동안 시급은 어떻게 나오나요?",
+        "helper.faq3.a": "연 배당금을 365일, 하루 24시간(8,760시간)으로 나눈 값이에요. 위 결과 카드의 '시급 · 24시간'이 정확히 연 배당금 ÷ 8,760이에요. 잠자는 시간에도 배당이 24시간 흘러 들어온다는 뜻이에요.",
+        "helper.faq3.k": "잠자는 시급 일급 하루 24시간 hourly daily sleep",
+        "helper.faq4.q": "대표 예시 수익률(3.5%·3.8%·6%·8.5%)은 실제 수익인가요?",
+        "helper.faq4.a": "아니요, 참고용 수익률 예시일 뿐 수익을 보장하지 않아요. 예금·채권 3.5%, 배당성장(예: SCHD) 3.8%, 금융·리츠 평균 6.0%, 고배당(예: ARCC/증권) 8.5%는 시장 상황에 따라 언제든 달라져요. 종목의 실제 배당률은 직접 확인해 주세요.",
+        "helper.faq4.k": "예시 수익률 3.5 3.8 6 8.5 배당 보장 SCHD ARCC 예금 채권 금융 리츠",
+        "helper.faq5.q": "결과를 카톡이나 문자로 공유하려면?",
+        "helper.faq5.a": "결과 카드의 '📋 결과 복사하기'를 누르면 azc.kr/dividend 주소가 들어간 결과 텍스트가 복사돼요. 그걸 카톡·문자에 그대로 붙여 넣으면 돼요. 클립보드 복사가 막힌 환경에서는 공유용 텍스트 창이 열려요.",
+        "helper.faq5.k": "카톡 문자 공유 복사 복사하기 share copy clipboard",
+        "helper.faq6.q": "앱처럼 홈 화면에 설치할 수 있나요?",
+        "helper.faq6.a": "네! Android·PC Chrome은 주소창 오른쪽 ⊕(설치) 또는 ≡ 메뉴의 '📲 앱으로 설치하기'로 홈 화면·바탕화면에 추가해요. iPhone Safari는 공유 □↑ → 홈 화면에 추가를 누르면 돼요. 한 번 설치하면 아이콘으로 전체 화면에서 바로 열려요.",
+        "helper.faq6.k": "설치 홈화면 앱 PWA 바탕화면 아이콘 install home screen add",
+        "helper.faq7.q": "종목별 배당률·점수를 바로 물어보려면?",
+        "helper.faq7.a": "'해바 — 로그인 없이 묻는 주식 AI'에서 종목 이름만 넣고 배당률·AZC X 점수·실적을 바로 물어보세요. 예: 'SCHD 배당률 알려줘', 'ARCC AZC X 점수'. 아래 '해바에게 종목 묻기 →' 버튼을 누르면 열려요.",
+        "helper.faq7.k": "종목 배당률 점수 해바 AZC X score 종목묻기 질문 chat",
+        "helper.faq8.q": "통화(KRW·USD·JPY)를 바꾸면 어떻게 되나요?",
+        "helper.faq8.a": "통화를 바꾸면 목표 월 배당금·현재 투자금·매월 추가 투자금이 그 통화의 기본값과 프리셋(₩30만~300만 / $500~$5,000 / ¥5万~¥50万)으로 새로 맞춰지고, 세율도 그 나라 기본값(15.4% / 15% / 20.315%)으로 자동 연동돼요. 환율로 억지 변환하지 않아요. 직접 고른 통화는 기억돼요.",
+        "helper.faq8.k": "통화 환율 KRW USD JPY 바꾸기 프리셋 currency 달러 엔 원 세율 연동"
       },
       en: {
         docTitle: "Dividend Monthly Calculator",
@@ -1537,7 +1763,7 @@
         "mode.net": "After tax",
         "result.captionGross": "Target {m}/mo (pre-tax) · {y}% annual yield",
         "result.captionNet": "Target {m}/mo (after tax) · {y}% annual yield",
-        "result.grossNet": "Gross {g}/mo → Net {n}/mo (15.4% dividend tax withheld)",
+        "result.grossNet": "Gross {g}/mo → Net {n}/mo ({r}% dividend tax withheld)",
         "result.sleepTitle": "🌙 Dividends while you sleep",
         "result.annual": "Year",
         "result.monthly": "Month",
@@ -1556,8 +1782,17 @@
         "unit.won": "KRW",
         "tax.label": "Dividend tax",
         "tax.gross": "Pre-tax",
-        "tax.net": "After tax (15.4%)",
-        "tax.desc": "After-tax mode automatically withholds the 15.4% dividend tax (14% income tax + 1.4% local tax) and calculates on your net payout.",
+        "tax.netRate": "After tax ({r}%)",
+        "tax.rateLabel": "Rate",
+        "tax.rateAria": "Dividend tax rate (%)",
+        "tax.resetText": "↺ {r}% default",
+        "tax.resetAria": "Reset to the default rate",
+        "tax.customNote": "(Calculating with your custom rate of {r}%.)",
+        "tax.desc.KRW": "KR Tax 15.4% — dividend tax 14% + local tax 1.4% is withheld. You can edit the rate in the field above.",
+        "tax.desc.USD": "US Tax 15% — example standard federal qualified-dividend bracket (15%). Rates can be 0% / 15% / 20% by income, and state tax may apply separately. You can edit the rate in the field above.",
+        "tax.desc.JPY": "JP Tax 20.315% — income tax 15% + special reconstruction tax 0.315% + resident tax 5%. Standard taxable account; NISA is excluded. You can edit the rate in the field above.",
+        "currency.label": "Currency",
+        "currency.hint": "Switching currency also updates the presets, units and default tax rate for that country.",
         "examples.title": "Reference yield examples",
         "examples.e1": "Deposits/Bonds 3.5%",
         "examples.e2": "Dividend growth (e.g. SCHD) 3.8%",
@@ -1597,7 +1832,7 @@
         "funnel.chatSub": "Ask about scores, dividends and earnings right away",
         "funnel.proTitle": "Try AZC X pro free",
         "funnel.proSub": "Your holdings' AZC X scores, weights and dividends on one screen",
-        "disclaimer": "※ For information only — not investment advice and no returns are guaranteed. The 15.4% dividend tax reflects standard withholding; actual tax may differ. Investment decisions and risks are your own.",
+        "disclaimer": "※ For information only — not investment advice and no returns are guaranteed. Rates use each currency's default (KR 15.4% · US 15% · JP 20.315%); actual tax may differ by account type and other income. Investment decisions and risks are your own.",
         "menu.title": "Menu",
         "menu.sectionApp": "App",
         "menu.install": "📲 Install as app",
@@ -1622,10 +1857,10 @@
         "guide.title": "📖 User guide",
         "guide.s1h": "1. Target monthly dividend & yield",
         "guide.s1p": "Pick your target monthly dividend and annual yield with preset chips, the slider or custom input. Example chips are reference yields only.",
-        "guide.s2h": "2. Pre-tax / After-tax (15.4%) toggle",
-        "guide.s2p": "After-tax mode withholds the 15.4% dividend tax (14% income tax + 1.4% local tax) automatically and calculates the capital needed for your net payout.",
+        "guide.s2h": "2. Currency · Pre-tax / After-tax (country rate) toggle",
+        "guide.s2p": "Picking a currency (KRW · USD · JPY) updates the presets, units and default tax rate (KR 15.4% · US 15% · JP 20.315%) automatically; you can also change the rate in the field or with the country rate chips. After-tax mode calculates the capital you need from your net payout.",
         "guide.s3h": "3. Required capital · dividends while you sleep",
-        "guide.s3p": "We show the required capital in Korean 억/만 units (KRW) and convert it to yearly, monthly, daily and hourly (24h) income.",
+        "guide.s3p": "We show the required capital in the currency's readable units and convert it to yearly, monthly, daily and hourly (24h) income.",
         "guide.s4h": "4. Compound (DRIP) simulator",
         "guide.s4p": "Enter current capital, monthly contribution and reinvest ON/OFF to see the years/months to your goal and a growth chart.",
         "guide.s5h": "5. Share",
@@ -1651,7 +1886,43 @@
         "install.toastInstalled": "Installed! Open it from the icon on your home screen.",
         "install.toastFailed": "Couldn't open the install prompt. Check the guide.",
         "aria.menuOpen": "Open menu",
-        "aria.close": "Close"
+        "aria.close": "Close",
+        "helper.fab": "Haeba helper",
+        "helper.title": "Haeba helper",
+        "helper.lead": "Type one line and get an instant answer about this calculator.",
+        "helper.search": "Search a question (e.g. 15.4, DRIP, hourly, share, install)",
+        "helper.searchAria": "Search questions",
+        "helper.chipHourly": "Hourly",
+        "helper.chipShare": "Share",
+        "helper.chipInstall": "Install",
+        "helper.empty": "No match. Ask Haeba directly with the buttons below.",
+        "helper.askHaeba": "Ask Haeba about a stock →",
+        "helper.tryPro": "Try AZC X pro free →",
+        "helper.note": "※ For reference only — returns are not guaranteed.",
+        "helper.faq1.q": "Pre-tax vs after-tax — do tax rates differ by country?",
+        "helper.faq1.a": "Pre-tax is before tax; after-tax is what you keep after dividend tax. The calculator picks the default rate by currency — Korea KRW 15.4% (income tax 14% + local tax 1.4%), Japan JPY 20.315% (income tax 15% + special reconstruction tax 0.315% + resident tax 5%, standard taxable account; NISA excluded), US USD 15% (example federal qualified-dividend bracket; 0/15/20% by income, state tax separate). You can also edit the rate next to the tax field.",
+        "helper.faq1.k": "15.4 20.315 15 pre-tax after-tax tax dividend rate country KRW USD JPY",
+        "helper.faq2.q": "How is DRIP (dividend reinvestment) calculated?",
+        "helper.faq2.a": "DRIP means using received dividends to buy more shares, so next time you receive dividends on more shares. With reinvest ON, this calculator adds each month's after-tax dividend back to your capital, so dividends snowball; with OFF, only your monthly contribution is added.",
+        "helper.faq2.k": "DRIP reinvest dividend compound snowball",
+        "helper.faq3.q": "How is the hourly pay while you sleep calculated?",
+        "helper.faq3.a": "It is your annual dividends divided by 365 days and 24 hours (8,760 hours). The 'Hour · 24h' figure on the result card is exactly annual dividends ÷ 8,760 — dividends flow in 24 hours a day, even while you sleep.",
+        "helper.faq3.k": "sleep hourly daily 24 hours pay while you sleep",
+        "helper.faq4.q": "Are the example yields (3.5%, 3.8%, 6%, 8.5%) real returns?",
+        "helper.faq4.a": "No — they are reference examples only and returns are not guaranteed. Deposits/bonds 3.5%, dividend growth (e.g. SCHD) 3.8%, finance/REITs average 6.0%, high yield (e.g. ARCC) 8.5% can change with market conditions. Check each stock's actual yield yourself.",
+        "helper.faq4.k": "example yield 3.5 3.8 6 8.5 guarantee SCHD ARCC",
+        "helper.faq5.q": "How do I share the result on KakaoTalk or SMS?",
+        "helper.faq5.a": "Tap '📋 Copy result' on the result card: a summary text including azc.kr/dividend is copied. Paste it straight into KakaoTalk or SMS. If clipboard copy is blocked, a share-text window opens instead.",
+        "helper.faq5.k": "share copy kakao sms text clipboard",
+        "helper.faq6.q": "Can I install it on my home screen like an app?",
+        "helper.faq6.a": "Yes. On Android or PC Chrome, use ⊕ (Install) in the address bar or '📲 Install as app' in the ≡ menu. On iPhone Safari, tap Share □↑ → Add to Home Screen. Install once and it opens full screen from the icon.",
+        "helper.faq6.k": "install home screen pwa desktop icon add",
+        "helper.faq7.q": "How do I quickly ask for a stock's yield or score?",
+        "helper.faq7.a": "Use 'Haeba — stock AI, no login': type a ticker and ask its yield, AZC X score or earnings right away. Example: 'SCHD yield', 'ARCC AZC X score'. Tap 'Ask Haeba about a stock →' below.",
+        "helper.faq7.k": "stock yield score haeba azc x ticker chat",
+        "helper.faq8.q": "What happens when I switch currency (KRW · USD · JPY)?",
+        "helper.faq8.a": "Switching currency resets the target monthly dividend, current capital and monthly contribution to that currency's defaults and presets (₩300K–3M / $500–$5,000 / ¥50,000–500,000), and the tax rate follows that country's default (15.4% / 15% / 20.315%). No forced FX conversion. The currency you pick yourself is remembered.",
+        "helper.faq8.k": "currency KRW USD JPY switch preset exchange rate tax"
       },
       ja: {
         docTitle: "配当金月給計算機",
@@ -1662,7 +1933,7 @@
         "mode.net": "税引後基準",
         "result.captionGross": "目標 月{m}(税引前)・年利回り {y}%",
         "result.captionNet": "目標 月{m}(税引後)・年利回り {y}%",
-        "result.grossNet": "税引前 月{g} → 税引後 月{n}（配当所得税15.4%控除）",
+        "result.grossNet": "税引前 月{g} → 税引後 月{n}（配当所得税{r}%控除）",
         "result.sleepTitle": "🌙 眠っている間にも入る配当",
         "result.annual": "年",
         "result.monthly": "月",
@@ -1681,8 +1952,17 @@
         "unit.won": "ウォン",
         "tax.label": "配当所得税",
         "tax.gross": "税引前",
-        "tax.net": "税引後 (15.4%)",
-        "tax.desc": "税引後を選ぶと、配当所得税15.4%（所得税14%＋地方所得税1.4%）を自動控除した手取り基準で計算します。",
+        "tax.netRate": "税引後 ({r}%)",
+        "tax.rateLabel": "税率",
+        "tax.rateAria": "配当所得税率 (%)",
+        "tax.resetText": "↺ 基本 {r}%",
+        "tax.resetAria": "基本税率に戻す",
+        "tax.customNote": "（現在は手動で変更した税率{r}%で計算中です。）",
+        "tax.desc.KRW": "KR Tax 15.4% — 配当所得税14%＋地方所得税1.4%で計算します。税率は右の入力欄で直接変更できます。",
+        "tax.desc.USD": "US Tax 15% — 連邦の適格配当の標準区分（15%）の例です。所得により0%・15%・20%、州税は別途かかる場合があります。税率は入力欄で変更できます。",
+        "tax.desc.JPY": "JP Tax 20.315% — 所得税15%＋復興特別所得税0.315%＋住民税5%の基準です。一般課税口座が対象で、NISAは対象外です。税率は入力欄で変更できます。",
+        "currency.label": "通貨",
+        "currency.hint": "通貨を変えるとプリセット・単位・基本税率がその国の基準に自動で切り替わります。",
         "examples.title": "参考利回りの例",
         "examples.e1": "預金・債券 3.5%",
         "examples.e2": "配当成長(例: SCHD) 3.8%",
@@ -1722,7 +2002,7 @@
         "funnel.chatSub": "銘柄スコア・配当・業績をすぐに質問",
         "funnel.proTitle": "AZC X pro 無料体験",
         "funnel.proSub": "保有銘柄のAZC Xスコア・比率・配当を一画面に",
-        "disclaimer": "※ 本計算機は投資参考用の情報ツールであり、収益を保証しません。配当所得税15.4%は一般的な源泉徴収基準で、実際の税額は異なる場合があります。投資の判断と責任はご自身にあります。",
+        "disclaimer": "※ 本計算機は投資参考用の情報ツールであり、収益を保証しません。税率は通貨・国ごとの基本値（KR 15.4%・US 15%・JP 20.315%）を使い、口座の種類などにより実際の税額は異なる場合があります。投資の判断と責任はご自身にあります。",
         "menu.title": "メニュー",
         "menu.sectionApp": "アプリ",
         "menu.install": "📲 アプリとしてインストール",
@@ -1747,10 +2027,10 @@
         "guide.title": "📖 使い方ガイド",
         "guide.s1h": "1. 目標の月額配当・年利回り",
         "guide.s1p": "プリセットチップ・スライダー・直接入力で目標の月額配当と年利回りを選びます。参考利回りの例は目安です。",
-        "guide.s2h": "2. 税引前 / 税引後(15.4%)トグル",
-        "guide.s2p": "税引後を選ぶと、配当所得税15.4%（所得税14%＋地方所得税1.4%）を自動控除した手取り基準で必要な投資元本を計算します。",
+        "guide.s2h": "2. 通貨・税引前 / 税引後（国の税率）トグル",
+        "guide.s2p": "通貨（KRW・USD・JPY）を選ぶと、プリセット・単位と基本税率（KR 15.4%・US 15%・JP 20.315%）が自動で切り替わり、入力欄や国の税率チップで直接変更もできます。税引後を選ぶと、その税率を控除した手取り基準で必要な投資元本を計算します。",
         "guide.s3h": "3. 必要な投資元本・眠っている間の配当",
-        "guide.s3p": "必要な投資元本を億・万単位で表示し、年・月・日・時給(24時間基準)に換算して表示します。",
+        "guide.s3p": "必要な投資元本を見やすい単位で表示し、年・月・日・時給(24時間基準)に換算して表示します。",
         "guide.s4h": "4. 複利(DRIP)到達シミュレーター",
         "guide.s4p": "現在の投資額・毎月の追加投資・配当再投資ON/OFFから、目標までの年数・月数と成長チャートを表示します。",
         "guide.s5h": "5. 共有",
@@ -1776,16 +2056,80 @@
         "install.toastInstalled": "インストール完了！ホーム画面のアイコンから開けます。",
         "install.toastFailed": "今はインストール画面を開けません。案内をご確認ください。",
         "aria.menuOpen": "メニューを開く",
-        "aria.close": "閉じる"
+        "aria.close": "閉じる",
+        "helper.fab": "ヘバ ヘルパー",
+        "helper.title": "ヘバ ヘルパー",
+        "helper.lead": "知りたいことを1行で検索すると、すぐに答えます。",
+        "helper.search": "質問を検索（例: 15.4, DRIP, 時給, 共有, インストール）",
+        "helper.searchAria": "質問を検索",
+        "helper.chipHourly": "時給",
+        "helper.chipShare": "共有",
+        "helper.chipInstall": "インストール",
+        "helper.empty": "検索結果がありません。下のボタンからヘバに直接質問してください。",
+        "helper.askHaeba": "ヘバに銘柄を聞く →",
+        "helper.tryPro": "AZC X pro 無料体験 →",
+        "helper.note": "※ 計算結果は投資参考用であり、収益を保証しません。",
+        "helper.faq1.q": "税引前・税引後の違いと、国の税率は？",
+        "helper.faq1.a": "税引前は税金を引く前、税引後は配当所得税を引いた手取りです。通貨に合わせて基本税率が自動で切り替わります — 韓国 KRW 15.4%（所得税14%＋地方所得税1.4%）、日本 JPY 20.315%（所得税15%＋復興特別所得税0.315%＋住民税5%、一般口座・NISA対象外）、米国 USD 15%（連邦の適格配当の標準区分例、所得により0/15/20%・州税別）。税率は入力欄で直接変更もできます。",
+        "helper.faq1.k": "15.4 20.315 15 税引前 税引後 税金 税率 配当所得税 KRW USD JPY",
+        "helper.faq2.q": "DRIP（配当再投資）はどう計算されますか？",
+        "helper.faq2.a": "DRIPは受け取った配当で同じ銘柄を買い増し、次回の配当株数を増やす方法です。再投資ONなら毎月の税引後配当を元本に戻すので配当が雪だるま式に増え、OFFなら毎月の追加投資だけが加算されます。",
+        "helper.faq2.k": "DRIP 配当 再投資 複利 雪だるま reinvest",
+        "helper.faq3.q": "眠っている間の時給はどう計算されますか？",
+        "helper.faq3.a": "年間配当を365日・24時間（8,760時間）で割った値です。結果カードの「時給・24時間」がまさに年間配当 ÷ 8,760。眠っている間も24時間、配当が入ってくるという意味です。",
+        "helper.faq3.k": "眠る 時給 日給 24時間 睡眠 sleep hourly",
+        "helper.faq4.q": "参考利回りの例(3.5%・3.8%・6%・8.5%)は実際の収益ですか？",
+        "helper.faq4.a": "いいえ、参考例であり収益を保証しません。預金・債券3.5%、配当成長(例: SCHD)3.8%、金融・REITs平均6.0%、高配当(例: ARCC)8.5%は市場次第で変わります。実際の利回りはご自身でご確認ください。",
+        "helper.faq4.k": "例 利回り 3.5 3.8 6 8.5 保証 SCHD ARCC",
+        "helper.faq5.q": "結果をカカオトークやSMSで共有するには？",
+        "helper.faq5.a": "結果カードの「📋 結果をコピー」を押すと、azc.kr/dividend のアドレス入りの結果テキストがコピーされます。カカオトークやSMSにそのまま貼り付けてください。クリップボードが使えない環境では共有用テキスト画面が開きます。",
+        "helper.faq5.k": "共有 コピー カカオ SMS 貼り付け share copy",
+        "helper.faq6.q": "アプリのようにホーム画面にインストールできますか？",
+        "helper.faq6.a": "はい。Android・PC Chromeはアドレスバー右の⊕（インストール）または≡メニューの「📲 アプリとしてインストール」から。iPhone Safariは共有 □↑ → ホーム画面に追加 を押してください。一度入れればアイコンから全画面ですぐ開けます。",
+        "helper.faq6.k": "インストール ホーム画面 アプリ PWA デスクトップ 追加",
+        "helper.faq7.q": "銘柄ごとの配当利回り・スコアをすぐ聞くには？",
+        "helper.faq7.a": "「ヘバ — ログイン不要の株式AI」に銘柄名を入れて、配当利回り・AZC Xスコア・業績をすぐ質問できます。例：「SCHD 配当利回り」「ARCC AZC Xスコア」。下の「ヘバに銘柄を聞く →」ボタンからどうぞ。",
+        "helper.faq7.k": "銘柄 配当利回り スコア ヘバ AZC X 質問 chat",
+        "helper.faq8.q": "通貨(KRW・USD・JPY)を変えるとどうなりますか？",
+        "helper.faq8.a": "通貨を変えると、目標の月額配当・現在の投資額・毎月の追加投資がその通貨の基本値とプリセット（₩30万〜300万 / $500〜$5,000 / ¥5万〜¥50万）に切り替わり、税率もその国の基本値（15.4% / 15% / 20.315%）に自動連動します。為替での無理な換算はしません。自分で選んだ通貨は記憶されます。",
+        "helper.faq8.k": "通貨 為替 KRW USD JPY 切替 プリセット 税率 currency"
       }
     };
 
-    var state = { lang: "ko", target: 1000000, yieldPct: 6.0, tax: "gross", cur: 10000000, add: 500000, reinvest: true };
-    var LS = { lang: "dvd_lang", target: "dvd_target", yieldPct: "dvd_yield", tax: "dvd_tax", cur: "dvd_cur", add: "dvd_add", reinvest: "dvd_reinvest" };
+    var state = { lang: "ko", currency: "KRW", target: 1000000, yieldPct: 6.0, tax: "gross", taxPct: 15.4, cur: 10000000, add: 500000, reinvest: true };
+    var LS = { lang: "dvd_lang", currency: "dvd_currency", taxPct: "dvd_taxrate", target: "dvd_target", yieldPct: "dvd_yield", tax: "dvd_tax", cur: "dvd_cur", add: "dvd_add", reinvest: "dvd_reinvest" };
+    var CURRENCIES = {
+      KRW: {
+        code: "KRW", presets: [300000, 500000, 1000000, 2000000, 3000000],
+        defaults: { target: 1000000, cur: 10000000, add: 500000 },
+        slider: { min: 100000, max: 5000000, step: 50000 },
+        steps: { target: 10000, cur: 100000, add: 50000 },
+        tax: 15.4, taxStr: "15.4"
+      },
+      USD: {
+        code: "USD", presets: [500, 1000, 2000, 3000, 5000],
+        defaults: { target: 1000, cur: 10000, add: 500 },
+        slider: { min: 100, max: 10000, step: 100 },
+        steps: { target: 100, cur: 1000, add: 50 },
+        tax: 15, taxStr: "15"
+      },
+      JPY: {
+        code: "JPY", presets: [50000, 100000, 200000, 300000, 500000],
+        defaults: { target: 100000, cur: 1000000, add: 50000 },
+        slider: { min: 10000, max: 1000000, step: 10000 },
+        steps: { target: 10000, cur: 100000, add: 10000 },
+        tax: 20.315, taxStr: "20.315"
+      }
+    };
+    var LANG_CURRENCY = { ko: "KRW", en: "USD", ja: "JPY" };
 
     function el(id) { return document.getElementById(id); }
     function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
     function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+    function lsRemove(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+    function curCfg() { return CURRENCIES[state.currency] || CURRENCIES.KRW; }
+    function taxPctStr() { return String(Math.round((Number(state.taxPct) || 0) * 1000) / 1000); }
+    function taxRate() { return Math.max(0, Math.min(99.9, Number(state.taxPct) || 0)) / 100; }
     function t(key) {
       var d = I18N[state.lang] || I18N.ko;
       if (d[key] != null) return d[key];
@@ -1796,31 +2140,58 @@
       return String(t(key)).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : ""; });
     }
     function nf(n) { return Math.round(Number(n) || 0).toLocaleString("en-US"); }
-    function fmtBig(v, lang) {
-      lang = lang || state.lang;
-      v = Number(v);
-      if (!isFinite(v)) return "—";
-      v = Math.max(0, Math.round(v));
-      if (lang === "en") return "₩" + nf(v);
-      var won = lang === "ja" ? "ウォン" : "원";
-      if (v < 10000) return nf(v) + won;
+    function bigUnits(v, units, noSpace) {
       var jo = Math.floor(v / 1e12);
       var eok = Math.floor((v % 1e12) / 1e8);
       var man = Math.round((v % 1e8) / 1e4);
       if (man === 10000) { man = 0; eok += 1; }
       if (eok === 10000) { eok = 0; jo += 1; }
+      var sep = noSpace ? "" : " ";
       var parts = [];
-      if (jo > 0) parts.push(jo + (lang === "ja" ? "兆" : "조"));
-      if (eok > 0) parts.push(eok + (lang === "ja" ? "億" : "억"));
-      var head = parts.join(" ");
-      if (man > 0) return (head ? head + " " : "") + nf(man) + (lang === "ja" ? "万" : "만") + won;
-      return head + won;
+      if (jo > 0) parts.push(jo + units[0]);
+      if (eok > 0) parts.push(eok + units[1]);
+      var head = parts.join(sep);
+      if (man > 0) return (head ? head + sep : "") + nf(man) + units[2] + units[3];
+      return head + units[3];
+    }
+    function fmtBig(v, lang) {
+      lang = lang || state.lang;
+      v = Number(v);
+      if (!isFinite(v)) return "—";
+      v = Math.max(0, Math.round(v));
+      if (state.currency === "USD") return "$" + nf(v);
+      if (state.currency === "JPY") {
+        if (lang === "en") return "¥" + nf(v);
+        if (v < 10000) return nf(v) + (lang === "ja" ? "円" : "엔");
+        return bigUnits(v, lang === "ja" ? ["兆", "億", "万", "円"] : ["조", "억", "만", "엔"], lang === "ja");
+      }
+      if (lang === "en") return "₩" + nf(v);
+      if (v < 10000) return nf(v) + (lang === "ja" ? "ウォン" : "원");
+      return bigUnits(v, lang === "ja" ? ["兆", "億", "万", "ウォン"] : ["조", "억", "만", "원"], lang === "ja");
     }
     function fmtUnit(v, lang) {
       lang = lang || state.lang;
       v = Math.max(0, Math.round(Number(v) || 0));
+      if (state.currency === "USD") return "$" + nf(v);
+      if (state.currency === "JPY") return "¥" + nf(v);
       if (lang === "en") return "₩" + nf(v);
       return nf(v) + (lang === "ja" ? "ウォン" : "원");
+    }
+    function presetLabel(cur, v) {
+      var lang = state.lang;
+      if (cur === "USD") return "$" + nf(v);
+      if (cur === "JPY") return lang === "en" ? "¥" + nf(v) : "¥" + nf(v / 10000) + "万";
+      if (lang === "ko" || lang === "ja") return nf(v / 10000) + (lang === "ja" ? "万" : "만");
+      if (v >= 1000000) return "₩" + (v / 1000000) + "M";
+      return "₩" + (v / 1000) + "K";
+    }
+    function unitSuffix() {
+      var lang = state.lang, cur = state.currency;
+      if (cur === "USD") return "USD";
+      if (cur === "JPY") return lang === "ja" ? "円" : (lang === "ko" ? "엔" : "JPY");
+      if (lang === "ja") return "ウォン";
+      if (lang === "en") return "KRW";
+      return "원";
     }
     function gaEvent(name, params) {
       try {
@@ -1844,16 +2215,29 @@
     function loadState() {
       var lang = lsGet(LS.lang);
       if (lang === "ko" || lang === "en" || lang === "ja") state.lang = lang;
-      var tg = parseFloat(lsGet(LS.target));
-      if (isFinite(tg) && tg >= 0) state.target = Math.min(1e12, Math.round(tg));
+      var savedCur = lsGet(LS.currency);
+      var manualCur = savedCur === "KRW" || savedCur === "USD" || savedCur === "JPY";
+      state.currency = manualCur ? savedCur : (LANG_CURRENCY[state.lang] || "KRW");
+      var cfg = curCfg();
+      state.target = cfg.defaults.target;
+      state.cur = cfg.defaults.cur;
+      state.add = cfg.defaults.add;
+      state.taxPct = cfg.tax;
+      // v1.0.0 저장값은 KRW 기준 — KRW이거나 사용자가 직접 고른 통화일 때만 복원해요.
+      if (state.currency === "KRW" || manualCur) {
+        var tg = parseFloat(lsGet(LS.target));
+        if (isFinite(tg) && tg >= 0) state.target = Math.min(1e12, Math.round(tg));
+        var cu = parseFloat(lsGet(LS.cur));
+        if (isFinite(cu) && cu >= 0) state.cur = Math.min(1e12, Math.round(cu));
+        var ad = parseFloat(lsGet(LS.add));
+        if (isFinite(ad) && ad >= 0) state.add = Math.min(1e12, Math.round(ad));
+        var tp = parseFloat(lsGet(LS.taxPct));
+        if (isFinite(tp) && tp >= 0 && tp <= 99.9) state.taxPct = Math.round(tp * 1000) / 1000;
+      }
       var yl = parseFloat(lsGet(LS.yieldPct));
       if (isFinite(yl) && yl >= 0 && yl <= 100) state.yieldPct = Math.round(yl * 10) / 10;
       var tx = lsGet(LS.tax);
       if (tx === "gross" || tx === "net") state.tax = tx;
-      var cu = parseFloat(lsGet(LS.cur));
-      if (isFinite(cu) && cu >= 0) state.cur = Math.min(1e12, Math.round(cu));
-      var ad = parseFloat(lsGet(LS.add));
-      if (isFinite(ad) && ad >= 0) state.add = Math.min(1e12, Math.round(ad));
       var re = lsGet(LS.reinvest);
       if (re === "1" || re === "0") state.reinvest = re === "1";
     }
@@ -1861,9 +2245,10 @@
     // ===== 계산 =====
     function compute() {
       var y = state.yieldPct / 100;
+      var r = taxRate();
       var isNet = state.tax === "net";
-      var grossMonthly = isNet ? state.target / (1 - TAX_RATE) : state.target;
-      var netMonthly = grossMonthly * (1 - TAX_RATE);
+      var grossMonthly = isNet ? state.target / (1 - r) : state.target;
+      var netMonthly = grossMonthly * (1 - r);
       var annualGross = grossMonthly * 12;
       var principal = y > 0 ? annualGross / y : Infinity;
       var basisMonthly = isNet ? netMonthly : grossMonthly;
@@ -1883,7 +2268,7 @@
     var MAX_MONTHS = 1200; // 100년
     function runDrip() {
       var y = state.yieldPct / 100;
-      var taxMul = state.tax === "net" ? (1 - TAX_RATE) : 1;
+      var taxMul = state.tax === "net" ? (1 - taxRate()) : 1;
       var target = state.target;
       var add = state.add;
       var rein = state.reinvest;
@@ -2021,7 +2406,8 @@
       if (document.activeElement !== yIn) yIn.value = String(state.yieldPct);
       if (document.activeElement !== cIn) cIn.value = String(state.cur);
       if (document.activeElement !== aIn) aIn.value = String(state.add);
-      el("targetSlider").value = String(Math.min(5000000, Math.max(100000, state.target)));
+      var sl = curCfg().slider;
+      el("targetSlider").value = String(Math.min(sl.max, Math.max(sl.min, state.target)));
       el("yieldSlider").value = String(Math.min(15, Math.max(1, state.yieldPct)));
 
       el("targetValLabel").textContent = fmtBig(state.target);
@@ -2060,7 +2446,7 @@
       prEl.textContent = prText;
       prEl.classList.toggle("long", prText.length > 11);
       el("resCaption").textContent = tpl(isNet ? "result.captionNet" : "result.captionGross", { m: fmtBig(state.target), y: state.yieldPct.toFixed(1) });
-      el("resGrossNet").textContent = tpl("result.grossNet", { g: fmtUnit(r.grossMonthly), n: fmtUnit(r.netMonthly) });
+      el("resGrossNet").textContent = tpl("result.grossNet", { g: fmtUnit(r.grossMonthly), n: fmtUnit(r.netMonthly), r: taxPctStr() });
 
       el("resAnnual").textContent = fmtBig(r.basisAnnual);
       el("resMonthly").textContent = fmtBig(r.basisMonthly);
@@ -2070,6 +2456,7 @@
       el("reinvestOn").setAttribute("aria-pressed", state.reinvest ? "true" : "false");
       el("reinvestOff").setAttribute("aria-pressed", state.reinvest ? "false" : "true");
 
+      syncTaxUi();
       renderDrip();
     }
 
@@ -2096,6 +2483,8 @@
         lb[k].setAttribute("aria-pressed", lb[k].getAttribute("data-lang") === lang ? "true" : "false");
       }
       syncInstallUi();
+      syncCurrencyUi();
+      syncHelperUi();
       render();
     }
 
@@ -2104,9 +2493,10 @@
       var r = compute();
       var d = runDrip();
       var lang = state.lang;
-      var modeTxt = lang === "ko" ? (state.tax === "gross" ? "세전" : "세후")
-        : lang === "ja" ? (state.tax === "gross" ? "税引前" : "税引後")
-        : (state.tax === "gross" ? "pre-tax" : "after tax");
+      var rateTxt = taxPctStr();
+      var modeTxt = lang === "ko" ? (state.tax === "gross" ? "세전" : "세후 · 세율 " + rateTxt + "%")
+        : lang === "ja" ? (state.tax === "gross" ? "税引前" : "税引後・税率" + rateTxt + "%")
+        : (state.tax === "gross" ? "pre-tax" : "after tax · " + rateTxt + "% rate");
       var dripTxt;
       if (d.reached) {
         dripTxt = d.months === 0 ? t("drip.already") : fmtDuration(d.months);
@@ -2320,11 +2710,245 @@
       render();
     }
 
+    // ===== v1.1.0: 통화 · 국가별 세율 UI =====
+    function setCurrencyState(code) {
+      var cfg = CURRENCIES[code] || CURRENCIES.KRW;
+      state.currency = cfg.code;
+      state.target = cfg.defaults.target;
+      state.cur = cfg.defaults.cur;
+      state.add = cfg.defaults.add;
+      state.taxPct = cfg.tax;
+      lsSet(LS.target, String(state.target));
+      lsSet(LS.cur, String(state.cur));
+      lsSet(LS.add, String(state.add));
+      lsRemove(LS.taxPct);
+    }
+    function applyCurrency(code) {
+      setCurrencyState(code);
+      syncCurrencyUi();
+      syncTaxUi();
+      render();
+    }
+    function syncCurrencyUi() {
+      var cfg = curCfg();
+      var btns = document.querySelectorAll("#currencyToggle .seg-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-cur") === state.currency ? "true" : "false");
+      }
+      var chips = document.querySelectorAll("#targetPresets .chip[data-target]");
+      for (var j = 0; j < chips.length; j++) {
+        var v = cfg.presets[j];
+        if (v == null) { chips[j].hidden = true; continue; }
+        chips[j].hidden = false;
+        chips[j].setAttribute("data-target", String(v));
+        chips[j].textContent = presetLabel(state.currency, v);
+      }
+      var ts = el("targetSlider");
+      ts.min = String(cfg.slider.min);
+      ts.max = String(cfg.slider.max);
+      ts.step = String(cfg.slider.step);
+      el("targetInput").step = String(cfg.steps.target);
+      el("dripCur").step = String(cfg.steps.cur);
+      el("dripAdd").step = String(cfg.steps.add);
+      var us = document.querySelectorAll(".unit-suffix");
+      for (var k = 0; k < us.length; k++) us[k].textContent = unitSuffix();
+    }
+    function syncTaxUi() {
+      var rStr = taxPctStr();
+      var netBtn = el("taxNet");
+      if (netBtn) netBtn.textContent = tpl("tax.netRate", { r: rStr });
+      var ti = el("taxRateInput");
+      if (ti && document.activeElement !== ti) ti.value = rStr;
+      var def = curCfg();
+      var isDef = Math.abs((Number(state.taxPct) || 0) - def.tax) < 1e-9;
+      var reset = el("taxRateReset");
+      if (reset) {
+        reset.hidden = isDef;
+        reset.textContent = tpl("tax.resetText", { r: def.taxStr });
+        reset.setAttribute("aria-label", t("tax.resetAria"));
+      }
+      var tcs = document.querySelectorAll("#taxCountryChips .tax-chip");
+      for (var i = 0; i < tcs.length; i++) {
+        var v = parseFloat(tcs[i].getAttribute("data-tax"));
+        tcs[i].setAttribute("aria-pressed", Math.abs(v - state.taxPct) < 1e-9 ? "true" : "false");
+      }
+      var hint = el("taxHint");
+      if (hint) {
+        var base = t("tax.desc." + state.currency);
+        hint.textContent = isDef ? base : (base + " " + tpl("tax.customNote", { r: rStr }));
+      }
+    }
+    function bindCurrencyAndTax() {
+      var curBtns = document.querySelectorAll("#currencyToggle .seg-btn");
+      for (var i = 0; i < curBtns.length; i++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            var code = b.getAttribute("data-cur");
+            if (!CURRENCIES[code]) return;
+            lsSet(LS.currency, code); // 사용자가 직접 고른 통화 — 언어를 바꿔도 유지
+            if (code === state.currency) return;
+            applyCurrency(code);
+            gaEvent("currency_change", { currency: code });
+          });
+        })(curBtns[i]);
+      }
+      var ti = el("taxRateInput");
+      ti.addEventListener("input", function () {
+        var v = parseFloat(ti.value);
+        if (!isFinite(v)) return;
+        v = Math.max(0, Math.min(99.9, Math.round(v * 1000) / 1000));
+        if (v === state.taxPct) return;
+        state.taxPct = v;
+        lsSet(LS.taxPct, String(v));
+        syncTaxUi();
+        render();
+      });
+      ti.addEventListener("blur", function () {
+        ti.value = taxPctStr();
+        syncTaxUi();
+      });
+      ti.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { try { ti.blur(); } catch (err) {} }
+      });
+      el("taxRateReset").addEventListener("click", function () {
+        state.taxPct = curCfg().tax;
+        lsRemove(LS.taxPct);
+        syncTaxUi();
+        render();
+        gaEvent("tax_rate_reset", { currency: state.currency });
+      });
+      var chips = document.querySelectorAll("#taxCountryChips .tax-chip");
+      for (var j = 0; j < chips.length; j++) {
+        (function (c) {
+          c.addEventListener("click", function () {
+            var v = parseFloat(c.getAttribute("data-tax"));
+            if (!isFinite(v)) return;
+            state.taxPct = Math.round(v * 1000) / 1000;
+            if (Math.abs(state.taxPct - curCfg().tax) < 1e-9) lsRemove(LS.taxPct);
+            else lsSet(LS.taxPct, String(state.taxPct));
+            syncTaxUi();
+            render();
+            gaEvent("tax_rate_preset", { preset: c.getAttribute("data-tax-cur"), rate: state.taxPct });
+          });
+        })(chips[j]);
+      }
+    }
+
+    // ===== v1.1.0: 🌻 해바 도우미 — 1줄 FAQ 즉답 =====
+    var HELPER_COUNT = 8;
+    var helperQuery = "";
+    var helperOpenItems = {};
+    function helperFaqData() {
+      var out = [];
+      for (var i = 1; i <= HELPER_COUNT; i++) {
+        var q = t("helper.faq" + i + ".q");
+        var a = t("helper.faq" + i + ".a");
+        var k = t("helper.faq" + i + ".k");
+        out.push({ i: i, q: q, a: a, hay: (q + " " + a + " " + k).toLowerCase() });
+      }
+      return out;
+    }
+    function renderHelper(query) {
+      if (query != null) helperQuery = String(query);
+      var box = el("haebaFaq");
+      if (!box) return;
+      var tokens = helperQuery.trim().toLowerCase().split(/\s+/).filter(function (s) { return !!s; });
+      var searching = tokens.length > 0;
+      var items = helperFaqData();
+      var shown = 0;
+      box.innerHTML = "";
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (searching) {
+          var all = true;
+          for (var t2 = 0; t2 < tokens.length; t2++) { if (it.hay.indexOf(tokens[t2]) === -1) { all = false; break; } }
+          if (!all) continue;
+        }
+        shown++;
+        var open = searching ? true : !!helperOpenItems[it.i];
+        var wrap = document.createElement("div");
+        wrap.className = "haeba-item" + (open ? " open" : "");
+        var btn = document.createElement("button");
+        btn.className = "haeba-q";
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.setAttribute("data-faq", String(it.i));
+        var qt = document.createElement("span");
+        qt.textContent = it.q;
+        var chev = document.createElement("span");
+        chev.className = "haeba-chev";
+        chev.setAttribute("aria-hidden", "true");
+        chev.textContent = "›";
+        btn.appendChild(qt);
+        btn.appendChild(chev);
+        var ans = document.createElement("div");
+        ans.className = "haeba-a";
+        ans.textContent = it.a;
+        ans.hidden = !open;
+        btn.addEventListener("click", (function (idx, itemWrap, itemAns, itemBtn) {
+          return function () {
+            var isOpen = itemWrap.classList.toggle("open");
+            itemAns.hidden = !isOpen;
+            itemBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            if (!helperQuery.trim()) helperOpenItems[idx] = isOpen;
+            gaEvent("haeba_helper_faq", { n: idx });
+          };
+        })(it.i, wrap, ans, btn));
+        wrap.appendChild(btn);
+        wrap.appendChild(ans);
+        box.appendChild(wrap);
+      }
+      var empty = el("haebaEmpty");
+      if (empty) {
+        empty.hidden = shown > 0;
+        empty.textContent = shown > 0 ? "" : t("helper.empty");
+      }
+    }
+    function syncHelperUi() {
+      var fab = el("btnHaebaHelper");
+      if (fab) {
+        fab.setAttribute("aria-label", t("helper.fab"));
+        fab.setAttribute("title", t("helper.fab"));
+      }
+      var si = el("haebaSearch");
+      if (si) si.placeholder = t("helper.search");
+      var chips = document.querySelectorAll("#haebaChips .haeba-chip");
+      for (var i = 0; i < chips.length; i++) {
+        var k = chips[i].getAttribute("data-q-key");
+        if (k) chips[i].textContent = t(k);
+      }
+      renderHelper(helperQuery);
+    }
+    function bindHelper() {
+      el("btnHaebaHelper").addEventListener("click", function () {
+        openBd("helperBackdrop");
+        gaEvent("haeba_helper_open", { lang: state.lang, currency: state.currency });
+      });
+      el("btnCloseHelper").addEventListener("click", function () { closeBd("helperBackdrop"); });
+      el("haebaSearch").addEventListener("input", function () { renderHelper(this.value); });
+      var hChips = document.querySelectorAll("#haebaChips .haeba-chip");
+      for (var h = 0; h < hChips.length; h++) {
+        (function (c) {
+          c.addEventListener("click", function () {
+            var q = c.getAttribute("data-q") || c.textContent;
+            var si = el("haebaSearch");
+            si.value = q;
+            renderHelper(q);
+            gaEvent("haeba_helper_chip", { q: q });
+          });
+        })(hChips[h]);
+      }
+      el("helperAskHaeba").addEventListener("click", function () { gaEvent("haeba_helper_cta", { target: "chat" }); });
+      el("helperTryPro").addEventListener("click", function () { gaEvent("haeba_helper_cta", { target: "pro" }); });
+    }
+
     function bindEvents() {
       bindMonthInput("targetInput", "target");
       bindYieldInput("yieldInput");
       bindMonthInput("dripCur", "cur");
       bindMonthInput("dripAdd", "add");
+      bindCurrencyAndTax();
+      bindHelper();
 
       el("targetSlider").addEventListener("input", function () {
         state.target = Math.round(parseFloat(this.value) || 0);
@@ -2392,7 +3016,7 @@
         try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
       });
 
-      var bdIds = ["menuBackdrop", "guideBackdrop", "shareBackdrop", "installGuideBackdrop"];
+      var bdIds = ["menuBackdrop", "guideBackdrop", "shareBackdrop", "installGuideBackdrop", "helperBackdrop"];
       for (var k = 0; k < bdIds.length; k++) {
         (function (id) {
           var b = el(id);
@@ -2415,6 +3039,11 @@
             var lang = b.getAttribute("data-lang");
             if (lang === state.lang) return;
             lsSet(LS.lang, lang);
+            // 사용자가 통화를 직접 고르지 않았으면 언어에 맞는 기본 통화로 자동 전환
+            if (!lsGet(LS.currency)) {
+              var dc = LANG_CURRENCY[lang] || "KRW";
+              if (dc !== state.currency) setCurrencyState(dc);
+            }
             applyLang(lang);
             gaEvent("lang_change", { lang: lang });
           });

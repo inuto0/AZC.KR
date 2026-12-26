@@ -1,5 +1,5 @@
-/* 배당금월급계산기 v1.0.0 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
-const CACHE_NAME = "azc-dividend-v1.0.0";
+/* 배당금월급계산기 v1.1.0 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
+const CACHE_NAME = "azc-dividend-v1.1.0";
 const SCOPE_PATH = "/dividend/";
 const SHELL = [
   "/dividend/",
@@ -9,7 +9,8 @@ const SHELL = [
   "/dividend/icon-512.png",
   "/dividend/icon-maskable-512.png",
   "/dividend/apple-touch-icon.png",
-  "/dividend/azc-logo.jpg"
+  "/dividend/azc-logo.jpg",
+  "/dividend/haeba-helper.png"
 ];
 
 self.addEventListener("install", (event) => {
