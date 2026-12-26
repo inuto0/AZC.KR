@@ -3802,7 +3802,14 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
     try { document.documentElement.classList.toggle("azcx-strip-on", !!on); } catch (e) {}
     /* 미리보기 상단 띠 등으로 body padding-top 이 바뀔 때 스크롤 앵커링으로 상단이 가려지지 않게 보정 */
     if (on && !was) {
-      try { if (window.scrollY > 0 && window.scrollY < 120) window.scrollTo(0, 0); } catch (e) {}
+      var fixScroll = function () {
+        try {
+          if (document.documentElement.classList.contains("azcx-strip-on") && window.scrollY > 0 && window.scrollY < 120) window.scrollTo(0, 0);
+        } catch (e) {}
+      };
+      fixScroll();
+      setTimeout(fixScroll, 250);
+      setTimeout(fixScroll, 800);
     }
     var strip = document.getElementById("azcxNewStocksStrip");
     if (strip) strip.setAttribute("aria-hidden", on ? "false" : "true");
@@ -4097,7 +4104,15 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 
   function init() {
     if (!ensureDom()) { setTimeout(init, 120); return; }
-    try { if (window.__AZCX_PREVIEW__ && window.scrollY > 0 && window.scrollY < 120) window.scrollTo(0, 0); } catch (e) {}
+    try {
+      if (window.__AZCX_PREVIEW__) {
+        if (window.history && "scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+        if (window.scrollY > 0 && window.scrollY < 120) window.scrollTo(0, 0);
+        window.addEventListener("load", function () {
+          try { if (window.__AZCX_PREVIEW__ && window.scrollY > 0 && window.scrollY < 120) window.scrollTo(0, 0); } catch (e) {}
+        });
+      }
+    } catch (e) {}
     var gate = document.getElementById("azcxAuthGate");
     if (gate && typeof MutationObserver !== "undefined") {
       new MutationObserver(function () {
