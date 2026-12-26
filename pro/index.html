@@ -3797,7 +3797,13 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
   }
 
   function setStripVisible(on) {
+    var was = false;
+    try { was = document.documentElement.classList.contains("azcx-strip-on"); } catch (e) {}
     try { document.documentElement.classList.toggle("azcx-strip-on", !!on); } catch (e) {}
+    /* 미리보기 상단 띠 등으로 body padding-top 이 바뀔 때 스크롤 앵커링으로 상단이 가려지지 않게 보정 */
+    if (on && !was) {
+      try { if (window.scrollY > 0 && window.scrollY < 120) window.scrollTo(0, 0); } catch (e) {}
+    }
     var strip = document.getElementById("azcxNewStocksStrip");
     if (strip) strip.setAttribute("aria-hidden", on ? "false" : "true");
   }
@@ -4091,6 +4097,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 
   function init() {
     if (!ensureDom()) { setTimeout(init, 120); return; }
+    try { if (window.__AZCX_PREVIEW__ && window.scrollY > 0 && window.scrollY < 120) window.scrollTo(0, 0); } catch (e) {}
     var gate = document.getElementById("azcxAuthGate");
     if (gate && typeof MutationObserver !== "undefined") {
       new MutationObserver(function () {
@@ -4663,8 +4670,8 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 
       <div class="suggest-box" id="addSuggestBox" role="listbox" aria-label="유사 종목 추천"></div>
       <div class="gen-banner" id="addGenBanner">
-        <strong>AZCx_Master에 분석 요청이 접수되었어요</strong>
-        <span id="addGenBannerSub">자동 분석·반영됩니다.</span>
+        <strong>요청이 접수되었습니다</strong>
+        <span id="addGenBannerSub">요청이 접수되었습니다. 데이터 분석·내부 계산으로 다소 시간이 걸릴 수 있으며(30분 이상 소요 가능), 반영되면 앱 내 팝업 또는 상단 알림으로 알려 드립니다.</span>
       </div>
 
       <div style="display:none;" aria-hidden="true">
@@ -5478,6 +5485,14 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
       } catch (e) {}
     }
 
+    /* v3.4.0: 미등록 종목 요청 접수 안내 (KO/EN/JA) */
+    function tickerRequestMsg() {
+      const l = (typeof getLang === "function") ? getLang() : "ko";
+      if (l === "en") return "Request received. Data analysis and scoring may take a while (30+ minutes possible). We'll notify you via an in-app popup or top banner once added.";
+      if (l === "ja") return "リクエストを受け付けました。データ分析・内部計算のためお時間がかかる場合があります（30分以上かかる場合あり）。反映され次第、アプリ内ポップアップまたは上部バナーでお知らせします。";
+      return "요청이 접수되었습니다. 데이터 분석·내부 계산으로 다소 시간이 걸릴 수 있으며(30분 이상 소요 가능), 반영되면 앱 내 팝업 또는 상단 알림으로 알려 드립니다.";
+    }
+
     async function refreshActiveTickerQuote() {
       const tk = activeTicker;
       if (!tk) return;
@@ -5509,7 +5524,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
           showToast(`${st.name} 최신 AZC X 점수 ${st.score}점 ${st.grade || ""}`.trim());
         } else if (json && json.ok === true && json.found === false) {
           logTickerRequest(tk, st.name || tk);
-          showToast("AZCx_Master에 분석 요청이 접수되었어요 (자동 분석·반영)");
+          showToast(tickerRequestMsg());
         } else {
           showToast("최신 데이터를 불러오지 못했어요");
         }
@@ -6211,9 +6226,9 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
           }
           logTickerRequest(tk, nm);
           const banner = document.getElementById("addGenBanner");
-          document.getElementById("addGenBannerSub").textContent = `"${nm}" 분석 요청을 AZCx_Master에 접수했습니다. 자동 분석·반영됩니다.`;
+          document.getElementById("addGenBannerSub").textContent = tickerRequestMsg();
           banner.classList.add("open");
-          showToast("AZCx_Master에 분석 요청이 접수되었어요 (자동 분석·반영)");
+          showToast(tickerRequestMsg());
         });
       }
     }
@@ -6398,7 +6413,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
       const addedLabel = addAsWatch ? "관심 종목에 추가했어요" : "추가했어요";
       if (pendingRequest) {
         logTickerRequest(ticker, name);
-        showToast("AZCx_Master에 분석 요청이 접수되었어요 (자동 분석·반영)");
+        showToast(tickerRequestMsg());
       } else if (liveMatch) {
         showToast(`${name} ${addedLabel} · 실시간 ${scoreVal}점 ${gradeVal || ""}`.trim());
       } else {
@@ -7168,7 +7183,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
           { keys: ["전월비", "δ", "델타", "점수", "변동"], q: "전월비(Δ) · 점수 변화", a: "전월비(Δ)는 약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승), 파란 −(하락).\n점수 카드의 배지를 누르면 최신 점수와 비교 기간·기준일을 볼 수 있고, ±5점 필터로 큰 변동만 모아볼 수 있어요." },
           { keys: ["로그인", "코드 분실", "분실", "회원", "가입", "재신청"], q: "로그인 · 개인 코드 분실", a: "로그인은 가입한 이메일과 개인 코드(AZC-XXXX)를 입력하면 돼요.\n코드를 분실했다면 azc.kr/beta100.html에서 재신청하면 기존 코드를 다시 받을 수 있어요." },
           { keys: ["기타", "도넛", "비중", "구성"], q: "도넛 차트 「기타 ▾」 펼치기", a: "자산 구성·배당 구성 도넛 차트 범례에서 「기타 ▾」를 누르면 남은 종목이 비중순으로 펼쳐져요.\n다시 누르면 접혀서 차트가 깔끔해져요." },
-          { keys: ["신규", "신규 종목", "자동 분석", "자동분석", "분석", "반영"], q: "신규 종목은 어떻게 분석되나요?", a: "이미 등록된 268+종목은 즉시 조회됩니다. 신규 종목은 단순 시세가 아니라 최신 종가·재무·수주·리스크·배당까지 12개+ 항목으로 새로 검증·채점한 뒤 자동으로 분석·반영돼요." },
+          { keys: ["신규", "신규 종목", "자동 분석", "자동분석", "분석", "반영"], q: "신규 종목은 어떻게 분석되나요?", a: "이미 등록된 268+종목은 즉시 조회됩니다. 신규 종목은 단순 시세가 아니라 최신 종가·재무·수주·리스크·배당까지 12개+ 항목으로 새로 검증·채점한 뒤 자동으로 분석·반영돼요. 데이터 분석·내부 계산으로 다소 시간이 걸릴 수 있으며(30분 이상 소요 가능), 반영되면 앱 내 팝업 또는 상단 알림으로 알려 드려요." },
           { keys: ["새 종목", "신규 종목", "알림", "팝업", "띠", "토스트", "추가되었습니다"], q: "새 종목 알림 팝업 · 상단 띠 기준", a: "최신 반영일 기준 신규·업데이트 종목이 5건 이하면 중앙 팝업 모달로 먼저 알려 주고, 6건 이상이면 팝업 대신 상단 1줄 띠 + 3.8초 토스트로 자동 전환해요.\n팝업·띠·토스트를 누르면 전체 목록을 열어 종목으로 바로 이동할 수 있어요." },
         ],
 
@@ -7241,7 +7256,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
           { keys: ["mom", "δ", "delta", "score", "change"], q: "MoM (Δ) · score change", a: "MoM (Δ) is the score change versus the average of about 20–30 days ago. Red + is up, blue − is down.\nTap a score badge to see the latest score, comparison window and as-of date; the ±5pt filter shows only big movers." },
           { keys: ["login", "lost", "sign up", "signup", "member"], q: "Login · lost personal code", a: "Sign in with the email you registered and your personal code (AZC-XXXX).\nLost your code? Re-apply at azc.kr/beta100.html and your existing code will be sent again." },
           { keys: ["other", "donut", "weight", "chart", "legend"], q: "Donut chart \"Other ▾\"", a: "In the Assets / Dividends donut legend, tap \"Other ▾\" to expand the remaining stocks sorted by weight.\nTap again to collapse it and keep the chart clean." },
-          { keys: ["new", "new stock", "auto", "analysis", "analyze", "criteria"], q: "How are new stocks analyzed?", a: "The 268+ registered stocks are looked up instantly. A new stock is not just a quote — it is freshly verified and scored on 12+ criteria including the latest close, financials, orders, risk and dividends, then automatically analyzed and reflected." },
+          { keys: ["new", "new stock", "auto", "analysis", "analyze", "criteria"], q: "How are new stocks analyzed?", a: "The 268+ registered stocks are looked up instantly. A new stock is not just a quote — it is freshly verified and scored on 12+ criteria including the latest close, financials, orders, risk and dividends, then automatically analyzed and reflected. Data analysis and scoring may take a while (30+ minutes possible). We'll notify you via an in-app popup or top banner once added." },
           { keys: ["new stock", "popup", "strip", "toast", "notification", "added"], q: "New stock popup · top strip rule", a: "When 5 or fewer stocks are added or updated on the latest date, a center popup shows first. With 6 or more, it switches automatically to a 1-line top strip + 3.8-second toast instead of the popup.\nTap the popup, strip or toast to open the full list and jump straight to a stock." },
         ],
 
@@ -7314,7 +7329,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
           { keys: ["前月比", "δ", "スコア", "変化"], q: "前月比(Δ)・スコア変化", a: "前月比(Δ)は約 20~30 日前の平均スコアとの差です。赤 + が上昇、青 − が下落。\nスコアカードのバッジを押すと最新スコア・比較期間・基準日を確認でき、±5pt フィルターで大きく動いた銘柄だけ表示できます。" },
           { keys: ["ログイン", "紛失", "会員", "登録", "再申請"], q: "ログイン・個人コード紛失", a: "登録したメールと個人コード（AZC-XXXX）でログインします。\nコードを紛失した場合は azc.kr/beta100.html から再申請すると既存コードを再送します。" },
           { keys: ["その他", "ドーナツ", "比重", "構成"], q: "ドーナツチャート「その他 ▾」", a: "資産構成・配当構成のドーナツ凡例で「その他 ▾」を押すと、残りの銘柄が比重順に展開されます。\nもう一度押すと閉じてすっきりします。" },
-          { keys: ["新規", "新規銘柄", "自動分析", "分析", "反映", "基準"], q: "新規銘柄はどのように分析されますか？", a: "登録済みの268+銘柄は即時に照会されます。新規銘柄は単なる株価ではなく、最新終値・財務・受注・リスク・配当まで12項目以上で新たに検証・採点し、自動で分析・反映されます。" },
+          { keys: ["新規", "新規銘柄", "自動分析", "分析", "反映", "基準"], q: "新規銘柄はどのように分析されますか？", a: "登録済みの268+銘柄は即時に照会されます。新規銘柄は単なる株価ではなく、最新終値・財務・受注・リスク・配当まで12項目以上で新たに検証・採点し、自動で分析・反映されます。データ分析・内部計算のためお時間がかかる場合があります（30分以上かかる場合あり）。反映され次第、アプリ内ポップアップまたは上部バナーでお知らせします。" },
           { keys: ["新規銘柄", "通知", "ポップアップ", "上部帯", "トースト", "追加されました"], q: "新規銘柄の通知ポップアップ・上部帯の基準", a: "最新反映日の新規・更新銘柄が5件以下なら中央ポップアップを先に表示し、6件以上はポップアップの代わりに上部1行帯＋3.8秒トーストへ自動切替します。\nポップアップ・帯・トーストをタップすると全件リストが開き、銘柄へすぐ移動できます。" },
         ],
 
@@ -8213,7 +8228,7 @@ function pkBindSlides() {
             <div class="guide-step"><span class="guide-num">1</span><div>우측 상단 <strong>+</strong> 버튼 → <strong>종목 직접 추가</strong>를 누릅니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div>화면에는 <strong>종목명</strong>과 <strong>티커 / 종목코드</strong> 2개 칸만 보입니다. 둘 중 하나만 입력해도 바로 아래 유사 종목이 나타납니다. (예: <code>삼성</code> → 삼성전자 · 삼성증권 · 삼성화재)</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div>추천 종목을 누르면 시장·점수·공정가·배당·프로파일 정보가 자동으로 채워집니다. 아래 <strong>보유 / 관심</strong> 토글을 고른 뒤 <strong>보유 종목에 추가하기</strong> · <strong>관심 종목에 추가하기</strong> 한 번으로 완료됩니다.</div></div>
-            <div class="guide-step"><span class="guide-num">4</span><div>목록에 없는 신규 종목은 자동으로 <strong>AZCx_Master에 분석 요청</strong>이 접수되고, 자동 분석·반영됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div>목록에 없는 신규 종목은 자동으로 <strong>AZCx_Master에 분석 요청</strong>이 접수되고, 데이터 분석·내부 계산으로 다소 시간이 걸릴 수 있어요(30분 이상 소요 가능). 반영되면 앱 내 팝업 또는 상단 알림으로 알려 드립니다.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. 매매 내역 기록</div>
@@ -8342,7 +8357,7 @@ function pkBindSlides() {
           <div class="guide-card">
             <div class="guide-card-title">3. 실시간 AZC X 연동</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>실시간 데이터 새로고침</strong>: 상단 ↔(↻) 버튼 또는 ⋮ 메뉴에서 AZC X 최신 점수·등급·프로파일을 바로 불러옵니다. 오프라인일 때는 저장된 캐시·샘플 데이터로 계속 동작합니다.</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div><strong>새 종목 분석 요청</strong>: 목록에 없는 종목을 추가하면 자동으로 분석 요청이 접수되어 자동 분석·반영됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>새 종목 분석 요청</strong>: 목록에 없는 종목을 추가하면 자동으로 분석 요청이 접수됩니다. 데이터 분석·내부 계산으로 다소 시간이 걸릴 수 있으며(30분 이상 소요 가능), 반영되면 앱 내 팝업 또는 상단 알림으로 알려 드립니다.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">4. 무료 회원 가입 · 홈 화면 앱 설치 · ⋮ 메뉴 스크롤</div>
