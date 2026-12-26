@@ -86,6 +86,14 @@
     @media (prefers-reduced-motion: reduce) { .ny-pop-backdrop, .ny-pop-card, .ny-pop-gift { transition: none; } }
     section[id] { scroll-margin-top: 150px; }
     @media (min-width: 640px) { section[id] { scroll-margin-top: 136px; } }
+    /* KO / EN 언어 토글 (컴팩트 알약) */
+    .azc-lang-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 28px; padding: 0 7px; font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .03em; line-height: 1; color: #44403c; background: #f5f5f4; border: 1px solid #d6d3d1; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background-color .15s ease, border-color .15s ease; }
+    .azc-lang-toggle:hover { background: #e7e5e4; border-color: #a8a29e; }
+    .azc-lang-toggle:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
+    @media (min-width: 640px) { .azc-lang-toggle { height: 34px; min-width: 40px; padding: 0 12px; font-size: 12px; } }
+    html[lang="en"] .azc-lang-toggle { letter-spacing: 0; }
+    @media (max-width: 420px) { html[lang="en"] #azcBrandName { font-size: 15px; } }
+    @media (max-width: 360px) { html[lang="en"] #azcBrandName { font-size: 14px; } html[lang="en"] .azc-lang-toggle { min-width: 26px; padding: 0 5px; } }
   </style>
 </head>
 <body class="bg-stone-50 text-stone-800 antialiased pb-16 md:pb-0 pt-20">
@@ -93,32 +101,33 @@
   <!-- 1. HEADER / NAVIGATION -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200">
     <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-2">
-      <a href="#" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0" aria-label="영통 피아노 홈">
+      <a href="#" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0" aria-label="영통 피아노 홈" data-i18n="hdr-home" data-i18n-attrs="aria-label">
         <i class="fa-solid fa-music text-amber-800 text-xl sm:text-2xl shrink-0" aria-hidden="true"></i>
         <div class="min-w-0">
-          <span class="text-lg sm:text-xl font-bold tracking-tight text-stone-900 block leading-tight whitespace-nowrap">영통 피아노</span>
+          <span class="text-lg sm:text-xl font-bold tracking-tight text-stone-900 block leading-tight whitespace-nowrap" id="azcBrandName" data-i18n="brand-name">영통 피아노</span>
           <span class="hidden sm:block text-[10px] sm:text-xs uppercase font-serif-title tracking-wider text-stone-500 whitespace-nowrap leading-tight">YoungTong Piano Center</span>
         </div>
       </a>
       <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-stone-700 shrink-0">
-        <a href="#about" class="hover:text-amber-800 transition">센터소개</a>
-        <a href="#services" class="hover:text-amber-800 transition">전문 서비스</a>
-        <a href="#process" class="hover:text-amber-800 transition">진행절차</a>
-        <a href="#blog" class="hover:text-amber-800 transition">시공후기</a>
-        <a href="#contact" class="hover:text-amber-800 transition">예약·문의</a>
+        <a href="#about" class="hover:text-amber-800 transition" data-i18n="nav-about">센터소개</a>
+        <a href="#services" class="hover:text-amber-800 transition" data-i18n="nav-svc">전문 서비스</a>
+        <a href="#process" class="hover:text-amber-800 transition" data-i18n="nav-process">진행절차</a>
+        <a href="#blog" class="hover:text-amber-800 transition" data-i18n="nav-blog">시공후기</a>
+        <a href="#contact" class="hover:text-amber-800 transition" data-i18n="nav-contact">예약·문의</a>
       </nav>
-      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+      <div class="flex items-center gap-1 sm:gap-3 shrink-0">
         <!-- 네이버 블로그 바로가기 버튼 (상단 · 모바일 컴팩트 알약, 세로 꺾임 금지) -->
-        <a href="https://blog.naver.com/topp1128" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그" title="네이버 블로그" class="inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-naver hover-bg-naver text-white px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition shadow-sm">
+        <a href="https://blog.naver.com/topp1128" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그" title="네이버 블로그" data-i18n="hdr-blog" data-i18n-attrs="aria-label title" class="inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-naver hover-bg-naver text-white px-2 sm:px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition shadow-sm">
           <i class="fa-solid fa-blog" aria-hidden="true"></i>
-          <span>블로그</span>
+          <span data-i18n="hdr-blog-txt">블로그</span>
         </a>
         <!-- 온라인 신청서 버튼 -->
-        <a href="https://forms.gle/aiJp4xpV9s2LBPHQ8" target="_blank" rel="noopener noreferrer" aria-label="조율·수리 신청" class="inline-flex items-center gap-1 sm:gap-1.5 bg-amber-900 text-amber-50 px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 hover:bg-stone-900 transition shadow-sm">
+        <a href="https://forms.gle/aiJp4xpV9s2LBPHQ8" target="_blank" rel="noopener noreferrer" aria-label="조율·수리 신청" data-i18n="hdr-apply" data-i18n-attrs="aria-label" class="inline-flex items-center gap-1 sm:gap-1.5 bg-amber-900 text-amber-50 px-2 sm:px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 hover:bg-stone-900 transition shadow-sm">
           <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-          <span class="sm:hidden">신청 →</span>
-          <span class="hidden sm:inline">조율/수리 신청 →</span>
+          <span class="sm:hidden" data-i18n="hdr-apply-s">신청 →</span>
+          <span class="hidden sm:inline" data-i18n="hdr-apply-l">조율/수리 신청 →</span>
         </a>
+        <button type="button" id="azcLangToggle" class="azc-lang-toggle" aria-label="Switch to English" title="Switch to English">EN</button>
       </div>
     </div>
   </header>
@@ -130,17 +139,17 @@
       <a id="azcGiftLink" href="https://www.azc.kr/sheet/?gift=YT2027" target="_blank" rel="noopener noreferrer"
          class="azc-banner-slide is-on" data-ga-source="piano" data-ga-target="sheet_from_piano">
         <span class="azc-banner-inner">
-          <span class="font-bold text-amber-900">🎁 영통피아노조율 연말·새해 선물!</span>
-          <span><strong class="font-semibold text-amber-800 underline underline-offset-2 decoration-amber-700/60">[AZC 악보집] 무료 이용하기</strong></span>
-          <span class="text-amber-700">(2027.01.31까지 확장팩 무료)</span>
+          <span class="font-bold text-amber-900" data-i18n="bn1-a">🎁 영통피아노조율 연말·새해 선물!</span>
+          <span data-i18n="bn1-b"><strong class="font-semibold text-amber-800 underline underline-offset-2 decoration-amber-700/60">[AZC 악보집] 무료 이용하기</strong></span>
+          <span class="text-amber-700" data-i18n="bn1-c">(2027.01.31까지 확장팩 무료)</span>
           <i class="fa-solid fa-chevron-right text-[9px] text-amber-700" aria-hidden="true"></i>
         </span>
       </a>
       <a id="azcHaebaLink" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer"
          class="azc-banner-slide" data-ga-source="piano" data-ga-target="chat_from_piano" aria-hidden="true" tabindex="-1">
         <span class="azc-banner-inner">
-          <span class="font-bold text-amber-900">🌻 부자로 가는 나침반</span>
-          <span class="text-amber-800">· 로그인 없이 묻는 주식 AI <strong class="font-semibold text-amber-900">해바</strong></span>
+          <span class="font-bold text-amber-900" data-i18n="bn2-a">🌻 부자로 가는 나침반</span>
+          <span class="text-amber-800" data-i18n="bn2-b">· 로그인 없이 묻는 주식 AI <strong class="font-semibold text-amber-900">해바</strong></span>
           <i class="fa-solid fa-chevron-right text-[9px] text-amber-700" aria-hidden="true"></i>
         </span>
       </a>
@@ -150,24 +159,24 @@
   <!-- 2. HERO SECTION -->
   <section class="relative pt-32 pb-24 lg:pt-44 lg:pb-36 bg-stone-900 text-white overflow-hidden">
     <div class="absolute inset-0 z-0 opacity-40">
-      <img src="./assets/img/hero-piano-keys.jpg" alt="피아노 건반과 조율" class="w-full h-full object-cover">
+      <img src="./assets/img/hero-piano-keys.jpg" alt="피아노 건반과 조율" data-i18n="hero-bg" data-i18n-attrs="alt" class="w-full h-full object-cover">
     </div>
     <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
-      <span class="inline-block py-1.5 px-4 rounded-full bg-amber-900/60 border border-amber-600/40 text-amber-200 text-xs md:text-sm font-medium tracking-wide mb-6">
+      <span class="inline-block py-1.5 px-4 rounded-full bg-amber-900/60 border border-amber-600/40 text-amber-200 text-xs md:text-sm font-medium tracking-wide mb-6" data-i18n="hero-badge">
         수원 영통 피아노 조율·조정·수리 전문점
       </span>
-      <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight md:leading-tight mb-6">
+      <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight md:leading-tight mb-6" data-i18n="hero-title">
         정확한 피아노 조율과<br class="hidden sm:inline"> 세심한 수리 서비스를 제공합니다
       </h1>
-      <p class="text-stone-300 text-base md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed [word-break:keep-all]">
+      <p class="text-stone-300 text-base md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed [word-break:keep-all]" data-i18n="hero-sub">
         가정용 업라이트부터 전공용 그랜드까지,<br>
         한 음 한 음 정성껏 조율해 악기 본연의 맑은 울림을 되찾아드립니다.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLScAszYhQrXOHyYGAitYBlhroWRw2ToKVdgBrk3_DfhW_-XSpQ/viewform" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 bg-amber-700 hover:bg-amber-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-sm">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScAszYhQrXOHyYGAitYBlhroWRw2ToKVdgBrk3_DfhW_-XSpQ/viewform" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 bg-amber-700 hover:bg-amber-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-sm" data-i18n="hero-cta1">
           <i class="fa-solid fa-calendar-check"></i> 조율·수리 신청서 접수하기
         </a>
-        <a href="tel:050714541109" class="px-7 py-3.5 bg-stone-800/80 hover:bg-stone-800 border border-stone-600 text-stone-200 font-semibold rounded-lg transition flex items-center justify-center gap-2 text-sm">
+        <a href="tel:050714541109" class="px-7 py-3.5 bg-stone-800/80 hover:bg-stone-800 border border-stone-600 text-stone-200 font-semibold rounded-lg transition flex items-center justify-center gap-2 text-sm" data-i18n="hero-cta2">
           <i class="fa-solid fa-phone-volume text-amber-400"></i> 전화 문의 0507-1454-1109
         </a>
       </div>
@@ -179,31 +188,31 @@
     <div class="max-w-6xl mx-auto px-4">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div class="relative">
-          <img src="./assets/img/grand-piano-tuning.webp?v=2" alt="그랜드 피아노 의자에 앉아 왼손으로 건반을 짚고 오른손으로 조율 해머를 잡은 조율사의 모습" class="rounded-2xl shadow-xl w-full object-cover aspect-[4/3] object-center">
+          <img src="./assets/img/grand-piano-tuning.webp?v=2" alt="그랜드 피아노 의자에 앉아 왼손으로 건반을 짚고 오른손으로 조율 해머를 잡은 조율사의 모습" data-i18n="about-photo" data-i18n-attrs="alt" class="rounded-2xl shadow-xl w-full object-cover aspect-[4/3] object-center">
           <div class="absolute -bottom-6 -right-6 bg-amber-900 text-white p-6 rounded-xl hidden sm:block shadow-lg">
             <p class="text-3xl font-bold font-serif-title">100%</p>
-            <p class="text-xs text-amber-200 mt-1">책임 정밀 시공 및 사후 점검</p>
+            <p class="text-xs text-amber-200 mt-1" data-i18n="about-badge">책임 정밀 시공 및 사후 점검</p>
           </div>
         </div>
         <div>
           <span class="text-amber-800 font-semibold text-sm tracking-wider uppercase">About YoungTong Piano</span>
-          <h2 class="text-3xl lg:text-4xl font-bold text-stone-900 mt-2 mb-6 leading-snug">
+          <h2 class="text-3xl lg:text-4xl font-bold text-stone-900 mt-2 mb-6 leading-snug" data-i18n="about-h2">
             피아노는 정밀한 기계이자,<br>살아 숨 쉬는 하나의 울림통입니다
           </h2>
-          <p class="text-stone-600 leading-relaxed mb-6">
+          <p class="text-stone-600 leading-relaxed mb-6" data-i18n="about-p1">
             피아노는 88개의 건반 아래 수천 개의 정밀 목재와 펠트 부품으로 구성되어 계절과 실내 온·습도에 민감하게 반응합니다.
           </p>
-          <p class="text-stone-600 leading-relaxed mb-8">
+          <p class="text-stone-600 leading-relaxed mb-8" data-i18n="about-p2">
             <strong>영통 피아노 센터</strong>는 단순히 기본 음정을 맞추는 조율에 그치지 않고, 건반 터치감 교정(조정), 해머 톤 다듬기(정음), 잡음 제거 및 내부 클리닝까지 토탈 케어를 통해 연주자가 가장 편안하게 몰입할 수 있는 최상의 상태를 만듭니다.
           </p>
           <div class="grid grid-cols-2 gap-4 border-t border-stone-200 pt-6">
             <div>
-              <p class="font-bold text-stone-900 text-lg">정밀 조율 기술</p>
-              <p class="text-xs text-stone-500 mt-0.5">국제 표준 피치 맞춤 음향 밸런싱</p>
+              <p class="font-bold text-stone-900 text-lg" data-i18n="about-f1-t">정밀 조율 기술</p>
+              <p class="text-xs text-stone-500 mt-0.5" data-i18n="about-f1-d">국제 표준 피치 맞춤 음향 밸런싱</p>
             </div>
             <div>
-              <p class="font-bold text-stone-900 text-lg">원스톱 복원 수리</p>
-              <p class="text-xs text-stone-500 mt-0.5">현 끊어짐·페달·건반 유격 완벽 해결</p>
+              <p class="font-bold text-stone-900 text-lg" data-i18n="about-f2-t">원스톱 복원 수리</p>
+              <p class="text-xs text-stone-500 mt-0.5" data-i18n="about-f2-d">현 끊어짐·페달·건반 유격 완벽 해결</p>
             </div>
           </div>
         </div>
@@ -216,8 +225,8 @@
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center max-w-2xl mx-auto mb-16">
         <span class="text-amber-800 font-semibold text-sm tracking-wider uppercase">Our Services</span>
-        <h2 class="text-3xl lg:text-4xl font-bold text-stone-900 mt-2 mb-4">영통 피아노의 전문 관리 서비스</h2>
-        <p class="text-stone-600 text-sm md:text-base">피아노 상태와 환경에 맞춘 정확하고 정직한 진단을 약속합니다.</p>
+        <h2 class="text-3xl lg:text-4xl font-bold text-stone-900 mt-2 mb-4" data-i18n="svc-h2">영통 피아노의 전문 관리 서비스</h2>
+        <p class="text-stone-600 text-sm md:text-base" data-i18n="svc-p">피아노 상태와 환경에 맞춘 정확하고 정직한 진단을 약속합니다.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -225,66 +234,66 @@
           <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-900 mb-6 text-xl">
             <i class="fa-solid fa-sliders"></i>
           </div>
-          <h3 class="text-xl font-bold text-stone-900 mb-3">정밀 피아노 조율</h3>
-          <p class="text-stone-600 text-sm leading-relaxed mb-4">
+          <h3 class="text-xl font-bold text-stone-900 mb-3" data-i18n="svc1-t">정밀 피아노 조율</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mb-4" data-i18n="svc1-p">
             국제 표준 피치(A=440Hz~442Hz)를 기준으로 음정의 균형과 화음의 순도를 정밀하게 세팅합니다. 오래 방치된 피아노의 음 올림(Pitch Raise)도 안전하게 진행합니다.
           </p>
-          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded">가정용 / 연주홀 피아노</span>
+          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded" data-i18n="svc1-tag">가정용 / 연주홀 피아노</span>
         </div>
 
         <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition border border-stone-200/60">
           <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-900 mb-6 text-xl">
             <i class="fa-solid fa-wrench"></i>
           </div>
-          <h3 class="text-xl font-bold text-stone-900 mb-3">세심한 부품 수리 & 복원</h3>
-          <p class="text-stone-600 text-sm leading-relaxed mb-4">
+          <h3 class="text-xl font-bold text-stone-900 mb-3" data-i18n="svc2-t">세심한 부품 수리 & 복원</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mb-4" data-i18n="svc2-p">
             건반이 뻑뻑하거나 안 올라오는 현상, 끊어진 현(피아노 줄) 교체, 페달 잡음, 댐퍼 기능 불량 등 잔고장을 신속하고 깔끔하게 수리합니다.
           </p>
-          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded">순정 규격 부품 교체</span>
+          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded" data-i18n="svc2-tag">순정 규격 부품 교체</span>
         </div>
 
         <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition border border-stone-200/60">
           <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-900 mb-6 text-xl">
             <i class="fa-solid fa-hand"></i>
           </div>
-          <h3 class="text-xl font-bold text-stone-900 mb-3">액션 조정 & 터치감 개선</h3>
-          <p class="text-stone-600 text-sm leading-relaxed mb-4">
+          <h3 class="text-xl font-bold text-stone-900 mb-3" data-i18n="svc3-t">액션 조정 & 터치감 개선</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mb-4" data-i18n="svc3-p">
             건반의 깊이와 수평 유격, 해머 타현 거리를 일정하게 맞춰 연주자의 손끝에 전해지는 반응을 정교하게 개선합니다. 전공자 및 입시생 추천.
           </p>
-          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded">터치감 교정 / 액션 정비</span>
+          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded" data-i18n="svc3-tag">터치감 교정 / 액션 정비</span>
         </div>
 
         <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition border border-stone-200/60">
           <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-900 mb-6 text-xl">
             <i class="fa-solid fa-wave-square" aria-hidden="true"></i>
           </div>
-          <h3 class="text-xl font-bold text-stone-900 mb-3">정음 (음색 밸런싱)</h3>
-          <p class="text-stone-600 text-sm leading-relaxed mb-4">
+          <h3 class="text-xl font-bold text-stone-900 mb-3" data-i18n="svc4-t">정음 (음색 밸런싱)</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mb-4" data-i18n="svc4-p">
             해머 펠트가 단단해져 너무 쨍쨍거리거나 답답해진 음색을 니들링(Needling)과 파일링 작업을 통해 풍부하고 따뜻한 톤으로 조화롭게 다듬습니다.
           </p>
-          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded">음색 정돈 / 톤 밸런싱</span>
+          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded" data-i18n="svc4-tag">음색 정돈 / 톤 밸런싱</span>
         </div>
 
         <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition border border-stone-200/60">
           <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-900 mb-6 text-xl">
             <i class="fa-solid fa-broom"></i>
           </div>
-          <h3 class="text-xl font-bold text-stone-900 mb-3">내부 클리닝 & 위생 관리</h3>
-          <p class="text-stone-600 text-sm leading-relaxed mb-4">
+          <h3 class="text-xl font-bold text-stone-900 mb-3" data-i18n="svc5-t">내부 클리닝 & 위생 관리</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mb-4" data-i18n="svc5-p">
             피아노 내부에 쌓인 먼지, 이물질, 좀벌레 유입을 방지하고 건반 틈새까지 청결하게 세척합니다. 가족의 호흡기 건강과 악기 수명을 함께 지킵니다.
           </p>
-          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded">내부 흡입 청소 / 건반 소독</span>
+          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded" data-i18n="svc5-tag">내부 흡입 청소 / 건반 소독</span>
         </div>
 
         <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition border border-stone-200/60">
           <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-900 mb-6 text-xl">
             <i class="fa-solid fa-school"></i>
           </div>
-          <h3 class="text-xl font-bold text-stone-900 mb-3">학원·교회·기관 정기 점검</h3>
-          <p class="text-stone-600 text-sm leading-relaxed mb-4">
+          <h3 class="text-xl font-bold text-stone-900 mb-3" data-i18n="svc6-t">학원·교회·기관 정기 점검</h3>
+          <p class="text-stone-600 text-sm leading-relaxed mb-4" data-i18n="svc6-p">
             수원 영통 지역 피아노 학원, 개인 레슨실, 종교시설, 소공연장 등 피아노 다수를 보유한 시설을 위한 정기 계약 조율 및 특별 관리 서비스를 제공합니다.
           </p>
-          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded">정기 유지관리 계약</span>
+          <span class="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-1 rounded" data-i18n="svc6-tag">정기 유지관리 계약</span>
         </div>
       </div>
     </div>
@@ -300,12 +309,12 @@
           </div>
           <div>
             <span class="text-xs uppercase tracking-widest text-emerald-300 font-bold">Official Naver Blog</span>
-            <h3 class="text-xl md:text-2xl font-bold text-white mt-1">영통피아노의 생생한 현장 조율 & 수리 일지</h3>
-            <p class="text-stone-300 text-sm mt-1">실제 고객님 댁 및 기관의 조율 전후 소리 비교, 상세 수리 과정을 블로그에서 직접 확인하세요.</p>
+            <h3 class="text-xl md:text-2xl font-bold text-white mt-1" data-i18n="blog-h3">영통피아노의 생생한 현장 조율 & 수리 일지</h3>
+            <p class="text-stone-300 text-sm mt-1" data-i18n="blog-p">실제 고객님 댁 및 기관의 조율 전후 소리 비교, 상세 수리 과정을 블로그에서 직접 확인하세요.</p>
           </div>
         </div>
         <a href="https://blog.naver.com/topp1128" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-naver hover-bg-naver text-white px-6 py-3.5 rounded-xl text-sm font-bold shadow-lg transition">
-          <span>영통피아노 블로그 바로가기</span>
+          <span data-i18n="blog-btn">영통피아노 블로그 바로가기</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
       </div>
@@ -317,36 +326,36 @@
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center max-w-2xl mx-auto mb-16">
         <span class="text-amber-800 font-semibold text-sm tracking-wider uppercase">Work Process</span>
-        <h2 class="text-3xl lg:text-4xl font-bold text-stone-900 mt-2 mb-4">체계적인 4단계 조율·수리 과정</h2>
-        <p class="text-stone-600 text-sm md:text-base">방문부터 마무리 점검까지 투명하고 꼼꼼하게 진행합니다.</p>
+        <h2 class="text-3xl lg:text-4xl font-bold text-stone-900 mt-2 mb-4" data-i18n="proc-h2">체계적인 4단계 조율·수리 과정</h2>
+        <p class="text-stone-600 text-sm md:text-base" data-i18n="proc-p">방문부터 마무리 점검까지 투명하고 꼼꼼하게 진행합니다.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
         <div class="p-6 bg-stone-50 rounded-xl border border-stone-200 text-center">
           <div class="w-10 h-10 bg-amber-800 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-bold">1</div>
-          <h4 class="font-bold text-lg mb-2">상담 및 일정 예약</h4>
-          <p class="text-xs text-stone-500 leading-relaxed">피아노 종류, 마지막 조율 시기, 이상 유무를 온라인 신청서로 먼저 접수해 주시면 확인 후 세부 견적과 방문 일정을 안내드립니다.</p>
-          <a href="https://forms.gle/aiJp4xpV9s2LBPHQ8" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-800 underline underline-offset-4 whitespace-nowrap mt-3">신청서 접수하기 →</a>
+          <h4 class="font-bold text-lg mb-2" data-i18n="proc1-t">상담 및 일정 예약</h4>
+          <p class="text-xs text-stone-500 leading-relaxed" data-i18n="proc1-p">피아노 종류, 마지막 조율 시기, 이상 유무를 온라인 신청서로 먼저 접수해 주시면 확인 후 세부 견적과 방문 일정을 안내드립니다.</p>
+          <a href="https://forms.gle/aiJp4xpV9s2LBPHQ8" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-800 underline underline-offset-4 whitespace-nowrap mt-3" data-i18n="proc1-link">신청서 접수하기 →</a>
         </div>
         <div class="p-6 bg-stone-50 rounded-xl border border-stone-200 text-center">
           <div class="w-10 h-10 bg-amber-800 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-bold">2</div>
-          <h4 class="font-bold text-lg mb-2">방문 및 정밀 진단</h4>
-          <p class="text-xs text-stone-500 leading-relaxed">외관과 내부 액션 상태, 튜닝핀 토크, 향판 상태를 면밀히 점검하고 사전 작업 계획을 공유합니다.</p>
+          <h4 class="font-bold text-lg mb-2" data-i18n="proc2-t">방문 및 정밀 진단</h4>
+          <p class="text-xs text-stone-500 leading-relaxed" data-i18n="proc2-p">외관과 내부 액션 상태, 튜닝핀 토크, 향판 상태를 면밀히 점검하고 사전 작업 계획을 공유합니다.</p>
         </div>
         <div class="p-6 bg-stone-50 rounded-xl border border-stone-200 text-center">
           <div class="w-10 h-10 bg-amber-800 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-bold">3</div>
-          <h4 class="font-bold text-lg mb-2">정밀 조율 및 수리</h4>
-          <p class="text-xs text-stone-500 leading-relaxed">정확한 피치 맞춤 조율, 터치감 조정, 노후 부품 수리 및 음색 정돈 작업을 꼼꼼히 시행합니다.</p>
-          <a href="https://www.azc.kr/sheet/" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-800 underline underline-offset-4 whitespace-nowrap mt-3">사은품 증정</a>
+          <h4 class="font-bold text-lg mb-2" data-i18n="proc3-t">정밀 조율 및 수리</h4>
+          <p class="text-xs text-stone-500 leading-relaxed" data-i18n="proc3-p">정확한 피치 맞춤 조율, 터치감 조정, 노후 부품 수리 및 음색 정돈 작업을 꼼꼼히 시행합니다.</p>
+          <a href="https://www.azc.kr/sheet/" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-800 underline underline-offset-4 whitespace-nowrap mt-3" data-i18n="proc3-link">사은품 증정</a>
         </div>
         <div class="p-6 bg-stone-50 rounded-xl border border-stone-200 text-center">
           <div class="w-10 h-10 bg-amber-800 text-white rounded-full flex items-center justify-center mx-auto mb-4 font-bold">4</div>
-          <h4 class="font-bold text-lg mb-2">시연 및 관리 안내</h4>
-          <p class="text-xs text-stone-500 leading-relaxed">작업 완료 후 고객 직접 타건 및 음색을 확인하며, 계절별 실내 온습도 관리 요령을 설명해 드립니다.</p>
+          <h4 class="font-bold text-lg mb-2" data-i18n="proc4-t">시연 및 관리 안내</h4>
+          <p class="text-xs text-stone-500 leading-relaxed" data-i18n="proc4-p">작업 완료 후 고객 직접 타건 및 음색을 확인하며, 계절별 실내 온습도 관리 요령을 설명해 드립니다.</p>
           <div class="mt-4 pt-4 border-t border-stone-200">
-            <h5 class="font-bold text-sm mb-2">고객 만족도 조사</h5>
-            <p class="text-xs text-stone-500 leading-relaxed">조율·수리 완료 후 간단한 만족도 조사를 통해 더 나은 서비스로 보답하겠습니다.</p>
-            <a href="https://forms.gle/DCYhtFp7VrGYxgbk9" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-800 underline underline-offset-4 whitespace-nowrap mt-3">만족도 조사 참여 →</a>
+            <h5 class="font-bold text-sm mb-2" data-i18n="proc4-h5">고객 만족도 조사</h5>
+            <p class="text-xs text-stone-500 leading-relaxed" data-i18n="proc4-h5p">조율·수리 완료 후 간단한 만족도 조사를 통해 더 나은 서비스로 보답하겠습니다.</p>
+            <a href="https://forms.gle/DCYhtFp7VrGYxgbk9" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-800 underline underline-offset-4 whitespace-nowrap mt-3" data-i18n="proc4-link">만족도 조사 참여 →</a>
           </div>
         </div>
       </div>
@@ -359,19 +368,19 @@
       <div class="flex flex-col md:flex-row items-center justify-between gap-8">
         <div>
           <span class="text-amber-400 font-medium text-sm">Service Coverage & Base</span>
-          <h3 class="text-2xl md:text-3xl font-bold text-white mt-1 mb-3">수원 영통구 및 경기 남부 전 지역 출장</h3>
-          <p class="text-stone-400 text-sm max-w-xl mb-3">
+          <h3 class="text-2xl md:text-3xl font-bold text-white mt-1 mb-3" data-i18n="area-h3">수원 영통구 및 경기 남부 전 지역 출장</h3>
+          <p class="text-stone-400 text-sm max-w-xl mb-3" data-i18n="area-p">
             <strong>영통 피아노 센터</strong>는 영통동, 망포동, 매탄동, 원천동, 광교 전역과 인근 화성 동탄, 용인 기흥 등 인접 지역까지 신속하게 출장 방문합니다.
           </p>
-          <p class="text-xs text-amber-200 flex items-center gap-2">
+          <p class="text-xs text-amber-200 flex items-center gap-2" data-i18n="area-pin">
             <i class="fa-solid fa-map-pin"></i> 경기도 수원특례시 영통구 (출장 전용)
           </p>
         </div>
         <div class="flex flex-wrap gap-2 md:max-w-sm">
-          <span class="bg-stone-800 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300">#영통 피아노조율</span>
-          <span class="bg-stone-800 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300">#망포 피아노수리</span>
-          <span class="bg-stone-800 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300">#매탄동 조율</span>
-          <span class="bg-stone-800 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300">#광교 그랜드조율</span>
+          <span class="bg-stone-800 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300" data-i18n="area-tag1">#영통 피아노조율</span>
+          <span class="bg-stone-800 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300" data-i18n="area-tag2">#망포 피아노수리</span>
+          <span class="bg-stone-800 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300" data-i18n="area-tag3">#매탄동 조율</span>
+          <span class="bg-stone-800 border border-stone-700 px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300" data-i18n="area-tag4">#광교 그랜드조율</span>
         </div>
       </div>
     </div>
@@ -384,19 +393,19 @@
         <!-- 문의 안내 정보 -->
         <div>
           <span class="text-amber-800 font-semibold text-sm tracking-wider uppercase">Contact Center</span>
-          <h2 class="text-3xl font-bold text-stone-900 mt-2 mb-6">피아노 상태 진단 및 조율 상담</h2>
-          <p class="text-stone-600 mb-8 leading-relaxed">
+          <h2 class="text-3xl font-bold text-stone-900 mt-2 mb-6" data-i18n="con-h2">피아노 상태 진단 및 조율 상담</h2>
+          <p class="text-stone-600 mb-8 leading-relaxed" data-i18n="con-p">
             건반이 뻑뻑하거나 소리의 균형이 무너졌다면 언제든 문의해 주세요. 피아노 상태에 적합한 정직한 솔루션을 친절하게 상담해 드립니다.
           </p>
 
           <div class="space-y-5 mb-8">
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLScAszYhQrXOHyYGAitYBlhroWRw2ToKVdgBrk3_DfhW_-XSpQ/viewform" target="_blank" rel="noopener noreferrer" class="block rounded-xl bg-amber-800 hover:bg-amber-900 text-white px-4 py-4 sm:px-6 transition [word-break:keep-all]"><span class="block text-base font-bold">온라인 조율·수리 신청서 접수 (약 1분)</span><span class="block mt-1 text-sm">작성해 주시면 세부 견적을 발송해 드립니다.</span></a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScAszYhQrXOHyYGAitYBlhroWRw2ToKVdgBrk3_DfhW_-XSpQ/viewform" target="_blank" rel="noopener noreferrer" class="block rounded-xl bg-amber-800 hover:bg-amber-900 text-white px-4 py-4 sm:px-6 transition [word-break:keep-all]"><span class="block text-base font-bold" data-i18n="con-cta1">온라인 조율·수리 신청서 접수 (약 1분)</span><span class="block mt-1 text-sm" data-i18n="con-cta2">작성해 주시면 세부 견적을 발송해 드립니다.</span></a>
             <div class="flex items-center gap-4">
               <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-phone"></i>
               </div>
               <div>
-                <p class="text-xs text-stone-500 font-medium">전화 상담 · 급한 문의</p>
+                <p class="text-xs text-stone-500 font-medium" data-i18n="con-phone-l">전화 상담 · 급한 문의</p>
                 <a href="tel:050714541109" class="text-xl font-bold text-amber-950 hover:underline">0507-1454-1109</a>
               </div>
             </div>
@@ -405,8 +414,8 @@
                 <i class="fa-solid fa-location-dot"></i>
               </div>
               <div>
-                <p class="text-xs text-stone-500 font-medium">센터 위치</p>
-                <p class="text-sm font-semibold text-stone-900">경기도 수원특례시 영통구 (출장 전용)</p>
+                <p class="text-xs text-stone-500 font-medium" data-i18n="con-loc-l">센터 위치</p>
+                <p class="text-sm font-semibold text-stone-900" data-i18n="con-loc-v">경기도 수원특례시 영통구 (출장 전용)</p>
               </div>
             </div>
             <div class="flex items-center gap-4">
@@ -414,13 +423,13 @@
                 <i class="fa-solid fa-globe"></i>
               </div>
               <div>
-                <p class="text-xs text-stone-500 font-medium">공식 네이버 블로그</p>
+                <p class="text-xs text-stone-500 font-medium" data-i18n="con-blog-l">공식 네이버 블로그</p>
                 <a href="https://blog.naver.com/topp1128" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#03C75A] hover:underline flex items-center gap-1.5">
                   blog.naver.com/topp1128 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                 </a>
               </div>
             </div>
-            <a href="https://forms.gle/DCYhtFp7VrGYxgbk9" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-800 underline underline-offset-4 whitespace-nowrap">서비스 이용 후 고객 만족도 조사 →</a>
+            <a href="https://forms.gle/DCYhtFp7VrGYxgbk9" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-800 underline underline-offset-4 whitespace-nowrap" data-i18n="con-survey">서비스 이용 후 고객 만족도 조사 →</a>
           </div>
         </div>
 
@@ -432,17 +441,17 @@
   <footer class="bg-stone-950 text-stone-400 py-12 border-t border-stone-900 text-xs leading-relaxed">
     <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
       <div>
-        <p class="text-white font-bold text-sm mb-1">영통 피아노 | YoungTong Piano Center</p>
-        <p>사업장 주소: 경기도 수원특례시 영통구 (출장 전용)</p>
-        <p>전문 분야: 정밀 피아노 조율, 해머 정음, 액션 조정, 부품 수리 및 종합 클리닝</p>
+        <p class="text-white font-bold text-sm mb-1" data-i18n="ft-brand">영통 피아노 | YoungTong Piano Center</p>
+        <p data-i18n="ft-addr">사업장 주소: 경기도 수원특례시 영통구 (출장 전용)</p>
+        <p data-i18n="ft-spec">전문 분야: 정밀 피아노 조율, 해머 정음, 액션 조정, 부품 수리 및 종합 클리닝</p>
         <p class="mt-2 text-stone-300">
-          <a href="https://blog.naver.com/topp1128" target="_blank" rel="noopener noreferrer" class="text-[#03C75A] hover:underline inline-flex items-center gap-1 font-semibold">
+          <a href="https://blog.naver.com/topp1128" target="_blank" rel="noopener noreferrer" class="text-[#03C75A] hover:underline inline-flex items-center gap-1 font-semibold" data-i18n="ft-blog">
             <i class="fa-solid fa-n"></i> 공식 네이버 블로그 바로가기 (https://blog.naver.com/topp1128)
           </a>
         </p>
       </div>
       <div class="text-left md:text-right">
-        <p class="text-stone-200 font-bold text-sm">문의 전화: <a href="tel:050714541109" class="hover:underline text-amber-400">0507-1454-1109</a></p>
+        <p class="text-stone-200 font-bold text-sm" data-i18n="ft-tel">문의 전화: <a href="tel:050714541109" class="hover:underline text-amber-400">0507-1454-1109</a></p>
         <p class="mt-1 text-stone-600">© YoungTong Piano Center. All Rights Reserved.</p>
       </div>
     </div>
@@ -452,11 +461,11 @@
   <div class="fixed bottom-0 left-0 right-0 z-50 bg-stone-900/95 backdrop-blur-md text-white flex md:hidden items-center justify-between p-2.5 shadow-2xl border-t border-stone-800 gap-2">
     <a href="https://docs.google.com/forms/d/e/1FAIpQLScAszYhQrXOHyYGAitYBlhroWRw2ToKVdgBrk3_DfhW_-XSpQ/viewform" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-amber-800 font-bold text-xs text-white shadow">
       <i class="fa-solid fa-calendar-check"></i>
-      <span>온라인 신청</span>
+      <span data-i18n="mob-book">온라인 신청</span>
     </a>
     <a href="tel:050714541109" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-stone-800 border border-stone-600 font-bold text-xs text-white shadow">
       <i class="fa-solid fa-phone"></i>
-      <span>전화 상담</span>
+      <span data-i18n="mob-call">전화 상담</span>
     </a>
   </div>
 
@@ -464,25 +473,210 @@
   <!-- 새해 인사 · AZC 악보집 감사 선물 팝업 (하루 숨김 localStorage · 2027-01-31 23:59:59 KST 자동 만료 · GA4 house_promo_click) -->
   <div id="nyPopBackdrop" class="ny-pop-backdrop" role="dialog" aria-modal="true" aria-labelledby="nyPopTitle" hidden>
     <div class="ny-pop-card" tabindex="-1">
-      <button type="button" class="ny-pop-x" id="nyPopCloseX" aria-label="닫기">×</button>
-      <span class="ny-pop-brand"><i class="fa-solid fa-music" aria-hidden="true"></i> 영통피아노조율</span>
-      <h2 class="ny-pop-title" id="nyPopTitle">🎍 새해 복 많이 받으세요!</h2>
+      <button type="button" class="ny-pop-x" id="nyPopCloseX" aria-label="닫기" data-i18n="pop-x" data-i18n-attrs="aria-label">×</button>
+      <span class="ny-pop-brand" data-i18n="pop-brand"><i class="fa-solid fa-music" aria-hidden="true"></i> 영통피아노조율</span>
+      <h2 class="ny-pop-title" id="nyPopTitle" data-i18n="pop-title">🎍 새해 복 많이 받으세요!</h2>
       <div class="ny-pop-body">
-        <p>2026년 한 해 동안 영통피아노조율을 믿고 맡겨 주셔서 진심으로 감사합니다.</p>
-        <p>감사의 마음을 담아 <strong>AZC 악보집 1년 무료 확장팩</strong>을 선물로 준비했습니다.</p>
-        <p>2027년에도 건강하고 행복한 한 해 보내시고, 앞으로도 많은 이용 부탁드립니다!</p>
+        <p data-i18n="pop-p1">2026년 한 해 동안 영통피아노조율을 믿고 맡겨 주셔서 진심으로 감사합니다.</p>
+        <p data-i18n="pop-p2">감사의 마음을 담아 <strong>AZC 악보집 1년 무료 확장팩</strong>을 선물로 준비했습니다.</p>
+        <p data-i18n="pop-p3">2027년에도 건강하고 행복한 한 해 보내시고, 앞으로도 많은 이용 부탁드립니다!</p>
       </div>
-      <p class="ny-pop-note">(2027년 1월 31일까지 등록 무료)</p>
+      <p class="ny-pop-note" data-i18n="pop-note">(2027년 1월 31일까지 등록 무료)</p>
       <a id="nyPopGiftLink" class="ny-pop-gift" href="https://www.azc.kr/sheet/?gift=YT2027" target="_blank" rel="noopener">
-        <img src="https://www.azc.kr/sheet/icon-192.png" alt="AZC 악보집 앱 아이콘" width="48" height="48">
-        <span class="ny-pop-gift-txt">AZC 악보집 · 1년 무료 선물 받기&nbsp;→</span>
+        <img src="https://www.azc.kr/sheet/icon-192.png" alt="AZC 악보집 앱 아이콘" data-i18n="pop-icon" data-i18n-attrs="alt" width="48" height="48">
+        <span class="ny-pop-gift-txt" data-i18n="pop-gift">AZC 악보집 · 1년 무료 선물 받기&nbsp;→</span>
       </a>
       <div class="ny-pop-foot">
-        <label class="ny-pop-today"><input type="checkbox" id="nyPopHideToday"> <span>오늘 하루 보지 않기</span></label>
-        <button type="button" class="ny-pop-close" id="nyPopCloseBtn">닫기</button>
+        <label class="ny-pop-today"><input type="checkbox" id="nyPopHideToday"> <span data-i18n="pop-today">오늘 하루 보지 않기</span></label>
+        <button type="button" class="ny-pop-close" id="nyPopCloseBtn" data-i18n="pop-close">닫기</button>
       </div>
     </div>
   </div>
+
+
+  <!-- KO / EN 언어 전환 (기본 한국어 · localStorage['azc_piano_lang'] · ?lang=en) -->
+  <script>
+    (function () {
+      var STORAGE_KEY = 'azc_piano_lang';
+      var EN = {
+        'brand-name': 'Yeongtong Piano',
+        'nav-about': 'About',
+        'nav-svc': 'Services',
+        'nav-process': 'Process',
+        'nav-blog': 'Blog',
+        'nav-contact': 'Contact',
+        'hdr-blog-txt': 'Blog',
+        'hdr-apply-s': 'Book',
+        'hdr-apply-l': 'Book Tuning / Repair →',
+        'bn1-a': '🎁 A New Year Gift from Yeongtong Piano Tuning',
+        'bn1-b': '<strong class="font-semibold text-amber-800 underline underline-offset-2 decoration-amber-700/60">[AZC Sheet Music] Use It Free</strong>',
+        'bn1-c': '(Free expansion pack until Jan 31, 2027)',
+        'bn2-a': '🌻 Your Compass to Wealth',
+        'bn2-b': '· Stock AI you can ask without signing in: <strong class="font-semibold text-amber-900">Haeba</strong>',
+        'hero-badge': 'Piano Tuning · Regulation · Repair Specialists in Yeongtong, Suwon',
+        'hero-title': 'Precise piano tuning and<br class="hidden sm:inline"> meticulous repair service',
+        'hero-sub': 'From home uprights to conservatory grands, every note tuned with care to bring back its clear, true voice.',
+        'hero-cta1': '<i class="fa-solid fa-calendar-check"></i> Book Tuning or Repair',
+        'hero-cta2': '<i class="fa-solid fa-phone-volume text-amber-400"></i> Call 0507-1454-1109',
+        'about-badge': 'Meticulous work & follow-up check',
+        'about-h2': 'A piano is a precision machine —<br>and a living, breathing soundboard.',
+        'about-p1': 'Beneath its 88 keys, a piano is built from thousands of precision wood and felt parts, and it responds keenly to the seasons and to indoor temperature and humidity.',
+        'about-p2': '<strong>Yeongtong Piano</strong> goes far beyond a basic tuning. From key regulation and hammer voicing to noise removal and interior cleaning, our total-care service brings your instrument to its best condition so you can play with complete ease.',
+        'about-f1-t': 'Precision Tuning',
+        'about-f1-d': 'Balanced to international pitch standards',
+        'about-f2-t': 'One-Stop Restoration',
+        'about-f2-d': 'Strings, pedals, loose keys — solved for good',
+        'svc-h2': 'Our Professional Piano Care Services',
+        'svc-p': 'We promise an accurate, honest diagnosis tailored to your piano and its surroundings.',
+        'svc1-t': 'Precision Piano Tuning',
+        'svc1-p': 'We set the balance of every interval and the purity of each chord to the international standard pitch (A=440–442 Hz). Pianos left untouched for years receive a careful, safe pitch raise.',
+        'svc1-tag': 'Home & recital hall pianos',
+        'svc2-t': 'Careful Part Repair & Restoration',
+        'svc2-p': 'Sticky or unresponsive keys, broken strings, noisy pedals, faulty dampers — we fix these everyday troubles quickly and cleanly.',
+        'svc2-tag': 'Genuine-spec parts',
+        'svc3-t': 'Action Regulation & Touch',
+        'svc3-p': 'By evening out key depth, side play and hammer strike distance, we refine the response your fingertips feel. Recommended for conservatory and exam students.',
+        'svc3-tag': 'Touch correction / action care',
+        'svc4-t': 'Voicing (Tone Balancing)',
+        'svc4-p': 'When hardened hammer felt makes the tone too harsh or too dull, needling and filing bring back a rich, warm, well-balanced sound.',
+        'svc4-tag': 'Tone shaping / balancing',
+        'svc5-t': 'Interior Cleaning & Hygiene',
+        'svc5-p': 'We clear dust and debris from inside the piano, guard against pests and clean down to the gaps between keys — protecting both the air your family breathes and the life of your instrument.',
+        'svc5-tag': 'Deep vacuum / key sanitizing',
+        'svc6-t': 'Regular Care for Academies, Churches & Venues',
+        'svc6-p': 'For piano academies, private lesson rooms, churches and small recital halls across Yeongtong, Suwon, we provide scheduled contract tuning and special maintenance for facilities with multiple pianos.',
+        'svc6-tag': 'Scheduled maintenance plan',
+        'blog-h3': 'Field Notes: Real Tuning & Repair Stories from Yeongtong Piano',
+        'blog-p': 'See before-and-after sound comparisons and detailed repair stories from real client homes and venues on our blog.',
+        'blog-btn': 'Visit the Yeongtong Piano Blog',
+        'proc-h2': 'A Clear 4-Step Tuning & Repair Process',
+        'proc-p': 'Transparent and thorough, from your first visit to the final check.',
+        'proc1-t': 'Consultation & Booking',
+        'proc1-p': 'Tell us your piano type, when it was last tuned and any issues through the online form. We will reply with a detailed estimate and a visit date.',
+        'proc1-link': 'Fill Out the Request Form →',
+        'proc2-t': 'Visit & Diagnostic Check',
+        'proc2-p': 'We carefully inspect the exterior, the action, tuning pin torque and the soundboard, and share our work plan before we start.',
+        'proc3-t': 'Precision Tuning & Repair',
+        'proc3-p': 'We carry out accurate pitch tuning, touch adjustment, repair of worn parts and voicing — each with care.',
+        'proc3-link': 'Free Gift for Clients',
+        'proc4-t': 'Play Test & Care Tips',
+        'proc4-p': 'Once the work is done, you play the piano yourself and check the tone, and we explain how to manage temperature and humidity through the seasons.',
+        'proc4-h5': 'Customer Satisfaction Survey',
+        'proc4-h5p': 'After every tuning or repair, a short survey helps us serve you even better.',
+        'proc4-link': 'Take the Survey →',
+        'area-h3': 'On-Site Service Across Yeongtong, Suwon & Southern Gyeonggi',
+        'area-p': '<strong>Yeongtong Piano</strong> makes prompt house calls throughout Yeongtong-dong, Mangpo-dong, Maetan-dong, Woncheon-dong and all of Gwanggyo, as well as nearby Dongtan (Hwaseong) and Giheung (Yongin).',
+        'area-pin': '<i class="fa-solid fa-map-pin"></i> Yeongtong-gu, Suwon, Gyeonggi-do (on-site service only)',
+        'area-tag1': '#YeongtongPianoTuning',
+        'area-tag2': '#MangpoPianoRepair',
+        'area-tag3': '#MaetanTuning',
+        'area-tag4': '#GwanggyoGrandTuning',
+        'con-h2': 'Piano Check-Up & Tuning Consultation',
+        'con-p': 'Sticky keys or a sound that feels out of balance? Get in touch anytime — we will happily advise you on an honest solution that suits your piano.',
+        'con-cta1': 'Online Tuning & Repair Request (about 1 minute)',
+        'con-cta2': 'Fill it in and we will send you a detailed estimate.',
+        'con-phone-l': 'Phone · Urgent Inquiries',
+        'con-loc-l': 'Location',
+        'con-loc-v': 'Yeongtong-gu, Suwon, Gyeonggi-do (on-site service only)',
+        'con-blog-l': 'Official Naver Blog',
+        'con-survey': 'Post-Service Satisfaction Survey →',
+        'ft-brand': 'Yeongtong Piano Tuning | YoungTong Piano Center',
+        'ft-addr': 'Address: Yeongtong-gu, Suwon, Gyeonggi-do (on-site service only)',
+        'ft-spec': 'Services: Precision piano tuning, hammer voicing, action regulation, part repair and full cleaning',
+        'ft-blog': '<i class="fa-solid fa-n"></i> Official Naver Blog (https://blog.naver.com/topp1128)',
+        'ft-tel': 'Tel: <a href="tel:050714541109" class="hover:underline text-amber-400">0507-1454-1109</a>',
+        'mob-book': 'Book Online',
+        'mob-call': 'Call Us',
+        'pop-brand': '<i class="fa-solid fa-music" aria-hidden="true"></i> Yeongtong Piano Tuning',
+        'pop-title': '🎍 Happy New Year!',
+        'pop-p1': 'Thank you sincerely for trusting Yeongtong Piano Tuning throughout 2026.',
+        'pop-p2': 'As a token of our gratitude, we have prepared a <strong>1-year free expansion pack for AZC Sheet Music</strong> as a gift.',
+        'pop-p3': 'We wish you a healthy and happy 2027, and look forward to serving you for years to come!',
+        'pop-note': '(Free to register until Jan 31, 2027)',
+        'pop-gift': 'AZC Sheet Music · Claim Your 1-Year Free Gift&nbsp;→',
+        'pop-today': 'Do not show again today',
+        'pop-close': 'Close'
+      };
+      var EN_ATTR = {
+        'hdr-home|aria-label': 'Yeongtong Piano Tuning — Home',
+        'hdr-blog|aria-label': 'Naver Blog',
+        'hdr-blog|title': 'Naver Blog',
+        'hdr-apply|aria-label': 'Book tuning or repair',
+        'hero-bg|alt': 'Piano keys and tuning',
+        'about-photo|alt': 'A piano tuner seated at a grand piano, left hand on the keys and right hand holding a tuning hammer',
+        'pop-x|aria-label': 'Close',
+        'pop-icon|alt': 'AZC Sheet Music app icon'
+      };
+      var META_SEL = {
+        desc: 'meta[name="description"]',
+        ogTitle: 'meta[property="og:title"]',
+        ogDesc: 'meta[property="og:description"]',
+        ogSite: 'meta[property="og:site_name"]',
+        ogLocale: 'meta[property="og:locale"]',
+        ogImgAlt: 'meta[property="og:image:alt"]',
+        twTitle: 'meta[name="twitter:title"]',
+        twDesc: 'meta[name="twitter:description"]'
+      };
+      var EN_TITLE = 'Yeongtong Piano Tuning | YoungTong Piano Center — Professional Tuning & Care';
+      var EN_DESC = 'Professional piano tuning and meticulous repairs in Yeongtong, Suwon. From home uprights to conservatory grands. Call 0507-1454-1109.';
+      var EN_META = {
+        title: EN_TITLE, desc: EN_DESC, ogTitle: EN_TITLE, ogDesc: EN_DESC,
+        ogSite: 'Yeongtong Piano Tuning', ogLocale: 'en_US',
+        ogImgAlt: 'A piano tuner seated at a grand piano, left hand on the keys and right hand holding a tuning hammer',
+        twTitle: EN_TITLE, twDesc: EN_DESC
+      };
+      var textEls = [], koHtml = [], attrEls = [];
+      Array.prototype.slice.call(document.querySelectorAll('[data-i18n]')).forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (Object.prototype.hasOwnProperty.call(EN, key)) { textEls.push(el); koHtml.push(el.innerHTML); }
+      });
+      Array.prototype.slice.call(document.querySelectorAll('[data-i18n-attrs]')).forEach(function (el) {
+        el.getAttribute('data-i18n-attrs').split(/\s+/).forEach(function (a) {
+          if (a) attrEls.push({ el: el, attr: a, key: el.getAttribute('data-i18n') + '|' + a, ko: el.getAttribute(a) });
+        });
+      });
+      var koMeta = { title: document.title };
+      Object.keys(META_SEL).forEach(function (k) {
+        var m = document.querySelector(META_SEL[k]);
+        koMeta[k] = m ? m.getAttribute('content') : '';
+      });
+      var btn = document.getElementById('azcLangToggle');
+      var cur = 'ko';
+      function apply(lang) {
+        var isEn = lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'ko';
+        textEls.forEach(function (el, i) {
+          el.innerHTML = isEn ? EN[el.getAttribute('data-i18n')] : koHtml[i];
+        });
+        attrEls.forEach(function (x) {
+          x.el.setAttribute(x.attr, (isEn && EN_ATTR[x.key] != null) ? EN_ATTR[x.key] : x.ko);
+        });
+        document.title = isEn ? EN_META.title : koMeta.title;
+        Object.keys(META_SEL).forEach(function (k) {
+          var m = document.querySelector(META_SEL[k]);
+          if (m) m.setAttribute('content', isEn ? EN_META[k] : koMeta[k]);
+        });
+      }
+      function setLang(lang, save) {
+        cur = lang === 'en' ? 'en' : 'ko';
+        apply(cur);
+        if (btn) {
+          btn.textContent = cur === 'en' ? 'KO' : 'EN';
+          var lbl = cur === 'en' ? '한국어로 보기 (Switch to Korean)' : 'Switch to English (영어로 보기)';
+          btn.setAttribute('aria-label', lbl);
+          btn.setAttribute('title', lbl);
+        }
+        if (save) { try { localStorage.setItem(STORAGE_KEY, cur); } catch (e) {} }
+      }
+      if (btn) btn.addEventListener('click', function () { setLang(cur === 'en' ? 'ko' : 'en', true); });
+      var q = '';
+      try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
+      var stored = null;
+      try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+      var initLang = (q === 'en' || q === 'ko') ? q : (stored === 'en' ? 'en' : 'ko');
+      setLang(initLang, false);
+    })();
+  </script>
 
   <!-- 새해 팝업 동작: 자동 만료 · 오늘 하루 숨김 · ×/배경/Escape 닫기 · 선물 클릭 GA4 -->
   <script>
