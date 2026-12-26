@@ -1286,12 +1286,12 @@
     .pk-gs-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
     .pk-gs-title { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.4; }
     .pk-gs-sub { font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
-    .pk-gs-badge { align-self: flex-start; display: inline-block; margin-top: 1px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; line-height: 1.5; color: var(--pk-red-t); background: var(--pk-red-bg); border: 1px solid var(--pk-red); }
+    .pk-gs-badge { align-self: flex-start; display: inline-block; max-width: 100%; margin-top: 1px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; line-height: 1.5; color: var(--pk-red-t); background: var(--pk-red-bg); border: 1px solid var(--pk-red); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
     .pk-gs-badge.ok { color: var(--pk-green-t); background: var(--pk-green-bg); border-color: var(--pk-green); }
     .pk-gs-arrow { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--pk-blue-t); line-height: 1.2; }
     .pk-gs-arrow span { letter-spacing: 0.04em; }
     .pk-gs-arrow::before { content: "▼"; font-size: 8px; opacity: 0.75; }
-    .hero-lifetime-bar { display: none; margin-top: 9px; padding: 7px 11px; border-radius: 11px; background: #DCFCE7; border: 1px solid #86EFAC; color: #166534; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; overflow-wrap: anywhere; }
+    .hero-lifetime-bar { display: none; margin-top: 9px; padding: 7px 11px; border-radius: 11px; background: #DCFCE7; border: 1px solid #86EFAC; color: #166534; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
     .hero-lifetime-bar.show { display: block; }
     @media (prefers-color-scheme: dark) { .hero-lifetime-bar { background: rgba(31, 157, 87, 0.18); border-color: rgba(61, 214, 140, 0.45); color: #6FE0A8; } }
     /* ===== v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 .promo-bar 감성 · 2개 교대 5초 · × 닫기 sessionStorage) ===== */
@@ -1583,7 +1583,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.6</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.7</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1594,7 +1594,7 @@
           </button>
         </div>
       </div>
-      <div class="hero-lifetime-bar" id="heroLifetimeBar">🎁 1년 무료 이용권 활성 · 내 곡 무제한</div>
+      <div class="hero-lifetime-bar" id="heroLifetimeBar">🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능</div>
       <div class="hero-stats">
         <button class="stat-box" id="boxAll" type="button">
           <div class="stat-label">전체 악보</div>
@@ -1675,7 +1675,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.3</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.7</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2575,9 +2575,9 @@
         titleRequired: "곡명을 입력해 주세요",
         pdPackLocked: "나머지 20곡은 확장팩(₩10,000)에서 열려요.",
         pdNote: "무료 PD 50곡 (입문 20 · 초급 20 · 중급 5 · 고급 5) · 확장팩에서 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
-        pdNoteUnlocked: "1년 무료 이용권 활성 · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
-        pdNoteYearUnlocked: "1년 무료 이용권 활성 ({date}까지) · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
-        pdNoteMonthUnlocked: "1개월 무료 이용권 활성 ({date}까지) · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
+        pdNoteUnlocked: "1년 무료 사용권 적용 완료 · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
+        pdNoteYearUnlocked: "1년 무료 사용권 적용 완료 ({date}까지) · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
+        pdNoteMonthUnlocked: "1개월 무료 사용권 적용 완료 ({date}까지) · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
         pdTabFree: "PD 50곡", pdTabAll: "PD 100곡+",
         emptyMineTitle: "아직 내 악보가 없어요",
         emptyMineDesc: "오른쪽 위 + 버튼으로 내 곡을 추가하거나, 위의 PD 50곡 탭에서 무료 악보를 골라 보세요.",
@@ -2633,9 +2633,9 @@
         titleRequired: "Please enter a title",
         pdPackLocked: "The remaining 20 songs open with the Expansion Pack (₩10,000).",
         pdNote: "Free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) · The Expansion Pack opens all PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25). Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
-        pdNoteUnlocked: "1-year free pass active · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
-        pdNoteYearUnlocked: "1-year free pass active (until {date}) · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
-        pdNoteMonthUnlocked: "1-month free pass active (until {date}) · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
+        pdNoteUnlocked: "1-year free pass applied · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
+        pdNoteYearUnlocked: "1-year free pass applied (until {date}) · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
+        pdNoteMonthUnlocked: "1-month free pass applied (until {date}) · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
         pdTabFree: "PD 50 songs", pdTabAll: "PD 100+ songs",
         emptyMineTitle: "No sheets yet",
         emptyMineDesc: "Tap + at the top right to add your own song, or open the PD 50 tab to pick free sheet music.",
@@ -2691,9 +2691,9 @@
         titleRequired: "曲名を入力してください",
         pdPackLocked: "残りの20曲は拡張パック（₩10,000）で公開されます。",
         pdNote: "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）· 拡張パックで全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されます。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
-        pdNoteUnlocked: "1年間無料利用券 有効 · 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
-        pdNoteYearUnlocked: "1年間無料利用券 有効（{date}まで）· 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
-        pdNoteMonthUnlocked: "1か月無料利用券 有効（{date}まで）· 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
+        pdNoteUnlocked: "1年無料 適用完了 · 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
+        pdNoteYearUnlocked: "1年無料 適用完了（{date}まで）· 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
+        pdNoteMonthUnlocked: "1か月無料 適用完了（{date}まで）· 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
         pdTabFree: "PD 50曲", pdTabAll: "PD 100曲+",
         emptyMineTitle: "マイ楽譜はまだありません",
         emptyMineDesc: "右上の + ボタンでマイ曲を追加するか、上の PD 50曲 タブから無料楽譜を選んでください。",
@@ -3839,11 +3839,11 @@
         giftOneLine: `※ 1회용 — 실제 사용하실 기기(예: 자녀분 폰)에서 눌러 주세요.`,
         giftExample: `예) 부모님이 받으신 경우, 1회용 코드이므로 실제 사용하실 자녀분 핸드폰으로 링크를 전달해 열어 활성화해 주세요. (부모님 폰에서 먼저 누르시면 자녀분 폰에서는 '이미 사용됨'으로 뜹니다.)`,
         giftUrlBanner: `🎁 선물 코드가 입력되었어요. 실제 사용하실 기기(예: 자녀분 폰)인지 확인 후 [활성화]를 눌러 주세요.`,
-        giftOnTitle: `🎁 1년 무료 이용권이 활성화되어 있어요`,
+        giftOnTitle: `🎁 1년 무료 사용권 적용 완료 · 사용 중`,
         giftOnDesc: `조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000) 무료 이용권이 이 기기에 적용되었어요. 내 곡이 무제한으로 열려요.`,
         giftOnCode: `등록 코드: {code}`,
-        giftBadgeOn: `🎁 1년 무료 이용권 활성`,
-        giftHeroBar: `🎁 1년 무료 이용권 활성 · 내 곡 무제한`,
+        giftBadgeOn: `🎁 1년 무료 사용권 적용 완료 · 사용 중`,
+        giftHeroBar: `🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능`,
         giftMenuTitle: `🎁 선물 코드로 활성화`,
         giftMenuSub: `조율 고객 감사 선물 · 1년 무료 이용권`,
         giftErrInvalid: `유효하지 않은 코드입니다. 코드를 다시 확인해 주세요.`,
@@ -3851,9 +3851,9 @@
         giftErrRevoked: `사용 중지된 코드입니다.`,
         giftErrNet: `확인에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.`,
         giftErrNetMini: `확인에 실패했어요. 미니앱에서는 연결이 제한될 수 있으니 azc.kr/sheet/ 웹에서 같은 코드를 입력해 주세요.`,
-        giftOkToast: `🎁 1년 무료 이용권이 활성화되었어요! 내 곡 무제한`,
+        giftOkToast: `🎁 1년 무료 사용권 적용 완료! 내 곡 무제한 사용 중`,
         giftLimitToast: `무료 내 곡 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 곡을 무제한으로 열어 보세요.`,
-        giftStepsAria: `선물 코드 사용 순서: 1 부모님 폰에서 받기, 2 자녀분 폰에서 열기, 3 1년 무료 이용권 활성`,
+        giftStepsAria: `선물 코드 사용 순서: 1 부모님 폰에서 받기, 2 자녀분 폰에서 열기, 3 1년 무료 사용권 적용 완료`,
         giftGs1Title: `1. 부모님 폰 — 링크 받기`,
         giftGs1Sub: `카톡·문자로 선물 링크 받기`,
         giftGs1Badge: `여기서 누르지 않기!`,
@@ -3861,22 +3861,22 @@
         giftGs2Title: `2. 자녀분 폰 — 링크 열기`,
         giftGs2Sub: `링크 열기 → 「🎁 선물 코드로 활성화」에서 [활성화] 1번 탭`,
         giftGsArrowDone: `완료`,
-        giftGs3Title: `3. 1년 무료 이용권 활성`,
+        giftGs3Title: `3. 1년 무료 사용권 적용 완료`,
         giftGs3Sub: `🎁 내 곡 무제한 초록 배지 ON!`,
-        giftCampaignOk: `🎁 영통피아노조율 새해 선물! AZC 악보집 확장팩이 활성화됐어요. (2027-01-31까지 등록 무료)`,
+        giftCampaignOk: `🎁 영통피아노조율 새해 선물! AZC 악보집 확장팩 적용 완료! (2027-01-31까지 등록 무료)`,
         giftCampaignExpired: `새해 선물 코드(YT2027) 등록 기간(2027-01-31)이 종료됐어요.`,
-        giftYearBadge: `🎁 1년 무료 이용권 활성 · 내 곡 무제한 ({date}까지)`,
-        giftYearOnTitle: `🎁 1년 무료 이용권이 활성화되어 있어요`,
+        giftYearBadge: `🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)`,
+        giftYearOnTitle: `🎁 1년 무료 사용권 적용 완료 · 사용 중`,
         giftYearOnDesc: `영통피아노조율 새해 선물 — 확장팩(₩10,000)을 1년 무료로 이용할 수 있어요. ({date}까지 · 내 곡 무제한)`,
         giftYearMenuSub: `조율 고객 감사 선물 · 1년 무료 이용권 ({date}까지)`,
-        giftYearToast: `🎁 영통피아노조율 새해 선물! AZC 악보집 1년 무료 확장팩이 활성화됐어요. ({date}까지)`,
+        giftYearToast: `🎁 영통피아노조율 새해 선물! AZC 악보집 1년 무료 확장팩 적용 완료 · 사용 중 ({date}까지)`,
         giftYearExpiredToast: `🎁 1년 무료 이용권 기간({date})이 끝나 무료 이용으로 돌아갔어요.`,
         giftMonthCampaignExpired: `새해 선물 코드(AZC2027) 등록 기간(2027-01-31)이 종료됐어요.`,
-        giftMonthBadge: `🎁 1개월 무료 이용권 활성 · 내 곡 무제한 ({date}까지)`,
-        giftMonthOnTitle: `🎁 1개월 무료 이용권 활성화!`,
+        giftMonthBadge: `🎁 1개월 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+30일)`,
+        giftMonthOnTitle: `🎁 1개월 무료 사용권 적용 완료 · 사용 중!`,
         giftMonthOnDesc: `AZC 새해 선물 — 확장팩(₩10,000)을 1개월 무료로 이용할 수 있어요. ({date}까지 · 내 곡 무제한)`,
         giftMonthMenuSub: `AZC 새해 선물 · 1개월 무료 이용권 ({date}까지)`,
-        giftMonthToast: `🎁 새해 선물! AZC 악보집 1개월 무료 이용권 활성화! ({date}까지)`,
+        giftMonthToast: `🎁 새해 선물! AZC 악보집 1개월 무료 사용권 적용 완료 · 사용 중! ({date}까지)`,
         giftMonthExpiredToast: `🎁 1개월 무료 이용권 기간({date})이 끝나 무료 이용으로 돌아갔어요.`,
         adPiano: `수원·영통·망포 출장 피아노 조율 · <b>영통피아노조율</b>`,
         adHaeba: `부자로 가는 나침반 · <b>로그인 없이 묻는 주식 AI 해바</b>`,
@@ -3963,11 +3963,11 @@
         giftOneLine: `※ One-time use — tap on the device that will actually use it (e.g. your child's phone).`,
         giftExample: `e.g. If a parent received it: the code works only once, so forward the link to your child's phone and open and activate it there. (If it is tapped first on the parent's phone, the child's phone will show 'already used'.)`,
         giftUrlBanner: `🎁 Your gift code is filled in. Please check this is the device that will use it (e.g. your child's phone), then tap [Activate].`,
-        giftOnTitle: `🎁 Your 1-year free pass is active`,
+        giftOnTitle: `🎁 1-year free pass applied · In use`,
         giftOnDesc: `Thank-you gift — your free pass for the planned ₩10,000 Expansion Pack is active on this device. Unlimited own songs are unlocked.`,
         giftOnCode: `Registered code: {code}`,
-        giftBadgeOn: `🎁 1-year free pass ON`,
-        giftHeroBar: `🎁 1-year free pass active · unlimited own songs`,
+        giftBadgeOn: `🎁 1-year free pass applied · In use`,
+        giftHeroBar: `🎁 1-year free pass applied · Unlimited songs available`,
         giftMenuTitle: `🎁 Activate with a Gift Code`,
         giftMenuSub: `Thank-you gift for tuning customers · 1-year free pass`,
         giftErrInvalid: `Invalid code. Please check the code again.`,
@@ -3975,9 +3975,9 @@
         giftErrRevoked: `This code has been revoked.`,
         giftErrNet: `Could not verify. Check your internet connection and try again.`,
         giftErrNetMini: `Could not verify. The mini-app may be offline — enter the same code at azc.kr/sheet/ on the web.`,
-        giftOkToast: `🎁 Your 1-year free pass is activated! Unlimited own songs`,
+        giftOkToast: `🎁 1-year free pass applied! Unlimited own songs active`,
         giftLimitToast: `You've reached the free limit of 20 own songs. Unlock unlimited own songs with an Expansion Pack gift code.`,
-        giftStepsAria: `Gift code steps: 1 receive on the parent's phone, 2 open on the child's phone, 3 1-year free pass active`,
+        giftStepsAria: `Gift code steps: 1 receive on the parent's phone, 2 open on the child's phone, 3 1-year free pass applied`,
         giftGs1Title: `1. Parent's phone — receive the link`,
         giftGs1Sub: `Receive the gift link by KakaoTalk or text`,
         giftGs1Badge: `Don't tap here!`,
@@ -3985,22 +3985,22 @@
         giftGs2Title: `2. Child's phone — open the link`,
         giftGs2Sub: `Open the link → tap [Activate] once in 「🎁 Activate with a Gift Code」`,
         giftGsArrowDone: `Done`,
-        giftGs3Title: `3. 1-year free pass active`,
+        giftGs3Title: `3. 1-year free pass applied`,
         giftGs3Sub: `🎁 Unlimited own songs — green badge ON!`,
-        giftCampaignOk: `🎁 Yeongtong Piano Tuning New Year gift! The AZC Sheet Expansion Pack is now active. (Free registration until 2027-01-31)`,
+        giftCampaignOk: `🎁 Yeongtong Piano Tuning New Year gift! The AZC Sheet Expansion Pack is now applied. (Free registration until 2027-01-31)`,
         giftCampaignExpired: `The New Year gift code (YT2027) registration period (ended 2027-01-31) is over.`,
-        giftYearBadge: `🎁 1-year free pass active · unlimited own songs (until {date})`,
-        giftYearOnTitle: `🎁 Your 1-year free pass is active`,
+        giftYearBadge: `🎁 1-year free pass applied · Unlimited songs available (1 year from activation)`,
+        giftYearOnTitle: `🎁 1-year free pass applied · In use`,
         giftYearOnDesc: `Yeongtong Piano Tuning New Year gift — the ₩10,000 Expansion Pack is free for 1 year on this device. (until {date} · unlimited own songs)`,
         giftYearMenuSub: `Thank-you gift for tuning customers · 1-year free pass (until {date})`,
-        giftYearToast: `🎁 Yeongtong Piano Tuning New Year gift! Your AZC Sheet 1-year free Expansion Pack is now active. (until {date})`,
+        giftYearToast: `🎁 Yeongtong Piano Tuning New Year gift! AZC Sheet 1-year free Expansion Pack applied · In use (until {date})`,
         giftYearExpiredToast: `🎁 Your 1-year free pass ({date}) has ended. You're back on the free plan.`,
         giftMonthCampaignExpired: `The New Year gift code (AZC2027) registration period (ended 2027-01-31) is over.`,
-        giftMonthBadge: `🎁 1-month free pass active · unlimited own songs (until {date})`,
-        giftMonthOnTitle: `🎁 Your 1-month free pass is active!`,
+        giftMonthBadge: `🎁 1-month free pass applied · Unlimited songs available (30 days from activation)`,
+        giftMonthOnTitle: `🎁 1-month free pass applied · In use!`,
         giftMonthOnDesc: `AZC New Year gift — the ₩10,000 Expansion Pack is free for 1 month on this device. (until {date} · unlimited own songs)`,
         giftMonthMenuSub: `AZC New Year gift · 1-month free pass (until {date})`,
-        giftMonthToast: `🎁 New Year gift! Your AZC Sheet 1-month free pass is active! (until {date})`,
+        giftMonthToast: `🎁 New Year gift! AZC Sheet 1-month free pass applied · In use! (until {date})`,
         giftMonthExpiredToast: `🎁 Your 1-month free pass ({date}) has ended. You're back on the free plan.`,
         adPiano: `Piano tuning in Suwon/Yeongtong · <b>Yeongtong Piano</b>`,
         adHaeba: `A compass to wealth · <b>Stock AI Haeba, no login needed</b>`,
@@ -4087,11 +4087,11 @@
         giftOneLine: `※ 1回限り — 実際に使う端末（例：お子様のスマホ）で押してください。`,
         giftExample: `例）ご両親が受け取った場合、コードは1回限りなので、実際に使うお子様のスマホにリンクを転送して開き、有効化してください。（ご両親のスマホで先に押すと、お子様のスマホでは「すでに使用済み」と表示されます。）`,
         giftUrlBanner: `🎁 ギフトコードが入力されました。実際に使う端末（例：お子様のスマホ）か確認してから［有効化］を押してください。`,
-        giftOnTitle: `🎁 1年間無料利用券が有効です`,
+        giftOnTitle: `🎁 1年間無料 適用完了 · 利用中`,
         giftOnDesc: `感謝ギフト — 正式有料化予定の拡張パック（₩10,000）の無料利用券がこの端末に適用されました。マイ曲が無制限に開きます。`,
         giftOnCode: `登録コード: {code}`,
-        giftBadgeOn: `🎁 1年間無料利用券 有効`,
-        giftHeroBar: `🎁 1年間無料利用券 有効 · マイ曲 無制限`,
+        giftBadgeOn: `🎁 1年無料 適用完了 · 利用中`,
+        giftHeroBar: `🎁 1年無料 適用完了 · マイ曲無制限 利用可能`,
         giftMenuTitle: `🎁 ギフトコードで有効化`,
         giftMenuSub: `調律のお客様への感謝ギフト · 1年間無料利用券`,
         giftErrInvalid: `無効なコードです。コードをもう一度確認してください。`,
@@ -4099,9 +4099,9 @@
         giftErrRevoked: `使用停止されたコードです。`,
         giftErrNet: `確認に失敗しました。インターネット接続を確認して再試行してください。`,
         giftErrNetMini: `確認に失敗しました。ミニアプリでは接続が制限される場合があります。azc.kr/sheet/ のウェブで同じコードを入力してください。`,
-        giftOkToast: `🎁 1年間無料利用券が有効になりました！マイ曲 無制限`,
+        giftOkToast: `🎁 1年間無料 適用完了！マイ曲 無制限 利用中`,
         giftLimitToast: `無料のマイ曲20曲の上限に達しました。拡張パックのギフトコードでマイ曲を無制限にしましょう。`,
-        giftStepsAria: `ギフトコードの手順：1 ご両親のスマホで受け取る、2 お子様のスマホで開く、3 1年間無料利用券 有効`,
+        giftStepsAria: `ギフトコードの手順：1 ご両親のスマホで受け取る、2 お子様のスマホで開く、3 1年無料 適用完了`,
         giftGs1Title: `1. ご両親のスマホ — リンクを受け取る`,
         giftGs1Sub: `カカオトーク・SMSでギフトリンクを受け取る`,
         giftGs1Badge: `ここで押さないで！`,
@@ -4109,22 +4109,22 @@
         giftGs2Title: `2. お子様のスマホ — リンクを開く`,
         giftGs2Sub: `リンクを開く → 「🎁 ギフトコードで有効化」で［有効化］を1回タップ`,
         giftGsArrowDone: `完了`,
-        giftGs3Title: `3. 1年間無料利用券 有効`,
+        giftGs3Title: `3. 1年無料 適用完了`,
         giftGs3Sub: `🎁 マイ曲 無制限 緑バッジ ON！`,
-        giftCampaignOk: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 拡張パックが有効になりました。（2027-01-31まで無料登録）`,
+        giftCampaignOk: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 拡張パック 適用完了！（2027-01-31まで無料登録）`,
         giftCampaignExpired: `新年ギフトコード（YT2027）の登録期間（2027-01-31）が終了しました。`,
-        giftYearBadge: `🎁 1年間無料利用券 有効 · マイ曲 無制限（{date}まで）`,
-        giftYearOnTitle: `🎁 1年間無料利用券が有効です`,
+        giftYearBadge: `🎁 1年無料 適用完了 · マイ曲無制限 利用可能（登録日+1年）`,
+        giftYearOnTitle: `🎁 1年間無料 適用完了 · 利用中`,
         giftYearOnDesc: `ヨントン・ピアノ調律 新年ギフト — 拡張パック（₩10,000）を1年間無料でご利用いただけます。（{date}まで・マイ曲 無制限）`,
         giftYearMenuSub: `調律のお客様への感謝ギフト · 1年間無料利用券（{date}まで）`,
-        giftYearToast: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 1年間無料 拡張パックが有効になりました。（{date}まで）`,
+        giftYearToast: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 1年間無料 拡張パック 適用完了・利用中です。（{date}まで）`,
         giftYearExpiredToast: `🎁 1年間無料利用券の期間（{date}）が終了し、無料プランに戻りました。`,
         giftMonthCampaignExpired: `新年ギフトコード（AZC2027）の登録期間（2027-01-31）が終了しました。`,
-        giftMonthBadge: `🎁 1か月無料利用券 有効 · マイ曲 無制限（{date}まで）`,
-        giftMonthOnTitle: `🎁 1か月無料利用券が有効です！`,
+        giftMonthBadge: `🎁 1か月無料 適用完了 · マイ曲無制限 利用可能（登録日+30日）`,
+        giftMonthOnTitle: `🎁 1か月無料 適用完了 · 利用中！`,
         giftMonthOnDesc: `AZC 新年ギフト — 拡張パック（₩10,000）を1か月間無料でご利用いただけます。（{date}まで・マイ曲 無制限）`,
         giftMonthMenuSub: `AZC 新年ギフト · 1か月無料利用券（{date}まで）`,
-        giftMonthToast: `🎁 新年ギフト！AZC 楽譜集 1か月無料利用券が有効になりました！（{date}まで）`,
+        giftMonthToast: `🎁 新年ギフト！AZC 楽譜集 1か月無料 適用完了・利用中！（{date}まで）`,
         giftMonthExpiredToast: `🎁 1か月無料利用券の期間（{date}）が終了し、無料プランに戻りました。`,
         adPiano: `水原・ヨントン・マンポ 出張ピアノ調律 · <b>ヨントン・ピアノ調律</b>`,
         adHaeba: `お金持ちへの羅針盤 · <b>ログイン不要の株式AI ヘバ</b>`,
@@ -4350,8 +4350,8 @@
           : (d.giftCampaignExpired || "새해 선물 코드(YT2027) 등록 기간(2027-01-31)이 종료됐어요.");
       }
       return def.family === "month"
-        ? psGiftYearTxt(d.giftMonthToast || "🎁 새해 선물! AZC 악보집 1개월 무료 이용권 활성화! ({date}까지)")
-        : psGiftYearTxt(d.giftYearToast || "🎁 영통피아노조율 새해 선물! AZC 악보집 1년 무료 확장팩이 활성화됐어요. ({date}까지)");
+        ? psGiftYearTxt(d.giftMonthToast || "🎁 새해 선물! AZC 악보집 1개월 무료 사용권 적용 완료 · 사용 중! ({date}까지)")
+        : psGiftYearTxt(d.giftYearToast || "🎁 영통피아노조율 새해 선물! AZC 악보집 1년 무료 확장팩 적용 완료 · 사용 중 ({date}까지)");
     }
     function psTrackGiftRedeem(code, source) {
       try {
@@ -4387,9 +4387,9 @@
       if (bar) {
         bar.textContent = camp
           ? (isMonth
-              ? psGiftYearTxt(d.giftMonthBadge || "🎁 1개월 무료 이용권 활성 · 내 곡 무제한 ({date}까지)")
-              : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 이용권 활성 · 내 곡 무제한 ({date}까지)"))
-          : (d.giftHeroBar || "🎁 1년 무료 이용권 활성 · 내 곡 무제한");
+              ? psGiftYearTxt(d.giftMonthBadge || "🎁 1개월 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+30일)")
+              : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)"))
+          : (d.giftHeroBar || "🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능");
         bar.classList.toggle("show", on);
       }
       const mt = document.getElementById("menuGiftTitle");
@@ -4439,13 +4439,13 @@
         const isMonth = camp && psCampaignFamily() === "month";
         const codeLine = code ? '<div class="pk-gift-code">' + pkEsc(String(d.giftOnCode || "등록 코드: {code}").split("{code}").join(code)) + '</div>' : "";
         const onTitle = camp
-          ? (isMonth ? psGiftYearTxt(d.giftMonthOnTitle || "🎁 1개월 무료 이용권 활성화!") : psGiftYearTxt(d.giftYearOnTitle || "🎁 1년 무료 이용권이 활성화되어 있어요"))
+          ? (isMonth ? psGiftYearTxt(d.giftMonthOnTitle || "🎁 1개월 무료 사용권 적용 완료 · 사용 중!") : psGiftYearTxt(d.giftYearOnTitle || "🎁 1년 무료 사용권 적용 완료 · 사용 중"))
           : (d.giftOnTitle || "");
         const onDesc = camp
           ? (isMonth ? psGiftYearTxt(d.giftMonthOnDesc || "") : psGiftYearTxt(d.giftYearOnDesc || ""))
           : (d.giftOnDesc || "");
         const onBadge = camp
-          ? (isMonth ? psGiftYearTxt(d.giftMonthBadge || "🎁 1개월 무료 이용권 활성 · 내 곡 무제한 ({date}까지)") : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 이용권 활성 · 내 곡 무제한 ({date}까지)"))
+          ? (isMonth ? psGiftYearTxt(d.giftMonthBadge || "🎁 1개월 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+30일)") : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)"))
           : (d.giftBadgeOn || "");
         return '<div class="pk-gift pk-gift-on" id="pkGiftCard">'
           + '<div class="pk-gift-head">' + pkEsc(onTitle) + '</div>'
@@ -4560,7 +4560,7 @@
         psSetGiftBusy(false);
         if (res && res.ok && res.plan === "lifetime") {
           psApplyLifetimeUnlock(code);
-          showToast(d.giftOkToast || "🎁 1년 무료 이용권이 활성화되었어요! 내 곡 무제한");
+          showToast(d.giftOkToast || "🎁 1년 무료 사용권 적용 완료! 내 곡 무제한 사용 중", 3600, "toast-long");
           return;
         }
         const err = res && res.error;
