@@ -142,6 +142,33 @@
 .service-x .feature-list a.azc-sexy-link:hover .azc-sexy-arrow,
 .service-x .feature-list a.azc-sexy-link:focus-visible .azc-sexy-arrow { transform: translateY(3px); }
 
+/* AZC I card bullet links → #portfolio / #azc-apps / /i-automation.html / /i-forms-sheets.html */
+.service-i .feature-list a.azc-i-link {
+  display: inline;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(22, 112, 232, .45);
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.service-i .feature-list a.azc-i-link:hover,
+.service-i .feature-list a.azc-i-link:focus-visible { color: var(--blue-700); text-decoration-color: var(--blue-700); text-decoration-style: solid; }
+.service-i .feature-list a.azc-i-link:focus-visible { outline: 2px solid var(--blue-600); outline-offset: 3px; border-radius: 4px; }
+.service-i .feature-list a.azc-i-link .azc-i-arrow {
+  display: inline-block;
+  margin-left: 0;
+  color: var(--blue-600);
+  font-size: .92em;
+  line-height: 1;
+  transition: transform .25s ease;
+}
+.service-i .feature-list a.azc-i-link:hover .azc-i-arrow.is-down,
+.service-i .feature-list a.azc-i-link:focus-visible .azc-i-arrow.is-down { transform: translateY(3px); }
+.service-i .feature-list a.azc-i-link:hover .azc-i-arrow.is-right,
+.service-i .feature-list a.azc-i-link:focus-visible .azc-i-arrow.is-right { transform: translateX(3px); }
+
 /* Scroll target: fixed header 78px (70px ≤980px). The page-level
    scroll-padding-top already adds header + 18px for anchors; while this
    section is the :target we zero that padding so the scroll-margin-top
@@ -753,10 +780,10 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
             <h3 data-i18n="svcI.title">Connect Your Business.</h3>
             <p data-i18n="svcI.desc">홈페이지부터 Web App과 AI 자동화까지, 아이디어를 실제 디지털 비즈니스로 연결합니다.</p>
             <ul class="feature-list">
-              <li data-i18n="svcI.f1">Responsive Website</li>
-              <li data-i18n="svcI.f2">Web App &amp; Dashboard</li>
-              <li data-i18n="svcI.f3">AI Agent &amp; Workflow Automation</li>
-              <li data-i18n="svcI.f4"><span translate="no" class="notranslate">Google Forms</span> · <span translate="no" class="notranslate">Sheets</span> Integration</li>
+              <li><a class="azc-i-link" href="#portfolio"><span data-i18n="svcI.f1">Responsive Website</span>&nbsp;<span class="azc-i-arrow is-down" aria-hidden="true">↓</span></a></li>
+              <li><a class="azc-i-link" href="#azc-apps"><span data-i18n="svcI.f2">Web App &amp; Dashboard</span>&nbsp;<span class="azc-i-arrow is-down" aria-hidden="true">↓</span></a></li>
+              <li><a class="azc-i-link" href="/i-automation.html"><span data-i18n="svcI.f3">AI Agent &amp; Workflow Automation</span>&nbsp;<span class="azc-i-arrow is-right" aria-hidden="true">→</span></a></li>
+              <li><a class="azc-i-link" href="/i-forms-sheets.html"><span data-i18n="svcI.f4"><span translate="no" class="notranslate">Google Forms</span> · <span translate="no" class="notranslate">Sheets</span> Integration</span>&nbsp;<span class="azc-i-arrow is-right" aria-hidden="true">→</span></a></li>
             </ul>
             <a class="text-link" href="#pricing" data-i18n="svcI.link">서비스와 가격 보기 <span aria-hidden="true">→</span></a>
           </article>

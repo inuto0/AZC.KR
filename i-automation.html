@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+
+  <!-- Google tag (gtag.js) — GA4 AZC.KR (G-29HEFGZH80) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-29HEFGZH80"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-29HEFGZH80');
+  </script>
+
+  <title>AI Agent &amp; Workflow Automation — AZC I</title>
+  <meta name="description" content="반복 문의 응대·데이터 수집·정기 갱신을 24시간 자동화합니다. 실제 운영 중인 해바 AI·3단 리그 자동 채점·아침 브리핑 사례로 확인하세요.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B2149">
+  <link rel="canonical" href="https://www.azc.kr/i-automation.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="AZC">
+  <meta property="og:title" content="AI Agent &amp; Workflow Automation — AZC I">
+  <meta property="og:description" content="매일 반복하던 문의·데이터·리포트 업무를 24시간 자동으로. 실제 운영 중인 사례로 확인하세요.">
+  <meta property="og:url" content="https://www.azc.kr/i-automation.html">
+  <meta property="og:image" content="https://www.azc.kr/assets/azc-logo-full.png">
+  <meta property="og:image:width" content="948">
+  <meta property="og:image:height" content="397">
+  <meta property="og:image:alt" content="AZC — Analyze. Build. Connect.">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agent &amp; Workflow Automation — AZC I">
+  <meta name="twitter:description" content="매일 반복하던 문의·데이터·리포트 업무를 24시간 자동으로. 실제 운영 중인 사례로 확인하세요.">
+  <meta name="twitter:image" content="https://www.azc.kr/assets/azc-logo-full.png">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --bg-soft: #F5F8FD;
+      --navy: #0B2149;
+      --navy-900: #073568;
+      --navy-950: #031A33;
+      --blue: #1670E8;
+      --blue-700: #0F5EC9;
+      --blue-050: #F1F6FF;
+      --blue-100: #E6F0FF;
+      --text: #1B2433;
+      --muted: #5D6675;
+      --line: #E3E9F2;
+      --card: #FFFFFF;
+      --shadow: 0 18px 50px rgba(11, 33, 73, .09);
+      --shadow-sm: 0 8px 24px rgba(11, 33, 73, .07);
+      --radius: 22px;
+      --wrap: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, h4, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+
+    .wrap { width: min(calc(100% - 32px), var(--wrap)); margin-inline: auto; }
+    @media (min-width: 768px) { .wrap { width: min(calc(100% - 48px), var(--wrap)); } }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, .92);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-in { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+    .logo { display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .logo img { height: 24px; width: auto; }
+    .topbar-title {
+      min-width: 0; flex: 1 1 auto;
+      font-size: 13px; font-weight: 800; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .topbar-link {
+      flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--navy);
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--white); white-space: nowrap;
+    }
+    .topbar-link:hover { border-color: var(--blue); color: var(--blue); }
+    @media (max-width: 640px) { .topbar-title { display: none; } .topbar-link { margin-left: auto; } }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 48px 0 44px;
+      text-align: center;
+      background:
+        radial-gradient(60% 55% at 88% 0%, rgba(22, 112, 232, .16), transparent 68%),
+        radial-gradient(52% 48% at 6% 100%, rgba(22, 112, 232, .10), transparent 68%),
+        var(--white);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(11, 33, 73, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 33, 73, .04) 1px, transparent 1px);
+      background-size: 42px 42px;
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent 78%);
+      mask-image: linear-gradient(to bottom, #000, transparent 78%);
+    }
+    .hero > .wrap { position: relative; }
+    @media (min-width: 768px) { .hero { padding: 76px 0 60px; } }
+
+    .kicker {
+      display: inline-block; max-width: 100%;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--blue-050); border: 1px solid #C9DDFB;
+      color: var(--blue-700);
+      font-size: 12.5px; font-weight: 800; line-height: 1.5;
+      letter-spacing: -0.005em;
+    }
+    @media (min-width: 768px) { .kicker { font-size: 14px; padding: 10px 20px; } }
+
+    .hero h1 {
+      margin: 22px auto 0; max-width: 900px;
+      color: var(--navy);
+      font-size: clamp(30px, 5.6vw, 56px);
+      line-height: 1.22;
+      letter-spacing: -0.045em;
+      font-weight: 900;
+    }
+    .hero h1 .hl {
+      background: linear-gradient(transparent 58%, rgba(22, 112, 232, .22) 58%);
+      padding: 0 2px;
+    }
+    .hero-lead {
+      margin: 20px auto 0; max-width: 660px;
+      color: var(--muted); font-size: 15px; line-height: 1.75;
+    }
+    @media (min-width: 768px) { .hero-lead { font-size: 17.5px; margin-top: 24px; } }
+
+    .hero-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-top: 26px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 52px; padding: 13px 26px; border-radius: 999px;
+      font-size: 15.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--navy); color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(11, 33, 73, .22);
+    }
+    .btn-primary:hover { background: var(--blue-700); }
+    .btn-outline {
+      background: var(--white); color: var(--navy); border-color: #C3D2E6;
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue-700); }
+    @media (max-width: 420px) { .hero-actions .btn { width: 100%; } }
+    @media (max-width: 640px) { .br-desk { display: none; } }
+
+    .hero-facts {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin: 26px auto 0; padding: 0; max-width: 760px;
+    }
+    .hero-facts li {
+      padding: 7px 13px; border-radius: 999px;
+      background: var(--white); border: 1px solid var(--line);
+      color: var(--navy-900); font-size: 12.5px; font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ---------- Sections ---------- */
+    .section { padding: 56px 0; }
+    @media (min-width: 768px) { .section { padding: 84px 0; } }
+    .section-soft { background: var(--bg-soft); }
+    .sec-head { max-width: 760px; margin: 0 auto 32px; text-align: center; }
+    @media (min-width: 768px) { .sec-head { margin-bottom: 44px; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--blue-700); font-size: 12px; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .sec-head h2 {
+      margin-top: 12px; color: var(--navy);
+      font-size: clamp(24px, 4vw, 38px); line-height: 1.28; letter-spacing: -0.04em; font-weight: 900;
+    }
+    .sec-head p { margin-top: 14px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    @media (min-width: 768px) { .sec-head p { font-size: 16.5px; } }
+
+    /* ---------- Benefit cards ---------- */
+    .benefit-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    }
+    @media (max-width: 720px) { .benefit-grid { grid-template-columns: 1fr; } }
+    .benefit {
+      position: relative;
+      padding: 24px 22px 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .benefit:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #BFD6FA; }
+    .benefit-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--blue-050); border: 1px solid var(--blue-100);
+      font-size: 22px; line-height: 1;
+    }
+    .benefit h3 { margin-top: 14px; color: var(--navy); font-size: 18px; line-height: 1.35; letter-spacing: -0.03em; font-weight: 800; }
+    .benefit p { margin-top: 8px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+    .benefit strong { color: var(--blue-700); font-weight: 800; }
+
+    /* ---------- Flow ---------- */
+    .flow {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 10px; align-items: stretch;
+    }
+    .flow-arrow {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 2px; color: var(--blue); font-size: 24px; font-weight: 900;
+    }
+    .step {
+      display: flex; flex-direction: column;
+      padding: 22px 20px;
+      border: 1px solid var(--line); border-top: 4px solid var(--blue);
+      border-radius: 20px; background: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--blue); color: #fff; font-size: 15px; font-weight: 900;
+    }
+    .step h3 { margin-top: 14px; color: var(--navy); font-size: 17px; line-height: 1.35; letter-spacing: -0.03em; font-weight: 800; }
+    .step p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    @media (max-width: 820px) {
+      .flow { grid-template-columns: 1fr; }
+      .flow-arrow { padding: 0; font-size: 20px; transform: rotate(90deg); }
+    }
+
+    /* ---------- Before / After comparison ---------- */
+    .cmp {
+      overflow: hidden;
+      border: 1px solid var(--line); border-radius: 20px;
+      background: var(--card); box-shadow: var(--shadow-sm);
+    }
+    .cmp-head, .cmp-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr); }
+    .cmp-head { background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .cmp-head > span { padding: 14px 18px; }
+    .cmp-head .h-before { color: #C7D6EC; }
+    .cmp-head .h-after { color: #9ED0FF; }
+    .cmp-row { border-top: 1px solid var(--line); }
+    .cmp-row:nth-child(even) { background: #FAFCFF; }
+    .cmp-row > div { padding: 15px 18px; font-size: 14px; line-height: 1.6; }
+    .cmp-label { color: var(--navy); font-weight: 800; }
+    .cmp-before { color: var(--muted); border-left: 1px solid var(--line); }
+    .cmp-after { color: var(--text); font-weight: 600; border-left: 1px solid var(--line); background: linear-gradient(180deg, rgba(22, 112, 232, .055), rgba(22, 112, 232, 0)); }
+    .cmp-tag {
+      display: none; margin-right: 6px; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0; vertical-align: 2px;
+    }
+    @media (max-width: 720px) {
+      .cmp-head { display: none; }
+      .cmp-row { grid-template-columns: 1fr; padding: 12px 0 6px; }
+      .cmp-row > div { padding: 8px 14px; border-left: 0; }
+      .cmp-label { padding: 0 14px 4px !important; }
+      .cmp-before { margin: 0 12px 6px; border-radius: 12px; background: #F2F4F8; }
+      .cmp-after { margin: 0 12px 4px; border-radius: 12px; }
+      .cmp-tag { display: inline-block; }
+      .cmp-before .cmp-tag { background: #E2E7EF; color: #4A5568; }
+      .cmp-after .cmp-tag { background: var(--blue-100); color: var(--blue-700); }
+    }
+    .cmp-note { margin-top: 14px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    /* ---------- Real cases ---------- */
+    .case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 900px) { .case-grid { grid-template-columns: 1fr; } }
+    .case {
+      display: flex; flex-direction: column;
+      padding: 24px 22px 22px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--card); box-shadow: var(--shadow-sm);
+    }
+    .case-top { display: flex; align-items: center; gap: 10px; }
+    .case-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 13px; flex: 0 0 auto;
+      background: var(--blue-050); border: 1px solid var(--blue-100); font-size: 21px;
+    }
+    .case-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: #EAF7EF; border: 1px solid #BCE5CB; color: #147A3D;
+      font-size: 11.5px; font-weight: 800;
+    }
+    .case h3 { margin-top: 14px; color: var(--navy); font-size: 18px; line-height: 1.35; letter-spacing: -0.03em; font-weight: 800; }
+    .case p { margin-top: 8px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+    .case ul { margin-top: 12px; display: grid; gap: 6px; }
+    .case ul li { position: relative; padding-left: 18px; color: #3A4759; font-size: 13.5px; line-height: 1.55; }
+    .case ul li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--blue); font-weight: 900; font-size: 12.5px; }
+    .case-link {
+      display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+      margin-top: auto; padding-top: 18px;
+      color: var(--blue-700); font-size: 14.5px; font-weight: 800;
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+    }
+    .case-link:hover { color: var(--navy); }
+    .case p + ul { margin-top: 12px; }
+    .case .case-link { margin-top: 18px; }
+
+    /* ---------- CTA band ---------- */
+    .cta-band { padding: 0 0 64px; }
+    .cta-box {
+      position: relative; overflow: hidden;
+      padding: 36px 22px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #082B5C 0%, #0B2149 52%, #0F5EC9 100%);
+      color: #fff; text-align: center;
+      box-shadow: 0 22px 50px rgba(11, 33, 73, .24);
+    }
+    @media (min-width: 768px) { .cta-box { padding: 52px 40px; } }
+    .cta-box::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(50% 60% at 90% 0%, rgba(255, 255, 255, .18), transparent 70%);
+    }
+    .cta-box > * { position: relative; z-index: 1; }
+    .cta-box h2 { font-size: clamp(22px, 3.6vw, 34px); line-height: 1.3; letter-spacing: -0.04em; font-weight: 900; }
+    .cta-box p { margin: 12px auto 0; max-width: 620px; color: rgba(255, 255, 255, .82); font-size: 15px; line-height: 1.7; }
+    .cta-box .hero-actions { margin-top: 24px; }
+    .cta-box .btn-primary { background: #fff; color: var(--navy); box-shadow: 0 12px 26px rgba(0, 0, 0, .22); }
+    .cta-box .btn-primary:hover { background: var(--blue-100); }
+    .cta-box .btn-outline { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .42); }
+    .cta-box .btn-outline:hover { background: rgba(255, 255, 255, .18); border-color: #fff; color: #fff; }
+
+    /* ---------- Footer ---------- */
+    .site-foot { border-top: 1px solid var(--line); background: var(--white); }
+    .foot-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 64px; padding: 14px 0; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .foot-back { color: var(--navy); font-weight: 800; }
+    .foot-back:hover { color: var(--blue); }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="logo" href="https://www.azc.kr/" aria-label="azc.kr 홈페이지">
+        <img src="assets/azc-logo-header.png" alt="AZC" width="940" height="280">
+      </a>
+      <span class="topbar-title">AI Agent &amp; Workflow Automation</span>
+      <a class="topbar-link" href="https://www.azc.kr/">azc.kr ↗</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="kicker">AZC I · AI Agent &amp; Workflow Automation</p>
+        <h1 id="hero-title">반복 업무는 AI가,<br><span class="hl">사람은 판단에만.</span></h1>
+        <p class="hero-lead">문의 응대·데이터 수집·정기 갱신까지 — 매일 손으로 하던 일을<br class="br-desk"> 24시간 자동으로 돌려, 시간과 실수를 함께 줄입니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.azc.kr/ad.html">상담·제작 문의 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="/chat/">해바 체험하기 <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="hero-facts" aria-label="실제 운영 사실">
+          <li>🤖 해바 AI 24시간 응대</li>
+          <li>🔄 3단 리그 자동 채점</li>
+          <li>📈 평일 종가 자동 갱신</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 어떤 이득이 있나요? -->
+    <section class="section section-soft" id="benefits" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Why automate</p>
+          <h2 id="benefits-title">어떤 이득이 있나요?</h2>
+          <p>사장님이 직접 하던 반복 업무를 자동으로 넘기면, 이 네 가지가 바로 달라집니다.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit">
+            <span class="benefit-icon" aria-hidden="true">⏰</span>
+            <h3>매일 쓰던 시간을 그대로 돌려받습니다</h3>
+            <p>문의를 확인하고 답하고, 시세와 점수를 찾아 엑셀에 옮기던 시간을 <strong>0에 가깝게</strong> 줄입니다. 그 시간에 사람은 영업과 판단에 집중합니다.</p>
+          </article>
+          <article class="benefit">
+            <span class="benefit-icon" aria-hidden="true">🕐</span>
+            <h3>24시간, 담당자가 없어도 응대합니다</h3>
+            <p>새벽·주말·휴가 중에도 신청과 문의에 <strong>바로 반응</strong>해, 답을 기다리다 떠나는 고객을 줄입니다.</p>
+          </article>
+          <article class="benefit">
+            <span class="benefit-icon" aria-hidden="true">🛡️</span>
+            <h3>빠뜨림과 실수가 줄어듭니다</h3>
+            <p>사람이 놓치기 쉬운 갱신·알림·기록을 정해진 시간에 기계가 처리해, <strong>누락과 단순 실수</strong>를 줄입니다.</p>
+          </article>
+          <article class="benefit">
+            <span class="benefit-icon" aria-hidden="true">📈</span>
+            <h3>정리하지 않아도 요약이 도착합니다</h3>
+            <p>흩어진 숫자를 매번 모으지 않아도, 필요한 시간에 필요한 형태로 <strong>요약과 알림</strong>이 먼저 옵니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 단계별 흐름 -->
+    <section class="section" id="flow" aria-labelledby="flow-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="flow-title">자동화는 이렇게 돌아갑니다</h2>
+          <p>① 반복 문의·데이터 수집 → ② AI 자동 응대·분류 → ③ 자동 리포트·알림 발송.</p>
+        </div>
+
+        <ol class="flow">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>반복 문의·데이터 수집</h3>
+            <p>고객 문의, 신청, 시세·점수처럼 정기적으로 쌓이는 데이터를 정해진 채널에서 빠짐없이 모읍니다.</p>
+          </li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>AI 자동 응대·분류</h3>
+            <p>질문을 의도별로 나눠 바로 답하고, 사람이 꼭 봐야 할 것만 골라 담당자에게 알립니다.</p>
+          </li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>자동 리포트·알림 발송</h3>
+            <p>정해진 시간에 결과를 다시 계산해 요약·리포트와 알림을 보내, 아침에 열면 이미 정리돼 있습니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 전/후 비교 -->
+    <section class="section section-soft" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Before / After</p>
+          <h2 id="compare-title">수작업 vs 자동화</h2>
+          <p>같은 일을 사람이 할 때와 자동으로 돌릴 때, 무엇이 달라지는지 한눈에 비교해 보세요.</p>
+        </div>
+
+        <div class="cmp" role="table" aria-label="수작업과 자동화 비교">
+          <div class="cmp-head" role="row">
+            <span role="columnheader">업무</span>
+            <span class="h-before" role="columnheader">수작업</span>
+            <span class="h-after" role="columnheader">자동화</span>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-label" role="rowheader">문의 응대</div>
+            <div class="cmp-before" role="cell"><span class="cmp-tag">수작업</span>사람이 확인하고 답장까지 수십 분~하루</div>
+            <div class="cmp-after" role="cell"><span class="cmp-tag">자동화</span>24시간 즉시 응대 · 사람에게는 핵심만 전달</div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-label" role="rowheader">정기 데이터 갱신</div>
+            <div class="cmp-before" role="cell"><span class="cmp-tag">수작업</span>매일·매주 손으로 찾아 엑셀에 복붙</div>
+            <div class="cmp-after" role="cell"><span class="cmp-tag">자동화</span>정해진 시간에 자동 수집·갱신·알림</div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-label" role="rowheader">기록·누락</div>
+            <div class="cmp-before" role="cell"><span class="cmp-tag">수작업</span>퇴근·주말·담당자 부재 중에는 멈춤</div>
+            <div class="cmp-after" role="cell"><span class="cmp-tag">자동화</span>24시간 누락 0 · 계속 자동 기록</div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-label" role="rowheader">리포트 정리</div>
+            <div class="cmp-before" role="cell"><span class="cmp-tag">수작업</span>월말·주말에 몰아서 손으로 작성</div>
+            <div class="cmp-after" role="cell"><span class="cmp-tag">자동화</span>집계가 끝나면 바로 요약·리포트 확인</div>
+          </div>
+          <div class="cmp-row" role="row">
+            <div class="cmp-label" role="rowheader">실수</div>
+            <div class="cmp-before" role="cell"><span class="cmp-tag">수작업</span>오타·빠뜨린 항목을 사람이 찾아야 함</div>
+            <div class="cmp-after" role="cell"><span class="cmp-tag">자동화</span>정해진 규칙대로 반복 처리해 실수 감소</div>
+          </div>
+        </div>
+        <p class="cmp-note">* 아끼는 시간은 업무량에 따라 다릅니다. 상담 때 지금 반복 중인 일을 기준으로 함께 계산해 드립니다.</p>
+      </div>
+    </section>
+
+    <!-- 실제 운영 중인 사례 -->
+    <section class="section" id="cases" aria-labelledby="cases-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Real cases</p>
+          <h2 id="cases-title">지금 실제로 돌아가는 자동화</h2>
+          <p>말로만이 아니라, azc.kr가 직접 운영 중인 자동화입니다. 눌러서 그대로 확인해 보세요.</p>
+        </div>
+
+        <div class="case-grid">
+          <article class="case">
+            <div class="case-top">
+              <span class="case-icon" aria-hidden="true">🌻</span>
+              <span class="case-badge">실제 운영 중</span>
+            </div>
+            <h3>AI 챗·응대 자동화 — 해바</h3>
+            <p>로그인 없이 바로 묻는 주식 AI. 종목을 물으면 의도를 분류해 점수·리그 배지·용어 설명을 즉시 답합니다.</p>
+            <ul>
+              <li>질문 의도별 자동 분류·즉답</li>
+              <li>3단 리그 배지·용어 FAQ 안내</li>
+              <li>“이 종목 분석해 줘” 요청 자동 접수</li>
+            </ul>
+            <a class="case-link" href="https://www.azc.kr/chat/">해바 체험하기 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="case">
+            <div class="case-top">
+              <span class="case-icon" aria-hidden="true">🔄</span>
+              <span class="case-badge">실제 운영 중</span>
+            </div>
+            <h3>정기 데이터 자동 갱신</h3>
+            <p>정해진 시간에 사람 없이 채점·갱신·알림이 돌아갑니다. 아침에 열면 어제까지의 결과가 이미 정리돼 있습니다.</p>
+            <ul>
+              <li>3단 리그 자동 채점 (국대 월·목 06:15 / 1부 화 06:15 / 2부 매월 15일 06:30)</li>
+              <li>평일 종가 market.json 자동 갱신</li>
+              <li>아침 브리핑 알림 발송</li>
+            </ul>
+            <a class="case-link" href="/pro/">AZC X pro 보기 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="case">
+            <div class="case-top">
+              <span class="case-icon" aria-hidden="true">📬</span>
+              <span class="case-badge">실제 운영 중</span>
+            </div>
+            <h3>문의·제휴 자동화</h3>
+            <p>신청이 들어오는 순간 검증부터 알림·추적까지 자동으로 이어져, 담당자가 빠뜨릴 틈을 줄입니다.</p>
+            <ul>
+              <li>신청 즉시 검증·중복 확인</li>
+              <li>담당자 알림 자동 발송</li>
+              <li>GA4 유입·전환 추적</li>
+            </ul>
+            <a class="case-link" href="https://www.azc.kr/ad.html">제휴·광고 안내 보기 <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" id="contact" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-box">
+          <h2 id="cta-title">우리 업무도 자동화할 수 있을까요?</h2>
+          <p>지금 반복하고 있는 일을 알려 주시면, 어디까지 자동화가 가능한지 먼저 정리해 드립니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://www.azc.kr/ad.html">상담·제작 문의 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="/chat/">해바 체험하기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <span>제작지원 · azc.kr</span>
+      <a class="foot-back" href="https://www.azc.kr/">← AZC 메인으로</a>
+    </div>
+  </footer>
+
+</body>
+</html>
