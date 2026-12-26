@@ -1594,6 +1594,106 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop.classList.contains("open")) closePop(); });
     })();
   </script>
+
+  <!-- 새해 인사 · AZC 악보집 1개월 무료 선물 팝업 (컴팩트 카드 모달 · 아이보리·골드 · 2027-01-31 23:59:59 KST 자동 만료) -->
+  <style>
+    .ny-pop-backdrop { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; background: rgba(28, 25, 23, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; transition: opacity .22s ease; }
+    .ny-pop-backdrop[hidden] { display: none !important; }
+    .ny-pop-backdrop.is-open { opacity: 1; }
+    .ny-pop-card { position: relative; width: 100%; max-width: 400px; margin: auto; padding: 26px 20px 14px; text-align: center; color: #44403c; background: linear-gradient(165deg, #fffdf7 0%, #fdf6e7 58%, #f7ead0 100%); border: 1px solid #e2c88f; border-radius: 22px; box-shadow: 0 24px 60px -18px rgba(28, 25, 23, .55), inset 0 2px 0 rgba(255, 255, 255, .7); transform: translateY(10px) scale(.98); transition: transform .24s ease; box-sizing: border-box; }
+    .ny-pop-backdrop.is-open .ny-pop-card { transform: none; }
+    .ny-pop-card:focus { outline: none; }
+    .ny-pop-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 22px; line-height: 1; color: #78350f; background: rgba(120, 83, 50, .08); border: 0; border-radius: 999px; cursor: pointer; transition: background-color .15s ease; }
+    .ny-pop-x:hover { background: rgba(120, 83, 50, .16); }
+    .ny-pop-brand { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 17px; font-weight: 800; letter-spacing: .01em; line-height: 1.25; color: #92400e; white-space: nowrap; }
+    @media (min-width: 640px) { .ny-pop-brand { font-size: 18px; } }
+    .ny-pop-title { margin: 8px 0 12px; font-size: 21px; font-weight: 800; line-height: 1.35; color: #431407; word-break: keep-all; }
+    @media (min-width: 640px) { .ny-pop-title { font-size: 24px; } }
+    .ny-pop-body { margin: 0; font-size: 13.5px; line-height: 1.72; color: #57534e; word-break: keep-all; }
+    @media (min-width: 640px) { .ny-pop-body { font-size: 14.5px; } }
+    .ny-pop-body p { margin: 0 0 5px; }
+    .ny-pop-body p:last-child { margin-bottom: 0; }
+    .ny-pop-body strong { color: #78350f; font-weight: 700; }
+    .ny-pop-note { margin: 9px 0 0; font-size: 12px; font-style: italic; color: #a16207; }
+    .ny-pop-gift { display: flex; align-items: center; gap: 11px; width: 100%; margin-top: 15px; padding: 11px 13px; text-decoration: none; color: #fff7e6; background: linear-gradient(135deg, #1e293b 0%, #334155 58%, #78350f 135%); border: 1px solid rgba(226, 200, 143, .6); border-radius: 15px; box-shadow: 0 8px 20px -8px rgba(30, 41, 59, .55); transition: transform .15s ease, box-shadow .15s ease; box-sizing: border-box; }
+    .ny-pop-gift:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -8px rgba(30, 41, 59, .6); }
+    .ny-pop-gift:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
+    .ny-pop-gift img { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 12px; background: #0f172a; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+    .ny-pop-gift-txt { flex: 1; min-width: 0; text-align: left; font-size: 13px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+    @media (min-width: 640px) { .ny-pop-gift-txt { font-size: 15px; } }
+    .ny-pop-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(180, 140, 70, .28); }
+    .ny-pop-today { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #78716c; white-space: nowrap; cursor: pointer; }
+    .ny-pop-today input { width: 14px; height: 14px; margin: 0; accent-color: #92400e; }
+    .ny-pop-close { padding: 6px 14px; font-size: 12.5px; font-weight: 700; color: #78350f; background: rgba(180, 130, 60, .12); border: 1px solid rgba(180, 130, 60, .38); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .ny-pop-close:hover { background: rgba(180, 130, 60, .2); }
+    @media (prefers-reduced-motion: reduce) { .ny-pop-backdrop, .ny-pop-card, .ny-pop-gift { transition: none; } }
+  </style>
+
+  <div id="nyPopBackdrop" class="ny-pop-backdrop" role="dialog" aria-modal="true" aria-labelledby="nyPopTitle" hidden>
+    <div class="ny-pop-card" tabindex="-1">
+      <button type="button" class="ny-pop-x" id="nyPopCloseX" aria-label="닫기" data-i18n-aria="newyear.xAria">×</button>
+      <span class="ny-pop-brand" data-i18n="newyear.brand">AZC</span>
+      <h2 class="ny-pop-title" id="nyPopTitle" data-i18n="newyear.title">🎍 새해 복 많이 받으세요!</h2>
+      <div class="ny-pop-body">
+        <p data-i18n="newyear.p1">2026년 한 해 동안 AZC를 찾아 주셔서 감사합니다.</p>
+        <p data-i18n="newyear.p2">2027년에도 건강하고 행복한 한 해 보내세요!</p>
+        <p data-i18n="newyear.p3">감사 선물로 <strong>AZC 악보집 1개월 무료 이용권</strong>을 드려요.</p>
+      </div>
+      <p class="ny-pop-note" data-i18n="newyear.note">(2027년 1월 31일까지 등록 무료)</p>
+      <a id="nyPopGiftLink" class="ny-pop-gift" href="https://www.azc.kr/sheet/?gift=AZC2027" target="_blank" rel="noopener noreferrer">
+        <img src="sheet/icon-192.png" alt="AZC 악보집 앱 아이콘" data-i18n="newyear.iconAlt" data-i18n-alt="newyear.iconAlt" width="48" height="48">
+        <span class="ny-pop-gift-txt" data-i18n="newyear.gift">AZC 악보집 · 1개월 무료 선물 받기&nbsp;→</span>
+      </a>
+      <div class="ny-pop-foot">
+        <label class="ny-pop-today"><input type="checkbox" id="nyPopHideToday"> <span data-i18n="newyear.today">오늘 하루 보지 않기</span></label>
+        <button type="button" class="ny-pop-close" id="nyPopCloseBtn" data-i18n="newyear.close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 새해 팝업 동작: 자동 만료 · 오늘 하루 숨김 · ×/배경/Escape 닫기 · 선물 클릭 GA4 -->
+  <script>
+    (function () {
+      var KEY = 'azc_home_newyear_pop_hide_date';
+      var EXPIRES = new Date('2027-01-31T23:59:59+09:00').getTime();
+      var back = document.getElementById('nyPopBackdrop');
+      if (!back) return;
+      if (Date.now() > EXPIRES) return; // 2027-02-01 00:00 KST 이후 자동 비노출
+      var d = new Date();
+      var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      try { if (localStorage.getItem(KEY) === today) return; } catch (e) {}
+      var card = back.querySelector('.ny-pop-card');
+      var launch = document.getElementById('azcLaunchPopup');
+      var launchWasOpen = !!(launch && launch.classList && launch.classList.contains('open'));
+      if (launchWasOpen) launch.classList.remove('open'); // 새해 팝업이 떠 있는 동안 기존 오픈 팝업은 잠시 숨김
+      var closed = false;
+      function openPop() {
+        back.hidden = false;
+        window.requestAnimationFrame(function () { back.classList.add('is-open'); });
+        if (card) { try { card.focus({ preventScroll: true }); } catch (e) {} }
+      }
+      function closePop() {
+        if (closed) return;
+        closed = true;
+        var chk = document.getElementById('nyPopHideToday');
+        if (chk && chk.checked) { try { localStorage.setItem(KEY, today); } catch (e) {} }
+        back.classList.remove('is-open');
+        back.hidden = true;
+        if (launchWasOpen && launch) { launch.classList.add('open'); launchWasOpen = false; }
+      }
+      openPop();
+      document.getElementById('nyPopCloseX').addEventListener('click', closePop);
+      document.getElementById('nyPopCloseBtn').addEventListener('click', closePop);
+      back.addEventListener('click', function (e) { if (e.target === back) closePop(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !back.hidden) closePop(); });
+      var gift = document.getElementById('nyPopGiftLink');
+      if (gift) gift.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          try { gtag('event', 'house_promo_click', { source: 'home', target: 'sheet_popup_from_home' }); } catch (e) {}
+        }
+      });
+    })();
+  </script>
   <script id="azc-i18n-script">
   (function () {
     'use strict';
@@ -1916,7 +2016,18 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "popup.tipTitle": "홈 화면에 앱처럼 추가하는 법",
       "popup.tip1": "· <span translate=\"no\" class=\"notranslate\">Android</span> (<span translate=\"no\" class=\"notranslate\">Chrome</span>): 주소 접속 → ⋮ → [앱 설치] / [홈 화면에 추가]",
       "popup.tip2": "· <span translate=\"no\" class=\"notranslate\">iPhone</span> (<span translate=\"no\" class=\"notranslate\">Safari</span>): 주소 접속 → 공유(↑) → [홈 화면에 추가]",
-      "popup.hideToday": "오늘 하루 보지 않기"
+      "popup.hideToday": "오늘 하루 보지 않기",
+      "newyear.brand": "AZC",
+      "newyear.title": "🎍 새해 복 많이 받으세요!",
+      "newyear.p1": "2026년 한 해 동안 <span translate=\"no\" class=\"notranslate\">AZC</span>를 찾아 주셔서 감사합니다.",
+      "newyear.p2": "2027년에도 건강하고 행복한 한 해 보내세요!",
+      "newyear.p3": "감사 선물로 <strong><span translate=\"no\" class=\"notranslate\">AZC 악보집</span> 1개월 무료 이용권</strong>을 드려요.",
+      "newyear.note": "(2027년 1월 31일까지 등록 무료)",
+      "newyear.gift": "<span translate=\"no\" class=\"notranslate\">AZC 악보집</span> · 1개월 무료 선물 받기&nbsp;→",
+      "newyear.iconAlt": "AZC 악보집 앱 아이콘",
+      "newyear.today": "오늘 하루 보지 않기",
+      "newyear.close": "닫기",
+      "newyear.xAria": "닫기"
     },
     "en": {
       "doc.title": "AZC | AI Automation · Website Development · Stock &amp; ETF Analysis",
@@ -2233,7 +2344,18 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "popup.tipTitle": "How to add it to your home screen like an app",
       "popup.tip1": "· <span translate=\"no\" class=\"notranslate\">Android</span> (<span translate=\"no\" class=\"notranslate\">Chrome</span>): open the URL → ⋮ → [Install app] / [Add to Home screen]",
       "popup.tip2": "· <span translate=\"no\" class=\"notranslate\">iPhone</span> (<span translate=\"no\" class=\"notranslate\">Safari</span>): open the URL → Share (↑) → [Add to Home Screen]",
-      "popup.hideToday": "Don't show again today"
+      "popup.hideToday": "Don't show again today",
+      "newyear.brand": "AZC",
+      "newyear.title": "🎍 Happy New Year!",
+      "newyear.p1": "Thank you for visiting <span translate=\"no\" class=\"notranslate\">AZC</span> throughout 2026.",
+      "newyear.p2": "Wishing you a healthy and happy 2027!",
+      "newyear.p3": "As a thank-you gift, here is a <strong>1-month free pass for <span translate=\"no\" class=\"notranslate\">AZC 악보집</span></strong>.",
+      "newyear.note": "(Free to register until Jan 31, 2027)",
+      "newyear.gift": "<span translate=\"no\" class=\"notranslate\">AZC 악보집</span> · Claim Your 1-Month Free Gift&nbsp;→",
+      "newyear.iconAlt": "AZC 악보집 app icon",
+      "newyear.today": "Don't show again today",
+      "newyear.close": "Close",
+      "newyear.xAria": "Close"
     },
     "ja": {
       "doc.title": "AZC | AI自動化・Webサイト制作・株式＆ETF分析",
@@ -2550,7 +2672,18 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "popup.tipTitle": "ホーム画面にアプリのように追加する方法",
       "popup.tip1": "· <span translate=\"no\" class=\"notranslate\">Android</span>（<span translate=\"no\" class=\"notranslate\">Chrome</span>）：URLを開く → ⋮ → [アプリをインストール] / [ホーム画面に追加]",
       "popup.tip2": "· <span translate=\"no\" class=\"notranslate\">iPhone</span>（<span translate=\"no\" class=\"notranslate\">Safari</span>）：URLを開く → 共有(↑) → [ホーム画面に追加]",
-      "popup.hideToday": "今日は表示しない"
+      "popup.hideToday": "今日は表示しない",
+      "newyear.brand": "AZC",
+      "newyear.title": "🎍 新年おめでとうございます！",
+      "newyear.p1": "2026年は <span translate=\"no\" class=\"notranslate\">AZC</span> をご利用いただきありがとうございました。",
+      "newyear.p2": "2027年も健康で幸せな一年をお過ごしください！",
+      "newyear.p3": "感謝の気持ちとして、<strong><span translate=\"no\" class=\"notranslate\">AZC 악보집</span> 1か月無料利用券</strong>をプレゼントします。",
+      "newyear.note": "（2027年1月31日まで登録無料）",
+      "newyear.gift": "<span translate=\"no\" class=\"notranslate\">AZC 악보집</span> · 1か月無料 プレゼントを受け取る&nbsp;→",
+      "newyear.iconAlt": "AZC 악보집 アプリのアイコン",
+      "newyear.today": "今日は表示しない",
+      "newyear.close": "閉じる",
+      "newyear.xAria": "閉じる"
     }
   };
     var current = DEFAULT_LANG;
