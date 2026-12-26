@@ -153,6 +153,22 @@ a.store-badge:hover { background: #d6efef; border-color: rgba(11, 110, 117, .5);
 /* 2026-12-26: third pill — non-link "Google Play (soon)" badge. Swap this <span> for an <a class="play-badge" href="…"> when the Play listing goes live. */
 .play-badge { background: #f1f5f9; border-color: #cbd5e1; color: #475569; cursor: default; user-select: none; -webkit-user-select: none; }
 .play-badge-icon { flex: 0 0 auto; display: block; width: 13px; height: 13px; }
+/* 2026-12-26: APP 07 AZC X Pro — desktop (≥981px) full-width flagship card (grid-column: 1 / -1).
+   Left: copy + 4 points + 3 pills · Right: live preview. Below 981px it stacks as a normal single card. */
+.service-x-body { display: flex; flex-direction: column; min-width: 0; }
+.flagship-tag { display: inline-block; margin-left: 5px; padding: 3px 8px; border-radius: 999px; background: linear-gradient(90deg, #cf1515, #f32020); color: #fff; font-size: .56rem; font-style: normal; font-weight: 800; letter-spacing: .08em; line-height: 1.25; vertical-align: 1px; white-space: nowrap; }
+#azc-apps .service-x-flagship .service-x-body > p:not(.service-kicker) { max-width: 540px; margin: 0; color: var(--muted); }
+#azc-apps .service-x-flagship .service-x-body .service-kicker { margin-top: 12px !important; }
+@media (min-width: 981px) {
+  #azc-apps .service-grid > .service-x-flagship { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); column-gap: 52px; align-items: center; padding: 46px 50px; }
+  #azc-apps .service-x-flagship::before { width: 380px; height: 380px; right: -110px; top: -140px; }
+  #azc-apps .service-x-flagship .service-x-body > h3 { margin-bottom: 14px; font-size: clamp(2.35rem, 3.8vw, 2.9rem); }
+  #azc-apps .service-x-flagship .feature-list { margin: 22px 0 28px; gap: 10px 22px; }
+  #azc-apps .service-x-flagship .service-actions { margin-top: 0; margin-bottom: 0; }
+  #azc-apps .service-x-flagship .service-shot-wrap { height: 100%; min-height: 430px; max-height: 560px; }
+  #azc-apps .service-x-flagship .service-shot { height: 100%; }
+  #azc-apps .service-x-flagship .service-shot-wrap::after { height: 76px; }
+}
 .azc-x-guide { padding-top: 0; background: #fff; }
 .azc-x-guide-card { max-width: 900px; margin-inline: auto; padding: clamp(28px, 5vw, 52px); border: 1px solid #dbe4ee; border-left: 4px solid #cf1515; border-radius: 22px; background: #f7f9fc; box-shadow: 0 8px 28px rgba(7,53,104,.08); }
 .azc-x-guide-card h2 { margin: 0 0 20px; color: #031a33; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.3; }
