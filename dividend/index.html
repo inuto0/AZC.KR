@@ -1322,14 +1322,14 @@
         <div class="field">
           <label class="field-lbl" for="dripCur" data-i18n="drip.curLabel">현재 투자금</label>
           <div class="input-row">
-            <input class="input num" id="dripCur" type="number" inputmode="numeric" min="0" step="100000" value="10000000" aria-label="현재 투자금" data-i18n-aria="drip.curLabel">
+            <input class="input num" id="dripCur" type="text" inputmode="numeric" min="0" step="100000" value="10,000,000" aria-label="현재 투자금" data-i18n-aria="drip.curLabel">
             <span class="input-suffix unit-suffix">원</span>
           </div>
         </div>
         <div class="field">
           <label class="field-lbl" for="dripAdd" data-i18n="drip.addLabel">매월 추가 투자금</label>
           <div class="input-row">
-            <input class="input num" id="dripAdd" type="number" inputmode="numeric" min="0" step="50000" value="500000" aria-label="매월 추가 투자금" data-i18n-aria="drip.addLabel">
+            <input class="input num" id="dripAdd" type="text" inputmode="numeric" min="0" step="50000" value="500,000" aria-label="매월 추가 투자금" data-i18n-aria="drip.addLabel">
             <span class="input-suffix unit-suffix">원</span>
           </div>
         </div>
@@ -2404,8 +2404,8 @@
       var aIn = el("dripAdd");
       if (document.activeElement !== tIn) tIn.value = nf(state.target);
       if (document.activeElement !== yIn) yIn.value = String(state.yieldPct);
-      if (document.activeElement !== cIn) cIn.value = String(state.cur);
-      if (document.activeElement !== aIn) aIn.value = String(state.add);
+      if (document.activeElement !== cIn) cIn.value = nf(state.cur);
+      if (document.activeElement !== aIn) aIn.value = nf(state.add);
       var sl = curCfg().slider;
       el("targetSlider").value = String(Math.min(sl.max, Math.max(sl.min, state.target)));
       el("yieldSlider").value = String(Math.min(15, Math.max(1, state.yieldPct)));
@@ -2675,14 +2675,23 @@
     function bindMonthInput(id, key) {
       var inp = el(id);
       inp.addEventListener("input", function () {
-        var v = parseFloat(inp.value);
-        if (!isFinite(v)) v = 0;
+        var caret = inp.selectionStart || 0;
+        var digitsBeforeCaret = inp.value.slice(0, caret).replace(/\D/g, "").length;
+        var digits = inp.value.replace(/\D/g, "");
+        var v = digits ? Number(digits) : 0;
         v = Math.max(0, Math.min(1e12, Math.round(v)));
         state[key] = v;
         lsSet(LS[key], String(v));
+        inp.value = digits ? nf(v) : "";
         render();
+        var nextCaret = 0, seen = 0;
+        while (nextCaret < inp.value.length && seen < digitsBeforeCaret) {
+          if (/\d/.test(inp.value.charAt(nextCaret))) seen++;
+          nextCaret++;
+        }
+        inp.setSelectionRange(nextCaret, nextCaret);
       });
-      inp.addEventListener("blur", function () { inp.value = String(state[key]); });
+      inp.addEventListener("blur", function () { inp.value = nf(state[key]); });
     }
     function bindTargetInput() {
       var inp = el("targetInput");
