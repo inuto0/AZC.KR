@@ -23,10 +23,12 @@
   --radius-lg: 34px;
   --container: 1180px;
   --header-height: 78px;
+  --notice-bar-h: 0px; /* html.azc-nb-open 일 때만 36px (메인 상단 최신 공지 슬라이드 바) */
 }
+html.azc-nb-open { --notice-bar-h: 36px; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 18px); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + var(--notice-bar-h) + 18px); }
 body { margin: 0; color: var(--text); background: var(--background); font-family: Inter, Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif; font-size: 16px; line-height: 1.7; overflow-x: hidden; }
 body.menu-open, body.modal-open { overflow: hidden; }
 img { display: block; max-width: 100%; }
@@ -71,7 +73,7 @@ button { color: inherit; }
 .section-heading p:last-child { margin: 0; color: var(--muted); font-size: 1.05rem; }
 
 /* Hero */
-.hero { min-height: 100svh; padding: calc(var(--header-height) + 72px) 0 84px; display: grid; align-items: center; position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(circle at 84% 18%, #e6f0ff 0, rgba(230,240,255,.65) 15%, transparent 36%), radial-gradient(circle at 8% 82%, #fff0f0 0, rgba(255,240,240,.5) 12%, transparent 30%), var(--background); }
+.hero { min-height: 100svh; padding: calc(var(--header-height) + var(--notice-bar-h) + 72px) 0 84px; display: grid; align-items: center; position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(circle at 84% 18%, #e6f0ff 0, rgba(230,240,255,.65) 15%, transparent 36%), radial-gradient(circle at 8% 82%, #fff0f0 0, rgba(255,240,240,.5) 12%, transparent 30%), var(--background); }
 .hero::before { content: ""; position: absolute; z-index: -2; inset: 0; opacity: .38; background-image: linear-gradient(rgba(7,53,104,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(7,53,104,.035) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to right, black, transparent 68%); }
 .hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 64px; }
 .hero-copy { position: relative; z-index: 2; }
@@ -298,7 +300,7 @@ a.store-badge:hover { background: #d6efef; border-color: rgba(11, 110, 117, .5);
   .header-cta { display: none; }
   .service-grid { grid-template-columns: minmax(0, 1fr); }
   .service-grid > .service-card.reveal { opacity: 1; transform: none; }
-  .hero { min-height: auto; padding-top: calc(var(--header-height) + 60px); }
+  .hero { min-height: auto; padding-top: calc(var(--header-height) + var(--notice-bar-h) + 60px); }
   .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .hero-grid { gap: 40px; }
   .hero-copy { text-align: center; }
@@ -431,6 +433,75 @@ a.store-badge:hover { background: #d6efef; border-color: rgba(11, 110, 117, .5);
    일본어 활성화(html[lang=ja]) 시에만 normal로 되돌려 정상 줄바꿈 허용 (KO/EN 영향 없음). */
 html[lang^="ja"] body,
 html[lang^="ja"] body * { word-break: normal !important; }
+
+/* ================= AZC 최신 공지 · 어워드 슬라이드 바 (메인 상단 · 2026-12-27) =================
+   고정 헤더 바로 아래 1줄 슬라이드 바. /board/posts.json 최신 3건(고정 공지 우선 → 최신 날짜)을
+   5초마다 opacity + pointer-events 로 교대(visibility 미사용 → 클릭 레이스 없음).
+   html.azc-nb-open 이 없으면(× 닫기 · sessionStorage azc_notice_bar_closed) 높이 0 + display:none. */
+.azc-notice-bar {
+  display: none;
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  z-index: 990;
+  height: var(--notice-bar-h);
+  background: linear-gradient(90deg, #041c38 0%, #073568 48%, #0b477f 100%);
+  border-bottom: 1px solid rgba(224, 168, 46, .55);
+  box-shadow: 0 4px 14px rgba(3, 26, 51, .16);
+  color: #fff;
+}
+html.azc-nb-open .azc-notice-bar { display: block; }
+.azc-notice-bar[hidden] { display: none !important; }
+.azc-nb-inner { display: flex; align-items: center; gap: 10px; height: 100%; min-width: 0; }
+.azc-nb-badge {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 20px; padding: 0 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f8dd86 0%, #e0a82e 100%);
+  color: #3a2500;
+  font-size: .64rem; font-weight: 900; letter-spacing: .08em; line-height: 1;
+  white-space: nowrap;
+}
+.azc-nb-track { position: relative; flex: 1 1 auto; min-width: 0; height: 100%; overflow: hidden; }
+.azc-nb-slide {
+  position: absolute; inset: 0;
+  display: flex; align-items: center;
+  min-width: 0;
+  color: #fff;
+  font-size: .82rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity .45s ease;
+}
+.azc-nb-slide.is-on { opacity: 1; pointer-events: auto; }
+.azc-nb-text { display: block; flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.azc-nb-slide:hover .azc-nb-text, .azc-nb-slide:focus-visible .azc-nb-text { text-decoration: underline; text-underline-offset: 3px; }
+.azc-nb-slide:focus-visible { outline: 2px solid #f1c75b; outline-offset: -2px; border-radius: 6px; }
+.azc-nb-ctrl { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px; }
+.azc-nb-idx { padding: 0 5px; color: rgba(255, 255, 255, .62); font-size: .68rem; font-weight: 700; letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.azc-nb-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; padding: 0;
+  border: 0; border-radius: 8px;
+  background: transparent; color: rgba(255, 255, 255, .82);
+  font-size: 1rem; line-height: 1; cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.azc-nb-btn:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.azc-nb-btn:focus-visible { outline: 2px solid #f1c75b; outline-offset: -2px; }
+.azc-nb-next { font-size: 1.2rem; font-weight: 800; }
+.azc-nb-close { font-size: 1.05rem; }
+@media (max-width: 680px) {
+  .azc-notice-bar .container { width: min(calc(100% - 20px), var(--container)); }
+  .azc-nb-inner { gap: 7px; }
+  .azc-nb-badge { height: 18px; padding: 0 7px; font-size: .58rem; }
+  .azc-nb-slide { font-size: .74rem; }
+  .azc-nb-idx { padding: 0 3px; font-size: .64rem; }
+  .azc-nb-btn { width: 24px; height: 24px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

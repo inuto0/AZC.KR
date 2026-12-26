@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="azc-nb-open">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,14 +35,17 @@
   <meta name="twitter:description" content="AZC I의 AI 자동화·웹사이트 제작과 AZC X의 데이터 기반 투자 분석 서비스를 만나보세요.">
   <meta name="twitter:image" content="https://www.azc.kr/assets/azc-logo-full.png">
 
-  <!-- Browser Theme -->
-  <meta name="theme-color" content="#F7F9FC">
+  <!-- Browser Theme & PWA (루트 설치 지원 · manifest.webmanifest · /sw.js) -->
+  <meta name="theme-color" content="#073568">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AZC">
+  <link rel="manifest" href="manifest.webmanifest">
 
   <!-- Existing Assets -->
   <link rel="preload" as="image" href="assets/azc-logo-header.png" fetchpriority="high">
   <link rel="preload" as="image" href="assets/azc-logo-full.png" fetchpriority="high">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
   <link rel="stylesheet" href="styles.css">
 
   <!-- AZC Renewal 2026-12 — scoped inline styles (single-file drop-in) -->
@@ -639,6 +642,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
   </style>
 
   <script>document.documentElement.classList.add('js');</script>
+  <script>try{if(sessionStorage.getItem('azc_notice_bar_closed')==='1')document.documentElement.classList.remove('azc-nb-open');}catch(e){}</script>
 
   <!-- AZC structured data: SEO -->
   <script type="application/ld+json">
@@ -732,6 +736,23 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       <a class="button button-primary header-cta" href="/pro/" data-i18n="header.cta" aria-label="AZC X Pro 열기" data-i18n-aria="header.ctaAria"><span translate="no" class="notranslate">AZC X Pro</span> <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+
+  <!-- AZC 최신 공지 · 어워드 슬라이드 바 — /board/posts.json 최신 3건(고정 공지 우선 → 최신 날짜) · 5초 자동 회전 · KO/EN/JA · GA4 house_promo_click -->
+  <div class="azc-notice-bar" id="azcNoticeBar" role="region" aria-label="최신 공지">
+    <div class="container azc-nb-inner">
+      <span class="azc-nb-badge" id="azcNbBadge" aria-hidden="true">공지</span>
+      <div class="azc-nb-track" id="azcNbTrack">
+        <a class="azc-nb-slide is-on" href="/board/#beta-awards-2027" data-post-id="beta-awards-2027"><span class="azc-nb-text">🏆 AZC X BETA AWARDS 2027</span></a>
+        <a class="azc-nb-slide" href="/board/#haeba-awards-2026" data-post-id="haeba-awards-2026" aria-hidden="true" tabindex="-1"><span class="azc-nb-text">🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026</span></a>
+        <a class="azc-nb-slide" href="/board/#2026-12-25-league-3tier" data-post-id="2026-12-25-league-3tier" aria-hidden="true" tabindex="-1"><span class="azc-nb-text">⚽ AZC X 3단 리그 운영 안내</span></a>
+      </div>
+      <div class="azc-nb-ctrl">
+        <span class="azc-nb-idx" id="azcNbIdx" aria-hidden="true">1/3</span>
+        <button class="azc-nb-btn azc-nb-next" id="azcNbNext" type="button" aria-label="다음 공지">›</button>
+        <button class="azc-nb-btn azc-nb-close" id="azcNbClose" type="button" aria-label="공지 바 닫기">×</button>
+      </div>
+    </div>
+  </div>
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
@@ -2918,6 +2939,232 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       }
       render();
     })();
+  </script>
+  <script>
+    /* AZC 메인 상단 최신 공지·어워드 슬라이드 바 — /board/posts.json 최신 3건(고정 공지 우선 → 최신 날짜)
+       · 5초 자동 회전(opacity + pointer-events, visibility 미사용) · 마우스 호버/포커스 시 일시정지
+       · KO/EN/JA(azc_lang) 연동 · × 닫기(sessionStorage azc_notice_bar_closed) · GA4 house_promo_click(source: home_top_bar) */
+    (function () {
+      var bar = document.getElementById('azcNoticeBar');
+      var track = document.getElementById('azcNbTrack');
+      if (!bar || !track) return;
+      var html = document.documentElement;
+      var badge = document.getElementById('azcNbBadge');
+      var idxEl = document.getElementById('azcNbIdx');
+      var nextBtn = document.getElementById('azcNbNext');
+      var closeBtn = document.getElementById('azcNbClose');
+
+      var CLOSE_KEY = 'azc_notice_bar_closed';
+      var ROTATE_MS = 5000;
+      /* posts.json 을 못 받아도 첫 페인트부터 같은 3건이 보이도록 내장 fallback (현재 최신 3건과 동일) */
+      var FALLBACK = [
+        { id: 'beta-awards-2027', href: '/board/#beta-awards-2027',
+          ko: '🏆 AZC X BETA AWARDS 2027',
+          en: '🏆 AZC X BETA AWARDS 2027',
+          ja: '🏆 AZC X BETA AWARDS 2027' },
+        { id: 'haeba-awards-2026', href: '/board/#haeba-awards-2026',
+          ko: '🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026',
+          en: '🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026',
+          ja: '🌻 THE GOLDEN SUNFLOWER (HAEBA) AWARDS 2026' },
+        { id: '2026-12-25-league-3tier', href: '/board/#2026-12-25-league-3tier',
+          ko: '⚽ AZC X 3단 리그 운영 안내',
+          en: '⚽ AZC X 3-tier league notice',
+          ja: '⚽ AZC X 3部リーグ運営のご案内' }
+      ];
+      var T = {
+        ko: { badge: '공지', aria: '최신 공지', next: '다음 공지', close: '공지 바 닫기' },
+        en: { badge: 'NOTICE', aria: 'Latest notices', next: 'Next notice', close: 'Close notice bar' },
+        ja: { badge: 'お知らせ', aria: '最新のお知らせ', next: '次のお知らせ', close: 'お知らせバーを閉じる' }
+      };
+
+      var posts = FALLBACK;
+      var slides = [];
+      var cur = 0;
+      var timer = null;
+      var paused = false;
+      var navigating = false;
+
+      function curLang() {
+        var l = String(html.getAttribute('lang') || 'ko').toLowerCase().split('-')[0];
+        return (l === 'en' || l === 'ja') ? l : 'ko';
+      }
+      function textOf(p, l) { return p[l] || p.ko || p.en || p.ja || ''; }
+      function reduceMotion() {
+        try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+      }
+      function closed() { try { return sessionStorage.getItem(CLOSE_KEY) === '1'; } catch (e) { return false; } }
+
+      function build() {
+        var l = curLang();
+        var t = T[l] || T.ko;
+        if (badge) badge.textContent = t.badge;
+        bar.setAttribute('aria-label', t.aria);
+        if (nextBtn) nextBtn.setAttribute('aria-label', t.next);
+        if (closeBtn) closeBtn.setAttribute('aria-label', t.close);
+        track.textContent = '';
+        slides = [];
+        for (var i = 0; i < posts.length; i++) {
+          var p = posts[i];
+          var a = document.createElement('a');
+          a.className = 'azc-nb-slide';
+          a.setAttribute('href', p.href);
+          a.setAttribute('data-post-id', p.id);
+          var sp = document.createElement('span');
+          sp.className = 'azc-nb-text';
+          sp.textContent = textOf(p, l);
+          a.appendChild(sp);
+          track.appendChild(a);
+          slides.push(a);
+        }
+        if (cur >= slides.length) cur = 0;
+        paint();
+      }
+      function paint() {
+        for (var i = 0; i < slides.length; i++) {
+          var on = i === cur;
+          slides[i].classList.toggle('is-on', on);
+          if (on) { slides[i].removeAttribute('aria-hidden'); slides[i].setAttribute('tabindex', '0'); }
+          else { slides[i].setAttribute('aria-hidden', 'true'); slides[i].setAttribute('tabindex', '-1'); }
+        }
+        if (idxEl) idxEl.textContent = (cur + 1) + '/' + slides.length;
+      }
+      function next() {
+        if (slides.length < 2) return;
+        cur = (cur + 1) % slides.length;
+        paint();
+      }
+      function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
+      function start() {
+        stop();
+        if (slides.length < 2 || paused || closed() || reduceMotion()) return;
+        timer = window.setInterval(next, ROTATE_MS);
+      }
+      function hide() {
+        stop();
+        html.classList.remove('azc-nb-open');
+        bar.hidden = true;
+      }
+
+      if (closed()) {
+        hide();
+      } else {
+        build();
+        start();
+      }
+
+      if (nextBtn) nextBtn.addEventListener('click', function () { next(); start(); });
+      if (closeBtn) closeBtn.addEventListener('click', function () {
+        try { sessionStorage.setItem(CLOSE_KEY, '1'); } catch (e) {}
+        hide();
+      });
+
+      /* 회전 일시정지: 실제 마우스 호버(터치는 제외) + 키보드 포커스 */
+      bar.addEventListener('pointerenter', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; paused = true; stop(); });
+      bar.addEventListener('pointerleave', function (e) { if (e.pointerType && e.pointerType !== 'mouse') return; paused = false; start(); });
+      bar.addEventListener('focusin', function () { paused = true; stop(); });
+      bar.addEventListener('focusout', function () { paused = false; start(); });
+
+      function go(href) {
+        if (navigating) return;
+        navigating = true;
+        window.location.href = href;
+      }
+      function sendGA(id, done) {
+        var proceed = function () { if (done) done(); };
+        if (typeof window.gtag === 'function') {
+          try {
+            window.gtag('event', 'house_promo_click', {
+              source: 'home_top_bar',
+              target: id,
+              event_callback: proceed,
+              event_timeout: 600
+            });
+            window.setTimeout(proceed, 700);
+            return;
+          } catch (e) {}
+        }
+        proceed();
+      }
+
+      /* 클릭 → GA4 house_promo_click 전송 후 /board/#id 이동 (새 탭 열기는 기본 동작 유지) */
+      track.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('.azc-nb-slide') : null;
+        if (!a || !a.classList.contains('is-on')) return;
+        var href = a.getAttribute('href') || '';
+        if (!href) return;
+        var id = a.getAttribute('data-post-id') || '';
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0)) {
+          sendGA(id);
+          return;
+        }
+        e.preventDefault();
+        sendGA(id, function () { go(href); });
+      });
+
+      /* azc_lang 전환(html[lang] 변경) 시 같은 슬라이드 위치에서 즉시 다시 그림 */
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(function () {
+          if (!html.classList.contains('azc-nb-open')) return;
+          build();
+        }).observe(html, { attributes: true, attributeFilter: ['lang'] });
+      }
+
+      /* /board/posts.json 최신 3건 로드 — 새 공지가 올라오면 HTML 수정 없이 자동 반영 */
+      function pick(data) {
+        var list = data && (Array.isArray(data) ? data : data.posts);
+        if (!Array.isArray(list) || !list.length) return null;
+        var sorted = list.slice().sort(function (a, b) {
+          var pa = a && a.pinned ? 1 : 0, pb = b && b.pinned ? 1 : 0;
+          if (pa !== pb) return pb - pa;
+          var da = (a && a.date) || '', db = (b && b.date) || '';
+          if (da === db) return 0;
+          return da < db ? 1 : -1;
+        });
+        var out = [];
+        for (var i = 0; i < sorted.length && out.length < 3; i++) {
+          var p = sorted[i];
+          if (!p || !p.id) continue;
+          var mk = function (l) {
+            var o = (p[l] || p.ko) || {};
+            var t = String(o.title || '').trim();
+            var cut = t.indexOf(' — ');
+            if (cut > 0) t = t.slice(0, cut).trim(); /* '제목 — 상세' → 바에는 제목만 */
+            return t;
+          };
+          var item = { id: String(p.id), href: '/board/#' + encodeURIComponent(p.id), ko: mk('ko'), en: mk('en'), ja: mk('ja') };
+          if (item.ko || item.en || item.ja) out.push(item);
+        }
+        return out.length ? out : null;
+      }
+      function sig(arr) {
+        return arr.map(function (x) { return x.id + '|' + (x.ko || '') + '|' + (x.en || '') + '|' + (x.ja || ''); }).join('~');
+      }
+      try {
+        if (typeof fetch === 'function') {
+          fetch('/board/posts.json', { cache: 'no-cache' })
+            .then(function (r) { return r && r.ok ? r.json() : null; })
+            .then(function (data) {
+              var top = pick(data);
+              if (!top || sig(top) === sig(posts)) return;
+              posts = top;
+              cur = 0;
+              build();
+              start();
+            })
+            .catch(function () {});
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    /* 루트 PWA: 서비스워커 등록 (network-first · 하위 앱 /pro/·/sheet/·/chat/ … 의 자체 SW는 가로채지 않음) */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try {
+          navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(function () {});
+        } catch (e) {}
+      });
+    }
   </script>
 </body>
 </html>
