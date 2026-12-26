@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script id="azcx-preview-js">
-/* === v3.3.0 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
+/* === v3.3.1 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
  * - 로그인 게이트 [무료 체험] 클릭 → sessionStorage azcx_preview_v1=1 → 새로고침
  * - 미리보기 중에는 localStorage 를 메모리 샌드박스로 교체 → 실제 사용자 데이터·보유 잔고 읽기/덮어쓰기 0건
  * - 외부 API 쓰기(sync_put · sync_get · sync_ping · refresh_consume · refresh_status · verify · ticket_survey · request) 차단
@@ -239,11 +239,11 @@
   <meta name="apple-mobile-web-app-title" content="AZC X pro">
   <title>AZC X pro</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="64x64" href="/pro/favicon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/pro/icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/pro/icon-512.png">
-  <link rel="shortcut icon" type="image/png" href="/pro/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/pro/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/pro/favicon.png?v=ax2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/pro/icon-192.png?v=ax2">
+  <link rel="icon" type="image/png" sizes="512x512" href="/pro/icon-512.png?v=ax2">
+  <link rel="shortcut icon" type="image/png" href="/pro/icon-192.png?v=ax2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/pro/apple-touch-icon.png?v=ax2">
   <style>
     :root {
       --ground: #F6F7F9;
@@ -347,20 +347,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 9px;
-      padding: 2px 4px;
-      width: 68px;
-      height: 32px;
+      background: transparent;
+      border-radius: 10px;
+      padding: 0;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
       text-decoration: none;
       transition: transform 120ms ease-out;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(147, 197, 253, 0.30);
     }
     .hero-logo-link:active { transform: scale(0.96); }
     .hero-logo {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 8px;
       display: block;
     }
     .hero-title {
@@ -1651,7 +1653,7 @@
       .wrap { padding-left: 12px; padding-right: 12px; }
       .hero { padding: 16px 14px; }
       .hero-brand { gap: 8px; }
-      .hero-logo-link { width: 54px; height: 28px; }
+      .hero-logo-link { width: 30px; height: 30px; }
       .hero-title { font-size: 15px; white-space: nowrap; text-wrap: nowrap; }
       .hero-actions { gap: 5px; }
       .hero-icon-btn { width: 35px; height: 35px; }
@@ -1894,7 +1896,7 @@
       align-items: center;
       gap: 7px;
     }
-    /* v3.3.0 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
+    /* v3.3.1 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
     .azc-app-link {
       display: flex;
       align-items: center;
@@ -3029,12 +3031,12 @@
       .hero-icon-btn { width: 32px; height: 32px; }
       .hero-icon-btn .glyph { width: 17px; height: 17px; }
       .hero-invite-ico { font-size: 15px; }
-      .hero-logo-link { width: 44px; height: 24px; }
+      .hero-logo-link { width: 28px; height: 28px; }
       .hero-brand { gap: 6px; }
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.3.0 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.3.1 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3326,7 +3328,7 @@
 body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 .azcx-auth-card{width:100%;max-width:410px;margin:auto 0;flex-shrink:0;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:30px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}
 .azcx-auth-logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-weight:800;font-size:21px;letter-spacing:-0.02em;color:#ffffff;}
-.azcx-auth-logo img{width:auto;height:38px;max-width:116px;padding:3px 7px;border-radius:10px;object-fit:contain;background:#fff;}
+.azcx-auth-logo img{width:40px;height:40px;max-width:none;padding:0;border-radius:11px;object-fit:cover;background:transparent;box-shadow:0 4px 14px rgba(0,0,0,0.35),0 0 0 1px rgba(147,197,253,0.32);}
 .azcx-auth-badge{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(22,112,232,0.18);border:1px solid rgba(96,165,250,0.35);color:#93c5fd;font-size:12px;font-weight:700;}
 .azcx-auth-card h2{margin:0 0 8px;font-size:20px;color:#fff;font-weight:800;}
 .azcx-auth-desc{margin:0 0 20px;font-size:13.5px;line-height:1.55;color:#a9bbd6;}
@@ -3350,7 +3352,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 #azcxAuthGate{padding:max(12px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom));}
 .azcx-auth-card{padding:12px 14px;border-radius:16px;}
 .azcx-auth-logo{margin-bottom:5px;font-size:18px;gap:8px;}
-.azcx-auth-logo img{height:28px;max-width:92px;}
+.azcx-auth-logo img{width:32px;height:32px;max-width:none;}
 .azcx-auth-badge{margin-bottom:5px;padding:3px 9px;font-size:11.5px;}
 .azcx-auth-card h2{margin-bottom:4px;font-size:17px;}
 .azcx-auth-desc{margin-bottom:8px;font-size:12px;line-height:1.42;}
@@ -3399,7 +3401,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
 </style>
 
 <style id="azcx-preview-style">
-/* v3.3.0 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
+/* v3.3.1 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
 #azcxPreviewBar{display:none;position:fixed;top:0;left:0;right:0;z-index:9500;box-sizing:border-box;height:calc(40px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;align-items:center;gap:6px;width:100%;max-width:100vw;background:#0B2149;color:#F8FAFC;border-bottom:1px solid rgba(147,197,253,0.35);box-shadow:0 2px 10px rgba(0,0,0,0.22);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;}
 html.azcx-preview-active #azcxPreviewBar{display:flex;}
 html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));}
@@ -3459,11 +3461,11 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
       <div class="hero-top">
         <div class="hero-brand">
           <a class="hero-logo-link" href="https://www.azc.kr" target="_blank" rel="noopener noreferrer" aria-label="www.azc.kr로 이동">
-            <img class="hero-logo" src="azc-logo.jpg" alt="WWW.AZC.KR">
+            <img class="hero-logo" src="icon-192.png" alt="AZC X pro">
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.3.0</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.3.1</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -4135,7 +4137,7 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.3.0: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.3.1: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -4276,7 +4278,7 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.3.0 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.3.1 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -4496,7 +4498,7 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.3.0) ===
+    // === AZC X Live API (Google Apps Script, v3.3.1) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -4651,7 +4653,7 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.3.0 · ${cat.count || cat.stocks.length}종목` : "v3.3.0 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.3.1 · ${cat.count || cat.stocks.length}종목` : "v3.3.1 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -6267,7 +6269,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.3.0 Live API",
+        refreshSub: "v3.3.1 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -6330,7 +6332,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.3.0 Live API",
+        refreshSub: "v3.3.1 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -6392,7 +6394,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.3.0 Live API",
+        refreshSub: "v3.3.1 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -6745,7 +6747,7 @@ function pkBindSlides() {
       pkSetDots(dots);
     }
 
-    // v3.3.0: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    // v3.3.1: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
     const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
     let pkSexyHlTimer = 0;
     function pkRevealSexyProfile() {
@@ -6942,7 +6944,7 @@ function pkBindSlides() {
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
       });
-      // v3.3.0: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      // v3.3.1: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
         if (el("syncBackdrop")) return;
         const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
@@ -7430,7 +7432,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.3.0`,
+        `App: AZC X PRO v3.3.1`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -7597,7 +7599,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.3.0), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.3.1), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -9523,7 +9525,7 @@ function pkBindSlides() {
       return changed;
     }
 
-// ===== v3.3.0: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
+// ===== v3.3.1: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
 let anPlanInclude = true; // 예정 거래(오늘 이후 날짜) 포함 토글 (예정 거래가 없으면 UI 숨김)
 let anPlanFormOpen = false;
 let anPlanEditId = "";
@@ -11241,7 +11243,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       });
     })();
 
-    // --- v3.3.0 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.3.1 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
@@ -12079,7 +12081,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 <div id="azcxAuthGate" role="dialog" aria-modal="true" aria-labelledby="azcxAuthTitle">
   <div class="azcx-auth-card">
     <div class="azcx-auth-logo">
-      <img src="azc-logo.jpg" alt="AZC" onerror="this.style.display='none'">
+      <img src="icon-192.png" alt="AZC X Pro" onerror="this.style.display='none'">
       <span>AZC X Pro</span>
     </div>
     <div><span class="azcx-auth-badge">회원 전용</span></div>
@@ -12170,7 +12172,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 })();
 </script>
 <script id="azcx-pin-lock-js">
-/* === v3.3.0 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
+/* === v3.3.1 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
  * - opt-in: PIN을 등록하지 않은 사용자는 기존과 100% 동일하게 동작 (갑자기 잠기지 않음)
  * - 저장: azc_pro_pin_v1 {v,email,algo,salt,hash,createdAt} — 평문 PIN 절대 저장 안 함(SHA-256 + 16바이트 랜덤 salt)
  *         azc_pro_bio_v1 {v,email,credId,createdAt} — 이 기기(플랫폼 인증기) credentialId (base64url)
@@ -12544,7 +12546,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     "body:has(#azcxPinLock.show),body:has(#azcxPinSetup.show),body:has(#azcxPinLogout.show),body:has(#azcxPinPrompt.show){overflow:hidden;}" +
     ".azcx-pin-card{width:100%;max-width:min(372px,calc(100vw - 24px));margin:auto 0;flex-shrink:0;background:rgba(17,28,48,0.96);border:1px solid rgba(120,165,255,0.22);border-radius:20px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:center;}" +
     ".azcx-pin-logo{display:inline-flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:800;font-size:19px;letter-spacing:-0.02em;color:#fff;}" +
-    ".azcx-pin-logo img{width:auto;height:32px;max-width:100px;padding:2px 6px;border-radius:9px;object-fit:contain;background:#fff;}" +
+    ".azcx-pin-logo img{width:34px;height:34px;max-width:none;padding:0;border-radius:9px;object-fit:cover;background:transparent;box-shadow:0 3px 12px rgba(0,0,0,0.35),0 0 0 1px rgba(147,197,253,0.32);}" +
     ".azcx-pin-badge{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(22,112,232,0.18);border:1px solid rgba(96,165,250,0.35);color:#93c5fd;font-size:12px;font-weight:700;}" +
     ".azcx-pin-card h2{margin:0 0 6px;font-size:19px;font-weight:800;color:#fff;line-height:1.3;}" +
     ".azcx-pin-desc{margin:0 0 10px;font-size:13px;line-height:1.5;color:#a9bbd6;}" +
@@ -12616,7 +12618,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       // ---- Lock screen ----
       '<div id="azcxPinLock" role="dialog" aria-modal="true" aria-labelledby="azcxPinLockTitle" aria-hidden="true">' +
       '<div class="azcx-pin-card">' +
-      '<div class="azcx-pin-logo"><img src="azc-logo.jpg" alt="AZC" onerror="this.style.display=\'none\'"><span>AZC X Pro</span></div>' +
+      '<div class="azcx-pin-logo"><img src="icon-192.png" alt="AZC X Pro" onerror="this.style.display=\'none\'"><span>AZC X Pro</span></div>' +
       '<div><span class="azcx-pin-badge" id="azcxPinLockBadge">간편 잠금</span></div>' +
       '<h2 id="azcxPinLockTitle">PIN 4자리로 잠금 해제</h2>' +
       '<p class="azcx-pin-desc" id="azcxPinLockDesc"></p>' +
@@ -12936,7 +12938,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var mb = el("menuBackdrop"); if (mb) mb.classList.remove("open");
   }
 
-  // ---------------- viewport safety (v3.3.0) ----------------
+  // ---------------- viewport safety (v3.3.1) ----------------
   function settleViewport(ov, resetPage) {
     try {
       var ae = document.activeElement;
@@ -13283,7 +13285,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   });
 
   var existing = loadSession();
-  /* v3.3.0 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
+  /* v3.3.1 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
   if (window.__AZCX_PREVIEW__) {
     gate.classList.add("hidden");
     pill.classList.remove("show");
