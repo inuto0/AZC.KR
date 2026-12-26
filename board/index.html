@@ -93,6 +93,10 @@
     .bhead-lead { margin: 10px auto 0; max-width: 620px; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
     .cafe-line { max-width: 100%; margin: 12px auto 0; color: var(--muted); font-size: 12.5px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
     .cafe-line a { color: var(--blue-700); text-decoration: underline; text-underline-offset: 2px; }
+    .lounge-row { margin: 14px auto 0; display: flex; justify-content: center; }
+    .lounge-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; min-height: 40px; padding: 9px 18px; border-radius: 999px; background: #FEE500; color: #191919; border: 1px solid rgba(0, 0, 0, .08); font-size: 13.5px; font-weight: 900; line-height: 1.25; letter-spacing: -.01em; text-align: center; box-shadow: 0 4px 12px rgba(0, 0, 0, .08); transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+    .lounge-pill:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0, 0, 0, .12); filter: brightness(.97); }
+    .lounge-pill:active { transform: translateY(0); }
 
     /* ---------- Board main ---------- */
     .bmain { padding: 28px 0 56px; }
@@ -212,6 +216,7 @@
       .post-card { padding: 15px 15px 14px; border-radius: 16px; }
       .article { padding: 18px 16px 20px; border-radius: 18px; }
       .art-body p { font-size: 14.5px; }
+      .lounge-pill { padding: 9px 15px; font-size: 13px; }
       .post-table { font-size: 13px; }
       .post-table th, .post-table td { padding: 8px 9px; }
       .score-item { padding: 12px 13px 10px; }
@@ -246,6 +251,9 @@
         <p class="eyebrow" data-i18n="head.eyebrow">AZC BOARD</p>
         <h1 data-i18n="head.h1">게시판</h1>
         <p class="bhead-lead" data-i18n="head.lead">AZC X의 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.</p>
+        <div class="lounge-row">
+          <a class="lounge-pill" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer" data-i18n="head.lounge" data-i18n-aria="head.loungeAria">💬 AZC 라운지 (오픈채팅)</a>
+        </div>
         <p class="cafe-line" data-i18n="head.cafe">네이버 카페(<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>)와 병행 운영 중 · 2027년 7월부터 azc.kr 단독 제공</p>
       </div>
     </section>
@@ -318,6 +326,8 @@
           'head.eyebrow': 'AZC BOARD',
           'head.h1': '게시판',
           'head.lead': 'AZC X의 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.',
+          'head.lounge': '💬 AZC 라운지 (오픈채팅)',
+          'head.loungeAria': 'AZC 라운지 카카오톡 오픈채팅 참여 (새 창)',
           'head.cafe': '네이버 카페(<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>)와 병행 운영 중 · 2027년 7월부터 azc.kr 단독 제공',
           'filter.aria': '카테고리 필터',
           'filter.all': '전체',
@@ -347,6 +357,8 @@
           'head.eyebrow': 'AZC BOARD',
           'head.h1': 'Board',
           'head.lead': 'AZC X awards, notices and updates in one place.',
+          'head.lounge': '💬 AZC Lounge (KakaoTalk)',
+          'head.loungeAria': 'Join the AZC Lounge on KakaoTalk Open Chat (new window)',
           'head.cafe': 'Running alongside Naver Cafe (<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>) · azc.kr only from July 2027',
           'filter.aria': 'Category filter',
           'filter.all': 'All',
@@ -376,6 +388,8 @@
           'head.eyebrow': 'AZC BOARD',
           'head.h1': '掲示板',
           'head.lead': 'AZC X のアワード・お知らせ・アップデートをひとつの場所で。',
+          'head.lounge': '💬 AZC ラウンジ (オープンチャット)',
+          'head.loungeAria': 'AZC ラウンジ KakaoTalk オープンチャットに参加（新しいウィンドウ）',
           'head.cafe': 'Naverカフェ（<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>）と並行運営中 · 2027年7月から azc.kr 単独提供',
           'filter.aria': 'カテゴリフィルター',
           'filter.all': 'すべて',
@@ -684,6 +698,23 @@
         $('backBottom').addEventListener('click', goList);
         $('copyTop').addEventListener('click', copyLink);
         $('copyBottom').addEventListener('click', copyLink);
+        // GA4: AZC 라운지(카카오톡 오픈채팅) 클릭 — 헤더 버튼 + 공지 본문 링크 공통
+        document.addEventListener('click', function (e) {
+          var node = e.target;
+          var link = null;
+          while (node && node !== document) {
+            if (node.tagName === 'A' && node.getAttribute('href') === 'https://open.kakao.com/o/gLUDae3i') { link = node; break; }
+            node = node.parentNode;
+          }
+          if (!link || typeof window.gtag !== 'function') return;
+          window.gtag('event', 'community_click', {
+            target: 'azc_lounge_kakao',
+            link_url: 'https://open.kakao.com/o/gLUDae3i',
+            link_text: String(link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+            placement: currentPost ? ('board_post_' + currentPost.id) : 'board_header',
+            transport_type: 'beacon'
+          });
+        });
       }
 
       function loadPosts() {
