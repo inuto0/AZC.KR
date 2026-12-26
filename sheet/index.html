@@ -1603,6 +1603,92 @@
       min-height: 28px;
       padding: 0 3px;
     }
+    /* ===== v1.1.9 새 아이콘·재설치 안내 팝업 (웹·PWA 전용) ===== */
+    .icon-notice-sheet {
+      position: relative;
+      max-width: 420px;
+      gap: 10px;
+      padding-top: 24px;
+      text-align: center;
+    }
+    .icon-notice-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      z-index: 1;
+    }
+    .icon-notice-ico {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 2px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0B2149;
+      box-shadow: 0 4px 14px rgba(11, 33, 73, 0.28);
+      flex-shrink: 0;
+    }
+    .icon-notice-ico img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .icon-notice-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .icon-notice-body {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .icon-notice-warn {
+      background: var(--amber-bg);
+      border: 1px solid rgba(180, 105, 14, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .icon-notice-warn-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--amber);
+    }
+    .icon-notice-warn-body {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .icon-notice-note {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--quiet);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .icon-notice-actions {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .icon-notice-actions .btn-ghost { width: auto; flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 10px; font-size: 13.5px; line-height: 1.25; }
+    .icon-notice-actions .btn-primary { width: auto; flex: 1.4 1 0; min-width: 0; min-height: 46px; font-size: 14.5px; }
+    @media (prefers-color-scheme: dark) {
+      .icon-notice-warn { border-color: rgba(245, 166, 35, 0.34); }
+    }
   </style>
 </head>
 <body>
@@ -1621,7 +1707,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.8</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.9</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1713,7 +1799,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.8</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.9</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -1992,6 +2078,27 @@
       <div class="install-body" id="installBody"></div>
       <button class="btn-primary" id="btnInstallPrompt" type="button" hidden>📲 지금 바로 설치하기</button>
       <div class="card-cap" id="installNote" style="font-size:11.5px;line-height:1.45;"></div>
+    </div>
+  </div>
+
+  <!-- v1.1.9 새 아이콘·재설치 안내 팝업 (웹·PWA 전용 · Pickle 미니앱에서는 표시 안 함 · ?gift= 환영 흐름이 있으면 다음 방문에 표시) -->
+  <div class="backdrop" id="iconNoticeBackdrop" role="dialog" aria-modal="true" aria-labelledby="iconNoticeTitle">
+    <div class="sheet icon-notice-sheet">
+      <button class="icon-btn icon-notice-close" id="btnIconNoticeClose" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+      <div class="icon-notice-ico" aria-hidden="true"><img src="icon-192.png?v=ng2" alt="" width="56" height="56"></div>
+      <h2 class="sheet-title icon-notice-title" id="iconNoticeTitle">🎹 새 아이콘으로 바뀌었어요!</h2>
+      <p class="icon-notice-body" id="iconNoticeBody">예전 흰색 AZC 아이콘이 그대로 보인다면, 기존 앱을 '설치 삭제'한 뒤 다시 '앱 설치'해 주세요.</p>
+      <div class="icon-notice-warn" role="note">
+        <div class="icon-notice-warn-title" id="iconNoticeWarnTitle">⚠️ 삭제 전 주의</div>
+        <div class="icon-notice-warn-body" id="iconNoticeWarnBody">폰에만 저장된 '내 곡'이 있다면 먼저 백업(내보내기)해 주세요.</div>
+      </div>
+      <p class="icon-notice-note" id="iconNoticeNote">‘내 곡’과 연습 기록은 이 기기 브라우저에만 저장돼요. 내보내기 기능은 아직 없어요 — 꼭 필요한 곡은 Drive 링크를 미리 적어 두세요.</p>
+      <div class="icon-notice-actions">
+        <button class="btn-ghost" id="btnIconNoticeNever" type="button">다시 보지 않기</button>
+        <button class="btn-primary" id="btnIconNoticeOk" type="button">확인</button>
+      </div>
     </div>
   </div>
 
@@ -2655,6 +2762,13 @@
         installToastDismissed: "설치는 언제든 다시 할 수 있어. 메뉴의 📲 앱으로 설치하기를 다시 눌러 줘.",
         installToastFail: "지금은 설치 창을 열 수 없어. 브라우저 메뉴에서 ‘홈 화면에 추가’를 눌러 줘.",
         installToastDone: "악보집 앱 설치 완료! 홈 화면에서 바로 열 수 있어.",
+        iconNoticeTitle: "🎹 새 아이콘으로 바뀌었어요!",
+        iconNoticeBody: "예전 흰색 AZC 아이콘이 그대로 보인다면, 기존 앱을 '설치 삭제'한 뒤 다시 '앱 설치'해 주세요.",
+        iconNoticeWarnTitle: "⚠️ 삭제 전 주의",
+        iconNoticeWarnBody: "폰에만 저장된 '내 곡'이 있다면 먼저 백업(내보내기)해 주세요.",
+        iconNoticeNote: "‘내 곡’과 연습 기록은 이 기기 브라우저에만 저장돼요. 내보내기 기능은 아직 없어요 — 꼭 필요한 곡은 Drive 링크를 미리 적어 두세요.",
+        iconNoticeNever: "다시 보지 않기",
+        iconNoticeOk: "확인",
         guides: {
           list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 <b>내 악보 | PD 50곡</b> 탭으로 오가고, 박스(전체·연습중·완곡)와 장르·난이도(🌱 입문·📘 초급·🔥 중급·👑 고급) 칩, 검색창으로 원하는 곡을 찾아요.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 연습 횟수·난이도·메모</div>곡을 눌러 상세창에서 상태(미연습·연습중·완곡), 난이도(초급·중급·고급), <b>+1 오늘 연습</b> 버튼과 BPM·마디 메모를 저장할 수 있어요.</div><div class="guide-card"><div class="guide-card-title">연습 진행 모드 (속도 · 채점)</div>상세창의 <b>연습 진행 모드</b>에서 느리게(60)·보통(90)·빠르게(120)와 16·24·32구간을 고르세요.<br>• <b>악보 사진</b>을 불러오면 왼쪽 위부터 145% 줌인해 진행에 맞춰 자동 스크롤돼요.<br>• 지나간 구간은 <b>파랑</b>, <b>음이탈·지연 표시</b> 버튼이나 칸 터치로 <b>빨강</b> 표시!<br>• 완료 시 <b>파랑/빨강 개수 · %</b>와 5등급(🏆 마에스트로 · 🌟 참 잘했어요 · 👏 좋아요 · 💪 노력이 필요해요 · 🐢 천천히 다시 도전)이 표시돼요.</div>`,
@@ -2713,6 +2827,13 @@
         installToastDismissed: "You can install anytime — tap 📲 Install as an app in the menu again.",
         installToastFail: "The install prompt can't open right now. Use ‘Add to Home screen’ from your browser menu.",
         installToastDone: "Sheet Music app installed! Open it from your home screen.",
+        iconNoticeTitle: "🎹 We have a new icon!",
+        iconNoticeBody: "If you still see the old white AZC icon, please 'uninstall' the existing app and 'install the app' again.",
+        iconNoticeWarnTitle: "⚠️ Before you uninstall",
+        iconNoticeWarnBody: "If you have 'My songs' saved only on this phone, back them up (export) first.",
+        iconNoticeNote: "'My songs' and practice records are saved only in this device's browser. Export isn't available yet — jot down the Drive link of any song you need first.",
+        iconNoticeNever: "Don't show again",
+        iconNoticeOk: "OK",
         guides: {
           list: `<div class="guide-card"><div class="guide-card-title">1. Summary & Filters</div>Switch between the top <b>My Sheets</b> and <b>PD</b> tabs; tap the boxes (All / Practicing / Mastered) or filter chips (genre & level: 🌱 입문 / 📘 초급 / 🔥 중급 / 👑 고급) to narrow your list.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. Practice & Difficulty</div>Open any song to update its status, level, tap <b>+1 Practice</b>, and save BPM/bar notes.</div><div class="guide-card"><div class="guide-card-title">Practice Progress Mode</div>Pick Slow(60) / Normal(90) / Fast(120) and 16/24/32 segments.<br>• Attach a sheet photo to zoom in from top-left and auto-scroll.<br>• Passed bars turn <b>blue</b>; tap <b>Miss/Delay</b> (or any bar) to mark <b>red</b>.<br>• Finish to see counts, %, and a witty 5-tier grade (🏆 🌟 👏 💪 🐢).</div>`,
@@ -2771,6 +2892,13 @@
         installToastDismissed: "インストールはいつでもできます。メニューの 📲 アプリとしてインストール を再度押してください。",
         installToastFail: "今はインストール画面を開けません。ブラウザのメニューから「ホーム画面に追加」を押してください。",
         installToastDone: "楽譜集アプリをインストールしました！ホーム画面からすぐ開けます。",
+        iconNoticeTitle: "🎹 新しいアイコンに変わりました！",
+        iconNoticeBody: "以前の白いAZCアイコンがそのまま表示される場合は、既存のアプリを「インストール削除」してから、もう一度「アプリをインストール」してください。",
+        iconNoticeWarnTitle: "⚠️ 削除前の注意",
+        iconNoticeWarnBody: "スマホにのみ保存された「マイ曲」がある場合は、先にバックアップ（エクスポート）してください。",
+        iconNoticeNote: "「マイ曲」と練習記録はこの端末のブラウザにのみ保存されます。エクスポート機能はまだありません — 必要な曲はDriveリンクを控えておいてください。",
+        iconNoticeNever: "今後表示しない",
+        iconNoticeOk: "確認",
         guides: {
           list: `<div class="guide-card"><div class="guide-card-title">1. 絞り込み・検索</div>上部の<b>내 악보 | PD</b>タブで切り替え、カード（全体・練習中・完奏）やジャンル・難易度（🌱 입문・📘 초급・🔥 중급・👑 고급）チップで素早く検索できます。</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 練習回数・難易度・メモ</div>曲を開いて状態・難易度・<b>+1 今日の練習</b>・BPMメモを保存できます。</div><div class="guide-card"><div class="guide-card-title">練習進行モード（速度・採点）</div>ゆっくり(60)・ふつう(90)・はやい(120)と16/24/32区間を選択できます。<br>• 楽譜写真を読み込むと左上から145%ズームで自動スクロール。<br>• 通過した区間は<b>青</b>、ミス・遅れボタンやマスをタッチで<b>赤</b>に記録！<br>• 終了時に<b>青/赤の数・%</b>と5段階評価（🏆 🌟 👏 💪 🐢）が表示されます。</div>`,
@@ -2837,6 +2965,7 @@
       if (typeof renderPdSongs === "function" && typeof currentSource !== "undefined" && currentSource === "pd") renderPdSongs();
       if (typeof renderPickleHelper === "function") renderPickleHelper();
       if (typeof ytAdApplyLang === "function") ytAdApplyLang();
+      if (typeof psIconNoticeApplyLang === "function") psIconNoticeApplyLang();
     }
 
     // ≡ 메뉴 시트
@@ -4640,6 +4769,7 @@
     function psInitGift() {
       psCheckGiftExpiry();
       const g = psGiftFromUrl();
+      if (g) psGiftVisitThisLoad = true; // v1.1.9: ?gift= 환영 흐름이 있으면 새 아이콘 안내 팝업은 다음 방문으로 미룬다
       const gDef = psCampaignDef(g);
       if (gDef) {
         if (psLifetimeUnlocked()) {
@@ -5168,6 +5298,61 @@
         psOpenInstallGuide("guide");
       });
       psInstallApplyLang();
+    })();
+    // ---- v1.1.9 새 아이콘·재설치 안내 팝업 (웹·PWA 전용 · Pickle 미니앱 자동 숨김 · ?gift= 환영 흐름이 있으면 다음 방문에 표시) ----
+    const ICON_NOTICE_HIDE_KEY = "azc_sheet_icon_notice_hide";
+    let psGiftVisitThisLoad = false;
+    function psIconNoticeHidden() {
+      try { return localStorage.getItem(ICON_NOTICE_HIDE_KEY) === "1"; } catch (e) { return false; }
+    }
+    function psIconNoticeApplyLang() {
+      const t = UI_LANG[currentLang] || UI_LANG.ko;
+      const dm = (typeof pkT === "function") ? pkT() : {};
+      const put = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || ""; };
+      put("iconNoticeTitle", t.iconNoticeTitle);
+      put("iconNoticeBody", t.iconNoticeBody);
+      put("iconNoticeWarnTitle", t.iconNoticeWarnTitle);
+      put("iconNoticeWarnBody", t.iconNoticeWarnBody);
+      put("iconNoticeNote", t.iconNoticeNote);
+      put("btnIconNoticeNever", t.iconNoticeNever);
+      put("btnIconNoticeOk", t.iconNoticeOk);
+      const cl = document.getElementById("btnIconNoticeClose");
+      if (cl) cl.setAttribute("aria-label", dm.close || "닫기");
+    }
+    function psIconNoticeClose(never) {
+      const bd = document.getElementById("iconNoticeBackdrop");
+      const wasOpen = !!(bd && bd.classList.contains("open"));
+      if (bd) bd.classList.remove("open");
+      if (never) { try { localStorage.setItem(ICON_NOTICE_HIDE_KEY, "1"); } catch (e) {} }
+      if (wasOpen) {
+        try { if (typeof gtag === "function") gtag("event", "icon_notice_dismiss", { never: !!never }); } catch (e) {}
+      }
+    }
+    function psIconNoticeOpen() {
+      if (typeof pkIsWeb === "function" && !pkIsWeb()) return; // Pickle 미니앱: 홈화면 앱 아이콘 교체와 무관 → 표시 안 함
+      if (psIconNoticeHidden()) return;
+      if (psGiftVisitThisLoad || psGiftPending || /[?&]gift=/.test(location.search || "")) return; // 선물 환영 모달·토스트가 우선 → 다음 방문에 표시
+      const bd = document.getElementById("iconNoticeBackdrop");
+      if (!bd || bd.classList.contains("open")) return;
+      if (document.querySelector(".backdrop.open")) return; // 다른 모달이 열려 있으면 겹치지 않게 건너뜀
+      psIconNoticeApplyLang();
+      bd.classList.add("open");
+      try { if (typeof gtag === "function") gtag("event", "icon_notice_show", { lang: currentLang }); } catch (e) {}
+    }
+    (function initIconNotice() {
+      const bd = document.getElementById("iconNoticeBackdrop");
+      if (!bd) return;
+      const ok = document.getElementById("btnIconNoticeOk");
+      const nev = document.getElementById("btnIconNoticeNever");
+      const cl = document.getElementById("btnIconNoticeClose");
+      if (ok) ok.addEventListener("click", () => psIconNoticeClose(false));
+      if (nev) nev.addEventListener("click", () => psIconNoticeClose(true));
+      if (cl) cl.addEventListener("click", () => psIconNoticeClose(false));
+      bd.addEventListener("click", e => { if (e.target === bd) psIconNoticeClose(false); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && bd.classList.contains("open")) psIconNoticeClose(false);
+      });
+      setTimeout(psIconNoticeOpen, 600);
     })();
     psInitSheetRef();
     psInitGift();
