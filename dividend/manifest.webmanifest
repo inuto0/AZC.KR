@@ -1,0 +1,33 @@
+{
+  "name": "배당금월급계산기",
+  "short_name": "배당금월급계산기",
+  "description": "목표 월 배당금으로 필요한 투자 원금을 1초에 역산 · 잠자는 동안 배당 수입 · 복리(DRIP) 도달 시뮬레이터.",
+  "id": "/dividend/",
+  "start_url": "/dividend/?source=pwa",
+  "scope": "/dividend/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0E1B16",
+  "background_color": "#F6F7F9",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/dividend/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/dividend/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/dividend/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Google tag (gtag.js) — GA4 AZC.KR (G-29HEFGZH80) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-29HEFGZH80"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-29HEFGZH80');
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0E1B16">
+  <title>배당금월급계산기</title>
+  <meta name="description" content="목표 월 배당금으로 필요한 투자 원금을 1초에 역산 · 잠자는 동안 배당 수입 · 복리(DRIP) 도달 기간 시뮬레이터 — 배당금월급계산기.">
+  <link rel="canonical" href="https://www.azc.kr/dividend/">
+  <!-- 📲 앱으로 설치하기 — PWA manifest·service worker·beforeinstallprompt + 사용 가이드 설치 안내 -->
+  <link rel="manifest" href="/dividend/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/dividend/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="배당금월급계산기">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="AZC">
+  <meta property="og:title" content="배당금월급계산기">
+  <meta property="og:description" content="목표 월 배당금으로 필요한 투자 원금을 1초에 역산 · 복리(DRIP) 도달 기간 시뮬레이터">
+  <meta property="og:url" content="https://www.azc.kr/dividend/">
+  <meta property="og:image" content="https://www.azc.kr/dividend/icon-512.png">
+  <meta property="og:image:alt" content="배당금월급계산기 — AZC">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="배당금월급계산기">
+  <meta name="twitter:description" content="목표 월 배당금으로 필요한 투자 원금을 1초에 역산 · 복리(DRIP) 도달 기간 시뮬레이터">
+  <meta name="twitter:image" content="https://www.azc.kr/dividend/icon-512.png">
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --fill-2: rgba(17, 18, 20, .10);
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #8A9099;
+      --key: #111214;
+      --on-key: #FFFFFF;
+      --seg-on: #FFFFFF;
+      --green: #15803D;
+      --green-bg: rgb(21 128 61 / .10);
+      --brand: #14523A;
+      --brand-2: #1B7A50;
+      --gold: #F5B301;
+      --amber: #B45309;
+      --amber-bg: rgb(180 83 9 / .10);
+      --red: #B91C1C;
+      --red-bg: rgb(185 28 28 / .10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgb(255 255 255 / .07);
+        --fill-2: rgba(255, 255, 255, .18);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #8A909B;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --seg-on: rgba(255, 255, 255, .16);
+        --green: #4ADE80;
+        --green-bg: rgb(74 222 128 / .14);
+        --brand: #2E9B66;
+        --brand-2: #35B377;
+        --amber: #FBBF24;
+        --amber-bg: rgb(251 191 36 / .14);
+        --red: #F87171;
+        --red-bg: rgb(248 113 113 / .14);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding: 14px 14px calc(70px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .glyph {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--quiet);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* ===== Hero (= 결과 카드) ===== */
+    .hero {
+      background:
+        radial-gradient(circle at 92% -10%, rgb(250 204 21 / .24) 0, rgb(250 204 21 / 0) 46%),
+        linear-gradient(135deg, #0E1B16 0%, #14523A 55%, #1B7A50 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      gap: 14px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .hero-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 9px;
+      padding: 2px 4px;
+      width: 68px;
+      height: 32px;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .hero-logo-link:active { transform: scale(0.96); }
+    .hero-logo-link:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-logo { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .hero-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .14);
+    }
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 255, 255, .84);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 120ms ease-out, color 120ms ease-out;
+    }
+    .lang-btn[aria-pressed="true"] { background: #FFFFFF; color: #14523A; }
+    .lang-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-menu-btn {
+      appearance: none;
+      border: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 120ms ease-out, transform 120ms ease-out;
+    }
+    .hero-menu-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .hero-menu-btn:active { transform: scale(0.94); }
+    .hero-menu-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-menu-btn .glyph { width: 22px; height: 22px; }
+    .hero-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .hero-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .ver-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: rgb(255 255 255 / .88);
+      background: rgb(255 255 255 / .16);
+      border-radius: 999px;
+      padding: 2px 8px;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgb(255 255 255 / .76);
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .hero-label-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgb(255 255 255 / .78);
+    }
+    .mode-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0E1B16;
+      background: #F5B301;
+      border-radius: 999px;
+      padding: 2px 9px;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .hero-figure {
+      font-size: clamp(36px, 10vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+    .hero-figure.long { font-size: clamp(26px, 7.4vw, 42px); }
+    .hero-target-line {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: rgb(255 255 255 / .82);
+    }
+    .hero-grossnet {
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgb(255 255 255 / .68);
+    }
+    .sleep-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sleep-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: rgb(255 255 255 / .9);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 520px) {
+      .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .hero-stat {
+      background: rgb(255 255 255 / .12);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .hero-stat-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgb(255 255 255 / .7);
+      line-height: 1.3;
+    }
+    .hero-stat-val {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #FFFFFF;
+      overflow-wrap: anywhere;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-hero-primary {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #0E1B16;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      min-height: 48px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      flex: 1 1 auto;
+      transition: transform 120ms ease-out;
+    }
+    .btn-hero-primary:active { transform: scale(0.97); }
+    .btn-hero-primary:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .btn-hero-ghost {
+      border-radius: 999px;
+      background: rgb(255 255 255 / .14);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 48px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1 1 auto;
+      transition: transform 120ms ease-out;
+    }
+    .btn-hero-ghost:active { transform: scale(0.97); }
+    .btn-hero-ghost:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+    /* ===== 계산기 입력 ===== */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+    .field-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--quiet);
+    }
+    .field-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .chips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .chip {
+      appearance: none;
+      border: 1px solid transparent;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chip:hover { background: var(--fill-2); }
+    .chip:active { transform: scale(0.96); }
+    .chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .chip.active { background: var(--brand); color: #FFFFFF; }
+    .chip.chip-direct { border: 1px dashed var(--faint); background: transparent; }
+    .chip.chip-ex {
+      border-radius: 14px;
+      min-height: 48px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: left;
+      white-space: normal;
+      text-wrap: balance;
+      border-radius: 14px;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 0 12px;
+      min-height: 48px;
+      min-width: 0;
+    }
+    .input-row:focus-within { box-shadow: 0 0 0 2px var(--brand); }
+    .input.num {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      appearance: textfield;
+      -moz-appearance: textfield;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 10px 0;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .input.num::-webkit-outer-spin-button,
+    .input.num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .input-suffix {
+      flex: 0 0 auto;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--quiet);
+      white-space: nowrap;
+    }
+    .slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      margin: 0;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    .slider:focus { outline: none; }
+    .slider::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--fill-2); }
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      margin-top: -10px;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .24);
+    }
+    .slider::-moz-range-track { height: 6px; border-radius: 999px; background: var(--fill-2); }
+    .slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .24);
+    }
+    .slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgb(20 82 58 / .35); }
+    .seg {
+      display: flex;
+      gap: 4px;
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 4px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 44px;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 6px;
+      transition: background 120ms ease-out, color 120ms ease-out, transform 120ms ease-out;
+    }
+    .seg-btn:active { transform: scale(0.97); }
+    .seg-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--seg-on);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+    }
+    .hint {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--faint);
+    }
+
+    /* ===== DRIP 시뮬레이터 ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 480px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .drip-result {
+      background: var(--fill);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .drip-result-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--quiet);
+    }
+    .drip-result-big {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .drip-result-big.reached { color: var(--green); }
+    .drip-result-sub {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--quiet);
+    }
+    .drip-result-note {
+      margin-top: 4px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--faint);
+    }
+    .chart-wrap { margin-top: 2px; min-width: 0; }
+    .chart { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart .ch-grid { stroke: var(--fill-2); stroke-width: 1; }
+    .chart .ch-target { stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 5 5; }
+    .chart .ch-area { fill: var(--green-bg); }
+    .chart .ch-line { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .chart .ch-dot { fill: var(--green); stroke: var(--card); stroke-width: 2.5; }
+    .chart .ch-txt { fill: var(--quiet); font-size: 16px; font-weight: 700; }
+    .chart .ch-target-txt { fill: var(--amber); font-size: 16px; font-weight: 800; }
+
+    /* ===== 더 알아보기 ===== */
+    .funnel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .funnel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 11px 13px;
+      min-height: 64px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 120ms ease-out;
+    }
+    .funnel-card:active { transform: scale(0.985); }
+    .funnel-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .funnel-ico {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      line-height: 1;
+    }
+    .funnel-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .funnel-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .funnel-sub {
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.4;
+    }
+    .funnel-go {
+      flex: 0 0 auto;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--quiet);
+      line-height: 1;
+    }
+    .disclaimer {
+      margin: 0 2px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--faint);
+    }
+
+    /* ===== 워터마크 ===== */
+    .wm-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .watermark {
+      position: absolute;
+      right: 8px;
+      bottom: calc(44px + env(safe-area-inset-bottom));
+      font-size: clamp(30px, 9.4vw, 56px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text);
+      opacity: 0.06;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      white-space: nowrap;
+    }
+
+    /* ===== 하단 제작지원 바 ===== */
+    .sponsor-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 8900;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+      background: #F3F0E8;
+      border-top: 1px solid rgba(120, 110, 90, 0.28);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.10);
+      color: #33302A;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .sponsor-bar a {
+      color: #33302A;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 4px;
+      border-radius: 6px;
+    }
+    .sponsor-bar a:active { opacity: .6; }
+    @media (max-width: 640px) {
+      .sponsor-bar { gap: 6px; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); font-size: 12.5px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .sponsor-bar {
+        background: #1A1B1E;
+        border-top-color: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+        color: #D6D1C5;
+      }
+      .sponsor-bar a { color: #D6D1C5; }
+    }
+
+    /* ===== Sheet / Modal ===== */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgb(0 0 0 / .45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 9000;
+      padding: 12px;
+    }
+    .backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .icon-btn {
+      appearance: none;
+      border: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease-out;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn .glyph { width: 18px; height: 18px; }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-item {
+      appearance: none;
+      border: 0;
+      width: 100%;
+      font-family: inherit;
+      text-align: left;
+      text-decoration: none;
+      background: var(--fill);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .menu-item:hover { background: var(--fill-2); }
+    .menu-item:active { transform: scale(0.985); background: var(--fill-2); }
+    .menu-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .menu-item-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .menu-item-sub {
+      font-size: 12px;
+      color: var(--quiet);
+      line-height: 1.4;
+    }
+    .menu-section-label {
+      margin: 6px 4px 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--quiet);
+    }
+    .menu-item-chev {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--quiet);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .menu-credit {
+      margin: 2px 0 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--quiet);
+      line-height: 1.5;
+    }
+    .menu-credit a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .guide-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .guide-list li { padding-left: 2px; min-width: 0; }
+    .guide-list b { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 2px; }
+    .guide-list p { margin: 0; color: var(--quiet); }
+    .share-text {
+      width: 100%;
+      min-height: 170px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.55;
+      padding: 12px 14px;
+      resize: none;
+      outline: none;
+      white-space: pre-wrap;
+    }
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      background: var(--key);
+      color: var(--on-key);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 46px;
+      padding: 0 16px;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--key);
+      color: var(--on-key);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease-out, transform 160ms ease-out;
+      z-index: 9200;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== 앱 링크 카드 / 설치 안내 (웹 전용) ===== */
+    .app-link-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      min-height: 66px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(120, 80, 10, 0.08);
+      border: 1px solid rgba(186, 142, 54, 0.34);
+      background: linear-gradient(180deg, #FFFDF7 0%, #FBF3DF 100%);
+      color: #2E2311;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-link-card:active { opacity: 0.78; }
+    .app-link-card:focus-visible { outline: 2px solid #B28A2E; outline-offset: 2px; }
+    .app-link-ico {
+      flex: 0 0 auto;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow: 0 4px 12px rgba(245, 179, 1, 0.24);
+    }
+    .app-link-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .app-link-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: #2E2311; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-link-url { font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #8A6112; overflow-wrap: anywhere; }
+    .app-link-go { flex: 0 0 auto; display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border: 1px solid #B28A2E; border-radius: 999px; background: rgba(224, 176, 71, 0.18); color: #8A6112; font-size: 12px; font-weight: 800; line-height: 1; white-space: nowrap; }
+    @media (prefers-color-scheme: dark) {
+      .app-link-card { border-color: rgba(251, 191, 36, 0.30); background: linear-gradient(180deg, rgba(251, 191, 36, 0.12) 0%, rgba(251, 191, 36, 0.06) 100%); color: #FDE9B8; }
+      .app-link-name { color: #FDE9B8; }
+      .app-link-url { color: #FBBF24; }
+      .app-link-go { color: #FBBF24; border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.14); }
+    }
+    .ig-lead { margin: 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+    .ig-card { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.55; color: var(--text); }
+    .ig-os { font-size: 12.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ig-here { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--key); color: var(--on-key); }
+    .ig-card b { font-weight: 800; }
+    .ig-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--faint); }
+    .ig-note[hidden] { display: none !important; }
+    .ig-direct { appearance: none; border: 0; width: 100%; min-height: 46px; border-radius: 12px; background: var(--key); color: var(--on-key); font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+    .ig-direct[hidden] { display: none !important; }
+    .ig-direct:active { transform: scale(.985); }
+    .ig-note a, .ig-link { color: #1D63D8; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; pointer-events: auto; }
+    @media (prefers-color-scheme: dark) { .ig-note a, .ig-link { color: #7FAEFF; } }
+
+    /* ===== 상단 자체 웹 안내 띠 (피클 미니앱 전용 · azc.kr/dividend/) ===== */
+    .azc-web-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid #E3B23C;
+      background: linear-gradient(90deg, #FFF3D1 0%, #F8D77E 100%);
+      color: #2A1E00;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .azc-web-strip:active { transform: scale(0.99); filter: brightness(0.97); }
+    .azc-web-strip-main { display: block; }
+    .azc-web-strip-sub { display: block; font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; color: #3D2C00; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="glyph-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="glyph-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  </svg>
+
+  <div class="wm-layer" aria-hidden="true"><div class="watermark">azc.kr/dividend</div></div>
+
+  <div class="wrap">
+
+    <!-- ===== 히어로 = 결과 카드 ===== -->
+    <section class="card hero result-card" id="resultCard" aria-label="계산 결과">
+      <div class="hero-top">
+        <a class="hero-logo-link" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr 홈페이지로 이동">
+          <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
+        </a>
+        <div class="hero-right">
+          <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+            <button class="lang-btn" type="button" data-lang="ko" lang="ko" aria-pressed="true">KO</button>
+            <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+            <button class="lang-btn" type="button" data-lang="ja" lang="ja" aria-pressed="false">JA</button>
+          </div>
+          <button class="hero-menu-btn" id="btnMenu" type="button" aria-label="메뉴 열기" data-i18n-aria="aria.menuOpen" aria-haspopup="dialog" aria-controls="menuBackdrop" aria-expanded="false">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-brand">
+        <div class="hero-title-wrap">
+          <h1 class="hero-title" data-i18n="docTitle">배당금월급계산기</h1>
+          <span class="ver-badge">v1.0.0</span>
+        </div>
+        <p class="hero-sub" data-i18n="hero.sub">목표 월 배당금까지 필요한 투자 원금과 잠자는 동안 버는 배당월급을 1초에 계산해요.</p>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-label-row">
+          <span class="hero-caption" data-i18n="result.principalLabel">필요한 투자 원금</span>
+          <span class="mode-pill" id="modePill">세전 기준</span>
+        </div>
+        <div class="hero-figure" id="resPrincipal">2억원</div>
+        <div class="hero-target-line" id="resCaption">목표 월 100만원 (세전) · 연 배당수익률 6.0%</div>
+        <div class="hero-grossnet" id="resGrossNet">세전 월 1,000,000원 → 세후 월 846,000원 · 배당소득세 15.4% 차감</div>
+      </div>
+
+      <div class="sleep-block">
+        <div class="sleep-title" data-i18n="result.sleepTitle">🌙 잠자는 동안에도 들어오는 배당</div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-lbl" data-i18n="result.annual">연</span>
+            <span class="hero-stat-val" id="resAnnual">1,200만원</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-lbl" data-i18n="result.monthly">월</span>
+            <span class="hero-stat-val" id="resMonthly">100만원</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-lbl" data-i18n="result.daily">일</span>
+            <span class="hero-stat-val" id="resDaily">32,877원</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-lbl" data-i18n="result.hourly">시급 · 24시간</span>
+            <span class="hero-stat-val" id="resHourly">1,370원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-hero-primary" id="btnCopy" type="button">
+          <span data-i18n="result.copy">📋 결과 복사하기</span>
+        </button>
+        <a class="btn-hero-ghost" href="#dripCard" id="btnGoDrip">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-trending-up"></use></svg>
+          <span data-i18n="hero.goDrip">복리로 목표까지 계산</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== 1초 역산 계산기 ===== -->
+    <section class="card" id="calcCard">
+      <div class="card-head">
+        <h2 class="card-title" data-i18n="calc.title">1초 역산 계산기</h2>
+        <span class="card-sub" data-i18n="calc.sub">목표와 수익률만 고르면 끝</span>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-lbl" for="targetInput" data-i18n="calc.targetLabel">목표 월 배당금</label>
+          <span class="field-val" id="targetValLabel">100만원</span>
+        </div>
+        <div class="chips" id="targetPresets" role="group" aria-label="목표 월 배당금 프리셋">
+          <button class="chip" type="button" data-target="300000" data-i18n="chip.t30">30만</button>
+          <button class="chip" type="button" data-target="500000" data-i18n="chip.t50">50만</button>
+          <button class="chip" type="button" data-target="1000000" data-i18n="chip.t100">100만</button>
+          <button class="chip" type="button" data-target="2000000" data-i18n="chip.t200">200만</button>
+          <button class="chip" type="button" data-target="3000000" data-i18n="chip.t300">300만</button>
+          <button class="chip chip-direct" type="button" id="targetDirect" data-i18n="calc.direct">직접 입력</button>
+        </div>
+        <div class="input-row">
+          <input class="input num" id="targetInput" type="number" inputmode="numeric" min="0" step="10000" value="1000000" aria-label="목표 월 배당금" data-i18n-aria="calc.targetLabel">
+          <span class="input-suffix" data-i18n="unit.won">원</span>
+        </div>
+        <input class="slider" id="targetSlider" type="range" min="100000" max="5000000" step="50000" value="1000000" aria-label="목표 월 배당금 슬라이더" data-i18n-aria="calc.targetLabel">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field-lbl" for="yieldInput" data-i18n="calc.yieldLabel">연 배당수익률</label>
+          <span class="field-val" id="yieldValLabel">6.0%</span>
+        </div>
+        <div class="chips" id="yieldPresets" role="group" aria-label="연 배당수익률 프리셋">
+          <button class="chip" type="button" data-yield="3" data-i18n="chip.y3">3%</button>
+          <button class="chip" type="button" data-yield="5" data-i18n="chip.y5">5%</button>
+          <button class="chip" type="button" data-yield="7" data-i18n="chip.y7">7%</button>
+          <button class="chip" type="button" data-yield="10" data-i18n="chip.y10">10%</button>
+          <button class="chip chip-direct" type="button" id="yieldDirect" data-i18n="calc.direct">직접 입력</button>
+        </div>
+        <div class="input-row">
+          <input class="input num" id="yieldInput" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="6.0" aria-label="연 배당수익률" data-i18n-aria="calc.yieldLabel">
+          <span class="input-suffix">%</span>
+        </div>
+        <input class="slider" id="yieldSlider" type="range" min="1" max="15" step="0.1" value="6" aria-label="연 배당수익률 슬라이더" data-i18n-aria="calc.yieldLabel">
+      </div>
+
+      <div class="field">
+        <span class="field-lbl" data-i18n="tax.label">배당소득세</span>
+        <div class="seg" id="taxToggle" role="group" aria-label="세전 · 세후">
+          <button class="seg-btn" id="taxGross" type="button" data-val="gross" aria-pressed="true" data-i18n="tax.gross">세전</button>
+          <button class="seg-btn" id="taxNet" type="button" data-val="net" aria-pressed="false" data-i18n="tax.net">세후 (15.4%)</button>
+        </div>
+        <p class="hint" data-i18n="tax.desc">세후를 고르면 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 자동 차감한 세후 실수령 기준으로 계산해요.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-lbl" data-i18n="examples.title">대표 배당 참고 예시</span>
+        <div class="chips chips-grid" id="yieldExamples" role="group" aria-label="대표 배당 참고 예시">
+          <button class="chip chip-ex" type="button" data-yield="3.5" data-i18n="examples.e1">예금/채권 3.5%</button>
+          <button class="chip chip-ex" type="button" data-yield="3.8" data-i18n="examples.e2">배당성장(예: SCHD) 3.8%</button>
+          <button class="chip chip-ex" type="button" data-yield="6.0" data-i18n="examples.e3">금융/리츠 평균 6.0%</button>
+          <button class="chip chip-ex" type="button" data-yield="8.5" data-i18n="examples.e4">고배당(예: ARCC/증권) 8.5%</button>
+        </div>
+        <p class="hint" data-i18n="examples.note">※ 참고용 수익률 예시일 뿐 수익을 보장하지 않아요. 실제 배당은 종목과 시점에 따라 달라집니다.</p>
+      </div>
+    </section>
+
+    <!-- ===== 복리(DRIP) 도달 시뮬레이터 ===== -->
+    <section class="card" id="dripCard">
+      <div class="card-head">
+        <h2 class="card-title" data-i18n="drip.title">복리(DRIP) 도달 시뮬레이터</h2>
+      </div>
+      <p class="card-sub" data-i18n="drip.sub">현재 투자금·매월 추가 투자금·배당 재투자를 넣어 목표 월 배당금까지 걸리는 기간을 계산해요.</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-lbl" for="dripCur" data-i18n="drip.curLabel">현재 투자금</label>
+          <div class="input-row">
+            <input class="input num" id="dripCur" type="number" inputmode="numeric" min="0" step="100000" value="10000000" aria-label="현재 투자금" data-i18n-aria="drip.curLabel">
+            <span class="input-suffix" data-i18n="unit.won">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-lbl" for="dripAdd" data-i18n="drip.addLabel">매월 추가 투자금</label>
+          <div class="input-row">
+            <input class="input num" id="dripAdd" type="number" inputmode="numeric" min="0" step="50000" value="500000" aria-label="매월 추가 투자금" data-i18n-aria="drip.addLabel">
+            <span class="input-suffix" data-i18n="unit.won">원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-lbl" data-i18n="drip.reinvestLabel">배당 재투자</span>
+        <div class="seg" id="reinvestToggle" role="group" aria-label="배당 재투자">
+          <button class="seg-btn" id="reinvestOn" type="button" aria-pressed="true">ON</button>
+          <button class="seg-btn" id="reinvestOff" type="button" aria-pressed="false">OFF</button>
+        </div>
+      </div>
+
+      <div class="drip-result" id="dripResultBox">
+        <div class="drip-result-lbl" data-i18n="drip.until">목표 달성까지</div>
+        <div class="drip-result-big" id="dripResult">16년 9개월</div>
+        <div class="drip-result-sub" id="dripSub">그때 투자 원금은 약 2억 62만원</div>
+        <div class="drip-result-note" data-i18n="drip.modeNote">세전/세후 설정과 목표 월 배당금·연 수익률이 그대로 적용돼요.</div>
+      </div>
+
+      <div class="chart-wrap">
+        <svg id="dripChart" class="chart" viewBox="0 0 640 230" role="img" aria-label="월 배당금 성장 차트" data-i18n-aria="drip.chartAria"></svg>
+      </div>
+    </section>
+
+    <!-- ===== 더 알아보기 ===== -->
+    <section class="card" id="funnelCard">
+      <h2 class="card-title" data-i18n="funnel.title">더 알아보기</h2>
+      <div class="funnel-list">
+        <a class="funnel-card" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer" data-ga="chat">
+          <span class="funnel-ico" aria-hidden="true">🌻</span>
+          <span class="funnel-body">
+            <span class="funnel-name" data-i18n="funnel.chatTitle">해바 — 로그인 없이 묻는 주식 AI</span>
+            <span class="funnel-sub" data-i18n="funnel.chatSub">종목 점수·배당·실적을 바로 물어보세요</span>
+          </span>
+          <span class="funnel-go" aria-hidden="true">›</span>
+        </a>
+        <a class="funnel-card" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer" data-ga="pro">
+          <span class="funnel-ico" aria-hidden="true">📊</span>
+          <span class="funnel-body">
+            <span class="funnel-name" data-i18n="funnel.proTitle">AZC X pro 무료 체험</span>
+            <span class="funnel-sub" data-i18n="funnel.proSub">내 종목 AZC X 점수·비중·배당을 한 화면에</span>
+          </span>
+          <span class="funnel-go" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+    <p class="disclaimer" data-i18n="disclaimer">※ 본 계산기는 투자 참고용 정보 도구이며 수익을 보장하지 않습니다. 배당소득세 15.4%는 일반적인 원천징수 기준으로, 금융소득 종합과세 등 실제 세금은 달라질 수 있어요. 투자 판단과 책임은 투자자 본인에게 있습니다.</p>
+  </div>
+
+  <!-- 하단 제작지원 바 -->
+  <div class="sponsor-bar" role="contentinfo" aria-label="제작지원 azc.kr">
+    <a class="sp-name" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">제작지원 · azc.kr</a>
+  </div>
+
+  <!-- ≡ 메뉴 시트 -->
+  <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="menuTitle" data-i18n="menu.title">메뉴</h2>
+        <button class="icon-btn" id="btnCloseMenu" type="button" aria-label="닫기" data-i18n-aria="aria.close">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <nav class="menu-list" aria-label="배당금월급계산기 메뉴">
+        <div class="menu-section-label" data-i18n="menu.sectionApp">앱</div>
+        <button class="menu-item" id="menuInstall" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" data-i18n="menu.install">📲 앱으로 설치하기</span>
+            <span class="menu-item-sub" id="menuInstallSub" data-i18n="menu.installSub">홈 화면·바탕화면에 아이콘 추가</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+        <div class="menu-section-label" data-i18n="menu.sectionGuide">안내</div>
+        <button class="menu-item" id="menuGuide" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" data-i18n="menu.guide">📖 사용 가이드</span>
+            <span class="menu-item-sub" data-i18n="menu.guideSub">계산 방법 · 세금 · 복리 시뮬레이터</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+        <div class="menu-section-label" data-i18n="menu.sectionSupport">지원</div>
+        <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSewgmKYAy2xFoHUHR50dhoVXyXfJNZFCWzF2LDIHN2Zcf33KA/viewform" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" data-i18n="menu.partner">🤝 업무 제휴</span>
+            <span class="menu-item-sub" data-i18n="menu.partnerSub">제휴 · 협업 제안하기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=azc.kr%20%2F%20%EA%B8%B0%ED%83%80&amp;entry.1774707205=%EC%98%A4%EB%A5%98%C2%B7%EB%B2%84%EA%B7%B8%20%EC%A0%9C%EB%B3%B4" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" data-i18n="menu.bug">🐞 문제 신고</span>
+            <span class="menu-item-sub" data-i18n="menu.bugSub">버그 · 오류 제보하기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=azc.kr%20%2F%20%EA%B8%B0%ED%83%80&amp;entry.1774707205=%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" data-i18n="menu.feedback">💬 의견 보내기</span>
+            <span class="menu-item-sub" data-i18n="menu.feedbackSub">기능 제안 · 피드백 보내기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" data-i18n="menu.privacy">🔒 개인정보 처리방침</span>
+            <span class="menu-item-sub" data-i18n="menu.privacySub">azc.kr 개인정보 처리방침</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" data-i18n="menu.terms">📄 이용약관</span>
+            <span class="menu-item-sub" data-i18n="menu.termsSub">azc.kr 이용약관</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+        <a class="menu-item" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" data-i18n="menu.home">🌐 azc.kr 홈페이지</span>
+            <span class="menu-item-sub" data-i18n="menu.homeSub">www.azc.kr 열기</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
+      </nav>
+      <p class="menu-credit">제작지원 · <a href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">azc.kr</a></p>
+    </div>
+  </div>
+
+  <!-- 사용 가이드 시트 -->
+  <div class="backdrop" id="guideBackdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="guideTitle" data-i18n="guide.title">📖 사용 가이드</h2>
+        <button class="icon-btn" id="btnCloseGuide" type="button" aria-label="닫기" data-i18n-aria="aria.close">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <ol class="guide-list">
+        <li><b data-i18n="guide.s1h">1. 목표 월 배당금 · 연 배당수익률</b><p data-i18n="guide.s1p">프리셋 칩·슬라이더·직접 입력으로 목표 월 배당금과 연 배당수익률을 고르세요. 대표 배당 예시 칩은 참고용 수익률 예시예요.</p></li>
+        <li><b data-i18n="guide.s2h">2. 세전 / 세후(15.4%) 토글</b><p data-i18n="guide.s2p">세후를 고르면 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 자동 차감한 세후 실수령 기준으로 필요한 투자 원금을 계산해요.</p></li>
+        <li><b data-i18n="guide.s3h">3. 필요 투자 원금 · 잠자는 동안 배당</b><p data-i18n="guide.s3p">필요한 투자 원금을 억/만 단위로 보여 주고, 연·월·일·시급(24시간 기준)으로 환산해 보여 줘요.</p></li>
+        <li><b data-i18n="guide.s4h">4. 복리(DRIP) 도달 시뮬레이터</b><p data-i18n="guide.s4p">현재 투자금·매월 추가 투자금·배당 재투자 ON/OFF를 넣으면 목표 월 배당금까지 걸리는 년/개월 수와 성장 차트를 보여 줘요.</p></li>
+        <li><b data-i18n="guide.s5h">5. 공유하기</b><p data-i18n="guide.s5p">결과 복사하기를 누르면 azc.kr/dividend 주소가 포함된 결과 텍스트가 복사돼요.</p></li>
+        <li>
+          <b data-i18n="guide.s6h">6. 앱으로 설치하기</b>
+          <p data-i18n="guide.s6p">아래 앱 카드를 누르거나 ≡ 메뉴의 앱으로 설치하기에서 홈 화면·바탕화면에 추가해 보세요.</p>
+          <a class="app-link-card" href="https://www.azc.kr/dividend/" target="_blank" rel="noopener noreferrer" style="margin-top:8px">
+            <img class="app-link-ico" src="/dividend/icon-192.png" alt="" width="54" height="54" loading="lazy">
+            <span class="app-link-body"><span class="app-link-name">배당금월급계산기</span><span class="app-link-url">www.azc.kr/dividend/</span></span>
+            <span class="app-link-go" aria-hidden="true" data-i18n="install.open">열기</span>
+          </a>
+        </li>
+      </ol>
+      <p class="ig-note" data-i18n="guide.tip">※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.</p>
+    </div>
+  </div>
+  <!-- 📲 앱으로 설치하기 안내 모달 — beforeinstallprompt 미지원 환경용, 기기별 안내 -->
+  <div class="backdrop" id="installGuideBackdrop" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="installGuideTitle" data-i18n="install.title">📲 앱으로 설치하기</h2>
+        <button class="icon-btn" id="btnCloseInstallGuide" type="button" aria-label="닫기" data-i18n-aria="aria.close">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <a class="app-link-card" href="https://www.azc.kr/dividend/" target="_blank" rel="noopener noreferrer" data-app-link="dividend">
+        <img class="app-link-ico" src="/dividend/icon-192.png" alt="" width="54" height="54" loading="lazy">
+        <span class="app-link-body"><span class="app-link-name">배당금월급계산기</span><span class="app-link-url">www.azc.kr/dividend/</span></span>
+        <span class="app-link-go" aria-hidden="true" data-i18n="install.open">열기</span>
+      </a>
+      <p class="ig-lead" data-i18n="install.lead">배당금월급계산기를 홈 화면·바탕화면에 아이콘으로 추가하면 앱처럼 전체 화면으로 바로 열려요.</p>
+      <button class="ig-direct" id="btnInstallDirect" type="button" data-i18n="install.direct">📲 지금 바로 앱으로 설치하기</button>
+      <div class="ig-card" data-ig-os="android">
+        <div class="ig-os"><span data-i18n="install.androidTitle">🤖 Android · Chrome</span><span class="ig-here" hidden data-ig-here data-i18n="install.here">이 기기</span></div>
+        <div data-i18n="install.androidBody">오른쪽 위 ⋮ → 앱 설치(또는 홈 화면에 추가) → 설치를 눌러 주세요.</div>
+      </div>
+      <div class="ig-card" data-ig-os="ios">
+        <div class="ig-os"><span data-i18n="install.iosTitle">🍎 iPhone · Safari</span><span class="ig-here" hidden data-ig-here data-i18n="install.here">이 기기</span></div>
+        <div data-i18n="install.iosBody">아래 공유 □↑ 버튼 → 홈 화면에 추가 → 추가를 눌러 주세요.</div>
+      </div>
+      <div class="ig-card" data-ig-os="pc">
+        <div class="ig-os"><span data-i18n="install.pcTitle">💻 PC · Chrome / Edge</span><span class="ig-here" hidden data-ig-here data-i18n="install.here">이 기기</span></div>
+        <div data-i18n="install.pcBody">주소창 오른쪽 ⊕(설치) 아이콘 → 설치 → 작업표시줄 아이콘 우클릭 → 작업 표시줄에 고정.</div>
+      </div>
+      <p class="ig-note" id="installStandaloneNote" hidden data-i18n="install.standaloneNote">이미 앱으로 설치해서 열고 있어요. 다른 기기에도 설치하려면 https://www.azc.kr/dividend/ 를 열어 주세요.</p>
+      <p class="ig-note" data-i18n="install.note">한 번만 설치해 두면 다음부터 아이콘으로 바로 열려요.</p>
+    </div>
+  </div>
+  <!-- 공유용 텍스트 (클립보드 실패 시 폴백) -->
+  <div class="backdrop" id="shareBackdrop" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="shareTitle" data-i18n="share.modalTitle">공유용 텍스트</h2>
+        <button class="icon-btn" id="btnCloseShare" type="button" aria-label="닫기" data-i18n-aria="aria.close">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <textarea class="share-text" id="shareText" readonly rows="8"></textarea>
+      <p class="ig-note" data-i18n="share.hint">길게 눌러 전체 선택 → 복사해 주세요.</p>
+      <button class="btn-primary" id="btnSelectShare" type="button" data-i18n="share.selectAll">전체 선택</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var TAX_RATE = 0.154;
+    var STORE_MODE = false;
+    var APP_SLUG = "dividend";
+    var APP_URL = "https://www.azc.kr/dividend/";
+
+    var I18N = {
+      ko: {
+        docTitle: "배당금월급계산기",
+        "hero.sub": "목표 월 배당금까지 필요한 투자 원금과 잠자는 동안 버는 배당월급을 1초에 계산해요.",
+        "hero.goDrip": "복리로 목표까지 계산",
+        "result.principalLabel": "필요한 투자 원금",
+        "mode.gross": "세전 기준",
+        "mode.net": "세후 기준",
+        "result.captionGross": "목표 월 {m} (세전) · 연 배당수익률 {y}%",
+        "result.captionNet": "목표 월 {m} (세후) · 연 배당수익률 {y}%",
+        "result.grossNet": "세전 월 {g} → 세후 월 {n} (배당소득세 15.4% 차감)",
+        "result.sleepTitle": "🌙 잠자는 동안에도 들어오는 배당",
+        "result.annual": "연",
+        "result.monthly": "월",
+        "result.daily": "일",
+        "result.hourly": "시급 · 24시간",
+        "result.copy": "📋 결과 복사하기",
+        "toast.copied": "결과를 복사했어요!",
+        "share.modalTitle": "공유용 텍스트",
+        "share.hint": "길게 눌러 전체 선택 → 복사해 주세요.",
+        "share.selectAll": "전체 선택",
+        "calc.title": "1초 역산 계산기",
+        "calc.sub": "목표와 수익률만 고르면 끝",
+        "calc.targetLabel": "목표 월 배당금",
+        "calc.yieldLabel": "연 배당수익률",
+        "calc.direct": "직접 입력",
+        "unit.won": "원",
+        "tax.label": "배당소득세",
+        "tax.gross": "세전",
+        "tax.net": "세후 (15.4%)",
+        "tax.desc": "세후를 고르면 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 자동 차감한 세후 실수령 기준으로 계산해요.",
+        "examples.title": "대표 배당 참고 예시",
+        "examples.e1": "예금/채권 3.5%",
+        "examples.e2": "배당성장(예: SCHD) 3.8%",
+        "examples.e3": "금융/리츠 평균 6.0%",
+        "examples.e4": "고배당(예: ARCC/증권) 8.5%",
+        "examples.note": "※ 참고용 수익률 예시일 뿐 수익을 보장하지 않아요. 실제 배당은 종목과 시점에 따라 달라집니다.",
+        "chip.t30": "30만",
+        "chip.t50": "50만",
+        "chip.t100": "100만",
+        "chip.t200": "200만",
+        "chip.t300": "300만",
+        "chip.y3": "3%",
+        "chip.y5": "5%",
+        "chip.y7": "7%",
+        "chip.y10": "10%",
+        "drip.title": "복리(DRIP) 도달 시뮬레이터",
+        "drip.sub": "현재 투자금·매월 추가 투자금·배당 재투자를 넣어 목표 월 배당금까지 걸리는 기간을 계산해요.",
+        "drip.curLabel": "현재 투자금",
+        "drip.addLabel": "매월 추가 투자금",
+        "drip.reinvestLabel": "배당 재투자",
+        "drip.until": "목표 달성까지",
+        "drip.years": "{y}년 {m}개월",
+        "drip.yearsOnly": "{y}년",
+        "drip.monthsOnly": "{m}개월",
+        "drip.reachSub": "그때 투자 원금은 약 {p}",
+        "drip.already": "이미 목표 달성!",
+        "drip.alreadySub": "지금 투자금만으로 월 배당 {x} — 목표 {t}를 이미 넘어요.",
+        "drip.failTitle": "100년 안에 도달하기 어려워요",
+        "drip.failSub": "30년 후 월 배당 {x} · 목표 {t} — 수익률이나 매월 추가 투자금을 올려 보세요.",
+        "drip.modeNote": "세전/세후 설정과 목표 월 배당금·연 수익률이 그대로 적용돼요.",
+        "drip.chartAria": "월 배당금 성장 차트",
+        "drip.goalTag": "목표 {t}",
+        "drip.yearTick": "{n}년",
+        "drip.yearZero": "0",
+        "funnel.title": "더 알아보기",
+        "funnel.chatTitle": "해바 — 로그인 없이 묻는 주식 AI",
+        "funnel.chatSub": "종목 점수·배당·실적을 바로 물어보세요",
+        "funnel.proTitle": "AZC X pro 무료 체험",
+        "funnel.proSub": "내 종목 AZC X 점수·비중·배당을 한 화면에",
+        "disclaimer": "※ 본 계산기는 투자 참고용 정보 도구이며 수익을 보장하지 않습니다. 배당소득세 15.4%는 일반적인 원천징수 기준으로, 금융소득 종합과세 등 실제 세금은 달라질 수 있어요. 투자 판단과 책임은 투자자 본인에게 있습니다.",
+        "menu.title": "메뉴",
+        "menu.sectionApp": "앱",
+        "menu.install": "📲 앱으로 설치하기",
+        "menu.installSub": "홈 화면·바탕화면에 아이콘 추가",
+        "menu.installSubPrompt": "지금 바로 설치 창 열기",
+        "menu.sectionGuide": "안내",
+        "menu.guide": "📖 사용 가이드",
+        "menu.guideSub": "계산 방법 · 세금 · 복리 시뮬레이터",
+        "menu.sectionSupport": "지원",
+        "menu.partner": "🤝 업무 제휴",
+        "menu.partnerSub": "제휴 · 협업 제안하기",
+        "menu.bug": "🐞 문제 신고",
+        "menu.bugSub": "버그 · 오류 제보하기",
+        "menu.feedback": "💬 의견 보내기",
+        "menu.feedbackSub": "기능 제안 · 피드백 보내기",
+        "menu.privacy": "🔒 개인정보 처리방침",
+        "menu.privacySub": "azc.kr 개인정보 처리방침",
+        "menu.terms": "📄 이용약관",
+        "menu.termsSub": "azc.kr 이용약관",
+        "menu.home": "🌐 azc.kr 홈페이지",
+        "menu.homeSub": "www.azc.kr 열기",
+        "guide.title": "📖 사용 가이드",
+        "guide.s1h": "1. 목표 월 배당금 · 연 배당수익률",
+        "guide.s1p": "프리셋 칩·슬라이더·직접 입력으로 목표 월 배당금과 연 배당수익률을 고르세요. 대표 배당 예시 칩은 참고용 수익률 예시예요.",
+        "guide.s2h": "2. 세전 / 세후(15.4%) 토글",
+        "guide.s2p": "세후를 고르면 배당소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 자동 차감한 세후 실수령 기준으로 필요한 투자 원금을 계산해요.",
+        "guide.s3h": "3. 필요 투자 원금 · 잠자는 동안 배당",
+        "guide.s3p": "필요한 투자 원금을 억/만 단위로 보여 주고, 연·월·일·시급(24시간 기준)으로 환산해 보여 줘요.",
+        "guide.s4h": "4. 복리(DRIP) 도달 시뮬레이터",
+        "guide.s4p": "현재 투자금·매월 추가 투자금·배당 재투자 ON/OFF를 넣으면 목표 월 배당금까지 걸리는 년/개월 수와 성장 차트를 보여 줘요.",
+        "guide.s5h": "5. 공유하기",
+        "guide.s5p": "결과 복사하기를 누르면 azc.kr/dividend 주소가 포함된 결과 텍스트가 복사돼요.",
+        "guide.s6h": "6. 앱으로 설치하기",
+        "guide.s6p": "아래 앱 카드를 누르거나 ≡ 메뉴의 앱으로 설치하기에서 홈 화면·바탕화면에 추가해 보세요.",
+        "guide.tip": "※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.",
+        "install.title": "📲 앱으로 설치하기",
+        "install.lead": "배당금월급계산기를 홈 화면·바탕화면에 아이콘으로 추가하면 앱처럼 전체 화면으로 바로 열려요.",
+        "install.here": "이 기기",
+        "install.androidTitle": "🤖 Android · Chrome",
+        "install.androidBody": "오른쪽 위 ⋮ → 앱 설치(또는 홈 화면에 추가) → 설치를 눌러 주세요.",
+        "install.iosTitle": "🍎 iPhone · Safari",
+        "install.iosBody": "아래 공유 □↑ 버튼 → 홈 화면에 추가 → 추가를 눌러 주세요.",
+        "install.pcTitle": "💻 PC · Chrome / Edge",
+        "install.pcBody": "주소창 오른쪽 ⊕(설치) 아이콘 → 설치 → 작업표시줄 아이콘 우클릭 → 작업 표시줄에 고정.",
+        "install.direct": "📲 지금 바로 앱으로 설치하기",
+        "install.standaloneNote": "이미 앱으로 설치해서 열고 있어요. 다른 기기에도 설치하려면 https://www.azc.kr/dividend/ 를 열어 주세요.",
+        "install.note": "한 번만 설치해 두면 다음부터 아이콘으로 바로 열려요.",
+        "install.open": "열기",
+        "install.toastStarted": "설치를 시작했어! 잠시 뒤 홈 화면에 배당금월급계산기 아이콘이 생겨.",
+        "install.toastCancelled": "설치는 언제든 다시 할 수 있어. ≡ 메뉴에서 눌러 줘.",
+        "install.toastInstalled": "설치 완료! 홈 화면에서 배당금월급계산기 아이콘으로 바로 열 수 있어.",
+        "install.toastFailed": "지금은 설치 창을 열 수 없어. 안내 방법을 확인해 줘.",
+        "aria.menuOpen": "메뉴 열기",
+        "aria.close": "닫기"
+      },
+      en: {
+        docTitle: "Dividend Monthly Calculator",
+        "hero.sub": "Reverse-calculate the capital you need for a target monthly dividend — and see what it pays you while you sleep.",
+        "hero.goDrip": "Compound to goal",
+        "result.principalLabel": "Required capital",
+        "mode.gross": "Pre-tax",
+        "mode.net": "After tax",
+        "result.captionGross": "Target {m}/mo (pre-tax) · {y}% annual yield",
+        "result.captionNet": "Target {m}/mo (after tax) · {y}% annual yield",
+        "result.grossNet": "Gross {g}/mo → Net {n}/mo (15.4% dividend tax withheld)",
+        "result.sleepTitle": "🌙 Dividends while you sleep",
+        "result.annual": "Year",
+        "result.monthly": "Month",
+        "result.daily": "Day",
+        "result.hourly": "Hour · 24h",
+        "result.copy": "📋 Copy result",
+        "toast.copied": "Result copied!",
+        "share.modalTitle": "Text to share",
+        "share.hint": "Press and hold to select all, then copy.",
+        "share.selectAll": "Select all",
+        "calc.title": "Instant reverse calculator",
+        "calc.sub": "Pick a target and a yield — done",
+        "calc.targetLabel": "Target monthly dividend",
+        "calc.yieldLabel": "Annual dividend yield",
+        "calc.direct": "Custom",
+        "unit.won": "KRW",
+        "tax.label": "Dividend tax",
+        "tax.gross": "Pre-tax",
+        "tax.net": "After tax (15.4%)",
+        "tax.desc": "After-tax mode automatically withholds the 15.4% dividend tax (14% income tax + 1.4% local tax) and calculates on your net payout.",
+        "examples.title": "Reference yield examples",
+        "examples.e1": "Deposits/Bonds 3.5%",
+        "examples.e2": "Dividend growth (e.g. SCHD) 3.8%",
+        "examples.e3": "Finance/REITs avg 6.0%",
+        "examples.e4": "High yield (e.g. ARCC) 8.5%",
+        "examples.note": "※ Reference examples only — returns are not guaranteed. Actual dividends vary by stock and period.",
+        "chip.t30": "300K",
+        "chip.t50": "500K",
+        "chip.t100": "1M",
+        "chip.t200": "2M",
+        "chip.t300": "3M",
+        "chip.y3": "3%",
+        "chip.y5": "5%",
+        "chip.y7": "7%",
+        "chip.y10": "10%",
+        "drip.title": "Compound (DRIP) goal simulator",
+        "drip.sub": "Enter your current capital, monthly contribution and reinvestment to see how long until your target monthly dividend.",
+        "drip.curLabel": "Current capital",
+        "drip.addLabel": "Monthly contribution",
+        "drip.reinvestLabel": "Reinvest dividends",
+        "drip.until": "Time to goal",
+        "drip.years": "{y}y {m}mo",
+        "drip.yearsOnly": "{y}y",
+        "drip.monthsOnly": "{m}mo",
+        "drip.reachSub": "Capital then: about {p}",
+        "drip.already": "Already reached!",
+        "drip.alreadySub": "Your current capital already pays {x}/mo — above your {t} target.",
+        "drip.failTitle": "Out of reach within 100 years",
+        "drip.failSub": "After 30 years: {x}/mo vs. {t} target — try a higher yield or monthly contribution.",
+        "drip.modeNote": "Your pre-tax/after-tax setting and target yield apply to this simulation too.",
+        "drip.chartAria": "Monthly dividend growth chart",
+        "drip.goalTag": "Goal {t}",
+        "drip.yearTick": "{n}y",
+        "drip.yearZero": "0",
+        "funnel.title": "Explore more",
+        "funnel.chatTitle": "Haeba — stock AI, no login",
+        "funnel.chatSub": "Ask about scores, dividends and earnings right away",
+        "funnel.proTitle": "Try AZC X pro free",
+        "funnel.proSub": "Your holdings' AZC X scores, weights and dividends on one screen",
+        "disclaimer": "※ For information only — not investment advice and no returns are guaranteed. The 15.4% dividend tax reflects standard withholding; actual tax may differ. Investment decisions and risks are your own.",
+        "menu.title": "Menu",
+        "menu.sectionApp": "App",
+        "menu.install": "📲 Install as app",
+        "menu.installSub": "Add to home screen · desktop",
+        "menu.installSubPrompt": "Open the install prompt now",
+        "menu.sectionGuide": "Guide",
+        "menu.guide": "📖 User guide",
+        "menu.guideSub": "How it works · tax · DRIP simulator",
+        "menu.sectionSupport": "Support",
+        "menu.partner": "🤝 Partnership",
+        "menu.partnerSub": "Propose a partnership",
+        "menu.bug": "🐞 Report a bug",
+        "menu.bugSub": "Report a bug or error",
+        "menu.feedback": "💬 Send feedback",
+        "menu.feedbackSub": "Suggest a feature · feedback",
+        "menu.privacy": "🔒 Privacy policy",
+        "menu.privacySub": "azc.kr privacy policy",
+        "menu.terms": "📄 Terms of service",
+        "menu.termsSub": "azc.kr terms of service",
+        "menu.home": "🌐 azc.kr homepage",
+        "menu.homeSub": "Open www.azc.kr",
+        "guide.title": "📖 User guide",
+        "guide.s1h": "1. Target monthly dividend & yield",
+        "guide.s1p": "Pick your target monthly dividend and annual yield with preset chips, the slider or custom input. Example chips are reference yields only.",
+        "guide.s2h": "2. Pre-tax / After-tax (15.4%) toggle",
+        "guide.s2p": "After-tax mode withholds the 15.4% dividend tax (14% income tax + 1.4% local tax) automatically and calculates the capital needed for your net payout.",
+        "guide.s3h": "3. Required capital · dividends while you sleep",
+        "guide.s3p": "We show the required capital in Korean 억/만 units (KRW) and convert it to yearly, monthly, daily and hourly (24h) income.",
+        "guide.s4h": "4. Compound (DRIP) simulator",
+        "guide.s4p": "Enter current capital, monthly contribution and reinvest ON/OFF to see the years/months to your goal and a growth chart.",
+        "guide.s5h": "5. Share",
+        "guide.s5p": "Tap Copy result to copy a summary text that includes azc.kr/dividend.",
+        "guide.s6h": "6. Install as app",
+        "guide.s6p": "Tap the app card below or use Install as app in the ≡ menu to add it to your home screen or desktop.",
+        "guide.tip": "※ Results are for reference only and returns are not guaranteed.",
+        "install.title": "📲 Install as app",
+        "install.lead": "Add 배당금월급계산기 to your home screen or desktop to open it full screen like an app.",
+        "install.here": "This device",
+        "install.androidTitle": "🤖 Android · Chrome",
+        "install.androidBody": "Top right ⋮ → Install app (or Add to Home screen) → Install.",
+        "install.iosTitle": "🍎 iPhone · Safari",
+        "install.iosBody": "Share □↑ → Add to Home Screen → Add.",
+        "install.pcTitle": "💻 PC · Chrome / Edge",
+        "install.pcBody": "Install (⊕) icon in the address bar → Install → right-click the taskbar icon → Pin to taskbar.",
+        "install.direct": "📲 Install now",
+        "install.standaloneNote": "You're already using the installed app. To install on another device, open https://www.azc.kr/dividend/",
+        "install.note": "Install once and it opens straight from the icon next time.",
+        "install.open": "Open",
+        "install.toastStarted": "Install started! The icon will appear on your home screen shortly.",
+        "install.toastCancelled": "You can install anytime from the ≡ menu.",
+        "install.toastInstalled": "Installed! Open it from the icon on your home screen.",
+        "install.toastFailed": "Couldn't open the install prompt. Check the guide.",
+        "aria.menuOpen": "Open menu",
+        "aria.close": "Close"
+      },
+      ja: {
+        docTitle: "配当金月給計算機",
+        "hero.sub": "目標の月額配当に必要な投資元本と、眠っている間に稼ぐ配当月給を1秒で計算。",
+        "hero.goDrip": "複利で目標まで計算",
+        "result.principalLabel": "必要な投資元本",
+        "mode.gross": "税引前基準",
+        "mode.net": "税引後基準",
+        "result.captionGross": "目標 月{m}(税引前)・年利回り {y}%",
+        "result.captionNet": "目標 月{m}(税引後)・年利回り {y}%",
+        "result.grossNet": "税引前 月{g} → 税引後 月{n}（配当所得税15.4%控除）",
+        "result.sleepTitle": "🌙 眠っている間にも入る配当",
+        "result.annual": "年",
+        "result.monthly": "月",
+        "result.daily": "日",
+        "result.hourly": "時給・24時間",
+        "result.copy": "📋 結果をコピー",
+        "toast.copied": "結果をコピーしました！",
+        "share.modalTitle": "共有用テキスト",
+        "share.hint": "長押しで全選択してコピーしてください。",
+        "share.selectAll": "すべて選択",
+        "calc.title": "1秒逆算計算機",
+        "calc.sub": "目標と利回りを選ぶだけ",
+        "calc.targetLabel": "目標の月額配当",
+        "calc.yieldLabel": "年間配当利回り",
+        "calc.direct": "直接入力",
+        "unit.won": "ウォン",
+        "tax.label": "配当所得税",
+        "tax.gross": "税引前",
+        "tax.net": "税引後 (15.4%)",
+        "tax.desc": "税引後を選ぶと、配当所得税15.4%（所得税14%＋地方所得税1.4%）を自動控除した手取り基準で計算します。",
+        "examples.title": "参考利回りの例",
+        "examples.e1": "預金・債券 3.5%",
+        "examples.e2": "配当成長(例: SCHD) 3.8%",
+        "examples.e3": "金融・REITs 平均 6.0%",
+        "examples.e4": "高配当(例: ARCC・証券) 8.5%",
+        "examples.note": "※ 参考例です。利回りは保証されません。実際の配当は銘柄・時期により異なります。",
+        "chip.t30": "30万",
+        "chip.t50": "50万",
+        "chip.t100": "100万",
+        "chip.t200": "200万",
+        "chip.t300": "300万",
+        "chip.y3": "3%",
+        "chip.y5": "5%",
+        "chip.y7": "7%",
+        "chip.y10": "10%",
+        "drip.title": "複利(DRIP)到達シミュレーター",
+        "drip.sub": "現在の投資額・毎月の追加投資・配当の再投資から、目標の月額配当までの期間を計算します。",
+        "drip.curLabel": "現在の投資額",
+        "drip.addLabel": "毎月の追加投資",
+        "drip.reinvestLabel": "配当の再投資",
+        "drip.until": "目標達成まで",
+        "drip.years": "{y}年{m}か月",
+        "drip.yearsOnly": "{y}年",
+        "drip.monthsOnly": "{m}か月",
+        "drip.reachSub": "その時の投資元本は約 {p}",
+        "drip.already": "すでに達成！",
+        "drip.alreadySub": "現在の投資額だけで月額配当 {x} — 目標 {t} をすでに超えています。",
+        "drip.failTitle": "100年以内の到達は難しいです",
+        "drip.failSub": "30年後の月額配当 {x}・目標 {t} — 利回りや毎月の追加投資を増やしてみてください。",
+        "drip.modeNote": "税引前・税引後の設定と目標月額配当・年利回りがそのまま適用されます。",
+        "drip.chartAria": "月額配当の成長チャート",
+        "drip.goalTag": "目標 {t}",
+        "drip.yearTick": "{n}年",
+        "drip.yearZero": "0",
+        "funnel.title": "もっと知る",
+        "funnel.chatTitle": "ヘバ — ログイン不要の株式AI",
+        "funnel.chatSub": "銘柄スコア・配当・業績をすぐに質問",
+        "funnel.proTitle": "AZC X pro 無料体験",
+        "funnel.proSub": "保有銘柄のAZC Xスコア・比率・配当を一画面に",
+        "disclaimer": "※ 本計算機は投資参考用の情報ツールであり、収益を保証しません。配当所得税15.4%は一般的な源泉徴収基準で、実際の税額は異なる場合があります。投資の判断と責任はご自身にあります。",
+        "menu.title": "メニュー",
+        "menu.sectionApp": "アプリ",
+        "menu.install": "📲 アプリとしてインストール",
+        "menu.installSub": "ホーム画面・デスクトップに追加",
+        "menu.installSubPrompt": "今すぐインストール画面を開く",
+        "menu.sectionGuide": "案内",
+        "menu.guide": "📖 使い方ガイド",
+        "menu.guideSub": "計算方法・税金・複利シミュレーター",
+        "menu.sectionSupport": "サポート",
+        "menu.partner": "🤝 業務提携",
+        "menu.partnerSub": "提携・協業の提案",
+        "menu.bug": "🐞 問題を報告",
+        "menu.bugSub": "バグ・エラーを報告",
+        "menu.feedback": "💬 意見を送る",
+        "menu.feedbackSub": "機能の提案・フィードバック",
+        "menu.privacy": "🔒 プライバシーポリシー",
+        "menu.privacySub": "azc.kr プライバシーポリシー",
+        "menu.terms": "📄 利用規約",
+        "menu.termsSub": "azc.kr 利用規約",
+        "menu.home": "🌐 azc.kr ホームページ",
+        "menu.homeSub": "www.azc.kr を開く",
+        "guide.title": "📖 使い方ガイド",
+        "guide.s1h": "1. 目標の月額配当・年利回り",
+        "guide.s1p": "プリセットチップ・スライダー・直接入力で目標の月額配当と年利回りを選びます。参考利回りの例は目安です。",
+        "guide.s2h": "2. 税引前 / 税引後(15.4%)トグル",
+        "guide.s2p": "税引後を選ぶと、配当所得税15.4%（所得税14%＋地方所得税1.4%）を自動控除した手取り基準で必要な投資元本を計算します。",
+        "guide.s3h": "3. 必要な投資元本・眠っている間の配当",
+        "guide.s3p": "必要な投資元本を億・万単位で表示し、年・月・日・時給(24時間基準)に換算して表示します。",
+        "guide.s4h": "4. 複利(DRIP)到達シミュレーター",
+        "guide.s4p": "現在の投資額・毎月の追加投資・配当再投資ON/OFFから、目標までの年数・月数と成長チャートを表示します。",
+        "guide.s5h": "5. 共有",
+        "guide.s5p": "結果をコピーを押すと、azc.kr/dividend のアドレス入りの結果テキストがコピーされます。",
+        "guide.s6h": "6. アプリとしてインストール",
+        "guide.s6p": "下のアプリカードをタップするか、≡メニューのアプリとしてインストールからホーム画面・デスクトップに追加できます。",
+        "guide.tip": "※ 計算結果は投資参考用であり、収益を保証しません。",
+        "install.title": "📲 アプリとしてインストール",
+        "install.lead": "배당금월급계산기をホーム画面・デスクトップに追加すると、アプリのように全画面ですぐ開けます。",
+        "install.here": "この端末",
+        "install.androidTitle": "🤖 Android · Chrome",
+        "install.androidBody": "右上の ⋮ → アプリをインストール（またはホーム画面に追加）→ インストール。",
+        "install.iosTitle": "🍎 iPhone · Safari",
+        "install.iosBody": "共有 □↑ → ホーム画面に追加 → 追加。",
+        "install.pcTitle": "💻 PC · Chrome / Edge",
+        "install.pcBody": "アドレスバー右の ⊕(インストール) → インストール → タスクバーアイコンを右クリック → タスクバーに固定。",
+        "install.direct": "📲 今すぐインストール",
+        "install.standaloneNote": "すでにインストールしたアプリで開いています。他の端末にもインストールするには https://www.azc.kr/dividend/ を開いてください。",
+        "install.note": "一度インストールすれば、次からアイコンですぐ開けます。",
+        "install.open": "開く",
+        "install.toastStarted": "インストールを開始しました！まもなくホーム画面にアイコンが表示されます。",
+        "install.toastCancelled": "インストールはいつでも ≡ メニューからできます。",
+        "install.toastInstalled": "インストール完了！ホーム画面のアイコンから開けます。",
+        "install.toastFailed": "今はインストール画面を開けません。案内をご確認ください。",
+        "aria.menuOpen": "メニューを開く",
+        "aria.close": "閉じる"
+      }
+    };
+
+    var state = { lang: "ko", target: 1000000, yieldPct: 6.0, tax: "gross", cur: 10000000, add: 500000, reinvest: true };
+    var LS = { lang: "dvd_lang", target: "dvd_target", yieldPct: "dvd_yield", tax: "dvd_tax", cur: "dvd_cur", add: "dvd_add", reinvest: "dvd_reinvest" };
+
+    function el(id) { return document.getElementById(id); }
+    function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+    function t(key) {
+      var d = I18N[state.lang] || I18N.ko;
+      if (d[key] != null) return d[key];
+      if (I18N.ko[key] != null) return I18N.ko[key];
+      return key;
+    }
+    function tpl(key, vars) {
+      return String(t(key)).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : ""; });
+    }
+    function nf(n) { return Math.round(Number(n) || 0).toLocaleString("en-US"); }
+    function fmtBig(v, lang) {
+      lang = lang || state.lang;
+      v = Number(v);
+      if (!isFinite(v)) return "—";
+      v = Math.max(0, Math.round(v));
+      if (lang === "en") return "₩" + nf(v);
+      var won = lang === "ja" ? "ウォン" : "원";
+      if (v < 10000) return nf(v) + won;
+      var jo = Math.floor(v / 1e12);
+      var eok = Math.floor((v % 1e12) / 1e8);
+      var man = Math.round((v % 1e8) / 1e4);
+      if (man === 10000) { man = 0; eok += 1; }
+      if (eok === 10000) { eok = 0; jo += 1; }
+      var parts = [];
+      if (jo > 0) parts.push(jo + (lang === "ja" ? "兆" : "조"));
+      if (eok > 0) parts.push(eok + (lang === "ja" ? "億" : "억"));
+      var head = parts.join(" ");
+      if (man > 0) return (head ? head + " " : "") + nf(man) + (lang === "ja" ? "万" : "만") + won;
+      return head + won;
+    }
+    function fmtUnit(v, lang) {
+      lang = lang || state.lang;
+      v = Math.max(0, Math.round(Number(v) || 0));
+      if (lang === "en") return "₩" + nf(v);
+      return nf(v) + (lang === "ja" ? "ウォン" : "원");
+    }
+    function gaEvent(name, params) {
+      try {
+        if (typeof window.gtag === "function") {
+          var p = { app_slug: APP_SLUG };
+          if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+          window.gtag("event", name, p);
+        }
+      } catch (e) {}
+    }
+    function showToast(msg) {
+      var node = el("toast");
+      if (!node) return;
+      node.textContent = msg;
+      node.classList.add("show");
+      clearTimeout(node._t);
+      node._t = setTimeout(function () { node.classList.remove("show"); }, 2000);
+    }
+
+    // ===== 상태 로드 (기본값은 저장하지 않음) =====
+    function loadState() {
+      var lang = lsGet(LS.lang);
+      if (lang === "ko" || lang === "en" || lang === "ja") state.lang = lang;
+      var tg = parseFloat(lsGet(LS.target));
+      if (isFinite(tg) && tg >= 0) state.target = Math.min(1e12, Math.round(tg));
+      var yl = parseFloat(lsGet(LS.yieldPct));
+      if (isFinite(yl) && yl >= 0 && yl <= 100) state.yieldPct = Math.round(yl * 10) / 10;
+      var tx = lsGet(LS.tax);
+      if (tx === "gross" || tx === "net") state.tax = tx;
+      var cu = parseFloat(lsGet(LS.cur));
+      if (isFinite(cu) && cu >= 0) state.cur = Math.min(1e12, Math.round(cu));
+      var ad = parseFloat(lsGet(LS.add));
+      if (isFinite(ad) && ad >= 0) state.add = Math.min(1e12, Math.round(ad));
+      var re = lsGet(LS.reinvest);
+      if (re === "1" || re === "0") state.reinvest = re === "1";
+    }
+
+    // ===== 계산 =====
+    function compute() {
+      var y = state.yieldPct / 100;
+      var isNet = state.tax === "net";
+      var grossMonthly = isNet ? state.target / (1 - TAX_RATE) : state.target;
+      var netMonthly = grossMonthly * (1 - TAX_RATE);
+      var annualGross = grossMonthly * 12;
+      var principal = y > 0 ? annualGross / y : Infinity;
+      var basisMonthly = isNet ? netMonthly : grossMonthly;
+      var basisAnnual = basisMonthly * 12;
+      return {
+        principal: principal,
+        grossMonthly: grossMonthly,
+        netMonthly: netMonthly,
+        annualGross: annualGross,
+        basisMonthly: basisMonthly,
+        basisAnnual: basisAnnual,
+        daily: basisAnnual / 365,
+        hourly: basisAnnual / 8760
+      };
+    }
+
+    var MAX_MONTHS = 1200; // 100년
+    function runDrip() {
+      var y = state.yieldPct / 100;
+      var taxMul = state.tax === "net" ? (1 - TAX_RATE) : 1;
+      var target = state.target;
+      var add = state.add;
+      var rein = state.reinvest;
+      function divAt(p) { return p * y / 12 * taxMul; }
+      var P = state.cur;
+      var months = 0;
+      var reached = false;
+      var series = [{ m: 0, div: divAt(P) }];
+      if (target <= 0) { return { reached: false, months: null, P: P, series: series, divAt: divAt }; }
+      if (y <= 0) { return { reached: false, months: null, P: P, series: series, divAt: divAt }; }
+      if (divAt(P) >= target) {
+        reached = true;
+        months = 0;
+      } else {
+        for (var m = 1; m <= MAX_MONTHS; m++) {
+          P += add;
+          if (rein) P += divAt(P);
+          series.push({ m: m, div: divAt(P) });
+          if (divAt(P) >= target) { reached = true; months = m; break; }
+        }
+      }
+      return { reached: reached, months: months, P: P, series: series, divAt: divAt };
+    }
+
+    function fmtDuration(m) {
+      var y = Math.floor(m / 12);
+      var mm = m % 12;
+      if (y === 0) return tpl("drip.monthsOnly", { m: mm });
+      if (mm === 0) return tpl("drip.yearsOnly", { y: y });
+      return tpl("drip.years", { y: y, m: mm });
+    }
+
+    function renderChart(d) {
+      var svg = el("dripChart");
+      if (!svg) return;
+      var W = 640, H = 230, PL = 14, PR = 14, PT = 30, PB = 34;
+      var pw = W - PL - PR, ph = H - PT - PB;
+      var endMonth = d.reached ? Math.max(d.months, 1) : 360;
+      var pts = [];
+      for (var i = 0; i < d.series.length; i++) {
+        if (d.series[i].m <= endMonth) pts.push(d.series[i]);
+      }
+      if (!pts.length) pts.push({ m: 0, div: 0 });
+      var lastP = pts[pts.length - 1];
+      if (lastP.m < endMonth) pts.push({ m: endMonth, div: lastP.div });
+      var step = Math.max(1, Math.ceil(pts.length / 90));
+      var smp = [];
+      for (var j = 0; j < pts.length; j += step) smp.push(pts[j]);
+      if (smp[smp.length - 1].m < endMonth) smp.push(pts[pts.length - 1]);
+
+      var maxDiv = state.target;
+      for (var k = 0; k < smp.length; k++) { if (smp[k].div > maxDiv) maxDiv = smp[k].div; }
+      var yMax = maxDiv > 0 ? maxDiv * 1.15 : 1;
+      var base = PT + ph;
+      function X(m) { return PL + (m / endMonth) * pw; }
+      function Y(v) { return PT + ph - (v / yMax) * ph; }
+
+      var line = "";
+      for (var q = 0; q < smp.length; q++) {
+        line += (q ? " L " : "M ") + X(smp[q].m).toFixed(1) + " " + Y(smp[q].div).toFixed(1);
+      }
+      var area = line + " L " + X(endMonth).toFixed(1) + " " + base.toFixed(1) + " L " + X(0).toFixed(1) + " " + base.toFixed(1) + " Z";
+
+      var s = "";
+      for (var g = 1; g <= 3; g++) {
+        var gy = PT + ph * (g / 4);
+        s += '<line class="ch-grid" x1="' + PL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + gy.toFixed(1) + '"/>';
+      }
+      if (state.target > 0 && state.yieldPct > 0) {
+        var ty = Y(state.target);
+        s += '<line class="ch-target" x1="' + PL + '" y1="' + ty.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + ty.toFixed(1) + '"/>';
+        s += '<text class="ch-target-txt" x="' + (W - PR) + '" y="' + Math.max(14, ty - 7).toFixed(1) + '" text-anchor="end">' + esc(tpl("drip.goalTag", { t: fmtBig(state.target) })) + '</text>';
+      }
+      s += '<path class="ch-area" d="' + area + '"/>';
+      s += '<path class="ch-line" d="' + line + '"/>';
+      if (d.reached && d.months > 0) {
+        s += '<circle class="ch-dot" cx="' + X(d.months).toFixed(1) + '" cy="' + Y(d.divAt(d.P)).toFixed(1) + '" r="5"/>';
+      } else if (d.reached && d.months === 0) {
+        s += '<circle class="ch-dot" cx="' + X(0).toFixed(1) + '" cy="' + Y(d.divAt(d.P)).toFixed(1) + '" r="5"/>';
+      }
+      var endYear = endMonth / 12;
+      var midYear = Math.round(endYear / 2);
+      var endYearLbl = Math.max(1, Math.round(endYear));
+      s += '<text class="ch-txt" x="' + PL + '" y="' + (H - 8) + '">' + esc(t("drip.yearZero")) + '</text>';
+      if (midYear > 0 && midYear < endYearLbl) {
+        s += '<text class="ch-txt" x="' + ((PL + W - PR) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(tpl("drip.yearTick", { n: midYear })) + '</text>';
+      }
+      s += '<text class="ch-txt" x="' + (W - PR) + '" y="' + (H - 8) + '" text-anchor="end">' + esc(tpl("drip.yearTick", { n: endYearLbl })) + '</text>';
+
+      svg.innerHTML = s;
+    }
+    function esc(str) {
+      return String(str == null ? "" : str).replace(/[&<>"']/g, function (m) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[m];
+      });
+    }
+
+    function renderDrip() {
+      var d = runDrip();
+      var big = el("dripResult");
+      var sub = el("dripSub");
+      big.classList.remove("reached");
+      if (state.target <= 0) {
+        big.textContent = "—";
+        sub.textContent = "";
+        renderChart(d);
+        return;
+      }
+      if (d.reached) {
+        big.classList.add("reached");
+        if (d.months === 0) {
+          big.textContent = t("drip.already");
+          sub.textContent = tpl("drip.alreadySub", { x: fmtBig(d.divAt(d.P)), t: fmtBig(state.target) });
+        } else {
+          big.textContent = fmtDuration(d.months);
+          sub.textContent = tpl("drip.reachSub", { p: fmtBig(d.P) });
+        }
+      } else {
+        big.textContent = t("drip.failTitle");
+        var at30 = null;
+        for (var i = 0; i < d.series.length; i++) { if (d.series[i].m === 360) { at30 = d.series[i]; break; } }
+        sub.textContent = tpl("drip.failSub", { x: fmtBig(at30 ? at30.div : 0), t: fmtBig(state.target) });
+      }
+      renderChart(d);
+    }
+
+    // ===== 렌더 =====
+    function render() {
+      var r = compute();
+      var tIn = el("targetInput");
+      var yIn = el("yieldInput");
+      var cIn = el("dripCur");
+      var aIn = el("dripAdd");
+      if (document.activeElement !== tIn) tIn.value = String(state.target);
+      if (document.activeElement !== yIn) yIn.value = String(state.yieldPct);
+      if (document.activeElement !== cIn) cIn.value = String(state.cur);
+      if (document.activeElement !== aIn) aIn.value = String(state.add);
+      el("targetSlider").value = String(Math.min(5000000, Math.max(100000, state.target)));
+      el("yieldSlider").value = String(Math.min(15, Math.max(1, state.yieldPct)));
+
+      el("targetValLabel").textContent = fmtBig(state.target);
+      el("yieldValLabel").textContent = state.yieldPct.toFixed(1) + "%";
+
+      var targetMatched = false;
+      var tChips = document.querySelectorAll("#targetPresets .chip[data-target]");
+      for (var i = 0; i < tChips.length; i++) {
+        var on = Number(tChips[i].getAttribute("data-target")) === state.target;
+        if (on) targetMatched = true;
+        tChips[i].classList.toggle("active", on);
+        tChips[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      var yMatched = false;
+      var yChips = document.querySelectorAll("#yieldPresets .chip[data-yield]");
+      for (var j = 0; j < yChips.length; j++) {
+        var on2 = Math.abs(Number(yChips[j].getAttribute("data-yield")) - state.yieldPct) < 0.001;
+        if (on2) yMatched = true;
+        yChips[j].classList.toggle("active", on2);
+        yChips[j].setAttribute("aria-pressed", on2 ? "true" : "false");
+      }
+      var exChips = document.querySelectorAll("#yieldExamples .chip[data-yield]");
+      for (var k = 0; k < exChips.length; k++) {
+        var on3 = Math.abs(Number(exChips[k].getAttribute("data-yield")) - state.yieldPct) < 0.001;
+        exChips[k].classList.toggle("active", on3);
+        exChips[k].setAttribute("aria-pressed", on3 ? "true" : "false");
+      }
+
+      var isNet = state.tax === "net";
+      el("taxGross").setAttribute("aria-pressed", isNet ? "false" : "true");
+      el("taxNet").setAttribute("aria-pressed", isNet ? "true" : "false");
+      el("modePill").textContent = t(isNet ? "mode.net" : "mode.gross");
+
+      var prText = fmtBig(r.principal);
+      var prEl = el("resPrincipal");
+      prEl.textContent = prText;
+      prEl.classList.toggle("long", prText.length > 11);
+      el("resCaption").textContent = tpl(isNet ? "result.captionNet" : "result.captionGross", { m: fmtBig(state.target), y: state.yieldPct.toFixed(1) });
+      el("resGrossNet").textContent = tpl("result.grossNet", { g: fmtUnit(r.grossMonthly), n: fmtUnit(r.netMonthly) });
+
+      el("resAnnual").textContent = fmtBig(r.basisAnnual);
+      el("resMonthly").textContent = fmtBig(r.basisMonthly);
+      el("resDaily").textContent = fmtUnit(r.daily);
+      el("resHourly").textContent = fmtUnit(r.hourly);
+
+      el("reinvestOn").setAttribute("aria-pressed", state.reinvest ? "true" : "false");
+      el("reinvestOff").setAttribute("aria-pressed", state.reinvest ? "false" : "true");
+
+      renderDrip();
+    }
+
+    // ===== 언어 =====
+    function applyLang(lang) {
+      if (!I18N[lang]) lang = "ko";
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.title = t("docTitle");
+      var nodes = document.querySelectorAll("[data-i18n]");
+      for (var i = 0; i < nodes.length; i++) {
+        var key = nodes[i].getAttribute("data-i18n");
+        var val = t(key);
+        if (val != null) nodes[i].textContent = val;
+      }
+      var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+      for (var j = 0; j < ariaNodes.length; j++) {
+        var ak = ariaNodes[j].getAttribute("data-i18n-aria");
+        var av = t(ak);
+        if (av != null) ariaNodes[j].setAttribute("aria-label", av);
+      }
+      var lb = document.querySelectorAll("#langSwitch .lang-btn");
+      for (var k = 0; k < lb.length; k++) {
+        lb[k].setAttribute("aria-pressed", lb[k].getAttribute("data-lang") === lang ? "true" : "false");
+      }
+      syncInstallUi();
+      render();
+    }
+
+    // ===== 공유 텍스트 =====
+    function buildShareText() {
+      var r = compute();
+      var d = runDrip();
+      var lang = state.lang;
+      var modeTxt = lang === "ko" ? (state.tax === "gross" ? "세전" : "세후")
+        : lang === "ja" ? (state.tax === "gross" ? "税引前" : "税引後")
+        : (state.tax === "gross" ? "pre-tax" : "after tax");
+      var dripTxt;
+      if (d.reached) {
+        dripTxt = d.months === 0 ? t("drip.already") : fmtDuration(d.months);
+      } else {
+        dripTxt = t("drip.failTitle");
+      }
+      if (lang === "en") {
+        return [
+          "💰 " + t("docTitle"),
+          "Target monthly dividend: " + fmtBig(state.target, "en") + " (" + modeTxt + ") · " + state.yieldPct.toFixed(1) + "% yield",
+          "Required capital: " + fmtBig(r.principal, "en"),
+          "While you sleep: " + fmtBig(r.basisAnnual, "en") + "/yr · " + fmtBig(r.basisMonthly, "en") + "/mo · " + fmtUnit(r.daily, "en") + "/day · " + fmtUnit(r.hourly, "en") + "/hr",
+          "DRIP to goal: " + dripTxt,
+          "▶ azc.kr/dividend"
+        ].join("\n");
+      }
+      if (lang === "ja") {
+        return [
+          "💰 " + t("docTitle"),
+          "目標月額配当 " + fmtBig(state.target, "ja") + " (" + modeTxt + ")・年" + state.yieldPct.toFixed(1) + "%",
+          "必要投資元本: " + fmtBig(r.principal, "ja"),
+          "眠っている間: 年 " + fmtBig(r.basisAnnual, "ja") + "・月 " + fmtBig(r.basisMonthly, "ja") + "・日 " + fmtUnit(r.daily, "ja") + "・時給 " + fmtUnit(r.hourly, "ja"),
+          "複利で目標まで: " + dripTxt,
+          "▶ azc.kr/dividend"
+        ].join("\n");
+      }
+      return [
+        "💰 " + t("docTitle"),
+        "목표 월 배당금 " + fmtBig(state.target) + " (" + modeTxt + ") · 연 " + state.yieldPct.toFixed(1) + "%",
+        "필요 투자 원금: " + fmtBig(r.principal),
+        "잠자는 동안: 연 " + fmtBig(r.basisAnnual) + " · 월 " + fmtBig(r.basisMonthly) + " · 일 " + fmtUnit(r.daily) + " · 시급 " + fmtUnit(r.hourly),
+        "복리 재투자로 목표까지: " + dripTxt,
+        "▶ azc.kr/dividend"
+      ].join("\n");
+    }
+
+    function openShareModal(text) {
+      var ta = el("shareText");
+      if (!ta) return;
+      ta.value = text;
+      openBd("shareBackdrop");
+      try { ta.focus(); ta.select(); } catch (e) {}
+    }
+    function fallbackCopy(text) {
+      var ok = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      return ok;
+    }
+    function copyResult() {
+      var text = buildShareText();
+      var done = function (ok) {
+        if (ok) {
+          showToast(t("toast.copied"));
+          gaEvent("share_copy", { lang: state.lang });
+        } else {
+          openShareModal(text);
+        }
+      };
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+          return;
+        }
+      } catch (e) {}
+      done(fallbackCopy(text));
+    }
+
+    // ===== 시트 열기/닫기 =====
+    function openBd(id) { var b = el(id); if (b) b.classList.add("open"); }
+    function closeBd(id) {
+      var b = el(id);
+      if (b) b.classList.remove("open");
+      if (id === "menuBackdrop") el("btnMenu").setAttribute("aria-expanded", "false");
+    }
+
+    // ===== PWA 설치 (웹 전용) =====
+    var deferredInstallPrompt = null;
+    var isStandalone = false;
+    try {
+      isStandalone = !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    } catch (e) { isStandalone = false; }
+    function canPromptInstall() { return !!deferredInstallPrompt && !isStandalone; }
+    function syncInstallUi() {
+      var sub = el("menuInstallSub");
+      if (sub) sub.textContent = canPromptInstall() ? t("menu.installSubPrompt") : t("menu.installSub");
+      var direct = el("btnInstallDirect");
+      if (direct) direct.hidden = !canPromptInstall();
+      var note = el("installStandaloneNote");
+      if (note) note.hidden = !isStandalone;
+    }
+    function markThisDevice() {
+      var ua = navigator.userAgent || "";
+      var os = "";
+      if (/iPhone|iPad|iPod/i.test(ua)) os = "ios";
+      else if (/Android/i.test(ua)) os = "android";
+      else if (/Windows|Macintosh|Linux|CrOS/i.test(ua)) os = "pc";
+      if (!os) return;
+      var cards = document.querySelectorAll("#installGuideBackdrop .ig-card");
+      for (var i = 0; i < cards.length; i++) {
+        var here = cards[i].querySelector("[data-ig-here]");
+        if (cards[i].getAttribute("data-ig-os") === os && here) here.hidden = false;
+      }
+    }
+    function openInstallGuide() {
+      syncInstallUi();
+      markThisDevice();
+      openBd("installGuideBackdrop");
+    }
+    function promptInstall(where) {
+      gaEvent("pwa_install_click", {
+        where: where || "menu",
+        prompt_available: canPromptInstall() ? "yes" : "no",
+        standalone: isStandalone ? "yes" : "no"
+      });
+      if (isStandalone || !canPromptInstall()) { openInstallGuide(); return; }
+      var ev = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        ev.prompt();
+        if (ev.userChoice && typeof ev.userChoice.then === "function") {
+          ev.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") showToast(t("install.toastStarted"));
+            else showToast(t("install.toastCancelled"));
+            syncInstallUi();
+          }, function () { syncInstallUi(); });
+        }
+      } catch (e) {
+        showToast(t("install.toastFailed"));
+        openInstallGuide();
+      }
+      syncInstallUi();
+    }
+    function bindInstallEvents() {
+      var menuInstall = el("menuInstall");
+      if (menuInstall) menuInstall.addEventListener("click", function () {
+        closeBd("menuBackdrop");
+        promptInstall("menu");
+      });
+      var direct = el("btnInstallDirect");
+      if (direct) direct.addEventListener("click", function () { promptInstall("guide_modal"); });
+      var closeIg = el("btnCloseInstallGuide");
+      if (closeIg) closeIg.addEventListener("click", function () { closeBd("installGuideBackdrop"); });
+      window.addEventListener("beforeinstallprompt", function (ev) {
+        ev.preventDefault();
+        deferredInstallPrompt = ev;
+        syncInstallUi();
+      });
+      window.addEventListener("appinstalled", function () {
+        deferredInstallPrompt = null;
+        isStandalone = true;
+        syncInstallUi();
+        showToast(t("install.toastInstalled"));
+      });
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/" + APP_SLUG + "/sw.js", { scope: "/" + APP_SLUG + "/" }).catch(function () {});
+        });
+      }
+    }
+
+    // ===== 이벤트 연결 =====
+    function bindMonthInput(id, key) {
+      var inp = el(id);
+      inp.addEventListener("input", function () {
+        var v = parseFloat(inp.value);
+        if (!isFinite(v)) v = 0;
+        v = Math.max(0, Math.min(1e12, Math.round(v)));
+        state[key] = v;
+        lsSet(LS[key], String(v));
+        render();
+      });
+      inp.addEventListener("blur", function () { inp.value = String(state[key]); });
+    }
+    function bindYieldInput(id) {
+      var inp = el(id);
+      inp.addEventListener("input", function () {
+        var v = parseFloat(inp.value);
+        if (!isFinite(v)) v = 0;
+        v = Math.max(0, Math.min(100, Math.round(v * 10) / 10));
+        state.yieldPct = v;
+        lsSet(LS.yieldPct, String(v));
+        render();
+      });
+      inp.addEventListener("blur", function () { inp.value = String(state.yieldPct); });
+    }
+    function setTax(v) {
+      if (state.tax === v) return;
+      state.tax = v;
+      lsSet(LS.tax, v);
+      gaEvent("tax_toggle", { mode: v });
+      render();
+    }
+    function setReinvest(v) {
+      if (state.reinvest === v) return;
+      state.reinvest = v;
+      lsSet(LS.reinvest, v ? "1" : "0");
+      render();
+    }
+
+    function bindEvents() {
+      bindMonthInput("targetInput", "target");
+      bindYieldInput("yieldInput");
+      bindMonthInput("dripCur", "cur");
+      bindMonthInput("dripAdd", "add");
+
+      el("targetSlider").addEventListener("input", function () {
+        state.target = Math.round(parseFloat(this.value) || 0);
+        lsSet(LS.target, String(state.target));
+        render();
+      });
+      el("yieldSlider").addEventListener("input", function () {
+        state.yieldPct = Math.round((parseFloat(this.value) || 0) * 10) / 10;
+        lsSet(LS.yieldPct, String(state.yieldPct));
+        render();
+      });
+
+      var tChips = document.querySelectorAll("#targetPresets .chip[data-target]");
+      for (var i = 0; i < tChips.length; i++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            state.target = Number(b.getAttribute("data-target"));
+            lsSet(LS.target, String(state.target));
+            render();
+          });
+        })(tChips[i]);
+      }
+      el("targetDirect").addEventListener("click", function () {
+        var inp = el("targetInput");
+        inp.focus();
+        try { inp.select(); } catch (e) {}
+      });
+      var yChips = document.querySelectorAll("#yieldPresets .chip[data-yield], #yieldExamples .chip[data-yield]");
+      for (var j = 0; j < yChips.length; j++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            state.yieldPct = Math.round(Number(b.getAttribute("data-yield")) * 10) / 10;
+            lsSet(LS.yieldPct, String(state.yieldPct));
+            render();
+          });
+        })(yChips[j]);
+      }
+      el("yieldDirect").addEventListener("click", function () {
+        var inp = el("yieldInput");
+        inp.focus();
+        try { inp.select(); } catch (e) {}
+      });
+
+      el("taxGross").addEventListener("click", function () { setTax("gross"); });
+      el("taxNet").addEventListener("click", function () { setTax("net"); });
+      el("reinvestOn").addEventListener("click", function () { setReinvest(true); });
+      el("reinvestOff").addEventListener("click", function () { setReinvest(false); });
+
+      el("btnCopy").addEventListener("click", copyResult);
+
+      el("btnMenu").addEventListener("click", function () {
+        openBd("menuBackdrop");
+        el("btnMenu").setAttribute("aria-expanded", "true");
+        gaEvent("menu_open");
+      });
+      el("btnCloseMenu").addEventListener("click", function () { closeBd("menuBackdrop"); });
+      el("menuGuide").addEventListener("click", function () {
+        closeBd("menuBackdrop");
+        openBd("guideBackdrop");
+      });
+      el("btnCloseGuide").addEventListener("click", function () { closeBd("guideBackdrop"); });
+      el("btnCloseShare").addEventListener("click", function () { closeBd("shareBackdrop"); });
+      el("btnSelectShare").addEventListener("click", function () {
+        var ta = el("shareText");
+        try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      });
+
+      var bdIds = ["menuBackdrop", "guideBackdrop", "shareBackdrop", "installGuideBackdrop"];
+      for (var k = 0; k < bdIds.length; k++) {
+        (function (id) {
+          var b = el(id);
+          if (!b) return;
+          b.addEventListener("click", function (e) { if (e.target === b) closeBd(id); });
+        })(bdIds[k]);
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var open = document.querySelectorAll(".backdrop.open");
+        if (!open.length) return;
+        var last = open[open.length - 1];
+        closeBd(last.id);
+      });
+
+      var langBtns = document.querySelectorAll("#langSwitch .lang-btn");
+      for (var m = 0; m < langBtns.length; m++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            var lang = b.getAttribute("data-lang");
+            if (lang === state.lang) return;
+            lsSet(LS.lang, lang);
+            applyLang(lang);
+            gaEvent("lang_change", { lang: lang });
+          });
+        })(langBtns[m]);
+      }
+
+      var funnels = document.querySelectorAll(".funnel-card");
+      for (var n = 0; n < funnels.length; n++) {
+        (function (a) {
+          a.addEventListener("click", function () { gaEvent("funnel_click", { target: a.getAttribute("data-ga") || "" }); });
+        })(funnels[n]);
+      }
+
+      bindInstallEvents();
+    }
+
+    // ===== 시작 =====
+    loadState();
+    bindEvents();
+    applyLang(state.lang);
+  })();
+  </script>
+</body>
+</html>
