@@ -1479,7 +1479,7 @@
       .source-tab { min-height: 38px; font-size: 13px; border-radius: 10px; }
       .card { padding: 10px 10px 6px; border-radius: 16px; gap: 6px; }
       .controls { gap: 6px; }
-      .search-box .input { min-height: 38px; padding: 7px 12px 7px 36px; font-size: 13.5px; }
+      .search-box .input { min-height: 38px; padding: 7px 8px 7px 32px; font-size: 13px; }
       .search-box .glyph { left: 12px; }
       .chips { gap: 4px; }
       .chip { min-height: 32px; padding: 0 10px; font-size: 12.5px; }
@@ -1802,6 +1802,15 @@
     .view-toggle button { appearance: none; border: 0; border-radius: 999px; background: transparent; color: var(--quiet); font-family: inherit; font-size: 12px; font-weight: 800; min-height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; transition: background 120ms ease-out, color 120ms ease-out; }
     .view-toggle button.active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14); }
     .view-toggle button:active { transform: scale(0.97); }
+    /* ===== v1.5.3: 검색창 + 🎤 + 보기 방식(카드/목록) 토글 한 줄 배치 (360px 라벨 숨김 · 520px+ 라벨 표시) ===== */
+    .search-row { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+    .search-row .search-box { flex: 1 1 auto; min-width: 0; }
+    .search-row .view-bar { flex: 0 0 auto; justify-content: flex-start; margin-top: 0; }
+    .view-toggle .vt-ico { font-size: 12.5px; line-height: 1; }
+    .view-toggle .vt-lbl { display: inline; }
+    @media (max-width: 519px) {
+      .view-toggle .vt-lbl { display: none; }
+    }
 
     /* Cover art (inline SVG / photo / PDF) */
     .cvr { position: relative; display: block; overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; }
@@ -1905,7 +1914,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.2</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.3</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1964,15 +1973,17 @@
 
     <div class="card">
       <div class="controls">
-        <div class="search-box">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-          <input class="input" id="searchInput" type="search" placeholder="곡명, 아티스트, 장르 검색">
-          <button class="search-mic" id="btnSearchMic" type="button" aria-label="음성 검색" aria-pressed="false" title="음성 검색">🎤</button>
-        </div>
-        <div class="view-bar">
-          <div class="view-toggle" id="viewToggle" role="group" aria-label="보기 방식">
-            <button class="active" id="viewCard" data-view="card" type="button" aria-pressed="true">⊞ 카드</button>
-            <button id="viewList" data-view="list" type="button" aria-pressed="false">☰ 목록</button>
+        <div class="search-row">
+          <div class="search-box">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+            <input class="input" id="searchInput" type="search" placeholder="곡명, 아티스트, 장르 검색">
+            <button class="search-mic" id="btnSearchMic" type="button" aria-label="음성 검색" aria-pressed="false" title="음성 검색">🎤</button>
+          </div>
+          <div class="view-bar">
+            <div class="view-toggle" id="viewToggle" role="group" aria-label="보기 방식">
+              <button class="active" id="viewCard" data-view="card" type="button" aria-pressed="true" aria-label="카드 보기"><span class="vt-ico" aria-hidden="true">⊞</span><span class="vt-lbl">카드</span></button>
+              <button id="viewList" data-view="list" type="button" aria-pressed="false" aria-label="목록 보기"><span class="vt-ico" aria-hidden="true">☰</span><span class="vt-lbl">목록</span></button>
+            </div>
           </div>
         </div>
         <div class="chips" id="filterChips">
@@ -2031,7 +2042,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.2</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.3</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2198,7 +2209,7 @@
         <button class="menu-item" id="btnMenuRefresh" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</span>
-            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.2 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.3 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2466,7 +2477,7 @@
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
       </div>
-      <div class="pd-info">
+      <div class="pd-info" id="pdLicWrap" style="display:none;">
         <div class="card-cap" id="pdLicNote"></div>
       </div>
       <div id="pdLinks" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -2639,7 +2650,7 @@
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.2 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.3 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -2734,7 +2745,7 @@
     /* ===== v1.5.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (내 악보·연습 기록·이용권·설정 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    const PS_APP_VERSION = "v1.5.2";
+    const PS_APP_VERSION = "v1.5.3";
     let psRefreshBusy = false;
     function psRefreshSetStatus(text) {
       const st = document.getElementById("pkRefreshStatus");
@@ -3954,7 +3965,7 @@
         menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
         menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
         menuRefreshTitle: "🔄 최신 버전 새로고침",
-        menuRefreshSub: "현재 v1.5.2 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuRefreshSub: "현재 v1.5.3 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
         tmSndWood: "우드블록",
         tmSndTick: "전자 틱",
         tmSndBeep: "뽕뽕 비프",
@@ -3994,14 +4005,15 @@
         badgeMine: "내 악보",
         badgeFree: "무료 추천",
         composerUnknown: "작곡가 미상",
-        pdLicPd: "퍼블릭 도메인 원곡이에요.",
         pdLicOwn: "AZC가 새로 편곡한 자체 악보예요.",
         pdNoLink: "자체 편곡 악보라 외부 링크는 없어요. 조판 파일은 azc.kr에서 준비 중이에요.",
         tmPromoTitle: "내 피아노 A4 조율 · 진자 메트로놈",
         tmPromoSub: "마이크로 바로 음정 측정 · 박자 사운드 3종",
         tmPromoCta: "바로 열기 ›",
-        viewCard: "⊞ 카드",
-        viewList: "☰ 목록",
+        viewCard: "카드",
+        viewList: "목록",
+        viewCardAria: "카드 보기",
+        viewListAria: "목록 보기",
         voiceSearch: "음성 검색",
         voiceListening: "음성 인식 중… 탭하면 멈춰요",
         voiceUnsupported: "이 화면에서는 음성 인식이 제한돼요. 키보드 마이크 버튼을 이용해 주세요!",
@@ -4078,7 +4090,7 @@
         menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
         menuTunerSub: "Beat practice · A4 reference · mic measure",
         menuRefreshTitle: "🔄 Force refresh (latest)",
-        menuRefreshSub: "Current v1.5.2 · Clear cache and reload (your scores and pass stay safe)",
+        menuRefreshSub: "Current v1.5.3 · Clear cache and reload (your scores and pass stay safe)",
         tmSndWood: "Woodblock",
         tmSndTick: "Digital Tick",
         tmSndBeep: "Beep Beep",
@@ -4118,14 +4130,15 @@
         badgeMine: "My Sheets",
         badgeFree: "Free Picks",
         composerUnknown: "Unknown composer",
-        pdLicPd: "Public-domain original.",
         pdLicOwn: "An original arrangement by AZC.",
         pdNoLink: "Self-arranged score with no external link yet. The sheet file is coming on azc.kr.",
         tmPromoTitle: "Tune my piano A4 · Pendulum metronome",
         tmPromoSub: "Measure pitch with the mic · 3 beat sounds",
         tmPromoCta: "Open now ›",
-        viewCard: "⊞ Cards",
-        viewList: "☰ List",
+        viewCard: "Cards",
+        viewList: "List",
+        viewCardAria: "Card view",
+        viewListAria: "List view",
         voiceSearch: "Voice search",
         voiceListening: "Listening… tap to stop",
         voiceUnsupported: "Voice search isn't available on this screen. Please use the keyboard mic button!",
@@ -4202,7 +4215,7 @@
         menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
         menuTunerSub: "拍子練習・A4 基準音・マイク測定",
         menuRefreshTitle: "🔄 最新版に更新",
-        menuRefreshSub: "現在 v1.5.2 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuRefreshSub: "現在 v1.5.3 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
         tmSndWood: "ウッドブロック",
         tmSndTick: "電子ティック",
         tmSndBeep: "ビープ音",
@@ -4242,14 +4255,15 @@
         badgeMine: "マイ曲",
         badgeFree: "無料おすすめ",
         composerUnknown: "作曲者不明",
-        pdLicPd: "パブリックドメインの原曲です。",
         pdLicOwn: "AZC が新しく編曲した自社楽譜です。",
         pdNoLink: "編曲楽譜のため外部リンクはありません。楽譜ファイルは azc.kr で準備中です。",
         tmPromoTitle: "ピアノのA4調律・振り子メトロノーム",
         tmPromoSub: "マイクで音程をすぐ測定・拍子サウンド3種",
         tmPromoCta: "今すぐ開く ›",
-        viewCard: "⊞ カード",
-        viewList: "☰ リスト",
+        viewCard: "カード",
+        viewList: "リスト",
+        viewCardAria: "カード表示",
+        viewListAria: "リスト表示",
         voiceSearch: "音声検索",
         voiceListening: "音声認識中… タップで停止",
         voiceUnsupported: "この画面では音声認識が使えません。キーボードのマイクボタンをご利用ください！",
@@ -4379,8 +4393,10 @@
       const tpTitleEl = document.getElementById("tmPromoTitle"); if (tpTitleEl) tpTitleEl.textContent = t.tmPromoTitle;
       const tpSubEl = document.getElementById("tmPromoSub"); if (tpSubEl) tpSubEl.textContent = t.tmPromoSub;
       const tpCtaEl = document.getElementById("tmPromoCta"); if (tpCtaEl) tpCtaEl.textContent = t.tmPromoCta;
-      const vwCardEl = document.getElementById("viewCard"); if (vwCardEl) vwCardEl.textContent = t.viewCard;
-      const vwListEl = document.getElementById("viewList"); if (vwListEl) vwListEl.textContent = t.viewList;
+      const vwCardEl = document.getElementById("viewCard");
+      if (vwCardEl) { const l = vwCardEl.querySelector(".vt-lbl"); if (l) l.textContent = t.viewCard; else vwCardEl.textContent = t.viewCard; vwCardEl.setAttribute("aria-label", t.viewCardAria || t.viewCard); }
+      const vwListEl = document.getElementById("viewList");
+      if (vwListEl) { const l = vwListEl.querySelector(".vt-lbl"); if (l) l.textContent = t.viewList; else vwListEl.textContent = t.viewList; vwListEl.setAttribute("aria-label", t.viewListAria || t.viewList); }
       const dHeroSrcLangEl = document.getElementById("dHeroSrc"); if (dHeroSrcLangEl) dHeroSrcLangEl.textContent = t.badgeMine || "";
       if (typeof psVoiceApplyUi === "function") psVoiceApplyUi();
       if (typeof renderPdCounts === "function") renderPdCounts();
@@ -4765,7 +4781,7 @@
     function pdLicenseNote(p) {
       const tU = UI_LANG[currentLang] || UI_LANG.ko;
       if (p.s && String(p.s).indexOf("자체") === 0) return tU.pdLicOwn || "AZC가 새로 편곡한 자체 악보예요.";
-      return tU.pdLicPd || "퍼블릭 도메인 원곡이에요.";
+      return "";
     }
 
 
@@ -4904,7 +4920,10 @@
       if (typeof psHeroApply === "function") psHeroApply("pdHero", "pdHeroCover", "free", p);
       document.getElementById("pdEnTitle").textContent = p.en + " · No." + p.no;
       const licEl = document.getElementById("pdLicNote");
-      if (licEl) licEl.textContent = pdLicenseNote(p);
+      const licTxt = pdLicenseNote(p);
+      if (licEl) licEl.textContent = licTxt;
+      const licWrap = document.getElementById("pdLicWrap");
+      if (licWrap) licWrap.style.display = licTxt ? "" : "none";
       const links = [];
       const linkUrl = p.mu || p.iu || "";
       if (linkUrl) links.push(`<a class="btn-ghost" href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tU.openLink || "악보 열기")}</a>`);
@@ -4948,7 +4967,7 @@
       const pl = document.getElementById("pdList");
       if (pl) pl.style.display = isMine ? "none" : "";
       const si = document.getElementById("searchInput");
-      if (si) si.placeholder = isFree ? "곡명, 작곡가, 영문 제목 검색" : "곡명, 아티스트, 장르 검색";
+      if (si) si.placeholder = isFree ? "곡명, 작곡가, 제목 검색" : "곡명, 아티스트, 장르 검색";
       renderCurrent();
     }
 
@@ -5560,7 +5579,7 @@
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         refreshTitle: `🔄 최신 버전 새로고침`,
-        refreshSub: `현재 v1.5.2 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
+        refreshSub: `현재 v1.5.3 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
         refreshBusy: `최신 버전으로 새로고침 중...`,
         refreshDone: `최신 버전입니다`,
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
@@ -5570,7 +5589,7 @@
           { keys: ["언제까지", "언제", "만료", "유효", "유효기간", "1년", "1개월", "30일", "365일", "yt2027", "azc2027", "기간", "마감", "선물", "무료"], q: `언제까지 무료로 쓸 수 있나요?`, a: `2027년 1월 31일까지 선물 링크로 등록하시면 됩니다.\nYT2027(영통피아노·청기와가든 고객님)·AZC2027(azc.kr 방문자) 모두 등록일+1년 동안 무료로 사용 가능하며, 정확한 만료 날짜는 ≡ 메뉴 안 선물 카드에서 바로 확인하실 수 있어요.` },
           { keys: ["업데이트", "최신 버전", "최신버전", "새 버전", "새버전", "구버전", "구 버전", "옛 버전", "옛버전", "버전", "새로고침", "강력 새로고침", "강력새로고침", "캐시", "캐시 삭제", "안 바뀜", "안바뀜", "바뀌지 않", "update", "refresh", "cache", "latest", "new version", "old version", "version", "更新", "最新版", "キャッシュ", "リロード", "再読み込み"], q: `앱이 예전 버전 그대로일 때 어떻게 최신 버전으로 바꾸나요?`, a: `≡ 메뉴 맨 위의 「🔄 최신 버전 새로고침」 버튼을 한 번 누르면 돼요.\n캐시만 비우고 다시 열기 때문에 저장된 내 악보·연습 기록·이용권은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키를 몰라도 괜찮아요.\n이 도우미 창 안의 「🔄 최신 버전 새로고침」 버튼도 똑같이 동작해요.` },
         ],
-        viz: {"freeTitle": "무료로 지금 바로 — 무료 추천 50곡 + 내 곡 20곡", "freeAria": "퍼블릭 도메인 50곡과 내 곡 20곡 무료", "freePd": "퍼블릭 도메인", "freeMine": "내 곡", "freeNote": "무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 지금 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["무료 추천 100곡+", "내 곡 무제한", "PC↔폰 동기화"]},
+        viz: {"freeTitle": "무료로 지금 바로 — 무료 추천 50곡 + 내 곡 20곡", "freeAria": "무료 추천 50곡과 내 곡 20곡 무료", "freePd": "무료 추천", "freeMine": "내 곡", "freeNote": "무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 지금 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["무료 추천 100곡+", "내 곡 무제한", "PC↔폰 동기화"]},
         aboutTitle: `해바가 알려주는 AZC 악보집`,
         aboutIntro: `AZC 악보집은 피아노 악보를 모아 두고 연습 상태·난이도·연습 횟수를 기록하는 악보장이에요. 아래 핵심만 알면 금방 익숙해져요.`,
         aboutCards: [
@@ -5696,7 +5715,7 @@
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         refreshTitle: `🔄 Force refresh (latest)`,
-        refreshSub: `Current v1.5.2 · Clear cache and reload — your scores and pass stay safe`,
+        refreshSub: `Current v1.5.3 · Clear cache and reload — your scores and pass stay safe`,
         refreshBusy: `Refreshing to the latest version...`,
         refreshDone: `You're on the latest version`,
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
@@ -5706,7 +5725,7 @@
           { keys: ["how long", "until", "when", "expire", "expires", "expiry", "expiration", "1 year", "one year", "1 month", "one month", "30 days", "365 days", "yt2027", "azc2027", "period", "gift", "free"], q: `How long can I use it for free?`, a: `Register through the gift link by January 31, 2027.\nBoth YT2027 (Yeongtong Piano · Chungkiwa Garden customers) and AZC2027 (azc.kr visitors) give 1 year from registration. You can check the exact expiry date right in the gift card inside the ≡ menu.` },
           { keys: ["update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "not changing", "still old", "更新", "最新版", "キャッシュ", "リロード"], q: `The app still looks like an old version — how do I get the latest one?`, a: `Tap 「🔄 Force refresh (latest)」 at the top of the ≡ menu once.\nIt only clears the cache and reloads, so your saved scores, practice records and pass stay exactly as they are. No keyboard shortcut like Ctrl+Shift+R needed.\nThe 「🔄 Force refresh (latest)」 button inside this helper does the same.` },
         ],
-        viz: {"freeTitle": "Free right now — Free Picks 50 songs + 20 of your own", "freeAria": "50 public-domain songs and 20 own songs free", "freePd": "Public domain", "freeMine": "My songs", "freeNote": "Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) are available now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["Free Picks 100+ songs", "Unlimited own songs", "PC↔phone sync"]},
+        viz: {"freeTitle": "Free right now — Free Picks 50 songs + 20 of your own", "freeAria": "50 Free Picks songs and 20 own songs free", "freePd": "Free Picks", "freeMine": "My songs", "freeNote": "Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) are available now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["Free Picks 100+ songs", "Unlimited own songs", "PC↔phone sync"]},
         aboutTitle: `Haeba explains AZC Sheet music`,
         aboutIntro: `AZC Sheet music is your piano sheet library where you keep scores and record practice status, difficulty and practice counts. These few points are all you need to get started.`,
         aboutCards: [
@@ -5832,7 +5851,7 @@
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         refreshTitle: `🔄 最新版に更新`,
-        refreshSub: `現在 v1.5.2 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
+        refreshSub: `現在 v1.5.3 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
         refreshBusy: `最新版に更新中...`,
         refreshDone: `最新版です`,
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
@@ -5842,7 +5861,7 @@
           { keys: ["いつまで", "期限", "有効期限", "1年", "1か月", "1ヶ月", "1カ月", "30日", "365日", "yt2027", "azc2027", "期間", "無料", "ギフト", "何日"], q: `いつまで無料で使えますか？`, a: `2027年1月31日までにギフトリンクから登録すれば対象です。\nYT2027（ヨントン・ピアノ・チョンギワガーデンのお客様）・AZC2027（azc.kr 訪問者）のどちらも登録日+1年間、無料でご利用いただけます。正確な有効期限は ≡ メニュー内のギフトカードですぐに確認できます。` },
           { keys: ["更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ", "キャッシュ削除", "更新されない", "変わらない", "update", "refresh", "cache", "latest", "version"], q: `アプリが古いバージョンのままです。どうやって最新版にしますか？`, a: `≡メニュー上部の「🔄 最新版に更新」を1回押してください。\nキャッシュだけを消して再読み込みするので、保存した楽譜・練習記録・利用券はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。\nこのヘルパー内の「🔄 最新版に更新」ボタンも同じように動きます。` },
         ],
-        viz: {"freeTitle": "今すぐ無料 — 無料おすすめ 50曲 + マイ曲 20曲", "freeAria": "パブリックドメイン50曲とマイ曲20曲が無料", "freePd": "パブリックドメイン", "freeMine": "マイ曲", "freeNote": "無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["無料おすすめ 100曲+", "マイ曲 無制限", "PC↔スマホ同期"]},
+        viz: {"freeTitle": "今すぐ無料 — 無料おすすめ 50曲 + マイ曲 20曲", "freeAria": "無料おすすめ50曲とマイ曲20曲が無料", "freePd": "無料おすすめ", "freeMine": "マイ曲", "freeNote": "無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["無料おすすめ 100曲+", "マイ曲 無制限", "PC↔スマホ同期"]},
         aboutTitle: `ヘバが教える AZC 楽譜集`,
         aboutIntro: `AZC 楽譜集は、ピアノ楽譜をまとめて練習状態・難易度・練習回数を記録する楽譜帳です。下のポイントだけ押さえればすぐに慣れます。`,
         aboutCards: [
