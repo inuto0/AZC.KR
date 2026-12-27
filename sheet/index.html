@@ -1341,6 +1341,7 @@
     .pk-gift-msg.ok { color: var(--pk-green-t); background: var(--pk-green-bg); border: 1px solid var(--pk-green); }
     .pk-gift-note { font-size: 11.5px; font-weight: 700; line-height: 1.5; color: var(--pk-orange-t); }
     .pk-gift-example { font-size: 12px; line-height: 1.55; color: var(--text); background: var(--pk-blue-bg); border-radius: 10px; padding: 8px 10px; }
+    .pk-gift-ended { padding: 10px 12px; border-radius: 12px; background: var(--fill); border: 1px solid rgba(128, 128, 128, 0.26); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
     .pk-gift-banner { padding: 10px 12px; border-radius: 12px; background: var(--pk-green-bg); border: 1px solid var(--pk-green); color: var(--pk-green-t); font-size: 12.5px; font-weight: 700; line-height: 1.5; }
     .pk-gift-code { font-size: 12.5px; color: var(--pk-green-t); font-weight: 700; }
     .pk-gift-code b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.03em; }
@@ -1552,6 +1553,35 @@
       .sponsor-bar a { color: #D6D1C5; }
     }
 
+    /* ===== v1.5.4: 🎁 공유 시트 (2갈래: 📤 이 앱 공유하기 · 🎁 AZC X Beta 100 무료 초대) + 헤더 🎁 ===== */
+    #shareBackdrop { z-index: 9100; }
+    .sh-sheet { gap: 12px; }
+    .sh-sec { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px; border-radius: 16px; border: 1.5px solid rgba(128, 128, 128, 0.26); background: var(--fill); }
+    .sh-sec-app { background: linear-gradient(150deg, rgba(29, 99, 216, 0.10), rgba(29, 99, 216, 0.03)); border-color: rgba(29, 99, 216, 0.30); }
+    .sh-head { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .sh-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; color: var(--text); }
+    .sh-name { font-size: 12.5px; font-weight: 800; line-height: 1.35; color: var(--blue); }
+    .sh-msg { margin: 0; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--quiet); word-break: keep-all; overflow-wrap: anywhere; }
+    .sh-url { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(128, 128, 128, 0.28); background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: break-all; user-select: all; -webkit-user-select: all; }
+    .sh-actions { display: flex; gap: 8px; min-width: 0; }
+    .sh-btn { appearance: none; -webkit-appearance: none; flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid rgba(128, 128, 128, 0.28); background: var(--card); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 800; line-height: 1.2; cursor: pointer; }
+    .sh-btn.primary { background: var(--key); color: var(--on-key); border-color: transparent; }
+    .sh-btn:active { transform: scale(0.98); }
+    .sh-status { min-height: 18px; margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--green); text-align: center; }
+    .sh-status:empty { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .sh-sec-app { background: linear-gradient(150deg, rgba(110, 168, 255, 0.16), rgba(110, 168, 255, 0.04)); border-color: rgba(110, 168, 255, 0.38); }
+    }
+    .hero-gift-btn { font-size: 18px; line-height: 1; }
+    @media (max-width: 440px) {
+      .hero-top { gap: 4px; }
+      .hero-brand { gap: 5px !important; }
+      #heroTitleText { font-size: 15.5px !important; }
+      .hero-ver { padding: 2px 4px !important; font-size: 10px !important; }
+      .hero-actions { gap: 4px; }
+      .hero-icon-btn { width: 38px; height: 38px; }
+      .hero-menu-btn { width: 42px; height: 42px; }
+    }
     /* ===== ≡ 메뉴 시트 ===== */
     .menu-list {
       display: flex;
@@ -1914,12 +1944,13 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.3</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.4</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
           </button>
+          <button class="hero-icon-btn hero-gift-btn" id="btnHdrGift" type="button" aria-label="공유 · 초대" title="공유 · 초대">🎁</button>
           <button class="hero-menu-btn" id="btnMenu" type="button" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="menuBackdrop" aria-expanded="false">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
           </button>
@@ -2042,7 +2073,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.3</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.4</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2209,7 +2240,15 @@
         <button class="menu-item" id="btnMenuRefresh" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</span>
-            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.3 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.4 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+
+        <button class="menu-item" id="btnMenuInvite" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuInviteTitle">🎁 친구 초대하기</span>
+            <span class="menu-item-sub" id="menuInviteSub">이 앱 공유 · Beta 100 초대</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2325,6 +2364,40 @@
         </a>
         <p class="menu-credit">제작 자문: <a href="https://www.azc.kr/piano/" target="_blank" rel="noopener noreferrer">영통피아노조율</a> · <a href="tel:050714541109">📞 0507-1454-1109</a></p>
       </nav>
+    </div>
+  </div>
+
+  <!-- v1.5.4 공유 시트 (2갈래: 📤 이 앱 공유하기 · 🎁 AZC X Beta 100 무료 초대) -->
+  <div class="backdrop" id="shareBackdrop" role="dialog" aria-modal="true" aria-labelledby="shareTitle" aria-hidden="true">
+    <div class="sheet sh-sheet" id="shareSheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="shareTitle">공유 · 초대</h2>
+        <button class="icon-btn" id="shareClose" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <section class="sh-sec sh-sec-app" aria-labelledby="shAppTitle">
+        <div class="sh-head">
+          <h3 class="sh-title" id="shAppTitle">📤 이 앱 공유하기</h3>
+          <span class="sh-name" id="shAppName">AZC 악보집</span>
+        </div>
+        <p class="sh-msg" id="shAppMsg">무료 추천 50곡 + 내 곡 20곡, 연습 기록·메트로놈·A4 조율까지 담은 피아노 악보집이에요.</p>
+        <div class="sh-url" id="shAppUrl">https://www.azc.kr/sheet/</div>
+        <div class="sh-actions">
+          <button class="sh-btn primary" id="shAppCopy" type="button" aria-label="AZC 악보집 링크 복사">복사</button>
+          <button class="sh-btn" id="shAppShare" type="button" aria-label="AZC 악보집 공유">공유</button>
+        </div>
+      </section>
+      <section class="sh-sec" aria-labelledby="shBetaTitle">
+        <h3 class="sh-title" id="shBetaTitle">🎁 AZC X Beta 100 무료 초대</h3>
+        <p class="sh-msg" id="shBetaMsg">공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.</p>
+        <div class="sh-url" id="shBetaUrl">https://www.azc.kr/beta100.html?ref=R-VRY4WU</div>
+        <div class="sh-actions">
+          <button class="sh-btn" id="shBetaCopy" type="button" aria-label="Beta 100 초대 링크 복사">복사</button>
+          <button class="sh-btn" id="shBetaShare" type="button" aria-label="Beta 100 초대 링크 공유">공유</button>
+        </div>
+      </section>
+      <p class="sh-status" id="shStatus" role="status" aria-live="polite"></p>
     </div>
   </div>
 
@@ -2650,7 +2723,7 @@
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.3 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.4 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -2745,7 +2818,7 @@
     /* ===== v1.5.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (내 악보·연습 기록·이용권·설정 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    const PS_APP_VERSION = "v1.5.3";
+    const PS_APP_VERSION = "v1.5.4";
     let psRefreshBusy = false;
     function psRefreshSetStatus(text) {
       const st = document.getElementById("pkRefreshStatus");
@@ -3965,7 +4038,9 @@
         menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
         menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
         menuRefreshTitle: "🔄 최신 버전 새로고침",
-        menuRefreshSub: "현재 v1.5.3 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuRefreshSub: "현재 v1.5.4 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuInviteTitle: "🎁 친구 초대하기",
+        menuInviteSub: "이 앱 공유 · Beta 100 초대",
         tmSndWood: "우드블록",
         tmSndTick: "전자 틱",
         tmSndBeep: "뽕뽕 비프",
@@ -4090,7 +4165,9 @@
         menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
         menuTunerSub: "Beat practice · A4 reference · mic measure",
         menuRefreshTitle: "🔄 Force refresh (latest)",
-        menuRefreshSub: "Current v1.5.3 · Clear cache and reload (your scores and pass stay safe)",
+        menuRefreshSub: "Current v1.5.4 · Clear cache and reload (your scores and pass stay safe)",
+        menuInviteTitle: "🎁 Invite a friend",
+        menuInviteSub: "Share this app · Beta 100 invite",
         tmSndWood: "Woodblock",
         tmSndTick: "Digital Tick",
         tmSndBeep: "Beep Beep",
@@ -4215,7 +4292,9 @@
         menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
         menuTunerSub: "拍子練習・A4 基準音・マイク測定",
         menuRefreshTitle: "🔄 最新版に更新",
-        menuRefreshSub: "現在 v1.5.3 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuRefreshSub: "現在 v1.5.4 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuInviteTitle: "🎁 友だちを招待",
+        menuInviteSub: "このアプリを共有 · Beta 100 招待",
         tmSndWood: "ウッドブロック",
         tmSndTick: "電子ティック",
         tmSndBeep: "ビープ音",
@@ -4350,6 +4429,9 @@
       const menuTunerSubEl = document.getElementById("menuTunerSub"); if (menuTunerSubEl) menuTunerSubEl.textContent = t.menuTunerSub;
       const menuRefreshTitleEl = document.getElementById("menuRefreshTitle"); if (menuRefreshTitleEl) menuRefreshTitleEl.textContent = t.menuRefreshTitle || "";
       const menuRefreshSubEl = document.getElementById("menuRefreshSub"); if (menuRefreshSubEl) menuRefreshSubEl.textContent = t.menuRefreshSub || "";
+      const menuInviteTitleEl = document.getElementById("menuInviteTitle"); if (menuInviteTitleEl) menuInviteTitleEl.textContent = t.menuInviteTitle || "";
+      const menuInviteSubEl = document.getElementById("menuInviteSub"); if (menuInviteSubEl) menuInviteSubEl.textContent = t.menuInviteSub || "";
+      if (typeof psShareApplyLang === "function") psShareApplyLang();
       document.getElementById("btnSaveTitle").textContent = t.save;
       const menuAddTitleEl = document.getElementById("menuAddTitle"); if (menuAddTitleEl) menuAddTitleEl.textContent = t.menuAddTitle || "";
       const menuAddSubEl = document.getElementById("menuAddSub"); if (menuAddSubEl) menuAddSubEl.textContent = t.menuAddSub || "";
@@ -5579,14 +5661,14 @@
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         refreshTitle: `🔄 최신 버전 새로고침`,
-        refreshSub: `현재 v1.5.3 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
+        refreshSub: `현재 v1.5.4 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
         refreshBusy: `최신 버전으로 새로고침 중...`,
         refreshDone: `최신 버전입니다`,
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
         faqNoMatch: `찾는 답이 없나요? 아래 피클에서 직접 물어보세요!`,
         faq: [
           { keys: ["초록", "초록 바", "등록", "활성화", "회원가입", "가입", "상단", "선물", "선물 링크", "자동 등록", "무료"], q: `상단 초록 바가 뜨면 등록된 건가요? 회원가입을 또 해야 하나요?`, a: `네, 초록 바가 떴다면 이미 등록(적용) 완료된 상태입니다!\n따로 아이디·비밀번호 회원가입이나 코드를 다시 입력할 필요 없이, 선물 링크를 누른 순간 이 브라우저에 자동 등록되어 바로 내 곡 무제한을 쓰실 수 있어요.` },
-          { keys: ["언제까지", "언제", "만료", "유효", "유효기간", "1년", "1개월", "30일", "365일", "yt2027", "azc2027", "기간", "마감", "선물", "무료"], q: `언제까지 무료로 쓸 수 있나요?`, a: `2027년 1월 31일까지 선물 링크로 등록하시면 됩니다.\nYT2027(영통피아노·청기와가든 고객님)·AZC2027(azc.kr 방문자) 모두 등록일+1년 동안 무료로 사용 가능하며, 정확한 만료 날짜는 ≡ 메뉴 안 선물 카드에서 바로 확인하실 수 있어요.` },
+          { keys: ["언제까지", "언제", "만료", "유효", "유효기간", "1년", "1개월", "30일", "365일", "yt2027", "azc2027", "기간", "마감", "선물", "무료"], q: `언제까지 무료로 쓸 수 있나요?`, a: `2027년 1월 31일까지 선물 링크로 등록하시면 됩니다.\nYT2027·AZC2027 모두 등록일+1년 동안 무료로 사용 가능하며, 정확한 만료 날짜는 ≡ 메뉴 안 선물 카드에서 바로 확인하실 수 있어요.\n기간이 끝나도 저장해 둔 악보·연습 기록은 그대로 남고 기본 무료로 조용히 전환돼요. 선물 링크를 다시 열면 오늘부터 1년으로 자연 연장돼요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr` },
           { keys: ["업데이트", "최신 버전", "최신버전", "새 버전", "새버전", "구버전", "구 버전", "옛 버전", "옛버전", "버전", "새로고침", "강력 새로고침", "강력새로고침", "캐시", "캐시 삭제", "안 바뀜", "안바뀜", "바뀌지 않", "update", "refresh", "cache", "latest", "new version", "old version", "version", "更新", "最新版", "キャッシュ", "リロード", "再読み込み"], q: `앱이 예전 버전 그대로일 때 어떻게 최신 버전으로 바꾸나요?`, a: `≡ 메뉴 맨 위의 「🔄 최신 버전 새로고침」 버튼을 한 번 누르면 돼요.\n캐시만 비우고 다시 열기 때문에 저장된 내 악보·연습 기록·이용권은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키를 몰라도 괜찮아요.\n이 도우미 창 안의 「🔄 최신 버전 새로고침」 버튼도 똑같이 동작해요.` },
         ],
         viz: {"freeTitle": "무료로 지금 바로 — 무료 추천 50곡 + 내 곡 20곡", "freeAria": "무료 추천 50곡과 내 곡 20곡 무료", "freePd": "무료 추천", "freeMine": "내 곡", "freeNote": "무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 지금 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["무료 추천 100곡+", "내 곡 무제한", "PC↔폰 동기화"]},
@@ -5692,20 +5774,22 @@
         giftGs3Title: `3. 1년 무료 사용권 적용 완료`,
         giftGs3Sub: `🎁 내 곡 무제한 초록 배지 ON!`,
         giftCampaignOk: `🎁 영통피아노조율 새해 선물! AZC 악보집 확장팩 적용 완료! (2027-01-31까지 등록 무료)`,
-        giftCampaignExpired: `새해 선물 코드(YT2027) 등록 기간(2027-01-31)이 종료됐어요.`,
+        giftCampaignExpired: `새해 선물 코드(YT2027) 등록 기간이 끝났어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
         giftYearBadge: `🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)`,
         giftYearOnTitle: `🎁 1년 무료 사용권 적용 완료 · 사용 중`,
         giftYearOnDesc: `영통피아노조율 새해 선물 — 확장팩(₩10,000)을 1년 무료로 이용할 수 있어요. ({date}까지 · 내 곡 무제한)`,
         giftYearMenuSub: `조율 고객 감사 선물 · 1년 무료 이용권 ({date}까지)`,
         giftYearToast: `🎁 영통피아노조율 새해 선물! AZC 악보집 1년 무료 확장팩 적용 완료 · 사용 중 ({date}까지)`,
-        giftYearExpiredToast: `🎁 1년 무료 이용권 기간({date})이 끝나 무료 이용으로 돌아갔어요.`,
-        giftMonthCampaignExpired: `새해 선물 코드(AZC2027) 등록 기간(2027-01-31)이 종료됐어요.`,
+        giftYearExpiredToast: `🎁 1년 무료 혜택이 끝나 기본 무료로 전환됐어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
+        giftRenewedToast: `선물 혜택이 연장되었어요! ({date}까지 · 기존 악보 그대로)`,
+        giftEndedNote: `이전 선물 혜택이 끝나 기본 무료로 이용 중이에요. 저장해 둔 악보·연습 기록은 그대로예요. 새 선물 링크를 다시 받으면 오늘부터 1년으로 연장돼요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
+        giftMonthCampaignExpired: `새해 선물 코드(AZC2027) 등록 기간이 끝났어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
         giftMonthBadge: `🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)`,
         giftMonthOnTitle: `🎁 1년 무료 사용권 적용 완료 · 사용 중!`,
         giftMonthOnDesc: `AZC 새해 선물 — 확장팩(₩10,000)을 1년 무료로 이용할 수 있어요. ({date}까지 · 내 곡 무제한)`,
         giftMonthMenuSub: `AZC 새해 선물 · 1년 무료 이용권 ({date}까지)`,
         giftMonthToast: `🎁 새해 선물! AZC 악보집 1년 무료 사용권 적용 완료 · 사용 중! ({date}까지)`,
-        giftMonthExpiredToast: `🎁 1년 무료 이용권 기간({date})이 끝나 무료 이용으로 돌아갔어요.`,
+        giftMonthExpiredToast: `🎁 1년 무료 혜택이 끝나 기본 무료로 전환됐어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
         adPiano: `수원·영통·망포 출장 피아노 조율 · <b>영통피아노조율</b>`,
         adHaeba: `부자로 가는 나침반 · <b>로그인 없이 묻는 주식 AI 해바</b>`,
         adPlanner: `목표 월수익 역산 · <b>월1천수익플래너</b>`,
@@ -5715,14 +5799,14 @@
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         refreshTitle: `🔄 Force refresh (latest)`,
-        refreshSub: `Current v1.5.3 · Clear cache and reload — your scores and pass stay safe`,
+        refreshSub: `Current v1.5.4 · Clear cache and reload — your scores and pass stay safe`,
         refreshBusy: `Refreshing to the latest version...`,
         refreshDone: `You're on the latest version`,
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
         faqNoMatch: `No answer found? Ask Pickle directly below!`,
         faq: [
           { keys: ["green", "green bar", "register", "registered", "registration", "sign up", "signup", "sign-up", "activate", "activation", "already", "gift", "gift link", "free"], q: `Does the green bar at the top mean I'm registered? Do I need to sign up again?`, a: `Yes — if the green bar is showing, you are already registered (applied)!\nNo separate ID/password sign-up or re-entering the code is needed. The moment you tap the gift link, it is registered automatically in this browser and you can use unlimited own songs right away.` },
-          { keys: ["how long", "until", "when", "expire", "expires", "expiry", "expiration", "1 year", "one year", "1 month", "one month", "30 days", "365 days", "yt2027", "azc2027", "period", "gift", "free"], q: `How long can I use it for free?`, a: `Register through the gift link by January 31, 2027.\nBoth YT2027 (Yeongtong Piano · Chungkiwa Garden customers) and AZC2027 (azc.kr visitors) give 1 year from registration. You can check the exact expiry date right in the gift card inside the ≡ menu.` },
+          { keys: ["how long", "until", "when", "expire", "expires", "expiry", "expiration", "1 year", "one year", "1 month", "one month", "30 days", "365 days", "yt2027", "azc2027", "period", "gift", "free"], q: `How long can I use it for free?`, a: `Register through the gift link by January 31, 2027.\nBoth YT2027 and AZC2027 give 1 year from registration. You can check the exact expiry date right in the gift card inside the ≡ menu.\nWhen it ends, your saved sheets and practice records stay and the app quietly returns to the free plan. Open the gift link again and it renews for 1 year from that day. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr` },
           { keys: ["update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "not changing", "still old", "更新", "最新版", "キャッシュ", "リロード"], q: `The app still looks like an old version — how do I get the latest one?`, a: `Tap 「🔄 Force refresh (latest)」 at the top of the ≡ menu once.\nIt only clears the cache and reloads, so your saved scores, practice records and pass stay exactly as they are. No keyboard shortcut like Ctrl+Shift+R needed.\nThe 「🔄 Force refresh (latest)」 button inside this helper does the same.` },
         ],
         viz: {"freeTitle": "Free right now — Free Picks 50 songs + 20 of your own", "freeAria": "50 Free Picks songs and 20 own songs free", "freePd": "Free Picks", "freeMine": "My songs", "freeNote": "Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) are available now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["Free Picks 100+ songs", "Unlimited own songs", "PC↔phone sync"]},
@@ -5828,20 +5912,22 @@
         giftGs3Title: `3. 1-year free pass applied`,
         giftGs3Sub: `🎁 Unlimited own songs — green badge ON!`,
         giftCampaignOk: `🎁 Yeongtong Piano Tuning New Year gift! The AZC Sheet Expansion Pack is now applied. (Free registration until 2027-01-31)`,
-        giftCampaignExpired: `The New Year gift code (YT2027) registration period (ended 2027-01-31) is over.`,
+        giftCampaignExpired: `The New Year gift code (YT2027) registration period has ended. Your saved sheets and practice records are all still here. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
         giftYearBadge: `🎁 1-year free pass applied · Unlimited songs available (1 year from activation)`,
         giftYearOnTitle: `🎁 1-year free pass applied · In use`,
         giftYearOnDesc: `Yeongtong Piano Tuning New Year gift — the ₩10,000 Expansion Pack is free for 1 year on this device. (until {date} · unlimited own songs)`,
         giftYearMenuSub: `Thank-you gift for tuning customers · 1-year free pass (until {date})`,
         giftYearToast: `🎁 Yeongtong Piano Tuning New Year gift! AZC Sheet 1-year free Expansion Pack applied · In use (until {date})`,
-        giftYearExpiredToast: `🎁 Your 1-year free pass ({date}) has ended. You're back on the free plan.`,
-        giftMonthCampaignExpired: `The New Year gift code (AZC2027) registration period (ended 2027-01-31) is over.`,
+        giftYearExpiredToast: `🎁 Your 1-year free pass has ended — you're back on the free plan. Your saved sheets and practice records are all still here. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
+        giftRenewedToast: `Your gift benefit has been extended! (until {date} · your sheets stay as they are)`,
+        giftEndedNote: `Your previous gift benefit has ended, so you're on the free plan. Your saved sheets and practice records are all still here. Open a new gift link whenever you receive one and it renews for 1 year from that day. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
+        giftMonthCampaignExpired: `The New Year gift code (AZC2027) registration period has ended. Your saved sheets and practice records are all still here. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
         giftMonthBadge: `🎁 1-year free pass applied · Unlimited songs available (1 year from activation)`,
         giftMonthOnTitle: `🎁 1-year free pass applied · In use!`,
         giftMonthOnDesc: `AZC New Year gift — the ₩10,000 Expansion Pack is free for 1 year on this device. (until {date} · unlimited own songs)`,
         giftMonthMenuSub: `AZC New Year gift · 1-year free pass (until {date})`,
         giftMonthToast: `🎁 New Year gift! AZC Sheet 1-year free pass applied · In use! (until {date})`,
-        giftMonthExpiredToast: `🎁 Your 1-year free pass ({date}) has ended. You're back on the free plan.`,
+        giftMonthExpiredToast: `🎁 Your 1-year free pass has ended — you're back on the free plan. Your saved sheets and practice records are all still here. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
         adPiano: `Piano tuning in Suwon/Yeongtong · <b>Yeongtong Piano</b>`,
         adHaeba: `A compass to wealth · <b>Stock AI Haeba, no login needed</b>`,
         adPlanner: `Work backwards from your monthly goal · <b>₩10M Monthly Income Planner</b>`,
@@ -5851,14 +5937,14 @@
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         refreshTitle: `🔄 最新版に更新`,
-        refreshSub: `現在 v1.5.3 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
+        refreshSub: `現在 v1.5.4 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
         refreshBusy: `最新版に更新中...`,
         refreshDone: `最新版です`,
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
         faqNoMatch: `答えが見つかりませんか？下のPickleに直接聞いてみてください！`,
         faq: [
           { keys: ["緑", "緑のバー", "登録", "有効化", "会員登録", "会員", "すでに", "上部", "ギフト", "ギフトリンク", "自動登録", "無料"], q: `上部の緑のバーが出たら登録済みですか？会員登録をまたする必要がありますか？`, a: `はい、緑のバーが表示されていれば、すでに登録（適用）完了の状態です！\n別にID・パスワードの会員登録やコードの再入力は必要なく、ギフトリンクを押した瞬間にこのブラウザへ自動で登録され、すぐにマイ曲無制限をご利用いただけます。` },
-          { keys: ["いつまで", "期限", "有効期限", "1年", "1か月", "1ヶ月", "1カ月", "30日", "365日", "yt2027", "azc2027", "期間", "無料", "ギフト", "何日"], q: `いつまで無料で使えますか？`, a: `2027年1月31日までにギフトリンクから登録すれば対象です。\nYT2027（ヨントン・ピアノ・チョンギワガーデンのお客様）・AZC2027（azc.kr 訪問者）のどちらも登録日+1年間、無料でご利用いただけます。正確な有効期限は ≡ メニュー内のギフトカードですぐに確認できます。` },
+          { keys: ["いつまで", "期限", "有効期限", "1年", "1か月", "1ヶ月", "1カ月", "30日", "365日", "yt2027", "azc2027", "期間", "無料", "ギフト", "何日"], q: `いつまで無料で使えますか？`, a: `2027年1月31日までにギフトリンクから登録すれば対象です。\nYT2027・AZC2027 のどちらも登録日+1年間、無料でご利用いただけます。正確な有効期限は ≡ メニュー内のギフトカードですぐに確認できます。\n期間が終了しても保存した楽譜・練習記録はそのまま残り、無料プランへ静かに切り替わります。ギフトリンクをもう一度開くと、その日から1年間に自然に延長されます。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr` },
           { keys: ["更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ", "キャッシュ削除", "更新されない", "変わらない", "update", "refresh", "cache", "latest", "version"], q: `アプリが古いバージョンのままです。どうやって最新版にしますか？`, a: `≡メニュー上部の「🔄 最新版に更新」を1回押してください。\nキャッシュだけを消して再読み込みするので、保存した楽譜・練習記録・利用券はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。\nこのヘルパー内の「🔄 最新版に更新」ボタンも同じように動きます。` },
         ],
         viz: {"freeTitle": "今すぐ無料 — 無料おすすめ 50曲 + マイ曲 20曲", "freeAria": "無料おすすめ50曲とマイ曲20曲が無料", "freePd": "無料おすすめ", "freeMine": "マイ曲", "freeNote": "無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["無料おすすめ 100曲+", "マイ曲 無制限", "PC↔スマホ同期"]},
@@ -5964,20 +6050,22 @@
         giftGs3Title: `3. 1年無料 適用完了`,
         giftGs3Sub: `🎁 マイ曲 無制限 緑バッジ ON！`,
         giftCampaignOk: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 拡張パック 適用完了！（2027-01-31まで無料登録）`,
-        giftCampaignExpired: `新年ギフトコード（YT2027）の登録期間（2027-01-31）が終了しました。`,
+        giftCampaignExpired: `新年ギフトコード（YT2027）の登録期間が終了しました。保存した楽譜・練習記録はそのままです。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
         giftYearBadge: `🎁 1年無料 適用完了 · マイ曲無制限 利用可能（登録日+1年）`,
         giftYearOnTitle: `🎁 1年間無料 適用完了 · 利用中`,
         giftYearOnDesc: `ヨントン・ピアノ調律 新年ギフト — 拡張パック（₩10,000）を1年間無料でご利用いただけます。（{date}まで・マイ曲 無制限）`,
         giftYearMenuSub: `調律のお客様への感謝ギフト · 1年間無料利用券（{date}まで）`,
         giftYearToast: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 1年間無料 拡張パック 適用完了・利用中です。（{date}まで）`,
-        giftYearExpiredToast: `🎁 1年間無料利用券の期間（{date}）が終了し、無料プランに戻りました。`,
-        giftMonthCampaignExpired: `新年ギフトコード（AZC2027）の登録期間（2027-01-31）が終了しました。`,
+        giftYearExpiredToast: `🎁 1年間無料の特典が終了し、無料プランに戻りました。保存した楽譜・練習記録はそのままです。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
+        giftRenewedToast: `ギフト特典を延長しました！（{date}まで・既存の楽譜はそのまま）`,
+        giftEndedNote: `以前のギフト特典が終了し、無料プランで利用中です。保存した楽譜・練習記録はそのままです。新しいギフトリンクをもう一度開くと、その日から1年間に延長されます。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
+        giftMonthCampaignExpired: `新年ギフトコード（AZC2027）の登録期間が終了しました。保存した楽譜・練習記録はそのままです。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
         giftMonthBadge: `🎁 1年無料 適用完了 · マイ曲無制限 利用可能（登録日+1年）`,
         giftMonthOnTitle: `🎁 1年間無料 適用完了 · 利用中！`,
         giftMonthOnDesc: `AZC 新年ギフト — 拡張パック（₩10,000）を1年間無料でご利用いただけます。（{date}まで・マイ曲 無制限）`,
         giftMonthMenuSub: `AZC 新年ギフト · 1年間無料利用券（{date}まで）`,
         giftMonthToast: `🎁 新年ギフト！AZC 楽譜集 1年間無料 適用完了・利用中！（{date}まで）`,
-        giftMonthExpiredToast: `🎁 1年間無料利用券の期間（{date}）が終了し、無料プランに戻りました。`,
+        giftMonthExpiredToast: `🎁 1年間無料の特典が終了し、無料プランに戻りました。保存した楽譜・練習記録はそのままです。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
         adPiano: `水原・ヨントン・マンポ 出張ピアノ調律 · <b>ヨントン・ピアノ調律</b>`,
         adHaeba: `お金持ちへの羅針盤 · <b>ログイン不要の株式AI ヘバ</b>`,
         adPlanner: `目標月収から逆算 · <b>月1千万ウォン収益プランナー</b>`,
@@ -6089,6 +6177,7 @@
     const PS_CAMPAIGN_END_MS = Date.parse("2027-02-01T00:00:00+09:00"); // 2027-01-31 23:59:59 KST까지 등록 유효
     const PS_GIFT_EXPIRES_KEY = "ps_gift_expires_at"; // v1.1.2: 캠페인 무료 이용권 만료 시각(ms) = 등록 시각 + 코드별 기간
     const PS_GIFT_EXPIRED_NOTICE_KEY = "ps_gift_expired_notice";
+    const PS_GIFT_EVER_KEY = "ps_gift_ever"; // v1.5.4: 선물 혜택을 한 번이라도 받은 적 있음 (재방문 리뉴얼 판별)
     const PS_GIFT_DAY_MS = 24 * 60 * 60 * 1000;
     const PS_GIFT_YEAR_MS = 365 * PS_GIFT_DAY_MS; // YT2027·AZC2027 1년 (v1.1.10: AZC2027도 30일 → 365일)
     // v1.1.6 캠페인 코드별 정의 — family로 문구 계열(year/azc)을 분리해 YT2027과 AZC2027이 섞이지 않게 한다.
@@ -6113,6 +6202,15 @@
     }
     function psGiftExpiresAt() {
       try { const v = Number(localStorage.getItem(PS_GIFT_EXPIRES_KEY) || 0); return (isFinite(v) && v > 0) ? v : 0; } catch (e) { return 0; }
+    }
+    // v1.5.4: 선물을 한 번이라도 받은 적이 있는지 (캠페인 이용권 보유·만료 알림 기록·신규 EVER 키)
+    function psGiftEver() {
+      try {
+        if (localStorage.getItem(PS_GIFT_EVER_KEY) === "1") return true;
+        if (psCampaignDef(psLifetimeCode())) return true;
+        if (localStorage.getItem(PS_GIFT_EXPIRED_NOTICE_KEY)) return true;
+        return false;
+      } catch (e) { return false; }
     }
     function psFmtGiftDate(ms) {
       const d = new Date(Number(ms) || Date.now());
@@ -6148,6 +6246,7 @@
       if (!exp) { psCampaignExpiresAt(); return false; }
       if (Date.now() < exp) return false;
       try {
+        localStorage.setItem(PS_GIFT_EVER_KEY, "1");
         localStorage.removeItem(PS_LIFETIME_KEY);
         localStorage.removeItem(PS_LIFETIME_CODE_KEY);
         localStorage.removeItem(PS_GIFT_EXPIRES_KEY);
@@ -6156,14 +6255,16 @@
       try { seen = localStorage.getItem(PS_GIFT_EXPIRED_NOTICE_KEY) || ""; } catch (e) {}
       if (seen !== String(exp)) {
         try { localStorage.setItem(PS_GIFT_EXPIRED_NOTICE_KEY, String(exp)); } catch (e) {}
+        // v1.5.4 제휴 업장 보호: 만료 안내에는 업장·전화번호를 절대 넣지 않고 AZC 문의 창구만 안내한다. (차단·오류 없음 · 기존 악보 100% 유지)
         const d = (typeof pkT === "function") ? pkT() : {};
         const isMonth = def.family === "azc";
-        const fallback = isMonth ? "🎁 1년 무료 이용권 기간({date})이 끝나 무료 이용으로 돌아갔어요." : "🎁 1년 무료 이용권 기간({date})이 끝나 무료 이용으로 돌아갔어요.";
+        const fallback = "🎁 1년 무료 혜택이 끝나 기본 무료로 전환됐어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr";
         const msg = psGiftYearTxt(isMonth ? (d.giftMonthExpiredToast || fallback) : (d.giftYearExpiredToast || fallback), exp);
-        try { showToast(msg, 4200, "toast-long"); } catch (e) {}
+        try { showToast(msg, 6000, "toast-long"); } catch (e) {}
       }
       return true;
     }
+
     function psNormGiftCode(v) {
       const s = String(v == null ? "" : v).trim().toUpperCase();
       if (psCampaignDef(s)) return s;
@@ -6196,14 +6297,17 @@
       const def = psCampaignDef(code) || PS_CAMPAIGNS[PS_CAMPAIGN_CODE];
       const d = pkT();
       if (!ok) {
+        // v1.5.4 제휴 업장 보호: 등록 기간 종료 안내에도 업장·전화번호 없이 AZC 문의 창구만 안내한다.
+        const closedKo = "저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr";
         return def.family === "azc"
-          ? (d.giftMonthCampaignExpired || "새해 선물 코드(AZC2027) 등록 기간(2027-01-31)이 종료됐어요.")
-          : (d.giftCampaignExpired || "새해 선물 코드(YT2027) 등록 기간(2027-01-31)이 종료됐어요.");
+          ? (d.giftMonthCampaignExpired || ("새해 선물 코드(AZC2027) 등록 기간이 끝났어요. " + closedKo))
+          : (d.giftCampaignExpired || ("새해 선물 코드(YT2027) 등록 기간이 끝났어요. " + closedKo));
       }
       return def.family === "azc"
         ? psGiftYearTxt(d.giftMonthToast || "🎁 새해 선물! AZC 악보집 1년 무료 사용권 적용 완료 · 사용 중! ({date}까지)")
         : psGiftYearTxt(d.giftYearToast || "🎁 영통피아노조율 새해 선물! AZC 악보집 1년 무료 확장팩 적용 완료 · 사용 중 ({date}까지)");
     }
+
     function psTrackGiftRedeem(code, source) {
       try {
         const def = psCampaignDef(code) || PS_CAMPAIGNS[PS_CAMPAIGN_CODE];
@@ -6213,17 +6317,32 @@
     function psRedeemCampaignGift(code, source) {
       const def = psCampaignDef(code);
       if (!def) return;
-      if (!psCampaignOpen(def.code)) {
-        const expired = psCampaignToast(def.code, false);
-        psSetGiftMsg(expired, false);
-        showToast(expired, 4200, "toast-long");
+      const t = pkT();
+      if (psLifetimeUnlocked() && !psCampaignDef(psLifetimeCode())) {
+        // 1회용(평생) 이용권 보유 — 기간이 있는 캠페인 코드로 덮어쓰지 않는다.
+        if (source === "magic_link") psCleanGiftUrl();
         return;
       }
+      const wasEver = psGiftEver();
+      // v1.5.4: 캠페인 등록 기간이 지났어도, 한 번이라도 선물을 받았던 분의 재방문은 자연 리뉴얼(연장)로 이어 준다.
+      if (!psCampaignOpen(def.code) && !wasEver) {
+        const closed = psCampaignToast(def.code, false);
+        psSetGiftMsg(closed, false);
+        showToast(closed, 4800, "toast-long");
+        return;
+      }
+      const beforeExp = psCampaignExpiresAt();
       const applied = psApplyLifetimeUnlock(def.code);
+      const nowExp = psCampaignExpiresAt();
       if (source === "magic_link") psCleanGiftUrl();
-      showToast(psCampaignToast(applied ? def.code : psLifetimeCode(), true), 4200, "toast-long");
+      if (wasEver && nowExp && nowExp > beforeExp) {
+        showToast(psGiftYearTxt(t.giftRenewedToast || "선물 혜택이 연장되었어요! ({date}까지 · 기존 악보 그대로)", nowExp), 4800, "toast-long");
+      } else {
+        showToast(psCampaignToast(applied ? def.code : psLifetimeCode(), true), 4200, "toast-long");
+      }
       if (applied) psTrackGiftRedeem(def.code, source || "manual");
     }
+
     // 무료 내 곡 한도: 20곡 + 이번 달 초대 보너스(+5곡씩) · 평생 이용권 활성 시 무제한
     function psMineFreeLimit() {
       const bonus = (psRefStatus && psRefStatus.bonusSongs) ? (Number(psRefStatus.bonusSongs) || 0) : 0;
@@ -6313,7 +6432,11 @@
       const msgHtml = (psGiftMsg && psGiftMsg.text)
         ? '<div class="pk-gift-msg ' + (psGiftMsg.ok ? "ok" : "err") + '" id="pkGiftMsg" role="alert">' + pkEsc(psGiftMsg.text) + '</div>'
         : '<div class="pk-gift-msg" id="pkGiftMsg" role="alert" hidden></div>';
-      return (showBanner ? '<div class="pk-gift-banner" id="pkGiftUrlBanner">' + pkEsc(d.giftUrlBanner || "") + '</div>' : '')
+      // v1.5.4: 혜택이 끝난 뒤 다시 찾았을 때 — 오류·차단 없이, 업장·전화번호 없이 AZC 문의 창구만 안내
+      const endedNote = (typeof psGiftEver === "function" && psGiftEver())
+        ? '<div class="pk-gift-ended" id="pkGiftEndedNote">' + pkEsc(d.giftEndedNote || "이전 선물 혜택이 끝나 기본 무료로 이용 중이에요. 저장해 둔 악보·연습 기록은 그대로예요. 새 선물 링크를 다시 받으면 오늘부터 1년으로 연장돼요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr") + '</div>'
+        : '';
+      return endedNote + (showBanner ? '<div class="pk-gift-banner" id="pkGiftUrlBanner">' + pkEsc(d.giftUrlBanner || "") + '</div>' : '')
         + '<div class="pk-gift" id="pkGiftCard">'
         + '<div class="pk-gift-head">' + pkEsc(d.giftTitle || "") + '</div>'
         + '<div class="pk-gift-desc">' + pkEsc(d.giftDesc || "") + '</div>'
@@ -6345,34 +6468,34 @@
         btn.textContent = on ? (d.giftBusy || "확인 중…") : (d.giftBtn || "활성화");
       }
     }
-    // 반환값: 새 코드가 적용됐으면 true, 더 긴 기존 이용권을 지켜 그대로 뒀으면 false
+    // 반환값: 새 코드가 적용됐으면 true, 적용하지 않았으면 false
+    // v1.5.4: 재방문·재선물 리뉴얼 — 오늘+365일과 기존 만료일 중 더 긴 날짜로만 맞춘다(절대 줄이지 않음). 기존 악보·연습 기록은 손대지 않는다.
     function psApplyLifetimeUnlock(code) {
       const c = String(code || "").trim().toUpperCase();
       const def = psCampaignDef(c);
+      const isCampaign = !!def;
       let applied = true;
       let targetCode = code || "";
       let targetExp = 0;
-      if (def) {
-        targetExp = Date.now() + def.durationMs;
-        targetCode = def.code;
+      if (isCampaign) {
+        const now = Date.now();
         const prevDef = psCampaignDef(psLifetimeCode());
         const prevExp = psGiftExpiresAt();
         if (psLifetimeUnlocked() && !prevDef) {
           // 1회용(평생) 이용권 보유 — 기간이 있는 캠페인 코드로 덮어쓰지 않는다.
           applied = false;
-        } else if (psLifetimeUnlocked() && prevDef && prevExp > targetExp) {
-          // v1.1.6 안전 방어: 더 긴 만료일 유지 (YT2027 1년 이용권 위에 AZC2027(1년)이 덮어써서 기간을 줄이지 않음)
-          targetExp = prevExp;
-          targetCode = prevDef.code;
-          applied = false;
+        } else {
+          targetExp = Math.max(now + def.durationMs, prevExp || 0);
+          targetCode = def.code;
         }
       }
       try {
         if (applied) {
           localStorage.setItem(PS_LIFETIME_KEY, "1");
           localStorage.setItem(PS_LIFETIME_CODE_KEY, targetCode);
-          if (def) {
+          if (isCampaign) {
             localStorage.setItem(PS_GIFT_EXPIRES_KEY, String(targetExp));
+            localStorage.setItem(PS_GIFT_EVER_KEY, "1");
             localStorage.removeItem(PS_GIFT_EXPIRED_NOTICE_KEY);
           } else {
             localStorage.removeItem(PS_GIFT_EXPIRES_KEY);
@@ -6390,6 +6513,7 @@
       if (body) body.scrollTop = 0;
       return applied;
     }
+
     function psRedeemGift() {
       if (psGiftBusy) return;
       const d = pkT();
@@ -6434,17 +6558,26 @@
       if (g) psGiftVisitThisLoad = true; // v1.1.9: ?gift= 환영 흐름이 있으면 새 아이콘 안내 팝업은 다음 방문으로 미룬다
       const gDef = psCampaignDef(g);
       if (gDef) {
-        if (psLifetimeUnlocked()) {
-          // 이미 이용권 보유 — 더 긴 만료일(YT2027 1년 등)을 AZC2027이 덮어써서 줄이지 않도록 그대로 유지
+        const t = pkT();
+        if (psLifetimeUnlocked() && !psCampaignDef(psLifetimeCode())) {
+          // 1회용(평생) 이용권 보유 — 기간이 있는 캠페인 코드로 덮어쓰지 않는다.
           psCleanGiftUrl();
-        } else if (psCampaignOpen(gDef.code)) {
-          psApplyLifetimeUnlock(gDef.code);
+        } else if (psCampaignOpen(gDef.code) || psGiftEver()) {
+          // v1.5.4: 신규 등록 + 재방문 자연 리뉴얼 — 기존 악보·연습 기록 100% 보존, 만료일만 max(기존, 오늘+365일)로 연장 (줄이지 않음)
+          const wasEver = psGiftEver();
+          const beforeExp = psCampaignExpiresAt();
+          const applied = psApplyLifetimeUnlock(gDef.code);
+          const nowExp = psCampaignExpiresAt();
           psCleanGiftUrl();
-          showToast(psCampaignToast(gDef.code, true), 4200, "toast-long");
-          psTrackGiftRedeem(gDef.code, "magic_link");
+          if (wasEver && nowExp && nowExp > beforeExp) {
+            showToast(psGiftYearTxt(t.giftRenewedToast || "선물 혜택이 연장되었어요! ({date}까지 · 기존 악보 그대로)", nowExp), 4800, "toast-long");
+          } else {
+            showToast(psCampaignToast(gDef.code, true), 4200, "toast-long");
+          }
+          if (applied) psTrackGiftRedeem(gDef.code, "magic_link");
         } else {
           psCleanGiftUrl();
-          showToast(psCampaignToast(gDef.code, false), 4200, "toast-long");
+          showToast(psCampaignToast(gDef.code, false), 4800, "toast-long");
         }
         psUpdateLifetimeDom();
         return;
@@ -6460,6 +6593,7 @@
       }
       psUpdateLifetimeDom();
     }
+
     let pickleHelperTab = "about";
 
     /* ===== v1.2.0: 🌻 해바챗 — 해바 도우미 안 미니 채팅 탭 (클라이언트 즉답 · API 비용 0) ===== */
@@ -7260,6 +7394,89 @@
         if (e.key === "Escape" && bd.classList.contains("open")) psIconNoticeClose(false);
       });
       setTimeout(psIconNoticeOpen, 600);
+    })();
+    /* ===== v1.5.4: 🎁 공유 · 초대 시트 (2갈래) — ① 📤 이 앱 공유하기 ② 🎁 AZC X Beta 100 무료 초대 ===== */
+    var PS_SHARE_APP_URL = "https://www.azc.kr/sheet/";
+    var PS_SHARE_INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU"; // 공개 초대 링크 고정 (로그인 코드 AZC-XXXX 미포함)
+    var PS_SHARE_I18N = {
+      ko: { title: "공유 · 초대", hdrAria: "공유 · 초대", close: "닫기", appTitle: "📤 이 앱 공유하기", appName: "AZC 악보집", appMsg: "무료 추천 50곡 + 내 곡 20곡, 연습 기록·메트로놈·A4 조율까지 담은 피아노 악보집이에요.", appCopy: "복사", appShare: "공유", appCopied: "앱 공유 문구를 복사했어요!", appAriaCopy: "AZC 악보집 링크 복사", appAriaShare: "AZC 악보집 공유", betaTitle: "🎁 AZC X Beta 100 무료 초대", betaMsg: "공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.", betaCopy: "복사", betaShare: "공유", betaCopied: "초대 링크를 복사했어요!", copyFail: "복사가 안 되면 길게 눌러 직접 복사해 주세요.", betaAriaCopy: "Beta 100 초대 링크 복사", betaAriaShare: "Beta 100 초대 링크 공유", inviteMsg: "AZC X pro 무료 Beta에 초대해요 — 이 링크로 신청하면 두 분 모두 Pro 1개월 무료!" },
+      en: { title: "Share · Invite", hdrAria: "Share · Invite", close: "Close", appTitle: "📤 Share this app", appName: "AZC Sheet Music", appMsg: "A piano sheet library with 50 Free Picks + 20 own songs, practice records, a metronome and A4 tuning.", appCopy: "Copy", appShare: "Share", appCopied: "App share text copied!", appAriaCopy: "Copy AZC Sheet Music link", appAriaShare: "Share AZC Sheet Music", betaTitle: "🎁 AZC X Beta 100 Free Invite", betaMsg: "Only the public invite link is included. No login code.", betaCopy: "Copy", betaShare: "Share", betaCopied: "Invite link copied!", copyFail: "If copying fails, long-press the link to copy it.", betaAriaCopy: "Copy Beta 100 invite link", betaAriaShare: "Share Beta 100 invite link", inviteMsg: "You're invited to AZC X pro free Beta — sign up with this link and we both get 1 month of Pro free!" },
+      ja: { title: "共有・招待", hdrAria: "共有・招待", close: "閉じる", appTitle: "📤 このアプリを共有", appName: "AZC 楽譜集", appMsg: "無料おすすめ50曲＋マイ曲20曲、練習記録・メトロノーム・A4調律まで入ったピアノ楽譜集です。", appCopy: "コピー", appShare: "共有", appCopied: "アプリ共有文をコピーしました！", appAriaCopy: "AZC 楽譜集のリンクをコピー", appAriaShare: "AZC 楽譜集を共有", betaTitle: "🎁 AZC X Beta 100 無料招待", betaMsg: "公開招待リンクのみが含まれます。ログインコードは含まれません。", betaCopy: "コピー", betaShare: "共有", betaCopied: "招待リンクをコピーしました！", copyFail: "コピーできない場合は長押しでコピーしてください。", betaAriaCopy: "Beta 100 招待リンクをコピー", betaAriaShare: "Beta 100 招待リンクを共有", inviteMsg: "AZC X pro 無料 Beta へ招待します — このリンクから登録すると、お二人とも Pro 1か月無料！" }
+    };
+    function psShareT() { return PS_SHARE_I18N[currentLang] || PS_SHARE_I18N.ko; }
+    function psShareApplyLang() {
+      const t = psShareT();
+      const st = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const sa = (id, v) => { const el = document.getElementById(id); if (el) el.setAttribute("aria-label", v); };
+      st("shareTitle", t.title); sa("shareClose", t.close);
+      st("shAppTitle", t.appTitle); st("shAppName", t.appName); st("shAppMsg", t.appMsg); st("shAppCopy", t.appCopy); st("shAppShare", t.appShare);
+      sa("shAppCopy", t.appAriaCopy); sa("shAppShare", t.appAriaShare);
+      st("shBetaTitle", t.betaTitle); st("shBetaMsg", t.betaMsg); st("shBetaCopy", t.betaCopy); st("shBetaShare", t.betaShare);
+      sa("shBetaCopy", t.betaAriaCopy); sa("shBetaShare", t.betaAriaShare);
+      const g = document.getElementById("btnHdrGift");
+      if (g) { g.setAttribute("aria-label", t.hdrAria); g.title = t.hdrAria; }
+    }
+    function psShareStatus(msg) {
+      const el = document.getElementById("shStatus");
+      if (el) el.textContent = msg || "";
+      if (msg) { try { showToast(msg); } catch (e) {} }
+    }
+    function psShareGa(name, target) { try { if (typeof gtag === "function") gtag("event", name, { app: "sheet", version: PS_APP_VERSION, target: target }); } catch (e) {} }
+    function psShareCopy(text, okMsg) {
+      const t = psShareT();
+      pkCopyText(text).then((ok) => psShareStatus(ok ? okMsg : t.copyFail));
+    }
+    function psShareSend(payload, copyText, copiedMsg) {
+      const t = psShareT();
+      if (navigator.share && typeof navigator.share === "function") {
+        try {
+          const p = navigator.share(payload);
+          if (p && typeof p.catch === "function") {
+            p.catch((err) => {
+              if (err && err.name === "AbortError") return;
+              pkCopyText(copyText).then((ok) => psShareStatus(ok ? copiedMsg : t.copyFail));
+            });
+          }
+          return;
+        } catch (e) {}
+      }
+      pkCopyText(copyText).then((ok) => psShareStatus(ok ? copiedMsg : t.copyFail));
+    }
+    function psShareOpen() {
+      const bd = document.getElementById("shareBackdrop");
+      if (!bd) return;
+      psShareApplyLang();
+      const a1 = document.getElementById("shAppUrl"); if (a1) a1.textContent = PS_SHARE_APP_URL;
+      const a2 = document.getElementById("shBetaUrl"); if (a2) a2.textContent = PS_SHARE_INVITE_URL;
+      const el = document.getElementById("shStatus"); if (el) el.textContent = "";
+      bd.classList.add("open");
+      bd.setAttribute("aria-hidden", "false");
+      psShareGa("share_open", "modal");
+    }
+    function psShareClose() {
+      const bd = document.getElementById("shareBackdrop");
+      if (!bd) return;
+      bd.classList.remove("open");
+      bd.setAttribute("aria-hidden", "true");
+    }
+    (function psInitShare() {
+      const bd = document.getElementById("shareBackdrop");
+      const gb = document.getElementById("btnHdrGift");
+      const mi = document.getElementById("btnMenuInvite");
+      if (gb) gb.addEventListener("click", psShareOpen);
+      if (mi) mi.addEventListener("click", () => { closeMenu(); setTimeout(psShareOpen, 60); });
+      if (!bd) return;
+      const cl = document.getElementById("shareClose"); if (cl) cl.addEventListener("click", psShareClose);
+      bd.addEventListener("click", (e) => { if (e.target === bd) psShareClose(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bd.classList.contains("open")) psShareClose(); });
+      const c1 = document.getElementById("shAppCopy");
+      if (c1) c1.addEventListener("click", () => { const t = psShareT(); psShareGa("share_copy", "app"); psShareCopy(t.appMsg + "\n" + PS_SHARE_APP_URL, t.appCopied); });
+      const s1 = document.getElementById("shAppShare");
+      if (s1) s1.addEventListener("click", () => { const t = psShareT(); psShareGa("share_click", "app"); psShareSend({ title: t.appName, text: t.appMsg, url: PS_SHARE_APP_URL }, t.appMsg + "\n" + PS_SHARE_APP_URL, t.appCopied); });
+      const c2 = document.getElementById("shBetaCopy");
+      if (c2) c2.addEventListener("click", () => { const t = psShareT(); psShareGa("share_copy", "beta100"); psShareCopy(PS_SHARE_INVITE_URL, t.betaCopied); });
+      const s2 = document.getElementById("shBetaShare");
+      if (s2) s2.addEventListener("click", () => { const t = psShareT(); psShareGa("share_click", "beta100"); psShareSend({ title: "AZC X Beta 100", text: t.inviteMsg, url: PS_SHARE_INVITE_URL }, PS_SHARE_INVITE_URL, t.betaCopied); });
     })();
     psCleanRefreshUrl();
     psInitSheetRef();
