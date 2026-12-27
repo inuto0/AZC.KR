@@ -1775,6 +1775,98 @@
     .tn-gauge-needle.over { background: #DC2626; }
     .tn-tol-msg { line-height: 1.45; }
     .tn-tol-msg.warn { color: var(--red); font-weight: 800; }
+
+    /* ===== v1.5.0: 커버 그리드 · 리스트 전환 토글 · 튜너/메트로놈 배너 · 블러 히어로 ===== */
+    .view-bar { display: flex; justify-content: flex-end; margin-top: -2px; }
+    .view-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--fill); }
+    .view-toggle button { appearance: none; border: 0; border-radius: 999px; background: transparent; color: var(--quiet); font-family: inherit; font-size: 12px; font-weight: 800; min-height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; transition: background 120ms ease-out, color 120ms ease-out; }
+    .view-toggle button.active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14); }
+    .view-toggle button:active { transform: scale(0.97); }
+
+    /* Cover art (inline SVG / photo / PDF) */
+    .cvr { position: relative; display: block; overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .cvr > svg { display: block; width: 100%; height: 100%; }
+    .cvr.has-photo > svg { display: none; }
+
+    /* Card grid (default) */
+    .list.cover-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; align-items: start; padding: 2px 0 8px; }
+    .list.cover-grid > .list-sec-head,
+    .list.cover-grid > .mine-empty-mini,
+    .list.cover-grid > .pd-lock-banner,
+    .list.cover-grid > .card-cap { grid-column: 1 / -1; }
+    .cv-card { appearance: none; border: 0; background: transparent; padding: 0; margin: 0; font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 6px; min-width: 0; cursor: pointer; border-radius: 12px; }
+    .cv-art { width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05); transition: transform 120ms ease-out; }
+    .cv-card:active .cv-art { transform: scale(0.97); }
+    .cv-tags { position: absolute; inset: 0; pointer-events: none; }
+    .cv-lv { position: absolute; top: 6px; left: 6px; width: 22px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.9); display: grid; place-items: center; font-size: 11.5px; line-height: 1; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); }
+    .cv-src { position: absolute; top: 6px; right: 6px; padding: 2px 6px; border-radius: 999px; background: rgba(15, 23, 42, 0.55); color: #FFFFFF; font-size: 9.5px; font-weight: 800; line-height: 1.5; max-width: calc(100% - 40px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cv-src.cv-src-free { background: rgba(122, 74, 10, 0.66); }
+    .cv-ttl { font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .cv-artist { font-size: 11px; color: var(--quiet); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* List mode 48px mini cover */
+    .row-cv { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 10px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.05); }
+
+    /* Home mid promo banner (Golden Tuner feel) */
+    .tm-promo { appearance: none; width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; background: var(--card); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 18px; padding: 14px 12px 14px 16px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); cursor: pointer; transition: transform 120ms ease-out; }
+    .tm-promo:active { transform: scale(0.99); }
+    .tm-promo-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+    .tm-promo-title { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.3; letter-spacing: -0.01em; }
+    .tm-promo-sub { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+    .tm-promo-cta { margin-top: 6px; display: inline-flex; align-items: center; gap: 2px; background: #0B2149; color: #FFFFFF; font-size: 12px; font-weight: 800; padding: 6px 13px; border-radius: 999px; line-height: 1.3; white-space: nowrap; }
+    .tm-promo-art { flex: 0 0 auto; width: 82px; height: 70px; display: block; }
+    .tm-promo-art svg { display: block; width: 100%; height: 100%; }
+    @media (prefers-color-scheme: dark) {
+      .tm-promo { border-color: rgba(255, 255, 255, 0.12); background: linear-gradient(135deg, #1F2634 0%, #1B1D22 100%); box-shadow: none; }
+      .tm-promo-cta { background: #F5E7C4; color: #111214; }
+      .view-toggle button.active { background: #2C3038; color: #F4F5F7; }
+    }
+
+    /* Detail blur hero (내 악보 · 무료 추천) */
+    .d-hero { position: relative; display: flex; align-items: center; gap: 14px; margin: -20px -18px 0; padding: 18px 16px 16px; overflow: hidden; color: #FFFFFF; border-radius: 22px 22px 0 0; min-height: 126px; }
+    .d-hero-bg { position: absolute; inset: -28px; z-index: 0; background: linear-gradient(150deg, var(--hc1, #0B2149) 0%, var(--hc2, #14181F) 55%, var(--hc3, #1D3B6E) 100%); background-size: cover; background-position: center; filter: blur(22px) saturate(1.18); transform: scale(1.18); }
+    .d-hero-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8, 10, 16, 0.26) 0%, rgba(8, 10, 16, 0.52) 100%); }
+    .d-hero-cover { position: relative; z-index: 2; flex: 0 0 92px; width: 92px; height: 92px; border-radius: 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.16); }
+    .d-hero-text { position: relative; z-index: 2; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-right: 30px; }
+    .d-hero-title { color: #FFFFFF; font-size: 20px; font-weight: 800; line-height: 1.22; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .d-hero-sub { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.84); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .d-hero-en { font-size: 11.5px; color: rgba(255, 255, 255, 0.68); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .d-hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+    .d-hero .d-hero-pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3); color: #FFFFFF; font-size: 11.5px; font-weight: 800; line-height: 1.35; white-space: nowrap; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .d-hero-close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 36px; height: 36px; background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
+    .d-hero-close:hover { background: rgba(255, 255, 255, 0.3); }
+
+    @media (min-width: 700px) and (max-width: 1023px) {
+      .list.cover-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 12px; }
+    }
+    @media (min-width: 1024px) {
+      .wrap { max-width: 1080px; }
+      .list.cover-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 14px; }
+      .cv-ttl { font-size: 13.5px; }
+      .cv-artist { font-size: 12px; }
+      .tm-promo { padding: 18px 18px 18px 22px; }
+      .tm-promo-title { font-size: 17px; }
+      .tm-promo-sub { font-size: 13px; }
+      .tm-promo-art { width: 110px; height: 84px; }
+    }
+    @media (max-width: 640px) {
+      .view-toggle button { min-height: 30px; padding: 0 10px; font-size: 11.5px; }
+      .list.cover-grid { gap: 12px 10px; }
+      .card.src-all #songList:not(.cover-grid) { padding-bottom: 0; }
+      .cv-ttl { font-size: 12px; }
+      .cv-artist { font-size: 10.5px; }
+      .row-cv { flex-basis: 48px; width: 48px; height: 48px; }
+      #songList:not(.cover-grid) .row-meta > span:nth-child(3) { display: none; }
+      .tm-promo { padding: 12px 10px 12px 14px; gap: 8px; border-radius: 16px; }
+      .tm-promo-title { font-size: 14px; }
+      .tm-promo-sub { font-size: 11.5px; }
+      .tm-promo-art { width: 68px; height: 58px; }
+      .d-hero { margin: -20px -18px 0; padding: 16px 14px 14px; gap: 12px; min-height: 122px; }
+      .d-hero-cover { flex-basis: 92px; width: 92px; height: 92px; border-radius: 14px; }
+      .d-hero-title { font-size: 18px; }
+      .d-hero-sub { font-size: 12.5px; }
+      .d-hero-text { padding-right: 28px; }
+    }
   </style>
 </head>
 <body>
@@ -1793,7 +1885,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.4.0</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.0</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1856,6 +1948,12 @@
           <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
           <input class="input" id="searchInput" type="search" placeholder="곡명, 아티스트, 장르 검색">
         </div>
+        <div class="view-bar">
+          <div class="view-toggle" id="viewToggle" role="group" aria-label="보기 방식">
+            <button class="active" id="viewCard" data-view="card" type="button" aria-pressed="true">⊞ 카드</button>
+            <button id="viewList" data-view="list" type="button" aria-pressed="false">☰ 목록</button>
+          </div>
+        </div>
         <div class="chips" id="filterChips">
           <button class="chip active" data-filter="all" type="button">전체</button>
           <button class="chip" data-filter="practicing" type="button">연습중</button>
@@ -1878,6 +1976,32 @@
       </div>
       <div class="pd-note" id="pdNote" style="display:none;">무료 추천 50곡 · 확장팩 100곡+</div>
       <div class="list" id="songList"></div>
+      <button class="tm-promo" id="tmPromoBanner" type="button" aria-label="내 피아노 A4 조율 · 진자 메트로놈 바로 열기">
+        <span class="tm-promo-body">
+          <span class="tm-promo-title" id="tmPromoTitle">내 피아노 A4 조율 · 진자 메트로놈</span>
+          <span class="tm-promo-sub" id="tmPromoSub">마이크로 바로 음정 측정 · 박자 사운드 3종</span>
+          <span class="tm-promo-cta" id="tmPromoCta">바로 열기 ›</span>
+        </span>
+        <span class="tm-promo-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" focusable="false" aria-hidden="true">
+            <rect x="1" y="1" width="118" height="94" rx="18" fill="#EEF3FB"/>
+            <g transform="translate(32 54)">
+              <path d="M-21 10 A 21 21 0 0 1 21 10" fill="none" stroke="#0B2149" stroke-opacity="0.16" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M-21 10 A 21 21 0 0 1 -7 -9" fill="none" stroke="#0B2149" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M-13 10 A 13 13 0 0 1 3 -3" fill="none" stroke="#D9A93A" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="0" y1="10" x2="10" y2="-10" stroke="#D9383A" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="0" cy="10" r="4.4" fill="#0B2149"/>
+            </g>
+            <g transform="translate(88 18)">
+              <path d="M-17 58 L0 4 L17 58 Z" fill="#0B2149" opacity="0.10"/>
+              <line x1="0" y1="6" x2="9" y2="48" stroke="#0B2149" stroke-width="3.2" stroke-linecap="round"/>
+              <rect x="3" y="22" width="9" height="11" rx="2.5" transform="rotate(14 7.5 27.5)" fill="#D9A93A"/>
+              <circle cx="0" cy="6" r="3.8" fill="#0B2149"/>
+              <line x1="-15" y1="58" x2="15" y2="58" stroke="#0B2149" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.75"/>
+            </g>
+          </svg>
+        </span>
+      </button>
       <div class="list" id="pdList" style="display:none;"></div>
     </div>
     <!-- 하단 제작지원 바 (모든 화면 폭에서 하단 고정) -->
@@ -1886,18 +2010,25 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.4.0</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.0</span></div>
   </div>
 
   <!-- Detail Sheet -->
   <div class="backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-labelledby="dTitle">
     <div class="sheet">
-      <div class="sheet-head">
-        <div>
-          <h2 class="sheet-title" id="dTitle">곡명</h2>
-          <div class="card-cap" id="dSub">아티스트 · 장르</div>
+      <div class="d-hero" id="dHero">
+        <div class="d-hero-bg" aria-hidden="true"></div>
+        <div class="d-hero-shade" aria-hidden="true"></div>
+        <span class="d-hero-cover cvr" id="dHeroCover" aria-hidden="true"></span>
+        <div class="d-hero-text">
+          <h2 class="sheet-title d-hero-title" id="dTitle">곡명</h2>
+          <div class="d-hero-sub" id="dSub">아티스트 · 장르</div>
+          <div class="d-hero-pills">
+            <span class="d-hero-pill lv-badge" id="dHeroLevel">난이도</span>
+            <span class="d-hero-pill" id="dHeroSrc">내 악보</span>
+          </div>
         </div>
-        <button class="icon-btn" id="btnCloseDetail" type="button" aria-label="닫기">
+        <button class="icon-btn d-hero-close" id="btnCloseDetail" type="button" aria-label="닫기">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
       </div>
@@ -2287,18 +2418,22 @@
   <!-- PD Song Detail Sheet -->
   <div class="backdrop" id="pdBackdrop" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
     <div class="sheet">
-      <div class="sheet-head">
-        <div>
-          <h2 class="sheet-title" id="pdTitle">곡명</h2>
-          <div class="card-cap" id="pdSub">작곡가</div>
+      <div class="d-hero" id="pdHero">
+        <div class="d-hero-bg" aria-hidden="true"></div>
+        <div class="d-hero-shade" aria-hidden="true"></div>
+        <span class="d-hero-cover cvr" id="pdHeroCover" aria-hidden="true"></span>
+        <div class="d-hero-text">
+          <h2 class="sheet-title d-hero-title" id="pdTitle">곡명</h2>
+          <div class="d-hero-sub" id="pdSub">작곡가</div>
+          <div class="d-hero-en" id="pdEnTitle"></div>
+          <div class="d-hero-pills">
+            <span class="d-hero-pill lv-badge" id="pdLevelBadge">🌱 입문</span>
+            <span class="d-hero-pill" id="pdSrcPill">무료 추천</span>
+          </div>
         </div>
-        <button class="icon-btn" id="btnClosePd" type="button" aria-label="닫기">
+        <button class="icon-btn d-hero-close" id="btnClosePd" type="button" aria-label="닫기">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
-      </div>
-      <div class="pd-top">
-        <span class="lv-badge" id="pdLevelBadge">🌱 입문</span>
-        <span class="card-cap" id="pdEnTitle"></span>
       </div>
       <div class="pd-info">
         <div class="card-cap" id="pdLicNote"></div>
@@ -2558,6 +2693,453 @@
       el._t = setTimeout(() => el.classList.remove("show"), (typeof ms === "number" && ms > 0) ? ms : 1600);
     }
 
+    /* ===== v1.5.0: 오리지널 커버 아트워크 생성기 (인라인 SVG · 0원 · 0KB · 오프라인) ===== */
+    const PS_VIEW_KEY = "ps_view_mode";
+    let psViewMode = "card";
+    try { const pv = localStorage.getItem(PS_VIEW_KEY); if (pv === "list" || pv === "card") psViewMode = pv; } catch (e) {}
+
+    const PS_PALETTES = {
+      midnight: { bg: ["#0B2149", "#14181F", "#1D3B6E"], ink: "#F5E7C4", accent: "#E3BF6E", dark: true },
+      royal: { bg: ["#1E1B4B", "#312E81", "#4C1D95"], ink: "#EDE9FE", accent: "#C4B5FD", dark: true },
+      wine: { bg: ["#4A0E20", "#7B1E3A", "#3B0A18"], ink: "#FFE4E6", accent: "#F2A3B8", dark: true },
+      emerald: { bg: ["#053B33", "#0B5F52", "#022C26"], ink: "#E6FBF4", accent: "#6FD0AA", dark: true },
+      ocean: { bg: ["#0B2E4F", "#134E7A", "#1E6FA8"], ink: "#E0F2FE", accent: "#7DD3FC", dark: true },
+      noir: { bg: ["#17171A", "#2A2A2F", "#111214"], ink: "#F5F0E6", accent: "#D4AF6A", dark: true },
+      amber: { bg: ["#5C2208", "#9A4A0C", "#7A3408"], ink: "#FFF3DC", accent: "#F6C453", dark: true },
+      plum: { bg: ["#2E1065", "#581C87", "#3B0764"], ink: "#F5E8FF", accent: "#D8B4FE", dark: true },
+      forest: { bg: ["#14281D", "#1F4030", "#2D5A3F"], ink: "#ECFDF3", accent: "#A7D7A8", dark: true },
+      crimson: { bg: ["#4C0519", "#881337", "#5C0A1E"], ink: "#FFE4E6", accent: "#FB9FB0", dark: true },
+      cream: { bg: ["#FBF3E4", "#F1E1C2", "#E7D1A4"], ink: "#3B2C18", accent: "#A9772A", dark: false },
+      sage: { bg: ["#EEF4EC", "#D5E8D4", "#B9D7B6"], ink: "#20391F", accent: "#4E855A", dark: false },
+      sky: { bg: ["#EAF3FB", "#C9E0F5", "#A6C8EA"], ink: "#12304E", accent: "#2E6FB0", dark: false },
+      blush: { bg: ["#FDF0F2", "#F7D3DA", "#EDB5C3"], ink: "#4A1426", accent: "#BC4268", dark: false },
+      sand: { bg: ["#F7F1E8", "#E8DAC4", "#D4BE9C"], ink: "#3D2E1C", accent: "#94672C", dark: false },
+      lilac: { bg: ["#F4F0FC", "#DDD2F4", "#C4B2E8"], ink: "#2D1E54", accent: "#6D4BB8", dark: false }
+    };
+    const PS_LEVEL_PALETTES = {
+      intro: ["cream", "sage", "sky", "blush", "sand", "lilac"],
+      beginner: ["sage", "sky", "cream", "blush", "ocean", "amber", "sand", "emerald"],
+      intermediate: ["midnight", "emerald", "ocean", "wine", "plum", "amber", "royal", "lilac"],
+      advanced: ["noir", "midnight", "crimson", "wine", "plum", "royal", "forest", "graphite"]
+    };
+    const PS_MOOD_PALETTES = {
+      folk: ["sage", "cream", "forest", "amber", "sand"],
+      carol: ["crimson", "wine", "midnight", "noir", "royal"],
+      jazz: ["amber", "noir", "wine", "sand", "plum"],
+      night: ["midnight", "royal", "plum", "noir", "lilac"],
+      water: ["ocean", "sky", "emerald", "midnight", "sage"],
+      fire: ["crimson", "amber", "wine", "noir"],
+      dance: ["royal", "plum", "blush", "amber", "wine", "ocean"],
+      study: ["cream", "sage", "sky", "sand", "emerald", "forest"],
+      classic: ["midnight", "noir", "sand", "cream", "emerald", "royal", "amber"],
+      pop: ["blush", "sky", "amber", "ocean", "plum", "wine", "cream"],
+      ost: ["midnight", "lilac", "sky", "plum", "ocean", "royal", "sage"]
+    };
+    const PS_MOOD_MOTIFS = {
+      folk: ["botanical", "hills"],
+      carol: ["candle", "stars"],
+      jazz: ["keys", "notes"],
+      night: ["moon", "stars"],
+      water: ["waves", "rain"],
+      fire: ["candle", "arches"],
+      dance: ["arches", "keys"],
+      study: ["keys", "notes"],
+      classic: ["frame", "arches", "notes"],
+      pop: ["notes", "blossom", "waves"],
+      ost: ["stars", "moon", "notes"]
+    };
+    const PS_LV_EMOJI = { intro: "🌱", beginner: "📘", intermediate: "🔥", advanced: "👑" };
+
+    function psHash(str) {
+      let h = 2166136261;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function psMonogram(title) {
+      const m = String(title || "").match(/[A-Za-z0-9\uAC00-\uD7A3\u3040-\u30FF\u4E00-\u9FFF]/);
+      return m ? m[0].toUpperCase() : "♪";
+    }
+    function psMoodByWords(text) {
+      const t = String(text || "");
+      if (/아리랑|도라지|봉선화|그린슬리브즈|민요|전래|Arirang|Doraji|Bongseonhwa|Greensleeves|Folk/i.test(t)) return "folk";
+      if (/고요한 밤|캐럴|Silent Night|Jingle|Weihnacht|Christmas/i.test(t)) return "carol";
+      if (/엔터테이너|조플린|재즈|랙타임|Entertainer|Joplin|Jazz|Ragtime/i.test(t)) return "jazz";
+      if (/달빛|달 |Moonlight|Clair de Lune|녹턴|Nocturne|자장가|꿈|Träumerei|Rêverie|Reverie|별빛|밤의|Starlight/i.test(t)) return "night";
+      if (/빗방울|물의|뱃노래|파도|바다|호수|Raindrop|Barcarolle|Reflets|Jeux d|Gondoliera|waves?\b/i.test(t)) return "water";
+      if (/열정|촛불|불꽃|Appassionata|스케르초|Scherzo/i.test(t)) return "fire";
+      if (/왈츠|Waltz|미뉴에트|Minuet|행진|March|폴로네즈|Polonaise|무도/i.test(t)) return "dance";
+      if (/바이엘|체르니|소나티네|에튀드|연습곡|Beyer|Czerny|Sonatina|Etude|Étude/i.test(t)) return "study";
+      return "";
+    }
+    function pdMood(p) {
+      const w = psMoodByWords(String(p.kr || "") + " " + String(p.en || "") + " " + String(p.ck || ""));
+      if (w) return w;
+      if (/소나타|Sonata|교향곡|Symphony|환희의 송가|Ode to Joy/.test(String(p.kr || "") + " " + String(p.en || ""))) return "classic";
+      if (p.ck && /전래|민요/.test(p.ck)) return "folk";
+      return "classic";
+    }
+    function psMineMood(s) {
+      const w = psMoodByWords(String((s && s.title) || "") + " " + String((s && s.artist) || ""));
+      if (w) return w;
+      const cat = String((s && s.cat) || "");
+      if (cat === "ost") return "ost";
+      if (cat === "classic") return "classic";
+      return "pop";
+    }
+    function psIsLocalImage(s) {
+      if (!s || !s.localFileId) return false;
+      return String(s.localFileType || "").indexOf("image/") === 0 || /\.(png|jpe?g|gif|webp|bmp|heic|heif)$/i.test(String(s.localFileName || ""));
+    }
+    function psIsLocalPdf(s) {
+      if (!s || !s.localFileId) return false;
+      return String(s.localFileType || "") === "application/pdf" || /\.pdf$/i.test(String(s.localFileName || ""));
+    }
+    function psPickPalette(mood, lv, hash) {
+      const L = PS_LEVEL_PALETTES[lv] || PS_LEVEL_PALETTES.intermediate;
+      const M = PS_MOOD_PALETTES[mood] || [];
+      let cands = M.filter(function (id) { return L.indexOf(id) >= 0 && PS_PALETTES[id]; });
+      if (!cands.length) cands = M.filter(function (id) { return PS_PALETTES[id]; });
+      if (!cands.length) cands = L.filter(function (id) { return PS_PALETTES[id]; });
+      if (!cands.length) cands = ["midnight"];
+      return PS_PALETTES[cands[hash % cands.length]];
+    }
+    function psCoverModel(kind, data) {
+      const isFree = kind === "free";
+      const title = isFree ? (data.kr || "") : (data.title || "");
+      const artist = isFree ? (data.ck || "") : (data.artist || "");
+      const lv = isFree ? (PD_LV_TO_LEVEL[data.lv] || "beginner") : getSongLevel(data);
+      const mood = isFree ? pdMood(data) : psMineMood(data);
+      const hash = psHash(title + "|" + artist + "|" + (isFree ? "F" + data.no : "M" + (data.id || "")));
+      const hash2 = psHash(artist + "#" + title + "#" + (isFree ? "F" + data.no : "M" + (data.id || "")));
+      const pal = psPickPalette(mood, lv, hash);
+      let motifs = (PS_MOOD_MOTIFS[mood] || PS_MOOD_MOTIFS.classic).slice();
+      if (lv === "intro") {
+        const soft = motifs.filter(function (m) { return ["notes", "keys", "blossom", "hills", "stars", "waves"].indexOf(m) >= 0; });
+        if (soft.length) motifs = soft;
+      }
+      const motif = motifs[hash2 % motifs.length] || "notes";
+      return { pal: pal, motif: motif, mono: psMonogram(title) };
+    }
+
+    function psSvgNote(x, y, s, color, op) {
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="' + color + '" opacity="' + (op == null ? 0.85 : op) + '">' +
+        '<ellipse cx="0" cy="0" rx="6.6" ry="4.6" transform="rotate(-22)"/>' +
+        '<rect x="5" y="-25" width="2.2" height="25" rx="1"/>' +
+        '<path d="M7.2 -25 C 14.5 -22, 17.5 -15.5, 14.5 -7.5 C 14.5 -13.5, 11.5 -17.5, 7.2 -18.5 Z"/></g>';
+    }
+    function psSvgStar(x, y, r, color, op) {
+      return '<path d="M' + x + ' ' + (y - r) + ' Q ' + x + ' ' + y + ' ' + (x + r) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + (y + r) + ' Q ' + x + ' ' + y + ' ' + (x - r) + ' ' + y + ' Q ' + x + ' ' + y + ' ' + x + ' ' + (y - r) + ' Z" fill="' + color + '" opacity="' + (op == null ? 0.85 : op) + '"/>';
+    }
+    const PS_MOTIFS = {
+      notes: function (p) {
+        const c = p.ink, a = p.accent;
+        return '<g>' +
+          '<path d="M-12 46 C 36 12, 74 74, 122 36 S 186 16, 214 44" fill="none" stroke="' + c + '" stroke-opacity="0.30" stroke-width="1.1"/>' +
+          '<path d="M-12 55 C 36 21, 74 83, 122 45 S 186 25, 214 53" fill="none" stroke="' + c + '" stroke-opacity="0.22" stroke-width="1.1"/>' +
+          '<path d="M-12 64 C 36 30, 74 92, 122 54 S 186 34, 214 62" fill="none" stroke="' + c + '" stroke-opacity="0.16" stroke-width="1.1"/>' +
+          psSvgNote(42, 34, 1.1, a, 0.92) + psSvgNote(150, 24, 0.95, c, 0.8) + psSvgNote(178, 62, 0.78, a, 0.85) +
+          '<path d="M-12 164 C 34 142, 60 190, 108 162 S 170 152, 214 180" fill="none" stroke="' + c + '" stroke-opacity="0.26" stroke-width="1.1"/>' +
+          '<path d="M-12 173 C 34 151, 60 199, 108 171 S 170 161, 214 189" fill="none" stroke="' + c + '" stroke-opacity="0.16" stroke-width="1.1"/>' +
+          psSvgNote(152, 150, 1.0, a, 0.9) + psSvgNote(54, 172, 0.82, c, 0.75) +
+          '</g>';
+      },
+      keys: function (p) {
+        const isDark = p.dark;
+        const wk = isDark ? "#F7F2E6" : "#FFFFFF";
+        const bk = isDark ? "#0C1018" : "#2B2F36";
+        let out = '<g>';
+        const n = 11, x0 = -8, w = 20, y0 = 152;
+        out += '<rect x="-8" y="150" width="216" height="54" fill="' + (isDark ? "#0A0E16" : "#B8C4D4") + '" opacity="0.5"/>';
+        for (let i = 0; i < n; i++) out += '<rect x="' + (x0 + i * w + 0.7) + '" y="' + y0 + '" width="' + (w - 1.4) + '" height="52" rx="2.4" fill="' + wk + '" fill-opacity="' + (isDark ? 0.94 : 0.96) + '"/>';
+        for (let i = 0; i < n - 1; i++) { if ([0, 1, 3, 4, 5].indexOf(i % 7) < 0) continue; out += '<rect x="' + (x0 + (i + 1) * w - 5.8) + '" y="' + y0 + '" width="11.6" height="32" rx="2" fill="' + bk + '" fill-opacity="0.92"/>'; }
+        out += '<rect x="-8" y="148" width="216" height="4" fill="' + p.ink + '" fill-opacity="0.5"/>';
+        out += psSvgNote(150, 128, 0.9, p.accent, 0.92) + psSvgNote(58, 118, 0.78, p.ink, 0.7);
+        out += '</g>';
+        return out;
+      },
+      botanical: function (p) {
+        const c = p.ink, a = p.accent;
+        function leaf(x, y, rx, ry, rot, col, op) {
+          return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + rot + ' ' + x + ' ' + y + ')" fill="' + col + '" opacity="' + op + '"/>';
+        }
+        return '<g>' +
+          '<path d="M206 206 C 180 170, 160 142, 116 106" fill="none" stroke="' + c + '" stroke-opacity="0.55" stroke-width="1.7" stroke-linecap="round"/>' +
+          leaf(146, 150, 17, 6.6, -48, a, 0.82) +
+          leaf(172, 168, 16, 6.2, -12, a, 0.78) +
+          leaf(126, 130, 14, 5.8, -32, a, 0.8) +
+          leaf(152, 122, 13, 5.4, 6, c, 0.62) +
+          leaf(188, 180, 14, 5.8, 18, c, 0.6) +
+          leaf(110, 102, 11, 4.8, -44, a, 0.85) +
+          leaf(160, 140, 14, 5.6, 26, c, 0.6) +
+          leaf(138, 164, 13, 5.4, 10, a, 0.55) +
+          '<circle cx="122" cy="112" r="3.4" fill="' + a + '" opacity="0.9"/>' +
+          '<circle cx="176" cy="188" r="3" fill="' + c + '" opacity="0.7"/>' +
+          '<circle cx="34" cy="42" r="17" fill="none" stroke="' + c + '" stroke-opacity="0.24" stroke-width="1.1"/>' +
+          '<circle cx="52" cy="30" r="9" fill="none" stroke="' + a + '" stroke-opacity="0.45" stroke-width="1.1"/>' +
+          '</g>';
+      },
+      moon: function (p) {
+        const c = p.ink, a = p.accent, cut = p.bg[1];
+        return '<g>' +
+          '<circle cx="152" cy="46" r="36" fill="' + a + '" opacity="0.16"/>' +
+          '<circle cx="152" cy="46" r="26" fill="' + a + '" opacity="0.9"/>' +
+          '<circle cx="162" cy="38" r="22" fill="' + cut + '"/>' +
+          psSvgStar(122, 26, 4.5, c, 0.8) + psSvgStar(186, 58, 3.5, c, 0.75) + psSvgStar(136, 72, 3, a, 0.9) + psSvgStar(92, 22, 2.6, c, 0.6) +
+          '<path d="M-8 178 C 30 160, 62 170, 96 184 S 160 198, 212 176 L 212 212 L -8 212 Z" fill="' + c + '" opacity="0.10"/>' +
+          '<path d="M-8 190 C 36 176, 70 188, 110 194 S 172 200, 212 188 L 212 212 L -8 212 Z" fill="' + a + '" opacity="0.16"/>' +
+          '</g>';
+      },
+      candle: function (p) {
+        const c = p.ink, a = p.accent;
+        return '<g>' +
+          '<circle cx="156" cy="128" r="44" fill="#F6C453" opacity="0.14"/>' +
+          '<circle cx="156" cy="128" r="26" fill="#F6C453" opacity="0.16"/>' +
+          '<path d="M156 100 C 146 114, 146 126, 156 134 C 166 126, 166 114, 156 100 Z" fill="#FDE68A"/>' +
+          '<path d="M156 112 C 151 120, 151 127, 156 131 C 161 127, 161 120, 156 112 Z" fill="#FFFBEB"/>' +
+          '<line x1="156" y1="134" x2="156" y2="141" stroke="' + c + '" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<rect x="145" y="141" width="22" height="46" rx="4" fill="#F6E7C8"/>' +
+          '<path d="M145 146 C 145 152, 150 152, 150 147 C 152 155, 160 155, 160 147 L 160 143 L 145 143 Z" fill="#FFF7E4"/>' +
+          '<rect x="145" y="141" width="22" height="6" rx="2" fill="' + c + '" opacity="0.25"/>' +
+          '<ellipse cx="156" cy="188" rx="30" ry="5" fill="' + c + '" opacity="0.18"/>' +
+          psSvgStar(110, 96, 3.4, a, 0.7) + psSvgStar(196, 110, 2.8, c, 0.55) +
+          '</g>';
+      },
+      stars: function (p) {
+        const c = p.ink, a = p.accent;
+        return '<g>' +
+          '<path d="M30 40 L66 26 L96 52 L138 30 L170 54 L190 40" fill="none" stroke="' + c + '" stroke-opacity="0.35" stroke-width="1"/>' +
+          '<path d="M30 40 L54 70 L28 96" fill="none" stroke="' + c + '" stroke-opacity="0.25" stroke-width="1"/>' +
+          '<g fill="' + c + '"><circle cx="30" cy="40" r="2.6"/><circle cx="66" cy="26" r="2.2"/><circle cx="96" cy="52" r="2.8"/><circle cx="138" cy="30" r="2.2"/><circle cx="170" cy="54" r="2.8"/><circle cx="190" cy="40" r="2.2"/><circle cx="54" cy="70" r="1.8"/><circle cx="28" cy="96" r="2.2"/></g>' +
+          psSvgStar(160, 34, 6, a, 0.95) + psSvgStar(44, 58, 5, a, 0.85) + psSvgStar(178, 84, 4, c, 0.7) + psSvgStar(118, 20, 3.4, c, 0.6) + psSvgStar(150, 168, 4.4, a, 0.7) + psSvgStar(58, 164, 3.4, c, 0.55) +
+          '</g>';
+      },
+      waves: function (p) {
+        const c = p.ink, a = p.accent;
+        return '<g>' +
+          '<path d="M-10 152 C 20 136, 48 168, 80 152 S 140 136, 172 152 S 206 168, 214 152 L 214 212 L -10 212 Z" fill="' + a + '" opacity="0.22"/>' +
+          '<path d="M-10 166 C 24 150, 52 182, 86 166 S 146 150, 178 166 S 208 180, 214 166 L 214 212 L -10 212 Z" fill="' + c + '" opacity="0.16"/>' +
+          '<path d="M-10 182 C 26 168, 56 196, 92 182 S 152 168, 184 182 S 210 194, 214 182 L 214 212 L -10 212 Z" fill="' + a + '" opacity="0.3"/>' +
+          '<path d="M22 128 C 34 122, 46 134, 58 128 S 82 122, 94 128" fill="none" stroke="' + c + '" stroke-opacity="0.35" stroke-width="1.3" stroke-linecap="round"/>' +
+          '<path d="M124 112 C 134 106, 144 116, 154 110 S 172 106, 182 112" fill="none" stroke="' + a + '" stroke-opacity="0.6" stroke-width="1.3" stroke-linecap="round"/>' +
+          '<circle cx="162" cy="88" r="3.4" fill="' + a + '" opacity="0.7"/><circle cx="176" cy="74" r="2.2" fill="' + c + '" opacity="0.55"/>' +
+          '</g>';
+      },
+      frame: function (p) {
+        const c = p.ink, a = p.accent;
+        return '<g>' +
+          '<rect x="11" y="11" width="178" height="178" rx="6" fill="none" stroke="' + c + '" stroke-opacity="0.4" stroke-width="1.3"/>' +
+          '<rect x="17.5" y="17.5" width="165" height="165" rx="4" fill="none" stroke="' + a + '" stroke-opacity="0.55" stroke-width="0.9"/>' +
+          '<path d="M11 32 C 22 32, 32 22, 32 11" fill="none" stroke="' + a + '" stroke-opacity="0.6" stroke-width="1.2"/>' +
+          '<path d="M189 32 C 178 32, 168 22, 168 11" fill="none" stroke="' + a + '" stroke-opacity="0.6" stroke-width="1.2"/>' +
+          '<path d="M11 168 C 22 168, 32 178, 32 189" fill="none" stroke="' + a + '" stroke-opacity="0.6" stroke-width="1.2"/>' +
+          '<path d="M189 168 C 178 168, 168 178, 168 189" fill="none" stroke="' + a + '" stroke-opacity="0.6" stroke-width="1.2"/>' +
+          '<circle cx="100" cy="11" r="3" fill="' + a + '" opacity="0.8"/><circle cx="100" cy="189" r="3" fill="' + a + '" opacity="0.8"/><circle cx="11" cy="100" r="3" fill="' + a + '" opacity="0.8"/><circle cx="189" cy="100" r="3" fill="' + a + '" opacity="0.8"/>' +
+          psSvgStar(100, 30, 4.5, a, 0.8) +
+          '</g>';
+      },
+      blossom: function (p) {
+        const c = p.ink, a = p.accent;
+        function flower(x, y, r, col, op) {
+          let s = '<g transform="translate(' + x + ' ' + y + ')" opacity="' + op + '" fill="' + col + '">';
+          for (let i = 0; i < 5; i++) {
+            const ang = i * 72 - 90;
+            const px = Math.cos(ang * Math.PI / 180) * r;
+            const py = Math.sin(ang * Math.PI / 180) * r;
+            s += '<ellipse cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="' + (r * 0.58).toFixed(1) + '" ry="' + (r * 0.4).toFixed(1) + '" transform="rotate(' + ang.toFixed(0) + ' ' + px.toFixed(1) + ' ' + py.toFixed(1) + ')"/>';
+          }
+          s += '<circle r="' + (r * 0.28).toFixed(1) + '" fill="' + (p.dark ? "#FFFFFF" : "#FFF8EC") + '" opacity="0.85"/></g>';
+          return s;
+        }
+        return '<g>' + flower(160, 44, 20, a, 0.85) + flower(36, 42, 14, c, 0.45) + flower(176, 128, 15, c, 0.45) + flower(28, 168, 18, a, 0.8) +
+          '<path d="M150 160 C 160 176, 150 190, 166 198" fill="none" stroke="' + c + '" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>' +
+          '</g>';
+      },
+      rain: function (p) {
+        const c = p.ink, a = p.accent;
+        let drops = '';
+        const pts = [[36, 34], [62, 22], [90, 40], [118, 24], [146, 44], [172, 28], [190, 58], [24, 64], [70, 62], [132, 66]];
+        pts.forEach(function (q, i) {
+          drops += '<line x1="' + q[0] + '" y1="' + q[1] + '" x2="' + (q[0] - 6) + '" y2="' + (q[1] + 14) + '" stroke="' + (i % 2 ? a : c) + '" stroke-opacity="' + (i % 2 ? 0.75 : 0.45) + '" stroke-width="1.8" stroke-linecap="round"/>';
+        });
+        return '<g>' + drops +
+          '<circle cx="44" cy="164" r="18" fill="none" stroke="' + c + '" stroke-opacity="0.35" stroke-width="1.2"/>' +
+          '<circle cx="44" cy="164" r="9" fill="none" stroke="' + a + '" stroke-opacity="0.65" stroke-width="1.2"/>' +
+          '<circle cx="44" cy="164" r="2.6" fill="' + a + '" opacity="0.8"/>' +
+          '<circle cx="152" cy="150" r="12" fill="none" stroke="' + c + '" stroke-opacity="0.3" stroke-width="1.2"/>' +
+          '<circle cx="152" cy="150" r="2.2" fill="' + c + '" opacity="0.6"/>' +
+          '<circle cx="176" cy="174" r="7" fill="none" stroke="' + a + '" stroke-opacity="0.5" stroke-width="1.1"/>' +
+          '</g>';
+      },
+      hills: function (p) {
+        const c = p.ink, a = p.accent;
+        return '<g>' +
+          '<circle cx="150" cy="48" r="24" fill="' + a + '" opacity="0.75"/>' +
+          '<circle cx="150" cy="48" r="34" fill="' + a + '" opacity="0.14"/>' +
+          '<path d="M-8 168 C 30 138, 66 128, 102 148 C 132 164, 164 130, 212 142 L 212 212 L -8 212 Z" fill="' + c + '" opacity="0.16"/>' +
+          '<path d="M-8 184 C 36 162, 72 174, 108 180 C 146 186, 176 166, 212 172 L 212 212 L -8 212 Z" fill="' + a + '" opacity="0.24"/>' +
+          psSvgStar(34, 38, 3.4, c, 0.65) + psSvgStar(70, 56, 2.6, c, 0.5) + psSvgStar(190, 30, 2.8, c, 0.6) +
+          '</g>';
+      },
+      arches: function (p) {
+        const c = p.ink, a = p.accent;
+        let out = '<g fill="none" stroke-linecap="round">';
+        const radii = [92, 80, 68, 56];
+        radii.forEach(function (r, i) {
+          out += '<path d="M' + (100 - r) + ' 196 A ' + r + ' ' + r + ' 0 0 1 ' + (100 + r) + ' 196" stroke="' + (i % 2 ? a : c) + '" stroke-opacity="' + (i % 2 ? 0.55 : 0.28) + '" stroke-width="1.5"/>';
+        });
+        out += '<line x1="100" y1="30" x2="100" y2="104" stroke="' + a + '" stroke-opacity="0.5" stroke-width="1.2"/>';
+        out += '<line x1="100" y1="104" x2="64" y2="60" stroke="' + c + '" stroke-opacity="0.3" stroke-width="1.1"/>';
+        out += '<line x1="100" y1="104" x2="136" y2="60" stroke="' + c + '" stroke-opacity="0.3" stroke-width="1.1"/>';
+        out += '</g>';
+        return out;
+      }
+    };
+
+    function psCoverSvg(model) {
+      const pal = model.pal;
+      const art = (PS_MOTIFS[model.motif] || PS_MOTIFS.notes)(pal);
+      return '<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+        '<circle cx="170" cy="24" r="74" fill="' + pal.ink + '" opacity="0.06"/>' +
+        '<circle cx="14" cy="190" r="60" fill="' + pal.accent + '" opacity="0.10"/>' +
+        art +
+        '<g><circle cx="100" cy="102" r="50" fill="' + pal.ink + '" fill-opacity="0.07"/>' +
+        '<circle cx="100" cy="102" r="50" fill="none" stroke="' + pal.ink + '" stroke-opacity="0.28" stroke-width="1.2"/>' +
+        '<text x="100" y="128" text-anchor="middle" font-family="Hahmlet, Georgia, \'Noto Serif KR\', serif" font-size="72" font-weight="800" fill="' + pal.ink + '" fill-opacity="0.96">' + escapeHtml(model.mono) + '</text></g>' +
+        '<text x="100" y="186" text-anchor="middle" font-family="Pretendard, system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.6" fill="' + pal.ink + '" fill-opacity="0.5">AZC SHEET</text>' +
+        '</svg>';
+    }
+    function psPdfCoverSvg(model) {
+      const pal = model.pal;
+      let staff = '';
+      for (let i = 0; i < 5; i++) staff += '<line x1="66" y1="' + (98 + i * 5) + '" x2="138" y2="' + (98 + i * 5) + '" stroke="' + pal.ink + '" stroke-opacity="0.35" stroke-width="0.8"/>';
+      return '<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+        '<g transform="rotate(-4 100 100)">' +
+        '<rect x="52" y="24" width="102" height="150" rx="7" fill="#FFFFFF" opacity="0.97"/>' +
+        '<rect x="52" y="24" width="102" height="150" rx="7" fill="none" stroke="' + pal.ink + '" stroke-opacity="0.18" stroke-width="1"/>' +
+        '<path d="M134 24 L154 44 L134 44 Z" fill="' + pal.accent + '" opacity="0.55"/>' +
+        '<text x="100" y="80" text-anchor="middle" font-family="Hahmlet, Georgia, serif" font-size="30" font-weight="800" fill="#111214" opacity="0.9">' + escapeHtml(model.mono) + '</text>' +
+        staff +
+        '<circle cx="84" cy="108" r="3.6" fill="#111214" opacity="0.8"/><rect x="86.6" y="92" width="1.6" height="16" fill="#111214" opacity="0.8"/>' +
+        '<circle cx="112" cy="113" r="3.6" fill="#111214" opacity="0.8"/><rect x="114.6" y="97" width="1.6" height="16" fill="#111214" opacity="0.8"/>' +
+        '<rect x="64" y="126" width="78" height="3" rx="1.5" fill="' + pal.ink + '" opacity="0.16"/>' +
+        '<rect x="64" y="134" width="56" height="3" rx="1.5" fill="' + pal.ink + '" opacity="0.12"/>' +
+        '<rect x="108" y="146" width="36" height="18" rx="9" fill="#D9383A"/>' +
+        '<text x="126" y="158.5" text-anchor="middle" font-family="Pretendard, system-ui, sans-serif" font-size="9" font-weight="800" fill="#FFFFFF">PDF</text>' +
+        '</g>' +
+        '</svg>';
+    }
+    const PS_PHOTO_PLACEHOLDER_SVG = '<svg class="cvr-ph" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+      '<rect x="62" y="68" width="76" height="58" rx="9" fill="rgba(255,255,255,0.26)"/>' +
+      '<circle cx="84" cy="88" r="7" fill="rgba(255,255,255,0.55)"/>' +
+      '<path d="M70 118 L94 94 L110 108 L122 98 L132 118 Z" fill="rgba(255,255,255,0.5)"/>' +
+      '</svg>';
+
+    const psPhotoUrls = {};
+    async function psPhotoUrl(fileId) {
+      if (psPhotoUrls[fileId]) return psPhotoUrls[fileId];
+      try {
+        const rec = await psFileGet(fileId);
+        if (!rec || !rec.buf) return "";
+        const blob = new Blob([rec.buf], { type: rec.type || "image/jpeg" });
+        const url = URL.createObjectURL(blob);
+        psPhotoUrls[fileId] = url;
+        return url;
+      } catch (e) { return ""; }
+    }
+    function psHydratePhotoCovers(root) {
+      const scope = root || document;
+      scope.querySelectorAll("[data-photo-id]").forEach(function (el) {
+        const id = el.getAttribute("data-photo-id");
+        if (!id) return;
+        psPhotoUrl(id).then(function (url) {
+          if (!url) return;
+          el.style.backgroundImage = 'url("' + url + '")';
+          el.classList.add("has-photo");
+          if (el.classList) el.classList.remove("cvr-photo");
+          const hero = el.closest ? el.closest(".d-hero") : null;
+          if (hero) {
+            hero.classList.add("has-photo");
+            const bg = hero.querySelector(".d-hero-bg");
+            if (bg) bg.style.backgroundImage = 'url("' + url + '")';
+          }
+        });
+      });
+    }
+    function psCoverMarkup(kind, data, cls, extra) {
+      const model = psCoverModel(kind, data);
+      const pal = model.pal;
+      const grad = "background:linear-gradient(155deg," + pal.bg[0] + " 0%," + pal.bg[1] + " 52%," + pal.bg[2] + " 100%)";
+      const open = '<span class="' + cls + ' cvr" style="' + grad + '">';
+      const close = (extra || "") + '</span>';
+      if (kind === "mine" && data && data.localFileId) {
+        if (psIsLocalImage(data)) {
+          return '<span class="' + cls + ' cvr cvr-photo" data-photo-id="' + escapeHtml(data.localFileId) + '" style="' + grad + '">' + PS_PHOTO_PLACEHOLDER_SVG + close;
+        }
+        if (psIsLocalPdf(data)) {
+          return open + psPdfCoverSvg(model) + close;
+        }
+      }
+      return open + psCoverSvg(model) + close;
+    }
+    function psHeroApply(heroId, coverId, kind, data) {
+      const hero = document.getElementById(heroId);
+      const cover = document.getElementById(coverId);
+      if (!hero || !cover) return;
+      const model = psCoverModel(kind, data);
+      const pal = model.pal;
+      hero.style.setProperty("--hc1", pal.bg[0]);
+      hero.style.setProperty("--hc2", pal.bg[1]);
+      hero.style.setProperty("--hc3", pal.bg[2]);
+      hero.classList.remove("has-photo");
+      const bg = hero.querySelector(".d-hero-bg");
+      if (bg) bg.style.backgroundImage = "";
+      cover.style.backgroundImage = "";
+      cover.style.background = "linear-gradient(155deg," + pal.bg[0] + " 0%," + pal.bg[1] + " 52%," + pal.bg[2] + " 100%)";
+      cover.classList.remove("has-photo", "cvr-photo");
+      cover.removeAttribute("data-photo-id");
+      if (kind === "mine" && data && data.localFileId && psIsLocalImage(data)) {
+        cover.innerHTML = PS_PHOTO_PLACEHOLDER_SVG;
+        cover.setAttribute("data-photo-id", data.localFileId);
+        cover.classList.add("cvr-photo");
+        psHydratePhotoCovers(hero);
+      } else if (kind === "mine" && data && data.localFileId && psIsLocalPdf(data)) {
+        cover.innerHTML = psPdfCoverSvg(model);
+      } else {
+        cover.innerHTML = psCoverSvg(model);
+      }
+    }
+    function psSyncViewButtons() {
+      document.querySelectorAll("#viewToggle button").forEach(function (b) {
+        const on = (b.dataset.view || "card") === psViewMode;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    }
+    (function psInitViewToggle() {
+      const wrap = document.getElementById("viewToggle");
+      if (wrap) {
+        wrap.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const mode = btn.dataset.view === "list" ? "list" : "card";
+            if (mode === psViewMode) return;
+            psViewMode = mode;
+            try { localStorage.setItem(PS_VIEW_KEY, mode); } catch (e) {}
+            psSyncViewButtons();
+            renderCurrent();
+          });
+        });
+      }
+      const banner = document.getElementById("tmPromoBanner");
+      if (banner) banner.addEventListener("click", function () {
+        tmBuildDots();
+        const tmBd = document.getElementById("tmBackdrop");
+        if (tmBd) tmBd.classList.add("open");
+        try { if (typeof gtag === "function") gtag("event", "tm_banner_open", { lang: currentLang }); } catch (e) {}
+      });
+      psSyncViewButtons();
+    })();
+
     function renderSongs() {
       const all = loadSongs();
       document.getElementById("statAll").innerHTML = `${all.length}<span class="stat-unit">곡</span>`;
@@ -2578,7 +3160,9 @@
         return [s.title, s.artist, CAT_LABEL[s.cat] || "", LV_LABEL[getSongLevel(s)] || "", s.memo || ""].join(" ").toLowerCase().includes(q);
       });
 
+      const isCard = psViewMode !== "list";
       const listEl = document.getElementById("songList");
+      listEl.classList.toggle("cover-grid", isCard);
       if (!filtered.length) {
         if (!all.length) {
           if (currentSource === "all") {
@@ -2601,8 +3185,26 @@
       const head = currentSource === "all"
         ? `<div class="list-sec-head"><span class="list-sec-title">${escapeHtml(tU.badgeMine || "내 악보")}</span><span class="list-sec-count">${filtered.length}</span></div>`
         : "";
+      if (isCard) {
+        listEl.innerHTML = head + filtered.map(s => {
+          const lv = getSongLevel(s);
+          return `
+          <button class="cv-card" data-id="${escapeHtml(s.id)}" type="button">
+            ${psCoverMarkup("mine", s, "cv-art", `<span class="cv-tags"><span class="cv-lv" aria-hidden="true">${PS_LV_EMOJI[lv] || "🎵"}</span><span class="cv-src">${escapeHtml(tU.cvMineShort || "내")}</span></span>`)}
+            <span class="cv-ttl">${escapeHtml(s.title)}</span>
+            <span class="cv-artist">${escapeHtml(s.artist || "")}</span>
+          </button>`;
+        }).join("");
+        listEl.querySelectorAll(".cv-card").forEach(btn => {
+          btn.addEventListener("click", () => openDetail(btn.dataset.id));
+        });
+        psHydratePhotoCovers(listEl);
+        return;
+      }
+
       listEl.innerHTML = head + filtered.map(s => `
         <div class="row-wrap">
+          ${psCoverMarkup("mine", s, "row-cv")}
           <button class="row-main-btn" data-id="${escapeHtml(s.id)}" type="button">
             <div class="row-title">${escapeHtml(s.title)}</div>
             <div class="row-meta">
@@ -2634,7 +3236,9 @@
           showToast(`${ST_LABEL[next]}으로 바꿨어요`);
         });
       });
+      psHydratePhotoCovers(listEl);
     }
+
 
 
     function saveSongPatch(id, obj) {
@@ -2653,6 +3257,8 @@
       document.getElementById("btnDeleteSong").textContent = "삭제";
       document.getElementById("dTitle").textContent = s.title;
       document.getElementById("dSub").textContent = `${s.artist || ""} · ${CAT_LABEL[s.cat] || ""}`;
+      if (typeof psHeroApply === "function") psHeroApply("dHero", "dHeroCover", "mine", s);
+      const dHeroSrcEl = document.getElementById("dHeroSrc"); if (dHeroSrcEl) dHeroSrcEl.textContent = tU.badgeMine || "";
       document.getElementById("dCountText").textContent = `${activeCount}회`;
       document.getElementById("dMemo").value = s.memo || "";
       const slot = document.getElementById("dStaticLinkSlot");
@@ -2759,6 +3365,8 @@
       document.querySelectorAll("#levelPills .status-pill").forEach(p => {
         p.classList.toggle("active", p.dataset.lv === activeLevel);
       });
+      const dl = document.getElementById("dHeroLevel");
+      if (dl) { dl.textContent = LV_LABEL[activeLevel] || ""; dl.className = "d-hero-pill lv-badge " + (LV_CLASS[activeLevel] || ""); }
     }
 
     document.querySelectorAll("#levelPills .status-pill").forEach(p => {
@@ -3184,6 +3792,13 @@
         pdLicPd: "퍼블릭 도메인 원곡이에요.",
         pdLicOwn: "AZC가 새로 편곡한 자체 악보예요.",
         pdNoLink: "자체 편곡 악보라 외부 링크는 없어요. 조판 파일은 azc.kr에서 준비 중이에요.",
+        tmPromoTitle: "내 피아노 A4 조율 · 진자 메트로놈",
+        tmPromoSub: "마이크로 바로 음정 측정 · 박자 사운드 3종",
+        tmPromoCta: "바로 열기 ›",
+        viewCard: "⊞ 카드",
+        viewList: "☰ 목록",
+        cvMineShort: "내",
+        cvPickShort: "추천",
         emptyMineMini: "아직 내 악보가 없어요 — + 버튼으로 추가해 보세요",
         titleRequired: "곡명을 입력해 주세요",
         pdPackLocked: "나머지 20곡은 확장팩(₩10,000)에서 열려요.",
@@ -3294,6 +3909,13 @@
         pdLicPd: "Public-domain original.",
         pdLicOwn: "An original arrangement by AZC.",
         pdNoLink: "Self-arranged score with no external link yet. The sheet file is coming on azc.kr.",
+        tmPromoTitle: "Tune my piano A4 · Pendulum metronome",
+        tmPromoSub: "Measure pitch with the mic · 3 beat sounds",
+        tmPromoCta: "Open now ›",
+        viewCard: "⊞ Cards",
+        viewList: "☰ List",
+        cvMineShort: "Mine",
+        cvPickShort: "Pick",
         emptyMineMini: "No personal sheets yet — tap + to add one",
         titleRequired: "Please enter a title",
         pdPackLocked: "The remaining 20 songs open with the Expansion Pack (₩10,000).",
@@ -3404,6 +4026,13 @@
         pdLicPd: "パブリックドメインの原曲です。",
         pdLicOwn: "AZC が新しく編曲した自社楽譜です。",
         pdNoLink: "編曲楽譜のため外部リンクはありません。楽譜ファイルは azc.kr で準備中です。",
+        tmPromoTitle: "ピアノのA4調律・振り子メトロノーム",
+        tmPromoSub: "マイクで音程をすぐ測定・拍子サウンド3種",
+        tmPromoCta: "今すぐ開く ›",
+        viewCard: "⊞ カード",
+        viewList: "☰ リスト",
+        cvMineShort: "マイ",
+        cvPickShort: "おすすめ",
         emptyMineMini: "マイ曲はまだありません — + ボタンで追加できます",
         titleRequired: "曲名を入力してください",
         pdPackLocked: "残りの20曲は拡張パック（₩10,000）で公開されます。",
@@ -3523,6 +4152,12 @@
       if (typeof psUpdateLifetimeDom === "function") psUpdateLifetimeDom();
       if (typeof tmApplyLang === "function") tmApplyLang();
       if (typeof tnTolApplySelection === "function") tnTolApplySelection(false);
+      const tpTitleEl = document.getElementById("tmPromoTitle"); if (tpTitleEl) tpTitleEl.textContent = t.tmPromoTitle;
+      const tpSubEl = document.getElementById("tmPromoSub"); if (tpSubEl) tpSubEl.textContent = t.tmPromoSub;
+      const tpCtaEl = document.getElementById("tmPromoCta"); if (tpCtaEl) tpCtaEl.textContent = t.tmPromoCta;
+      const vwCardEl = document.getElementById("viewCard"); if (vwCardEl) vwCardEl.textContent = t.viewCard;
+      const vwListEl = document.getElementById("viewList"); if (vwListEl) vwListEl.textContent = t.viewList;
+      const dHeroSrcLangEl = document.getElementById("dHeroSrc"); if (dHeroSrcLangEl) dHeroSrcLangEl.textContent = t.badgeMine || "";
       if (typeof renderPdCounts === "function") renderPdCounts();
       if (typeof renderCurrent === "function") renderCurrent();
       if (typeof renderPickleHelper === "function") renderPickleHelper();
@@ -3965,6 +4600,8 @@
         if (!q) return true;
         return [p.kr, p.en, p.ck, PD_LV[p.lv].label].join(" ").toLowerCase().includes(q);
       });
+      const isCard = psViewMode !== "list";
+      listEl.classList.toggle("cover-grid", isCard);
       if (!filtered.length) {
         listEl.innerHTML = '<div class="card-cap" style="padding: 18px 8px;">' + escapeHtml(tU.emptyFiltered || "조건에 맞는 곡이 없어요.") + '</div>';
         return;
@@ -3972,12 +4609,30 @@
       const head = currentSource === "all"
         ? `<div class="list-sec-head"><span class="list-sec-title">${escapeHtml(tU.badgeFree || "무료 추천")}</span><span class="list-sec-count">${filtered.length}</span></div>`
         : "";
+      const lockHtml = (!unlocked && (effLevel === "3" || effLevel === "4"))
+        ? '<div class="pd-lock-banner" id="pdLockBanner" role="note">' + escapeHtml(tU.pdPackLocked || "나머지 20곡은 확장팩(₩10,000)에서 열려요.") + '</div>'
+        : "";
+      if (isCard) {
+        listEl.innerHTML = head + filtered.map(p => {
+          const lk = PD_LV_TO_LEVEL[p.lv] || "beginner";
+          return `
+          <button class="cv-card pd-open" data-no="${p.no}" type="button">
+            ${psCoverMarkup("free", p, "cv-art", `<span class="cv-tags"><span class="cv-lv" aria-hidden="true">${PS_LV_EMOJI[lk] || "🎵"}</span><span class="cv-src cv-src-free">${escapeHtml(tU.cvPickShort || "추천")}</span></span>`)}
+            <span class="cv-ttl">${escapeHtml(p.kr)}</span>
+            <span class="cv-artist">${escapeHtml(p.ck || tU.composerUnknown || "작곡가 미상")}</span>
+          </button>`;
+        }).join("") + lockHtml;
+        listEl.querySelectorAll(".pd-open").forEach(btn => {
+          btn.addEventListener("click", () => openPd(Number(btn.dataset.no)));
+        });
+        return;
+      }
       let html = head + filtered.map(p => {
         const lv = PD_LV[p.lv];
         const link = p.mu || p.iu || "";
         return `
         <div class="row-wrap">
-          <span class="pd-no">${p.no}</span>
+          ${psCoverMarkup("free", p, "row-cv")}
           <button class="row-main-btn pd-open" data-no="${p.no}" type="button">
             <div class="row-title">${escapeHtml(p.kr)}</div>
             <div class="row-meta">
@@ -3991,15 +4646,13 @@
             ${link ? `<a class="open-pdf" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" aria-label="악보 열기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg></a>` : ""}
           </div>
         </div>`;
-      }).join("");
-      if (!unlocked && (effLevel === "3" || effLevel === "4")) {
-        html += '<div class="pd-lock-banner" id="pdLockBanner" role="note">' + escapeHtml(tU.pdPackLocked || "나머지 20곡은 확장팩(₩10,000)에서 열려요.") + '</div>';
-      }
+      }).join("") + lockHtml;
       listEl.innerHTML = html;
       listEl.querySelectorAll(".pd-open").forEach(btn => {
         btn.addEventListener("click", () => openPd(Number(btn.dataset.no)));
       });
     }
+
 
 
     function openPd(no) {
@@ -4011,8 +4664,10 @@
       document.getElementById("pdTitle").textContent = p.kr;
       document.getElementById("pdSub").textContent = p.ck || tU.composerUnknown || "작곡가 미상";
       const badge = document.getElementById("pdLevelBadge");
-      badge.className = "lv-badge " + lv.cls;
+      badge.className = "d-hero-pill lv-badge " + lv.cls;
       badge.textContent = lv.label;
+      const pdSrcPillEl = document.getElementById("pdSrcPill"); if (pdSrcPillEl) pdSrcPillEl.textContent = tU.badgeFree || "무료 추천";
+      if (typeof psHeroApply === "function") psHeroApply("pdHero", "pdHeroCover", "free", p);
       document.getElementById("pdEnTitle").textContent = p.en + " · No." + p.no;
       const licEl = document.getElementById("pdLicNote");
       if (licEl) licEl.textContent = pdLicenseNote(p);
@@ -4052,6 +4707,10 @@
       if (note) note.style.display = isMine ? "none" : "";
       const sl = document.getElementById("songList");
       if (sl) sl.style.display = isFree ? "none" : "";
+      const cardEl = document.querySelector(".card");
+      if (cardEl) cardEl.classList.toggle("src-all", isAll);
+      const pb = document.getElementById("tmPromoBanner");
+      if (pb) pb.style.display = isAll ? "" : "none";
       const pl = document.getElementById("pdList");
       if (pl) pl.style.display = isMine ? "none" : "";
       const si = document.getElementById("searchInput");
