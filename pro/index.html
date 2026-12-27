@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script id="azcx-preview-js">
-/* === v3.4.0 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
+/* === v3.5.0 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
  * - 로그인 게이트 [무료 체험] 클릭 → sessionStorage azcx_preview_v1=1 → 새로고침
  * - 미리보기 중에는 localStorage 를 메모리 샌드박스로 교체 → 실제 사용자 데이터·보유 잔고 읽기/덮어쓰기 0건
  * - 외부 API 쓰기(sync_put · sync_get · sync_ping · refresh_consume · refresh_status · verify · ticket_survey · request) 차단
@@ -1896,7 +1896,7 @@
       align-items: center;
       gap: 7px;
     }
-    /* v3.4.0 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
+    /* v3.5.0 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
     .azc-app-link {
       display: flex;
       align-items: center;
@@ -3036,7 +3036,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.4.0 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.5.0 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3401,7 +3401,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
 </style>
 
 <style id="azcx-preview-style">
-/* v3.4.0 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
+/* v3.5.0 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
 #azcxPreviewBar{display:none;position:fixed;top:0;left:0;right:0;z-index:9500;box-sizing:border-box;height:calc(40px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;align-items:center;gap:6px;width:100%;max-width:100vw;background:#0B2149;color:#F8FAFC;border-bottom:1px solid rgba(147,197,253,0.35);box-shadow:0 2px 10px rgba(0,0,0,0.22);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;}
 html.azcx-preview-active #azcxPreviewBar{display:flex;}
 html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));}
@@ -3419,7 +3419,7 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
 .azcx-pv-close{min-height:44px;border-radius:12px;border:1px solid rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);color:#e2e8f0;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}
 </style>
 <style id="azcx-newstocks-style">
-/* === v3.4.0 신규·업데이트 종목 알림 — 상단 1줄 띠 · 중앙 팝업 모달 · 가벼운 토스트 === */
+/* === v3.5.0 신규·업데이트 종목 알림 — 상단 1줄 띠 · 중앙 팝업 모달 · 가벼운 토스트 === */
 html.azcx-strip-on body { padding-top: calc(34px + env(safe-area-inset-top)); }
 html.azcx-preview-active.azcx-strip-on body { padding-top: calc(74px + env(safe-area-inset-top)); }
 #azcxNewStocksStrip { display: none; }
@@ -3528,7 +3528,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 
 </style>
 <script id="azcx-newstocks-js">
-/* === v3.4.0 신규·업데이트 종목 알림 — 중앙 팝업 모달(≤5건) / 상단 1줄 띠 + 가벼운 토스트(>5건 자동 전환) ===
+/* === v3.5.0 신규·업데이트 종목 알림 — 중앙 팝업 모달(≤5건) / 상단 1줄 띠 + 가벼운 토스트(>5건 자동 전환) ===
  * - 최신 반영일의 신규·업데이트 종목이 1~5건이면 중앙 팝업 모달을 먼저 자동 표시
  *   (닫기·확인·오늘 하루 보지 않기 후에도 상단 띠 #azcxNewStocksStrip 로 요약 유지)
  * - 6건 이상이면 팝업을 자동으로 띄우지 않고 상단 띠 + 3.8초 토스트로 자동 전환
@@ -4154,6 +4154,668 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 })();
 
 </script>
+<style id="azcx-haebachat-style">
+/* === v3.5.0 해바챗 탭 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) === */
+/* 탭 5개(소개·CSV·보안·다른 기능·해바챗)를 360px에서도 한 줄로 — 줄바꿈 대신 가로 스크롤 */
+.pickle-helper-tabs { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.pickle-helper-tabs::-webkit-scrollbar { display: none; }
+.pickle-helper-tab { flex: 0 0 auto !important; font-size: 12.5px !important; padding: 8px 5px 10px !important; }
+@media (max-width: 420px) {
+  .pickle-helper-tabs { gap: 0 !important; }
+  .pickle-helper-tab { font-size: 12px !important; padding: 8px 5px 10px !important; flex: 0 0 auto !important; text-align: center; }
+}
+@container (max-width: 300px) {
+  .pickle-helper-tabs { gap: 0 !important; flex-wrap: nowrap !important; }
+  .pickle-helper-tab { flex: 0 0 auto !important; padding-left: 5px !important; padding-right: 5px !important; }
+}
+
+/* 해바챗 본문: 모달 높이 안에서 메시지 영역만 스크롤, 입력창은 하단 고정 */
+.pickle-helper-body[data-hb-chat="1"] { overflow: hidden !important; gap: 0 !important; }
+.hb-chat { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.hb-msgs { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 4px; }
+.hb-row { display: flex; align-items: flex-end; gap: 6px; min-width: 0; }
+.hb-row.user { justify-content: flex-end; }
+.hb-ava { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; border: 1.5px solid #E0B34C; background: #FFF; display: inline-flex; align-items: center; justify-content: center; }
+.hb-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hb-bubble { max-width: 84%; min-width: 0; padding: 8px 11px; border-radius: 15px; font-size: 12.5px; line-height: 1.52; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
+.hb-row.bot .hb-bubble { background: var(--fill); color: var(--text); border-bottom-left-radius: 5px; }
+.hb-row.user .hb-bubble { background: var(--key); color: var(--on-key); border-bottom-right-radius: 5px; }
+.hb-bubble b { font-weight: 800; }
+.hb-muted { color: var(--quiet); font-size: 11.5px; }
+.hb-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; min-height: 36px; padding: 6px 12px; border-radius: 999px; background: rgba(37, 99, 235, 0.12); border: 1.5px solid rgba(37, 99, 235, 0.35); color: #2563EB; font-size: 12px; font-weight: 800; text-decoration: none; line-height: 1.25; }
+.hb-link:active { transform: scale(0.98); }
+@media (prefers-color-scheme: dark) {
+  .hb-link { color: #6EA8FF; border-color: rgba(110, 168, 255, 0.40); background: rgba(110, 168, 255, 0.14); }
+}
+.hb-chips { flex: 0 0 auto; display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 1px 1px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.hb-chips::-webkit-scrollbar { display: none; }
+.hb-chip { flex: 0 0 auto; appearance: none; border: 1.5px solid rgba(128, 128, 128, 0.28); background: var(--fill); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1.25; padding: 8px 11px; min-height: 36px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.hb-chip:active { transform: scale(0.97); }
+.hb-chip:focus-visible { outline: 2px solid var(--key); outline-offset: 1px; }
+.hb-composer { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hb-input { flex: 1 1 auto; min-width: 0; min-height: 44px; height: 44px; box-sizing: border-box; padding: 0 13px; border-radius: 22px; border: 1.5px solid rgba(128, 128, 128, 0.30); background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; line-height: 1.3; appearance: none; -webkit-appearance: none; }
+.hb-input::placeholder { color: var(--quiet); opacity: 0.9; }
+.hb-input:focus { outline: 2px solid var(--key); outline-offset: 1px; border-color: var(--key); }
+.hb-send { flex: 0 0 44px; width: 44px; height: 44px; min-width: 44px; border-radius: 50%; border: 0; background: var(--key); color: var(--on-key); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.hb-send:active { transform: scale(0.94); }
+.hb-send svg { width: 19px; height: 19px; display: block; }
+.hb-note { flex: 0 0 auto; font-size: 10.5px; line-height: 1.45; color: var(--quiet); text-align: center; padding: 0 2px; }
+
+/* v3.5.0 상단 골드 교대 배너 — 링크 슬라이드(어워드·라운지) 탭 가능 */
+.disclaimer-banner .db-slide.is-active { pointer-events: auto; }
+.disclaimer-banner .db-slide a.db-text { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.disclaimer-banner .db-slide a.db-text:hover,
+.disclaimer-banner .db-slide a.db-text:focus-visible { text-decoration: underline; }
+.disclaimer-banner .db-slide a.db-text:focus-visible { outline: 2px solid #9CC0FF; outline-offset: 2px; border-radius: 4px; }
+
+</style>
+<script id="azcx-haebachat-js">
+/* === v3.5.0 해바챗 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) ===
+ * - 기존 해바 도우미 FAQ(PICKLE_HELPER_I18N) · 불러온 종목 목록(loadActiveStocks · 라이브 카탈로그 · 내장 스냅샷) 재사용
+ * - 대화 기록은 페이지 메모리에만 보관 → localStorage/sessionStorage 추가 저장 0 (미니앱 저장값 불변)
+ * - window.alert/confirm/prompt 미사용
+ * - GA4 haeba_mini_chat: 질문 원문·보유 정보 등 개인정보 절대 미전송 (intent · lang만)
+ */
+(function () {
+  "use strict";
+  if (window.azcxHaebaChat) return;
+
+  var CHAT_URL = "https://www.azc.kr/chat/";
+
+  var TXT = {
+    ko: {
+      welcome: "안녕! 나는 해바야 🌻\n종목명·티커(예: 삼성전자 · NVDA)이나 궁금한 용어를 물어보면 바로 알려 줄게. 아래 칩을 눌러도 돼!",
+      ph: "종목명·티커·궁금한 점을 물어보세요",
+      send: "보내기",
+      ariaLog: "해바챗 대화 내용",
+      ariaChips: "빠른 질문",
+      chips: ["AZC X 점수란?", "SEXY 프로파일", "CSV 업로드 방법", "점수 TOP 5", "동기화·보안"],
+      chipPortfolio: "내 보유 종목 요약",
+      note: "🌻 해바챗은 투자 참고 자료예요 · 투자 판단과 책임은 본인에게 있어요.",
+      openFull: "전체 해바챗 열기 →",
+      greet: "안녕! 🌻 종목명·티커나 궁금한 용어를 물어보면 바로 알려 줄게.",
+      thanks: "천만에! 궁금한 종목이 더 있으면 언제든 물어봐 🌻",
+      moreHits: "관련 도움말 {n}개 더 있어요",
+      unit: "점",
+      league: ["🇰🇷 국대(80+)", "🏆 1부 리그(70~79)", "🥈 2부 리그(60~69)"],
+      rkScore: "🏆 점수 TOP {n}",
+      rkDiv: "💰 배당수익률 TOP {n}",
+      rkUp: "📈 상승여력 TOP {n}",
+      rkBase: "현재 목록 {total}종목 기준",
+      rkEmpty: "목록에 표시할 종목이 없어요.",
+      rkNoData: "계산할 수 있는 종목이 없어요.",
+      cScore: "AZC X 점수",
+      cGrade: "등급",
+      cPrice: "현재가",
+      cFair: "공정가",
+      cUp: "상승여력",
+      cYield: "배당수익률",
+      cAsOf: "기준",
+      cVerdict: "AI 판정",
+      ref: "투자 참고 자료",
+      multi: "여러 종목이 찾아졌어요. 종목명이나 티커를 더 정확히 적어 주세요:",
+      notFound: "목록에서 ‘{q}’ 종목을 찾지 못했어요.\n등록되지 않았거나 아직 불러오지 않은 종목이에요. 아래 ‘전체 해바챗 열기’에서 더 많은 종목을 찾아볼 수 있어요.",
+      notFoundHint: "신규 종목은 요청 후 5분 자동 채점으로 접수되고, 분석·반영까지 30분 이상 걸릴 수 있어요.",
+      newStock: "⚡ 신규 종목 요청 — 5분 자동 채점\n요청한 종목은 5분 주기 자동 채점으로 접수돼요. 데이터 분석·내부 계산에 따라 30분 이상 걸릴 수 있어요.\n반영되면 앱 내 팝업 또는 상단 띠로 알려 드려요. (5건 이하 중앙 팝업 · 6건 이상 상단 띠 자동 전환)",
+      plans: "🎫 AZC Free · Beta · Pro 3단계\n• Free — 로그인 없이 바로 이용 (해바 · AZC X 무료 체험은 읽기 전용)\n• Beta — 로그인 + 가벼운 피드백 참여 (Beta 100: 정식 오픈 후 Pro 6개월 무료 + 이후 50% 할인)\n• Pro — 정식 오픈 후 유료 구독 이용\n지금은 Beta 기간이라 로그인한 Beta 회원이 Pro 기능을 무료로 이용해요.",
+      pfTitle: "🌻 내 보유 종목 요약",
+      pfCount: "보유 {n}종목 · 평균 점수 {avg}점",
+      pfTop: "대표 종목: {name} ({ticker}) · {score}점 {grade}",
+      pfLeague: "리그: 🇰🇷 국대 {a} · 🏆 1부 {b} · 🥈 2부 {c}",
+      pfSample: "👀 무료 체험(샘플) 데이터 기준이에요. 실제 내 잔고가 아니에요.",
+      pfNeedLogin: "로그인하면 내 보유 종목 요약을 보여 줄게요.",
+      pfEmpty: "아직 보유 종목이 없어요. CSV 업로드나 + 버튼으로 보유 종목을 추가해 보세요.",
+      fallback: "아직 그 질문은 바로 답하지 못했어요 🙏\n종목명(예: 삼성전자 · NVDA)이나 ‘점수 TOP 5’, ‘SEXY 프로파일’처럼 물어보거나, 아래에서 전체 해바챗을 열어 보세요."
+    },
+    en: {
+      welcome: "Hi! I'm Haeba 🌻\nAsk me a stock name or ticker (e.g. Samsung Electronics · NVDA) or any term, and I'll answer right away. Tap a chip below too!",
+      ph: "Ask a stock name, ticker or question",
+      send: "Send",
+      ariaLog: "Haeba Chat messages",
+      ariaChips: "Quick questions",
+      chips: ["What is the AZC X score?", "SEXY Profile", "How to upload CSV", "Score TOP 5", "Sync & security"],
+      chipPortfolio: "My holdings summary",
+      note: "🌻 Haeba Chat is for reference only · all investment decisions are your own.",
+      openFull: "Open full Haeba Chat →",
+      greet: "Hi! 🌻 Ask me a stock name, ticker or term and I'll answer right away.",
+      thanks: "You're welcome! Ask me about any other stock anytime 🌻",
+      moreHits: "{n} more related answers",
+      unit: "",
+      league: ["🇰🇷 National (80+)", "🏆 League 1 (70–79)", "🥈 League 2 (60–69)"],
+      rkScore: "🏆 Score TOP {n}",
+      rkDiv: "💰 Dividend Yield TOP {n}",
+      rkUp: "📈 Upside TOP {n}",
+      rkBase: "based on {total} loaded stocks",
+      rkEmpty: "No stocks to show in your list.",
+      rkNoData: "No stocks with enough data to calculate.",
+      cScore: "AZC X Score",
+      cGrade: "Grade",
+      cPrice: "Price",
+      cFair: "Fair value",
+      cUp: "Upside",
+      cYield: "Dividend yield",
+      cAsOf: "As of",
+      cVerdict: "AI verdict",
+      ref: "For reference only",
+      multi: "I found several stocks. Please type the name or ticker more precisely:",
+      notFound: "I couldn't find ‘{q}’ in the loaded list.\nIt may not be registered or not loaded yet. Try ‘Open full Haeba Chat’ below to search more stocks.",
+      notFoundHint: "New tickers are picked up by 5-minute auto-scoring; analysis and adding may take 30+ minutes.",
+      newStock: "⚡ New ticker request — auto-scored every 5 min\nRequested tickers are picked up by the 5-minute auto-scoring cycle. Analysis and internal calculation may take 30+ minutes.\nOnce added, you'll be notified by an in-app popup or the top strip. (5 or fewer → center popup · 6 or more → top strip)",
+      plans: "🎫 AZC Free · Beta · Pro\n• Free — use right away without sign-in (Haeba · AZC X Free Trial is read-only)\n• Beta — sign in + light feedback (Beta 100: Pro free for 6 months after launch + 50% off after)\n• Pro — paid subscription after launch\nWe're in the Beta period now, so signed-in Beta members use Pro features for free.",
+      pfTitle: "🌻 My holdings summary",
+      pfCount: "{n} holdings · average score {avg}",
+      pfTop: "Top holding: {name} ({ticker}) · {score} {grade}",
+      pfLeague: "Leagues: 🇰🇷 National {a} · 🏆 L1 {b} · 🥈 L2 {c}",
+      pfSample: "👀 Based on Free Trial (sample) data — not your real holdings.",
+      pfNeedLogin: "Sign in to see your holdings summary.",
+      pfEmpty: "No holdings yet. Add holdings via CSV upload or the + button.",
+      fallback: "I can't answer that one instantly yet 🙏\nTry a stock name (e.g. Samsung Electronics · NVDA) or ‘Score TOP 5’, ‘SEXY Profile’, or open the full Haeba Chat below."
+    },
+    ja: {
+      welcome: "こんにちは！ヘバだよ 🌻\n銘柄名・ティッカー（例：サムスン電子 · NVDA）や気になる用語を聞けばすぐ答えるね。下のチップを押してもOK！",
+      ph: "銘柄名・ティッカー・質問を入力",
+      send: "送信",
+      ariaLog: "ヘバチャットの会話",
+      ariaChips: "クイック質問",
+      chips: ["AZC X スコアとは？", "SEXY プロファイル", "CSV アップロード方法", "スコア TOP 5", "同期・セキュリティ"],
+      chipPortfolio: "保有銘柄の要約",
+      note: "🌻 ヘバチャットは投資参考資料です · 投資判断と責任はご自身にあります。",
+      openFull: "全体ヘバチャットを開く →",
+      greet: "こんにちは！🌻 銘柄名・ティッカーや用語を聞けばすぐ答えるよ。",
+      thanks: "どういたしまして！ほかの銘柄もいつでも聞いてね 🌻",
+      moreHits: "関連ヘルプが他に {n}件あります",
+      unit: "点",
+      league: ["🇰🇷 国代(80+)", "🏆 1部リーグ(70~79)", "🥈 2部リーグ(60~69)"],
+      rkScore: "🏆 スコア TOP {n}",
+      rkDiv: "💰 配当利回り TOP {n}",
+      rkUp: "📈 上昇余地 TOP {n}",
+      rkBase: "表示中 {total}銘柄基準",
+      rkEmpty: "表示できる銘柄がありません。",
+      rkNoData: "計算できる銘柄がありません。",
+      cScore: "AZC X スコア",
+      cGrade: "グレード",
+      cPrice: "現在値",
+      cFair: "適正価格",
+      cUp: "上昇余地",
+      cYield: "配当利回り",
+      cAsOf: "基準",
+      cVerdict: "AI 判定",
+      ref: "投資参考資料",
+      multi: "複数の銘柄が見つかりました。銘柄名かティッカーをもう少し正確に入力してね：",
+      notFound: "読み込んだリストに「{q}」が見つかりませんでした。\n未登録かまだ読み込まれていない銘柄です。下の「全体ヘバチャットを開く」からもっと探せます。",
+      notFoundHint: "新規銘柄はリクエスト後5分自動採点で受け付け、分析・反映まで30分以上かかる場合があります。",
+      newStock: "⚡ 新規銘柄リクエスト — 5分自動採点\nリクエストした銘柄は5分周期の自動採点で受け付けます。データ分析・内部計算により30分以上かかる場合があります。\n反映されるとアプリ内ポップアップまたは上部帯でお知らせします。（5件以下は中央ポップアップ・6件以上は上部帯に自動切替）",
+      plans: "🎫 AZC Free · Beta · Pro の3段階\n• Free — ログインなしですぐ利用（ヘバ・AZC X 無料体験は閲覧専用）\n• Beta — ログイン＋軽いフィードバック参加（Beta 100：正式オープン後 Pro 6ヶ月無料＋その後50%割引）\n• Pro — 正式オープン後の有料サブスクリプション\n現在は Beta 期間のため、ログインした Beta 会員は Pro 機能を無料で利用できます。",
+      pfTitle: "🌻 保有銘柄の要約",
+      pfCount: "保有 {n}銘柄 · 平均スコア {avg}点",
+      pfTop: "代表銘柄：{name} ({ticker}) · {score}点 {grade}",
+      pfLeague: "リーグ：🇰🇷 国代 {a} · 🏆 1部 {b} · 🥈 2部 {c}",
+      pfSample: "👀 無料体験（サンプル）データ基準です。実際の保有残高ではありません。",
+      pfNeedLogin: "ログインすると保有銘柄の要約を表示します。",
+      pfEmpty: "まだ保有銘柄がありません。CSVアップロードや + ボタンで追加してみてください。",
+      fallback: "その質問にはまだすぐ答えられないよ 🙏\n銘柄名（例：サムスン電子 · NVDA）や「スコア TOP 5」「SEXY プロファイル」で聞くか、下の全体ヘバチャットを開いてみて。"
+    }
+  };
+
+  /* 세션 메모리 상태 — 저장소에 쓰지 않는다 (미니앱 저장값 불변) */
+  var S = { msgs: [], draft: "" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function curLang() {
+    try {
+      var l = (typeof getLang === "function") ? getLang() : null;
+      if (!l) { try { l = localStorage.getItem("dash_lang"); } catch (e2) {} }
+      return (l === "en" || l === "ja") ? l : "ko";
+    } catch (e) { return "ko"; }
+  }
+  function txt(lang) { return TXT[lang] || TXT.ko; }
+  function helperDict(lang) {
+    try {
+      if (typeof PICKLE_HELPER_I18N !== "undefined" && PICKLE_HELPER_I18N) return PICKLE_HELPER_I18N[lang] || PICKLE_HELPER_I18N.ko;
+    } catch (e) {}
+    return null;
+  }
+  function isWebCtx() { return !!document.getElementById("syncBackdrop"); }
+  function isPreview() { return !!window.__AZCX_PREVIEW__; }
+  function hasLoginSession() {
+    try {
+      var raw = localStorage.getItem("azcx_member_session_v1");
+      if (!raw) return false;
+      var s = JSON.parse(raw);
+      return !!(s && s.email);
+    } catch (e) { return false; }
+  }
+  function toNum(v) { var n = Number(v); return isFinite(n) ? n : NaN; }
+  function moneyToNum(v) {
+    if (v === null || v === undefined) return NaN;
+    if (typeof v === "number") return isFinite(v) ? v : NaN;
+    var s = String(v).replace(/[,~≈\s]/g, "").replace(/[$₩￥원엔]/g, "");
+    var m = s.match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : NaN;
+  }
+  function cleanVal(v) {
+    if (v === null || v === undefined) return "";
+    var s = String(v).trim();
+    return (s === "" || s === "-" || s === "—") ? "" : s;
+  }
+  function activeList() {
+    try {
+      if (typeof loadActiveStocks === "function") {
+        var l = loadActiveStocks();
+        if (Array.isArray(l)) return l.filter(function (s) { return s && s.ticker; });
+      }
+    } catch (e) {}
+    return [];
+  }
+  function catalogList() {
+    try {
+      if (typeof getLiveStocks === "function") {
+        var l = getLiveStocks();
+        if (Array.isArray(l) && l.length) return l;
+      }
+    } catch (e) {}
+    return [];
+  }
+  function snapshotList() {
+    try {
+      var snap = window.AZCX_NEW_STOCKS_SNAPSHOT;
+      if (snap && Array.isArray(snap.stocks)) {
+        return snap.stocks.map(function (x) {
+          return { name: x.name, ticker: x.ticker, score: x.score, grade: x.grade, prevDate: x.date, date: x.date };
+        });
+      }
+    } catch (e) {}
+    return [];
+  }
+  function lookupList() {
+    var out = [], seen = {};
+    function baseTk(t) { return String(t || "").toUpperCase().replace(/\.(KS|KQ)$/, ""); }
+    function add(s) {
+      if (!s || !s.ticker) return;
+      var k = baseTk(s.ticker);
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push(s);
+    }
+    activeList().forEach(add);
+    catalogList().forEach(add);
+    snapshotList().forEach(add);
+    return out;
+  }
+  function holdingsList() {
+    return activeList().filter(function (s) { return s && s.holding === true; });
+  }
+  function hasHoldingsCtx() {
+    if (isWebCtx() && !isPreview() && !hasLoginSession()) return false;
+    return holdingsList().length > 0;
+  }
+  function leagueOf(score, T) {
+    var sc = Number(score);
+    if (!isFinite(sc)) return "";
+    if (sc >= 80) return T.league[0];
+    if (sc >= 70) return T.league[1];
+    if (sc >= 60) return T.league[2];
+    return "";
+  }
+  function upsideOf(s) {
+    var p = moneyToNum(s.price);
+    if (!(p > 0)) p = toNum(s.currentPrice);
+    var f = moneyToNum(s.fair);
+    if (!(p > 0) || !(f > 0)) return null;
+    return ((f - p) / p) * 100;
+  }
+  function yieldOf(s) {
+    var y = toNum(s.yieldNum);
+    if (y > 0) return y;
+    var m = String(s.yieldStr || "").match(/(\d+(?:\.\d+)?)\s*%/);
+    return m ? parseFloat(m[1]) : NaN;
+  }
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function normQ(raw) {
+    var s = String(raw || "").toLowerCase().replace(/\s+/g, " ").trim();
+    s = s.replace(/아저씨\s*x\s*프로/g, "azc x pro").replace(/아저씨\s*엑스\s*프로/g, "azc x pro");
+    s = s.replace(/아저씨\s*엑스|아저씨\s*x|아저씨x/g, "azc x");
+    s = s.replace(/완전\s*cx/g, "azc x");
+    s = s.replace(/\brjcx\b/g, "azc x");
+    s = s.replace(/\bazcx\b/g, "azc x");
+    return s;
+  }
+  function isGreeting(q) { return q.length <= 24 && /(^|\s)(안녕|안녕하세요|하이|헬로|반가워|반가워요|hi|hello|hey|hiya)(\s|[!.?]|$)/i.test(q); }
+  function isThanks(q) { return /(^|\s)(고마워|고마워요|고맙습니다|감사|감사합니다|땡큐|thank|thanks|thx|ありがとう)/i.test(q); }
+  function detectRanking(q) {
+    var isTop = /(^|[^a-z])(top|rank|ranking|best)([^a-z]|$)|top\s*\d+/i.test(q) || /상위|순위|랭킹|トップ|ランキング/.test(q);
+    if (!isTop) return null;
+    if (/배당|dividend|配当|yield|수익률|인컴|income/.test(q)) return "ranking_dividend";
+    if (/상승여력|업사이드|upside|괴리|잠재|potential/.test(q)) return "ranking_upside";
+    return "ranking_score";
+  }
+  function isPortfolioQuery(q) {
+    return /보유\s*종목|보유\s*현황|내\s*보유|포트폴리오|보유\s*요약|my\s*(holdings|portfolio)|holdings?\b|portfolio|保有銘柄|保有|ポートフォリオ/.test(q);
+  }
+  function isNewStockQuery(q) {
+    return /신규|새\s*종목|미등록|종목\s*요청|요청\s*종목|new\s*(stock|ticker)|request|新規|リクエスト/.test(q);
+  }
+  function isScoreConcept(q) { return /점수|등급|score|grade|評点|スコア|グレード/.test(q); }
+  function isPlanQuery(q) {
+    var s = q.replace(/azc\s*x\s*pro/g, "azc x");
+    if (/(^|[^a-z])(free|beta|pro)([^a-z]|$)/.test(s)) return true;
+    if (/가격|요금|유료|무료|구독|멤버십|플랜|이용권|요금제|pricing|price\b|subscription|plan\b|無料|有料|料金|プラン|ベータ|会員/.test(s)) return true;
+    if (/등급|tier|グレード|ランク/.test(s) && !/점수|score|スコア/.test(s)) return true;
+    return false;
+  }
+  function isAboutQuery(q) { return /azc\s*x/.test(q) && /(소개|란|뭐|무엇|이란|about|what|紹介|とは|って)/.test(q); }
+
+  function matchFaq(d, q) {
+    if (!d || !d.faq) return [];
+    try { if (typeof matchPickleHelperFaq === "function") return matchPickleHelperFaq(d, q) || []; } catch (e) {}
+    var out = [];
+    for (var i = 0; i < d.faq.length; i++) {
+      var it = d.faq[i], keys = it.keys || [];
+      for (var j = 0; j < keys.length; j++) {
+        if (q.indexOf(String(keys[j]).toLowerCase()) >= 0) { out.push(it); break; }
+      }
+    }
+    return out;
+  }
+
+  var ALIAS_TICKER = { "삼전": "005930", "하이닉스": "000660", "마소": "MSFT", "구글": "GOOGL", "테슬라": "TSLA", "현차": "005380", "애플": "AAPL", "아마존": "AMZN", "엔비": "NVDA" };
+
+  function matchStock(q, list) {
+    if (!q || !list || !list.length) return null;
+    var qc = q.replace(/[\s?？!！.,·'"()\[\]]/g, "");
+    if (!qc) return null;
+    var aliasTks = {};
+    for (var k in ALIAS_TICKER) {
+      if (Object.prototype.hasOwnProperty.call(ALIAS_TICKER, k) && q.indexOf(k) >= 0) aliasTks[String(ALIAS_TICKER[k]).toUpperCase()] = 1;
+    }
+    var exact = [], seen = {};
+    function baseTk(t) { return String(t || "").toLowerCase().replace(/\.(ks|kq)$/, ""); }
+    list.forEach(function (s) {
+      var tk = String(s.ticker || "").toLowerCase();
+      var nmc = String(s.name || "").toLowerCase().replace(/[\s()]/g, "");
+      var hit = false;
+      if (tk && (qc === tk || q === tk || qc === baseTk(tk))) hit = true;
+      if (!hit && nmc && qc === nmc) hit = true;
+      if (!hit && aliasTks[String(s.ticker || "").toUpperCase()]) hit = true;
+      if (hit && !seen[baseTk(tk)]) { seen[baseTk(tk)] = 1; exact.push(s); }
+    });
+    if (exact.length) return { matches: exact };
+    var out = [], seen2 = {};
+    list.forEach(function (s) {
+      var tk = String(s.ticker || "").toLowerCase();
+      var nm = String(s.name || "").toLowerCase();
+      var nmc = nm.replace(/[\s()]/g, "");
+      var hit = false;
+      if (nmc.length >= 2 && qc.indexOf(nmc) >= 0) hit = true;
+      if (!hit && tk.length >= 2 && new RegExp("(^|[^a-z0-9])" + escRe(tk) + "([^a-z0-9]|$)").test(q)) hit = true;
+      if (!hit && qc.length >= 2 && nmc.length >= 2 && nmc.indexOf(qc) >= 0) hit = true;
+      if (!hit && nm.length > 1) {
+        var parts = nm.replace(/[()]/g, " ").split(/\s+/);
+        for (var i = 0; i < parts.length; i++) {
+          var pc = parts[i].replace(/\s+/g, "");
+          if (pc.length >= 2 && qc.indexOf(pc) >= 0) { hit = true; break; }
+        }
+      }
+      if (hit && !seen2[tk]) { seen2[tk] = 1; out.push(s); }
+    });
+    if (out.length) return { matches: out.slice(0, 6) };
+    return null;
+  }
+
+  function rep(tpl, map) {
+    return String(tpl).replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(map, k) ? String(map[k]) : m; });
+  }
+  function pctStr(v) { return (Math.round(v * 100) / 100) + "%"; }
+
+  function stockCardHtml(s, T) {
+    var sc = Number(s.score);
+    var hasScore = isFinite(sc) && sc > 0;
+    var lg = hasScore ? leagueOf(sc, T) : "";
+    var lines = [];
+    lines.push("🌻 <b>" + esc(s.name || s.ticker) + "</b> <span class=\"hb-muted\">(" + esc(s.ticker) + ")</span>" + (lg ? " · " + esc(lg) : ""));
+    var l2 = [];
+    if (hasScore) l2.push(T.cScore + " <b>" + sc + esc(T.unit) + "</b>");
+    if (s.grade) l2.push(T.cGrade + " <b>" + esc(s.grade) + "</b>");
+    if (s.profile) l2.push("SEXY <b>" + esc(s.profile) + "</b>");
+    if (l2.length) lines.push("• " + l2.join(" · "));
+    var price = cleanVal(s.price), fair = cleanVal(s.fair), up = upsideOf(s);
+    var l3 = [];
+    if (price) l3.push(T.cPrice + " " + esc(price));
+    if (fair) l3.push(T.cFair + " " + esc(fair));
+    if (up !== null) l3.push(T.cUp + " <b>" + (up > 0 ? "+" : "") + up.toFixed(1) + "%</b>");
+    if (l3.length) lines.push("• " + l3.join(" · "));
+    var l4 = [];
+    var y = cleanVal(s.yieldStr);
+    if (y) l4.push(T.cYield + " " + esc(y));
+    if (s.verdict && s.verdict !== "-") l4.push(T.cVerdict + " " + esc(s.verdict));
+    if (l4.length) lines.push("• " + l4.join(" · "));
+    var dt = String(s.prevDate || s.date || "").match(/\d{4}-\d{2}-\d{2}/);
+    var foot = [];
+    if (dt) foot.push(T.cAsOf + " " + dt[0]);
+    foot.push(T.ref);
+    lines.push("<span class=\"hb-muted\">" + esc(foot.join(" · ")) + "</span>");
+    return lines.join("\n");
+  }
+
+  function multiHtml(matches, T) {
+    var lines = ["<b>" + esc(T.multi) + "</b>"];
+    matches.slice(0, 5).forEach(function (s) {
+      var sc = Number(s.score);
+      lines.push("• <b>" + esc(s.name) + "</b> (" + esc(s.ticker) + ")" + (isFinite(sc) && sc > 0 ? " · " + sc + esc(T.unit) + " " + esc(s.grade || "") : ""));
+    });
+    return lines.join("\n");
+  }
+
+  function rankingHtml(kind, T) {
+    var list = activeList();
+    var unit = T.unit;
+    var lines = [], arr, i;
+    if (kind === "ranking_dividend") {
+      arr = [];
+      list.forEach(function (s) { var v = yieldOf(s); if (v > 0) arr.push({ s: s, v: v }); });
+      arr.sort(function (a, b) { return b.v - a.v; });
+      if (!arr.length) return esc(T.rkNoData);
+      lines.push("<b>" + esc(rep(T.rkDiv, { n: Math.min(5, arr.length) })) + "</b> · " + esc(rep(T.rkBase, { total: list.length })));
+      for (i = 0; i < Math.min(5, arr.length); i++) {
+        var st = arr[i].s, sc = Number(st.score);
+        lines.push((i + 1) + ". <b>" + esc(st.name) + "</b> (" + esc(st.ticker) + ") · " + esc(pctStr(arr[i].v)) + (isFinite(sc) && sc > 0 ? " · " + sc + esc(unit) + " " + esc(st.grade || "") : ""));
+      }
+    } else if (kind === "ranking_upside") {
+      arr = [];
+      list.forEach(function (s) { var v = upsideOf(s); if (v !== null) arr.push({ s: s, v: v }); });
+      arr.sort(function (a, b) { return b.v - a.v; });
+      if (!arr.length) return esc(T.rkNoData);
+      lines.push("<b>" + esc(rep(T.rkUp, { n: Math.min(5, arr.length) })) + "</b> · " + esc(rep(T.rkBase, { total: list.length })));
+      for (i = 0; i < Math.min(5, arr.length); i++) {
+        var st2 = arr[i].s, sc2 = Number(st2.score);
+        lines.push((i + 1) + ". <b>" + esc(st2.name) + "</b> (" + esc(st2.ticker) + ") · " + (arr[i].v > 0 ? "+" : "") + arr[i].v.toFixed(1) + "%" + (isFinite(sc2) && sc2 > 0 ? " · " + sc2 + esc(unit) + " " + esc(st2.grade || "") : ""));
+      }
+    } else {
+      arr = list.filter(function (s) { return isFinite(Number(s.score)) && Number(s.score) > 0; });
+      arr.sort(function (a, b) { return (Number(b.score) || 0) - (Number(a.score) || 0); });
+      if (!arr.length) return esc(T.rkEmpty);
+      lines.push("<b>" + esc(rep(T.rkScore, { n: Math.min(5, arr.length) })) + "</b> · " + esc(rep(T.rkBase, { total: list.length })));
+      for (i = 0; i < Math.min(5, arr.length); i++) {
+        var st3 = arr[i], sc3 = Number(st3.score), lg = leagueOf(sc3, T);
+        lines.push((i + 1) + ". <b>" + esc(st3.name) + "</b> (" + esc(st3.ticker) + ") · " + sc3 + esc(unit) + " " + esc(st3.grade || "") + (lg ? " · " + esc(lg) : ""));
+      }
+    }
+    lines.push("<span class=\"hb-muted\">" + esc(T.ref) + "</span>");
+    return lines.join("\n");
+  }
+
+  function portfolioHtml(T) {
+    var web = isWebCtx(), preview = isPreview();
+    if (web && !preview && !hasLoginSession()) return esc(T.pfNeedLogin);
+    var hold = holdingsList();
+    if (!hold.length) return esc(T.pfEmpty);
+    var sum = 0, cnt = 0, a = 0, b = 0, c = 0;
+    hold.forEach(function (s) {
+      var sc = Number(s.score);
+      if (isFinite(sc) && sc > 0) { sum += sc; cnt++; }
+      if (sc >= 80) a++; else if (sc >= 70) b++; else if (sc >= 60) c++;
+    });
+    var avg = cnt ? Math.round((sum / cnt) * 10) / 10 : 0;
+    var top = hold.slice().sort(function (x, y) { return (Number(y.score) || 0) - (Number(x.score) || 0); })[0];
+    var lines = [];
+    lines.push("<b>" + esc(T.pfTitle) + "</b>");
+    lines.push(esc(rep(T.pfCount, { n: hold.length, avg: avg })));
+    lines.push(esc(rep(T.pfTop, { name: top.name, ticker: top.ticker, score: top.score, grade: top.grade || "" })));
+    if (a + b + c > 0) lines.push(esc(rep(T.pfLeague, { a: a, b: b, c: c })));
+    if (preview) lines.push("<span class=\"hb-muted\">" + esc(T.pfSample) + "</span>");
+    return lines.join("\n");
+  }
+
+  function scoreConceptHtml(d) {
+    var ac = (d && d.aboutCards) || [];
+    var c = ac[0] || {};
+    var note = (d && d.viz && d.viz.s1Note) || "";
+    return "<b>" + esc(c.t || "") + "</b>\n" + esc(c.d || "") + (note ? "\n<span class=\"hb-muted\">" + esc(note) + "</span>" : "");
+  }
+  function aboutHtml(d, T) {
+    if (!d) return esc(T.fallback);
+    return "<b>" + esc(d.aboutTitle || "") + "</b>\n" + esc(d.aboutIntro || "") + (d.aboutMotto ? "\n<span class=\"hb-muted\">" + esc(d.aboutMotto) + "</span>" : "");
+  }
+  function faqHtml(hits, T) {
+    var h = hits[0];
+    var html = "<b>" + esc(h.q) + "</b>\n" + esc(h.a);
+    if (hits.length > 1) html += "\n<span class=\"hb-muted\">" + esc(rep(T.moreHits, { n: hits.length - 1 })) + "</span>";
+    return html;
+  }
+  function fallbackHtml(T, rawQ) {
+    var q = String(rawQ || "").trim();
+    var stockLike = q.length > 0 && q.length <= 14 && !/\s/.test(q) && /^[0-9a-zA-Z가-힣.\-]+$/.test(q);
+    var body = stockLike ? esc(rep(T.notFound, { q: q })) + "\n<span class=\"hb-muted\">" + esc(T.notFoundHint) + "</span>" : esc(T.fallback);
+    return body + "\n<a class=\"hb-link\" href=\"" + CHAT_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + esc(T.openFull) + "</a>";
+  }
+
+  function answer(raw, lang) {
+    var T = txt(lang), d = helperDict(lang);
+    var q = normQ(raw);
+    if (!q) return { html: esc(T.fallback), kind: "fallback" };
+    if (isGreeting(q)) return { html: esc(T.greet), kind: "greeting" };
+    if (isThanks(q)) return { html: esc(T.thanks), kind: "thanks" };
+    var rk = detectRanking(q);
+    if (rk) return { html: rankingHtml(rk, T), kind: rk };
+    if (isPortfolioQuery(q)) return { html: portfolioHtml(T), kind: "portfolio" };
+    var hit = matchStock(q, lookupList());
+    if (hit && hit.matches.length === 1) return { html: stockCardHtml(hit.matches[0], T), kind: "stock" };
+    if (hit && hit.matches.length > 1) return { html: multiHtml(hit.matches, T), kind: "stock_multi" };
+    if (isNewStockQuery(q)) return { html: esc(T.newStock), kind: "new_stock" };
+    if (isPlanQuery(q)) return { html: esc(T.plans), kind: "plans" };
+    if (isScoreConcept(q)) return { html: scoreConceptHtml(d), kind: "concept_score" };
+    if (isAboutQuery(q)) return { html: aboutHtml(d, T), kind: "concept_about" };
+    var hits = matchFaq(d, q);
+    if (hits.length) return { html: faqHtml(hits, T), kind: "faq" };
+    return { html: fallbackHtml(T, String(raw || "").trim()), kind: "fallback" };
+  }
+
+  function trackChat(kind, lang) {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "haeba_mini_chat", { send_to: "G-29HEFGZH80", tid: "G-29HEFGZH80", intent: kind, lang: lang });
+      }
+    } catch (e) {}
+  }
+
+  function msgHtml(m, T) {
+    if (m.role === "user") {
+      return '<div class="hb-row user"><div class="hb-bubble">' + esc(m.text) + "</div></div>";
+    }
+    var body = m.kind === "welcome" ? esc(T.welcome) : m.html;
+    return '<div class="hb-row bot"><span class="hb-ava" aria-hidden="true"><img src="haeba-helper.png" alt=""></span><div class="hb-bubble">' + body + "</div></div>";
+  }
+  function msgsHtml(T) {
+    return S.msgs.map(function (m) { return msgHtml(m, T); }).join("");
+  }
+  function chipsHtml(T) {
+    var arr = T.chips.slice();
+    if (hasHoldingsCtx()) arr.splice(3, 0, T.chipPortfolio);
+    return arr.map(function (c) {
+      return '<button type="button" class="hb-chip" data-hb-q="' + esc(c) + '">' + esc(c) + "</button>";
+    }).join("");
+  }
+
+  function bodyHtml() {
+    var lang = curLang(), T = txt(lang);
+    if (!S.msgs.length) S.msgs.push({ role: "bot", kind: "welcome" });
+    return '<div class="hb-chat" id="hbChat">'
+      + '<div class="hb-msgs" id="hbMsgs" role="log" aria-live="polite" aria-label="' + esc(T.ariaLog) + '">' + msgsHtml(T) + "</div>"
+      + '<div class="hb-chips" id="hbChips" aria-label="' + esc(T.ariaChips) + '">' + chipsHtml(T) + "</div>"
+      /* form 대신 div 사용: 무료 체험(미리보기) 모드의 전역 submit 차단(paywall)에 걸리지 않도록 */
+      + '<div class="hb-composer" id="hbComposer">'
+      + '<input class="hb-input" id="hbInput" type="text" enterkeyhint="send" autocomplete="off" placeholder="' + esc(T.ph) + '" aria-label="' + esc(T.ph) + '" value="' + esc(S.draft) + '">'
+      + '<button class="hb-send" id="hbSend" type="button" aria-label="' + esc(T.send) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.5-6.5L4 12Z"></path></svg></button>'
+      + "</div>"
+      + '<div class="hb-note">' + esc(T.note) + "</div>"
+      + "</div>";
+  }
+
+  function send(raw, keepFocus) {
+    var q = String(raw == null ? "" : raw).trim();
+    if (!q) return;
+    var lang = curLang(), T = txt(lang);
+    S.msgs.push({ role: "user", text: q });
+    S.draft = "";
+    var ans = answer(q, lang);
+    S.msgs.push({ role: "bot", html: ans.html });
+    trackChat(ans.kind, lang);
+    var box = document.getElementById("hbMsgs");
+    if (box) { box.innerHTML = msgsHtml(T); box.scrollTop = box.scrollHeight; }
+    var inp = document.getElementById("hbInput");
+    if (inp) {
+      inp.value = "";
+      if (keepFocus) { try { inp.focus(); } catch (e) {} }
+    }
+  }
+
+  function afterRender() {
+    var root = document.getElementById("hbChat");
+    if (!root) return;
+    var box = document.getElementById("hbMsgs");
+    if (box) box.scrollTop = box.scrollHeight;
+    var sendBtn = document.getElementById("hbSend");
+    var inp = document.getElementById("hbInput");
+    if (sendBtn && !sendBtn._hbBound) {
+      sendBtn._hbBound = 1;
+      sendBtn.addEventListener("click", function () {
+        send(inp ? inp.value : "", true);
+      });
+    }
+    if (inp && !inp._hbBound) {
+      inp._hbBound = 1;
+      inp.addEventListener("input", function () { S.draft = inp.value; });
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey && !(e.isComposing || e.keyCode === 229)) {
+          e.preventDefault();
+          send(inp.value, true);
+        }
+      });
+    }
+    var chips = document.getElementById("hbChips");
+    if (chips && !chips._hbBound) {
+      chips._hbBound = 1;
+      chips.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest(".hb-chip") : null;
+        if (!b) return;
+        send(b.getAttribute("data-hb-q") || b.textContent || "", false);
+      });
+    }
+    try {
+      var act = document.querySelector("#pickleHelperTabs .pickle-helper-tab.active");
+      if (act && act.scrollIntoView) act.scrollIntoView({ block: "nearest", inline: "nearest" });
+    } catch (e) {}
+  }
+
+  window.azcxHaebaChat = { bodyHtml: bodyHtml, afterRender: afterRender };
+})();
+
+</script>
 </head>
 <body>
 <div id="azcxPreviewBar" role="region" aria-label="무료 체험">
@@ -4182,7 +4844,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
   <div class="wrap">
     <!-- Hero -->
     <section class="hero">
-      <button class="disclaimer-banner" id="disclaimerBanner" type="button" data-active="0">
+      <div class="disclaimer-banner" id="disclaimerBanner" role="button" tabindex="0" data-active="0">
         <span class="db-slide is-active" data-slide="0">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>
           <span class="db-text db-disclaimer">본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.</span>
@@ -4191,9 +4853,15 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
           <span class="db-text db-slogan">🧭 한·미·일 주식·ETF의 나침반, AZC X pro</span>
         </span>
         <span class="db-slide" data-slide="2" aria-hidden="true">
-          <span class="db-text db-news">⚽ 국대(80+) 월·목 · 1부(70~79) 화 · 2부(60~69) 매월 15일 자동 업데이트</span>
+          <span class="db-text db-news">⚡ 신규 종목 요청 5분 자동 채점 · 추가 시 팝업·상단 알림</span>
         </span>
-      </button>
+        <span class="db-slide" data-slide="3" aria-hidden="true">
+          <a class="db-text db-awards" href="https://www.azc.kr/board/#beta-awards-2027" target="_blank" rel="noopener noreferrer">🏆 AZC BETA AWARDS 2027 · 약 323만 원 혜택</a>
+        </span>
+        <span class="db-slide" data-slide="4" aria-hidden="true">
+          <a class="db-text db-lounge" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer">💬 AZC 라운지 오픈채팅 열림</a>
+        </span>
+      </div>
       <div class="hero-top">
         <div class="hero-brand">
           <a class="hero-logo-link" href="https://www.azc.kr" target="_blank" rel="noopener noreferrer" aria-label="www.azc.kr로 이동">
@@ -4201,7 +4869,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.4.0</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.5.0</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -4873,7 +5541,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.4.0: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.5.0: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -5014,7 +5682,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.4.0 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.5.0 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -5172,6 +5840,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="upload">CSV 업로드</button>
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="security">보안·동기화</button>
       <button class="pickle-helper-tab" type="button" role="tab" data-phtab="more">다른 기능들</button>
+        <button class="pickle-helper-tab" type="button" role="tab" data-phtab="chat">해바챗</button>
       </div>
       <div class="pickle-helper-search-wrap">
         <input class="pickle-helper-search" id="pickleHelperSearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="질문 키워드 검색 (예: CSV, SEXY, 배당, 동기화, 추천)" aria-label="질문 키워드 검색">
@@ -5234,7 +5903,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.4.0) ===
+    // === AZC X Live API (Google Apps Script, v3.5.0) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -5389,7 +6058,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.4.0 · ${cat.count || cat.stocks.length}종목` : "v3.4.0 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.5.0 · ${cat.count || cat.stocks.length}종목` : "v3.5.0 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -5500,7 +6169,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
       } catch (e) {}
     }
 
-    /* v3.4.0: 미등록 종목 요청 접수 안내 (KO/EN/JA) */
+    /* v3.5.0: 미등록 종목 요청 접수 안내 (KO/EN/JA) */
     function tickerRequestMsg() {
       const l = (typeof getLang === "function") ? getLang() : "ko";
       if (l === "en") return "Request received. Data analysis and scoring may take a while (30+ minutes possible). We'll notify you via an in-app popup or top banner once added.";
@@ -6989,7 +7658,9 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         langName: "한국어",
         disclaimer: "본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.",
         disclaimerSlogan: "🧭 한·미·일 주식·ETF의 나침반, AZC X pro",
-        disclaimerNews: "⚽ 국대(80+) 월·목 · 1부(70~79) 화 · 2부(60~69) 매월 15일 자동 업데이트",
+        disclaimerNews: "⚡ 신규 종목 요청 5분 자동 채점 · 추가 시 팝업·상단 알림",
+        disclaimerAwards: "🏆 AZC BETA AWARDS 2027 · 약 323만 원 혜택",
+        disclaimerLounge: "💬 AZC 라운지 오픈채팅 열림",
         sexyBubbleIntro: "⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼(Safe·PS) · 든든한 기둥(Everyone·P3) · 미드필더(X세대·PX) · 공격수(Gen Z·PY)의 균형이 필요해요.",
         statDelta: "±5점 변동",
         statStrong: "강력매수",
@@ -7014,7 +7685,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.4.0 Live API",
+        refreshSub: "v3.5.0 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -7052,7 +7723,9 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         langName: "English",
         disclaimer: "For reference only. All investment decisions and risks are your own responsibility.",
         disclaimerSlogan: "🧭 Your Compass for KR · US · JP Stocks & ETFs, AZC X pro",
-        disclaimerNews: "⚽ National (80+) Mon·Thu · League 1 (70–79) Tue · League 2 (60–69) 15th monthly auto-update",
+        disclaimerNews: "⚡ New tickers auto-scored in 5 min · popup on add",
+        disclaimerAwards: "🏆 AZC BETA AWARDS 2027 · ~₩3.23M benefits",
+        disclaimerLounge: "💬 AZC Lounge open chat is live",
         sexyBubbleIntro: "⚽ Just as a football manager never fields 11 strikers, investing needs balance: goalkeeper (Safe·PS), pillar (Everyone·P3), midfielder (Gen X·PX) and striker (Gen Z·PY).",
         statDelta: "±5pt Move",
         statStrong: "Strong Buy",
@@ -7077,7 +7750,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.4.0 Live API",
+        refreshSub: "v3.5.0 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -7114,7 +7787,9 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         langName: "日本語",
         disclaimer: "本情報は投資参考資料であり、すべての投資責任はユーザーにあります。",
         disclaimerSlogan: "🧭 韓・米・日 株式・ETFの羅針盤、AZC X pro",
-        disclaimerNews: "⚽ 国代(80+) 月・木 · 1部(70~79) 火 · 2部(60~69) 毎月15日 自動更新",
+        disclaimerNews: "⚡ 新規銘柄5分自動採点 · 追加時ポップアップ・上部通知",
+        disclaimerAwards: "🏆 AZC BETA AWARDS 2027 · 約323万ウォン分の特典",
+        disclaimerLounge: "💬 AZC ラウンジ オープンチャット開設",
         sexyBubbleIntro: "⚽ サッカーの監督が FW だけ 11 人並べないように、投資もゴールキーパー（Safe·PS）・柱（Everyone·P3）・ミッドフィルダー（X世代·PX）・フォワード（Gen Z·PY）のバランスが必要です。",
         statDelta: "±5点 変動",
         statStrong: "強力買い",
@@ -7139,7 +7814,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.4.0 Live API",
+        refreshSub: "v3.5.0 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -7184,7 +7859,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
       ko: {
         title: "해바 도우미",
         close: "닫기",
-        tabs: { about: "AZC X 소개", upload: "CSV 업로드", security: "보안·동기화", more: "다른 기능들" },
+        tabs: { about: "AZC X 소개", upload: "CSV 업로드", security: "보안·동기화", more: "다른 기능들", chat: "해바챗" },
         faqPlaceholder: "질문 키워드 검색 (예: CSV, SEXY, 배당, 동기화, 추천)",
         faqNoMatch: "찾는 답이 없나요? 아래 피클에서 직접 물어보세요!",
         faq: [
@@ -7206,6 +7881,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutTitle: "해바가 알려주는 AZC X",
         aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
         aboutMotto: "단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 증류 정제된 알짜 종목만 엄선해요. “정보 3만 개보다 알짜 3백 개가 낫다.”",
+        aboutPlans: "💎 Free는 로그인 없이 바로(해바 · AZC X 무료 체험 읽기 전용), Beta는 로그인+가벼운 피드백 참여(Beta 100 · 정식 오픈 후 Pro 6개월 무료+50% 할인), Pro는 정식 오픈 후 유료 구독. 지금 Beta 회원은 Pro 기능을 무료로 이용해요.",
         aboutLeagueTitle: "⚽ AZC X 3단 리그 자동 업데이트",
         aboutLeague: ["🇰🇷 국대 (80점+) · 매주 월·목 06:15 자동 업데이트", "🏆 1부 리그 (70~79점) · 매주 화 06:15 자동 업데이트 (보유·요청·관심)", "🥈 2부 리그 (60~69점) · 매월 15일 06:30 재채점 (70점+ 1부 · 80점+ 국대 자동 승격)"],
         aboutCards: [
@@ -7257,7 +7933,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
       en: {
         title: "Haeba Helper",
         close: "Close",
-        tabs: { about: "About AZC X", upload: "CSV Upload", security: "Security & Sync", more: "More Features" },
+        tabs: { about: "About AZC X", upload: "CSV Upload", security: "Security & Sync", more: "More Features", chat: "Haeba Chat" },
         faqPlaceholder: "Search keywords (e.g. CSV, SEXY, dividend, sync, referral)",
         faqNoMatch: "No answer found? Ask Pickle directly below!",
         faq: [
@@ -7279,6 +7955,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutTitle: "Haeba explains AZC X",
         aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
         aboutMotto: "Not a dump of thousands of tickers — we filter out low-quality and F-grade names and keep only the distilled, prime picks. “300 gems beat 30,000 pieces of information.”",
+        aboutPlans: "💎 Free: no sign-in needed (Haeba · AZC X Free Trial read-only) · Beta: sign in + light feedback (Beta 100 — Pro free 6 months after launch + 50% off) · Pro: paid subscription after launch. Beta members now use Pro features for free.",
         aboutLeagueTitle: "⚽ AZC X 3-tier league auto-updates",
         aboutLeague: ["🇰🇷 National Team (80+) · auto-updated every Mon·Thu 06:15", "🏆 League 1 (70–79) · auto-updated every Tue 06:15 (holdings · requests · watchlist)", "🥈 League 2 (60–69) · re-scored on the 15th monthly 06:30 (70+ → League 1 · 80+ → National Team)"],
         aboutCards: [
@@ -7330,7 +8007,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
       ja: {
         title: "ヘバアシスタント",
         close: "閉じる",
-        tabs: { about: "AZC X 紹介", upload: "CSV アップロード", security: "セキュリティ・同期", more: "その他の機能" },
+        tabs: { about: "AZC X 紹介", upload: "CSV アップロード", security: "セキュリティ・同期", more: "その他の機能", chat: "ヘバチャット" },
         faqPlaceholder: "キーワード検索（例: CSV, SEXY, 配当, 同期, 紹介）",
         faqNoMatch: "答えが見つかりませんか？下のPickleに直接聞いてみてください！",
         faq: [
@@ -7352,6 +8029,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutTitle: "ヘバが教える AZC X",
         aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
         aboutMotto: "何千もの銘柄を並べるのではなく、低品質・F評価はできるだけふるい落とし、蒸留精製した厳選銘柄だけを管理しています。“3万個の情報より、厳選された300個が勝る。”",
+        aboutPlans: "💎 Freeはログインなしですぐ（ヘバ・AZC X 無料体験は閲覧専用）、Betaはログイン＋フィードバック参加（Beta 100・正式オープン後 Pro 6か月無料＋50%割引）、Proは正式オープン後の有料購読。今はBeta会員がPro機能を無料で利用できます。",
         aboutLeagueTitle: "⚽ AZC X 3部リーグ自動更新",
         aboutLeague: ["🇰🇷 国代（80点+）· 毎週 月・木 06:15 自動更新", "🏆 1部リーグ（70~79点）· 毎週 火 06:15 自動更新（保有・リクエスト・関心）", "🥈 2部リーグ（60~69点）· 毎月15日 06:30 再採点（70点+ 1部・80点+ 国代へ自動昇格）"],
         aboutCards: [
@@ -7495,7 +8173,7 @@ function pkBindSlides() {
       pkSetDots(dots);
     }
 
-    // v3.4.0: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    // v3.5.0: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
     const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
     let pkSexyHlTimer = 0;
     function pkRevealSexyProfile() {
@@ -7539,6 +8217,7 @@ function pkBindSlides() {
     function renderPickleHelperBody(d, tab, isWeb) {
       const esc = (s) => escapeHtml(s);
       const v = d.viz || {};
+      if (tab === "chat" && window.azcxHaebaChat) return window.azcxHaebaChat.bodyHtml(isWeb);
       const cards = (list) => list.map(c => `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(c.t)}</div><div>${esc(c.d)}</div></div>`).join("");
       const scoreGauge = (big) => `<div class="pk-gauge"><div class="pk-gauge-bar${big ? " pk-gauge-lg" : ""}">`
         + `<span class="pk-seg" style="flex:60;background:linear-gradient(90deg,var(--pk-red),var(--pk-orange))"></span>`
@@ -7579,7 +8258,7 @@ function pkBindSlides() {
         + `<button type="button" class="pk-slide-btn pk-slide-next" aria-label="${esc(v.next || "")}">›</button></div></div>`;
       const links = `<div class="pk-linkrow"><a class="pk-link" href="https://www.azc.kr/#sexy-profiles" target="_blank" rel="noopener noreferrer">🧭 ${esc(v.linkSexy || "")} ↗</a></div>`;
       const league = d.aboutLeague ? `<div class="pk-league"><div class="pk-league-title">${esc(d.aboutLeagueTitle || "")}</div>${d.aboutLeague.map(ln => `<div class="pk-league-row">${esc(ln)}</div>`).join("")}</div>` : "";
-      const intro = `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.aboutTitle)}</div><div>${esc(d.aboutIntro)}</div>${d.aboutMotto ? `<div class="pk-motto">${esc(d.aboutMotto)}</div>` : ""}${league}</div>`;
+      const intro = `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(d.aboutTitle)}</div><div>${esc(d.aboutIntro)}</div>${d.aboutMotto ? `<div class="pk-motto">${esc(d.aboutMotto)}</div>` : ""}${d.aboutPlans ? `<div class="pk-note">${esc(d.aboutPlans)}</div>` : ""}${league}</div>`;
       const scoreCard = ac[0] ? `<div class="pickle-helper-card"><div class="pickle-helper-card-title">${esc(ac[0].t)}</div><div>${esc(ac[0].d)}</div></div>` : "";
       const mom = ac[2] ? `<div class="pickle-helper-card pk-row"><span class="pk-ico-b pk-red pk-ico-txt" aria-hidden="true">Δ</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(ac[2].t)}</div><div>${esc(ac[2].d)}</div><div class="pk-chips"><span class="pk-chip pk-red">${esc(v.momUp || "")}</span><span class="pk-chip pk-blue">${esc(v.momDown || "")}</span><span class="pk-chip pk-ghost">${esc(v.momFilter || "")}</span></div></div></div>` : "";
       const dca = ac[3] ? `<div class="pickle-helper-card pk-row"><span class="pk-ico-b pk-blue pk-ico-txt pk-ico-sm" aria-hidden="true">DCA</span><div class="pk-row-main"><div class="pickle-helper-card-title">${esc(ac[3].t)}</div><div>${esc(ac[3].d)}</div><div class="pk-dca" aria-hidden="true"><span style="height:7px"></span><span style="height:11px"></span><span style="height:15px"></span><em>${esc(v.dcaLabel || "")}</em></div></div></div>` : "";
@@ -7625,6 +8304,7 @@ function pkBindSlides() {
       if (body) {
         body.hidden = !!query;
         if (!query) { body.innerHTML = renderPickleHelperBody(d, pickleHelperTab, isWeb); pkBindSlides(); }
+        body.style.overflowY = (pickleHelperTab === "chat") ? "hidden" : "";
       }
       const bCsv = el("btnPickleHelperCsv");
       if (bCsv) bCsv.textContent = d.btnCsv;
@@ -7639,6 +8319,12 @@ function pkBindSlides() {
       showAction(bGuide, actionForTab === "guide");
       const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = d.inviteTip || "";
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
+      /* v3.5.0 해바챗 탭: 검색창·하단 버튼 숨김 · 초대 상자는 피클 미니앱에서만 유지 · 본문 스크롤은 챗 내부에서 처리 */
+      const hbChatTab = pickleHelperTab === "chat";
+      const hbSw = document.querySelector(".pickle-helper-search-wrap"); if (hbSw) hbSw.style.display = hbChatTab ? "none" : "";
+      const hbAct = document.querySelector(".pickle-helper-actions"); if (hbAct) hbAct.style.display = hbChatTab ? "none" : "";
+      const hbInv = el("pickleHelperInvite"); if (hbInv) hbInv.style.display = (hbChatTab && isWeb) ? "none" : "";
+      if (hbChatTab && window.azcxHaebaChat) window.azcxHaebaChat.afterRender(isWeb);
     }
 
     (function initPickleHelper() {
@@ -7692,7 +8378,7 @@ function pkBindSlides() {
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
       });
-      // v3.4.0: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      // v3.5.0: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
         if (el("syncBackdrop")) return;
         const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
@@ -7899,6 +8585,10 @@ function pkBindSlides() {
       if (slogan) slogan.textContent = d.disclaimerSlogan;
       const news = document.querySelector(".disclaimer-banner .db-news");
       if (news) news.textContent = d.disclaimerNews;
+      const aw = document.querySelector(".disclaimer-banner .db-awards");
+      if (aw && d.disclaimerAwards) aw.textContent = d.disclaimerAwards;
+      const lg = document.querySelector(".disclaimer-banner .db-lounge");
+      if (lg && d.disclaimerLounge) lg.textContent = d.disclaimerLounge;
       const sexyIntro = document.getElementById("sexyBubbleIntro");
       if (sexyIntro && d.sexyBubbleIntro) sexyIntro.textContent = d.sexyBubbleIntro;
       if (typeof window.azcxBannerFit === "function") window.azcxBannerFit();
@@ -8181,7 +8871,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.4.0`,
+        `App: AZC X PRO v3.5.0`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -8348,7 +9038,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.4.0), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.5.0), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -8847,8 +9537,15 @@ function pkBindSlides() {
       banner.addEventListener("touchstart", () => setPaused(true), { passive: true });
       banner.addEventListener("touchend", () => { if (!(mq && mq.matches)) setPaused(false); }, { passive: true });
       banner.addEventListener("touchcancel", () => { if (!(mq && mq.matches)) setPaused(false); }, { passive: true });
-      banner.addEventListener("click", () => {
+      banner.addEventListener("click", (e) => {
+        if (e.target && e.target.closest && e.target.closest("a[href]")) return;
         if (mq && mq.matches) return;
+        go(1);
+      });
+      banner.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target && e.target.closest && e.target.closest("a[href]")) return;
+        e.preventDefault();
         go(1);
       });
       if (mq) {
@@ -10274,7 +10971,7 @@ function pkBindSlides() {
       return changed;
     }
 
-// ===== v3.4.0: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
+// ===== v3.5.0: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
 let anPlanInclude = true; // 예정 거래(오늘 이후 날짜) 포함 토글 (예정 거래가 없으면 UI 숨김)
 let anPlanFormOpen = false;
 let anPlanEditId = "";
@@ -11992,7 +12689,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       });
     })();
 
-    // --- v3.4.0 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.5.0 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
@@ -12921,7 +13618,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 })();
 </script>
 <script id="azcx-pin-lock-js">
-/* === v3.4.0 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
+/* === v3.5.0 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
  * - opt-in: PIN을 등록하지 않은 사용자는 기존과 100% 동일하게 동작 (갑자기 잠기지 않음)
  * - 저장: azc_pro_pin_v1 {v,email,algo,salt,hash,createdAt} — 평문 PIN 절대 저장 안 함(SHA-256 + 16바이트 랜덤 salt)
  *         azc_pro_bio_v1 {v,email,credId,createdAt} — 이 기기(플랫폼 인증기) credentialId (base64url)
@@ -13687,7 +14384,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var mb = el("menuBackdrop"); if (mb) mb.classList.remove("open");
   }
 
-  // ---------------- viewport safety (v3.4.0) ----------------
+  // ---------------- viewport safety (v3.5.0) ----------------
   function settleViewport(ov, resetPage) {
     try {
       var ae = document.activeElement;
@@ -14034,7 +14731,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   });
 
   var existing = loadSession();
-  /* v3.4.0 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
+  /* v3.5.0 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
   if (window.__AZCX_PREVIEW__) {
     gate.classList.add("hidden");
     pill.classList.remove("show");
