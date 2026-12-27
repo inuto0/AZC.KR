@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script id="azcx-preview-js">
-/* === v3.5.0 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
+/* === v3.5.1 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
  * - 로그인 게이트 [무료 체험] 클릭 → sessionStorage azcx_preview_v1=1 → 새로고침
  * - 미리보기 중에는 localStorage 를 메모리 샌드박스로 교체 → 실제 사용자 데이터·보유 잔고 읽기/덮어쓰기 0건
  * - 외부 API 쓰기(sync_put · sync_get · sync_ping · refresh_consume · refresh_status · verify · ticket_survey · request) 차단
@@ -1896,7 +1896,7 @@
       align-items: center;
       gap: 7px;
     }
-    /* v3.5.0 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
+    /* v3.5.1 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
     .azc-app-link {
       display: flex;
       align-items: center;
@@ -3036,7 +3036,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.5.0 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.5.1 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3401,7 +3401,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
 </style>
 
 <style id="azcx-preview-style">
-/* v3.5.0 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
+/* v3.5.1 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
 #azcxPreviewBar{display:none;position:fixed;top:0;left:0;right:0;z-index:9500;box-sizing:border-box;height:calc(40px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;align-items:center;gap:6px;width:100%;max-width:100vw;background:#0B2149;color:#F8FAFC;border-bottom:1px solid rgba(147,197,253,0.35);box-shadow:0 2px 10px rgba(0,0,0,0.22);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;}
 html.azcx-preview-active #azcxPreviewBar{display:flex;}
 html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));}
@@ -3419,7 +3419,7 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
 .azcx-pv-close{min-height:44px;border-radius:12px;border:1px solid rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);color:#e2e8f0;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}
 </style>
 <style id="azcx-newstocks-style">
-/* === v3.5.0 신규·업데이트 종목 알림 — 상단 1줄 띠 · 중앙 팝업 모달 · 가벼운 토스트 === */
+/* === v3.5.1 신규·업데이트 종목 알림 — 상단 1줄 띠 · 중앙 팝업 모달 · 가벼운 토스트 === */
 html.azcx-strip-on body { padding-top: calc(34px + env(safe-area-inset-top)); }
 html.azcx-preview-active.azcx-strip-on body { padding-top: calc(74px + env(safe-area-inset-top)); }
 #azcxNewStocksStrip { display: none; }
@@ -3528,7 +3528,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 
 </style>
 <script id="azcx-newstocks-js">
-/* === v3.5.0 신규·업데이트 종목 알림 — 중앙 팝업 모달(≤5건) / 상단 1줄 띠 + 가벼운 토스트(>5건 자동 전환) ===
+/* === v3.5.1 신규·업데이트 종목 알림 — 중앙 팝업 모달(≤5건) / 상단 1줄 띠 + 가벼운 토스트(>5건 자동 전환) ===
  * - 최신 반영일의 신규·업데이트 종목이 1~5건이면 중앙 팝업 모달을 먼저 자동 표시
  *   (닫기·확인·오늘 하루 보지 않기 후에도 상단 띠 #azcxNewStocksStrip 로 요약 유지)
  * - 6건 이상이면 팝업을 자동으로 띄우지 않고 상단 띠 + 3.8초 토스트로 자동 전환
@@ -4155,7 +4155,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 
 </script>
 <style id="azcx-haebachat-style">
-/* === v3.5.0 해바챗 탭 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) === */
+/* === v3.5.1 해바챗 탭 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) === */
 /* 탭 5개(소개·CSV·보안·다른 기능·해바챗)를 360px에서도 한 줄로 — 줄바꿈 대신 가로 스크롤 */
 .pickle-helper-tabs { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .pickle-helper-tabs::-webkit-scrollbar { display: none; }
@@ -4201,7 +4201,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 .hb-send svg { width: 19px; height: 19px; display: block; }
 .hb-note { flex: 0 0 auto; font-size: 10.5px; line-height: 1.45; color: var(--quiet); text-align: center; padding: 0 2px; }
 
-/* v3.5.0 상단 골드 교대 배너 — 링크 슬라이드(어워드·라운지) 탭 가능 */
+/* v3.5.1 상단 골드 교대 배너 — 링크 슬라이드(어워드·라운지) 탭 가능 */
 .disclaimer-banner .db-slide.is-active { pointer-events: auto; }
 .disclaimer-banner .db-slide a.db-text { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .disclaimer-banner .db-slide a.db-text:hover,
@@ -4210,7 +4210,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 
 </style>
 <script id="azcx-haebachat-js">
-/* === v3.5.0 해바챗 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) ===
+/* === v3.5.1 해바챗 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) ===
  * - 기존 해바 도우미 FAQ(PICKLE_HELPER_I18N) · 불러온 종목 목록(loadActiveStocks · 라이브 카탈로그 · 내장 스냅샷) 재사용
  * - 대화 기록은 페이지 메모리에만 보관 → localStorage/sessionStorage 추가 저장 0 (미니앱 저장값 불변)
  * - window.alert/confirm/prompt 미사용
@@ -4255,8 +4255,8 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
       ref: "투자 참고 자료",
       multi: "여러 종목이 찾아졌어요. 종목명이나 티커를 더 정확히 적어 주세요:",
       notFound: "목록에서 ‘{q}’ 종목을 찾지 못했어요.\n등록되지 않았거나 아직 불러오지 않은 종목이에요. 아래 ‘전체 해바챗 열기’에서 더 많은 종목을 찾아볼 수 있어요.",
-      notFoundHint: "신규 종목은 요청 후 5분 자동 채점으로 접수되고, 분석·반영까지 30분 이상 걸릴 수 있어요.",
-      newStock: "⚡ 신규 종목 요청 — 5분 자동 채점\n요청한 종목은 5분 주기 자동 채점으로 접수돼요. 데이터 분석·내부 계산에 따라 30분 이상 걸릴 수 있어요.\n반영되면 앱 내 팝업 또는 상단 띠로 알려 드려요. (5건 이하 중앙 팝업 · 6건 이상 상단 띠 자동 전환)",
+      notFoundHint: "신규 종목은 요청 접수 후 내부 계산 등으로 30분 이상 소요될 수 있으며, 반영되면 팝업 또는 상단 알림으로 알려 드려요.",
+      newStock: "⚡ 신규 종목 요청 접수\n요청 접수 후 내부 계산 등으로 30분 이상 소요될 수 있으며, 반영되면 팝업 또는 상단 알림으로 알려 드려요.\n(5건 이하 중앙 팝업 · 6건 이상 상단 띠 자동 전환)",
       plans: "🎫 AZC Free · Beta · Pro 3단계\n• Free — 로그인 없이 바로 이용 (해바 · AZC X 무료 체험은 읽기 전용)\n• Beta — 로그인 + 가벼운 피드백 참여 (Beta 100: 정식 오픈 후 Pro 6개월 무료 + 이후 50% 할인)\n• Pro — 정식 오픈 후 유료 구독 이용\n지금은 Beta 기간이라 로그인한 Beta 회원이 Pro 기능을 무료로 이용해요.",
       pfTitle: "🌻 내 보유 종목 요약",
       pfCount: "보유 {n}종목 · 평균 점수 {avg}점",
@@ -4299,8 +4299,8 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
       ref: "For reference only",
       multi: "I found several stocks. Please type the name or ticker more precisely:",
       notFound: "I couldn't find ‘{q}’ in the loaded list.\nIt may not be registered or not loaded yet. Try ‘Open full Haeba Chat’ below to search more stocks.",
-      notFoundHint: "New tickers are picked up by 5-minute auto-scoring; analysis and adding may take 30+ minutes.",
-      newStock: "⚡ New ticker request — auto-scored every 5 min\nRequested tickers are picked up by the 5-minute auto-scoring cycle. Analysis and internal calculation may take 30+ minutes.\nOnce added, you'll be notified by an in-app popup or the top strip. (5 or fewer → center popup · 6 or more → top strip)",
+      notFoundHint: "New ticker requests may take 30+ minutes due to internal calculation; once added, you'll be notified by popup or top strip.",
+      newStock: "⚡ New ticker request received\nAfter your request, internal calculation may take 30+ minutes. Once added, you'll be notified by an in-app popup or the top strip.\n(5 or fewer → center popup · 6 or more → top strip)",
       plans: "🎫 AZC Free · Beta · Pro\n• Free — use right away without sign-in (Haeba · AZC X Free Trial is read-only)\n• Beta — sign in + light feedback (Beta 100: Pro free for 6 months after launch + 50% off after)\n• Pro — paid subscription after launch\nWe're in the Beta period now, so signed-in Beta members use Pro features for free.",
       pfTitle: "🌻 My holdings summary",
       pfCount: "{n} holdings · average score {avg}",
@@ -4343,8 +4343,8 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
       ref: "投資参考資料",
       multi: "複数の銘柄が見つかりました。銘柄名かティッカーをもう少し正確に入力してね：",
       notFound: "読み込んだリストに「{q}」が見つかりませんでした。\n未登録かまだ読み込まれていない銘柄です。下の「全体ヘバチャットを開く」からもっと探せます。",
-      notFoundHint: "新規銘柄はリクエスト後5分自動採点で受け付け、分析・反映まで30分以上かかる場合があります。",
-      newStock: "⚡ 新規銘柄リクエスト — 5分自動採点\nリクエストした銘柄は5分周期の自動採点で受け付けます。データ分析・内部計算により30分以上かかる場合があります。\n反映されるとアプリ内ポップアップまたは上部帯でお知らせします。（5件以下は中央ポップアップ・6件以上は上部帯に自動切替）",
+      notFoundHint: "新規銘柄はリクエスト受付後、内部計算などで30分以上かかる場合があります。反映されるとポップアップまたは上部通知でお知らせします。",
+      newStock: "⚡ 新規銘柄リクエスト受付\nリクエスト受付後、内部計算などで30分以上かかる場合があります。\n反映されるとポップアップまたは上部通知でお知らせします。（5件以下は中央ポップアップ・6件以上は上部帯に自動切替）",
       plans: "🎫 AZC Free · Beta · Pro の3段階\n• Free — ログインなしですぐ利用（ヘバ・AZC X 無料体験は閲覧専用）\n• Beta — ログイン＋軽いフィードバック参加（Beta 100：正式オープン後 Pro 6ヶ月無料＋その後50%割引）\n• Pro — 正式オープン後の有料サブスクリプション\n現在は Beta 期間のため、ログインした Beta 会員は Pro 機能を無料で利用できます。",
       pfTitle: "🌻 保有銘柄の要約",
       pfCount: "保有 {n}銘柄 · 平均スコア {avg}点",
@@ -4853,7 +4853,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
           <span class="db-text db-slogan">🧭 한·미·일 주식·ETF의 나침반, AZC X pro</span>
         </span>
         <span class="db-slide" data-slide="2" aria-hidden="true">
-          <span class="db-text db-news">⚡ 신규 종목 요청 5분 자동 채점 · 추가 시 팝업·상단 알림</span>
+          <span class="db-text db-news">⚡ 신규 종목 요청 · 추가 시 팝업·상단 알림</span>
         </span>
         <span class="db-slide" data-slide="3" aria-hidden="true">
           <a class="db-text db-awards" href="https://www.azc.kr/board/#beta-awards-2027" target="_blank" rel="noopener noreferrer">🏆 AZC BETA AWARDS 2027 · 약 323만 원 혜택</a>
@@ -4869,7 +4869,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.5.0</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.5.1</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -5541,7 +5541,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.5.0: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.5.1: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -5682,7 +5682,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.5.0 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.5.1 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -5903,7 +5903,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.5.0) ===
+    // === AZC X Live API (Google Apps Script, v3.5.1) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -6058,7 +6058,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.5.0 · ${cat.count || cat.stocks.length}종목` : "v3.5.0 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.5.1 · ${cat.count || cat.stocks.length}종목` : "v3.5.1 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -6169,7 +6169,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
       } catch (e) {}
     }
 
-    /* v3.5.0: 미등록 종목 요청 접수 안내 (KO/EN/JA) */
+    /* v3.5.1: 미등록 종목 요청 접수 안내 (KO/EN/JA) */
     function tickerRequestMsg() {
       const l = (typeof getLang === "function") ? getLang() : "ko";
       if (l === "en") return "Request received. Data analysis and scoring may take a while (30+ minutes possible). We'll notify you via an in-app popup or top banner once added.";
@@ -7658,7 +7658,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         langName: "한국어",
         disclaimer: "본 정보는 투자 참고 자료이며 모든 투자의 책임은 사용자에게 있습니다.",
         disclaimerSlogan: "🧭 한·미·일 주식·ETF의 나침반, AZC X pro",
-        disclaimerNews: "⚡ 신규 종목 요청 5분 자동 채점 · 추가 시 팝업·상단 알림",
+        disclaimerNews: "⚡ 신규 종목 요청 · 추가 시 팝업·상단 알림",
         disclaimerAwards: "🏆 AZC BETA AWARDS 2027 · 약 323만 원 혜택",
         disclaimerLounge: "💬 AZC 라운지 오픈채팅 열림",
         sexyBubbleIntro: "⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼(Safe·PS) · 든든한 기둥(Everyone·P3) · 미드필더(X세대·PX) · 공격수(Gen Z·PY)의 균형이 필요해요.",
@@ -7685,7 +7685,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.5.0 Live API",
+        refreshSub: "v3.5.1 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -7723,7 +7723,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         langName: "English",
         disclaimer: "For reference only. All investment decisions and risks are your own responsibility.",
         disclaimerSlogan: "🧭 Your Compass for KR · US · JP Stocks & ETFs, AZC X pro",
-        disclaimerNews: "⚡ New tickers auto-scored in 5 min · popup on add",
+        disclaimerNews: "⚡ New ticker requests · popup & top strip on add",
         disclaimerAwards: "🏆 AZC BETA AWARDS 2027 · ~₩3.23M benefits",
         disclaimerLounge: "💬 AZC Lounge open chat is live",
         sexyBubbleIntro: "⚽ Just as a football manager never fields 11 strikers, investing needs balance: goalkeeper (Safe·PS), pillar (Everyone·P3), midfielder (Gen X·PX) and striker (Gen Z·PY).",
@@ -7750,7 +7750,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.5.0 Live API",
+        refreshSub: "v3.5.1 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -7787,7 +7787,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         langName: "日本語",
         disclaimer: "本情報は投資参考資料であり、すべての投資責任はユーザーにあります。",
         disclaimerSlogan: "🧭 韓・米・日 株式・ETFの羅針盤、AZC X pro",
-        disclaimerNews: "⚡ 新規銘柄5分自動採点 · 追加時ポップアップ・上部通知",
+        disclaimerNews: "⚡ 新規銘柄リクエスト · 追加時ポップアップ・上部通知",
         disclaimerAwards: "🏆 AZC BETA AWARDS 2027 · 約323万ウォン分の特典",
         disclaimerLounge: "💬 AZC ラウンジ オープンチャット開設",
         sexyBubbleIntro: "⚽ サッカーの監督が FW だけ 11 人並べないように、投資もゴールキーパー（Safe·PS）・柱（Everyone·P3）・ミッドフィルダー（X世代·PX）・フォワード（Gen Z·PY）のバランスが必要です。",
@@ -7814,7 +7814,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.5.0 Live API",
+        refreshSub: "v3.5.1 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -7882,8 +7882,8 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutIntro: "AZC X는 내 종목의 점수·등급·프로파일을 한 화면에서 보여 주는 투자 대시보드예요. 아래 핵심 용어만 알면 금방 익숙해져요.",
         aboutMotto: "단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 증류 정제된 알짜 종목만 엄선해요. “정보 3만 개보다 알짜 3백 개가 낫다.”",
         aboutPlans: "💎 Free는 로그인 없이 바로(해바 · AZC X 무료 체험 읽기 전용), Beta는 로그인+가벼운 피드백 참여(Beta 100 · 정식 오픈 후 Pro 6개월 무료+50% 할인), Pro는 정식 오픈 후 유료 구독. 지금 Beta 회원은 Pro 기능을 무료로 이용해요.",
-        aboutLeagueTitle: "⚽ AZC X 3단 리그 자동 업데이트",
-        aboutLeague: ["🇰🇷 국대 (80점+) · 매주 월·목 06:15 자동 업데이트", "🏆 1부 리그 (70~79점) · 매주 화 06:15 자동 업데이트 (보유·요청·관심)", "🥈 2부 리그 (60~69점) · 매월 15일 06:30 재채점 (70점+ 1부 · 80점+ 국대 자동 승격)"],
+        aboutLeagueTitle: "⚽ AZC X 3단 리그",
+        aboutLeague: ["🇰🇷 국대 (80점+) · 실시간 수시 업데이트", "🏆 1부 리그 (70~79점) · 실시간 수시 업데이트 (보유·요청·관심)", "🥈 2부 리그 (60~69점) · 실시간 수시 업데이트 (70점+ 1부 · 80점+ 국대 자동 승격)"],
         aboutCards: [
           { t: "점수 (0~100) · 등급 (A+~F)", d: "점수가 높을수록 매수 매력이 커요. 90점대는 A+·A, 70~80점대는 B+·B, 60점 이하는 C~F로 표시되고, 점수 옆에 AI 판정(강력매수·분할매수·관망 등)이 붙어요." },
           { t: "SEXY 프로파일 — 축구 포지션으로 이해하기 (PS · P3 · PX · PY)", d: "축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼·수비수·미드필더·공격수 균형이 필요해요. S = Safe(PS · 🧤 골키퍼 / 안전 금고): 폭락장에서 내 계좌를 지키는 최후의 수문장 — 현금·단기자금·안전채권(예: X세대 기준 5~10% 확보). E = Everyone(P3 · 🛡️ 든든한 기둥): 모든 세대가 기본으로 꼭 가져야 하는 중심 기둥 — 지수·코어. X = X Generation(PX · ⚽ 배당·월세형): 60·70년생, 50대 이상·은퇴 준비 세대를 위한 꾸준한 월배당·인컴(예: X세대 약 50% 비중). Y = Young / Gen Z(PY · 🚀 공격수 / 성장형): 젊은 세대(Gen Z)를 위해 크게 오르는 공격적 종목(예: 50~60% 이상 비중). 목록의 PS·P3·PX·PY를 누르면 설명 풍선이 열려요." },
@@ -7956,8 +7956,8 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutIntro: "AZC X is an investment dashboard that shows each holding's score, grade and profile on one screen. These few terms are all you need to get started.",
         aboutMotto: "Not a dump of thousands of tickers — we filter out low-quality and F-grade names and keep only the distilled, prime picks. “300 gems beat 30,000 pieces of information.”",
         aboutPlans: "💎 Free: no sign-in needed (Haeba · AZC X Free Trial read-only) · Beta: sign in + light feedback (Beta 100 — Pro free 6 months after launch + 50% off) · Pro: paid subscription after launch. Beta members now use Pro features for free.",
-        aboutLeagueTitle: "⚽ AZC X 3-tier league auto-updates",
-        aboutLeague: ["🇰🇷 National Team (80+) · auto-updated every Mon·Thu 06:15", "🏆 League 1 (70–79) · auto-updated every Tue 06:15 (holdings · requests · watchlist)", "🥈 League 2 (60–69) · re-scored on the 15th monthly 06:30 (70+ → League 1 · 80+ → National Team)"],
+        aboutLeagueTitle: "⚽ AZC X 3-tier league",
+        aboutLeague: ["🇰🇷 National Team (80+) · real-time updates", "🏆 League 1 (70–79) · real-time updates (holdings · requests · watchlist)", "🥈 League 2 (60–69) · real-time updates (70+ → League 1 · 80+ → National Team)"],
         aboutCards: [
           { t: "Score (0–100) · Grade (A+–F)", d: "A higher score means stronger buying appeal. 90s show A+·A, 70–80s B+·B, 60 or below C–F, with an AI verdict beside it (Strong Buy, Split Buy, Watch, etc.)." },
           { t: "SEXY Profile — think football positions (PS · P3 · PX · PY)", d: "A football manager never fields 11 strikers; investing also needs a balanced mix of goalkeeper, defenders, midfielders and strikers. S = Safe (PS · 🧤 Goalkeeper / safe vault): the last line of defence in a crash — cash, short-term money and safe bonds (e.g. 5–10% for Gen X). E = Everyone (P3 · 🛡️ Solid pillar): the core every generation should hold — index funds and core holdings. X = X Generation (PX · ⚽ Dividend / monthly rent): steady monthly dividends and income for the 50s+ and retirement-prep generation (e.g. about 50%). Y = Young / Gen Z (PY · 🚀 Striker / growth): aggressive high-growth stocks for the younger generation (e.g. 50–60% or more). Tap PS·P3·PX·PY in the list to open the explanation bubble." },
@@ -8030,8 +8030,8 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutIntro: "AZC X は保有銘柄のスコア・グレード・プロファイルを 1 画面で見られる投資ダッシュボードです。下の用語だけ押さえればすぐ慣れます。",
         aboutMotto: "何千もの銘柄を並べるのではなく、低品質・F評価はできるだけふるい落とし、蒸留精製した厳選銘柄だけを管理しています。“3万個の情報より、厳選された300個が勝る。”",
         aboutPlans: "💎 Freeはログインなしですぐ（ヘバ・AZC X 無料体験は閲覧専用）、Betaはログイン＋フィードバック参加（Beta 100・正式オープン後 Pro 6か月無料＋50%割引）、Proは正式オープン後の有料購読。今はBeta会員がPro機能を無料で利用できます。",
-        aboutLeagueTitle: "⚽ AZC X 3部リーグ自動更新",
-        aboutLeague: ["🇰🇷 国代（80点+）· 毎週 月・木 06:15 自動更新", "🏆 1部リーグ（70~79点）· 毎週 火 06:15 自動更新（保有・リクエスト・関心）", "🥈 2部リーグ（60~69点）· 毎月15日 06:30 再採点（70点+ 1部・80点+ 国代へ自動昇格）"],
+        aboutLeagueTitle: "⚽ AZC X 3部リーグ",
+        aboutLeague: ["🇰🇷 国代（80点+）· リアルタイム随時更新", "🏆 1部リーグ（70~79点）· リアルタイム随時更新（保有・リクエスト・関心）", "🥈 2部リーグ（60~69点）· リアルタイム随時更新（70点+ 1部・80点+ 国代へ自動昇格）"],
         aboutCards: [
           { t: "スコア (0~100) · グレード (A+~F)", d: "スコアが高いほど買いの魅力が大きいという意味です。90点台は A+・A、70~80点台は B+・B、60点以下は C~F で表示され、横に AI 判定（強力買い・分割買い・様子見など）が付きます。" },
           { t: "SEXY プロファイル — サッカーのポジションで理解 (PS · P3 · PX · PY)", d: "サッカーの監督が FW だけ 11 人並べないように、投資も GK・DF・MF・FW のバランスが必要です。S = Safe（PS · 🧤 ゴールキーパー / 安全金庫）: 暴落相場で口座を守る最後の守護神 — 現金・短期資金・安全債券（例: X世代 5〜10%）。E = Everyone（P3 · 🛡️ 頼れる柱）: すべての世代が基本として持つべき中心の柱 — 指数・コア。X = X Generation（PX · ⚽ 配当・家賃型）: 60・70年生まれ、50代以上・退職準備世代のための安定した月配当・インカム（例: 約 50%）。Y = Young / Gen Z（PY · 🚀 フォワード / 成長型）: 若い世代のための大きく伸びる攻撃的な銘柄（例: 50〜60% 以上）。一覧の PS・P3・PX・PY を押すと説明バブルが開きます。" },
@@ -8173,7 +8173,7 @@ function pkBindSlides() {
       pkSetDots(dots);
     }
 
-    // v3.5.0: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    // v3.5.1: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
     const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
     let pkSexyHlTimer = 0;
     function pkRevealSexyProfile() {
@@ -8319,7 +8319,7 @@ function pkBindSlides() {
       showAction(bGuide, actionForTab === "guide");
       const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = d.inviteTip || "";
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
-      /* v3.5.0 해바챗 탭: 검색창·하단 버튼 숨김 · 초대 상자는 피클 미니앱에서만 유지 · 본문 스크롤은 챗 내부에서 처리 */
+      /* v3.5.1 해바챗 탭: 검색창·하단 버튼 숨김 · 초대 상자는 피클 미니앱에서만 유지 · 본문 스크롤은 챗 내부에서 처리 */
       const hbChatTab = pickleHelperTab === "chat";
       const hbSw = document.querySelector(".pickle-helper-search-wrap"); if (hbSw) hbSw.style.display = hbChatTab ? "none" : "";
       const hbAct = document.querySelector(".pickle-helper-actions"); if (hbAct) hbAct.style.display = hbChatTab ? "none" : "";
@@ -8378,7 +8378,7 @@ function pkBindSlides() {
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
       });
-      // v3.5.0: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      // v3.5.1: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
         if (el("syncBackdrop")) return;
         const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
@@ -8871,7 +8871,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.5.0`,
+        `App: AZC X PRO v3.5.1`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -9032,13 +9032,13 @@ function pkBindSlides() {
             <div class="guide-step"><span class="guide-num">1</span><div><strong>계좌 전환</strong>: <strong>연금저축 · IRP · ISA · 일반계좌</strong> 버튼으로 계좌별 화면을 바꿉니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>세제 포인트와 우선 후보</strong>: 계좌별 세금 특징과 AZCx_Master 최신 기준 추천 후보를 <strong>점수 높은순</strong>으로 보여줍니다(점수·등급·프로파일·배당·추천 사유). 내 종목 목록에 있는 후보는 이름 옆 <strong>›</strong> 표시가 있고 누르면 상세창이 열립니다.</div></div>
           </div>
-          <div class="guide-tip"><strong>자동 업데이트</strong> 매주 화요일 08:30 전체 종목(D·F 포함)을 <code>AZCx_Master</code>와 대시보드에 정기 반영합니다.</div>
+          <div class="guide-tip"><strong>자동 업데이트</strong> 전체 종목(D·F 포함)을 <code>AZCx_Master</code>와 대시보드에 실시간 수시 반영합니다.</div>
         `,
         settings: `
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.5.0), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.5.1), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -10971,7 +10971,7 @@ function pkBindSlides() {
       return changed;
     }
 
-// ===== v3.5.0: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
+// ===== v3.5.1: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
 let anPlanInclude = true; // 예정 거래(오늘 이후 날짜) 포함 토글 (예정 거래가 없으면 UI 숨김)
 let anPlanFormOpen = false;
 let anPlanEditId = "";
@@ -12689,7 +12689,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       });
     })();
 
-    // --- v3.5.0 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.5.1 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
@@ -13618,7 +13618,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 })();
 </script>
 <script id="azcx-pin-lock-js">
-/* === v3.5.0 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
+/* === v3.5.1 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
  * - opt-in: PIN을 등록하지 않은 사용자는 기존과 100% 동일하게 동작 (갑자기 잠기지 않음)
  * - 저장: azc_pro_pin_v1 {v,email,algo,salt,hash,createdAt} — 평문 PIN 절대 저장 안 함(SHA-256 + 16바이트 랜덤 salt)
  *         azc_pro_bio_v1 {v,email,credId,createdAt} — 이 기기(플랫폼 인증기) credentialId (base64url)
@@ -14384,7 +14384,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var mb = el("menuBackdrop"); if (mb) mb.classList.remove("open");
   }
 
-  // ---------------- viewport safety (v3.5.0) ----------------
+  // ---------------- viewport safety (v3.5.1) ----------------
   function settleViewport(ov, resetPage) {
     try {
       var ae = document.activeElement;
@@ -14731,7 +14731,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   });
 
   var existing = loadSession();
-  /* v3.5.0 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
+  /* v3.5.1 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
   if (window.__AZCX_PREVIEW__) {
     gate.classList.add("hidden");
     pill.classList.remove("show");
