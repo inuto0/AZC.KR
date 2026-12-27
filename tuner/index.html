@@ -876,6 +876,12 @@
       padding: 0 3px;
     }
 
+    /* ===== v1.3.1: 공식 링크 (홈페이지 · 공식 블로그 · 홈페이지·블로그 제작 문의) ===== */
+    .info-official { display: flex; flex-direction: column; }
+    .info-official .info-row { min-height: 42px; }
+    .info-official .btn-ghost { flex-shrink: 0; white-space: nowrap; }
+    .info-official .info-label { min-width: 0; }
+
     /* 내 안내 정보 */
     .info-display {
       background: var(--fill);
@@ -1208,7 +1214,7 @@
           <div>
             <div class="hero-title-wrap">
               <h1 class="hero-title">피아노조율사</h1>
-              <span class="ver-badge">v1.3.0</span>
+              <span class="ver-badge">v1.3.1</span>
             </div>
             <p class="hero-sub">1인 피아노 조율사를 위한 고객 접수 · 현장 기록 · 간편 견적</p>
           </div>
@@ -1407,6 +1413,21 @@
           </div>
           <div class="info-display" id="infoDisplay"></div>
           <div class="info-empty" id="infoEmpty">아직 입력한 안내 정보가 없어요. 아래에 차량·계좌·신청 폼 링크를 입력해 두면 여기에 표시돼요.</div>
+          <!-- v1.3.1: 공식 링크 (홈페이지 → 공식 블로그 → 홈페이지·블로그 제작 문의) -->
+          <div class="info-official" id="infoOfficial">
+            <div class="info-row">
+              <span class="info-label">홈페이지</span>
+              <a class="btn-ghost" href="https://www.azc.kr/piano/" target="_blank" rel="noopener noreferrer">azc.kr/piano</a>
+            </div>
+            <div class="info-row">
+              <span class="info-label">공식 블로그</span>
+              <a class="btn-ghost" href="https://blog.naver.com/topp1128" target="_blank" rel="noopener noreferrer">blog.naver.com/topp1128</a>
+            </div>
+            <div class="info-row">
+              <span class="info-label">홈페이지 · 블로그 제작 문의</span>
+              <a class="btn-ghost" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">azc.kr</a>
+            </div>
+          </div>
           <div class="field-group">
             <label class="field-label" for="pfVehicle">방문 차량 (주차 등록)</label>
             <input class="input" id="pfVehicle" type="text" placeholder="차량 번호를 입력하세요" autocomplete="off">
