@@ -181,6 +181,108 @@
     }
     .benefit-remind .benefit-em { color: #B45309; font-weight: 900; }
 
+    /* ── Free · Beta · Pro 3단 등급 안내 (다크·골드 스트립 · 2026-12-27) ── */
+    .tier-box {
+      max-width: 660px;
+      margin: 0 auto 18px;
+      padding: 13px 14px 11px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0b2342 0%, #123566 55%, #0b2342 100%);
+      border: 1.5px solid #E0A82E;
+      box-shadow: 0 8px 22px rgba(7, 35, 70, 0.18);
+      color: #ffffff;
+      text-align: left;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .tier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .tier-title {
+      color: #FFE9A6;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .tier-now {
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(224, 168, 46, 0.2);
+      border: 1px solid rgba(224, 168, 46, 0.6);
+      color: #FFE9A6;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .tier-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      min-width: 0;
+      padding: 9px 10px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .tier-item.is-current {
+      background: rgba(224, 168, 46, 0.16);
+      border-color: rgba(224, 168, 46, 0.75);
+    }
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 46px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .tier-badge.t-free { background: #ccfbf1; color: #0f766e; }
+    .tier-badge.t-beta { background: linear-gradient(135deg, #FFE28A 0%, #F5B301 100%); color: #4a2c00; }
+    .tier-badge.t-pro { background: #fee2e2; color: #b91c1c; }
+    .tier-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .tier-text strong { color: #ffffff; font-size: 13px; font-weight: 800; line-height: 1.35; }
+    .tier-text small { color: #c7d6ea; font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+    .tier-item.is-current .tier-text strong { color: #FFE9A6; }
+    .tier-item.is-current .tier-text small { color: #F3E3B5; }
+    .tier-clarify {
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(224, 168, 46, 0.45);
+      color: #FFE9A6;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .tier-clarify strong { color: #ffffff; font-weight: 900; }
+    @media (max-width: 520px) {
+      .tier-box { padding: 11px 10px 10px; margin-bottom: 14px; }
+      .tier-grid { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .tier-item { flex-direction: row; align-items: center; gap: 10px; padding: 8px 10px; }
+      .tier-badge { flex: 0 0 auto; }
+      .tier-text { text-align: left; }
+      .tier-text strong { font-size: 12.5px; }
+      .tier-text small { font-size: 11.5px; }
+      .tier-clarify { font-size: 12px; }
+    }
+
     /* ── 자체 신청 폼 ── */
     .form-card {
       max-width: 560px;
@@ -491,6 +593,28 @@
       감이 아닌 데이터로,<br>
       더 체계적인 투자 판단을 시작하세요.
     </p>
+
+    <section class="tier-box" id="tierGuide" aria-label="AZC X 3단 등급 안내 — Free · Beta · Pro">
+      <div class="tier-head">
+        <span class="tier-title">🏷️ <span translate="no" class="notranslate">AZC X</span> 3단 등급 안내</span>
+        <span class="tier-now" translate="no">Free · Beta · Pro</span>
+      </div>
+      <div class="tier-grid">
+        <div class="tier-item">
+          <span class="tier-badge t-free" translate="no">Free</span>
+          <span class="tier-text"><strong>로그인 없이 바로 이용</strong><small>해바(<span translate="no" class="notranslate">/chat/</span>) · <span translate="no" class="notranslate">AZC X</span> 무료 체험 읽기 전용</small></span>
+        </div>
+        <div class="tier-item is-current">
+          <span class="tier-badge t-beta" translate="no">Beta</span>
+          <span class="tier-text"><strong>로그인 + 가벼운 피드백 참여</strong><small>지금은 <span translate="no" class="notranslate">Pro</span> 기능을 무료로 이용</small></span>
+        </div>
+        <div class="tier-item">
+          <span class="tier-badge t-pro" translate="no">Pro</span>
+          <span class="tier-text"><strong>정식 오픈 후 유료 이용</strong><small><span translate="no" class="notranslate">AZC X Pro</span> 전체 기능 구독</small></span>
+        </div>
+      </div>
+      <p class="tier-clarify">💡 지금은 <strong>Beta</strong> 기간이라 로그인한 <strong>Beta</strong> 회원이 <span translate="no" class="notranslate">Pro</span> 기능을 무료로 이용해요.</p>
+    </section>
 
     <div class="lounge-row">
       <a class="lounge-pill" id="loungeLink" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer">💬 AZC 라운지 참여 (카카오톡 오픈채팅)</a>
