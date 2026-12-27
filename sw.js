@@ -1,12 +1,12 @@
 /* ============================================================================
    AZC 루트 서비스워커 — www.azc.kr 메인(/) PWA 설치 지원 (2026-12-27)
-   · 하위 앱(/pro/ · /sheet/ · /chat/ · /dividend/ · /10m/ · /boss/ · /tuner/ · /piano/)은
+   · 하위 앱(/pro/ · /sheet/ · /chat/ · /dividend/ · /10m/ · /boss/ · /tuner/ · /piano/ · /find/)은
      각자 자기 서비스워커(scope: /{app}/)를 쓰므로 여기서는 절대 가로채지 않는다.
    · network-first: 온라인이면 항상 최신 index.html·board/posts.json·notices.json 을 그대로 받는다.
    · 오프라인일 때만 마지막으로 받아 둔 메인 페이지(/)로 폴백한다.
 ============================================================================ */
 const CACHE = 'azc-root-v1';
-const SUBAPP_PREFIXES = ['/pro/', '/sheet/', '/chat/', '/dividend/', '/10m/', '/boss/', '/tuner/', '/piano/'];
+const SUBAPP_PREFIXES = ['/pro/', '/sheet/', '/chat/', '/dividend/', '/10m/', '/boss/', '/tuner/', '/piano/', '/find/'];
 
 self.addEventListener('install', () => {
   self.skipWaiting();

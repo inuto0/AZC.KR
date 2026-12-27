@@ -1,0 +1,33 @@
+{
+  "name": "해바 물건찾기",
+  "short_name": "물건찾기",
+  "description": "집 안 물건 어디 뒀는지 물어보면 바로 찾아주는 해바 물건찾기 — 100% 기기 로컬 저장.",
+  "id": "/find/",
+  "start_url": "/find/",
+  "scope": "/find/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0B1426",
+  "background_color": "#F6F7F9",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/find/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/find/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/find/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
