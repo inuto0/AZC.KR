@@ -321,6 +321,16 @@
       color: var(--on-key);
     }
 
+
+    /* ===== v1.3.0: 통합 목록 · 출처 배지 · 내 악보 빈 상태 ===== */
+    .list-sec-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 6px 2px; font-size: 12px; font-weight: 800; color: var(--quiet); }
+    .list-sec-head .list-sec-count { font-weight: 700; color: var(--faint); }
+    .src-badge { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 800; line-height: 1.5; flex-shrink: 0; }
+    .src-badge.src-mine { background: var(--blue-bg); color: var(--blue); }
+    .src-badge.src-free { background: var(--amber-bg); color: var(--amber); }
+    .mine-empty-mini { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); background: var(--fill); border-radius: 12px; }
+    .mine-empty-mini .btn-ghost { flex-shrink: 0; min-height: 40px; padding: 0 12px; font-size: 12.5px; }
+
     /* Song list */
     .list {
       display: flex;
@@ -635,8 +645,8 @@
     }
     .source-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
       background: var(--card);
       border-radius: 16px;
       padding: 5px;
@@ -649,10 +659,10 @@
       background: transparent;
       color: var(--quiet);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       min-height: 44px;
-      padding: 0 8px;
+      padding: 0 4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1729,6 +1739,20 @@
     .hc-links { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; min-width: 0; }
     .hc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 11px; border-radius: 10px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 800; text-decoration: none; border: 1px solid rgba(128, 128, 128, .2); }
     .hc-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); text-align: center; flex-shrink: 0; }
+
+    /* ===== v1.3.0: 악보 링크 붙여넣기 · 내 폰 파일 담기 · 저장된 악보 뷰어 ===== */
+    .url-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .url-action-btn { width: 100%; min-height: 44px; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+    .file-preview { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--fill); border-radius: 10px; padding: 2px 4px 2px 10px; min-width: 0; }
+    .file-preview[hidden] { display: none !important; }
+    .file-preview-name { font-size: 12.5px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .file-preview-del { appearance: none; border: 0; border-radius: 8px; background: transparent; color: var(--red); font-family: inherit; font-size: 12.5px; font-weight: 700; min-width: 44px; min-height: 44px; cursor: pointer; flex-shrink: 0; }
+    .search-block { display: flex; flex-direction: column; gap: 6px; }
+    .local-viewer-body { background: var(--fill); border-radius: 12px; min-height: 220px; max-height: 62vh; overflow: auto; display: flex; align-items: center; justify-content: center; }
+    .local-viewer-body img { max-width: 100%; height: auto; display: block; border-radius: 8px; }
+    .local-viewer-body iframe { width: 100%; height: 62vh; border: 0; border-radius: 8px; background: #fff; }
+    .local-viewer-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .local-viewer-actions .btn-ghost { width: 100%; }
   </style>
 </head>
 <body>
@@ -1747,7 +1771,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.2.0</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.3.0</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1799,8 +1823,9 @@
     </div>
 
     <div class="source-switch" id="sourceSwitch" role="tablist" aria-label="악보 보기 전환">
-      <button class="source-tab active" id="tabMine" data-src="mine" type="button" role="tab" aria-selected="true">내 악보 (<span id="myCount">0</span>)</button>
-      <button class="source-tab" id="tabPd" data-src="pd" type="button" role="tab" aria-selected="false">PD 50곡</button>
+      <button class="source-tab active" id="srcAll" data-src="all" type="button" role="tab" aria-selected="true">전체</button>
+      <button class="source-tab" id="tabMine" data-src="mine" type="button" role="tab" aria-selected="false">내 악보</button>
+      <button class="source-tab" id="tabPd" data-src="free" type="button" role="tab" aria-selected="false">무료 추천</button>
     </div>
 
     <div class="card">
@@ -1829,7 +1854,7 @@
           <button class="chip" data-pdlv="4" type="button">👑 고급<span class="chip-n" id="pdCount4"></span></button>
         </div>
       </div>
-      <div class="pd-note" id="pdNote" style="display:none;">무료 PD 50곡 (입문 20 · 초급 20 · 중급 5 · 고급 5) · 확장팩에서 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.</div>
+      <div class="pd-note" id="pdNote" style="display:none;">무료 추천 50곡 · 확장팩 100곡+</div>
       <div class="list" id="songList"></div>
       <div class="list" id="pdList" style="display:none;"></div>
     </div>
@@ -1839,7 +1864,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.1.10</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.3.0</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -1857,11 +1882,17 @@
 
       <div id="dOpenLinkWrap" style="display:flex;flex-direction:column;gap:8px;">
         <div id="dStaticLinkSlot"></div>
-        <a class="btn-ghost" id="dOpenLink" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" style="display:none;">
+        <a class="btn-ghost" id="dOpenLink" target="_blank" rel="noopener noreferrer" style="display:none;">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>
-          Google Drive에서 악보 열기
+          <span id="dOpenLinkText">악보 열기</span>
         </a>
+        <button class="btn-ghost" id="btnOpenLocalFile" type="button" style="display:none;">📄 저장된 악보 열기</button>
         <div id="dUrlFallback" style="display:none;font-size:12px;color:var(--quiet);background:var(--fill);padding:8px 10px;border-radius:10px;word-break:break-all;user-select:text;-webkit-user-select:text;"></div>
+        <div id="dSearchBlock" class="search-block" style="display:none;">
+          <div class="card-cap" id="dSearchLabel" style="font-weight:700;color:var(--text);">🔍 악보 · 유튜브 검색</div>
+          <a class="btn-ghost" id="btnSearchYt" href="https://www.youtube.com/results?search_query=%ED%94%BC%EC%95%84%EB%85%B8+%EC%95%85%EB%B3%B4" target="_blank" rel="noopener noreferrer">YouTube 피아노 악보 검색</a>
+          <a class="btn-ghost" id="btnSearchFree" href="https://www.google.com/search?q=%ED%94%BC%EC%95%84%EB%85%B8+%EC%95%85%EB%B3%B4+%EB%AC%B4%EB%A3%8C" target="_blank" rel="noopener noreferrer">무료 악보 검색</a>
+        </div>
         <button class="btn-ghost" id="btnOpenPracticeMode" type="button" style="width:100%;background:var(--fill);color:var(--text);">연습 진행 모드 (속도 · 채점)</button>
         <button class="btn-ghost" id="btnOpenTm" type="button" style="width:100%;background:var(--fill);color:var(--text);">🥁 메트로놈 · 🎹 조율 (A키)</button>
       </div>
@@ -1943,9 +1974,17 @@
         </select>
       </div>
       <div class="field-group">
-        <label class="field-label" for="aUrl" id="aUrlLabel">악보 링크 *</label>
-        <input class="input" id="aUrl" type="url" required aria-required="true" placeholder="https://drive.google.com/...">
-        <div class="card-cap" id="aUrlHelp" style="font-size:11.5px;line-height:1.45;">파일 직접 업로드가 아니라 Google Drive 등 공유 링크를 연결하는 방식입니다 (링크 공개 설정 확인).</div>
+        <label class="field-label" for="aUrl" id="aUrlLabel">악보 (선택)</label>
+        <input class="input" id="aUrl" type="url" inputmode="url" autocomplete="off" placeholder="링크 붙여넣기 (없으면 비워두세요)">
+        <div class="url-action-row">
+          <button class="btn-ghost url-action-btn" id="btnPasteUrl" type="button">📋 붙여넣기</button>
+          <button class="btn-ghost url-action-btn" id="btnPickFile" type="button">📁 PDF·사진 담기</button>
+        </div>
+        <input id="aFileInput" type="file" accept=".pdf,application/pdf,image/*" hidden>
+        <div class="file-preview" id="aFilePreview" hidden>
+          <span class="file-preview-name" id="aFileName"></span>
+          <button class="file-preview-del" id="btnRemoveFile" type="button">삭제</button>
+        </div>
         <div class="card-cap" id="aUrlErr" hidden role="alert" style="color:var(--red);font-weight:700;font-size:12px;"></div>
       </div>
       <button class="btn-primary" id="btnSubmitAdd" type="button">목록에 추가하기</button>
@@ -2014,7 +2053,7 @@
 
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div class="tr-menu-title" id="menuQuickLabel">빠른 연결</div>
-          <div class="card-cap" id="menuQuickNote">무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이 기본으로 들어 있어요. 새 악보는 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.</div>
+          <div class="card-cap" id="menuQuickNote">무료 50곡 + 내 곡 20곡 포함 · + 버튼으로 추가</div>
           <a class="btn-ghost" id="menuDriveLink" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Google Drive 열기</a>
         </div>
 
@@ -2221,7 +2260,7 @@
       <div class="sheet-head">
         <div>
           <h2 class="sheet-title" id="pdTitle">곡명</h2>
-          <div class="card-cap" id="pdSub">작곡가 · 사망 연도</div>
+          <div class="card-cap" id="pdSub">작곡가</div>
         </div>
         <button class="icon-btn" id="btnClosePd" type="button" aria-label="닫기">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
@@ -2232,11 +2271,34 @@
         <span class="card-cap" id="pdEnTitle"></span>
       </div>
       <div class="pd-info">
-        <div class="card-cap" id="pdSourceLine"></div>
         <div class="card-cap" id="pdLicNote"></div>
       </div>
       <div id="pdLinks" style="display:flex;flex-direction:column;gap:8px;"></div>
       <button class="btn-primary" id="btnClosePd2" type="button">닫기</button>
+    </div>
+  </div>
+
+  <!-- v1.3.0 Saved Local Sheet Viewer -->
+  <div class="backdrop" id="localViewerBackdrop" role="dialog" aria-modal="true" aria-labelledby="localViewerTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div style="min-width:0;">
+          <h2 class="sheet-title" id="localViewerTitle" style="overflow-wrap:anywhere;">저장된 악보</h2>
+          <div class="card-cap" id="localViewerSub"></div>
+        </div>
+        <button class="icon-btn" id="btnCloseLocalViewer" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="local-viewer-body" id="localViewerBody">
+        <img id="localViewerImg" alt="저장된 악보" style="display:none;">
+        <iframe id="localViewerPdf" title="저장된 PDF 악보" style="display:none;"></iframe>
+      </div>
+      <div class="local-viewer-actions">
+        <a class="btn-ghost" id="localViewerOpen" href="#" target="_blank" rel="noopener">새 탭에서 열기</a>
+        <a class="btn-ghost" id="localViewerSave">파일 저장</a>
+      </div>
+      <button class="btn-primary" id="btnCloseLocalViewer2" type="button">닫기</button>
     </div>
   </div>
 
@@ -2438,36 +2500,47 @@
       const myCountEl = document.getElementById("myCount");
       if (myCountEl) myCountEl.textContent = all.length;
 
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      const effFilter = currentSource === "mine" ? currentFilter : "all";
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const filtered = all.filter(s => {
-        if (currentFilter === "practicing" && s.status !== "practicing") return false;
-        if (currentFilter === "mastered" && s.status !== "mastered") return false;
-        if (["kpop", "ost", "classic"].includes(currentFilter) && s.cat !== currentFilter) return false;
-        if (currentFilter.startsWith("lv-") && getSongLevel(s) !== currentFilter.slice(3)) return false;
+        if (effFilter === "practicing" && s.status !== "practicing") return false;
+        if (effFilter === "mastered" && s.status !== "mastered") return false;
+        if (["kpop", "ost", "classic"].includes(effFilter) && s.cat !== effFilter) return false;
+        if (effFilter.startsWith("lv-") && getSongLevel(s) !== effFilter.slice(3)) return false;
         if (!q) return true;
         return [s.title, s.artist, CAT_LABEL[s.cat] || "", LV_LABEL[getSongLevel(s)] || "", s.memo || ""].join(" ").toLowerCase().includes(q);
       });
 
       const listEl = document.getElementById("songList");
       if (!filtered.length) {
-        const tEmpty = UI_LANG[currentLang] || UI_LANG.ko;
         if (!all.length) {
-          listEl.innerHTML = `<div class="pk-empty"><div class="pk-empty-ico" aria-hidden="true">🎼</div><div class="pk-empty-title">` + escapeHtml(tEmpty.emptyMineTitle || "") + `</div><div class="pk-empty-desc">` + escapeHtml(tEmpty.emptyMineDesc || "") + `</div><button class="btn-primary" type="button" id="emptyAddBtn">` + escapeHtml(tEmpty.emptyMineCta || "") + `</button><button class="btn-ghost" type="button" id="emptyPdBtn">` + escapeHtml(tEmpty.emptyPdCta || "") + `</button></div>`;
-          const ea = document.getElementById("emptyAddBtn");
-          if (ea) ea.addEventListener("click", () => { const b = document.getElementById("btnAdd"); if (b) b.click(); });
-          const ep = document.getElementById("emptyPdBtn");
-          if (ep) ep.addEventListener("click", () => { const b = document.getElementById("tabPd"); if (b) b.click(); });
+          if (currentSource === "all") {
+            listEl.innerHTML = `<div class="mine-empty-mini"><span>` + escapeHtml(tU.emptyMineMini || tU.emptyMineDesc || "") + `</span><button class="btn-ghost" type="button" id="emptyAddBtn">` + escapeHtml(tU.emptyMineCta || "") + `</button></div>`;
+            const ea = document.getElementById("emptyAddBtn");
+            if (ea) ea.addEventListener("click", () => { const b = document.getElementById("btnAdd"); if (b) b.click(); });
+          } else {
+            listEl.innerHTML = `<div class="pk-empty"><div class="pk-empty-ico" aria-hidden="true">🎼</div><div class="pk-empty-title">` + escapeHtml(tU.emptyMineTitle || "") + `</div><div class="pk-empty-desc">` + escapeHtml(tU.emptyMineDesc || "") + `</div><button class="btn-primary" type="button" id="emptyAddBtn">` + escapeHtml(tU.emptyMineCta || "") + `</button><button class="btn-ghost" type="button" id="emptyPdBtn">` + escapeHtml(tU.emptyPdCta || "") + `</button></div>`;
+            const ea = document.getElementById("emptyAddBtn");
+            if (ea) ea.addEventListener("click", () => { const b = document.getElementById("btnAdd"); if (b) b.click(); });
+            const ep = document.getElementById("emptyPdBtn");
+            if (ep) ep.addEventListener("click", () => { const b = document.getElementById("tabPd"); if (b) b.click(); });
+          }
         } else {
-          listEl.innerHTML = `<div class="card-cap" style="padding: 18px 8px;">` + escapeHtml(tEmpty.emptyFiltered || "조건에 맞는 악보가 없어요.") + `</div>`;
+          listEl.innerHTML = `<div class="card-cap" style="padding: 18px 8px;">` + escapeHtml(tU.emptyFiltered || "조건에 맞는 악보가 없어요.") + `</div>`;
         }
         return;
       }
 
-      listEl.innerHTML = filtered.map(s => `
+      const head = currentSource === "all"
+        ? `<div class="list-sec-head"><span class="list-sec-title">${escapeHtml(tU.badgeMine || "내 악보")}</span><span class="list-sec-count">${filtered.length}</span></div>`
+        : "";
+      listEl.innerHTML = head + filtered.map(s => `
         <div class="row-wrap">
           <button class="row-main-btn" data-id="${escapeHtml(s.id)}" type="button">
             <div class="row-title">${escapeHtml(s.title)}</div>
             <div class="row-meta">
+              <span class="src-badge src-mine">${escapeHtml(tU.badgeMine || "내 악보")}</span>
               <span>${escapeHtml(s.artist || "")}</span>
               <span>· ${CAT_LABEL[s.cat] || "기타"}</span>
               <span class="lv-badge ${LV_CLASS[getSongLevel(s)]}">${LV_LABEL[getSongLevel(s)]}</span>
@@ -2497,6 +2570,7 @@
       });
     }
 
+
     function saveSongPatch(id, obj) {
       localStorage.setItem("ps_item_" + id, JSON.stringify(obj));
     }
@@ -2504,6 +2578,7 @@
     function openDetail(id) {
       const s = loadSongs().find(x => x.id === id);
       if (!s) return;
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
       activeId = id;
       activeStatus = s.status || "todo";
       activeLevel = getSongLevel(s);
@@ -2514,39 +2589,68 @@
       document.getElementById("dSub").textContent = `${s.artist || ""} · ${CAT_LABEL[s.cat] || ""}`;
       document.getElementById("dCountText").textContent = `${activeCount}회`;
       document.getElementById("dMemo").value = s.memo || "";
-      const linkWrap = document.getElementById("dOpenLinkWrap");
       const slot = document.getElementById("dStaticLinkSlot");
       const linkEl = document.getElementById("dOpenLink");
+      const linkTxt = document.getElementById("dOpenLinkText");
+      const localBtn = document.getElementById("btnOpenLocalFile");
       const urlFb = document.getElementById("dUrlFallback");
+      const searchBlock = document.getElementById("dSearchBlock");
       const hiddenStore = document.getElementById("staticDriveLinks");
       while (slot.firstChild) {
         const old = slot.firstChild;
         old.style.display = "none";
         hiddenStore.appendChild(old);
       }
-      if (s.url) {
-        linkWrap.style.display = "flex";
+      const hasUrl = !!(s.url && String(s.url).trim());
+      if (hasUrl) {
         const staticEl = hiddenStore.querySelector(`a[data-id="${CSS.escape(s.id)}"]`);
         if (staticEl) {
           staticEl.className = "btn-ghost";
           staticEl.style.display = "inline-flex";
-          staticEl.textContent = "Google Drive에서 악보 열기";
+          staticEl.textContent = tU.openLink || "악보 열기";
           slot.appendChild(staticEl);
           linkEl.style.display = "none";
         } else {
           linkEl.href = s.url;
           linkEl.style.display = "inline-flex";
+          if (linkTxt) linkTxt.textContent = tU.openLink || "악보 열기";
         }
         urlFb.textContent = s.url;
         urlFb.style.display = "block";
       } else {
-        linkWrap.style.display = "none";
+        linkEl.style.display = "none";
         urlFb.style.display = "none";
+        urlFb.textContent = "";
+      }
+      const hasFile = !!s.localFileId;
+      if (localBtn) {
+        localBtn.style.display = hasFile ? "inline-flex" : "none";
+        localBtn.textContent = tU.openLocalFile || "📄 저장된 악보 열기";
+        localBtn.dataset.fileId = hasFile ? s.localFileId : "";
+        localBtn.dataset.fileName = hasFile ? (s.localFileName || s.title || "") : "";
+        localBtn.dataset.fileType = hasFile ? (s.localFileType || "") : "";
+      }
+      if (searchBlock) {
+        const showSearch = !hasUrl && !hasFile;
+        searchBlock.style.display = showSearch ? "flex" : "none";
+        if (showSearch) {
+          const title = String(s.title || "").trim();
+          const suffix = tU.searchSuffix || " 피아노 악보";
+          const q = encodeURIComponent(title + suffix);
+          const fq = encodeURIComponent(title + suffix + (tU.searchFreeSuffix || " 무료"));
+          const yt = document.getElementById("btnSearchYt");
+          const fr = document.getElementById("btnSearchFree");
+          if (yt) { yt.href = "https://www.youtube.com/results?search_query=" + q; yt.textContent = tU.searchYt || "YouTube 피아노 악보 검색"; }
+          if (fr) { fr.href = "https://www.google.com/search?q=" + fq; fr.textContent = tU.searchFree || "무료 악보 검색"; }
+          const sl = document.getElementById("dSearchLabel");
+          if (sl) sl.textContent = tU.searchLabel || "🔍 악보 · 유튜브 검색";
+        }
       }
       syncStatusPills();
       syncLevelPills();
       document.getElementById("detailBackdrop").classList.add("open");
     }
+
 
     function syncStatusPills() {
       document.querySelectorAll("#statusPills .status-pill").forEach(p => {
@@ -2610,7 +2714,7 @@
         memo: document.getElementById("dMemo").value.trim()
       });
       document.getElementById("detailBackdrop").classList.remove("open");
-      renderSongs();
+      renderCurrent();
       showToast("저장했어요");
     });
 
@@ -2622,13 +2726,124 @@
         btn.textContent = "한 번 더 누르면 삭제";
         return;
       }
+      const delSong = loadSongs().find(x => x.id === activeId);
+      if (delSong && delSong.localFileId) psFileDelete(delSong.localFileId);
       localStorage.setItem("ps_deleted_" + activeId, "1");
       document.getElementById("detailBackdrop").classList.remove("open");
-      renderSongs();
+      renderCurrent();
       showToast("삭제했어요");
     });
 
-    document.getElementById("btnAdd").addEventListener("click", () => {
+    /* ===== v1.3.0: 내 악보 — 링크 붙여넣기 · 내 폰 PDF/사진 담기(IndexedDB) · 저장된 악보 열기 ===== */
+    const PS_FILE_DB = "azc_sheet_files_v1";
+    const PS_FILE_STORE = "files";
+    const PS_FILE_MAX_BYTES = 20 * 1024 * 1024;
+    let pendingLocalFile = null;
+    let psLocalViewerUrl = "";
+
+    function psFileDbOpen() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { reject(new Error("no-indexeddb")); return; }
+        let req;
+        try { req = window.indexedDB.open(PS_FILE_DB, 1); } catch (e) { reject(e); return; }
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (db && !db.objectStoreNames.contains(PS_FILE_STORE)) db.createObjectStore(PS_FILE_STORE, { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("idb-open"));
+      });
+    }
+    async function psFilePut(rec) {
+      const db = await psFileDbOpen();
+      try {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PS_FILE_STORE, "readwrite");
+          tx.objectStore(PS_FILE_STORE).put(rec);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error("idb-put"));
+          tx.onabort = () => reject(tx.error || new Error("idb-abort"));
+        });
+      } finally { try { db.close(); } catch (e) {} }
+    }
+    async function psFileGet(id) {
+      const db = await psFileDbOpen();
+      try {
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(PS_FILE_STORE, "readonly");
+          const rq = tx.objectStore(PS_FILE_STORE).get(id);
+          rq.onsuccess = () => resolve(rq.result || null);
+          rq.onerror = () => reject(rq.error || new Error("idb-get"));
+        });
+      } finally { try { db.close(); } catch (e) {} }
+    }
+    async function psFileDelete(id) {
+      if (!id) return;
+      try {
+        const db = await psFileDbOpen();
+        try {
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(PS_FILE_STORE, "readwrite");
+            tx.objectStore(PS_FILE_STORE).delete(id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error || new Error("idb-del"));
+            tx.onabort = () => reject(tx.error || new Error("idb-del"));
+          });
+        } finally { try { db.close(); } catch (e) {} }
+      } catch (e) {}
+    }
+    function psFileReadBuffer(file) {
+      if (file && typeof file.arrayBuffer === "function") return file.arrayBuffer();
+      return new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(fr.result);
+        fr.onerror = () => reject(fr.error || new Error("read"));
+        fr.readAsArrayBuffer(file);
+      });
+    }
+    function psFileIsAllowed(file) {
+      if (!file) return false;
+      const type = String(file.type || "").toLowerCase();
+      const name = String(file.name || "").toLowerCase();
+      if (type === "application/pdf" || type.indexOf("image/") === 0) return true;
+      return /\.(pdf|png|jpe?g|gif|webp|bmp|heic|heif)$/.test(name);
+    }
+    function psExtractUrl(text) {
+      const s = String(text || "").trim();
+      if (!s) return "";
+      const m = s.match(/https?:\/\/[^\s<>"']+/i);
+      if (!m) return "";
+      const raw = m[0].replace(/[)\],.;]+$/, "");
+      try { const u = new URL(raw); return (u.protocol === "http:" || u.protocol === "https:") ? u.href : ""; } catch (e) { return ""; }
+    }
+    function psSetFilePreview() {
+      const row = document.getElementById("aFilePreview");
+      const nameEl = document.getElementById("aFileName");
+      if (!row || !nameEl) return;
+      if (pendingLocalFile) {
+        nameEl.textContent = "📄 " + (pendingLocalFile.name || "score");
+        nameEl.title = pendingLocalFile.name || "score";
+        row.hidden = false;
+        row.style.display = "flex";
+      } else {
+        nameEl.textContent = "";
+        nameEl.removeAttribute("title");
+        row.hidden = true;
+        row.style.display = "none";
+      }
+    }
+    function psClearPendingFile() {
+      pendingLocalFile = null;
+      const fi = document.getElementById("aFileInput");
+      if (fi) { try { fi.value = ""; } catch (e) {} }
+      psSetFilePreview();
+    }
+    function psResetUrlError() {
+      const errEl = document.getElementById("aUrlErr");
+      if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
+    }
+    function openAddModal() {
+      if (currentSource === "free") return;
       if (!psLifetimeUnlocked() && getCustomIds().length >= psMineFreeLimit()) {
         showToast(pkT().giftLimitToast || "무료 내 곡 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 곡을 무제한으로 열어 보세요.");
         psOpenGiftTab();
@@ -2641,16 +2856,51 @@
       document.getElementById("aUrl").value = "";
       addLevelTouched = false;
       psSetAutoLevelBadge(false);
-      const errEl0 = document.getElementById("aUrlErr");
-      if (errEl0) { errEl0.hidden = true; errEl0.textContent = ""; }
+      psResetUrlError();
+      psClearPendingFile();
       document.getElementById("addBackdrop").classList.add("open");
-    });
+    }
+    document.getElementById("btnAdd").addEventListener("click", openAddModal);
     document.getElementById("btnCloseAdd").addEventListener("click", () => document.getElementById("addBackdrop").classList.remove("open"));
     document.getElementById("addBackdrop").addEventListener("click", e => {
       if (e.target.id === "addBackdrop") document.getElementById("addBackdrop").classList.remove("open");
     });
 
-    document.getElementById("btnSubmitAdd").addEventListener("click", () => {
+    document.getElementById("btnPasteUrl").addEventListener("click", async () => {
+      const tAdd = UI_LANG[currentLang] || UI_LANG.ko;
+      let text = "";
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.readText !== "function") throw new Error("no-clipboard");
+        text = await navigator.clipboard.readText();
+      } catch (e) {
+        showToast(tAdd.pasteManual || "칸을 길게 눌러 붙여넣어 주세요", 2600);
+        return;
+      }
+      const found = psExtractUrl(text);
+      if (!found) {
+        showToast(tAdd.pasteNoUrl || "클립보드에 링크(http/https)가 없어요");
+        return;
+      }
+      document.getElementById("aUrl").value = found;
+      psResetUrlError();
+      showToast(tAdd.pasteOk || "링크를 붙여넣었어요");
+    });
+    document.getElementById("btnPickFile").addEventListener("click", () => {
+      const fi = document.getElementById("aFileInput");
+      if (fi) { try { fi.value = ""; } catch (e) {} fi.click(); }
+    });
+    document.getElementById("aFileInput").addEventListener("change", (e) => {
+      const tAdd = UI_LANG[currentLang] || UI_LANG.ko;
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (!psFileIsAllowed(f)) { showToast(tAdd.fileBadType || "PDF 또는 이미지 파일만 담을 수 있어요"); try { e.target.value = ""; } catch (err) {} return; }
+      if (f.size > PS_FILE_MAX_BYTES) { showToast(tAdd.fileTooBig || "파일이 너무 커요 (최대 20MB)", 2600); try { e.target.value = ""; } catch (err) {} return; }
+      pendingLocalFile = f;
+      psSetFilePreview();
+    });
+    document.getElementById("btnRemoveFile").addEventListener("click", () => { psClearPendingFile(); });
+
+    document.getElementById("btnSubmitAdd").addEventListener("click", async () => {
       if (!psLifetimeUnlocked() && getCustomIds().length >= psMineFreeLimit()) {
         showToast(pkT().giftLimitToast || "");
         document.getElementById("addBackdrop").classList.remove("open");
@@ -2661,8 +2911,11 @@
       const title = document.getElementById("aTitle").value.trim();
       if (!title) { showToast(tAdd.titleRequired || "곡명을 입력해 주세요"); return; }
       const urlVal = document.getElementById("aUrl").value.trim();
-      let urlOk = false;
-      try { const u = new URL(urlVal); urlOk = (u.protocol === "http:" || u.protocol === "https:"); } catch (e) { urlOk = false; }
+      let urlOk = true;
+      if (urlVal) {
+        urlOk = false;
+        try { const u = new URL(urlVal); urlOk = (u.protocol === "http:" || u.protocol === "https:"); } catch (e) { urlOk = false; }
+      }
       if (!urlOk) {
         const errEl = document.getElementById("aUrlErr");
         if (errEl) { errEl.textContent = tAdd.urlErr || ""; errEl.hidden = false; }
@@ -2678,20 +2931,78 @@
         cat: document.getElementById("aCat").value,
         level: document.getElementById("aLevel").value,
         date: new Date().toISOString().slice(0, 10),
-        url: document.getElementById("aUrl").value.trim(),
+        url: urlVal,
         status: "practicing",
         count: 0,
         memo: ""
       };
+      if (pendingLocalFile) {
+        try {
+          const fileId = "file-" + id;
+          const buf = await psFileReadBuffer(pendingLocalFile);
+          const fname = pendingLocalFile.name || "score";
+          const ftype = pendingLocalFile.type || (/\.pdf$/i.test(fname) ? "application/pdf" : "application/octet-stream");
+          await psFilePut({ id: fileId, songId: id, name: fname, type: ftype, size: pendingLocalFile.size || buf.byteLength, buf: buf, createdAt: Date.now() });
+          obj.localFileId = fileId;
+          obj.localFileName = fname;
+          obj.localFileType = ftype;
+        } catch (e) {
+          showToast(tAdd.fileSaveFail || "파일을 저장하지 못했어요. 다시 시도해 주세요", 2800);
+          return;
+        }
+      }
       saveSongPatch(id, obj);
       const ids = getCustomIds();
       ids.unshift(id);
       localStorage.setItem("ps_custom_ids", JSON.stringify(ids));
       document.getElementById("addBackdrop").classList.remove("open");
-      renderSongs();
+      psClearPendingFile();
+      renderCurrent();
       showToast("추가했어요");
     });
 
+    /* 저장된 악보 뷰어 (IndexedDB → Blob) */
+    function psCloseLocalViewer() {
+      document.getElementById("localViewerBackdrop").classList.remove("open");
+      const img = document.getElementById("localViewerImg");
+      const pdf = document.getElementById("localViewerPdf");
+      if (img) { img.style.display = "none"; img.removeAttribute("src"); }
+      if (pdf) { pdf.style.display = "none"; pdf.removeAttribute("src"); }
+      if (psLocalViewerUrl) { try { URL.revokeObjectURL(psLocalViewerUrl); } catch (e) {} psLocalViewerUrl = ""; }
+    }
+    async function psOpenLocalViewer(fileId, fileName, fileType) {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      try {
+        const rec = fileId ? await psFileGet(fileId) : null;
+        if (!rec) { showToast(tU.fileMissing || "저장된 파일을 찾을 수 없어요"); return; }
+        if (psLocalViewerUrl) { try { URL.revokeObjectURL(psLocalViewerUrl); } catch (e) {} psLocalViewerUrl = ""; }
+        const blob = new Blob([rec.buf], { type: rec.type || fileType || "application/octet-stream" });
+        psLocalViewerUrl = URL.createObjectURL(blob);
+        const isImg = String(rec.type || "").indexOf("image/") === 0;
+        document.getElementById("localViewerTitle").textContent = rec.name || fileName || "저장된 악보";
+        document.getElementById("localViewerSub").textContent = tU.fileStoredNote || "내 기기에 저장된 파일 · 오프라인에서도 열려요";
+        const img = document.getElementById("localViewerImg");
+        const pdf = document.getElementById("localViewerPdf");
+        if (isImg) { img.src = psLocalViewerUrl; img.style.display = "block"; pdf.style.display = "none"; }
+        else { pdf.src = psLocalViewerUrl; pdf.style.display = "block"; img.style.display = "none"; }
+        const openA = document.getElementById("localViewerOpen");
+        if (openA) openA.href = psLocalViewerUrl;
+        const saveA = document.getElementById("localViewerSave");
+        if (saveA) { saveA.href = psLocalViewerUrl; saveA.setAttribute("download", rec.name || "score"); }
+        document.getElementById("localViewerBackdrop").classList.add("open");
+      } catch (e) {
+        showToast(tU.fileOpenFail || "파일을 열지 못했어요. 다시 시도해 주세요");
+      }
+    }
+    document.getElementById("btnOpenLocalFile").addEventListener("click", () => {
+      const b = document.getElementById("btnOpenLocalFile");
+      if (b) psOpenLocalViewer(b.dataset.fileId, b.dataset.fileName, b.dataset.fileType);
+    });
+    document.getElementById("btnCloseLocalViewer").addEventListener("click", psCloseLocalViewer);
+    document.getElementById("btnCloseLocalViewer2").addEventListener("click", psCloseLocalViewer);
+    document.getElementById("localViewerBackdrop").addEventListener("click", e => {
+      if (e.target.id === "localViewerBackdrop") psCloseLocalViewer();
+    });
 
     // ===== v1.0.1: 새 악보 추가 — 난이도 자동 추천(PD 100곡 + 키워드 규칙·AI 아님) & 링크 필수 검증 =====
     const PD_LV_TO_LEVEL = { 1: "intro", 2: "beginner", 3: "intermediate", 4: "advanced" };
@@ -2757,22 +3068,49 @@
         langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "메뉴",
         guideBanner: "한눈에 보는 AZC 악보집", guideCta: "사용 가이드 ›", guideTitle: "AZC 악보집 사용 가이드",
         titleEdit: "악보장 이름 수정", titleSub: "상단 제목 변경", save: "저장",
-        quickLabel: "빠른 연결", quickNote: "무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이 기본으로 들어 있어요. 내 곡은 오른쪽 위 + 버튼으로 추가하고, 상세창에서 링크를 열 수 있어요.", quickBtn: "Google Drive 열기", support: "지원",
+        quickLabel: "빠른 연결", quickNote: "무료 50곡 + 내 곡 20곡 포함 · + 버튼으로 추가", quickBtn: "Google Drive 열기", support: "지원",
         levelAuto: "자동 추천 (직접 변경 가능)",
-        urlLabel: "악보 링크 *",
-        urlHelp: "파일 직접 업로드가 아니라 Google Drive 등 공유 링크를 연결하는 방식입니다 (링크 공개 설정 확인).",
-        urlErr: "악보 링크(http/https)를 입력해 주세요.",
+        urlLabel: "악보 (선택)",
+        urlPlaceholder: "링크 붙여넣기 (없으면 비워두세요)",
+        urlErr: "링크는 http:// 또는 https:// 주소로 입력해 주세요.",
+        pasteBtn: "📋 붙여넣기",
+        pickFileBtn: "📁 PDF·사진 담기",
+        pasteOk: "링크를 붙여넣었어요",
+        pasteNoUrl: "클립보드에 링크(http/https)가 없어요",
+        pasteManual: "칸을 길게 눌러 붙여넣어 주세요",
+        fileTooBig: "파일이 너무 커요 (최대 20MB)",
+        fileBadType: "PDF 또는 이미지 파일만 담을 수 있어요",
+        fileSaveFail: "파일을 저장하지 못했어요. 다시 시도해 주세요",
+        fileOpenFail: "파일을 열지 못했어요. 다시 시도해 주세요",
+        fileMissing: "저장된 파일을 찾을 수 없어요",
+        fileStoredNote: "내 기기에 저장된 파일 · 오프라인에서도 열려요",
+        openLocalFile: "📄 저장된 악보 열기",
+        openLink: "악보 열기",
+        searchLabel: "🔍 악보 · 유튜브 검색",
+        searchYt: "YouTube 피아노 악보 검색",
+        searchFree: "무료 악보 검색",
+        searchSuffix: " 피아노 악보",
+        searchFreeSuffix: " 무료",
+        srcAll: "전체",
+        srcMine: "내 악보",
+        srcFree: "무료 추천",
+        badgeMine: "내 악보",
+        badgeFree: "무료 추천",
+        composerUnknown: "작곡가 미상",
+        pdLicPd: "퍼블릭 도메인 원곡이에요.",
+        pdLicOwn: "AZC가 새로 편곡한 자체 악보예요.",
+        pdNoLink: "자체 편곡 악보라 외부 링크는 없어요. 조판 파일은 azc.kr에서 준비 중이에요.",
+        emptyMineMini: "아직 내 악보가 없어요 — + 버튼으로 추가해 보세요",
         titleRequired: "곡명을 입력해 주세요",
         pdPackLocked: "나머지 20곡은 확장팩(₩10,000)에서 열려요.",
-        pdNote: "무료 PD 50곡 (입문 20 · 초급 20 · 중급 5 · 고급 5) · 확장팩에서 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
-        pdNoteUnlocked: "1년 무료 사용권 적용 완료 · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
-        pdNoteYearUnlocked: "1년 무료 사용권 적용 완료 ({date}까지) · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
-        pdNoteMonthUnlocked: "1년 무료 사용권 적용 완료 ({date}까지) · 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려 있어요. 작곡가 사망 1955년 이전(한국 사후 70년) 원곡만 수록했고, 악보는 Mutopia·IMSLP 원전 페이지로 연결돼요.",
-        pdTabFree: "PD 50곡", pdTabAll: "PD 100곡+",
+        pdNote: "무료 추천 50곡 · 확장팩 100곡+",
+        pdNoteUnlocked: "전체 100곡+ 이용 가능",
+        pdNoteYearUnlocked: "전체 100곡+ ({date}까지)",
+        pdNoteMonthUnlocked: "전체 100곡+ ({date}까지)",
         emptyMineTitle: "아직 내 악보가 없어요",
-        emptyMineDesc: "오른쪽 위 + 버튼으로 내 곡을 추가하거나, 위의 PD 50곡 탭에서 무료 악보를 골라 보세요.",
+        emptyMineDesc: "＋ 버튼으로 내 악보를 추가하거나, 무료 추천 필터에서 무료 악보를 골라 보세요.",
         emptyMineCta: "＋ 내 곡 추가하기",
-        emptyPdCta: "PD 50곡 보기",
+        emptyPdCta: "무료 추천 보기",
         emptyFiltered: "조건에 맞는 악보가 없어요.",
         bugTitle: "🐞 문제 신고", bugSub: "버그 · 오류 제보하기",
         fbTitle: "💬 의견 보내기", fbSub: "기능 제안 · 피드백 보내기",
@@ -2811,9 +3149,9 @@
         iconNoticeNever: "다시 보지 않기",
         iconNoticeOk: "확인",
         guides: {
-          list: `<div class="guide-card"><div class="guide-card-title">1. 상단 현황·검색</div>상단 <b>내 악보 | PD 50곡</b> 탭으로 오가고, 박스(전체·연습중·완곡)와 장르·난이도(🌱 입문·📘 초급·🔥 중급·👑 고급) 칩, 검색창으로 원하는 곡을 찾아요.</div>`,
+          list: `<div class="guide-card"><div class="guide-card-title">1. 목록·검색</div>상단 <b>전체 · 내 악보 · 무료 추천</b> 필터로 보고 싶은 곡만 골라요. 내 악보에서는 박스(전체·연습중·완곡)와 장르·난이도(🌱 입문·📘 초급·🔥 중급·👑 고급) 칩, 검색창으로 원하는 곡을 찾아요.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 연습 횟수·난이도·메모</div>곡을 눌러 상세창에서 상태(미연습·연습중·완곡), 난이도(초급·중급·고급), <b>+1 오늘 연습</b> 버튼과 BPM·마디 메모를 저장할 수 있어요.</div><div class="guide-card"><div class="guide-card-title">연습 진행 모드 (속도 · 채점)</div>상세창의 <b>연습 진행 모드</b>에서 느리게(60)·보통(90)·빠르게(120)와 16·24·32구간을 고르세요.<br>• <b>악보 사진</b>을 불러오면 왼쪽 위부터 145% 줌인해 진행에 맞춰 자동 스크롤돼요.<br>• 지나간 구간은 <b>파랑</b>, <b>음이탈·지연 표시</b> 버튼이나 칸 터치로 <b>빨강</b> 표시!<br>• 완료 시 <b>파랑/빨강 개수 · %</b>와 5등급(🏆 마에스트로 · 🌟 참 잘했어요 · 👏 좋아요 · 💪 노력이 필요해요 · 🐢 천천히 다시 도전)이 표시돼요.</div>`,
-          add: `<div class="guide-card"><div class="guide-card-title">3. 새 악보 추가·Drive 열기</div>오른쪽 위 <b>+</b> 버튼으로 곡명·아티스트·분류·난이도·URL을 등록하세요. 상세창의 Google Drive 버튼이나 아래 원본 주소로 악보를 열 수 있어요.</div>`,
+          add: `<div class="guide-card"><div class="guide-card-title">3. 새 악보 추가</div><b>전체 · 내 악보</b>에서 오른쪽 위 <b>+</b> 버튼을 누르고 <b>곡명만 넣어도</b> 바로 저장할 수 있어요.<br>• <b>📋 붙여넣기</b>: 클립보드의 링크를 한 번에 입력<br>• <b>📁 PDF·사진 담기</b>: 내 폰의 PDF·사진을 담아 두면 오프라인에서도 열려요<br>• 링크도 파일도 없으면 상세창의 <b>YouTube · 무료 악보 검색</b>을 이용하세요.</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. 언어·제목·문의</div>오른쪽 위 <b>≡</b> 메뉴에서 <b>한국어 · English · 日本語</b> 전환, 제목 수정, 선물 코드, 해바 도우미, 문제 신고 · 의견 보내기, 업무 제휴, 약관을 이용할 수 있어요.</div>`,
           install: `<div class="guide-card"><a class="azc-app-link" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener"><img src="icon-192.png" alt="" width="56" height="56"><span class="txt"><span class="nm">AZC 악보집</span><span class="url">www.azc.kr/sheet/</span></span><span class="go" aria-hidden="true">↗</span></a><div class="guide-card-title">5. 📲 앱으로 설치하기 (Android · iPhone · PC)</div><div><b>한 번만 설치해 두면 홈 화면 아이콘으로 진짜 앱처럼 바로 열려요.</b><br>• <b>갤럭시(안드로이드 · Chrome)</b>: 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>) → 추가!<br>• <b>아이폰(Safari)</b>: 아래 <b>□↑</b>(공유) → <b>홈 화면에 추가</b> → 추가!<br>• <b>PC(Chrome · Edge)</b>: 주소창 오른쪽 <b>⊕(설치)</b> 아이콘 → 설치 후 <b>작업표시줄 아이콘 우클릭 → "작업 표시줄에 고정"</b>!</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 지금 바로 설치하기</button></div><span class="card-cap">https://www.azc.kr/sheet/ 를 열어 한 번만 설치해 두면 진짜 앱처럼 아이콘으로 바로 열려요!</span></div>`
         }
@@ -2822,22 +3160,49 @@
         langName: "English", sub: "Google Drive Sheet Music Library", menuTitle: "Menu",
         guideBanner: "Piano Library Overview", guideCta: "Guide ›", guideTitle: "Piano Library Usage Guide",
         titleEdit: "Rename Library", titleSub: "Change the header title", save: "Save",
-        quickLabel: "Quick Actions", quickNote: "50 free PD songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) + 20 of your own songs are included. Add your own sheets with the + button at the top right and open any link from the detail sheet.", quickBtn: "Open Google Drive", support: "Support",
+        quickLabel: "Quick Actions", quickNote: "50 free + 20 personal · tap + to add", quickBtn: "Open Google Drive", support: "Support",
         levelAuto: "Auto-suggested (editable)",
-        urlLabel: "Sheet music link *",
-        urlHelp: "Links to a shared URL (e.g. Google Drive) rather than direct file upload — make sure link sharing is enabled.",
-        urlErr: "Please enter a valid sheet music URL (http/https).",
+        urlLabel: "Sheet (optional)",
+        urlPlaceholder: "Paste a link (leave blank if none)",
+        urlErr: "Please enter an http/https link.",
+        pasteBtn: "📋 Paste",
+        pickFileBtn: "📁 Add PDF · Photo",
+        pasteOk: "Link pasted",
+        pasteNoUrl: "No link (http/https) on the clipboard",
+        pasteManual: "Press and hold the field to paste",
+        fileTooBig: "File is too large (max 20 MB)",
+        fileBadType: "Only PDF or image files can be added",
+        fileSaveFail: "Could not save the file. Please try again",
+        fileOpenFail: "Could not open the file. Please try again",
+        fileMissing: "Saved file not found",
+        fileStoredNote: "Saved on this device · opens offline",
+        openLocalFile: "📄 Open saved sheet",
+        openLink: "Open sheet",
+        searchLabel: "🔍 Sheet · YouTube search",
+        searchYt: "Search YouTube for piano sheets",
+        searchFree: "Search free sheet music",
+        searchSuffix: " piano sheet music",
+        searchFreeSuffix: " free",
+        srcAll: "All",
+        srcMine: "My Sheets",
+        srcFree: "Free Picks",
+        badgeMine: "My Sheets",
+        badgeFree: "Free Picks",
+        composerUnknown: "Unknown composer",
+        pdLicPd: "Public-domain original.",
+        pdLicOwn: "An original arrangement by AZC.",
+        pdNoLink: "Self-arranged score with no external link yet. The sheet file is coming on azc.kr.",
+        emptyMineMini: "No personal sheets yet — tap + to add one",
         titleRequired: "Please enter a title",
         pdPackLocked: "The remaining 20 songs open with the Expansion Pack (₩10,000).",
-        pdNote: "Free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) · The Expansion Pack opens all PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25). Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
-        pdNoteUnlocked: "1-year free pass applied · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
-        pdNoteYearUnlocked: "1-year free pass applied (until {date}) · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
-        pdNoteMonthUnlocked: "1-year free pass applied (until {date}) · All PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25) are unlocked. Public-domain works only (composers who died before 1955; 70 years after death in Korea); scores link to Mutopia or IMSLP original pages.",
-        pdTabFree: "PD 50 songs", pdTabAll: "PD 100+ songs",
+        pdNote: "50 free · 100+ with Pack",
+        pdNoteUnlocked: "All 100+ unlocked",
+        pdNoteYearUnlocked: "All 100+ unlocked (until {date})",
+        pdNoteMonthUnlocked: "All 100+ unlocked (until {date})",
         emptyMineTitle: "No sheets yet",
-        emptyMineDesc: "Tap + at the top right to add your own song, or open the PD 50 tab to pick free sheet music.",
+        emptyMineDesc: "Tap + to add your own sheet, or pick free sheet music from the Free Picks filter.",
         emptyMineCta: "＋ Add my song",
-        emptyPdCta: "Browse PD 50",
+        emptyPdCta: "Browse Free Picks",
         emptyFiltered: "No sheets match this filter.",
         bugTitle: "🐞 Report an issue", bugSub: "Report a bug or error",
         fbTitle: "💬 Send feedback", fbSub: "Suggest a feature or share feedback",
@@ -2876,9 +3241,9 @@
         iconNoticeNever: "Don't show again",
         iconNoticeOk: "OK",
         guides: {
-          list: `<div class="guide-card"><div class="guide-card-title">1. Summary & Filters</div>Switch between the top <b>My Sheets</b> and <b>PD</b> tabs; tap the boxes (All / Practicing / Mastered) or filter chips (genre & level: 🌱 입문 / 📘 초급 / 🔥 중급 / 👑 고급) to narrow your list.</div>`,
+          list: `<div class="guide-card"><div class="guide-card-title">1. List &amp; Search</div>Use the top <b>All · My Sheets · Free Picks</b> filters. In My Sheets, use the boxes (All / Practicing / Mastered), genre &amp; level chips, and search.</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. Practice & Difficulty</div>Open any song to update its status, level, tap <b>+1 Practice</b>, and save BPM/bar notes.</div><div class="guide-card"><div class="guide-card-title">Practice Progress Mode</div>Pick Slow(60) / Normal(90) / Fast(120) and 16/24/32 segments.<br>• Attach a sheet photo to zoom in from top-left and auto-scroll.<br>• Passed bars turn <b>blue</b>; tap <b>Miss/Delay</b> (or any bar) to mark <b>red</b>.<br>• Finish to see counts, %, and a witty 5-tier grade (🏆 🌟 👏 💪 🐢).</div>`,
-          add: `<div class="guide-card"><div class="guide-card-title">3. Add Sheets & Drive Links</div>Tap <b>+</b> at the top right to add new sheet music with a Drive URL. Open files via the Drive button or URL box in the detail sheet.</div>`,
+          add: `<div class="guide-card"><div class="guide-card-title">3. Add a Sheet</div>In <b>All · My Sheets</b>, tap <b>+</b> at the top right and save <b>with just a title</b>.<br>• <b>📋 Paste</b>: fill a link from the clipboard in one tap<br>• <b>📁 Add PDF · Photo</b>: keep a PDF or photo on your phone for offline viewing<br>• With no link or file, use <b>YouTube · free sheet search</b> in the detail sheet.</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. Language & Support</div>Switch between <b>한국어 · English · 日本語</b>, rename your library, report an issue, send feedback, or open guides from the <b>≡</b> menu at the top right.</div>`,
           install: `<div class="guide-card"><a class="azc-app-link" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener"><img src="icon-192.png" alt="" width="56" height="56"><span class="txt"><span class="nm">AZC Sheet Music</span><span class="url">www.azc.kr/sheet/</span></span><span class="go" aria-hidden="true">↗</span></a><div class="guide-card-title">5. 📲 Install as an app (Android · iPhone · PC)</div><div><b>Install once and it opens from your home screen icon like a real app.</b><br>• <b>Android · Galaxy (Chrome)</b>: top right <b>⋮</b> → <b>Add to Home screen</b> (or <b>Install app</b>) → Add!<br>• <b>iPhone (Safari)</b>: bottom <b>□↑</b> (Share) → <b>Add to Home Screen</b> → Add!<br>• <b>PC (Chrome · Edge)</b>: click <b>⊕ (Install)</b> on the right of the address bar → right-click the taskbar icon → <b>"Pin to taskbar"</b>!</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 Install now</button></div><span class="card-cap">Open https://www.azc.kr/sheet/ and install once — it will then open straight from its icon like a real app!</span></div>`
         }
@@ -2887,22 +3252,49 @@
         langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "メニュー",
         guideBanner: "ピアノ練習帳ガイド", guideCta: "ガイド ›", guideTitle: "ピアノ楽譜・練習帳 ガイド",
         titleEdit: "タイトル編集", titleSub: "上部のタイトルを変更", save: "保存",
-        quickLabel: "クイック操作", quickNote: "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5） + マイ曲 20曲が基本で収録されています。マイ曲は右上の+ボタンで追加し、詳細画面からリンクを開けます。", quickBtn: "Google Driveを開く", support: "サポート",
+        quickLabel: "クイック操作", quickNote: "無料 50曲 + マイ曲 20曲 · + で追加", quickBtn: "Google Driveを開く", support: "サポート",
         levelAuto: "自動おすすめ（変更可）",
-        urlLabel: "楽譜リンク *",
-        urlHelp: "ファイル直接アップロードではなく、Google ドライブ等の共有リンクを接続します（共有設定をご確認ください）。",
-        urlErr: "楽譜リンク(http/https)を入力してください。",
+        urlLabel: "楽譜（任意）",
+        urlPlaceholder: "リンクを貼り付け（なければ空欄）",
+        urlErr: "http:// または https:// のリンクを入力してください。",
+        pasteBtn: "📋 貼り付け",
+        pickFileBtn: "📁 PDF・写真を追加",
+        pasteOk: "リンクを貼り付けました",
+        pasteNoUrl: "クリップボードにリンク(http/https)がありません",
+        pasteManual: "欄を長押しして貼り付けてください",
+        fileTooBig: "ファイルが大きすぎます（最大 20MB）",
+        fileBadType: "PDF または画像ファイルのみ追加できます",
+        fileSaveFail: "ファイルを保存できませんでした。もう一度お試しください",
+        fileOpenFail: "ファイルを開けませんでした。もう一度お試しください",
+        fileMissing: "保存されたファイルが見つかりません",
+        fileStoredNote: "この端末に保存 · オフラインでも開けます",
+        openLocalFile: "📄 保存した楽譜を開く",
+        openLink: "楽譜を開く",
+        searchLabel: "🔍 楽譜・YouTube検索",
+        searchYt: "YouTubeでピアノ楽譜を検索",
+        searchFree: "無料楽譜を検索",
+        searchSuffix: " ピアノ 楽譜",
+        searchFreeSuffix: " 無料",
+        srcAll: "すべて",
+        srcMine: "マイ曲",
+        srcFree: "無料おすすめ",
+        badgeMine: "マイ曲",
+        badgeFree: "無料おすすめ",
+        composerUnknown: "作曲者不明",
+        pdLicPd: "パブリックドメインの原曲です。",
+        pdLicOwn: "AZC が新しく編曲した自社楽譜です。",
+        pdNoLink: "編曲楽譜のため外部リンクはありません。楽譜ファイルは azc.kr で準備中です。",
+        emptyMineMini: "マイ曲はまだありません — + ボタンで追加できます",
         titleRequired: "曲名を入力してください",
         pdPackLocked: "残りの20曲は拡張パック（₩10,000）で公開されます。",
-        pdNote: "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）· 拡張パックで全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されます。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
-        pdNoteUnlocked: "1年無料 適用完了 · 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
-        pdNoteYearUnlocked: "1年無料 適用完了（{date}まで）· 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
-        pdNoteMonthUnlocked: "1年無料 適用完了（{date}まで）· 全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されています。作曲家の没後 1955 年以前（韓国は死後70年）の原曲のみ収録し、楽譜は Mutopia・IMSLP の原典ページにリンクしています。",
-        pdTabFree: "PD 50曲", pdTabAll: "PD 100曲+",
+        pdNote: "無料 50曲 · 拡張パック 100曲+",
+        pdNoteUnlocked: "全 100曲+ 利用可能",
+        pdNoteYearUnlocked: "全 100曲+ 解放済み（{date}まで）",
+        pdNoteMonthUnlocked: "全 100曲+ 解放済み（{date}まで）",
         emptyMineTitle: "マイ楽譜はまだありません",
-        emptyMineDesc: "右上の + ボタンでマイ曲を追加するか、上の PD 50曲 タブから無料楽譜を選んでください。",
+        emptyMineDesc: "+ ボタンでマイ曲を追加するか、無料おすすめフィルターから無料楽譜を選んでください。",
         emptyMineCta: "＋ マイ曲を追加",
-        emptyPdCta: "PD 50曲 を見る",
+        emptyPdCta: "無料おすすめを見る",
         emptyFiltered: "条件に合う楽譜がありません。",
         bugTitle: "🐞 不具合の報告", bugSub: "バグ・エラーのご報告",
         fbTitle: "💬 ご意見を送る", fbSub: "機能の提案・フィードバック",
@@ -2941,9 +3333,9 @@
         iconNoticeNever: "今後表示しない",
         iconNoticeOk: "確認",
         guides: {
-          list: `<div class="guide-card"><div class="guide-card-title">1. 絞り込み・検索</div>上部の<b>내 악보 | PD</b>タブで切り替え、カード（全体・練習中・完奏）やジャンル・難易度（🌱 입문・📘 초급・🔥 중급・👑 고급）チップで素早く検索できます。</div>`,
+          list: `<div class="guide-card"><div class="guide-card-title">1. リスト・検索</div>上部の<b>すべて · マイ曲 · 無料おすすめ</b>フィルターで絞り込みます。マイ曲ではカード（全体・練習中・完奏）やジャンル・難易度チップ、検索欄が使えます。</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 練習回数・難易度・メモ</div>曲を開いて状態・難易度・<b>+1 今日の練習</b>・BPMメモを保存できます。</div><div class="guide-card"><div class="guide-card-title">練習進行モード（速度・採点）</div>ゆっくり(60)・ふつう(90)・はやい(120)と16/24/32区間を選択できます。<br>• 楽譜写真を読み込むと左上から145%ズームで自動スクロール。<br>• 通過した区間は<b>青</b>、ミス・遅れボタンやマスをタッチで<b>赤</b>に記録！<br>• 終了時に<b>青/赤の数・%</b>と5段階評価（🏆 🌟 👏 💪 🐢）が表示されます。</div>`,
-          add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜追加・Driveリンク</div>右上の<b>+</b>ボタンから曲を追加できます。詳細画面のGoogle DriveボタンまたはURLから楽譜を開けます。</div>`,
+          add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜の追加</div><b>すべて · マイ曲</b>で右上の <b>+</b> を押し、<b>曲名だけでも</b>保存できます。<br>• <b>📋 貼り付け</b>: クリップボードのリンクを1タップで入力<br>• <b>📁 PDF・写真を追加</b>: 端末の PDF・写真を保存してオフラインでも閲覧<br>• リンクもファイルもない場合は、詳細画面の <b>YouTube・無料楽譜検索</b> をご利用ください。</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>右上の<b>≡</b>メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、不具合の報告・ご意見の送信、アプリ情報のコピーができます。</div>`,
           install: `<div class="guide-card"><a class="azc-app-link" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener"><img src="icon-192.png" alt="" width="56" height="56"><span class="txt"><span class="nm">AZC 楽譜集</span><span class="url">www.azc.kr/sheet/</span></span><span class="go" aria-hidden="true">↗</span></a><div class="guide-card-title">5. 📲 アプリとしてインストール（Android・iPhone・PC）</div><div><b>一度インストールすれば、ホーム画面のアイコンから本物のアプリのようにすぐ開けます。</b><br>• <b>Android・Galaxy（Chrome）</b>: 右上の <b>⋮</b> → <b>ホーム画面に追加</b>（または <b>アプリをインストール</b>）→ 追加！<br>• <b>iPhone（Safari）</b>: 下の <b>□↑</b>（共有）→ <b>ホーム画面に追加</b> → 追加！<br>• <b>PC（Chrome・Edge）</b>: アドレスバー右の <b>⊕（インストール）</b> アイコン → インストール後、<b>タスクバーのアイコンを右クリック →「タスクバーにピン留め」</b>！</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 今すぐインストール</button></div><span class="card-cap">https://www.azc.kr/sheet/ を開いて一度インストールすれば、本物のアプリのようにアイコンからすぐ開けます！</span></div>`
         }
@@ -2991,7 +3383,12 @@
       document.getElementById("menuHomeTitle").textContent = t.famHomeTitle;
       document.getElementById("menuHomeSub").textContent = t.famHomeSub;
       const aUrlLabelEl = document.getElementById("aUrlLabel"); if (aUrlLabelEl) aUrlLabelEl.textContent = t.urlLabel;
-      const aUrlHelpEl = document.getElementById("aUrlHelp"); if (aUrlHelpEl) aUrlHelpEl.textContent = t.urlHelp;
+      const aUrlInputEl = document.getElementById("aUrl"); if (aUrlInputEl) aUrlInputEl.placeholder = t.urlPlaceholder;
+      const pasteBtnEl = document.getElementById("btnPasteUrl"); if (pasteBtnEl) pasteBtnEl.textContent = t.pasteBtn;
+      const pickFileBtnEl = document.getElementById("btnPickFile"); if (pickFileBtnEl) pickFileBtnEl.textContent = t.pickFileBtn;
+      const srcAllEl = document.getElementById("srcAll"); if (srcAllEl) srcAllEl.textContent = t.srcAll;
+      const tabMineEl = document.getElementById("tabMine"); if (tabMineEl) tabMineEl.textContent = t.srcMine;
+      const tabPdEl = document.getElementById("tabPd"); if (tabPdEl) tabPdEl.textContent = t.srcFree;
       const aUrlErrEl = document.getElementById("aUrlErr"); if (aUrlErrEl && !aUrlErrEl.hidden) aUrlErrEl.textContent = t.urlErr;
       const aLvAutoEl = document.getElementById("aLevelAuto"); if (aLvAutoEl && !aLvAutoEl.hidden) aLvAutoEl.textContent = t.levelAuto;
       document.querySelectorAll("#langSeg .tr-seg-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
@@ -3003,7 +3400,7 @@
       if (typeof psInstallApplyLang === "function") psInstallApplyLang();
       if (typeof psUpdateLifetimeDom === "function") psUpdateLifetimeDom();
       if (typeof renderPdCounts === "function") renderPdCounts();
-      if (typeof renderPdSongs === "function" && typeof currentSource !== "undefined" && currentSource === "pd") renderPdSongs();
+      if (typeof renderCurrent === "function") renderCurrent();
       if (typeof renderPickleHelper === "function") renderPickleHelper();
       if (typeof ytAdApplyLang === "function") ytAdApplyLang();
       if (typeof psIconNoticeApplyLang === "function") psIconNoticeApplyLang();
@@ -3061,7 +3458,7 @@
         "Total: " + songs.length,
         "Practicing: " + songs.filter(s => s.status === "practicing").length,
         "Mastered: " + songs.filter(s => s.status === "mastered").length,
-        "PD: " + PD_SONGS.length
+        "무료 추천 악보: " + PD_SONGS.length
       ].join("\n");
       document.getElementById("menuCopyInfoText").value = info;
       box.classList.toggle("open");
@@ -3368,21 +3765,18 @@
       3: { key: "intermediate", label: "🔥 중급", cls: "lv-intermediate" },
       4: { key: "advanced", label: "👑 고급", cls: "lv-advanced" }
     };
-    let currentSource = "mine";
+    let currentSource = "all";
     let pdLevel = "all";
     let pdActiveNo = null;
 
     function pdLicenseNote(p) {
-      if (p.mu) {
-        if (p.ml === "CC0") return "퍼블릭 도메인 원곡 · Mutopia CC0 조판이라 출처 표기 없이 자유롭게 쓸 수 있어요.";
-        return "퍼블릭 도메인 원곡 · Mutopia " + p.ml + " 조판이라 사용할 때 출처 표기를 함께 남겨요.";
-      }
-      if (p.s === "IMSLP") return "퍼블릭 도메인 원곡 · IMSLP 원전 페이지(1929년 이전 출판 스캔 참고용)로 연결돼요.";
-      if (p.s === "자체 악보 · IMSLP") return "퍼블릭 도메인 원곡 · AZC 자체 편곡 악보이며, 원곡은 IMSLP 페이지에서 볼 수 있어요.";
-      return "퍼블릭 도메인 원곡 · 전래 민요를 AZC가 새로 편곡한 자체 악보예요.";
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      if (p.s && String(p.s).indexOf("자체") === 0) return tU.pdLicOwn || "AZC가 새로 편곡한 자체 악보예요.";
+      return tU.pdLicPd || "퍼블릭 도메인 원곡이에요.";
     }
 
-    // 무료 PD 50곡 배분: 입문 20 · 초급 20 · 중급 5 · 고급 5 (합 50) · 확장팩(평생 이용권) 활성 시 전체 PD 100곡+ (입문 25 · 초급 25 · 중급 25 · 고급 25)
+
+    // 무료 추천 50곡 배분: 입문 20 · 초급 20 · 중급 5 · 고급 5 (합 50) · 확장팩(평생 이용권) 활성 시 무료 추천 악보 전체 100곡+ (입문 25 · 초급 25 · 중급 25 · 고급 25)
     const PD_FREE_BY_LEVEL = { 1: 20, 2: 20, 3: 5, 4: 5 };
     // 중급·고급 무료 맛보기 5곡씩 (난이도별 대표 명곡)
     const PD_FREE_PICK_NOS = { 3: [52, 58, 59, 60, 66], 4: [76, 79, 84, 87, 89] };
@@ -3419,9 +3813,9 @@
           el.textContent = pdExpansionUnlocked() ? tU.pdNoteUnlocked : tU.pdNote;
         }
       }
-      const tab = document.getElementById("tabPd");
-      if (tab) tab.textContent = pdExpansionUnlocked() ? (tU.pdTabAll || "PD 100곡+") : (tU.pdTabFree || "PD 50곡");
     }
+
+
     function renderPdCounts() {
       const unlocked = pdExpansionUnlocked();
       const set = pdFreeNos();
@@ -3440,17 +3834,21 @@
       const unlocked = pdExpansionUnlocked();
       const tU = UI_LANG[currentLang] || UI_LANG.ko;
       const set = pdFreeNos();
+      const effLevel = currentSource === "free" ? pdLevel : "all";
       const filtered = PD_SONGS.filter(p => {
         if (!set[p.no]) return false;
-        if (pdLevel !== "all" && String(p.lv) !== String(pdLevel)) return false;
+        if (effLevel !== "all" && String(p.lv) !== String(effLevel)) return false;
         if (!q) return true;
-        return [p.kr, p.en, p.ck, p.s, PD_LV[p.lv].label, p.dy].join(" ").toLowerCase().includes(q);
+        return [p.kr, p.en, p.ck, PD_LV[p.lv].label].join(" ").toLowerCase().includes(q);
       });
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="card-cap" style="padding: 18px 8px;">조건에 맞는 곡이 없어요.</div>';
+        listEl.innerHTML = '<div class="card-cap" style="padding: 18px 8px;">' + escapeHtml(tU.emptyFiltered || "조건에 맞는 곡이 없어요.") + '</div>';
         return;
       }
-      let html = filtered.map(p => {
+      const head = currentSource === "all"
+        ? `<div class="list-sec-head"><span class="list-sec-title">${escapeHtml(tU.badgeFree || "무료 추천")}</span><span class="list-sec-count">${filtered.length}</span></div>`
+        : "";
+      let html = head + filtered.map(p => {
         const lv = PD_LV[p.lv];
         const link = p.mu || p.iu || "";
         return `
@@ -3459,19 +3857,18 @@
           <button class="row-main-btn pd-open" data-no="${p.no}" type="button">
             <div class="row-title">${escapeHtml(p.kr)}</div>
             <div class="row-meta">
+              <span class="src-badge src-free">${escapeHtml(tU.badgeFree || "무료 추천")}</span>
               <span class="lv-badge ${lv.cls}">${lv.label}</span>
-              <span>${escapeHtml(p.ck)}</span>
-              <span>· ${p.dy && p.dy !== "—" ? "사망 " + escapeHtml(p.dy) : "작곡가 미상"}</span>
-              <span>· ${escapeHtml(p.s)}</span>
+              <span>${escapeHtml(p.ck || tU.composerUnknown || "작곡가 미상")}</span>
             </div>
             <div class="pd-en">${escapeHtml(p.en)}</div>
           </button>
           <div class="row-actions">
-            ${link ? `<a class="open-pdf" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" aria-label="악보 링크 열기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg></a>` : ""}
+            ${link ? `<a class="open-pdf" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" aria-label="악보 열기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg></a>` : ""}
           </div>
         </div>`;
       }).join("");
-      if (!unlocked && (pdLevel === "3" || pdLevel === "4")) {
+      if (!unlocked && (effLevel === "3" || effLevel === "4")) {
         html += '<div class="pd-lock-banner" id="pdLockBanner" role="note">' + escapeHtml(tU.pdPackLocked || "나머지 20곡은 확장팩(₩10,000)에서 열려요.") + '</div>';
       }
       listEl.innerHTML = html;
@@ -3480,55 +3877,82 @@
       });
     }
 
+
     function openPd(no) {
       const p = PD_SONGS.find(x => x.no === no);
       if (!p) return;
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
       pdActiveNo = no;
       const lv = PD_LV[p.lv];
       document.getElementById("pdTitle").textContent = p.kr;
-      document.getElementById("pdSub").textContent = p.ck + (p.dy && p.dy !== "—" ? " · " + p.dy + "년 사망" : " · 작곡가 미상");
+      document.getElementById("pdSub").textContent = p.ck || tU.composerUnknown || "작곡가 미상";
       const badge = document.getElementById("pdLevelBadge");
       badge.className = "lv-badge " + lv.cls;
       badge.textContent = lv.label;
       document.getElementById("pdEnTitle").textContent = p.en + " · No." + p.no;
-      document.getElementById("pdSourceLine").textContent = "출처: " + p.s;
-      document.getElementById("pdLicNote").textContent = pdLicenseNote(p);
+      const licEl = document.getElementById("pdLicNote");
+      if (licEl) licEl.textContent = pdLicenseNote(p);
       const links = [];
-      if (p.mu) links.push(`<a class="btn-ghost" href="${escapeHtml(p.mu)}" target="_blank" rel="noopener noreferrer">Mutopia에서 악보 열기</a>`);
-      if (p.iu) links.push(`<a class="btn-ghost" href="${escapeHtml(p.iu)}" target="_blank" rel="noopener noreferrer">IMSLP 원곡 페이지 열기</a>`);
-      if (!links.length) links.push('<div class="card-cap" style="text-align:center;padding:6px 0;">자체 편곡 악보라 외부 링크는 없어요. 조판 파일은 azc.kr에서 준비 중이에요.</div>');
+      const linkUrl = p.mu || p.iu || "";
+      if (linkUrl) links.push(`<a class="btn-ghost" href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tU.openLink || "악보 열기")}</a>`);
+      if (!links.length) links.push('<div class="card-cap" style="text-align:center;padding:6px 0;">' + escapeHtml(tU.pdNoLink || "자체 편곡 악보라 외부 링크는 없어요. 조판 파일은 azc.kr에서 준비 중이에요.") + '</div>');
       document.getElementById("pdLinks").innerHTML = links.join("");
       document.getElementById("pdBackdrop").classList.add("open");
     }
 
+
     function applySource(src) {
-      currentSource = (src === "pd") ? "pd" : "mine";
+      const map = { all: "all", mine: "mine", free: "free", pd: "free" };
+      currentSource = map[src] || "all";
       try { sessionStorage.setItem("ps_source", currentSource); } catch {}
-      const isPd = currentSource === "pd";
-      document.getElementById("tabMine").classList.toggle("active", !isPd);
-      document.getElementById("tabPd").classList.toggle("active", isPd);
-      document.getElementById("tabMine").setAttribute("aria-selected", String(!isPd));
-      document.getElementById("tabPd").setAttribute("aria-selected", String(isPd));
-      document.querySelector(".hero-stats").style.display = isPd ? "none" : "";
-      document.getElementById("filterChips").style.display = isPd ? "none" : "";
-      document.getElementById("pdChips").style.display = isPd ? "" : "none";
-      document.getElementById("pdNote").style.display = isPd ? "" : "none";
-      document.getElementById("songList").style.display = isPd ? "none" : "";
-      document.getElementById("pdList").style.display = isPd ? "" : "none";
-      document.getElementById("searchInput").placeholder = isPd ? "곡명, 작곡가, 영문 제목 검색" : "곡명, 아티스트, 장르 검색";
+      const isFree = currentSource === "free";
+      const isMine = currentSource === "mine";
+      const isAll = currentSource === "all";
+      document.querySelectorAll("#sourceSwitch .source-tab").forEach(b => {
+        const on = b.dataset.src === currentSource;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      const addBtn = document.getElementById("btnAdd");
+      if (addBtn) {
+        addBtn.hidden = isFree;
+        addBtn.style.display = isFree ? "none" : "";
+      }
+      const hs = document.querySelector(".hero-stats");
+      if (hs) hs.style.display = isFree ? "none" : "";
+      const fc = document.getElementById("filterChips");
+      if (fc) fc.style.display = isMine ? "" : "none";
+      const pc = document.getElementById("pdChips");
+      if (pc) pc.style.display = isFree ? "" : "none";
+      const note = document.getElementById("pdNote");
+      if (note) note.style.display = isMine ? "none" : "";
+      const sl = document.getElementById("songList");
+      if (sl) sl.style.display = isFree ? "none" : "";
+      const pl = document.getElementById("pdList");
+      if (pl) pl.style.display = isMine ? "none" : "";
+      const si = document.getElementById("searchInput");
+      if (si) si.placeholder = isFree ? "곡명, 작곡가, 영문 제목 검색" : "곡명, 아티스트, 장르 검색";
       renderCurrent();
     }
 
+
     function renderCurrent() {
-      if (currentSource === "pd") renderPdSongs(); else renderSongs();
+      if (currentSource === "free") { renderPdSongs(); return; }
+      if (currentSource === "mine") { renderSongs(); return; }
+      renderSongs();
+      renderPdSongs();
     }
+
 
     function initPdSource() {
       renderPdCounts();
-      let saved = "mine";
-      try { saved = sessionStorage.getItem("ps_source") || "mine"; } catch {}
+      let saved = "all";
+      try { saved = sessionStorage.getItem("ps_source") || "all"; } catch {}
+      if (saved === "pd") saved = "free";
+      if (saved !== "mine" && saved !== "free") saved = "all";
       applySource(saved);
     }
+
 
     document.querySelectorAll("#sourceSwitch .source-tab").forEach(tab => {
       tab.addEventListener("click", () => applySource(tab.dataset.src));
@@ -3980,15 +4404,15 @@
           { keys: ["초록", "초록 바", "등록", "활성화", "회원가입", "가입", "상단", "선물", "선물 링크", "자동 등록", "무료"], q: `상단 초록 바가 뜨면 등록된 건가요? 회원가입을 또 해야 하나요?`, a: `네, 초록 바가 떴다면 이미 등록(적용) 완료된 상태입니다!\n따로 아이디·비밀번호 회원가입이나 코드를 다시 입력할 필요 없이, 선물 링크를 누른 순간 이 브라우저에 자동 등록되어 바로 내 곡 무제한을 쓰실 수 있어요.` },
           { keys: ["언제까지", "언제", "만료", "유효", "유효기간", "1년", "1개월", "30일", "365일", "yt2027", "azc2027", "기간", "마감", "선물", "무료"], q: `언제까지 무료로 쓸 수 있나요?`, a: `2027년 1월 31일까지 선물 링크로 등록하시면 됩니다.\nYT2027(영통피아노·청기와가든 고객님)·AZC2027(azc.kr 방문자) 모두 등록일+1년 동안 무료로 사용 가능하며, 정확한 만료 날짜는 ≡ 메뉴 안 선물 카드에서 바로 확인하실 수 있어요.` }
         ],
-        viz: {"freeTitle": "무료로 지금 바로 — PD 50곡 + 내 곡 20곡", "freeAria": "퍼블릭 도메인 50곡과 내 곡 20곡 무료", "freePd": "퍼블릭 도메인", "freeMine": "내 곡", "freeNote": "무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 지금 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["PD 100곡+", "내 곡 무제한", "PC↔폰 동기화"]},
+        viz: {"freeTitle": "무료로 지금 바로 — 무료 추천 50곡 + 내 곡 20곡", "freeAria": "퍼블릭 도메인 50곡과 내 곡 20곡 무료", "freePd": "퍼블릭 도메인", "freeMine": "내 곡", "freeNote": "무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 지금 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["무료 추천 100곡+", "내 곡 무제한", "PC↔폰 동기화"]},
         aboutTitle: `해바가 알려주는 AZC 악보집`,
         aboutIntro: `AZC 악보집은 피아노 악보를 모아 두고 연습 상태·난이도·연습 횟수를 기록하는 악보장이에요. 아래 핵심만 알면 금방 익숙해져요.`,
         aboutCards: [
-          { t: `무료 악보 — PD 50곡`, d: `무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 무료로 이용해요. 확장팩에서 전체 PD 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요.` },
+          { t: `무료 악보 — 무료 추천 50곡`, d: `무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 무료로 이용해요. 확장팩에서 무료 추천 악보 전체 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요.` },
           { t: `내 곡 20곡 무료`, d: `내 악보 탭에서 내가 추가한 내 곡 20곡까지 무료로 이용해요. 확장팩이 열리면 내 곡은 무제한이 돼요.` },
           { t: `난이도별 연습`, d: `🌱 입문 · 📘 초급 · 🔥 중급 · 👑 고급 난이도 배지와 연습중·완곡 상태, +1 오늘 연습 횟수, BPM·마디 메모를 기록해요. 연습 진행 모드(느리게 60 · 보통 90 · 빠르게 120)로 속도와 채점도 해 볼 수 있어요.` },
           { t: `A4 마이크 피치 조율 측정기`, d: `곡 상세창의 🥁 메트로놈 · 🎹 조율 (A키)에서 🎤 내 피아노 A4 측정을 누르면 마이크로 A4 건반 소리를 들어 기준음과 비교해요. ±20 cents 이상 어긋나면 빨간색으로 "조율이 필요합니다"라고 알려 드려요.` },
-          { t: `확장팩 (2027년 정식 오픈 예정 · 수요 조사)`, d: `PD 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 확장팩 안내 탭에서 수요 조사에 참여할 수 있어요.` }
+          { t: `확장팩 (2027년 정식 오픈 예정 · 수요 조사)`, d: `무료 추천 악보 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 확장팩 안내 탭에서 수요 조사에 참여할 수 있어요.` }
         ],
         tuneTitle: `A4 조율 · 연습 사용법`,
         tuneIntro: `마이크로 피아노의 A4 소리를 들어 기준음과 얼마나 어긋났는지 측정해요.`,
@@ -4004,10 +4428,10 @@
           { t: `영통피아노조율 연결`, d: `조율 문의·예약: 0507-1454-1109 (영통피아노조율). 아래 버튼을 누르면 바로 전화 연결돼요.` }
         ],
         tuneCall: `📞 0507-1454-1109 영통피아노조율에 조율 문의`,
-        packBadge: `🎁 현재 무료 PD 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡을 무료로 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)입니다.`,
+        packBadge: `🎁 현재 무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡을 무료로 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)입니다.`,
         packCardName: `일시불 확장팩`,
         packCardPrice: `예정가 ₩10,000`,
-        packCardDesc: `PD 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화`,
+        packCardDesc: `무료 추천 악보 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화`,
         packCardCta: `지금 결제 금액 ₩0 · 수요 조사 신청 ›`,
         packNotice: `정식 오픈(2027년) 전까지 실제 결제는 전혀 없으며, 확장팩을 원하시는지 수요만 파악합니다. (정식 오픈 시 가격은 변동될 수 있어요.)`,
         packConfirmNotice: `지금은 수요 조사 신청(결제 없음)만 기록되며 실제 결제와 확장팩 이용 권한은 아직 이루어지지 않습니다.`,
@@ -4025,7 +4449,7 @@
         packDoneDesc: `지금은 결제가 전혀 없으며 실제 결제와 확장팩 이용 권한은 아직 이루어지지 않았습니다. 정식 오픈(2027년) 때 안내드릴게요. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.`,
         mailBtn: `✉️ contact@azc.kr로 수요 조사 신청 메일 보내기`,
         mailSubject: `[AZC 악보집] 일시불 확장팩 수요 조사 신청(결제 없음)`,
-        mailBody: `안녕하세요, AZC 악보집 일시불 확장팩 수요 조사 신청(결제 없음)합니다.\n\n- 상품: 일시불 확장팩 (PD 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화)\n- 정식 오픈 예정가: ₩10,000 (일시불)\n- 지금 결제 금액: ₩0 (수요 조사 신청 · 결제 없음)\n- 신청 이메일: {email}\n- 신청 시각: {time}`,
+        mailBody: `안녕하세요, AZC 악보집 일시불 확장팩 수요 조사 신청(결제 없음)합니다.\n\n- 상품: 일시불 확장팩 (무료 추천 악보 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화)\n- 정식 오픈 예정가: ₩10,000 (일시불)\n- 지금 결제 금액: ₩0 (수요 조사 신청 · 결제 없음)\n- 신청 이메일: {email}\n- 신청 시각: {time}`,
         copyBtn: `📋 신청 내용 복사 (네이버메일 등)`,
         copyHint: `네이버·다음 등 웹메일을 쓰시면 「신청 내용 복사」 후 contact@azc.kr로 붙여 넣어 보내 주세요.`,
         copyToast: `신청 내용을 복사했어요! 네이버 메일 등에 붙여 넣어 보내 주세요.`,
@@ -4110,15 +4534,15 @@
           { keys: ["green", "green bar", "register", "registered", "registration", "sign up", "signup", "sign-up", "activate", "activation", "already", "gift", "gift link", "free"], q: `Does the green bar at the top mean I'm registered? Do I need to sign up again?`, a: `Yes — if the green bar is showing, you are already registered (applied)!\nNo separate ID/password sign-up or re-entering the code is needed. The moment you tap the gift link, it is registered automatically in this browser and you can use unlimited own songs right away.` },
           { keys: ["how long", "until", "when", "expire", "expires", "expiry", "expiration", "1 year", "one year", "1 month", "one month", "30 days", "365 days", "yt2027", "azc2027", "period", "gift", "free"], q: `How long can I use it for free?`, a: `Register through the gift link by January 31, 2027.\nBoth YT2027 (Yeongtong Piano · Chungkiwa Garden customers) and AZC2027 (azc.kr visitors) give 1 year from registration. You can check the exact expiry date right in the gift card inside the ≡ menu.` }
         ],
-        viz: {"freeTitle": "Free right now — PD 50 songs + 20 of your own", "freeAria": "50 public-domain songs and 20 own songs free", "freePd": "Public domain", "freeMine": "My songs", "freeNote": "Free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) are available now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["PD 100+ songs", "Unlimited own songs", "PC↔phone sync"]},
+        viz: {"freeTitle": "Free right now — Free Picks 50 songs + 20 of your own", "freeAria": "50 public-domain songs and 20 own songs free", "freePd": "Public domain", "freeMine": "My songs", "freeNote": "Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) are available now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["Free Picks 100+ songs", "Unlimited own songs", "PC↔phone sync"]},
         aboutTitle: `Haeba explains AZC Sheet music`,
         aboutIntro: `AZC Sheet music is your piano sheet library where you keep scores and record practice status, difficulty and practice counts. These few points are all you need to get started.`,
         aboutCards: [
-          { t: `Free scores — PD 50 songs`, d: `Free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5). The Expansion Pack opens all PD 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25).` },
+          { t: `Free scores — Free Picks 50 songs`, d: `Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5). The Expansion Pack opens all Free Picks 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25).` },
           { t: `20 of your own songs free`, d: `In the My Sheets tab, you can use up to 20 of your own songs for free. The Expansion Pack opens unlimited own songs.` },
           { t: `Practice by difficulty`, d: `🌱 Intro · 📘 Beginner · 🔥 Intermediate · 👑 Advanced badges, practicing/mastered status, +1 practice count and BPM/bar notes. Practice mode (Slow 60 · Normal 90 · Fast 120) adds speed and scoring.` },
           { t: `A4 mic pitch tuner`, d: `In a song's detail sheet, tap 🥁 Metronome · 🎹 Tuning (A key) → 🎤 Measure my piano's A4. It listens to the A4 key and compares it with the reference; if it is off by ±20 cents or more it turns red and says "Tuning needed".` },
-          { t: `Expansion Pack (official launch planned for 2027 · demand survey)`, d: `All PD 100+ songs · unlimited own songs · encrypted PC↔phone sync. You can join the demand survey on the Expansion Pack tab.` }
+          { t: `Expansion Pack (official launch planned for 2027 · demand survey)`, d: `All Free Picks 100+ songs · unlimited own songs · encrypted PC↔phone sync. You can join the demand survey on the Expansion Pack tab.` }
         ],
         tuneTitle: `A4 tuning · practice guide`,
         tuneIntro: `Use the microphone to hear your piano's A4 and compare it with the reference pitch.`,
@@ -4134,10 +4558,10 @@
           { t: `Youngtong Piano Tuning`, d: `Tuning inquiries · booking: 0507-1454-1109 (Youngtong Piano Tuning). The button below dials right away.` }
         ],
         tuneCall: `📞 Call Youngtong Piano Tuning (0507-1454-1109)`,
-        packBadge: `🎁 You are currently using free PD 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) + 20 of your own songs. The Expansion Pack is planned to launch officially in 2027 (demand survey).`,
+        packBadge: `🎁 You are currently using Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) + 20 of your own songs. The Expansion Pack is planned to launch officially in 2027 (demand survey).`,
         packCardName: `One-time Expansion Pack`,
         packCardPrice: `Planned price ₩10,000`,
-        packCardDesc: `All PD 100+ songs · unlimited own songs · encrypted PC↔phone sync`,
+        packCardDesc: `All Free Picks 100+ songs · unlimited own songs · encrypted PC↔phone sync`,
         packCardCta: `Pay now ₩0 · Join the demand survey ›`,
         packNotice: `No payment is taken until the official launch in 2027 — we are only gauging interest in the Expansion Pack. (Prices may change at launch.)`,
         packConfirmNotice: `For now only your demand-survey request (no payment) is recorded. No payment is taken and no Expansion Pack access is granted yet.`,
@@ -4155,7 +4579,7 @@
         packDoneDesc: `No payment has been taken and no Expansion Pack access is granted yet. We'll let you know at official launch (2027). For a quick check, write to contact@azc.kr.`,
         mailBtn: `✉️ Email contact@azc.kr about the demand survey`,
         mailSubject: `[AZC Sheet music] One-time Expansion Pack demand survey request (no payment)`,
-        mailBody: `Hello, I would like to submit a demand survey request for the AZC Sheet music one-time Expansion Pack (no payment).\n\n- Product: One-time Expansion Pack (all PD 100+ songs · unlimited own songs · encrypted PC↔phone sync)\n- Planned launch price: ₩10,000 (one-time)\n- Pay now: ₩0 (survey request · no payment)\n- Email: {email}\n- Requested at: {time}`,
+        mailBody: `Hello, I would like to submit a demand survey request for the AZC Sheet music one-time Expansion Pack (no payment).\n\n- Product: One-time Expansion Pack (all Free Picks 100+ songs · unlimited own songs · encrypted PC↔phone sync)\n- Planned launch price: ₩10,000 (one-time)\n- Pay now: ₩0 (survey request · no payment)\n- Email: {email}\n- Requested at: {time}`,
         copyBtn: `📋 Copy request details (Naver Mail, etc.)`,
         copyHint: `Using Naver, Daum or another webmail? Tap "Copy request details" and paste it to contact@azc.kr.`,
         copyToast: `Request details copied! Paste them into Naver Mail and send to contact@azc.kr.`,
@@ -4240,15 +4664,15 @@
           { keys: ["緑", "緑のバー", "登録", "有効化", "会員登録", "会員", "すでに", "上部", "ギフト", "ギフトリンク", "自動登録", "無料"], q: `上部の緑のバーが出たら登録済みですか？会員登録をまたする必要がありますか？`, a: `はい、緑のバーが表示されていれば、すでに登録（適用）完了の状態です！\n別にID・パスワードの会員登録やコードの再入力は必要なく、ギフトリンクを押した瞬間にこのブラウザへ自動で登録され、すぐにマイ曲無制限をご利用いただけます。` },
           { keys: ["いつまで", "期限", "有効期限", "1年", "1か月", "1ヶ月", "1カ月", "30日", "365日", "yt2027", "azc2027", "期間", "無料", "ギフト", "何日"], q: `いつまで無料で使えますか？`, a: `2027年1月31日までにギフトリンクから登録すれば対象です。\nYT2027（ヨントン・ピアノ・チョンギワガーデンのお客様）・AZC2027（azc.kr 訪問者）のどちらも登録日+1年間、無料でご利用いただけます。正確な有効期限は ≡ メニュー内のギフトカードですぐに確認できます。` }
         ],
-        viz: {"freeTitle": "今すぐ無料 — PD 50曲 + マイ曲 20曲", "freeAria": "パブリックドメイン50曲とマイ曲20曲が無料", "freePd": "パブリックドメイン", "freeMine": "マイ曲", "freeNote": "無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["PD 100曲+", "マイ曲 無制限", "PC↔スマホ同期"]},
+        viz: {"freeTitle": "今すぐ無料 — 無料おすすめ 50曲 + マイ曲 20曲", "freeAria": "パブリックドメイン50曲とマイ曲20曲が無料", "freePd": "パブリックドメイン", "freeMine": "マイ曲", "freeNote": "無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["無料おすすめ 100曲+", "マイ曲 無制限", "PC↔スマホ同期"]},
         aboutTitle: `ヘバが教える AZC 楽譜集`,
         aboutIntro: `AZC 楽譜集は、ピアノ楽譜をまとめて練習状態・難易度・練習回数を記録する楽譜帳です。下のポイントだけ押さえればすぐに慣れます。`,
         aboutCards: [
-          { t: `無料楽譜 — PD 50曲`, d: `無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックで全 PD 100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されます。` },
+          { t: `無料楽譜 — 無料おすすめ 50曲`, d: `無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックで無料おすすめ 全100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されます。` },
           { t: `マイ曲 20曲 無料`, d: `マイ楽譜タブで、自分で追加したマイ曲 20曲まで無料でご利用いただけます。拡張パックが開くとマイ曲は無制限になります。` },
           { t: `難易度別の練習`, d: `🌱 入門 · 📘 初級 · 🔥 中級 · 👑 上級 バッジ、練習中・完奏の状態、+1 今日の練習 回数、BPM・小節メモを記録できます。練習進行モード（ゆっくり 60 · ふつう 90 · はやい 120）で速度と採点もできます。` },
           { t: `A4 マイク ピッチ調律測定器`, d: `曲の詳細画面で 🥁 メトロノーム · 🎹 調律 (Aキー) → 🎤 マイピアノの A4 測定 を押すと、マイクで A4 鍵盤の音を聞き取り、基準音と比べます。±20 cents 以上ずれると赤色で「調律が必要です」と表示します。` },
-          { t: `拡張パック（2027年 正式オープン予定 · 需要調査）`, d: `PD 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期 が解放されます。拡張パック案内タブで需要調査に参加できます。` }
+          { t: `拡張パック（2027年 正式オープン予定 · 需要調査）`, d: `無料おすすめ 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期 が解放されます。拡張パック案内タブで需要調査に参加できます。` }
         ],
         tuneTitle: `A4 調律・練習 使い方`,
         tuneIntro: `マイクでピアノの A4 の音を聞き取り、基準音とどれだけずれているか測定します。`,
@@ -4264,10 +4688,10 @@
           { t: `ヨントンピアノ調律`, d: `調律のご相談・ご予約: 0507-1454-1109（ヨントンピアノ調律）。下のボタンからすぐに電話できます。` }
         ],
         tuneCall: `📞 0507-1454-1109 ヨントンピアノ調律に相談する`,
-        packBadge: `🎁 現在、無料PD 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5） + マイ曲 20曲 を無料でご利用中です。拡張パックは 2027年 正式オープン予定（需要調査）です。`,
+        packBadge: `🎁 現在、無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5） + マイ曲 20曲 を無料でご利用中です。拡張パックは 2027年 正式オープン予定（需要調査）です。`,
         packCardName: `一括払い 拡張パック`,
         packCardPrice: `予定価格 ₩10,000`,
-        packCardDesc: `PD 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期`,
+        packCardDesc: `無料おすすめ 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期`,
         packCardCta: `今のお支払い ₩0 · 需要調査に申し込む ›`,
         packNotice: `2027年の正式オープンまで実際のお支払いは一切なく、拡張パックをご希望かの需要調査のみを行います。（正式オープン時に価格は変動する場合があります。）`,
         packConfirmNotice: `今は需要調査のお申し込み（決済なし）のみを記録し、実際の決済や拡張パックの利用権限はまだ付与されません。`,
@@ -4285,7 +4709,7 @@
         packDoneDesc: `決済は一切なく、実際の決済・拡張パックの利用権限はまだ付与されていません。正式オープン（2027年）の際にご案内します。お急ぎの確認は contact@azc.kr まで。`,
         mailBtn: `✉️ contact@azc.kr に需要調査の申込メールを送る`,
         mailSubject: `[AZC 楽譜集] 一括払い拡張パック 需要調査申込（決済なし）`,
-        mailBody: `こんにちは。AZC 楽譜集 一括払い拡張パックの需要調査を申し込みます（決済なし）。\n\n- 商品: 一括払い拡張パック（PD 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期）\n- 正式オープン予定価格: ₩10,000（一括）\n- 今のお支払い: ₩0（需要調査申込・決済なし）\n- 申込メール: {email}\n- 申込日時: {time}`,
+        mailBody: `こんにちは。AZC 楽譜集 一括払い拡張パックの需要調査を申し込みます（決済なし）。\n\n- 商品: 一括払い拡張パック（無料おすすめ 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期）\n- 正式オープン予定価格: ₩10,000（一括）\n- 今のお支払い: ₩0（需要調査申込・決済なし）\n- 申込メール: {email}\n- 申込日時: {time}`,
         copyBtn: `📋 申込内容をコピー（Naverメール等）`,
         copyHint: `Naver・Daum などのウェブメールを使う場合は「申込内容をコピー」して contact@azc.kr に貼り付けて送信してください。`,
         copyToast: `申込内容をコピーしました！Naverメールなどに貼り付けて送信してください。`,
@@ -4762,7 +5186,7 @@
       psGiftMsg = { text: "", ok: false };
       psUpdateLifetimeDom();
       try { if (typeof renderPdCounts === "function") renderPdCounts(); } catch (e) {}
-      try { if (typeof renderPdSongs === "function" && typeof currentSource !== "undefined" && currentSource === "pd") renderPdSongs(); } catch (e) {}
+      try { if (typeof renderCurrent === "function") renderCurrent(); } catch (e) {}
       try { if (typeof renderPickleHelper === "function") renderPickleHelper(); } catch (e) {}
       const body = document.getElementById("pickleHelperBody");
       if (body) body.scrollTop = 0;
@@ -4844,7 +5268,7 @@
     var HC_APP = "sheet";
     var HC_LANG_AUTO = false;
     var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 AZC 악보집의 무료 범위·선물 코드·연습 기능을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 선물 코드, 확장팩, 연습)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 악보·연습 기록은 이 기기에만 저장돼요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["선물 코드", "무료 곡 수", "확장팩 가격", "연습 모드", "백업"], "altChips": ["YT2027 선물", "무료 곡 수", "메트로놈·조율", "백업"], "hello": "안녕하세요! 🌻 AZC 악보집에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about AZC Sheet Music — free range, gift codes and practice tools.", "ph": "Ask me anything (e.g. gift code, pack, practice)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Your songs and practice records stay on this device only.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Gift codes", "Free song count", "Expansion price", "Practice mode", "Backup"], "altChips": ["YT2027 gift", "Free song count", "Metronome · tuning", "Backup"], "hello": "Hello! 🌻 Ask me anything about AZC Sheet Music.", "thanks": "You're welcome! Ask me anytime 🌻", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 AZC 楽譜集の無料範囲・ギフトコード・練習機能をすぐにお答えします。", "ph": "知りたいことを入力（例: ギフトコード、拡張パック、練習）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 楽譜・練習記録はこの端末にのみ保存されます。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["ギフトコード", "無料曲数", "拡張パック価格", "練習モード", "バックアップ"], "altChips": ["YT2027 ギフト", "無料曲数", "メトロノーム・調律", "バックアップ"], "hello": "こんにちは！ 🌻 AZC 楽譜集について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
-    var HC_QA = [{"id": "gifts", "k": ["선물", "선물코드", "코드", "yt2027", "azc2027", "무료이용권", "이용권", "쿠폰", "1년", "매직링크", "gift", "gift code", "code", "coupon", "free pass", "one year", "ギフト", "ギフトコード", "コード", "クーポン", "無料利用券", "1年"], "q": {"ko": "선물 코드(YT2027 · AZC2027)는 어떻게 쓰나요?", "en": "How do the gift codes (YT2027 · AZC2027) work?", "ja": "ギフトコード（YT2027・AZC2027）はどう使いますか？"}, "a": {"ko": "공용 선물 코드는 두 가지예요.\n· YT2027 — 영통피아노조율·청기와가든 고객님 선물\n· AZC2027 — azc.kr 새해 선물\n둘 다 2027년 1월 31일까지 등록할 수 있고, 등록일부터 365일(1년) 동안 무료로 써요. ≡ 메뉴의 '🎁 선물 코드로 활성화'에 코드를 넣거나 https://www.azc.kr/sheet/?gift=YT2027 (AZC2027은 /sheet/?gift=AZC2027) 링크를 누르면 바로 활성화돼요. 정확한 만료일은 ≡ 메뉴의 선물 카드에서 확인할 수 있어요.", "en": "There are two shared gift codes:\n· YT2027 — gift for Yeongtong Piano · Chungkiwa Garden customers\n· AZC2027 — azc.kr New Year gift\nBoth can be registered until Jan 31, 2027, and give you 365 days (one year) free from the day you register. Enter the code in ≡ menu → '🎁 Activate with gift code', or open https://www.azc.kr/sheet/?gift=YT2027 (/sheet/?gift=AZC2027 for AZC2027). The exact expiry date is shown on the gift card in the ≡ menu.", "ja": "共通ギフトコードは2種類です。\n・YT2027 — ヨントンピアノ調律・青瓦庭園のお客様へのギフト\n・AZC2027 — azc.kr 新年ギフト\nどちらも2027年1月31日まで登録でき、登録日から365日（1年）無料で使えます。≡メニューの「🎁 ギフトコードで有効化」にコードを入れるか、https://www.azc.kr/sheet/?gift=YT2027（AZC2027は /sheet/?gift=AZC2027）を押すとすぐ有効になります。正確な期限は≡メニューのギフトカードで確認できます。"}}, {"id": "free", "k": ["무료 곡", "무료곡", "무료 범위", "무료범위", "몇 곡", "몇곡", "곡 수", "곡수", "pd", "50곡", "20곡", "무료로 몇", "free", "free song", "how many songs", "song count", "50 songs", "20 songs", "無料", "無料曲", "何曲", "曲数", "50曲", "20曲"], "q": {"ko": "무료로는 몇 곡까지 쓸 수 있나요?", "en": "How many songs can I use for free?", "ja": "無料では何曲まで使えますか？"}, "a": {"ko": "무료는 PD(퍼블릭 도메인) 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이에요. 확장팩이 열리면 PD 전체 100곡+와 내 곡 무제한이 돼요.", "en": "Free includes 50 public-domain (PD) songs (intro 20 · beginner 20 · intermediate 5 · advanced 5) plus 20 of your own songs. With the expansion pack, all 100+ PD songs and unlimited own songs open up.", "ja": "無料はパブリックドメイン(PD) 50曲（入門20・初級20・中級5・高級5）＋マイ曲20曲です。拡張パックが開くとPD全100曲以上とマイ曲無制限になります。"}}, {"id": "pack", "k": ["확장팩", "유료", "가격", "얼마", "10000", "10,000", "일시불", "결제", "수요 조사", "수요조사", "비용", "expansion", "pack", "price", "paid", "cost", "how much", "preorder", "拡張パック", "価格", "有料", "いくら", "支払い", "購入"], "q": {"ko": "확장팩은 얼마이고 뭐가 달라지나요?", "en": "How much is the expansion pack and what changes?", "ja": "拡張パックはいくらで、何が変わりますか？"}, "a": {"ko": "일시불 확장팩은 10,000원이에요. PD 전체 100곡+(입문·초급·중급·고급 각 25곡) · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 지금은 2027년 정식 오픈 전 수요 조사 단계라 실제 결제는 전혀 없어요. 도움말의 '확장팩 안내' 탭에서 신청할 수 있어요.", "en": "The one-time expansion pack is ₩10,000. It opens all 100+ PD songs (25 each of intro, beginner, intermediate and advanced), unlimited own songs, and encrypted PC↔phone sync. Right now it's a demand survey before the 2027 launch — no payment is taken at all. You can sign up on the 'Expansion Pack' tab in the helper.", "ja": "一括の拡張パックは10,000ウォンです。PD全100曲以上（入門・初級・中級・高級 各25曲）・マイ曲無制限・PC↔スマホ暗号化同期が開きます。今は2027年正式オープン前の需要調査段階で、実際の支払いはまったくありません。ヘルパーの「拡張パック案内」タブから申し込めます。"}}, {"id": "practice", "k": ["연습", "연습모드", "연습 진행", "연습진행", "진행 모드", "속도", "채점", "느리게", "빠르게", "연습 횟수", "연습횟수", "bpm", "완곡", "practice", "practice mode", "score", "speed", "slow", "tempo", "練習", "練習モード", "採点", "速度", "ゆっくり", "テンポ"], "q": {"ko": "연습 진행 모드는 어떻게 쓰나요?", "en": "How do I use Practice Mode?", "ja": "練習進行モードはどう使いますか？"}, "a": {"ko": "곡을 눌러 상세창을 연 뒤 '연습 진행 모드 (속도 · 채점)'를 누르면 느리게 60 · 보통 90 · 빠르게 120 속도로 연습하고 채점받을 수 있어요. 상세창의 '+1 오늘 연습'으로 오늘 연습 횟수를 올리고, 상태를 미연습 → 연습중 → 완곡으로 바꾸며 BPM·마디 메모도 남길 수 있어요.", "en": "Open a song's detail window and tap 'Practice mode (speed · score)' to practise at Slow 60 · Normal 90 · Fast 120 and get a score. '+1 today's practice' counts your practice, and you can move the status 미연습 → 연습중 → 완곡 (to do → practising → mastered) and leave BPM · bar notes.", "ja": "曲を押して詳細画面を開き、「練習進行モード（速度・採点）」を押すと、ゆっくり60・ふつう90・はやい120の速度で練習し採点を受けられます。詳細画面の「+1 今日の練習」で練習回数を増やし、状態を未練習 → 練習中 → 完了曲に変え、BPM・小節メモも残せます。"}}, {"id": "metronome", "k": ["메트로놈", "박자", "조율", "a4", "마이크", "튜닝", "음정", "기준음", "metronome", "tuner", "tuning", "mic", "microphone", "pitch", "a4 440", "メトロノーム", "調律", "マイク", "チューナー", "基準音", "音程"], "q": {"ko": "메트로놈과 A4 조율은 어디에 있나요?", "en": "Where are the metronome and A4 tuning?", "ja": "メトロノームとA4調律はどこにありますか？"}, "a": {"ko": "곡 상세창의 '🥁 메트로놈 · 🎹 조율 (A키)' 버튼에서 열려요. 조율은 기준음 A4(440·442·432·415Hz)를 고르고 '🎤 내 피아노 A4 측정'을 누른 뒤 A4 건반을 2~3초 울려 ±cents를 재요(±20 cents 이상이면 조율 필요). 마이크 측정은 웹(azc.kr/sheet/)에서 열려요.", "en": "Open it from a song's detail window with '🥁 Metronome · 🎹 Tuning (A key)'. For tuning, pick the reference A4 (440·442·432·415Hz), tap '🎤 Measure my piano A4' and hold the A4 key for 2–3 seconds — it shows ±cents (±20 cents or more means tuning is needed). Microphone measuring works on the web (azc.kr/sheet/).", "ja": "曲の詳細画面の「🥁 メトロノーム・🎹 調律（Aキー）」から開けます。調律は基準音A4（440・442・432・415Hz）を選び、「🎤 自分のピアノのA4を測定」を押してA4鍵盤を2〜3秒鳴らすと±centsを測ります（±20 cents以上なら調律が必要）。マイク測定はウェブ（azc.kr/sheet/）で使えます。"}}, {"id": "icon", "k": ["아이콘", "재설치", "새 아이콘", "안내창", "팝업", "업데이트", "icon", "reinstall", "new icon", "popup", "notice", "update", "アイコン", "再インストール", "新しいアイコン", "ポップアップ", "更新"], "q": {"ko": "새 아이콘 재설치 안내가 떴어요. 어떻게 하나요?", "en": "A new-icon reinstall notice appeared. What should I do?", "ja": "新しいアイコンの再インストール案内が出ました。どうすればいいですか？"}, "a": {"ko": "새 네이비·골드 아이콘으로 바뀌면서, 홈 화면에 이미 설치한 아이콘은 한 번 지우고 다시 설치해야 새 아이콘으로 바뀌어요. 안내 팝업의 '다시 보지 않기'를 누르면 그만 보여요. 이 안내 팝업은 웹·PWA에서만 뜨고 Pickle 미니앱에서는 뜨지 않아요.", "en": "With the new navy · gold icon, an icon already on your home screen shows the new one only after you remove it and install it again. Tap 'Don't show again' on the notice to stop seeing it. The notice appears only on the web/PWA, not in the Pickle mini-app.", "ja": "ネイビー・ゴールドの新しいアイコンになり、ホーム画面に追加済みのアイコンは一度削除して再インストールすると新しくなります。案内の「今後表示しない」を押すと出なくなります。この案内はウェブ・PWA でのみ表示され、Pickle ミニアプリでは表示されません。"}}, {"id": "backup", "k": ["백업", "내보내기", "기기 변경", "기기변경", "옮기기", "이전", "데이터 날아", "복원", "backup", "export", "transfer", "move", "restore", "migrate", "バックアップ", "エクスポート", "機種変更", "移行", "復元"], "q": {"ko": "내 곡이나 연습 기록을 백업할 수 있나요?", "en": "Can I back up my own songs or practice records?", "ja": "マイ曲や練習記録はバックアップできますか？"}, "a": {"ko": "아직 내보내기(백업) 버튼은 없어요. '내 곡'과 연습 기록은 이 기기 브라우저에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 꼭 필요한 곡은 원본 링크를 따로 적어 두세요.", "en": "There is no export (backup) button yet. 'My songs' and practice records are stored only in this device's browser. Before changing devices or deleting the app, note down the original links of songs you really need.", "ja": "エクスポート（バックアップ）ボタンはまだありません。「マイ曲」と練習記録はこの端末のブラウザにのみ保存されます。機種変更やアプリ削除の前に、必要な曲の元リンクを控えておいてください。"}}, {"id": "mysong", "k": ["내 곡 추가", "내곡", "악보 추가", "곡 추가", "링크 추가", "유튜브", "드라이브", "add song", "my song", "add link", "youtube", "drive", "マイ曲", "曲を追加", "追加", "リンク", "YouTube"], "q": {"ko": "내 곡은 어떻게 추가하나요?", "en": "How do I add my own songs?", "ja": "マイ曲はどう追加しますか？"}, "a": {"ko": "'내 곡' 탭에서 추가 버튼을 눌러 악보 링크(유튜브·드라이브 등)를 넣으면 내 곡으로 저장돼요. 무료는 내 곡 20곡까지이고, 확장팩이 열리면 무제한이에요.", "en": "In the 'My songs' tab, tap add and enter a sheet link (YouTube, Drive, etc.) — it is saved as your own song. Free allows 20 own songs; with the expansion pack it becomes unlimited.", "ja": "「マイ曲」タブで追加を押し、楽譜のリンク（YouTube・Drive など）を入れるとマイ曲として保存されます。無料は20曲まで、拡張パックが開くと無制限です。"}}, {"id": "data", "k": ["저장", "서버", "개인정보", "프라이버시", "데이터", "위치", "data", "privacy", "server", "storage", "where is my data", "保存", "サーバー", "個人情報", "データ", "プライバシー"], "q": {"ko": "데이터는 어디에 저장되며 서버로 가나요?", "en": "Where is my data stored — does it go to a server?", "ja": "データはどこに保存され、サーバーに行きますか？"}, "a": {"ko": "내 곡·연습 기록은 이 브라우저(기기)에만 저장되고 서버로 보내지 않아요. 선물 코드 확인과 확장팩 수요 조사만 서버와 통신해요.", "en": "Your songs and practice records stay in this browser (device) and are not sent to a server. Only gift-code checks and the expansion-pack demand survey talk to the server.", "ja": "マイ曲・練習記録はこのブラウザ（端末）にのみ保存され、サーバーには送られません。ギフトコードの確認と拡張パックの需要調査だけがサーバーと通信します。"}}];
+    var HC_QA = [{"id": "gifts", "k": ["선물", "선물코드", "코드", "yt2027", "azc2027", "무료이용권", "이용권", "쿠폰", "1년", "매직링크", "gift", "gift code", "code", "coupon", "free pass", "one year", "ギフト", "ギフトコード", "コード", "クーポン", "無料利用券", "1年"], "q": {"ko": "선물 코드(YT2027 · AZC2027)는 어떻게 쓰나요?", "en": "How do the gift codes (YT2027 · AZC2027) work?", "ja": "ギフトコード（YT2027・AZC2027）はどう使いますか？"}, "a": {"ko": "공용 선물 코드는 두 가지예요.\n· YT2027 — 영통피아노조율·청기와가든 고객님 선물\n· AZC2027 — azc.kr 새해 선물\n둘 다 2027년 1월 31일까지 등록할 수 있고, 등록일부터 365일(1년) 동안 무료로 써요. ≡ 메뉴의 '🎁 선물 코드로 활성화'에 코드를 넣거나 https://www.azc.kr/sheet/?gift=YT2027 (AZC2027은 /sheet/?gift=AZC2027) 링크를 누르면 바로 활성화돼요. 정확한 만료일은 ≡ 메뉴의 선물 카드에서 확인할 수 있어요.", "en": "There are two shared gift codes:\n· YT2027 — gift for Yeongtong Piano · Chungkiwa Garden customers\n· AZC2027 — azc.kr New Year gift\nBoth can be registered until Jan 31, 2027, and give you 365 days (one year) free from the day you register. Enter the code in ≡ menu → '🎁 Activate with gift code', or open https://www.azc.kr/sheet/?gift=YT2027 (/sheet/?gift=AZC2027 for AZC2027). The exact expiry date is shown on the gift card in the ≡ menu.", "ja": "共通ギフトコードは2種類です。\n・YT2027 — ヨントンピアノ調律・青瓦庭園のお客様へのギフト\n・AZC2027 — azc.kr 新年ギフト\nどちらも2027年1月31日まで登録でき、登録日から365日（1年）無料で使えます。≡メニューの「🎁 ギフトコードで有効化」にコードを入れるか、https://www.azc.kr/sheet/?gift=YT2027（AZC2027は /sheet/?gift=AZC2027）を押すとすぐ有効になります。正確な期限は≡メニューのギフトカードで確認できます。"}}, {"id": "free", "k": ["무료 곡", "무료곡", "무료 범위", "무료범위", "몇 곡", "몇곡", "곡 수", "곡수", "pd", "50곡", "20곡", "무료로 몇", "free", "free song", "how many songs", "song count", "50 songs", "20 songs", "無料", "無料曲", "何曲", "曲数", "50曲", "20曲"], "q": {"ko": "무료로는 몇 곡까지 쓸 수 있나요?", "en": "How many songs can I use for free?", "ja": "無料では何曲まで使えますか？"}, "a": {"ko": "무료는 무료 추천 악보 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이에요. 확장팩이 열리면 무료 추천 악보 전체 100곡+와 내 곡 무제한이 돼요.", "en": "Free includes 50 Free Picks songs (intro 20 · beginner 20 · intermediate 5 · advanced 5) plus 20 of your own songs. With the expansion pack, all 100+ Free Picks songs and unlimited own songs open up.", "ja": "無料は無料おすすめ 50曲（入門20・初級20・中級5・高級5）＋マイ曲20曲です。拡張パックが開くと無料おすすめ 全100曲以上とマイ曲無制限になります。"}}, {"id": "pack", "k": ["확장팩", "유료", "가격", "얼마", "10000", "10,000", "일시불", "결제", "수요 조사", "수요조사", "비용", "expansion", "pack", "price", "paid", "cost", "how much", "preorder", "拡張パック", "価格", "有料", "いくら", "支払い", "購入"], "q": {"ko": "확장팩은 얼마이고 뭐가 달라지나요?", "en": "How much is the expansion pack and what changes?", "ja": "拡張パックはいくらで、何が変わりますか？"}, "a": {"ko": "일시불 확장팩은 10,000원이에요. 무료 추천 악보 전체 100곡+(입문·초급·중급·고급 각 25곡) · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 지금은 2027년 정식 오픈 전 수요 조사 단계라 실제 결제는 전혀 없어요. 도움말의 '확장팩 안내' 탭에서 신청할 수 있어요.", "en": "The one-time expansion pack is ₩10,000. It opens all 100+ Free Picks songs (25 each of intro, beginner, intermediate and advanced), unlimited own songs, and encrypted PC↔phone sync. Right now it's a demand survey before the 2027 launch — no payment is taken at all. You can sign up on the 'Expansion Pack' tab in the helper.", "ja": "一括の拡張パックは10,000ウォンです。無料おすすめ 全100曲以上（入門・初級・中級・高級 各25曲）・マイ曲無制限・PC↔スマホ暗号化同期が開きます。今は2027年正式オープン前の需要調査段階で、実際の支払いはまったくありません。ヘルパーの「拡張パック案内」タブから申し込めます。"}}, {"id": "practice", "k": ["연습", "연습모드", "연습 진행", "연습진행", "진행 모드", "속도", "채점", "느리게", "빠르게", "연습 횟수", "연습횟수", "bpm", "완곡", "practice", "practice mode", "score", "speed", "slow", "tempo", "練習", "練習モード", "採点", "速度", "ゆっくり", "テンポ"], "q": {"ko": "연습 진행 모드는 어떻게 쓰나요?", "en": "How do I use Practice Mode?", "ja": "練習進行モードはどう使いますか？"}, "a": {"ko": "곡을 눌러 상세창을 연 뒤 '연습 진행 모드 (속도 · 채점)'를 누르면 느리게 60 · 보통 90 · 빠르게 120 속도로 연습하고 채점받을 수 있어요. 상세창의 '+1 오늘 연습'으로 오늘 연습 횟수를 올리고, 상태를 미연습 → 연습중 → 완곡으로 바꾸며 BPM·마디 메모도 남길 수 있어요.", "en": "Open a song's detail window and tap 'Practice mode (speed · score)' to practise at Slow 60 · Normal 90 · Fast 120 and get a score. '+1 today's practice' counts your practice, and you can move the status 미연습 → 연습중 → 완곡 (to do → practising → mastered) and leave BPM · bar notes.", "ja": "曲を押して詳細画面を開き、「練習進行モード（速度・採点）」を押すと、ゆっくり60・ふつう90・はやい120の速度で練習し採点を受けられます。詳細画面の「+1 今日の練習」で練習回数を増やし、状態を未練習 → 練習中 → 完了曲に変え、BPM・小節メモも残せます。"}}, {"id": "metronome", "k": ["메트로놈", "박자", "조율", "a4", "마이크", "튜닝", "음정", "기준음", "metronome", "tuner", "tuning", "mic", "microphone", "pitch", "a4 440", "メトロノーム", "調律", "マイク", "チューナー", "基準音", "音程"], "q": {"ko": "메트로놈과 A4 조율은 어디에 있나요?", "en": "Where are the metronome and A4 tuning?", "ja": "メトロノームとA4調律はどこにありますか？"}, "a": {"ko": "곡 상세창의 '🥁 메트로놈 · 🎹 조율 (A키)' 버튼에서 열려요. 조율은 기준음 A4(440·442·432·415Hz)를 고르고 '🎤 내 피아노 A4 측정'을 누른 뒤 A4 건반을 2~3초 울려 ±cents를 재요(±20 cents 이상이면 조율 필요). 마이크 측정은 웹(azc.kr/sheet/)에서 열려요.", "en": "Open it from a song's detail window with '🥁 Metronome · 🎹 Tuning (A key)'. For tuning, pick the reference A4 (440·442·432·415Hz), tap '🎤 Measure my piano A4' and hold the A4 key for 2–3 seconds — it shows ±cents (±20 cents or more means tuning is needed). Microphone measuring works on the web (azc.kr/sheet/).", "ja": "曲の詳細画面の「🥁 メトロノーム・🎹 調律（Aキー）」から開けます。調律は基準音A4（440・442・432・415Hz）を選び、「🎤 自分のピアノのA4を測定」を押してA4鍵盤を2〜3秒鳴らすと±centsを測ります（±20 cents以上なら調律が必要）。マイク測定はウェブ（azc.kr/sheet/）で使えます。"}}, {"id": "icon", "k": ["아이콘", "재설치", "새 아이콘", "안내창", "팝업", "업데이트", "icon", "reinstall", "new icon", "popup", "notice", "update", "アイコン", "再インストール", "新しいアイコン", "ポップアップ", "更新"], "q": {"ko": "새 아이콘 재설치 안내가 떴어요. 어떻게 하나요?", "en": "A new-icon reinstall notice appeared. What should I do?", "ja": "新しいアイコンの再インストール案内が出ました。どうすればいいですか？"}, "a": {"ko": "새 네이비·골드 아이콘으로 바뀌면서, 홈 화면에 이미 설치한 아이콘은 한 번 지우고 다시 설치해야 새 아이콘으로 바뀌어요. 안내 팝업의 '다시 보지 않기'를 누르면 그만 보여요. 이 안내 팝업은 웹·PWA에서만 뜨고 Pickle 미니앱에서는 뜨지 않아요.", "en": "With the new navy · gold icon, an icon already on your home screen shows the new one only after you remove it and install it again. Tap 'Don't show again' on the notice to stop seeing it. The notice appears only on the web/PWA, not in the Pickle mini-app.", "ja": "ネイビー・ゴールドの新しいアイコンになり、ホーム画面に追加済みのアイコンは一度削除して再インストールすると新しくなります。案内の「今後表示しない」を押すと出なくなります。この案内はウェブ・PWA でのみ表示され、Pickle ミニアプリでは表示されません。"}}, {"id": "backup", "k": ["백업", "내보내기", "기기 변경", "기기변경", "옮기기", "이전", "데이터 날아", "복원", "backup", "export", "transfer", "move", "restore", "migrate", "バックアップ", "エクスポート", "機種変更", "移行", "復元"], "q": {"ko": "내 곡이나 연습 기록을 백업할 수 있나요?", "en": "Can I back up my own songs or practice records?", "ja": "マイ曲や練習記録はバックアップできますか？"}, "a": {"ko": "아직 내보내기(백업) 버튼은 없어요. '내 곡'과 연습 기록은 이 기기 브라우저에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 꼭 필요한 곡은 원본 링크를 따로 적어 두세요.", "en": "There is no export (backup) button yet. 'My songs' and practice records are stored only in this device's browser. Before changing devices or deleting the app, note down the original links of songs you really need.", "ja": "エクスポート（バックアップ）ボタンはまだありません。「マイ曲」と練習記録はこの端末のブラウザにのみ保存されます。機種変更やアプリ削除の前に、必要な曲の元リンクを控えておいてください。"}}, {"id": "mysong", "k": ["내 곡 추가", "내곡", "악보 추가", "곡 추가", "링크 추가", "유튜브", "드라이브", "add song", "my song", "add link", "youtube", "drive", "マイ曲", "曲を追加", "追加", "リンク", "YouTube"], "q": {"ko": "내 곡은 어떻게 추가하나요?", "en": "How do I add my own songs?", "ja": "マイ曲はどう追加しますか？"}, "a": {"ko": "'전체' 또는 '내 악보' 필터에서 오른쪽 위 + 버튼을 누르고 곡명만 넣어도 내 악보로 저장돼요. 악보 링크는 📋 붙여넣기, 내 폰의 PDF·사진은 📁 PDF·사진 담기로 담을 수 있어요. 무료는 내 악보 20곡까지이고, 확장팩이 열리면 무제한이에요.", "en": "In the All or My Sheets filter, tap + at the top right — a title alone saves it as your own song. Tap 📋 Paste for a link, or 📁 Add PDF · Photo to keep a file on your phone. Free allows 20 own songs; with the expansion pack it becomes unlimited.", "ja": "「すべて」または「マイ曲」フィルターで右上の + を押し、曲名だけでもマイ曲として保存できます。リンクは 📋 貼り付け、端末の PDF・写真は 📁 PDF・写真を追加で保存できます。無料は20曲まで、拡張パックが開くと無制限です。"}}, {"id": "data", "k": ["저장", "서버", "개인정보", "프라이버시", "데이터", "위치", "data", "privacy", "server", "storage", "where is my data", "保存", "サーバー", "個人情報", "データ", "プライバシー"], "q": {"ko": "데이터는 어디에 저장되며 서버로 가나요?", "en": "Where is my data stored — does it go to a server?", "ja": "データはどこに保存され、サーバーに行きますか？"}, "a": {"ko": "내 곡·연습 기록은 이 브라우저(기기)에만 저장되고 서버로 보내지 않아요. 선물 코드 확인과 확장팩 수요 조사만 서버와 통신해요.", "en": "Your songs and practice records stay in this browser (device) and are not sent to a server. Only gift-code checks and the expansion-pack demand survey talk to the server.", "ja": "マイ曲・練習記録はこのブラウザ（端末）にのみ保存され、サーバーには送られません。ギフトコードの確認と拡張パックの需要調査だけがサーバーと通信します。"}}];
     var hcMsgs = [];
     var hcLang = "ko";
     var hcDraft = "";
