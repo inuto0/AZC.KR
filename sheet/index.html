@@ -2718,22 +2718,22 @@
     };
     const PS_LEVEL_PALETTES = {
       intro: ["cream", "sage", "sky", "blush", "sand", "lilac"],
-      beginner: ["sage", "sky", "cream", "blush", "ocean", "amber", "sand", "emerald"],
-      intermediate: ["midnight", "emerald", "ocean", "wine", "plum", "amber", "royal", "lilac"],
-      advanced: ["noir", "midnight", "crimson", "wine", "plum", "royal", "forest", "graphite"]
+      beginner: ["sage", "sky", "cream", "blush", "ocean", "amber", "sand", "emerald", "lilac"],
+      intermediate: ["midnight", "emerald", "ocean", "wine", "plum", "amber", "royal", "lilac", "sky", "sand", "crimson"],
+      advanced: ["noir", "midnight", "crimson", "wine", "plum", "royal", "forest", "emerald"]
     };
     const PS_MOOD_PALETTES = {
-      folk: ["sage", "cream", "forest", "amber", "sand"],
-      carol: ["crimson", "wine", "midnight", "noir", "royal"],
-      jazz: ["amber", "noir", "wine", "sand", "plum"],
-      night: ["midnight", "royal", "plum", "noir", "lilac"],
-      water: ["ocean", "sky", "emerald", "midnight", "sage"],
-      fire: ["crimson", "amber", "wine", "noir"],
-      dance: ["royal", "plum", "blush", "amber", "wine", "ocean"],
-      study: ["cream", "sage", "sky", "sand", "emerald", "forest"],
-      classic: ["midnight", "noir", "sand", "cream", "emerald", "royal", "amber"],
-      pop: ["blush", "sky", "amber", "ocean", "plum", "wine", "cream"],
-      ost: ["midnight", "lilac", "sky", "plum", "ocean", "royal", "sage"]
+      folk: ["sage", "cream", "forest", "amber", "sand", "sky"],
+      carol: ["crimson", "wine", "midnight", "noir", "royal", "emerald"],
+      jazz: ["amber", "noir", "wine", "sand", "plum", "ocean"],
+      night: ["midnight", "royal", "plum", "noir", "lilac", "ocean"],
+      water: ["ocean", "sky", "emerald", "midnight", "sage", "lilac"],
+      fire: ["crimson", "amber", "wine", "noir", "plum"],
+      dance: ["royal", "plum", "blush", "amber", "wine", "ocean", "sky", "sage", "lilac"],
+      study: ["cream", "sage", "sky", "sand", "emerald", "forest", "lilac"],
+      classic: ["midnight", "noir", "sand", "cream", "emerald", "royal", "amber", "sky", "sage"],
+      pop: ["blush", "sky", "amber", "ocean", "plum", "wine", "cream", "sage"],
+      ost: ["midnight", "lilac", "sky", "plum", "ocean", "royal", "sage", "blush"]
     };
     const PS_MOOD_MOTIFS = {
       folk: ["botanical", "hills"],
@@ -2742,9 +2742,9 @@
       night: ["moon", "stars"],
       water: ["waves", "rain"],
       fire: ["candle", "arches"],
-      dance: ["arches", "keys"],
-      study: ["keys", "notes"],
-      classic: ["frame", "arches", "notes"],
+      dance: ["arches", "keys", "notes", "blossom"],
+      study: ["keys", "notes", "botanical"],
+      classic: ["frame", "arches", "notes", "botanical"],
       pop: ["notes", "blossom", "waves"],
       ost: ["stars", "moon", "notes"]
     };
@@ -2815,7 +2815,7 @@
       const pal = psPickPalette(mood, lv, hash);
       let motifs = (PS_MOOD_MOTIFS[mood] || PS_MOOD_MOTIFS.classic).slice();
       if (lv === "intro") {
-        const soft = motifs.filter(function (m) { return ["notes", "keys", "blossom", "hills", "stars", "waves"].indexOf(m) >= 0; });
+        const soft = motifs.filter(function (m) { return ["notes", "keys", "blossom", "hills", "stars", "waves", "arches", "frame"].indexOf(m) >= 0; });
         if (soft.length) motifs = soft;
       }
       const motif = motifs[hash2 % motifs.length] || "notes";
