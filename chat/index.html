@@ -666,12 +666,6 @@
     .sc-link .chev { font-size: 16px; line-height: 1; }
     .sc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
     .sc-foot .sc-link { margin-top: 0; }
-    /* v1.4.0 — 피클 미니앱 전용 '내 피클로 바로 리서치' prompt: 블록 (웹 /chat/ 빌드에서는 통째로 제거) */
-    .pickle-prompt { margin-top: 8px; padding: 9px 0 8px; border-top: 1px dashed var(--line); min-width: 0; }
-    .pickle-prompt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; box-sizing: border-box; min-height: 40px; padding: 8px 12px; border: 1px solid rgba(180, 83, 9, 0.28); border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; text-decoration: none; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
-    .pickle-prompt-btn:active { opacity: 0.6; }
-    .pickle-prompt-desc { margin-top: 5px; font-size: 11.5px; font-weight: 600; line-height: 1.5; color: var(--quiet); word-break: keep-all; overflow-wrap: anywhere; }
-    .pickle-prompt-slot { display: block; min-width: 0; }
     .sc-share {
       position: relative;
       display: inline-flex;
@@ -1268,7 +1262,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.4.0</span>
+            <span class="ver">v1.4.1</span>
           </div>
         </div>
       </div>
@@ -1489,6 +1483,7 @@
       </div>
     </main>
 
+
     <footer class="composer">
       <div class="quick-chips" id="quickChips" role="group" aria-label="빠른 질문">
         <button class="chip" type="button" data-q="🏆 고득점 TOP 5">🏆 고득점 TOP 5</button>
@@ -1534,7 +1529,6 @@
       </div>
     </div>
   </div>
-
 
   <!-- ≡ Menu sheet -->
   <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
@@ -1627,7 +1621,7 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.4.0 — 🤖 피클 미니앱 전용 '내 피클로 바로 리서치' prompt: 정적 링크(일반 종목 카드·후속 카드·미등록 안내 하단 · 마지막 조회 종목 haeba_last_stock 저장 · 웹 /chat/ 빌드에서는 완전 제거) + 🧹 내부 운영 룰 비노출 정리(azc-dev-rules §7): 업데이트 안내 "실시간 수시 업데이트" · 요청 접수·FAQ "내부 계산 등으로 30분 이상 소요될 수 있으며, 반영되면 팝업 또는 상단 알림으로 알려 드립니다." · 미등록 안내 "※ 아직 접수 전이야 — 위 ⚡ {ticker} 분석 요청을 누르면 접수돼." · 내부 일정·채점 주기 문구 0건
+       해바 · v1.4.1 — 🤖 피클 미니앱 전용 '바로 리서치' prompt: 정적 링크 도크(일반 DOM 고정 · 입력창 바로 위 · 웹 /chat/ 빌드에서는 완전 제거 · 마지막 조회 종목 haeba_last_stock 저장) + v1.4.0 피클 prompt 링크 템플릿/동적 복제 제거(클릭 무반응 수정) · 미등록 종목 안내 최종 문구 "{ticker}는 아직 등록 전이에요! 분석이 완료되면 알림으로 알려드릴게요." + ⚡ {ticker} 분석 요청 · "※ 아직 접수 전이에요 — 위 버튼을 누르면 접수돼요." + 🧹 내부 운영 룰 비노출 정리(azc-dev-rules §7): 업데이트 안내 "실시간 수시 업데이트" · 요청 접수·FAQ "내부 계산 등으로 30분 이상 소요될 수 있으며, 반영되면 팝업 또는 상단 알림으로 알려 드립니다." · 미등록 안내 "※ 아직 접수 전이야 — 위 ⚡ {ticker} 분석 요청을 누르면 접수돼." · 내부 일정·채점 주기 문구 0건
        + v1.3.0 — 🆕 신규·업데이트 종목 알림(AZC X pro v3.4.0+ 와 동일 룰): 최신 반영일 기준 1~5건은 중앙 팝업 모달("현대모비스 · 현대오토에버 · AMAT 추가되었습니다." · 오늘 하루 보지 않기 / 확인 · 닫아도 상단 1줄 띠 유지) / 6건 이상은 팝업 대신 상단 띠 + 3.8초 토스트 자동 전환 · 띠·토스트·팝업 종목을 누르면 바로 조회 · 감지 소스는 실시간 latest API stocks[].date · 저장은 haeba_new_stocks_* (pro 와 분리)
        + ⏳ 최신 분석 요청 접수 안내에 "데이터 분석·내부 계산 등으로 30분 이상 소요될 수 있으며, 추가되면 팝업 또는 상단 알림으로 알려 드립니다." 안내 추가 · 정책 문구 정리: 옛 3단 리그 요일별 일정 문구 삭제 → 현재 실시간 기준(3단 리그 + 반영 시 팝업·상단 알림)으로 통일
        + 🏷️ 미등록 종목 안내 개선: "아직 등록되지 않은 종목이야! {종목}은 요청 후 내부 계산 등으로 30분 이상 소요될 수 있고, 추가되면 팝업이나 상단 알림으로 보여 줄게. 그동안 다른 종목을 먼저 문의해 줘!" + ⚡ {종목} 분석 요청 버튼(data-ur-ticker · 티커 대소문자 구분 없이 인식: deLL → DELL · 버튼을 눌러야 action=request 접수 + 30분 이상 소요 접수 안내) + AZC X pro 열기 링크 유지
@@ -2535,24 +2529,10 @@
     }
     function cardFootHtml(s, label) {
       if (!s) return proLinkHtml(label);
-      return '<div class="sc-foot">' + proLinkHtml(label) + shareBtnHtml(s) + '</div>' + picklePromptSlotHtml();
+      return '<div class="sc-foot">' + proLinkHtml(label) + shareBtnHtml(s) + '</div>';
     }
-    /* ---------- v1.4.0 — 피클 미니앱 전용 '내 피클로 바로 리서치' (prompt: 정적 링크 · 웹 /chat/에서는 미노출) ---------- */
+    /* ---------- v1.4.1 — 피클 미니앱 전용: 마지막 조회 종목 저장(haeba_last_stock · 하단 정적 prompt: 도크가 읽음) ---------- */
     var LAST_STOCK_KEY = "haeba_last_stock";
-    function picklePromptSlotHtml() {
-      return IS_MINI ? '<div class="pickle-prompt-slot"></div>' : "";
-    }
-    function mountPicklePrompt(root) {
-      if (!IS_MINI || !root) return;
-      var tpl = document.getElementById("haebaPicklePromptTpl");
-      if (!tpl || !tpl.content) return;
-      var slots = root.querySelectorAll(".pickle-prompt-slot");
-      for (var i = 0; i < slots.length; i++) {
-        if (slots[i].getAttribute("data-mounted") === "1") continue;
-        slots[i].appendChild(tpl.content.cloneNode(true));
-        slots[i].setAttribute("data-mounted", "1");
-      }
-    }
     function deltaInfoText(s) {
       if (s.delta == null || !isFinite(Number(s.delta))) return "전월 비교 없음 (신규 반영)";
       var d = Number(s.delta);
@@ -2854,7 +2834,6 @@
     function addStockCard(s) {
       setLastStock(s);
       var row = pushRow("bot card-msg", '<div class="stock-card">' + stockCardInner(s) + '</div>');
-      mountPicklePrompt(row);
       addHaebaNote(s);
       return row;
     }
@@ -2949,7 +2928,6 @@
         +   foot
         +   cardFootHtml(s)
         + '</div>');
-      mountPicklePrompt(row);
       return row;
     }
 
@@ -3198,21 +3176,31 @@
 
     /* ---------- 미등록 종목 안내 (v1.3.0 — 30분 이상 소요 + 팝업·상단 알림 + ⚡ 분석 요청 버튼) ----------
        타이핑만으로는 접수되지 않는다 — 버튼을 눌러야 action=request 접수 (티커는 대문자로 정규화) */
+    function unregTopicJosa(label) {
+      var s = String(label || "").trim();
+      if (!s) return "은";
+      var ch = s.charAt(s.length - 1);
+      var c = s.charCodeAt(s.length - 1);
+      /* 영문 티커는 끝 글자가 L·M·N·R일 때만 '은' (AMT → 는, DELL → 은, AAPL → 은) */
+      if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) return /[LlMmNnRr]/.test(ch) ? "은" : "는";
+      if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) > 0 ? "은" : "는";
+      return "는";
+    }
     function addUnregisteredNote(g) {
       var gu = g || {};
       var tk = String(gu.ticker || "").trim().toUpperCase();
       var nm = String(gu.name || "").trim();
       var label = tk || nm;
-      var html = '아직 등록되지 않은 종목이야! ' + (label ? '<b>' + esc(label) + '</b>' : '이 종목')
-        + '은 요청 후 내부 계산 등으로 <b>30분 이상 소요될 수 있고</b>, 추가되면 <b>팝업이나 상단 알림</b>으로 보여 줄게. 그동안 다른 종목을 먼저 문의해 줘!'
+      /* v1.4.1 최종 문구 — "{ticker}는 아직 등록 전이에요! 분석이 완료되면 알림으로 알려드릴게요." */
+      var html = (label ? '<b>' + esc(label) + '</b>' : '이 종목') + (label ? unregTopicJosa(label) : '은')
+        + ' 아직 등록 전이에요! 분석이 완료되면 알림으로 알려드릴게요.'
         + (label ? '<div class="faq-actions"><button class="btn-ghost unreg-req-btn" type="button" data-ur-ticker="' + esc(tk) + '" data-ur-name="' + esc(nm) + '">⚡ ' + esc(label) + ' 분석 요청</button></div>'
-                  + '<span class="faq-dim">※ 아직 접수 전이야 — 위 <b>⚡ ' + esc(label) + ' 분석 요청</b>을 누르면 접수돼.</span>' : '')
+                  + '<span class="faq-dim">※ 아직 접수 전이에요 — 위 버튼을 누르면 접수돼요.</span>' : '')
         + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
       if (IS_MINI && (tk || nm)) {
         try { localStorage.setItem(LAST_STOCK_KEY, JSON.stringify({ ticker: tk, name: nm || tk, ts: Date.now() })); } catch (e) {}
       }
-      var row = botRich(html + picklePromptSlotHtml(), "quiet");
-      mountPicklePrompt(row);
+      var row = botRich(html, "quiet");
       return row;
     }
 
@@ -3861,8 +3849,7 @@
       trackHaebaMiss("fallback", rawQuery);
       botText("그건 내 사전에는 없어. 종목명·티커·업종이나「PER」「공정가」같은 용어를 물어봐 줘!");
       if (IS_MINI) {
-        var promptMsg = '해바에서 답을 못 찾은 질문이야: ' + t + ' — 피클아, 이거 쉽게 알려 줘!';
-        botQuiet('더 궁금하면 <a href="prompt:' + esc(promptMsg) + '">피클에게 물어보기 ›</a>');
+        botQuiet('더 궁금하면 아래 <b>🤖 피클로 바로 리서치</b> 버튼을 눌러 피클에게 물어봐!');
       } else {
         botQuiet('더 궁금한 게 있으면 <a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 ›</a>도 해 봐!');
       }
