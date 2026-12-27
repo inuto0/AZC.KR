@@ -4216,7 +4216,7 @@
              / "{종목1} · {종목2} 외 {N-2}건 추가되었습니다." (+ >5건 " · 전체 보기")
        저장: localStorage haeba_new_stocks_pop_hide_date · haeba_new_stocks_seen_key · haeba_new_stocks_last_batch
              sessionStorage 미러 · haeba_new_stocks_strip_closed (pro 의 azcx_new_stocks_* 와 분리)
-       window.alert()/confirm()/prompt() 사용 안 함 (인앱 모달만) */
+       브라우저 내장 대화상자(alert · confirm · prompt) 사용 안 함 (인앱 모달만) */
     var NS_LIMIT_POPUP = 5;    /* 1~5건: 중앙 팝업 먼저 · 6건 이상: 상단 띠 + 토스트 자동 전환 */
     var NS_MAX_CHIPS = 8;      /* 상단 띠 칩 최대 표시 수 (초과 시 +N 칩 → 전체 모달) */
     var NS_MODAL_INITIAL = 8;  /* 모달 첫 표시 행 수 (+N종목 더 보기로 펼침) */
