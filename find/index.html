@@ -684,6 +684,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }
   .chat-act:active { transform: scale(0.96); }
   .chat-act:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .chat-act.ghost { background: var(--fill); color: var(--text); }
   .haeba-answer {
     background: var(--card); border-radius: 20px; padding: 12px 14px; margin-top: 12px;
     display: flex; flex-direction: column; gap: 10px; min-width: 0; box-shadow: 0 6px 18px rgba(15, 27, 51, 0.06);
@@ -722,6 +723,31 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .hero-gift:hover { background: rgba(255, 255, 255, 0.2); }
   .hero-gift:active { transform: scale(0.94); }
   .hero-gift:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+  /* ===== v2.0.3: 헤더 + 물건 등록 버튼 (모든 화면에서 항상 보임) ===== */
+  .hero-add {
+    width: 44px; height: 44px; flex: 0 0 auto; border: 0; border-radius: 12px; padding: 0;
+    background: linear-gradient(150deg, #F5C85B 0%, #E0B34C 100%); color: #1A1305;
+    display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.38);
+    transition: transform 120ms ease-out, filter 120ms ease-out;
+  }
+  .hero-add:hover { filter: brightness(1.06); }
+  .hero-add:active { transform: scale(0.94); }
+  .hero-add:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+  .hero-add .glyph { width: 24px; height: 24px; }
+  @media (max-width: 400px) {
+    .hero-top { gap: 8px; }
+    .hero-acts { gap: 4px; }
+    .brand { gap: 6px; }
+    .brand-logo { width: 48px; height: 28px; padding: 2px 4px; }
+    .brand-title-row { gap: 4px; }
+    .brand-text h1 { font-size: 16px; }
+    .ver-pill { padding: 0 5px; font-size: 10px; }
+    .hero-add, .hero-gift, .hero-menu { width: 40px; height: 40px; border-radius: 11px; }
+    .hero-add .glyph { width: 22px; height: 22px; }
+    .hero-gift { font-size: 18px; }
+    .hero-menu .glyph { width: 20px; height: 20px; }
+  }
   .menu-sec .menu-item { background: var(--card); }
   .menu-foot-label { margin: 8px 4px 0; font-size: 12.5px; font-weight: 800; color: var(--quiet); letter-spacing: -0.01em; }
   .set-rows { display: flex; flex-direction: column; gap: 8px; background: var(--fill); border-radius: 14px; padding: 10px 12px; min-width: 0; }
@@ -776,11 +802,12 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <a class="brand" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr">
         <img class="brand-logo" src="azc-logo.jpg" alt="AZC">
         <span class="brand-text">
-          <span class="brand-title-row"><h1>해바 물건찾기</h1><span class="ver-pill" id="heroVer">v2.0.2</span></span>
+          <span class="brand-title-row"><h1>해바 물건찾기</h1><span class="ver-pill" id="heroVer">v2.0.3</span></span>
           <span class="brand-sub">어디 뒀는지, 물어보면 바로 찾아드려요</span>
         </span>
       </a>
       <div class="hero-acts">
+        <button class="hero-add" id="btnHeroAdd" type="button" aria-label="물건 등록" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
         <button class="hero-gift" id="btnGift" type="button" aria-label="공유 · 초대" aria-haspopup="dialog"><span aria-hidden="true">🎁</span></button>
         <button class="hero-menu" id="btnMenu" type="button" aria-label="메뉴 열기" aria-haspopup="dialog">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
@@ -887,7 +914,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     </div>
   </div>
 
-  <p class="foot-note">해바 물건찾기 <b>v2.0.2</b> · 기록은 이 브라우저에만, 사진은 이 기기에만 저장돼요 · 외부 서버 전송 0건</p>
+  <p class="foot-note">해바 물건찾기 <b>v2.0.3</b> · 기록은 이 브라우저에만, 사진은 이 기기에만 저장돼요 · 외부 서버 전송 0건</p>
 </main>
 
 <button class="fab-add" id="fabAdd" type="button" aria-label="물건 등록">
@@ -916,7 +943,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
           <button class="menu-item" id="menuRefresh" type="button">
-            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.0.2 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
+            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.0.3 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
         </section>
@@ -982,7 +1009,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </a>
       </nav>
-      <p class="menu-ver">해바 물건찾기 v2.0.2 · 외부 서버로 보내지 않아요</p>
+      <p class="menu-ver">해바 물건찾기 v2.0.3 · 외부 서버로 보내지 않아요</p>
     </div>
   </div>
 </div>
@@ -1385,7 +1412,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   var LS_PREFIX = 'hf.item.';
   var DB_NAME = 'haeba-finder';
   var DB_STORE = 'photos';
-  var APP_VERSION = '2.0.2';
+  var APP_VERSION = '2.0.3';
   var SHEET_LINKED = false; /* 웹 PWA: 외부 시트 자동 연동 없음 — 파일 가져오기로 이 브라우저에만 저장 */
   /* ===== 웹 PWA 설정 (이 브라우저에만 저장 · 서버 전송 0건) ===== */
   var SETTINGS_KEY = 'hf.settings';
@@ -2035,7 +2062,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       return '<button type="button" class="pick sm" data-loc="' + esc(l) + '">' + esc(l) + '</button>';
     }).join('');
   }
-  function openEditor(item) {
+  function openEditor(item, prefillName) {
     var isEdit = !!(item && item.id);
     edState = {
       id: isEdit ? item.id : null,
@@ -2045,7 +2072,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     };
     $('#edTitle').textContent = isEdit ? '물건 수정' : '물건 등록';
     $('#fCat').value = isEdit ? item.cat : '';
-    $('#fName').value = isEdit ? item.name : '';
+    $('#fName').value = isEdit ? item.name : (prefillName || '');
     $('#fLoc').value = isEdit ? item.loc : '';
     $('#fMemo').value = isEdit ? (item.memo || '') : '';
     $('#fExp').value = isEdit ? (item.exp || '') : '';
@@ -2062,7 +2089,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     renderEditorPhoto();
     renderLocSuggests($('#locSuggests'), isEdit ? item.id : null);
     openSheet('editorBackdrop');
-    setTimeout(function () { try { $('#fName').focus(); } catch (e) {} }, 60);
+    setTimeout(function () { try { $(!isEdit && prefillName ? '#fLoc' : '#fName').focus(); } catch (e) {} }, 60);
   }
   function closeEditor() {
     edState = null;
@@ -3195,6 +3222,25 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   var LOC_STOP_RX = /(뭐가들어있어요|뭐가들어있어|뭐가들어있나요|뭐가들어있나|뭐들어있어요|뭐들어있어|뭐들어있나|들어있어요|들어있어|들어있나요|들어있나|뭐가있어요|뭐가있어|뭐가있나요|뭐가있나|뭐가있음|뭐있어요|뭐있어|뭐있나요|뭐있나|뭐있음|무엇이있어요|무엇이있어|무엇있어|어떤거있어|어떤물건있어|어떤거|어떤물건|뭐가|뭐|무엇이|무엇|목록|보여줘|알려줘|뭐야|있어요|있어|있나요|있나|있음|있는지|안에|속에|해바야|해바|좀)/g;
   var FOLLOW_RX = /(그거|그것|아까|방금|위에거|거기)/;
 
+  /* ---- v2.0.3: 구글 드라이브 · 시트 · 엑셀 · 창고 파일 연결 질문 판별 ---- */
+  function cleanPrefill(s) {
+    var t = String(s || '').replace(/\s+/g, ' ').trim();
+    if (!t || t.length > 16) return '';
+    if (!/^[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ ]+$/.test(t)) return '';
+    return t;
+  }
+  function wantsFileGuide(q, nq, all) {
+    if (!nq) return false;
+    if (/구글드라이브|구글시트|구글스프레드시트|구글문서|스프레드시트/.test(nq)) return true;
+    if (!/드라이브|엑셀|xlsx|csv|일괄|대량|업로드|동기화|불러오|불러와|연동|한번에|한꺼번에|스프레드|시트|창고|(파일|표|메모).{0,6}(올리|등록|넣|불러|가져|찾|연결)|(등록|추가).{0,4}(법|방법|어떻게)|어떻게.{0,4}(등록|추가|올리)/.test(nq)) return false;
+    /* '창고에 뭐 있어?' 같은 목록 질문은 물건 검색으로 */
+    if (/뭐|무엇|목록|어떤거|어떤물건|몇개/.test(nq) && !/드라이브|엑셀|xlsx|csv|파일|동기화|연결|연동|불러오/.test(nq)) return false;
+    /* 실제 등록된 물건이 찾아지면 물건 검색이 우선 */
+    var fk = extractKws(q, Q_STOP_RX);
+    if (fk.length && all.some(function (it) { return itemHit(it, fk); })) return false;
+    return true;
+  }
+
   function answerQuery(raw) {
     var q = String(raw || '').trim();
     var nq = norm(q);
@@ -3202,11 +3248,12 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     if (!nq) return { text: '무엇을 찾으세요? 예: 여권 어디', items: [] };
 
     /* ---- v1.3.0: 앱 사용법·설정 즉답 (물건 이름 검색보다 먼저!) ---- */
-    if (/일괄|csv|xlsx|엑셀|업로드|대량|한번에|한꺼번에|시트.{0,6}(올리|등록|넣|불러|가져)|파일.{0,4}(올리|등록|넣|불러|가져)|(등록|추가).{0,4}(법|방법|어떻게)|어떻게.{0,4}(등록|추가|올리)/.test(nq)) {
+    /* ---- v2.0.3: 구글 드라이브 · 구글 시트 · 엑셀 · 창고 파일 연결 즉답 ---- */
+    if (wantsFileGuide(q, nq, all)) {
       return {
-        text: '물품 여러 개는 3단계로 한 번에 등록할 수 있어요!\n1️⃣ 파일 선택·붙여넣기 — CSV·엑셀(.xlsx) 파일을 고르거나 구글 시트 표·메모를 그대로 붙여넣기\n2️⃣ 미리보기 — 자동 인식된 물품·위치·중복 확인 (카테고리는 자동 분류)\n3️⃣ 일괄 등록 — 확인 후 누르면 끝!\n아래 버튼으로 바로 열어 보세요.',
+        text: '구글 드라이브 · 구글 시트 · 엑셀에 정리해 둔 물건 목록을 그대로 불러와 찾을 수 있어요!\n1️⃣ 구글 시트는 파일 → 다운로드 → Microsoft Excel(.xlsx) 또는 CSV(.csv)로 내려받기\n2️⃣ 아래 📊 시트 · 엑셀 연결 열기에서 파일 고르기 · 표 붙여넣기\n3️⃣ 미리보기 확인 → 일괄 등록! 내 기기에 저장되고, 그다음부터는 해바에게 이름·위치로 물어 바로 찾아드려요.',
         items: [],
-        actions: [{ label: '📋 일괄 등록 열기', act: 'bulk' }]
+        actions: [{ label: '📊 시트 · 엑셀 연결 열기', act: 'bulk' }, { label: '＋ 물건 등록', act: 'add', kind: 'ghost' }]
       };
     }
     if (/동기화|자동연동|연동|파일연결|파일가져|자동분류|자동분류|자동확인|설정|저장위치/.test(nq)) {
@@ -3261,7 +3308,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     if (/뭐|무엇|목록|어떤거|어떤물건/.test(nq)) {
       var locKws = extractKws(q, LOC_STOP_RX);
       if (!locKws.length) {
-        if (!all.length) return { text: '아직 등록한 물건이 없어요. + 버튼으로 첫 물건을 등록해 보세요.', items: [] };
+        if (!all.length) return { text: '아직 등록한 물건이 없어요. + 버튼으로 첫 물건을 등록해 보세요.', items: [],
+        actions: [{ label: '＋ 물건 등록', act: 'add' }, { label: '📊 시트 · 엑셀 연결', act: 'bulk', kind: 'ghost' }] };
         return { text: '등록된 물건은 모두 ' + all.length + '개예요.', items: all };
       }
       var label = locKws.join(' ');
@@ -3269,10 +3317,12 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       if (inLoc.length) return { text: '‘' + label + '’에 있는 물건 ' + inLoc.length + '개예요.', items: sortByScore(inLoc, locKws, 'loc') };
       var any = all.filter(function (it) { return itemHit(it, locKws); });
       if (any.length) return { text: '‘' + label + '’로 찾은 물건 ' + any.length + '개예요.', items: sortByScore(any, locKws) };
-      return { text: '‘' + label + '’에 등록된 물건이 없어요. 위치 이름을 바꿔서 다시 물어보시거나 + 로 등록해 주세요.', items: [] };
+      return { text: '‘' + label + '’에 등록된 물건이 없어요. 위치 이름을 바꿔서 다시 물어보시거나 + 로 등록해 주세요.', items: [],
+        actions: [{ label: '＋ 물건 등록', act: 'add' }, { label: '📊 시트 · 엑셀 연결', act: 'bulk', kind: 'ghost' }] };
     }
     if (/몇개|총몇|전체목록|전체물건|모두보여|다보여|전부보여|등록된물건|등록목록|리스트/.test(nq)) {
-      if (!all.length) return { text: '아직 등록한 물건이 없어요. + 버튼으로 첫 물건을 등록해 보세요.', items: [] };
+      if (!all.length) return { text: '아직 등록한 물건이 없어요. + 버튼으로 첫 물건을 등록해 보세요.', items: [],
+        actions: [{ label: '＋ 물건 등록', act: 'add' }, { label: '📊 시트 · 엑셀 연결', act: 'bulk', kind: 'ghost' }] };
       return { text: '등록된 물건은 모두 ' + all.length + '개예요.', items: all };
     }
 
@@ -3291,10 +3341,19 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         var last = chatCtx.lastIds.map(function (id) { return items.get(id); }).filter(Boolean);
         if (last.length) return { text: '아까 찾은 물건이에요.', items: last };
       }
-      return { text: '‘' + q + '’에 맞는 물건을 못 찾았어요. 물건 이름이나 위치로 다시 물어보시거나, + 로 등록해 주세요.', items: [] };
+      var prefill = cleanPrefill(kws.length ? kws.join(' ') : q);
+      return {
+        text: '‘' + q + '’에 맞는 물건을 못 찾았어요. 물건 이름이나 위치로 다시 물어보시거나, + 로 등록해 주세요.',
+        items: [],
+        actions: [
+          { label: '＋ 물건 등록', act: 'add', prefill: prefill },
+          { label: '📊 시트 · 엑셀 연결', act: 'bulk', kind: 'ghost' }
+        ]
+      };
     }
     if (all.length) return { text: '등록된 물건은 모두 ' + all.length + '개예요. \'여권 어디\', \'빌려준 거\', \'서랍에 뭐 있어\'처럼 물어보세요.', items: all };
-    return { text: '아직 등록한 물건이 없어요. + 버튼으로 첫 물건을 등록해 보세요.', items: [] };
+    return { text: '아직 등록한 물건이 없어요. + 버튼으로 첫 물건을 등록해 보세요.', items: [],
+        actions: [{ label: '＋ 물건 등록', act: 'add' }, { label: '📊 시트 · 엑셀 연결', act: 'bulk', kind: 'ghost' }] };
   }
 
   function resCard(it) {
@@ -3345,7 +3404,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     acts.className = 'msg-acts';
     (actions || []).forEach(function (a) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chat-act'; b.dataset.act = a.act; b.textContent = a.label;
+      b.type = 'button'; b.className = 'chat-act' + (a.kind === 'ghost' ? ' ghost' : ''); b.dataset.act = a.act;
+      if (a.prefill) b.dataset.prefill = a.prefill;
+      b.textContent = a.label;
       acts.appendChild(b);
     });
     return acts;
@@ -3465,9 +3526,10 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     renderList();
   }
 
-  function runChatAction(act) {
+  function runChatAction(act, prefill) {
     closeSheet('chatBackdrop');
-    if (act === 'bulk') { openBulk(); }
+    if (act === 'add') { openEditor(null, prefill || ''); }
+    else if (act === 'bulk') { openBulk(); }
     else if (act === 'settings') { openSettings(); }
     else if (act === 'backup') { openBackup(); }
     else if (act === 'refresh') { refreshLatest(); }
@@ -3664,6 +3726,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   /* ================= Events ================= */
   function bind() {
     $('#fabAdd').addEventListener('click', function () { openEditor(null); });
+    $('#btnHeroAdd').addEventListener('click', function () { openEditor(null); });
     $('#btnEmptyAdd').addEventListener('click', function () { openEditor(null); });
 
     $('#searchInput').addEventListener('input', function (e) {
@@ -3680,7 +3743,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     $('#heroAnswerMore').addEventListener('click', function () { openChat(); });
     $('#heroAnswerBody').addEventListener('click', function (e) {
       var actBtn = e.target.closest('.chat-act');
-      if (actBtn) { runChatAction(actBtn.dataset.act); return; }
+      if (actBtn) { runChatAction(actBtn.dataset.act, actBtn.dataset.prefill); return; }
       var card = e.target.closest('.res-card');
       if (card) openDetail(card.dataset.id);
     });
@@ -3808,7 +3871,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     });
     $('#chatLog').addEventListener('click', function (e) {
       var actBtn = e.target.closest('.chat-act');
-      if (actBtn) { runChatAction(actBtn.dataset.act); return; }
+      if (actBtn) { runChatAction(actBtn.dataset.act, actBtn.dataset.prefill); return; }
       var b = e.target.closest('.res-card');
       if (b) { closeSheet('chatBackdrop'); openDetail(b.dataset.id); }
     });
