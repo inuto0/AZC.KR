@@ -450,6 +450,129 @@
       text-wrap: balance;
       border-radius: 14px;
     }
+    /* ===== v1.3.0: 대표 배당 예시 카드 + AZC X SEXY 프로파일 배지(PS · P3 · PX · PY) ===== */
+    .ex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sexy-info-chip {
+      appearance: none;
+      border: 1px solid #BFDBFE;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .sexy-info-chip:active { transform: scale(0.96); }
+    .sexy-info-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .ex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      min-width: 0;
+    }
+    .ex-card {
+      display: flex;
+      align-items: stretch;
+      min-width: 0;
+      border-radius: 14px;
+      background: var(--fill);
+      overflow: hidden;
+    }
+    .ex-card.ex-wide { grid-column: 1 / -1; }
+    .ex-card .chip.chip-ex {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 52px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      padding: 8px 10px 8px 12px;
+      display: flex;
+      align-items: center;
+      line-height: 1.32;
+      word-break: keep-all;
+    }
+    .ex-card .chip.chip-ex:hover { background: var(--fill-2); }
+    .ex-card .chip.chip-ex.active { background: var(--brand); color: #FFFFFF; }
+    .sexy-badge {
+      appearance: none;
+      border: 0;
+      border-left: 1px solid rgb(29 78 216 / .16);
+      background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+      color: #1D4ED8;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: .03em;
+      line-height: 1.2;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 120ms ease-out, filter 120ms ease-out;
+    }
+    .sexy-badge:active { transform: scale(0.96); }
+    .sexy-badge:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px; }
+    @media (prefers-color-scheme: dark) {
+      .sexy-info-chip { background: rgb(59 130 246 / .22); border-color: rgb(147 197 253 / .34); color: #BFDBFE; }
+      .sexy-badge { background: linear-gradient(180deg, rgb(59 130 246 / .30) 0%, rgb(37 99 235 / .24) 100%); border-left-color: rgb(147 197 253 / .26); color: #BFDBFE; }
+    }
+    /* SEXY 프로파일 정의 시트 */
+    .sexy-sheet { max-height: 88vh; }
+    .sexy-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sexy-mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 3px 9px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8;
+      font-size: 11.5px; font-weight: 900; letter-spacing: .04em; flex-shrink: 0;
+    }
+    .sexy-lead { margin: 0; font-size: 12.8px; line-height: 1.55; color: var(--quiet); }
+    .sexy-list { display: grid; gap: 8px; }
+    .sexy-card {
+      border: 1.5px solid rgba(128, 128, 128, .2);
+      border-radius: 14px;
+      padding: 11px 12px;
+      background: var(--fill);
+      display: grid;
+      gap: 3px;
+      transition: border-color 140ms ease-out, background 140ms ease-out, box-shadow 140ms ease-out;
+    }
+    .sexy-card.on { border-color: #3B82F6; box-shadow: 0 0 0 2px rgb(59 130 246 / .22); }
+    .sexy-card-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sexy-code {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 34px; padding: 2px 7px; border-radius: 999px; background: #DBEAFE; color: #1D4ED8;
+      font-size: 11px; font-weight: 900; letter-spacing: .03em; flex-shrink: 0;
+    }
+    .sexy-name { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .sexy-role { font-size: 12.5px; font-weight: 800; color: var(--text); }
+    .sexy-desc { margin: 0; font-size: 12.3px; line-height: 1.55; color: var(--quiet); }
+    .sexy-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); text-align: center; }
+    @media (prefers-color-scheme: dark) {
+      .sexy-mark, .sexy-code { background: rgb(59 130 246 / .24); color: #BFDBFE; }
+    }
     .input-row {
       display: flex;
       align-items: center;
@@ -1211,7 +1334,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title" data-i18n="docTitle">배당금월급계산기</h1>
-          <span class="ver-badge">v1.2.0</span>
+          <span class="ver-badge">v1.3.0</span>
         </div>
         <p class="hero-sub" data-i18n="hero.sub">목표 월 배당금까지 필요한 투자 원금과 잠자는 동안 버는 배당월급을 1초에 계산해요.</p>
       </div>
@@ -1340,12 +1463,31 @@
       </div>
 
       <div class="field">
-        <span class="field-lbl" data-i18n="examples.title">대표 배당 참고 예시</span>
-        <div class="chips chips-grid" id="yieldExamples" role="group" aria-label="대표 배당 참고 예시">
-          <button class="chip chip-ex" type="button" data-yield="3.5" data-i18n="examples.e1">예금/채권 3.5%</button>
-          <button class="chip chip-ex" type="button" data-yield="3.8" data-i18n="examples.e2">배당성장(예: SCHD) 3.8%</button>
-          <button class="chip chip-ex" type="button" data-yield="6.0" data-i18n="examples.e3">금융/리츠 평균 6.0%</button>
-          <button class="chip chip-ex" type="button" data-yield="8.5" data-i18n="examples.e4">고배당(예: ARCC/증권) 8.5%</button>
+        <div class="ex-head">
+          <span class="field-lbl" data-i18n="examples.title">대표 배당 참고 예시</span>
+          <button class="sexy-info-chip" id="btnSexyInfo" type="button" data-i18n-aria="sexy.infoAria" aria-label="SEXY 프로파일 배지 정의 보기"><span translate="no">SEXY?</span> <span aria-hidden="true">›</span></button>
+        </div>
+        <div class="ex-grid" id="yieldExamples" role="group" aria-label="대표 배당 참고 예시">
+          <div class="ex-card">
+            <button class="chip chip-ex" type="button" data-yield="3.5"><span data-i18n="examples.e1">예금/채권 3.5%</span></button>
+            <button class="sexy-badge" type="button" data-sexy="PS" data-i18n-aria="sexy.ariaPS" aria-label="SEXY 프로파일 PS 정의 보기">PS</button>
+          </div>
+          <div class="ex-card">
+            <button class="chip chip-ex" type="button" data-yield="3.8"><span data-i18n="examples.e2">배당성장(예: SCHD) 3.8%</span></button>
+            <button class="sexy-badge" type="button" data-sexy="PX P3" data-i18n-aria="sexy.ariaPXP3" aria-label="SEXY 프로파일 PX · P3 정의 보기">PX · P3</button>
+          </div>
+          <div class="ex-card">
+            <button class="chip chip-ex" type="button" data-yield="6.0"><span data-i18n="examples.e3">금융/리츠 평균 6.0%</span></button>
+            <button class="sexy-badge" type="button" data-sexy="PX" data-i18n-aria="sexy.ariaPX" aria-label="SEXY 프로파일 PX 정의 보기">PX</button>
+          </div>
+          <div class="ex-card">
+            <button class="chip chip-ex" type="button" data-yield="8.5"><span data-i18n="examples.e4">고배당(예: ARCC/증권) 8.5%</span></button>
+            <button class="sexy-badge" type="button" data-sexy="PX" data-i18n-aria="sexy.ariaPX" aria-label="SEXY 프로파일 PX 정의 보기">PX</button>
+          </div>
+          <div class="ex-card ex-wide">
+            <button class="chip chip-ex" type="button" data-yield="1.5"><span data-i18n="examples.e5">성장/코어(예: 삼성/엔비디아) 1.5%</span></button>
+            <button class="sexy-badge" type="button" data-sexy="PY P3" data-i18n-aria="sexy.ariaPYP3" aria-label="SEXY 프로파일 PY · P3 정의 보기">PY · P3</button>
+          </div>
         </div>
         <p class="hint" data-i18n="examples.note">※ 참고용 수익률 예시일 뿐 수익을 보장하지 않아요. 실제 배당은 종목과 시점에 따라 달라집니다.</p>
       </div>
@@ -1629,6 +1771,45 @@
     </div>
   </div>
 
+  <!-- v1.3.0: 🎨 AZC X SEXY 프로파일 배지 정의 시트 (PS · P3 · PX · PY) -->
+  <div class="backdrop" id="sexyBackdrop" role="dialog" aria-modal="true" aria-labelledby="sexyTitle">
+    <div class="sheet sexy-sheet">
+      <div class="sheet-head">
+        <div class="sexy-head">
+          <span class="sexy-mark" translate="no">SEXY</span>
+          <h2 class="sheet-title" id="sexyTitle" data-i18n="sexy.title">SEXY 프로파일 배지 뜻</h2>
+        </div>
+        <button class="icon-btn" id="btnCloseSexy" type="button" aria-label="닫기" data-i18n-aria="aria.close">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <p class="sexy-lead" data-i18n="sexy.lead">AZC X는 투자 성향을 축구 포지션처럼 4가지로 나눠요. 대표 배당 예시 옆 배지는 그 수익률이 어떤 투자 성향의 예시인지 보여 줘요.</p>
+      <div class="sexy-list">
+        <div class="sexy-card" data-sexy-card="PS">
+          <div class="sexy-card-head"><span class="sexy-code" translate="no">PS</span><span class="sexy-name" translate="no">Safe &amp; Stability</span></div>
+          <div class="sexy-role" data-i18n="sexy.ps.role">🧤 골키퍼 · 안전 금고</div>
+          <p class="sexy-desc" data-i18n="sexy.ps.desc">채권 · 현금 · 단기자금(파킹)으로 방어 — 원금 손실 위험을 최소화하고 유동성을 지켜요.</p>
+        </div>
+        <div class="sexy-card" data-sexy-card="P3">
+          <div class="sexy-card-head"><span class="sexy-code" translate="no">P3</span><span class="sexy-name" translate="no">Index &amp; Core</span></div>
+          <div class="sexy-role" data-i18n="sexy.p3.role">🛡️ 든든한 기둥</div>
+          <p class="sexy-desc" data-i18n="sexy.p3.desc">지수 ETF · 코어 대형주로 장기 분산투자 — 시장을 따라가는 안정적인 복리 성장을 추구해요.</p>
+        </div>
+        <div class="sexy-card" data-sexy-card="PX">
+          <div class="sexy-card-head"><span class="sexy-code" translate="no">PX</span><span class="sexy-name" translate="no">Dividend &amp; Income</span></div>
+          <div class="sexy-role" data-i18n="sexy.px.role">⚽ 미드필더</div>
+          <p class="sexy-desc" data-i18n="sexy.px.desc">꾸준한 월배당 · 인컴 — 배당수익률 · 배당성장률 · FCF 기반 배당 지속성을 봐요.</p>
+        </div>
+        <div class="sexy-card" data-sexy-card="PY">
+          <div class="sexy-card-head"><span class="sexy-code" translate="no">PY</span><span class="sexy-name" translate="no">Growth &amp; Tenbagger</span></div>
+          <div class="sexy-role" data-i18n="sexy.py.role">🚀 공격수</div>
+          <p class="sexy-desc" data-i18n="sexy.py.desc">고성장 · 텐배거(10배 성장) 잠재력 — 높은 매출·이익 성장률, 기술 경쟁력과 경제적 해자, ROIC를 봐요.</p>
+        </div>
+      </div>
+      <p class="sexy-note" data-i18n="sexy.note">※ 프로파일은 AZC X의 투자 성향 분류이고, 예시 수익률은 참고용일 뿐 수익을 보장하지 않아요.</p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1686,6 +1867,25 @@
         "examples.e3": "금융/리츠 평균 6.0%",
         "examples.e4": "고배당(예: ARCC/증권) 8.5%",
         "examples.note": "※ 참고용 수익률 예시일 뿐 수익을 보장하지 않아요. 실제 배당은 종목과 시점에 따라 달라집니다.",
+        "examples.e5": "성장/코어(예: 삼성/엔비디아) 1.5%",
+        "sexy.title": "SEXY 프로파일 배지 뜻",
+        "sexy.lead": "AZC X는 투자 성향을 축구 포지션처럼 4가지로 나눠요. 대표 배당 예시 옆 배지는 그 수익률이 어떤 투자 성향의 예시인지 보여 줘요.",
+        "sexy.ps.role": "🧤 골키퍼 · 안전 금고",
+        "sexy.ps.desc": "채권 · 현금 · 단기자금(파킹)으로 방어 — 원금 손실 위험을 최소화하고 유동성을 지켜요.",
+        "sexy.p3.role": "🛡️ 든든한 기둥",
+        "sexy.p3.desc": "지수 ETF · 코어 대형주로 장기 분산투자 — 시장을 따라가는 안정적인 복리 성장을 추구해요.",
+        "sexy.px.role": "⚽ 미드필더",
+        "sexy.px.desc": "꾸준한 월배당 · 인컴 — 배당수익률 · 배당성장률 · FCF 기반 배당 지속성을 봐요.",
+        "sexy.py.role": "🚀 공격수",
+        "sexy.py.desc": "고성장 · 텐배거(10배 성장) 잠재력 — 높은 매출·이익 성장률, 기술 경쟁력과 경제적 해자, ROIC를 봐요.",
+        "sexy.note": "※ 프로파일은 AZC X의 투자 성향 분류이고, 예시 수익률은 참고용일 뿐 수익을 보장하지 않아요.",
+        "sexy.infoAria": "SEXY 프로파일 배지 정의 보기",
+        "sexy.ariaPS": "SEXY 프로파일 PS 정의 보기",
+        "sexy.ariaP3": "SEXY 프로파일 P3 정의 보기",
+        "sexy.ariaPX": "SEXY 프로파일 PX 정의 보기",
+        "sexy.ariaPY": "SEXY 프로파일 PY 정의 보기",
+        "sexy.ariaPXP3": "SEXY 프로파일 PX · P3 정의 보기",
+        "sexy.ariaPYP3": "SEXY 프로파일 PY · P3 정의 보기",
         "chip.t30": "30만",
         "chip.t50": "50만",
         "chip.t100": "100만",
@@ -1795,9 +1995,9 @@
         "helper.faq3.q": "잠자는 동안 시급은 어떻게 나오나요?",
         "helper.faq3.a": "연 배당금을 365일, 하루 24시간(8,760시간)으로 나눈 값이에요. 위 결과 카드의 '시급 · 24시간'이 정확히 연 배당금 ÷ 8,760이에요. 잠자는 시간에도 배당이 24시간 흘러 들어온다는 뜻이에요.",
         "helper.faq3.k": "잠자는 시급 일급 하루 24시간 hourly daily sleep",
-        "helper.faq4.q": "대표 예시 수익률(3.5%·3.8%·6%·8.5%)은 실제 수익인가요?",
-        "helper.faq4.a": "아니요, 참고용 수익률 예시일 뿐 수익을 보장하지 않아요. 예금·채권 3.5%, 배당성장(예: SCHD) 3.8%, 금융·리츠 평균 6.0%, 고배당(예: ARCC/증권) 8.5%는 시장 상황에 따라 언제든 달라져요. 종목의 실제 배당률은 직접 확인해 주세요.",
-        "helper.faq4.k": "예시 수익률 3.5 3.8 6 8.5 배당 보장 SCHD ARCC 예금 채권 금융 리츠",
+        "helper.faq4.q": "대표 예시 수익률(3.5%·3.8%·6.0%·8.5%·1.5%)은 실제 수익인가요?",
+        "helper.faq4.a": "아니요, 참고용 수익률 예시일 뿐 수익을 보장하지 않아요. 예금·채권 3.5%, 배당성장(예: SCHD) 3.8%, 금융·리츠 평균 6.0%, 고배당(예: ARCC/증권) 8.5%, 성장/코어(예: 삼성/엔비디아) 1.5%는 시장 상황에 따라 언제든 달라져요. 옆의 PS·P3·PX·PY 배지는 AZC X SEXY 프로파일이고, 배지를 누르면 뜻을 볼 수 있어요. 종목의 실제 배당률은 직접 확인해 주세요.",
+        "helper.faq4.k": "예시 수익률 3.5 3.8 6 8.5 1.5 배당 보장 SCHD ARCC 예금 채권 금융 리츠 성장 코어 삼성 엔비디아 NVDA",
         "helper.faq5.q": "결과를 카톡이나 문자로 공유하려면?",
         "helper.faq5.a": "결과 카드의 '📋 결과 복사하기'를 누르면 azc.kr/dividend 주소가 들어간 결과 텍스트가 복사돼요. 그걸 카톡·문자에 그대로 붙여 넣으면 돼요. 클립보드 복사가 막힌 환경에서는 공유용 텍스트 창이 열려요.",
         "helper.faq5.k": "카톡 문자 공유 복사 복사하기 share copy clipboard",
@@ -1809,7 +2009,10 @@
         "helper.faq7.k": "종목 배당률 점수 해바 AZC X score 종목묻기 질문 chat",
         "helper.faq8.q": "통화(KRW·USD·JPY)를 바꾸면 어떻게 되나요?",
         "helper.faq8.a": "통화를 바꾸면 목표 월 배당금·현재 투자금·매월 추가 투자금이 그 통화의 기본값과 프리셋(₩30만~300만 / $500~$5,000 / ¥5万~¥50万)으로 새로 맞춰지고, 세율도 그 나라 기본값(15.4% / 15% / 20.315%)으로 자동 연동돼요. 환율로 억지 변환하지 않아요. 직접 고른 통화는 기억돼요.",
-        "helper.faq8.k": "통화 환율 KRW USD JPY 바꾸기 프리셋 currency 달러 엔 원 세율 연동"
+        "helper.faq8.k": "통화 환율 KRW USD JPY 바꾸기 프리셋 currency 달러 엔 원 세율 연동",
+        "helper.faq9.q": "대표 예시 옆 PS · P3 · PX · PY 배지는 뭐예요?",
+        "helper.faq9.a": "AZC X의 SEXY 프로파일 배지예요. PS 🧤 골키퍼(Safe & Stability · 채권·현금·단기자금으로 방어), P3 🛡️ 든든한 기둥(Index & Core · 지수·코어 대형주), PX ⚽ 미드필더(Dividend & Income · 배당수익률·배당성장·FCF 지속성), PY 🚀 공격수(Growth & Tenbagger · 고성장·텐배거 잠재력)를 뜻해요. 배지를 누르면 정의 시트가 열려요.",
+        "helper.faq9.k": "SEXY PS P3 PX PY 배지 프로파일 골키퍼 미드필더 공격수 기둥 안전금고 AZC X"
       },
       en: {
         docTitle: "Dividend Monthly Calculator",
@@ -1856,6 +2059,25 @@
         "examples.e3": "Finance/REITs avg 6.0%",
         "examples.e4": "High yield (e.g. ARCC) 8.5%",
         "examples.note": "※ Reference examples only — returns are not guaranteed. Actual dividends vary by stock and period.",
+        "examples.e5": "Growth/Core (e.g. NVDA/Samsung) 1.5%",
+        "sexy.title": "What the SEXY profile badges mean",
+        "sexy.lead": "AZC X sorts investors into four profiles like football positions. The badge on each example card shows which profile that yield fits.",
+        "sexy.ps.role": "🧤 Goalkeeper · safe vault",
+        "sexy.ps.desc": "Defend with bonds, cash and short-term money (parking) — minimise the risk of loss and keep liquidity.",
+        "sexy.p3.role": "🛡️ Solid pillar",
+        "sexy.p3.desc": "Long-term diversification with index ETFs and core large caps — steady compound growth that tracks the market.",
+        "sexy.px.role": "⚽ Midfielder",
+        "sexy.px.desc": "Steady monthly dividends and income — dividend yield, dividend growth and FCF-backed sustainability.",
+        "sexy.py.role": "🚀 Striker",
+        "sexy.py.desc": "High growth and tenbagger (10x) potential — strong revenue and earnings growth, a moat, and ROIC.",
+        "sexy.note": "※ Profiles are AZC X's investor-style categories, and the example yields are for reference only — returns are not guaranteed.",
+        "sexy.infoAria": "View SEXY profile badge definitions",
+        "sexy.ariaPS": "View SEXY profile PS definition",
+        "sexy.ariaP3": "View SEXY profile P3 definition",
+        "sexy.ariaPX": "View SEXY profile PX definition",
+        "sexy.ariaPY": "View SEXY profile PY definition",
+        "sexy.ariaPXP3": "View SEXY profile PX · P3 definition",
+        "sexy.ariaPYP3": "View SEXY profile PY · P3 definition",
         "chip.t30": "300K",
         "chip.t50": "500K",
         "chip.t100": "1M",
@@ -1965,9 +2187,9 @@
         "helper.faq3.q": "How is the hourly pay while you sleep calculated?",
         "helper.faq3.a": "It is your annual dividends divided by 365 days and 24 hours (8,760 hours). The 'Hour · 24h' figure on the result card is exactly annual dividends ÷ 8,760 — dividends flow in 24 hours a day, even while you sleep.",
         "helper.faq3.k": "sleep hourly daily 24 hours pay while you sleep",
-        "helper.faq4.q": "Are the example yields (3.5%, 3.8%, 6%, 8.5%) real returns?",
-        "helper.faq4.a": "No — they are reference examples only and returns are not guaranteed. Deposits/bonds 3.5%, dividend growth (e.g. SCHD) 3.8%, finance/REITs average 6.0%, high yield (e.g. ARCC) 8.5% can change with market conditions. Check each stock's actual yield yourself.",
-        "helper.faq4.k": "example yield 3.5 3.8 6 8.5 guarantee SCHD ARCC",
+        "helper.faq4.q": "Are the example yields (3.5%, 3.8%, 6.0%, 8.5%, 1.5%) real returns?",
+        "helper.faq4.a": "No — they are reference examples only and returns are not guaranteed. Deposits/bonds 3.5%, dividend growth (e.g. SCHD) 3.8%, finance/REITs average 6.0%, high yield (e.g. ARCC) 8.5% and growth/core (e.g. NVDA/Samsung) 1.5% can change with market conditions. The PS·P3·PX·PY badges are AZC X SEXY profiles — tap one to see what it means. Check each stock's actual yield yourself.",
+        "helper.faq4.k": "example yield 3.5 3.8 6 8.5 1.5 guarantee SCHD ARCC growth core NVDA Samsung",
         "helper.faq5.q": "How do I share the result on KakaoTalk or SMS?",
         "helper.faq5.a": "Tap '📋 Copy result' on the result card: a summary text including azc.kr/dividend is copied. Paste it straight into KakaoTalk or SMS. If clipboard copy is blocked, a share-text window opens instead.",
         "helper.faq5.k": "share copy kakao sms text clipboard",
@@ -1979,7 +2201,10 @@
         "helper.faq7.k": "stock yield score haeba azc x ticker chat",
         "helper.faq8.q": "What happens when I switch currency (KRW · USD · JPY)?",
         "helper.faq8.a": "Switching currency resets the target monthly dividend, current capital and monthly contribution to that currency's defaults and presets (₩300K–3M / $500–$5,000 / ¥50,000–500,000), and the tax rate follows that country's default (15.4% / 15% / 20.315%). No forced FX conversion. The currency you pick yourself is remembered.",
-        "helper.faq8.k": "currency KRW USD JPY switch preset exchange rate tax"
+        "helper.faq8.k": "currency KRW USD JPY switch preset exchange rate tax",
+        "helper.faq9.q": "What do the PS · P3 · PX · PY badges on the example cards mean?",
+        "helper.faq9.a": "They are AZC X's SEXY profile badges. PS 🧤 Goalkeeper (Safe & Stability · bonds, cash and short-term money to defend), P3 🛡️ Solid pillar (Index & Core · index ETFs and core large caps), PX ⚽ Midfielder (Dividend & Income · dividend yield, dividend growth, FCF sustainability), PY 🚀 Striker (Growth & Tenbagger · high growth and tenbagger potential). Tap a badge to open the definitions.",
+        "helper.faq9.k": "SEXY PS P3 PX PY badge profile goalkeeper midfielder striker pillar AZC X"
       },
       ja: {
         docTitle: "配当金月給計算機",
@@ -2026,6 +2251,25 @@
         "examples.e3": "金融・REITs 平均 6.0%",
         "examples.e4": "高配当(例: ARCC・証券) 8.5%",
         "examples.note": "※ 参考例です。利回りは保証されません。実際の配当は銘柄・時期により異なります。",
+        "examples.e5": "成長・コア（例：NVDA/サムスン）1.5%",
+        "sexy.title": "SEXY プロファイルバッジの意味",
+        "sexy.lead": "AZC X は投資スタイルをサッカーのポジションのように4つに分けます。例のバッジはその利回りがどのスタイルの例かを示します。",
+        "sexy.ps.role": "🧤 ゴールキーパー・安全金庫",
+        "sexy.ps.desc": "債券・現金・短期資金（パーキング）で防御 — 元本の損失リスクを最小化し、流動性を守ります。",
+        "sexy.p3.role": "🛡️ 頼れる柱",
+        "sexy.p3.desc": "指数ETF・コア大型株で長期分散投資 — 市場に連動した安定した複利成長を目指します。",
+        "sexy.px.role": "⚽ ミッドフィルダー",
+        "sexy.px.desc": "毎月の安定した配当・インカム — 配当利回り・配当成長率・FCFに基づく配当の持続性を見ます。",
+        "sexy.py.role": "🚀 フォワード",
+        "sexy.py.desc": "高成長・テンバガー（10倍成長）の潜在力 — 高い売上・利益成長率、経済的な堀、ROICを見ます。",
+        "sexy.note": "※ プロファイルは AZC X の投資スタイル分類で、例示利回りは参考用です。収益は保証されません。",
+        "sexy.infoAria": "SEXY プロファイルバッジの定義を見る",
+        "sexy.ariaPS": "SEXY プロファイル PS の定義を見る",
+        "sexy.ariaP3": "SEXY プロファイル P3 の定義を見る",
+        "sexy.ariaPX": "SEXY プロファイル PX の定義を見る",
+        "sexy.ariaPY": "SEXY プロファイル PY の定義を見る",
+        "sexy.ariaPXP3": "SEXY プロファイル PX・P3 の定義を見る",
+        "sexy.ariaPYP3": "SEXY プロファイル PY・P3 の定義を見る",
         "chip.t30": "30万",
         "chip.t50": "50万",
         "chip.t100": "100万",
@@ -2135,9 +2379,9 @@
         "helper.faq3.q": "眠っている間の時給はどう計算されますか？",
         "helper.faq3.a": "年間配当を365日・24時間（8,760時間）で割った値です。結果カードの「時給・24時間」がまさに年間配当 ÷ 8,760。眠っている間も24時間、配当が入ってくるという意味です。",
         "helper.faq3.k": "眠る 時給 日給 24時間 睡眠 sleep hourly",
-        "helper.faq4.q": "参考利回りの例(3.5%・3.8%・6%・8.5%)は実際の収益ですか？",
-        "helper.faq4.a": "いいえ、参考例であり収益を保証しません。預金・債券3.5%、配当成長(例: SCHD)3.8%、金融・REITs平均6.0%、高配当(例: ARCC)8.5%は市場次第で変わります。実際の利回りはご自身でご確認ください。",
-        "helper.faq4.k": "例 利回り 3.5 3.8 6 8.5 保証 SCHD ARCC",
+        "helper.faq4.q": "参考利回りの例(3.5%・3.8%・6.0%・8.5%・1.5%)は実際の収益ですか？",
+        "helper.faq4.a": "いいえ、参考例であり収益を保証しません。預金・債券3.5%、配当成長(例: SCHD)3.8%、金融・REITs平均6.0%、高配当(例: ARCC)8.5%、成長・コア（例：NVDA/サムスン）1.5%は市場次第で変わります。横の PS・P3・PX・PY バッジは AZC X の SEXY プロファイルで、押すと意味が見られます。実際の利回りはご自身でご確認ください。",
+        "helper.faq4.k": "例 利回り 3.5 3.8 6 8.5 1.5 保証 SCHD ARCC 成長 コア NVDA サムスン",
         "helper.faq5.q": "結果をカカオトークやSMSで共有するには？",
         "helper.faq5.a": "結果カードの「📋 結果をコピー」を押すと、azc.kr/dividend のアドレス入りの結果テキストがコピーされます。カカオトークやSMSにそのまま貼り付けてください。クリップボードが使えない環境では共有用テキスト画面が開きます。",
         "helper.faq5.k": "共有 コピー カカオ SMS 貼り付け share copy",
@@ -2149,7 +2393,10 @@
         "helper.faq7.k": "銘柄 配当利回り スコア ヘバ AZC X 質問 chat",
         "helper.faq8.q": "通貨(KRW・USD・JPY)を変えるとどうなりますか？",
         "helper.faq8.a": "通貨を変えると、目標の月額配当・現在の投資額・毎月の追加投資がその通貨の基本値とプリセット（₩30万〜300万 / $500〜$5,000 / ¥5万〜¥50万）に切り替わり、税率もその国の基本値（15.4% / 15% / 20.315%）に自動連動します。為替での無理な換算はしません。自分で選んだ通貨は記憶されます。",
-        "helper.faq8.k": "通貨 為替 KRW USD JPY 切替 プリセット 税率 currency"
+        "helper.faq8.k": "通貨 為替 KRW USD JPY 切替 プリセット 税率 currency",
+        "helper.faq9.q": "例の横にある PS・P3・PX・PY バッジは何ですか？",
+        "helper.faq9.a": "AZC X の SEXY プロファイルバッジです。PS 🧤 ゴールキーパー（Safe & Stability・債券・現金・短期資金で防御）、P3 🛡️ 頼れる柱（Index & Core・指数ETF・コア大型株）、PX ⚽ ミッドフィルダー（Dividend & Income・配当利回り・配当成長・FCF持続性）、PY 🚀 フォワード（Growth & Tenbagger・高成長・テンバガー潜在力）を表します。バッジを押すと定義が開きます。",
+        "helper.faq9.k": "SEXY PS P3 PX PY バッジ プロファイル ゴールキーパー ミッドフィルダー フォワード 柱 AZC X"
       }
     };
 
@@ -2922,7 +3169,7 @@
     }
 
     // ===== v1.1.0: 🌻 해바 도우미 — 1줄 FAQ 즉답 =====
-    var HELPER_COUNT = 8;
+    var HELPER_COUNT = 9; // v1.3.0: +faq9 SEXY 배지
     var helperQuery = "";
     var helperOpenItems = {};
     function helperFaqData() {
@@ -3007,6 +3254,32 @@
       renderHelper(helperQuery);
       try { hcSetLang(state.lang); } catch (e) {}
     }
+    // ===== v1.3.0: 🎨 SEXY 프로파일 배지 정의 시트 (PS · P3 · PX · PY) =====
+    function openSexySheet(codes) {
+      var want = String(codes || "").split(/\s+/).filter(function (s) { return !!s; });
+      var cards = document.querySelectorAll("#sexyBackdrop .sexy-card");
+      for (var i = 0; i < cards.length; i++) {
+        var code = cards[i].getAttribute("data-sexy-card") || "";
+        cards[i].classList.toggle("on", want.indexOf(code) !== -1);
+      }
+      var sheet = document.querySelector("#sexyBackdrop .sexy-sheet");
+      if (sheet) sheet.scrollTop = 0;
+      openBd("sexyBackdrop");
+      gaEvent("sexy_badge_open", { badge: want.join(" ") || "info", lang: state.lang });
+    }
+    function bindSexySheet() {
+      var info = el("btnSexyInfo");
+      if (info) info.addEventListener("click", function () { openSexySheet(""); });
+      var badges = document.querySelectorAll(".sexy-badge[data-sexy]");
+      for (var i = 0; i < badges.length; i++) {
+        (function (b) {
+          b.addEventListener("click", function () { openSexySheet(b.getAttribute("data-sexy") || ""); });
+        })(badges[i]);
+      }
+      var close = el("btnCloseSexy");
+      if (close) close.addEventListener("click", function () { closeBd("sexyBackdrop"); });
+    }
+
     function bindHelper() {
       el("btnHaebaHelper").addEventListener("click", function () {
         openBd("helperBackdrop");
@@ -3029,14 +3302,15 @@
       el("helperAskHaeba").addEventListener("click", function () { gaEvent("haeba_helper_cta", { target: "chat" }); });
       el("helperTryPro").addEventListener("click", function () { gaEvent("haeba_helper_cta", { target: "pro" }); });
       hcBindTabs();
+      bindSexySheet();
     }
 
 
     /* ===== v1.2.0: 🌻 해바챗 — 해바 도우미 안 미니 채팅 탭 (클라이언트 즉답 · API 비용 0) ===== */
     var HC_APP = "dividend";
     var HC_LANG_AUTO = false;
-    var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 배당금월급계산기 사용법·세율·계산 공식을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 15.4, DRIP, 원금)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["세율 차이", "필요 원금 공식", "지금 내 계산", "통화 바꾸기", "DRIP 복리"], "altChips": ["세전 세후 차이", "지금 입력값 결과", "통화 바꾸기", "앱 설치 방법"], "hello": "안녕하세요! 🌻 배당금월급계산기에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "tabFaq": "자주 묻는 질문", "tabChat": "해바챗", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about the Dividend Monthly Calculator — tax rates, formulas, or how to use it.", "ph": "Ask me anything (e.g. 15.4, DRIP, capital)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Results are for reference only and do not guarantee returns.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Tax by country", "Capital formula", "My current result", "Switch currency", "DRIP compounding"], "altChips": ["Pre-tax vs after-tax", "My current numbers", "Switch currency", "How to install"], "hello": "Hello! 🌻 Ask me anything about the Dividend Monthly Calculator.", "thanks": "You're welcome! Ask me anytime 🌻", "tabFaq": "FAQ", "tabChat": "Haeba Chat", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 配当金月給計算機の使い方・税率・計算式をすぐにお答えします。下の質問を押すか、直接入力してください。", "ph": "知りたいことを入力（例: 15.4、DRIP、元本）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 計算結果は投資参考用で、収益を保証しません。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["国の税率", "必要元本の式", "今の計算結果", "通貨切替", "DRIP複利"], "altChips": ["税引前・税引後", "今の入力値", "通貨切替", "インストール方法"], "hello": "こんにちは！ 🌻 配当金月給計算機について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "tabFaq": "よくある質問", "tabChat": "ヘバチャット", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
-    var HC_QA = [{"id": "formula", "k": ["필요 원금", "필요원금", "원금", "공식", "계산법", "역산", "얼마나 필요", "얼마 필요", "필요한 돈", "목표 달성 계산", "formula", "capital", "how much", "calculate", "required", "reverse", "必要元本", "元本", "計算式", "逆算", "いくら必要", "計算方法"], "q": {"ko": "필요한 투자 원금은 어떻게 계산하나요?", "en": "How is the required capital calculated?", "ja": "必要な投資元本はどう計算しますか？"}, "a": {"ko": "필요한 투자 원금 = 연 배당금 ÷ 연 배당수익률이에요.\n· 세전 기준: 목표 월 배당금 × 12 ÷ 수익률\n· 세후 기준: 목표 월 배당금을 (1 − 세율)로 나눠 세전 월 배당금으로 바꾼 뒤 × 12 ÷ 수익률\n예) 목표 월 100만 원 · 연 6.0% · 세전이면 연 1,200만 ÷ 0.06 = 2억 원이에요.", "en": "Required capital = annual dividends ÷ annual yield.\n· Pre-tax: target monthly dividend × 12 ÷ yield\n· After-tax: divide the target by (1 − tax rate) to get the pre-tax monthly dividend, then × 12 ÷ yield\nExample: target 1,000,000 a month at a 6.0% yield (pre-tax) → 12,000,000 ÷ 0.06 = 200,000,000.", "ja": "必要投資元本 = 年間配当 ÷ 年間配当利回りです。\n・税引前：目標月配当 × 12 ÷ 利回り\n・税引後：目標月配当を (1 − 税率) で割って税引前の月配当に直し、× 12 ÷ 利回り\n例）目標月100万・年6.0%・税引前 → 年1,200万 ÷ 0.06 = 2億円"}}, {"id": "live", "k": ["지금", "현재", "내 계산", "내계산", "내 값", "내값", "입력값", "입력한", "결과가 얼마", "얼마인데", "내 결과", "내결과", "current", "my result", "my numbers", "right now", "my inputs", "now", "今の", "現在", "入力値", "今の結果", "いくら"], "q": {"ko": "지금 입력한 값으로 결과가 얼마인가요?", "en": "What is my result with the current inputs?", "ja": "今の入力値での結果はいくらですか？"}, "a": {"ko": "", "en": "", "ja": ""}}, {"id": "custom_tax", "k": ["세율 직접", "직접 입력", "직접입력", "세율 바꾸", "세율 수정", "세율 변경", "세율 고치", "내 세율", "소득 구간", "isa", "nisa", "종합과세", "custom tax", "edit tax", "change tax", "my tax rate", "bracket", "税率変更", "税率入力", "直接入力", "修正", "所得"], "q": {"ko": "세율을 직접 바꿀 수 있나요?", "en": "Can I change the tax rate myself?", "ja": "税率は自分で変更できますか？"}, "a": {"ko": "네! '세후'를 고르면 세율 옆 입력칸에서 직접 고칠 수 있고, KR 15.4% · US 15% · JP 20.315% 칩을 누르면 그 세율로 바로 바뀌어요. 직접 수정한 세율은 기억되고 ↺ 버튼으로 기본값으로 되돌릴 수 있어요. ISA·NISA 같은 비과세 계좌는 해당 세율을 0으로 넣어 보세요.", "en": "Yes. Pick 'After tax' and edit the number next to the tax rate, or tap the KR 15.4% · US 15% · JP 20.315% chips. Your custom rate is remembered and ↺ restores the default. For tax-free accounts like ISA or NISA, enter 0.", "ja": "はい。「税引後」を選ぶと税率の横の入力欄で直接変更でき、KR 15.4%・US 15%・JP 20.315% のチップを押すとその税率になります。変更した税率は記憶され、↺ で既定値に戻せます。ISA・NISA など非課税口座は 0 を入力してください。"}}, {"id": "disclaimer", "k": ["보장", "수익보장", "안전한", "위험", "투자 책임", "참고용", "믿어도", "괜찮아", "손해", "보장되나", "guarantee", "guaranteed", "risk", "safe", "disclaimer", "reliable", "保証", "危険", "参考", "責任", "安全"], "q": {"ko": "이 계산 결과를 믿고 투자해도 되나요?", "en": "Can I rely on these results to invest?", "ja": "この計算結果を信じて投資しても大丈夫ですか？"}, "a": {"ko": "계산 결과는 투자 참고용 정보이며 수익을 보장하지 않아요. 예시 수익률(3.5·3.8·6.0·8.5%)도 실제 수익이 아니에요. 세금은 금융소득 종합과세·계좌 유형에 따라 달라질 수 있고, 투자 판단과 책임은 투자자 본인에게 있어요.", "en": "The results are reference information only and returns are not guaranteed. The example yields (3.5·3.8·6.0·8.5%) are not actual returns. Taxes can differ with comprehensive taxation and account type, and every investment decision and its responsibility is the investor's own.", "ja": "計算結果は投資参考用の情報で、収益を保証しません。例示利回り(3.5・3.8・6.0・8.5%)も実際の収益ではありません。税金は総合課税や口座の種類で変わり、投資の判断と責任は投資家ご自身にあります。"}}, {"id": "start", "k": ["사용법", "어떻게 써", "어떻게 사용", "시작", "처음", "뭐부터", "순서", "어떻게 하", "쓰는 법", "how to use", "how do i use", "start", "begin", "guide", "tutorial", "使い方", "どうやって", "始め", "最初", "手順"], "q": {"ko": "이 계산기는 어떻게 사용하나요?", "en": "How do I use this calculator?", "ja": "この計算機はどう使いますか？"}, "a": {"ko": "① 통화(₩ KRW · $ USD · ¥ JPY)를 고르면 그 나라 기본 세율이 자동으로 맞춰져요.\n② '목표 월 배당금'과 '연 배당수익률'을 입력하거나 프리셋을 눌러요.\n③ 세전/세후를 고르면 필요한 투자 원금과 월·일·시급이 바로 나와요.\n④ 복리(DRIP) 도달 시뮬레이터에서 현재 투자금·매월 추가 투자금·재투자를 넣으면 목표까지 걸리는 기간을 계산해요.", "en": "① Pick a currency (₩ KRW · $ USD · ¥ JPY) and the country's default tax rate follows automatically.\n② Enter a target monthly dividend and an annual yield, or tap a preset.\n③ Choose pre-tax or after-tax to see the required capital and the monthly · daily · hourly payout.\n④ In the DRIP simulator, enter your current capital, monthly contribution and reinvest toggle to see how long until you reach the goal.", "ja": "① 通貨(₩ KRW・$ USD・¥ JPY)を選ぶと、その国の基本税率が自動で合います。\n②「目標月配当」と「年間配当利回り」を入力するか、プリセットを押します。\n③ 税引前／税引後を選ぶと、必要投資元本と月・日・時給がすぐ出ます。\n④ DRIPシミュレーターで現在の投資金・毎月の追加投資金・再投資を入れると、目標までの期間を計算します。"}}, {"id": "save", "k": ["저장", "기억", "다음에", "꺼지면", "유지", "남아", "초기화", "지워", "localstorage", "save", "saved", "remember", "persist", "reset", "clear", "保存", "記憶", "リセット", "初期化", "残る"], "q": {"ko": "입력한 값은 저장되나요?", "en": "Are my inputs saved?", "ja": "入力した値は保存されますか？"}, "a": {"ko": "네, 이 기기 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않고, 다음에 열면 목표·수익률·통화·세율이 그대로 남아 있어요. 초기화는 브라우저의 사이트 데이터를 지우면 돼요.", "en": "Yes — only in this device's browser (localStorage). Nothing is sent to a server, and your target, yield, currency and tax rate are still there next time you open it. To reset, clear the site data in your browser.", "ja": "はい、この端末のブラウザ(localStorage)にだけ保存されます。サーバーには送られず、次に開いても目標・利回り・通貨・税率がそのまま残ります。初期化はブラウザのサイトデータを消去してください。"}}];
+    var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 배당금월급계산기 사용법·세율·계산 공식을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 15.4, DRIP, 원금)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["세율 차이", "필요 원금 공식", "지금 내 계산", "통화 바꾸기", "DRIP 복리", "SEXY 배지"], "altChips": ["세전 세후 차이", "지금 입력값 결과", "통화 바꾸기", "앱 설치 방법"], "hello": "안녕하세요! 🌻 배당금월급계산기에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "tabFaq": "자주 묻는 질문", "tabChat": "해바챗", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about the Dividend Monthly Calculator — tax rates, formulas, or how to use it.", "ph": "Ask me anything (e.g. 15.4, DRIP, capital)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Results are for reference only and do not guarantee returns.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Tax by country", "Capital formula", "My current result", "Switch currency", "DRIP compounding", "SEXY badges"], "altChips": ["Pre-tax vs after-tax", "My current numbers", "Switch currency", "How to install"], "hello": "Hello! 🌻 Ask me anything about the Dividend Monthly Calculator.", "thanks": "You're welcome! Ask me anytime 🌻", "tabFaq": "FAQ", "tabChat": "Haeba Chat", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 配当金月給計算機の使い方・税率・計算式をすぐにお答えします。下の質問を押すか、直接入力してください。", "ph": "知りたいことを入力（例: 15.4、DRIP、元本）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 計算結果は投資参考用で、収益を保証しません。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["国の税率", "必要元本の式", "今の計算結果", "通貨切替", "DRIP複利", "SEXYバッジ"], "altChips": ["税引前・税引後", "今の入力値", "通貨切替", "インストール方法"], "hello": "こんにちは！ 🌻 配当金月給計算機について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "tabFaq": "よくある質問", "tabChat": "ヘバチャット", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
+    var HC_QA = [{"id": "formula", "k": ["필요 원금", "필요원금", "원금", "공식", "계산법", "역산", "얼마나 필요", "얼마 필요", "필요한 돈", "목표 달성 계산", "formula", "capital", "how much", "calculate", "required", "reverse", "必要元本", "元本", "計算式", "逆算", "いくら必要", "計算方法"], "q": {"ko": "필요한 투자 원금은 어떻게 계산하나요?", "en": "How is the required capital calculated?", "ja": "必要な投資元本はどう計算しますか？"}, "a": {"ko": "필요한 투자 원금 = 연 배당금 ÷ 연 배당수익률이에요.\n· 세전 기준: 목표 월 배당금 × 12 ÷ 수익률\n· 세후 기준: 목표 월 배당금을 (1 − 세율)로 나눠 세전 월 배당금으로 바꾼 뒤 × 12 ÷ 수익률\n예) 목표 월 100만 원 · 연 6.0% · 세전이면 연 1,200만 ÷ 0.06 = 2억 원이에요.", "en": "Required capital = annual dividends ÷ annual yield.\n· Pre-tax: target monthly dividend × 12 ÷ yield\n· After-tax: divide the target by (1 − tax rate) to get the pre-tax monthly dividend, then × 12 ÷ yield\nExample: target 1,000,000 a month at a 6.0% yield (pre-tax) → 12,000,000 ÷ 0.06 = 200,000,000.", "ja": "必要投資元本 = 年間配当 ÷ 年間配当利回りです。\n・税引前：目標月配当 × 12 ÷ 利回り\n・税引後：目標月配当を (1 − 税率) で割って税引前の月配当に直し、× 12 ÷ 利回り\n例）目標月100万・年6.0%・税引前 → 年1,200万 ÷ 0.06 = 2億円"}}, {"id": "live", "k": ["지금", "현재", "내 계산", "내계산", "내 값", "내값", "입력값", "입력한", "결과가 얼마", "얼마인데", "내 결과", "내결과", "current", "my result", "my numbers", "right now", "my inputs", "now", "今の", "現在", "入力値", "今の結果", "いくら"], "q": {"ko": "지금 입력한 값으로 결과가 얼마인가요?", "en": "What is my result with the current inputs?", "ja": "今の入力値での結果はいくらですか？"}, "a": {"ko": "", "en": "", "ja": ""}}, {"id": "custom_tax", "k": ["세율 직접", "직접 입력", "직접입력", "세율 바꾸", "세율 수정", "세율 변경", "세율 고치", "내 세율", "소득 구간", "isa", "nisa", "종합과세", "custom tax", "edit tax", "change tax", "my tax rate", "bracket", "税率変更", "税率入力", "直接入力", "修正", "所得"], "q": {"ko": "세율을 직접 바꿀 수 있나요?", "en": "Can I change the tax rate myself?", "ja": "税率は自分で変更できますか？"}, "a": {"ko": "네! '세후'를 고르면 세율 옆 입력칸에서 직접 고칠 수 있고, KR 15.4% · US 15% · JP 20.315% 칩을 누르면 그 세율로 바로 바뀌어요. 직접 수정한 세율은 기억되고 ↺ 버튼으로 기본값으로 되돌릴 수 있어요. ISA·NISA 같은 비과세 계좌는 해당 세율을 0으로 넣어 보세요.", "en": "Yes. Pick 'After tax' and edit the number next to the tax rate, or tap the KR 15.4% · US 15% · JP 20.315% chips. Your custom rate is remembered and ↺ restores the default. For tax-free accounts like ISA or NISA, enter 0.", "ja": "はい。「税引後」を選ぶと税率の横の入力欄で直接変更でき、KR 15.4%・US 15%・JP 20.315% のチップを押すとその税率になります。変更した税率は記憶され、↺ で既定値に戻せます。ISA・NISA など非課税口座は 0 を入力してください。"}}, {"id": "disclaimer", "k": ["보장", "수익보장", "안전한", "위험", "투자 책임", "참고용", "믿어도", "괜찮아", "손해", "보장되나", "guarantee", "guaranteed", "risk", "safe", "disclaimer", "reliable", "保証", "危険", "参考", "責任", "安全"], "q": {"ko": "이 계산 결과를 믿고 투자해도 되나요?", "en": "Can I rely on these results to invest?", "ja": "この計算結果を信じて投資しても大丈夫ですか？"}, "a": {"ko": "계산 결과는 투자 참고용 정보이며 수익을 보장하지 않아요. 예시 수익률(3.5·3.8·6.0·8.5·1.5%)도 실제 수익이 아니에요. 세금은 금융소득 종합과세·계좌 유형에 따라 달라질 수 있고, 투자 판단과 책임은 투자자 본인에게 있어요.", "en": "The results are reference information only and returns are not guaranteed. The example yields (3.5·3.8·6.0·8.5·1.5%) are not actual returns. Taxes can differ with comprehensive taxation and account type, and every investment decision and its responsibility is the investor's own.", "ja": "計算結果は投資参考用の情報で、収益を保証しません。例示利回り(3.5・3.8・6.0・8.5・1.5%)も実際の収益ではありません。税金は総合課税や口座の種類で変わり、投資の判断と責任は投資家ご自身にあります。"}}, {"id": "start", "k": ["사용법", "어떻게 써", "어떻게 사용", "시작", "처음", "뭐부터", "순서", "어떻게 하", "쓰는 법", "how to use", "how do i use", "start", "begin", "guide", "tutorial", "使い方", "どうやって", "始め", "最初", "手順"], "q": {"ko": "이 계산기는 어떻게 사용하나요?", "en": "How do I use this calculator?", "ja": "この計算機はどう使いますか？"}, "a": {"ko": "① 통화(₩ KRW · $ USD · ¥ JPY)를 고르면 그 나라 기본 세율이 자동으로 맞춰져요.\n② '목표 월 배당금'과 '연 배당수익률'을 입력하거나 프리셋을 눌러요.\n③ 세전/세후를 고르면 필요한 투자 원금과 월·일·시급이 바로 나와요.\n④ 복리(DRIP) 도달 시뮬레이터에서 현재 투자금·매월 추가 투자금·재투자를 넣으면 목표까지 걸리는 기간을 계산해요.", "en": "① Pick a currency (₩ KRW · $ USD · ¥ JPY) and the country's default tax rate follows automatically.\n② Enter a target monthly dividend and an annual yield, or tap a preset.\n③ Choose pre-tax or after-tax to see the required capital and the monthly · daily · hourly payout.\n④ In the DRIP simulator, enter your current capital, monthly contribution and reinvest toggle to see how long until you reach the goal.", "ja": "① 通貨(₩ KRW・$ USD・¥ JPY)を選ぶと、その国の基本税率が自動で合います。\n②「目標月配当」と「年間配当利回り」を入力するか、プリセットを押します。\n③ 税引前／税引後を選ぶと、必要投資元本と月・日・時給がすぐ出ます。\n④ DRIPシミュレーターで現在の投資金・毎月の追加投資金・再投資を入れると、目標までの期間を計算します。"}}, {"id": "save", "k": ["저장", "기억", "다음에", "꺼지면", "유지", "남아", "초기화", "지워", "localstorage", "save", "saved", "remember", "persist", "reset", "clear", "保存", "記憶", "リセット", "初期化", "残る"], "q": {"ko": "입력한 값은 저장되나요?", "en": "Are my inputs saved?", "ja": "入力した値は保存されますか？"}, "a": {"ko": "네, 이 기기 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않고, 다음에 열면 목표·수익률·통화·세율이 그대로 남아 있어요. 초기화는 브라우저의 사이트 데이터를 지우면 돼요.", "en": "Yes — only in this device's browser (localStorage). Nothing is sent to a server, and your target, yield, currency and tax rate are still there next time you open it. To reset, clear the site data in your browser.", "ja": "はい、この端末のブラウザ(localStorage)にだけ保存されます。サーバーには送られず、次に開いても目標・利回り・通貨・税率がそのまま残ります。初期化はブラウザのサイトデータを消去してください。"}}, {"id": "sexy", "k": ["sexy", "ps", "p3", "px", "py", "배지", "프로파일", "골키퍼", "미드필더", "공격수", "기둥", "안전금고", "안전 금고", "포지션", "badge", "profile", "goalkeeper", "midfielder", "striker", "pillar", "vault", "プロファイル", "バッジ", "ゴールキーパー", "ミッドフィルダー", "フォワード", "柱", "安全金庫"], "q": {"ko": "대표 예시 옆 PS · P3 · PX · PY 배지는 무슨 뜻인가요?", "en": "What do the PS · P3 · PX · PY badges next to the examples mean?", "ja": "例の横にある PS・P3・PX・PY バッジはどういう意味ですか？"}, "a": {"ko": "AZC X의 SEXY 프로파일 배지예요.\n· PS 🧤 골키퍼 — Safe & Stability · 채권/현금/단기자금으로 방어\n· P3 🛡️ 든든한 기둥 — Index & Core · 지수/코어 대형주\n· PX ⚽ 미드필더 — Dividend & Income · 배당수익률/배당성장/FCF 지속성\n· PY 🚀 공격수 — Growth & Tenbagger · 고성장/텐배거 잠재력\n예시 카드의 배지를 누르면 정의 시트가 열려요.", "en": "They are AZC X's SEXY profile badges.\n· PS 🧤 Goalkeeper — Safe & Stability · defend with bonds, cash and short-term money\n· P3 🛡️ Solid pillar — Index & Core · index ETFs and core large caps\n· PX ⚽ Midfielder — Dividend & Income · yield, dividend growth, FCF sustainability\n· PY 🚀 Striker — Growth & Tenbagger · high growth and tenbagger potential\nTap a badge on an example card to open the definitions.", "ja": "AZC X の SEXY プロファイルバッジです。\n・PS 🧤 ゴールキーパー — Safe & Stability・債券・現金・短期資金で防御\n・P3 🛡️ 頼れる柱 — Index & Core・指数ETF・コア大型株\n・PX ⚽ ミッドフィルダー — Dividend & Income・配当利回り・配当成長・FCF持続性\n・PY 🚀 フォワード — Growth & Tenbagger・高成長・テンバガー潜在力\n例のカードのバッジを押すと定義が開きます。"}}];
     var hcMsgs = [];
     var hcLang = "ko";
     var hcDraft = "";
@@ -3379,7 +3653,7 @@
         try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
       });
 
-      var bdIds = ["menuBackdrop", "guideBackdrop", "shareBackdrop", "installGuideBackdrop", "helperBackdrop"];
+      var bdIds = ["menuBackdrop", "guideBackdrop", "shareBackdrop", "installGuideBackdrop", "helperBackdrop", "sexyBackdrop"];
       for (var k = 0; k < bdIds.length; k++) {
         (function (id) {
           var b = el(id);
