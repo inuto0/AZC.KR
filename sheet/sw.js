@@ -1,5 +1,5 @@
-/* AZC 악보집 v1.5.0 service worker — network-first with cache fallback (offline shell). */
-const CACHE_NAME = "azc-sheet-v1.5.0";
+/* AZC 악보집 v1.5.1 service worker — network-first with cache fallback (offline shell). */
+const CACHE_NAME = "azc-sheet-v1.5.1";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -40,27 +40,55 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // v1.5.1: HTML 문서(내비게이션)는 브라우저 HTTP 캐시까지 건너뛰고(network-only) 항상
+  // 네트워크의 최신본을 먼저 시도한다. 오프라인이면 캐시한 앱 셸로 폴백한다.
+  const accept = (req.headers && req.headers.get) ? (req.headers.get("accept") || "") : "";
+  const isNav = req.mode === "navigate" || accept.indexOf("text/html") === 0;
+
+  let netReq = req;
+  if (isNav && url.searchParams.has("_v")) {
+    // 🔄 최신 버전 새로고침의 캐시버스터(_v=) 주소는 주소창만 새로 받게 하고,
+    // 캐시 키는 원래 주소(./index.html)로 정규화해 캐시가 불어나지 않게 한다.
+    url.searchParams.delete("_v");
+  }
+
+  let fetchReq = req;
+  if (isNav) {
+    try {
+      fetchReq = new Request(req.url, {
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { accept: accept || "text/html" }
+      });
+    } catch (e) {
+      fetchReq = req;
+    }
+  }
+
   // Network first: always try fresh content, then fall back to the cached shell.
   event.respondWith(
-    fetch(req)
+    fetch(fetchReq)
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
+          const cacheKey = isNav ? url.toString() : req.url;
           caches
             .open(CACHE_NAME)
-            .then((cache) => cache.put(req, copy))
+            .then((cache) => cache.put(cacheKey, copy))
             .catch(() => {});
         }
         return res;
       })
       .catch(() =>
-        caches.match(req).then((cached) => {
-          if (cached) return cached;
-          if (req.mode === "navigate") {
-            return caches.match("./index.html");
-          }
-          return undefined;
-        })
+        caches
+          .match(isNav ? url.toString() : req, isNav ? { ignoreSearch: true } : undefined)
+          .then((cached) => {
+            if (cached) return cached;
+            if (isNav) {
+              return caches.match("./index.html", { ignoreSearch: true }).then((shell) => shell || caches.match("./"));
+            }
+            return undefined;
+          })
       )
   );
 });
