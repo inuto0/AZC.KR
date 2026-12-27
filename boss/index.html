@@ -2478,7 +2478,7 @@
       }
       if (best && bestSc >= 6) return best;
       var s = String(q).trim();
-      if (/^(안녕|하이|헬로|반가|hi|hello|hey|こんにちは|やあ|おはよう)/i.test(s)) return { id: "__hello" };
+      if (/^(안녕|하이|헬로|반가|반갑|hi|hello|hey|こんにちは|やあ|おはよう)/i.test(s)) return { id: "__hello" };
       if (/(고마워|고맙|감사|thank|ありがと)/i.test(s)) return { id: "__thanks" };
       if (best && bestSc >= 4) return best;
       return null;
