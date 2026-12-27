@@ -42,16 +42,16 @@
       "date": "2026-12-25",
       "version": "AZC X pro v3.2.0",
       "ko": {
-        "title": "⚽ AZC X 3단 리그 운영 안내 — 국대(80+, 월·목 06:15) · 1부(70~79, 화 06:15) · 2부(60~69, 매월 15일 06:30) 자동 업데이트 + 구독자 BCC 리포트",
-        "summary": "국대(80점+, A·A+)는 매주 월·목 06:15, 1부 리그(70~79점, B·B+)는 매주 화 06:15, 2부 리그(60~69점, C)는 매월 15일 06:30 재채점해요. 70점+ 1부 · 80점+ 국대 자동 승격, 구독자 리포트는 contact@azc.kr BCC 자동 발송."
+        "title": "⚽ AZC X 3단 리그 운영 안내 — 국대(80+) · 1부(70~79) · 2부(60~69) 실시간 수시 업데이트 + 구독자 BCC 리포트",
+        "summary": "국대(80점+, A·A+) · 1부 리그(70~79점, B·B+) · 2부 리그(60~69점, C)로 나눠 실시간 수시 업데이트해요. 70점+ 1부 · 80점+ 국대 자동 승격, 구독자 리포트는 contact@azc.kr BCC 자동 발송."
       },
       "en": {
-        "title": "⚽ AZC X 3-tier league notice — National Team (80+, Mon·Thu 06:15) · League 1 (70–79, Tue 06:15) · League 2 (60–69, 15th monthly 06:30) auto-updates + subscriber BCC report",
-        "summary": "National Team (80+, A·A+) re-scores weekly Mon·Thu 06:15, League 1 (70–79, B·B+) weekly Tue 06:15, and League 2 (60–69, C) monthly on the 15th 06:30. 70+ promotes to League 1 and 80+ to National Team automatically. Subscriber reports go out via BCC from contact@azc.kr."
+        "title": "⚽ AZC X 3-tier league notice — National Team (80+) · League 1 (70–79) · League 2 (60–69) real-time updates + subscriber BCC report",
+        "summary": "Split into National Team (80+, A·A+), League 1 (70–79, B·B+) and League 2 (60–69, C), scores update in real time. 70+ promotes to League 1 and 80+ to National Team automatically. Subscriber reports go out via BCC from contact@azc.kr."
       },
       "ja": {
-        "title": "⚽ AZC X 3部リーグ運営のご案内 — 国代(80点+、月・木 06:15) · 1部(70~79、火 06:15) · 2部(60~69、毎月15日 06:30) 自動更新 + 購読者BCCレポート",
-        "summary": "国代(80点+、A・A+)は毎週 月・木 06:15、1部リーグ(70~79点、B・B+)は毎週 火 06:15、2部リーグ(60~69点、C)は毎月15日 06:30に再採点します。70点+ は1部、80点+ は国代へ自動昇格。購読者レポートは contact@azc.kr から BCC で自動送信されます。"
+        "title": "⚽ AZC X 3部リーグ運営のご案内 — 国代(80点+) · 1部(70~79) · 2部(60~69) リアルタイム随時更新 + 購読者BCCレポート",
+        "summary": "国代(80点+、A・A+)・1部リーグ(70~79点、B・B+)・2部リーグ(60~69点、C)に分け、リアルタイムに随時更新します。70点+ は1部、80点+ は国代へ自動昇格。購読者レポートは contact@azc.kr から BCC で自動送信されます。"
       }
     },
     {
@@ -77,15 +77,15 @@
       "version": "azc.kr v3.1.9",
       "ko": {
         "title": "🔄 신규 종목 자동 분석·반영 안내 & AZC 피드백 통합 폼 오픈",
-        "summary": "[+ 종목 추가]로 요청한 미등록 종목도 자동 분석·반영되고, 전체 268+종목은 기존처럼 매주 화요일 정기 업데이트돼요. /pro/·/chat/·/sheet/ ≡ 메뉴의 문제 신고·의견 보내기가 통합 AZC 피드백 폼으로 연결됐어요."
+        "summary": "[+ 종목 추가]로 요청한 미등록 종목도 자동 분석·반영되고, 전체 268+종목도 실시간 수시 업데이트돼요. /pro/·/chat/·/sheet/ ≡ 메뉴의 문제 신고·의견 보내기가 통합 AZC 피드백 폼으로 연결됐어요."
       },
       "en": {
         "title": "🔄 Auto-analysis for newly requested tickers & unified AZC feedback form",
-        "summary": "Tickers requested via [+ Add stock] are auto-analyzed and reflected, while all 268+ tickers update every Tuesday as before. Bug report and feedback in the ≡ menu of /pro/·/chat/·/sheet/ now go to the unified AZC feedback form."
+        "summary": "Tickers requested via [+ Add stock] are auto-analyzed and reflected, and all 268+ tickers update in real time as well. Bug report and feedback in the ≡ menu of /pro/·/chat/·/sheet/ now go to the unified AZC feedback form."
       },
       "ja": {
         "title": "🔄 新規銘柄の自動分析・反映のご案内 & AZCフィードバック統合フォーム公開",
-        "summary": "[+ 銘柄追加] でリクエストした未登録銘柄も自動で分析・反映され、登録済みの全268+銘柄は従来どおり毎週火曜日に更新されます。/pro/・/chat/・/sheet/ の ≡ メニューの問題報告・意見送信が統合AZCフィードバックフォームにつながりました。"
+        "summary": "[+ 銘柄追加] でリクエストした未登録銘柄も自動で分析・反映され、登録済みの全268+銘柄もリアルタイムに随時更新されます。/pro/・/chat/・/sheet/ の ≡ メニューの問題報告・意見送信が統合AZCフィードバックフォームにつながりました。"
       }
     },
     {
