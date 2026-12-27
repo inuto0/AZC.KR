@@ -1220,6 +1220,46 @@
     /* ===== v1.2.0 설치 안내 모달 하단 주소 링크 ===== */
     .ig-note a, .ig-link { color: #1D63D8; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; pointer-events: auto; }
     @media (prefers-color-scheme: dark) { .ig-note a, .ig-link { color: #7FAEFF; } }
+    /* ===== v1.3.0: 🌻 해바챗 탭 — 해바 도우미 안 미니 채팅 (클라이언트 즉답 · API 비용 0) ===== */
+    #pickleHelperTabs { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    #pickleHelperTabs::-webkit-scrollbar { display: none; }
+    #pickleHelperTabs .pickle-helper-tab { flex: 0 0 auto !important; white-space: nowrap; }
+    .haeba-tabs { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; border-bottom: 1px solid rgba(128, 128, 128, .18); flex-shrink: 0; scrollbar-width: none; }
+    .haeba-tabs::-webkit-scrollbar { display: none; }
+    .haeba-tab { appearance: none; border: 0; background: transparent; color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px 9px; white-space: nowrap; cursor: pointer; position: relative; flex: 0 0 auto; -webkit-tap-highlight-color: transparent; }
+    .haeba-tab.active { color: var(--text); font-weight: 800; }
+    .haeba-tab.active::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -2px; height: 2.5px; border-radius: 999px; background: var(--text); }
+    .haeba-sheet.hc-chat-on .haeba-lead,
+    .haeba-sheet.hc-chat-on .haeba-search-row,
+    .haeba-sheet.hc-chat-on .haeba-chips,
+    .haeba-sheet.hc-chat-on .haeba-faq,
+    .haeba-sheet.hc-chat-on .haeba-empty,
+    .haeba-sheet.hc-chat-on .haeba-actions,
+    .haeba-sheet.hc-chat-on .haeba-note { display: none !important; }
+    .haeba-sheet:not(.hc-chat-on) .hc-pane { display: none !important; }
+    #pickleHelperBody.hc-body, .pickle-helper-body.hc-body { overflow: hidden !important; padding-right: 0 !important; }
+    .hc-pane { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+    .hc-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 4px 0; }
+    .hc-row { display: flex; align-items: flex-end; gap: 6px; min-width: 0; }
+    .hc-row.me { flex-direction: row-reverse; }
+    .hc-ava { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto; overflow: hidden; border: 1.5px solid #E0B34C; background: #10141B; }
+    .hc-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hc-bubble { max-width: 84%; min-width: 0; padding: 9px 12px; border-radius: 15px; font-size: 13px; line-height: 1.58; white-space: pre-line; overflow-wrap: anywhere; word-break: keep-all; }
+    .hc-row.bot .hc-bubble { background: var(--fill); color: var(--text); border-bottom-left-radius: 4px; }
+    .hc-row.me .hc-bubble { background: var(--key); color: var(--on-key); border-bottom-right-radius: 4px; }
+    .hc-chips { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .hc-chip { appearance: none; border: 1px solid rgba(128, 128, 128, .28); background: var(--card, var(--fill)); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; min-height: 34px; padding: 6px 11px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; max-width: 100%; text-align: left; }
+    .hc-chip:active { transform: scale(0.96); }
+    .hc-chip:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .hc-form { display: flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .hc-input { flex: 1 1 auto; min-width: 0; min-height: 44px; box-sizing: border-box; border: 1.5px solid rgba(128, 128, 128, .3); border-radius: 12px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; padding: 0 12px; outline: none; }
+    .hc-input::placeholder { color: var(--quiet); opacity: .9; }
+    .hc-input:focus { border-color: transparent; box-shadow: 0 0 0 2px var(--key); }
+    .hc-send { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; border: 0; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; font-size: 17px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .hc-send:active { transform: scale(0.95); }
+    .hc-links { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .hc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 11px; border-radius: 10px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 800; text-decoration: none; border: 1px solid rgba(128, 128, 128, .2); }
+    .hc-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); text-align: center; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1248,7 +1288,7 @@
           <div>
             <div class="hero-title-wrap">
               <h1 class="hero-title">1인 사장님 비서</h1>
-              <span class="ver-badge">v1.2.0</span>
+              <span class="ver-badge">v1.3.0</span>
             </div>
             <p class="hero-sub">접수 · 일정 · 완료 문자까지 한 화면에</p>
           </div>
@@ -1616,6 +1656,7 @@
         <button class="pickle-helper-tab active" type="button" role="tab" data-phtab="guide">사용법</button>
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="setup">설정 팁</button>
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="faq">자주 묻는 질문</button>
+        <button class="pickle-helper-tab" type="button" role="tab" data-phtab="chat">해바챗</button>
       </div>
       <div class="pickle-helper-body" id="pickleHelperBody"></div>
     </div>
@@ -2355,6 +2396,242 @@
 
     let pickleHelperTab = "guide";
 
+    /* ===== v1.3.0: 🌻 해바챗 — 해바 도우미 안 미니 채팅 탭 (클라이언트 즉답 · API 비용 0) ===== */
+    var HC_APP = "boss";
+    var HC_LANG_AUTO = true;
+    var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 1인 사장님 비서의 접수·일정·완료 문자 기능과 AZC 패밀리 앱을 바로 알려 드려요.", "ph": "궁금한 걸 물어보세요 (예: 접수 추가, 완료 문자)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 고객 정보는 이 기기에만 저장돼요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["주요 기능", "접수 추가", "업종 템플릿", "완료 문자", "AZC 패밀리 앱"], "altChips": ["주요 기능", "접수 추가", "완료 문자", "제휴·의견 보내기"], "hello": "안녕하세요! 🌻 1인 사장님 비서에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about the Solo Boss Assistant — bookings, schedule and completion messages.", "ph": "Ask me anything (e.g. add booking, completion message)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Customer info stays on this device only.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Core features", "Add a booking", "Industry templates", "Completion message", "AZC family apps"], "altChips": ["Core features", "Add a booking", "Completion message", "Feedback · partnership"], "hello": "Hello! 🌻 Ask me anything about the Solo Boss Assistant.", "thanks": "You're welcome! Ask me anytime 🌻", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 ひとり社長アシスタントの受付・予定・完了メッセージ機能とAZCファミリーアプリをすぐにお答えします。", "ph": "知りたいことを入力（例: 受付追加、完了メッセージ）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 顧客情報はこの端末にのみ保存されます。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["主な機能", "受付を追加", "業種テンプレート", "完了メッセージ", "AZCファミリーアプリ"], "altChips": ["主な機能", "受付を追加", "完了メッセージ", "提携・意見を送る"], "hello": "こんにちは！ 🌻 ひとり社長アシスタントについて何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
+    var HC_QA = [{"id": "features", "k": ["기능", "주요 기능", "주요기능", "뭘 할 수", "뭐하는", "어떤 앱", "소개", "사용법", "시작", "처음", "feature", "core", "what is", "what does", "how to use", "start", "about", "機能", "主な機能", "使い方", "紹介", "何ができる"], "q": {"ko": "1인 사장님 비서는 뭘 할 수 있나요?", "en": "What can the Solo Boss Assistant do?", "ja": "ひとり社長アシスタントは何ができますか？"}, "a": {"ko": "출장·방문 사장님을 위한 접수·일정·고객 관리 도구예요.\n① 업종 템플릿 선택\n② 접수 추가(주소·품목·증상·희망 일시·견적·연락처 메모)\n③ 상태를 대기 → 방문예정 → 완료로 관리\n④ '완료' 한 번으로 완료 문자 초안 자동 생성(상호명·계좌·무상 AS·설문 링크·홈페이지 자동 반영)\n⑤ 내 사업 설정에 기본 출장비·차량번호 저장.", "en": "It is a booking · schedule · customer tool for on-site business owners.\n① Pick an industry template\n② Add a booking (address · item · issue · preferred time · quote · contact memo)\n③ Manage status Waiting → Scheduled → Done\n④ One tap on Done drafts the completion message (shop name · bank account · free AS period · survey link · homepage filled in)\n⑤ Save default call-out fee and vehicle number in My Business Settings.", "ja": "訪問・出張の社長のための受付・予定・顧客管理ツールです。\n① 業種テンプレートを選ぶ\n② 受付を追加（住所・品目・症状・希望日時・見積・連絡先メモ）\n③ 状態を 待ち → 訪問予定 → 完了 で管理\n④「完了」1回で完了メッセージの下書きを自動作成（屋号・口座・無料保証期間・アンケートリンク・ホームページを自動反映）\n⑤ 事業設定に基本出張費・車両番号を保存。"}}, {"id": "add", "k": ["접수", "접수 추가", "접수추가", "새 접수", "새접수", "추가", "입력", "수정", "고치기", "삭제", "booking", "add booking", "new", "entry", "edit", "delete", "record", "受付", "受付を追加", "追加", "編集", "削除"], "q": {"ko": "고객 접수는 어떻게 추가하나요?", "en": "How do I add a customer booking?", "ja": "顧客の受付はどう追加しますか？"}, "a": {"ko": "'새 접수 추가'를 눌러 지역·주소, 품목, 증상, 희망 일시, 견적 금액, 고객 연락처 메모, 작업 메모를 적고 저장하기를 누르면 목록에 '대기' 상태로 추가돼요. 목록에서 항목을 누르면 상태 변경이나 내용 수정을 할 수 있어요.", "en": "Tap 'Add new booking', fill in area · address, item, issue, preferred date, quote, customer contact memo and work memo, then Save — it is added as 'Waiting'. Tap an item in the list to change its status or edit it.", "ja": "「新しい受付を追加」を押し、地域・住所、品目、症状、希望日時、見積金額、顧客連絡先メモ、作業メモを入れて保存すると一覧に「待ち」で追加されます。一覧の項目を押すと状態変更や内容の修正ができます。"}}, {"id": "template", "k": ["업종", "템플릿", "에어컨", "수리", "세차", "조율", "홈케어", "부동산", "중개", "종류", "template", "industry", "preset", "type", "業種", "テンプレート", "種類", "エアコン", "修理", "洗車", "調律", "不動産"], "q": {"ko": "업종 템플릿은 무엇이 있나요?", "en": "Which industry templates are there?", "ja": "業種テンプレートには何がありますか？"}, "a": {"ko": "에어컨·가전 청소 / 방문 수리·설치 / 출장 세차 / 악기 조율·수리 / 홈케어·기타 / 부동산·중개의 6가지예요. 한 번 누르면 입력칸 안내와 예시 3건이 그 업종에 맞게 바뀌고, 고른 업종은 이 기기에 저장돼요.", "en": "Six: AC·appliance cleaning / on-site repair·installation / mobile car wash / instrument tuning·repair / home care·other / real estate·brokerage. One tap changes the field hints and the three samples to that industry, and the choice is saved on this device.", "ja": "エアコン・家電クリーニング／訪問修理・設置／出張洗車／楽器調律・修理／ホームケア・その他／不動産・仲介 の6種類です。1回押すと入力欄の案内とサンプル3件がその業種に合うように変わり、選んだ業種はこの端末に保存されます。"}}, {"id": "sms", "k": ["문자", "완료 문자", "완료문자", "문자 초안", "초안", "완료", "문구", "message", "sms", "text", "completion", "done", "draft", "メッセージ", "SMS", "完了メッセージ", "文面", "完了", "下書き"], "q": {"ko": "완료 문자 초안은 어떻게 쓰나요?", "en": "How do I use the completion message draft?", "ja": "完了メッセージの下書きはどう使いますか？"}, "a": {"ko": "목록 오른쪽 '완료'를 누르면 상태가 완료로 바뀌고 완료 문자 초안이 열려요. 내 사업 설정에 넣어 둔 상호명·입금 계좌·무상 AS 기간·설문 링크·홈페이지가 문구에 자동으로 들어가요. 고객 연락처를 넣고 '문자 앱 열기'를 누르거나 '문구 복사'로 카톡·문자에 붙여 보내세요.", "en": "Tap 'Done' on the right of a list item — the status becomes Done and the completion message draft opens. Your shop name, bank account, free AS period, survey link and homepage from My Business Settings are inserted automatically. Add the customer's number and tap 'Open SMS app', or 'Copy text' to paste into KakaoTalk or SMS.", "ja": "一覧の右の「完了」を押すと状態が完了になり、完了メッセージの下書きが開きます。事業設定に入れた屋号・入金口座・無料保証期間・アンケートリンク・ホームページが文面に自動で入ります。顧客の連絡先を入れて「SMSアプリを開く」を押すか、「文面をコピー」でカカオ・SMSに貼り付けて送ります。"}}, {"id": "settings", "k": ["설정", "내 사업 설정", "계좌", "입금", "차량", "차량번호", "출장비", "as", "무상", "settings", "account", "vehicle", "fee", "call-out", "business", "設定", "口座", "入金", "車両", "出張費", "保証"], "q": {"ko": "내 사업 설정에는 뭘 넣나요?", "en": "What goes in My Business Settings?", "ja": "事業設定には何を入れますか？"}, "a": {"ko": "화면 위 '내 사업 설정'에서 상호명, 방문 차량번호, 입금 계좌 안내, 무상 AS 기간, 접수 폼 링크, 만족도 설문 링크, 홈페이지, 기본 출장비를 적어요. 입력 즉시 이 기기에 저장되고 완료 문자 초안에 자동으로 들어가요.", "en": "Open 'My Business Settings' at the top to enter shop name, visit vehicle number, bank account notice, free AS period, booking form link, satisfaction survey link, homepage and default call-out fee. They are saved on this device right away and inserted into the completion message draft.", "ja": "画面上の「事業設定」で屋号、訪問車両番号、入金口座の案内、無料保証期間、受付フォームリンク、満足度アンケートリンク、ホームページ、基本出張費を入力します。入力と同時にこの端末に保存され、完了メッセージの下書きに自動で入ります。"}}, {"id": "feedback", "k": ["제휴", "문의", "피드백", "의견", "문제", "버그", "신고", "연락", "feedback", "partnership", "bug", "report", "contact", "opinion", "提携", "問い合わせ", "意見", "バグ", "報告", "連絡"], "q": {"ko": "제휴나 의견은 어디로 보내나요?", "en": "Where do I send a partnership or feedback message?", "ja": "提携や意見はどこに送りますか？"}, "a": {"ko": "≡ 메뉴의 '🤝 업무 제휴'(제휴·협업 제안), '🐞 문제 신고'(버그·오류 제보), '💬 의견 보내기'(기능 제안·피드백)로 보내실 수 있어요. azc.kr 홈페이지도 ≡ 메뉴에서 열려요.", "en": "Use '🤝 Partnership' (partnership · collaboration), '🐞 Report a problem' (bugs · errors) or '💬 Send feedback' (ideas · feedback) in the ≡ menu. The azc.kr homepage is in the ≡ menu too.", "ja": "≡メニューの「🤝 業務提携」（提携・協業の提案）、「🐞 問題報告」（バグ・エラー）、「💬 意見を送る」（機能提案・フィードバック）から送れます。azc.kr ホームページも≡メニューから開けます。"}}, {"id": "family", "k": ["패밀리", "다른 앱", "다른앱", "앱들", "어떤 앱", "azc 앱", "형제", "목록", "family", "other apps", "apps", "azc apps", "list", "ファミリー", "他のアプリ", "アプリ", "一覧", "AZC"], "q": {"ko": "AZC 패밀리에는 어떤 앱이 있나요?", "en": "Which apps are in the AZC family?", "ja": "AZCファミリーにはどんなアプリがありますか？"}, "a": {"ko": "AZC 패밀리 7개 앱이 있어요.\n· 🌻 해바 — 로그인 없이 묻는 주식 AI (azc.kr/chat/)\n· 💰 배당금월급계산기 (azc.kr/dividend/)\n· 🎼 AZC 악보집 (azc.kr/sheet/)\n· 💰 월1천수익플래너 (azc.kr/10m/)\n· 🛠️ 1인 사장님 비서 (azc.kr/boss/)\n· 🎹 피아노조율사 (azc.kr/tuner/)\n· 📊 AZC X pro (azc.kr/pro/)\n모두 www.azc.kr 아래에서 바로 열려요.", "en": "Seven AZC family apps:\n· 🌻 Haeba — stock AI, no login (azc.kr/chat/)\n· 💰 Dividend Monthly Calculator (azc.kr/dividend/)\n· 🎼 AZC Sheet Music (azc.kr/sheet/)\n· 💰 Monthly 10M Income Planner (azc.kr/10m/)\n· 🛠️ Solo Boss Assistant (azc.kr/boss/)\n· 🎹 Piano Tuner Log (azc.kr/tuner/)\n· 📊 AZC X pro (azc.kr/pro/)\nAll open under www.azc.kr.", "ja": "AZCファミリーは7アプリです。\n・🌻 ヘバ — ログインなしで聞く株式AI (azc.kr/chat/)\n・💰 配当金月給計算機 (azc.kr/dividend/)\n・🎼 AZC 楽譜集 (azc.kr/sheet/)\n・💰 月1千万収益プランナー (azc.kr/10m/)\n・🛠️ ひとり社長アシスタント (azc.kr/boss/)\n・🎹 ピアノ調律士 (azc.kr/tuner/)\n・📊 AZC X pro (azc.kr/pro/)\nすべて www.azc.kr の下から開けます。"}}, {"id": "privacy", "k": ["저장", "개인정보", "서버", "프라이버시", "유출", "데이터", "백업", "안전", "privacy", "storage", "server", "data", "backup", "safe", "保存", "個人情報", "サーバー", "データ", "バックアップ", "プライバシー"], "q": {"ko": "고객 정보는 어디에 저장되나요?", "en": "Where is customer information stored?", "ja": "顧客情報はどこに保存されますか？"}, "a": {"ko": "이 기기의 이 앱 안에만 저장돼요. 서버로 보내지 않아요. 자동 백업은 없으니 기기를 바꾸거나 앱을 지우기 전에 중요한 접수와 설정은 따로 메모해 두세요.", "en": "Only inside this app on this device — nothing is sent to a server. There is no automatic backup, so note down important bookings and settings before changing devices or deleting the app.", "ja": "この端末のこのアプリ内にのみ保存され、サーバーには送られません。自動バックアップはないので、機種変更やアプリ削除の前に大切な受付と設定を控えておいてください。"}}];
+    var hcMsgs = [];
+    var hcLang = "ko";
+    var hcDraft = "";
+    var hcChipsCur = null;
+    function hcInitLang() {
+      if (!HC_LANG_AUTO) return "ko";
+      var n = String((typeof navigator !== "undefined" && navigator.language) || "ko").toLowerCase();
+      if (n.indexOf("ja") === 0) return "ja";
+      if (n.indexOf("en") === 0) return "en";
+      return "ko";
+    }
+    hcLang = hcInitLang();
+
+    function hcT(k) {
+      var d = HC_I18N[hcLang] || HC_I18N.ko;
+      if (d && d[k] != null) return d[k];
+      return (HC_I18N.ko && HC_I18N.ko[k] != null) ? HC_I18N.ko[k] : "";
+    }
+    function hcPlain(s) { return String(s == null ? "" : s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+    function hcNorm(s) {
+      var x = String(s == null ? "" : s).toLowerCase();
+      x = x.replace(/아저씨\s*엑스|아저씨\s*x|아저씨x|아저씨\s*크스|아져씨\s*x|완전\s*cx|완전\s*씨엑스|완전\s*cx|rjcx|azc[\s_-]*x/g, "azcx");
+      return x.replace(/[\s.,!?~"'`·…()\[\]{}:;\/\\_+\-*&%#$@^|=<>,]+/g, "");
+    }
+    function hcTokens(q) {
+      var raw = String(q == null ? "" : q).split(/[\s.,!?~"'`·…()\[\]{}:;\/\\_+\-*&%#$@^|=<>,]+/);
+      var out = [], i, tk;
+      for (i = 0; i < raw.length; i++) {
+        tk = hcNorm(raw[i]);
+        if (tk.length >= 2) out.push(tk);
+      }
+      return out;
+    }
+    function hcSim(a, b) {
+      a = hcNorm(a); b = hcNorm(b);
+      if (a.length < 2 || b.length < 2) return 0;
+      var m = {}, n = 0, i, g;
+      for (i = 0; i < a.length - 1; i++) { g = a.substr(i, 2); m[g] = (m[g] || 0) + 1; }
+      for (i = 0; i < b.length - 1; i++) { g = b.substr(i, 2); if (m[g]) { m[g]--; n++; } }
+      return (2 * n) / ((a.length - 1) + (b.length - 1));
+    }
+    function hcItemQ(it) { return (it.q && (it.q[hcLang] || it.q.ko)) || it._q || ""; }
+    function hcItemA(it) { return (it.a && (it.a[hcLang] || it.a.ko)) || it._a || ""; }
+    function hcHay(it) {
+      var k = (it.k || []).join(" ");
+      return hcNorm(k + " " + hcItemQ(it) + " " + hcItemA(it));
+    }
+    function hcExtra() { return (typeof hcAppExtra === "function") ? hcAppExtra() : []; }
+    function hcAll() { return HC_QA.concat(hcExtra()); }
+    function hcScore(it, nq, toks) {
+      var sc = 0, i, k, hit = 0, hay = hcHay(it), ks = it.k || [];
+      for (i = 0; i < ks.length; i++) {
+        k = hcNorm(ks[i]);
+        if (k && k.length >= 2 && nq.indexOf(k) !== -1) sc += 4 + Math.min(8, k.length);
+      }
+      for (i = 0; i < toks.length; i++) {
+        if (hay.indexOf(toks[i]) !== -1) { hit++; sc += 3; }
+      }
+      if (toks.length && hit === toks.length) sc += 2;
+      var qtext = hcNorm(hcItemQ(it));
+      if (qtext && nq.length >= 2 && qtext.indexOf(nq) !== -1) sc += 3;
+      if (qtext && nq.length >= 3) {
+        var sim = hcSim(nq, qtext);
+        if (sim >= 0.34) sc += Math.round(sim * 6);
+      }
+      return sc;
+    }
+    function hcPick(q) {
+      var nq = hcNorm(q), toks = hcTokens(q);
+      if (!nq) return null;
+      var items = hcAll(), best = null, bestSc = 0, i, sc;
+      for (i = 0; i < items.length; i++) {
+        sc = hcScore(items[i], nq, toks);
+        if (sc > bestSc) { bestSc = sc; best = items[i]; }
+      }
+      if (best && bestSc >= 6) return best;
+      var s = String(q).trim();
+      if (/^(안녕|하이|헬로|반가|hi|hello|hey|こんにちは|やあ|おはよう)/i.test(s)) return { id: "__hello" };
+      if (/(고마워|고맙|감사|thank|ありがと)/i.test(s)) return { id: "__thanks" };
+      if (best && bestSc >= 4) return best;
+      return null;
+    }
+    function hcTrack(params) {
+      try {
+        if (typeof window.gtag === "function") {
+          var p = { app: HC_APP };
+          for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; }
+          window.gtag("event", "haeba_mini_chat", p);
+        }
+      } catch (e) {}
+    }
+    function hcRender() {
+      var log = document.getElementById("hcLog");
+      if (!log) return;
+      log.innerHTML = "";
+      for (var i = 0; i < hcMsgs.length; i++) {
+        var m = hcMsgs[i];
+        var row = document.createElement("div");
+        row.className = "hc-row " + (m.r === "m" ? "me" : "bot");
+        if (m.r !== "m") {
+          var av = document.createElement("span");
+          av.className = "hc-ava";
+          av.setAttribute("aria-hidden", "true");
+          var im = document.createElement("img");
+          im.src = "haeba-helper.png"; im.alt = "";
+          av.appendChild(im);
+          row.appendChild(av);
+        }
+        var b = document.createElement("div");
+        b.className = "hc-bubble";
+        b.textContent = (m.r === "b" && m.w) ? hcT("welcome") : m.t;
+        row.appendChild(b);
+        log.appendChild(row);
+      }
+      var chipsBox = document.getElementById("hcChips");
+      if (chipsBox) {
+        chipsBox.innerHTML = "";
+        var list = hcChipsCur || hcT("chips") || [];
+        for (var c = 0; c < list.length; c++) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hc-chip";
+          btn.textContent = list[c];
+          (function (qq) { btn.addEventListener("click", function () { hcAsk(qq, "chip"); }); })(list[c]);
+          chipsBox.appendChild(btn);
+        }
+      }
+      log.scrollTop = log.scrollHeight;
+    }
+    function hcApplyLabels() {
+      var inp = document.getElementById("hcInput");
+      if (inp) { inp.placeholder = hcT("ph"); inp.setAttribute("aria-label", hcT("ph")); }
+      var send = document.getElementById("hcSend");
+      if (send) send.setAttribute("aria-label", hcT("send"));
+      var note = document.getElementById("hcNote");
+      if (note) note.textContent = hcT("note");
+      var l1 = document.getElementById("hcLinkChat");
+      if (l1) l1.textContent = hcT("linkChat");
+      var l2 = document.getElementById("hcLinkLounge");
+      if (l2) l2.textContent = hcT("linkLounge");
+      var log = document.getElementById("hcLog");
+      if (log) log.setAttribute("aria-label", hcT("logAria"));
+      var ch = document.getElementById("hcChips");
+      if (ch) ch.setAttribute("aria-label", hcT("chipsAria"));
+      var tf = document.getElementById("haebaTabFaq");
+      if (tf) tf.textContent = hcT("tabFaq");
+      var tc = document.getElementById("haebaTabChat");
+      if (tc) tc.textContent = hcT("tabChat");
+      hcRender();
+    }
+    function hcDetectTextLang(t) {
+      t = String(t || "");
+      if (/[\u3040-\u30FF]/.test(t)) return "ja";
+      if (/[\uAC00-\uD7A3]/.test(t)) return "ko";
+      var w = t.match(/[A-Za-z]{2,}/g) || [];
+      if (w.length >= 2) return "en";
+      return "";
+    }
+    function hcAsk(raw, via) {
+      var q = String(raw == null ? "" : raw).trim();
+      if (!q) return;
+      if (HC_LANG_AUTO) {
+        var det = hcDetectTextLang(q);
+        if (det && det !== hcLang) { hcLang = det; hcChipsCur = null; }
+      }
+      hcMsgs.push({ r: "m", t: q });
+      var it = hcPick(q);
+      var text = "";
+      if (it && it.id === "__hello") text = hcT("hello");
+      else if (it && it.id === "__thanks") text = hcT("thanks");
+      else if (it) {
+        if (typeof hcAppLive === "function") text = hcAppLive(it.id, hcLang) || "";
+        if (!text) text = hcItemA(it);
+      }
+      if (!text) text = hcT("fallback");
+      hcMsgs.push({ r: "b", t: text });
+      hcChipsCur = (it && it.id !== "__hello" && it.id !== "__thanks" && text !== hcT("fallback")) ? null : (hcT("altChips") || null);
+      hcTrack({ via: via || "input", hit: (it && text !== hcT("fallback")) ? "y" : "n", lang: hcLang });
+      hcApplyLabels();
+      var inp2 = document.getElementById("hcInput");
+      if (inp2) { inp2.value = ""; hcDraft = ""; }
+    }
+    function hcAfterRender() {
+      var inp = document.getElementById("hcInput");
+      if (inp) {
+        inp.value = hcDraft;
+        inp.addEventListener("input", function () { hcDraft = inp.value; });
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); hcAsk(inp.value, "input"); }
+        });
+      }
+      var send = document.getElementById("hcSend");
+      if (send) send.addEventListener("click", function () { hcAsk(inp ? inp.value : "", "input"); });
+      if (!hcMsgs.length || hcMsgs[0].r !== "b") hcMsgs.unshift({ r: "b", t: "", w: 1 });
+      hcApplyLabels();
+    }
+    function hcSetLang(lang) {
+      if (!HC_I18N[lang]) lang = "ko";
+      if (hcLang !== lang) hcChipsCur = null;
+      hcLang = lang;
+      hcApplyLabels();
+    }
+    function hcPaneHtml() {
+      return '<div class="hc-pane" id="hcPane">'
+        + '<div class="hc-log" id="hcLog" role="log" aria-live="polite" aria-relevant="additions"></div>'
+        + '<div class="hc-chips" id="hcChips" role="group"></div>'
+        + '<div class="hc-form">'
+        + '<input class="hc-input" id="hcInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="">'
+        + '<button class="hc-send" id="hcSend" type="button" aria-label="보내기">➤</button>'
+        + '</div>'
+        + '<div class="hc-links">'
+        + '<a class="hc-link" id="hcLinkChat" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer"></a>'
+        + '<a class="hc-link" id="hcLinkLounge" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer"></a>'
+        + '</div>'
+        + '<p class="hc-note" id="hcNote"></p>'
+        + '</div>';
+    }
+
+    function hcAppExtra() {
+      var out = [];
+      try {
+        var faq = (typeof PICKLE_HELPER_TABS === "object" && PICKLE_HELPER_TABS && PICKLE_HELPER_TABS.faq) || [];
+        for (var i = 0; i < faq.length; i++) {
+          var qt = hcPlain(faq[i].t || ""), at = hcPlain(faq[i].d || "");
+          var words = qt.replace(/[?？.。]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 2; });
+          out.push({ id: "faq" + i, k: words, _q: qt, _a: at });
+        }
+      } catch (e) {}
+      return out;
+    }
+
     function renderPickleHelper() {
       const body = document.getElementById("pickleHelperBody");
       if (!body) return;
@@ -2364,6 +2641,13 @@
         b.setAttribute("aria-selected", on ? "true" : "false");
       });
       const items = PICKLE_HELPER_TABS[pickleHelperTab] || [];
+      if (pickleHelperTab === "chat") {
+        body.classList.add("hc-body");
+        body.innerHTML = hcPaneHtml();
+        hcAfterRender();
+        return;
+      }
+      body.classList.remove("hc-body");
       body.innerHTML = items.map(function (card) {
         if (card.steps) {
           return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + card.t + '</div>' +

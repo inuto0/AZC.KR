@@ -1137,6 +1137,46 @@
     .haeba-cta.primary { background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; }
     .haeba-cta.secondary { background: var(--fill); color: var(--text); border: 1px solid rgba(128, 128, 128, .22); }
     .haeba-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); text-align: center; }
+    /* ===== v1.2.0: 🌻 해바챗 탭 — 해바 도우미 안 미니 채팅 (클라이언트 즉답 · API 비용 0) ===== */
+    #pickleHelperTabs { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    #pickleHelperTabs::-webkit-scrollbar { display: none; }
+    #pickleHelperTabs .pickle-helper-tab { flex: 0 0 auto !important; white-space: nowrap; }
+    .haeba-tabs { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; border-bottom: 1px solid rgba(128, 128, 128, .18); flex-shrink: 0; scrollbar-width: none; }
+    .haeba-tabs::-webkit-scrollbar { display: none; }
+    .haeba-tab { appearance: none; border: 0; background: transparent; color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px 9px; white-space: nowrap; cursor: pointer; position: relative; flex: 0 0 auto; -webkit-tap-highlight-color: transparent; }
+    .haeba-tab.active { color: var(--text); font-weight: 800; }
+    .haeba-tab.active::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -2px; height: 2.5px; border-radius: 999px; background: var(--text); }
+    .haeba-sheet.hc-chat-on .haeba-lead,
+    .haeba-sheet.hc-chat-on .haeba-search-row,
+    .haeba-sheet.hc-chat-on .haeba-chips,
+    .haeba-sheet.hc-chat-on .haeba-faq,
+    .haeba-sheet.hc-chat-on .haeba-empty,
+    .haeba-sheet.hc-chat-on .haeba-actions,
+    .haeba-sheet.hc-chat-on .haeba-note { display: none !important; }
+    .haeba-sheet:not(.hc-chat-on) .hc-pane { display: none !important; }
+    #pickleHelperBody.hc-body, .pickle-helper-body.hc-body { overflow: hidden !important; padding-right: 0 !important; }
+    .hc-pane { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+    .hc-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 4px 0; }
+    .hc-row { display: flex; align-items: flex-end; gap: 6px; min-width: 0; }
+    .hc-row.me { flex-direction: row-reverse; }
+    .hc-ava { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto; overflow: hidden; border: 1.5px solid #E0B34C; background: #10141B; }
+    .hc-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hc-bubble { max-width: 84%; min-width: 0; padding: 9px 12px; border-radius: 15px; font-size: 13px; line-height: 1.58; white-space: pre-line; overflow-wrap: anywhere; word-break: keep-all; }
+    .hc-row.bot .hc-bubble { background: var(--fill); color: var(--text); border-bottom-left-radius: 4px; }
+    .hc-row.me .hc-bubble { background: var(--key); color: var(--on-key); border-bottom-right-radius: 4px; }
+    .hc-chips { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .hc-chip { appearance: none; border: 1px solid rgba(128, 128, 128, .28); background: var(--card, var(--fill)); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; min-height: 34px; padding: 6px 11px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; max-width: 100%; text-align: left; }
+    .hc-chip:active { transform: scale(0.96); }
+    .hc-chip:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .hc-form { display: flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .hc-input { flex: 1 1 auto; min-width: 0; min-height: 44px; box-sizing: border-box; border: 1.5px solid rgba(128, 128, 128, .3); border-radius: 12px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; padding: 0 12px; outline: none; }
+    .hc-input::placeholder { color: var(--quiet); opacity: .9; }
+    .hc-input:focus { border-color: transparent; box-shadow: 0 0 0 2px var(--key); }
+    .hc-send { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; border: 0; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; font-size: 17px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .hc-send:active { transform: scale(0.95); }
+    .hc-links { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .hc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 11px; border-radius: 10px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 800; text-decoration: none; border: 1px solid rgba(128, 128, 128, .2); }
+    .hc-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); text-align: center; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1171,7 +1211,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title" data-i18n="docTitle">배당금월급계산기</h1>
-          <span class="ver-badge">v1.1.0</span>
+          <span class="ver-badge">v1.2.0</span>
         </div>
         <p class="hero-sub" data-i18n="hero.sub">목표 월 배당금까지 필요한 투자 원금과 잠자는 동안 버는 배당월급을 1초에 계산해요.</p>
       </div>
@@ -1550,6 +1590,10 @@
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
       </div>
+      <div class="haeba-tabs" id="haebaTabs" role="tablist">
+        <button class="haeba-tab active" type="button" role="tab" data-htab="faq" id="haebaTabFaq">자주 묻는 질문</button>
+        <button class="haeba-tab" type="button" role="tab" data-htab="chat" id="haebaTabChat">해바챗</button>
+      </div>
       <p class="haeba-lead" data-i18n="helper.lead">궁금한 것을 1줄로 검색하면 바로 답해 드려요.</p>
       <div class="haeba-search-row">
         <span class="haeba-search-ico" aria-hidden="true">🔎</span>
@@ -1569,6 +1613,19 @@
         <a class="haeba-cta secondary" id="helperTryPro" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer"><span data-i18n="helper.tryPro">AZC X pro 무료 체험 →</span></a>
       </div>
       <p class="haeba-note" data-i18n="helper.note">※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.</p>
+      <div class="hc-pane" id="hcPane">
+        <div class="hc-log" id="hcLog" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div class="hc-chips" id="hcChips" role="group" aria-label="빠른 질문"></div>
+        <div class="hc-form">
+          <input class="hc-input" id="hcInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="궁금한 걸 물어보세요" aria-label="해바챗에게 질문하기">
+          <button class="hc-send" id="hcSend" type="button" aria-label="보내기">➤</button>
+        </div>
+        <div class="hc-links">
+          <a class="hc-link" id="hcLinkChat" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer">전체 해바 챗 열기 →</a>
+          <a class="hc-link" id="hcLinkLounge" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer">AZC 라운지 (카톡) →</a>
+        </div>
+        <p class="hc-note" id="hcNote"></p>
+      </div>
     </div>
   </div>
 
@@ -2948,6 +3005,7 @@
         if (k) chips[i].textContent = t(k);
       }
       renderHelper(helperQuery);
+      try { hcSetLang(state.lang); } catch (e) {}
     }
     function bindHelper() {
       el("btnHaebaHelper").addEventListener("click", function () {
@@ -2970,6 +3028,281 @@
       }
       el("helperAskHaeba").addEventListener("click", function () { gaEvent("haeba_helper_cta", { target: "chat" }); });
       el("helperTryPro").addEventListener("click", function () { gaEvent("haeba_helper_cta", { target: "pro" }); });
+      hcBindTabs();
+    }
+
+
+    /* ===== v1.2.0: 🌻 해바챗 — 해바 도우미 안 미니 채팅 탭 (클라이언트 즉답 · API 비용 0) ===== */
+    var HC_APP = "dividend";
+    var HC_LANG_AUTO = false;
+    var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 배당금월급계산기 사용법·세율·계산 공식을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 15.4, DRIP, 원금)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["세율 차이", "필요 원금 공식", "지금 내 계산", "통화 바꾸기", "DRIP 복리"], "altChips": ["세전 세후 차이", "지금 입력값 결과", "통화 바꾸기", "앱 설치 방법"], "hello": "안녕하세요! 🌻 배당금월급계산기에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "tabFaq": "자주 묻는 질문", "tabChat": "해바챗", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about the Dividend Monthly Calculator — tax rates, formulas, or how to use it.", "ph": "Ask me anything (e.g. 15.4, DRIP, capital)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Results are for reference only and do not guarantee returns.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Tax by country", "Capital formula", "My current result", "Switch currency", "DRIP compounding"], "altChips": ["Pre-tax vs after-tax", "My current numbers", "Switch currency", "How to install"], "hello": "Hello! 🌻 Ask me anything about the Dividend Monthly Calculator.", "thanks": "You're welcome! Ask me anytime 🌻", "tabFaq": "FAQ", "tabChat": "Haeba Chat", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 配当金月給計算機の使い方・税率・計算式をすぐにお答えします。下の質問を押すか、直接入力してください。", "ph": "知りたいことを入力（例: 15.4、DRIP、元本）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 計算結果は投資参考用で、収益を保証しません。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["国の税率", "必要元本の式", "今の計算結果", "通貨切替", "DRIP複利"], "altChips": ["税引前・税引後", "今の入力値", "通貨切替", "インストール方法"], "hello": "こんにちは！ 🌻 配当金月給計算機について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "tabFaq": "よくある質問", "tabChat": "ヘバチャット", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
+    var HC_QA = [{"id": "formula", "k": ["필요 원금", "필요원금", "원금", "공식", "계산법", "어떻게 계산", "역산", "얼마나 필요", "얼마 필요", "필요한 돈", "목표 달성 계산", "formula", "capital", "how much", "calculate", "required", "reverse", "必要元本", "元本", "計算式", "逆算", "いくら必要", "計算方法"], "q": {"ko": "필요한 투자 원금은 어떻게 계산하나요?", "en": "How is the required capital calculated?", "ja": "必要な投資元本はどう計算しますか？"}, "a": {"ko": "필요한 투자 원금 = 연 배당금 ÷ 연 배당수익률이에요.\n· 세전 기준: 목표 월 배당금 × 12 ÷ 수익률\n· 세후 기준: 목표 월 배당금을 (1 − 세율)로 나눠 세전 월 배당금으로 바꾼 뒤 × 12 ÷ 수익률\n예) 목표 월 100만 원 · 연 6.0% · 세전이면 연 1,200만 ÷ 0.06 = 2억 원이에요.", "en": "Required capital = annual dividends ÷ annual yield.\n· Pre-tax: target monthly dividend × 12 ÷ yield\n· After-tax: divide the target by (1 − tax rate) to get the pre-tax monthly dividend, then × 12 ÷ yield\nExample: target 1,000,000 a month at a 6.0% yield (pre-tax) → 12,000,000 ÷ 0.06 = 200,000,000.", "ja": "必要投資元本 = 年間配当 ÷ 年間配当利回りです。\n・税引前：目標月配当 × 12 ÷ 利回り\n・税引後：目標月配当を (1 − 税率) で割って税引前の月配当に直し、× 12 ÷ 利回り\n例）目標月100万・年6.0%・税引前 → 年1,200万 ÷ 0.06 = 2億円"}}, {"id": "live", "k": ["지금", "현재", "내 계산", "내계산", "내 값", "내값", "입력값", "입력한", "결과가 얼마", "얼마인데", "내 결과", "내결과", "current", "my result", "my numbers", "right now", "my inputs", "now", "今の", "現在", "入力値", "今の結果", "いくら"], "q": {"ko": "지금 입력한 값으로 결과가 얼마인가요?", "en": "What is my result with the current inputs?", "ja": "今の入力値での結果はいくらですか？"}, "a": {"ko": "", "en": "", "ja": ""}}, {"id": "custom_tax", "k": ["세율 직접", "직접 입력", "직접입력", "세율 바꾸", "세율 수정", "세율 변경", "세율 고치", "내 세율", "소득 구간", "isa", "nisa", "종합과세", "custom tax", "edit tax", "change tax", "my tax rate", "bracket", "税率変更", "税率入力", "直接入力", "修正", "所得"], "q": {"ko": "세율을 직접 바꿀 수 있나요?", "en": "Can I change the tax rate myself?", "ja": "税率は自分で変更できますか？"}, "a": {"ko": "네! '세후'를 고르면 세율 옆 입력칸에서 직접 고칠 수 있고, KR 15.4% · US 15% · JP 20.315% 칩을 누르면 그 세율로 바로 바뀌어요. 직접 수정한 세율은 기억되고 ↺ 버튼으로 기본값으로 되돌릴 수 있어요. ISA·NISA 같은 비과세 계좌는 해당 세율을 0으로 넣어 보세요.", "en": "Yes. Pick 'After tax' and edit the number next to the tax rate, or tap the KR 15.4% · US 15% · JP 20.315% chips. Your custom rate is remembered and ↺ restores the default. For tax-free accounts like ISA or NISA, enter 0.", "ja": "はい。「税引後」を選ぶと税率の横の入力欄で直接変更でき、KR 15.4%・US 15%・JP 20.315% のチップを押すとその税率になります。変更した税率は記憶され、↺ で既定値に戻せます。ISA・NISA など非課税口座は 0 を入力してください。"}}, {"id": "disclaimer", "k": ["보장", "수익보장", "안전한", "위험", "투자 책임", "참고용", "믿어도", "괜찮아", "손해", "보장되나", "guarantee", "guaranteed", "risk", "safe", "disclaimer", "reliable", "保証", "危険", "参考", "責任", "安全"], "q": {"ko": "이 계산 결과를 믿고 투자해도 되나요?", "en": "Can I rely on these results to invest?", "ja": "この計算結果を信じて投資しても大丈夫ですか？"}, "a": {"ko": "계산 결과는 투자 참고용 정보이며 수익을 보장하지 않아요. 예시 수익률(3.5·3.8·6.0·8.5%)도 실제 수익이 아니에요. 세금은 금융소득 종합과세·계좌 유형에 따라 달라질 수 있고, 투자 판단과 책임은 투자자 본인에게 있어요.", "en": "The results are reference information only and returns are not guaranteed. The example yields (3.5·3.8·6.0·8.5%) are not actual returns. Taxes can differ with comprehensive taxation and account type, and every investment decision and its responsibility is the investor's own.", "ja": "計算結果は投資参考用の情報で、収益を保証しません。例示利回り(3.5・3.8・6.0・8.5%)も実際の収益ではありません。税金は総合課税や口座の種類で変わり、投資の判断と責任は投資家ご自身にあります。"}}, {"id": "start", "k": ["사용법", "어떻게 써", "어떻게 사용", "시작", "처음", "뭐부터", "순서", "어떻게 하", "쓰는 법", "how to use", "how do i use", "start", "begin", "guide", "tutorial", "使い方", "どうやって", "始め", "最初", "手順"], "q": {"ko": "이 계산기는 어떻게 사용하나요?", "en": "How do I use this calculator?", "ja": "この計算機はどう使いますか？"}, "a": {"ko": "① 통화(₩ KRW · $ USD · ¥ JPY)를 고르면 그 나라 기본 세율이 자동으로 맞춰져요.\n② '목표 월 배당금'과 '연 배당수익률'을 입력하거나 프리셋을 눌러요.\n③ 세전/세후를 고르면 필요한 투자 원금과 월·일·시급이 바로 나와요.\n④ 복리(DRIP) 도달 시뮬레이터에서 현재 투자금·매월 추가 투자금·재투자를 넣으면 목표까지 걸리는 기간을 계산해요.", "en": "① Pick a currency (₩ KRW · $ USD · ¥ JPY) and the country's default tax rate follows automatically.\n② Enter a target monthly dividend and an annual yield, or tap a preset.\n③ Choose pre-tax or after-tax to see the required capital and the monthly · daily · hourly payout.\n④ In the DRIP simulator, enter your current capital, monthly contribution and reinvest toggle to see how long until you reach the goal.", "ja": "① 通貨(₩ KRW・$ USD・¥ JPY)を選ぶと、その国の基本税率が自動で合います。\n②「目標月配当」と「年間配当利回り」を入力するか、プリセットを押します。\n③ 税引前／税引後を選ぶと、必要投資元本と月・日・時給がすぐ出ます。\n④ DRIPシミュレーターで現在の投資金・毎月の追加投資金・再投資を入れると、目標までの期間を計算します。"}}, {"id": "save", "k": ["저장", "기억", "다음에", "꺼지면", "유지", "남아", "초기화", "지워", "localstorage", "save", "saved", "remember", "persist", "reset", "clear", "保存", "記憶", "リセット", "初期化", "残る"], "q": {"ko": "입력한 값은 저장되나요?", "en": "Are my inputs saved?", "ja": "入力した値は保存されますか？"}, "a": {"ko": "네, 이 기기 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않고, 다음에 열면 목표·수익률·통화·세율이 그대로 남아 있어요. 초기화는 브라우저의 사이트 데이터를 지우면 돼요.", "en": "Yes — only in this device's browser (localStorage). Nothing is sent to a server, and your target, yield, currency and tax rate are still there next time you open it. To reset, clear the site data in your browser.", "ja": "はい、この端末のブラウザ(localStorage)にだけ保存されます。サーバーには送られず、次に開いても目標・利回り・通貨・税率がそのまま残ります。初期化はブラウザのサイトデータを消去してください。"}}];
+    var hcMsgs = [];
+    var hcLang = "ko";
+    var hcDraft = "";
+    var hcChipsCur = null;
+    function hcInitLang() {
+      if (!HC_LANG_AUTO) return "ko";
+      var n = String((typeof navigator !== "undefined" && navigator.language) || "ko").toLowerCase();
+      if (n.indexOf("ja") === 0) return "ja";
+      if (n.indexOf("en") === 0) return "en";
+      return "ko";
+    }
+    hcLang = hcInitLang();
+
+    function hcT(k) {
+      var d = HC_I18N[hcLang] || HC_I18N.ko;
+      if (d && d[k] != null) return d[k];
+      return (HC_I18N.ko && HC_I18N.ko[k] != null) ? HC_I18N.ko[k] : "";
+    }
+    function hcPlain(s) { return String(s == null ? "" : s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+    function hcNorm(s) {
+      var x = String(s == null ? "" : s).toLowerCase();
+      x = x.replace(/아저씨\s*엑스|아저씨\s*x|아저씨x|아저씨\s*크스|아져씨\s*x|완전\s*cx|완전\s*씨엑스|완전\s*cx|rjcx|azc[\s_-]*x/g, "azcx");
+      return x.replace(/[\s.,!?~"'`·…()\[\]{}:;\/\\_+\-*&%#$@^|=<>,]+/g, "");
+    }
+    function hcTokens(q) {
+      var raw = String(q == null ? "" : q).split(/[\s.,!?~"'`·…()\[\]{}:;\/\\_+\-*&%#$@^|=<>,]+/);
+      var out = [], i, tk;
+      for (i = 0; i < raw.length; i++) {
+        tk = hcNorm(raw[i]);
+        if (tk.length >= 2) out.push(tk);
+      }
+      return out;
+    }
+    function hcSim(a, b) {
+      a = hcNorm(a); b = hcNorm(b);
+      if (a.length < 2 || b.length < 2) return 0;
+      var m = {}, n = 0, i, g;
+      for (i = 0; i < a.length - 1; i++) { g = a.substr(i, 2); m[g] = (m[g] || 0) + 1; }
+      for (i = 0; i < b.length - 1; i++) { g = b.substr(i, 2); if (m[g]) { m[g]--; n++; } }
+      return (2 * n) / ((a.length - 1) + (b.length - 1));
+    }
+    function hcItemQ(it) { return (it.q && (it.q[hcLang] || it.q.ko)) || it._q || ""; }
+    function hcItemA(it) { return (it.a && (it.a[hcLang] || it.a.ko)) || it._a || ""; }
+    function hcHay(it) {
+      var k = (it.k || []).join(" ");
+      return hcNorm(k + " " + hcItemQ(it) + " " + hcItemA(it));
+    }
+    function hcExtra() { return (typeof hcAppExtra === "function") ? hcAppExtra() : []; }
+    function hcAll() { return HC_QA.concat(hcExtra()); }
+    function hcScore(it, nq, toks) {
+      var sc = 0, i, k, hit = 0, hay = hcHay(it), ks = it.k || [];
+      for (i = 0; i < ks.length; i++) {
+        k = hcNorm(ks[i]);
+        if (k && k.length >= 2 && nq.indexOf(k) !== -1) sc += 4 + Math.min(8, k.length);
+      }
+      for (i = 0; i < toks.length; i++) {
+        if (hay.indexOf(toks[i]) !== -1) { hit++; sc += 3; }
+      }
+      if (toks.length && hit === toks.length) sc += 2;
+      var qtext = hcNorm(hcItemQ(it));
+      if (qtext && nq.length >= 2 && qtext.indexOf(nq) !== -1) sc += 3;
+      if (qtext && nq.length >= 3) {
+        var sim = hcSim(nq, qtext);
+        if (sim >= 0.34) sc += Math.round(sim * 6);
+      }
+      return sc;
+    }
+    function hcPick(q) {
+      var nq = hcNorm(q), toks = hcTokens(q);
+      if (!nq) return null;
+      var items = hcAll(), best = null, bestSc = 0, i, sc;
+      for (i = 0; i < items.length; i++) {
+        sc = hcScore(items[i], nq, toks);
+        if (sc > bestSc) { bestSc = sc; best = items[i]; }
+      }
+      if (best && bestSc >= 6) return best;
+      var s = String(q).trim();
+      if (/^(안녕|하이|헬로|반가|hi|hello|hey|こんにちは|やあ|おはよう)/i.test(s)) return { id: "__hello" };
+      if (/(고마워|고맙|감사|thank|ありがと)/i.test(s)) return { id: "__thanks" };
+      if (best && bestSc >= 4) return best;
+      return null;
+    }
+    function hcTrack(params) {
+      try {
+        if (typeof window.gtag === "function") {
+          var p = { app: HC_APP };
+          for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; }
+          window.gtag("event", "haeba_mini_chat", p);
+        }
+      } catch (e) {}
+    }
+    function hcRender() {
+      var log = document.getElementById("hcLog");
+      if (!log) return;
+      log.innerHTML = "";
+      for (var i = 0; i < hcMsgs.length; i++) {
+        var m = hcMsgs[i];
+        var row = document.createElement("div");
+        row.className = "hc-row " + (m.r === "m" ? "me" : "bot");
+        if (m.r !== "m") {
+          var av = document.createElement("span");
+          av.className = "hc-ava";
+          av.setAttribute("aria-hidden", "true");
+          var im = document.createElement("img");
+          im.src = "haeba-helper.png"; im.alt = "";
+          av.appendChild(im);
+          row.appendChild(av);
+        }
+        var b = document.createElement("div");
+        b.className = "hc-bubble";
+        b.textContent = (m.r === "b" && m.w) ? hcT("welcome") : m.t;
+        row.appendChild(b);
+        log.appendChild(row);
+      }
+      var chipsBox = document.getElementById("hcChips");
+      if (chipsBox) {
+        chipsBox.innerHTML = "";
+        var list = hcChipsCur || hcT("chips") || [];
+        for (var c = 0; c < list.length; c++) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hc-chip";
+          btn.textContent = list[c];
+          (function (qq) { btn.addEventListener("click", function () { hcAsk(qq, "chip"); }); })(list[c]);
+          chipsBox.appendChild(btn);
+        }
+      }
+      log.scrollTop = log.scrollHeight;
+    }
+    function hcApplyLabels() {
+      var inp = document.getElementById("hcInput");
+      if (inp) { inp.placeholder = hcT("ph"); inp.setAttribute("aria-label", hcT("ph")); }
+      var send = document.getElementById("hcSend");
+      if (send) send.setAttribute("aria-label", hcT("send"));
+      var note = document.getElementById("hcNote");
+      if (note) note.textContent = hcT("note");
+      var l1 = document.getElementById("hcLinkChat");
+      if (l1) l1.textContent = hcT("linkChat");
+      var l2 = document.getElementById("hcLinkLounge");
+      if (l2) l2.textContent = hcT("linkLounge");
+      var log = document.getElementById("hcLog");
+      if (log) log.setAttribute("aria-label", hcT("logAria"));
+      var ch = document.getElementById("hcChips");
+      if (ch) ch.setAttribute("aria-label", hcT("chipsAria"));
+      var tf = document.getElementById("haebaTabFaq");
+      if (tf) tf.textContent = hcT("tabFaq");
+      var tc = document.getElementById("haebaTabChat");
+      if (tc) tc.textContent = hcT("tabChat");
+      hcRender();
+    }
+    function hcDetectTextLang(t) {
+      t = String(t || "");
+      if (/[\u3040-\u30FF]/.test(t)) return "ja";
+      if (/[\uAC00-\uD7A3]/.test(t)) return "ko";
+      var w = t.match(/[A-Za-z]{2,}/g) || [];
+      if (w.length >= 2) return "en";
+      return "";
+    }
+    function hcAsk(raw, via) {
+      var q = String(raw == null ? "" : raw).trim();
+      if (!q) return;
+      if (HC_LANG_AUTO) {
+        var det = hcDetectTextLang(q);
+        if (det && det !== hcLang) { hcLang = det; hcChipsCur = null; }
+      }
+      hcMsgs.push({ r: "m", t: q });
+      var it = hcPick(q);
+      var text = "";
+      if (it && it.id === "__hello") text = hcT("hello");
+      else if (it && it.id === "__thanks") text = hcT("thanks");
+      else if (it) {
+        if (typeof hcAppLive === "function") text = hcAppLive(it.id, hcLang) || "";
+        if (!text) text = hcItemA(it);
+      }
+      if (!text) text = hcT("fallback");
+      hcMsgs.push({ r: "b", t: text });
+      hcChipsCur = (it && it.id !== "__hello" && it.id !== "__thanks" && text !== hcT("fallback")) ? null : (hcT("altChips") || null);
+      hcTrack({ via: via || "input", hit: (it && text !== hcT("fallback")) ? "y" : "n", lang: hcLang });
+      hcApplyLabels();
+      var inp2 = document.getElementById("hcInput");
+      if (inp2) { inp2.value = ""; hcDraft = ""; }
+    }
+    function hcAfterRender() {
+      var inp = document.getElementById("hcInput");
+      if (inp) {
+        inp.value = hcDraft;
+        inp.addEventListener("input", function () { hcDraft = inp.value; });
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); hcAsk(inp.value, "input"); }
+        });
+      }
+      var send = document.getElementById("hcSend");
+      if (send) send.addEventListener("click", function () { hcAsk(inp ? inp.value : "", "input"); });
+      if (!hcMsgs.length || hcMsgs[0].r !== "b") hcMsgs.unshift({ r: "b", t: "", w: 1 });
+      hcApplyLabels();
+    }
+    function hcSetLang(lang) {
+      if (!HC_I18N[lang]) lang = "ko";
+      if (hcLang !== lang) hcChipsCur = null;
+      hcLang = lang;
+      hcApplyLabels();
+    }
+    function hcPaneHtml() {
+      return '<div class="hc-pane" id="hcPane">'
+        + '<div class="hc-log" id="hcLog" role="log" aria-live="polite" aria-relevant="additions"></div>'
+        + '<div class="hc-chips" id="hcChips" role="group"></div>'
+        + '<div class="hc-form">'
+        + '<input class="hc-input" id="hcInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="">'
+        + '<button class="hc-send" id="hcSend" type="button" aria-label="보내기">➤</button>'
+        + '</div>'
+        + '<div class="hc-links">'
+        + '<a class="hc-link" id="hcLinkChat" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer"></a>'
+        + '<a class="hc-link" id="hcLinkLounge" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer"></a>'
+        + '</div>'
+        + '<p class="hc-note" id="hcNote"></p>'
+        + '</div>';
+    }
+
+    function hcAppExtra() {
+      var out = [];
+      try {
+        for (var i = 1; i <= HELPER_COUNT; i++) {
+          out.push({ id: "faq" + i, k: String(t("helper.faq" + i + ".k") || "").split(/\s+/), _q: t("helper.faq" + i + ".q"), _a: t("helper.faq" + i + ".a") });
+        }
+      } catch (e) {}
+      return out;
+    }
+    function hcAppLive(id, lang) {
+      if (id !== "live") return "";
+      try {
+        var r = compute();
+        lang = lang || state.lang || "ko";
+        var modeTxt = state.tax === "net"
+          ? (lang === "ko" ? "세후 기준" : lang === "ja" ? "税引後基準" : "after-tax basis")
+          : (lang === "ko" ? "세전 기준" : lang === "ja" ? "税引前基準" : "pre-tax basis");
+        var amt = fmtBig(state.target, lang);
+        var pr = isFinite(r.principal) ? fmtBig(r.principal, lang) : "—";
+        var hr = fmtUnit(r.hourly, lang);
+        var mo = fmtUnit(r.netMonthly, lang);
+        if (lang === "ja") return "今の入力は 目標月配当 " + amt + "・年配当利回り " + state.yieldPct.toFixed(1) + "％・" + modeTxt + "・税率 " + taxPctStr() + "％ です。この条件なら必要投資元本は約 " + pr + "、税引後の月額は " + mo + "、眠っている間の時給は約 " + hr + " です。";
+        if (lang === "en") return "Your current inputs: target monthly dividend " + amt + ", annual yield " + state.yieldPct.toFixed(1) + "%, " + modeTxt + ", tax rate " + taxPctStr() + "%. That needs about " + pr + " in capital, pays " + mo + " a month after tax, and about " + hr + " per hour while you sleep.";
+        return "지금 입력된 값은 목표 월 배당금 " + amt + " · 연 배당수익률 " + state.yieldPct.toFixed(1) + "% · " + modeTxt + " · 세율 " + taxPctStr() + "% 예요. 이 조건이면 필요한 투자 원금은 약 " + pr + ", 세후 월 배당금은 " + mo + ", 잠자는 동안 시급은 약 " + hr + " 예요.";
+      } catch (e) { return ""; }
+    }
+    function hcSetTab(tab) {
+      var sheet = document.querySelector("#helperBackdrop .haeba-sheet");
+      if (sheet) sheet.classList.toggle("hc-chat-on", tab === "chat");
+      var tabs = document.querySelectorAll("#haebaTabs .haeba-tab");
+      for (var i = 0; i < tabs.length; i++) {
+        var on = tabs[i].getAttribute("data-htab") === tab;
+        tabs[i].classList.toggle("active", on);
+        tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      hcApplyLabels();
+    }
+    function hcBindTabs() {
+      var tabs = document.querySelectorAll("#haebaTabs .haeba-tab");
+      for (var i = 0; i < tabs.length; i++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            hcSetTab(b.getAttribute("data-htab"));
+            try { gaEvent("haeba_helper_tab", { tab: b.getAttribute("data-htab") }); } catch (e) {}
+          });
+        })(tabs[i]);
+      }
+      hcAfterRender();
     }
 
     function bindEvents() {

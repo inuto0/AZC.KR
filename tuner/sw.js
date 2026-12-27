@@ -1,5 +1,5 @@
-/* 피아노조율사 v1.2.0 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
-const CACHE_NAME = "azc-tuner-v1.2.0";
+/* 피아노조율사 v1.3.0 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
+const CACHE_NAME = "azc-tuner-v1.3.0";
 const SCOPE_PATH = "/tuner/";
 const SHELL = [
   "/tuner/",

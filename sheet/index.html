@@ -1689,6 +1689,46 @@
     @media (prefers-color-scheme: dark) {
       .icon-notice-warn { border-color: rgba(245, 166, 35, 0.34); }
     }
+    /* ===== v1.2.0: 🌻 해바챗 탭 — 해바 도우미 안 미니 채팅 (클라이언트 즉답 · API 비용 0) ===== */
+    #pickleHelperTabs { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    #pickleHelperTabs::-webkit-scrollbar { display: none; }
+    #pickleHelperTabs .pickle-helper-tab { flex: 0 0 auto !important; white-space: nowrap; }
+    .haeba-tabs { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; border-bottom: 1px solid rgba(128, 128, 128, .18); flex-shrink: 0; scrollbar-width: none; }
+    .haeba-tabs::-webkit-scrollbar { display: none; }
+    .haeba-tab { appearance: none; border: 0; background: transparent; color: var(--quiet); font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px 9px; white-space: nowrap; cursor: pointer; position: relative; flex: 0 0 auto; -webkit-tap-highlight-color: transparent; }
+    .haeba-tab.active { color: var(--text); font-weight: 800; }
+    .haeba-tab.active::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -2px; height: 2.5px; border-radius: 999px; background: var(--text); }
+    .haeba-sheet.hc-chat-on .haeba-lead,
+    .haeba-sheet.hc-chat-on .haeba-search-row,
+    .haeba-sheet.hc-chat-on .haeba-chips,
+    .haeba-sheet.hc-chat-on .haeba-faq,
+    .haeba-sheet.hc-chat-on .haeba-empty,
+    .haeba-sheet.hc-chat-on .haeba-actions,
+    .haeba-sheet.hc-chat-on .haeba-note { display: none !important; }
+    .haeba-sheet:not(.hc-chat-on) .hc-pane { display: none !important; }
+    #pickleHelperBody.hc-body, .pickle-helper-body.hc-body { overflow: hidden !important; padding-right: 0 !important; }
+    .hc-pane { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+    .hc-log { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 4px 0; }
+    .hc-row { display: flex; align-items: flex-end; gap: 6px; min-width: 0; }
+    .hc-row.me { flex-direction: row-reverse; }
+    .hc-ava { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto; overflow: hidden; border: 1.5px solid #E0B34C; background: #10141B; }
+    .hc-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hc-bubble { max-width: 84%; min-width: 0; padding: 9px 12px; border-radius: 15px; font-size: 13px; line-height: 1.58; white-space: pre-line; overflow-wrap: anywhere; word-break: keep-all; }
+    .hc-row.bot .hc-bubble { background: var(--fill); color: var(--text); border-bottom-left-radius: 4px; }
+    .hc-row.me .hc-bubble { background: var(--key); color: var(--on-key); border-bottom-right-radius: 4px; }
+    .hc-chips { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .hc-chip { appearance: none; border: 1px solid rgba(128, 128, 128, .28); background: var(--card, var(--fill)); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; min-height: 34px; padding: 6px 11px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; max-width: 100%; text-align: left; }
+    .hc-chip:active { transform: scale(0.96); }
+    .hc-chip:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .hc-form { display: flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .hc-input { flex: 1 1 auto; min-width: 0; min-height: 44px; box-sizing: border-box; border: 1.5px solid rgba(128, 128, 128, .3); border-radius: 12px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; padding: 0 12px; outline: none; }
+    .hc-input::placeholder { color: var(--quiet); opacity: .9; }
+    .hc-input:focus { border-color: transparent; box-shadow: 0 0 0 2px var(--key); }
+    .hc-send { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; border: 0; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: #111214; font-size: 17px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .hc-send:active { transform: scale(0.95); }
+    .hc-links { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; min-width: 0; }
+    .hc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 11px; border-radius: 10px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 800; text-decoration: none; border: 1px solid rgba(128, 128, 128, .2); }
+    .hc-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); text-align: center; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1707,7 +1747,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.1.10</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.2.0</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -2297,6 +2337,7 @@
         <button class="pickle-helper-tab active" type="button" role="tab" data-phtab="about">악보집 소개</button>
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="tune">A4 조율 · 연습</button>
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="pack">확장팩 안내</button>
+        <button class="pickle-helper-tab" type="button" role="tab" data-phtab="chat">해바챗</button>
       </div>
       <div class="pickle-helper-search-wrap">
         <input class="pickle-helper-search" id="pickleHelperSearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="질문 키워드 검색 (예: 선물, 등록, 초록, 만료)" aria-label="질문 키워드 검색">
@@ -3932,7 +3973,7 @@
       ko: {
         title: `해바 도우미`,
         close: `닫기`,
-        tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내` },
+        tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
         faqNoMatch: `찾는 답이 없나요? 아래 피클에서 직접 물어보세요!`,
         faq: [
@@ -4062,7 +4103,7 @@
       en: {
         title: `Haeba Helper`,
         close: `Close`,
-        tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack` },
+        tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
         faqNoMatch: `No answer found? Ask Pickle directly below!`,
         faq: [
@@ -4192,7 +4233,7 @@
       ja: {
         title: `ヘバアシスタント`,
         close: `閉じる`,
-        tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内` },
+        tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
         faqNoMatch: `答えが見つかりませんか？下のPickleに直接聞いてみてください！`,
         faq: [
@@ -4798,6 +4839,241 @@
       psUpdateLifetimeDom();
     }
     let pickleHelperTab = "about";
+
+    /* ===== v1.2.0: 🌻 해바챗 — 해바 도우미 안 미니 채팅 탭 (클라이언트 즉답 · API 비용 0) ===== */
+    var HC_APP = "sheet";
+    var HC_LANG_AUTO = false;
+    var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 AZC 악보집의 무료 범위·선물 코드·연습 기능을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 선물 코드, 확장팩, 연습)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 악보·연습 기록은 이 기기에만 저장돼요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["선물 코드", "무료 곡 수", "확장팩 가격", "연습 모드", "백업"], "altChips": ["YT2027 선물", "무료 곡 수", "메트로놈·조율", "백업"], "hello": "안녕하세요! 🌻 AZC 악보집에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about AZC Sheet Music — free range, gift codes and practice tools.", "ph": "Ask me anything (e.g. gift code, pack, practice)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Your songs and practice records stay on this device only.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Gift codes", "Free song count", "Expansion price", "Practice mode", "Backup"], "altChips": ["YT2027 gift", "Free song count", "Metronome · tuning", "Backup"], "hello": "Hello! 🌻 Ask me anything about AZC Sheet Music.", "thanks": "You're welcome! Ask me anytime 🌻", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 AZC 楽譜集の無料範囲・ギフトコード・練習機能をすぐにお答えします。", "ph": "知りたいことを入力（例: ギフトコード、拡張パック、練習）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 楽譜・練習記録はこの端末にのみ保存されます。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["ギフトコード", "無料曲数", "拡張パック価格", "練習モード", "バックアップ"], "altChips": ["YT2027 ギフト", "無料曲数", "メトロノーム・調律", "バックアップ"], "hello": "こんにちは！ 🌻 AZC 楽譜集について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
+    var HC_QA = [{"id": "gifts", "k": ["선물", "선물코드", "코드", "yt2027", "azc2027", "무료이용권", "이용권", "쿠폰", "1년", "매직링크", "gift", "gift code", "code", "coupon", "free pass", "one year", "ギフト", "ギフトコード", "コード", "クーポン", "無料利用券", "1年"], "q": {"ko": "선물 코드(YT2027 · AZC2027)는 어떻게 쓰나요?", "en": "How do the gift codes (YT2027 · AZC2027) work?", "ja": "ギフトコード（YT2027・AZC2027）はどう使いますか？"}, "a": {"ko": "공용 선물 코드는 두 가지예요.\n· YT2027 — 영통피아노조율·청기와가든 고객님 선물\n· AZC2027 — azc.kr 새해 선물\n둘 다 2027년 1월 31일까지 등록할 수 있고, 등록일부터 365일(1년) 동안 무료로 써요. ≡ 메뉴의 '🎁 선물 코드로 활성화'에 코드를 넣거나 https://www.azc.kr/sheet/?gift=YT2027 (AZC2027은 /sheet/?gift=AZC2027) 링크를 누르면 바로 활성화돼요. 정확한 만료일은 ≡ 메뉴의 선물 카드에서 확인할 수 있어요.", "en": "There are two shared gift codes:\n· YT2027 — gift for Yeongtong Piano · Chungkiwa Garden customers\n· AZC2027 — azc.kr New Year gift\nBoth can be registered until Jan 31, 2027, and give you 365 days (one year) free from the day you register. Enter the code in ≡ menu → '🎁 Activate with gift code', or open https://www.azc.kr/sheet/?gift=YT2027 (/sheet/?gift=AZC2027 for AZC2027). The exact expiry date is shown on the gift card in the ≡ menu.", "ja": "共通ギフトコードは2種類です。\n・YT2027 — ヨントンピアノ調律・青瓦庭園のお客様へのギフト\n・AZC2027 — azc.kr 新年ギフト\nどちらも2027年1月31日まで登録でき、登録日から365日（1年）無料で使えます。≡メニューの「🎁 ギフトコードで有効化」にコードを入れるか、https://www.azc.kr/sheet/?gift=YT2027（AZC2027は /sheet/?gift=AZC2027）を押すとすぐ有効になります。正確な期限は≡メニューのギフトカードで確認できます。"}}, {"id": "free", "k": ["무료 곡", "무료곡", "무료 범위", "무료범위", "몇 곡", "몇곡", "곡 수", "곡수", "pd", "50곡", "20곡", "무료로 몇", "free", "free song", "how many songs", "song count", "50 songs", "20 songs", "無料", "無料曲", "何曲", "曲数", "50曲", "20曲"], "q": {"ko": "무료로는 몇 곡까지 쓸 수 있나요?", "en": "How many songs can I use for free?", "ja": "無料では何曲まで使えますか？"}, "a": {"ko": "무료는 PD(퍼블릭 도메인) 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이에요. 확장팩이 열리면 PD 전체 100곡+와 내 곡 무제한이 돼요.", "en": "Free includes 50 public-domain (PD) songs (intro 20 · beginner 20 · intermediate 5 · advanced 5) plus 20 of your own songs. With the expansion pack, all 100+ PD songs and unlimited own songs open up.", "ja": "無料はパブリックドメイン(PD) 50曲（入門20・初級20・中級5・高級5）＋マイ曲20曲です。拡張パックが開くとPD全100曲以上とマイ曲無制限になります。"}}, {"id": "pack", "k": ["확장팩", "유료", "가격", "얼마", "10000", "10,000", "일시불", "결제", "수요 조사", "수요조사", "비용", "expansion", "pack", "price", "paid", "cost", "how much", "preorder", "拡張パック", "価格", "有料", "いくら", "支払い", "購入"], "q": {"ko": "확장팩은 얼마이고 뭐가 달라지나요?", "en": "How much is the expansion pack and what changes?", "ja": "拡張パックはいくらで、何が変わりますか？"}, "a": {"ko": "일시불 확장팩은 10,000원이에요. PD 전체 100곡+(입문·초급·중급·고급 각 25곡) · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 지금은 2027년 정식 오픈 전 수요 조사 단계라 실제 결제는 전혀 없어요. 도움말의 '확장팩 안내' 탭에서 신청할 수 있어요.", "en": "The one-time expansion pack is ₩10,000. It opens all 100+ PD songs (25 each of intro, beginner, intermediate and advanced), unlimited own songs, and encrypted PC↔phone sync. Right now it's a demand survey before the 2027 launch — no payment is taken at all. You can sign up on the 'Expansion Pack' tab in the helper.", "ja": "一括の拡張パックは10,000ウォンです。PD全100曲以上（入門・初級・中級・高級 各25曲）・マイ曲無制限・PC↔スマホ暗号化同期が開きます。今は2027年正式オープン前の需要調査段階で、実際の支払いはまったくありません。ヘルパーの「拡張パック案内」タブから申し込めます。"}}, {"id": "practice", "k": ["연습", "연습모드", "연습 진행", "연습진행", "진행 모드", "속도", "채점", "느리게", "빠르게", "연습 횟수", "연습횟수", "bpm", "완곡", "practice", "practice mode", "score", "speed", "slow", "tempo", "練習", "練習モード", "採点", "速度", "ゆっくり", "テンポ"], "q": {"ko": "연습 진행 모드는 어떻게 쓰나요?", "en": "How do I use Practice Mode?", "ja": "練習進行モードはどう使いますか？"}, "a": {"ko": "곡을 눌러 상세창을 연 뒤 '연습 진행 모드 (속도 · 채점)'를 누르면 느리게 60 · 보통 90 · 빠르게 120 속도로 연습하고 채점받을 수 있어요. 상세창의 '+1 오늘 연습'으로 오늘 연습 횟수를 올리고, 상태를 미연습 → 연습중 → 완곡으로 바꾸며 BPM·마디 메모도 남길 수 있어요.", "en": "Open a song's detail window and tap 'Practice mode (speed · score)' to practise at Slow 60 · Normal 90 · Fast 120 and get a score. '+1 today's practice' counts your practice, and you can move the status 미연습 → 연습중 → 완곡 (to do → practising → mastered) and leave BPM · bar notes.", "ja": "曲を押して詳細画面を開き、「練習進行モード（速度・採点）」を押すと、ゆっくり60・ふつう90・はやい120の速度で練習し採点を受けられます。詳細画面の「+1 今日の練習」で練習回数を増やし、状態を未練習 → 練習中 → 完了曲に変え、BPM・小節メモも残せます。"}}, {"id": "metronome", "k": ["메트로놈", "박자", "조율", "a4", "마이크", "튜닝", "음정", "기준음", "metronome", "tuner", "tuning", "mic", "microphone", "pitch", "a4 440", "メトロノーム", "調律", "マイク", "チューナー", "基準音", "音程"], "q": {"ko": "메트로놈과 A4 조율은 어디에 있나요?", "en": "Where are the metronome and A4 tuning?", "ja": "メトロノームとA4調律はどこにありますか？"}, "a": {"ko": "곡 상세창의 '🥁 메트로놈 · 🎹 조율 (A키)' 버튼에서 열려요. 조율은 기준음 A4(440·442·432·415Hz)를 고르고 '🎤 내 피아노 A4 측정'을 누른 뒤 A4 건반을 2~3초 울려 ±cents를 재요(±20 cents 이상이면 조율 필요). 마이크 측정은 웹(azc.kr/sheet/)에서 열려요.", "en": "Open it from a song's detail window with '🥁 Metronome · 🎹 Tuning (A key)'. For tuning, pick the reference A4 (440·442·432·415Hz), tap '🎤 Measure my piano A4' and hold the A4 key for 2–3 seconds — it shows ±cents (±20 cents or more means tuning is needed). Microphone measuring works on the web (azc.kr/sheet/).", "ja": "曲の詳細画面の「🥁 メトロノーム・🎹 調律（Aキー）」から開けます。調律は基準音A4（440・442・432・415Hz）を選び、「🎤 自分のピアノのA4を測定」を押してA4鍵盤を2〜3秒鳴らすと±centsを測ります（±20 cents以上なら調律が必要）。マイク測定はウェブ（azc.kr/sheet/）で使えます。"}}, {"id": "icon", "k": ["아이콘", "재설치", "새 아이콘", "안내창", "팝업", "업데이트", "icon", "reinstall", "new icon", "popup", "notice", "update", "アイコン", "再インストール", "新しいアイコン", "ポップアップ", "更新"], "q": {"ko": "새 아이콘 재설치 안내가 떴어요. 어떻게 하나요?", "en": "A new-icon reinstall notice appeared. What should I do?", "ja": "新しいアイコンの再インストール案内が出ました。どうすればいいですか？"}, "a": {"ko": "새 네이비·골드 아이콘으로 바뀌면서, 홈 화면에 이미 설치한 아이콘은 한 번 지우고 다시 설치해야 새 아이콘으로 바뀌어요. 안내 팝업의 '다시 보지 않기'를 누르면 그만 보여요. 이 안내 팝업은 웹·PWA에서만 뜨고 Pickle 미니앱에서는 뜨지 않아요.", "en": "With the new navy · gold icon, an icon already on your home screen shows the new one only after you remove it and install it again. Tap 'Don't show again' on the notice to stop seeing it. The notice appears only on the web/PWA, not in the Pickle mini-app.", "ja": "ネイビー・ゴールドの新しいアイコンになり、ホーム画面に追加済みのアイコンは一度削除して再インストールすると新しくなります。案内の「今後表示しない」を押すと出なくなります。この案内はウェブ・PWA でのみ表示され、Pickle ミニアプリでは表示されません。"}}, {"id": "backup", "k": ["백업", "내보내기", "기기 변경", "기기변경", "옮기기", "이전", "데이터 날아", "복원", "backup", "export", "transfer", "move", "restore", "migrate", "バックアップ", "エクスポート", "機種変更", "移行", "復元"], "q": {"ko": "내 곡이나 연습 기록을 백업할 수 있나요?", "en": "Can I back up my own songs or practice records?", "ja": "マイ曲や練習記録はバックアップできますか？"}, "a": {"ko": "아직 내보내기(백업) 버튼은 없어요. '내 곡'과 연습 기록은 이 기기 브라우저에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 꼭 필요한 곡은 원본 링크를 따로 적어 두세요.", "en": "There is no export (backup) button yet. 'My songs' and practice records are stored only in this device's browser. Before changing devices or deleting the app, note down the original links of songs you really need.", "ja": "エクスポート（バックアップ）ボタンはまだありません。「マイ曲」と練習記録はこの端末のブラウザにのみ保存されます。機種変更やアプリ削除の前に、必要な曲の元リンクを控えておいてください。"}}, {"id": "mysong", "k": ["내 곡 추가", "내곡", "악보 추가", "곡 추가", "링크 추가", "유튜브", "드라이브", "add song", "my song", "add link", "youtube", "drive", "マイ曲", "曲を追加", "追加", "リンク", "YouTube"], "q": {"ko": "내 곡은 어떻게 추가하나요?", "en": "How do I add my own songs?", "ja": "マイ曲はどう追加しますか？"}, "a": {"ko": "'내 곡' 탭에서 추가 버튼을 눌러 악보 링크(유튜브·드라이브 등)를 넣으면 내 곡으로 저장돼요. 무료는 내 곡 20곡까지이고, 확장팩이 열리면 무제한이에요.", "en": "In the 'My songs' tab, tap add and enter a sheet link (YouTube, Drive, etc.) — it is saved as your own song. Free allows 20 own songs; with the expansion pack it becomes unlimited.", "ja": "「マイ曲」タブで追加を押し、楽譜のリンク（YouTube・Drive など）を入れるとマイ曲として保存されます。無料は20曲まで、拡張パックが開くと無制限です。"}}, {"id": "data", "k": ["저장", "서버", "개인정보", "프라이버시", "데이터", "위치", "data", "privacy", "server", "storage", "where is my data", "保存", "サーバー", "個人情報", "データ", "プライバシー"], "q": {"ko": "데이터는 어디에 저장되며 서버로 가나요?", "en": "Where is my data stored — does it go to a server?", "ja": "データはどこに保存され、サーバーに行きますか？"}, "a": {"ko": "내 곡·연습 기록은 이 브라우저(기기)에만 저장되고 서버로 보내지 않아요. 선물 코드 확인과 확장팩 수요 조사만 서버와 통신해요.", "en": "Your songs and practice records stay in this browser (device) and are not sent to a server. Only gift-code checks and the expansion-pack demand survey talk to the server.", "ja": "マイ曲・練習記録はこのブラウザ（端末）にのみ保存され、サーバーには送られません。ギフトコードの確認と拡張パックの需要調査だけがサーバーと通信します。"}}];
+    var hcMsgs = [];
+    var hcLang = "ko";
+    var hcDraft = "";
+    var hcChipsCur = null;
+    function hcInitLang() {
+      if (!HC_LANG_AUTO) return "ko";
+      var n = String((typeof navigator !== "undefined" && navigator.language) || "ko").toLowerCase();
+      if (n.indexOf("ja") === 0) return "ja";
+      if (n.indexOf("en") === 0) return "en";
+      return "ko";
+    }
+    hcLang = hcInitLang();
+
+    function hcT(k) {
+      var d = HC_I18N[hcLang] || HC_I18N.ko;
+      if (d && d[k] != null) return d[k];
+      return (HC_I18N.ko && HC_I18N.ko[k] != null) ? HC_I18N.ko[k] : "";
+    }
+    function hcPlain(s) { return String(s == null ? "" : s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); }
+    function hcNorm(s) {
+      var x = String(s == null ? "" : s).toLowerCase();
+      x = x.replace(/아저씨\s*엑스|아저씨\s*x|아저씨x|아저씨\s*크스|아져씨\s*x|완전\s*cx|완전\s*씨엑스|완전\s*cx|rjcx|azc[\s_-]*x/g, "azcx");
+      return x.replace(/[\s.,!?~"'`·…()\[\]{}:;\/\\_+\-*&%#$@^|=<>,]+/g, "");
+    }
+    function hcTokens(q) {
+      var raw = String(q == null ? "" : q).split(/[\s.,!?~"'`·…()\[\]{}:;\/\\_+\-*&%#$@^|=<>,]+/);
+      var out = [], i, tk;
+      for (i = 0; i < raw.length; i++) {
+        tk = hcNorm(raw[i]);
+        if (tk.length >= 2) out.push(tk);
+      }
+      return out;
+    }
+    function hcSim(a, b) {
+      a = hcNorm(a); b = hcNorm(b);
+      if (a.length < 2 || b.length < 2) return 0;
+      var m = {}, n = 0, i, g;
+      for (i = 0; i < a.length - 1; i++) { g = a.substr(i, 2); m[g] = (m[g] || 0) + 1; }
+      for (i = 0; i < b.length - 1; i++) { g = b.substr(i, 2); if (m[g]) { m[g]--; n++; } }
+      return (2 * n) / ((a.length - 1) + (b.length - 1));
+    }
+    function hcItemQ(it) { return (it.q && (it.q[hcLang] || it.q.ko)) || it._q || ""; }
+    function hcItemA(it) { return (it.a && (it.a[hcLang] || it.a.ko)) || it._a || ""; }
+    function hcHay(it) {
+      var k = (it.k || []).join(" ");
+      return hcNorm(k + " " + hcItemQ(it) + " " + hcItemA(it));
+    }
+    function hcExtra() { return (typeof hcAppExtra === "function") ? hcAppExtra() : []; }
+    function hcAll() { return HC_QA.concat(hcExtra()); }
+    function hcScore(it, nq, toks) {
+      var sc = 0, i, k, hit = 0, hay = hcHay(it), ks = it.k || [];
+      for (i = 0; i < ks.length; i++) {
+        k = hcNorm(ks[i]);
+        if (k && k.length >= 2 && nq.indexOf(k) !== -1) sc += 4 + Math.min(8, k.length);
+      }
+      for (i = 0; i < toks.length; i++) {
+        if (hay.indexOf(toks[i]) !== -1) { hit++; sc += 3; }
+      }
+      if (toks.length && hit === toks.length) sc += 2;
+      var qtext = hcNorm(hcItemQ(it));
+      if (qtext && nq.length >= 2 && qtext.indexOf(nq) !== -1) sc += 3;
+      if (qtext && nq.length >= 3) {
+        var sim = hcSim(nq, qtext);
+        if (sim >= 0.34) sc += Math.round(sim * 6);
+      }
+      return sc;
+    }
+    function hcPick(q) {
+      var nq = hcNorm(q), toks = hcTokens(q);
+      if (!nq) return null;
+      var items = hcAll(), best = null, bestSc = 0, i, sc;
+      for (i = 0; i < items.length; i++) {
+        sc = hcScore(items[i], nq, toks);
+        if (sc > bestSc) { bestSc = sc; best = items[i]; }
+      }
+      if (best && bestSc >= 6) return best;
+      var s = String(q).trim();
+      if (/^(안녕|하이|헬로|반가|hi|hello|hey|こんにちは|やあ|おはよう)/i.test(s)) return { id: "__hello" };
+      if (/(고마워|고맙|감사|thank|ありがと)/i.test(s)) return { id: "__thanks" };
+      if (best && bestSc >= 4) return best;
+      return null;
+    }
+    function hcTrack(params) {
+      try {
+        if (typeof window.gtag === "function") {
+          var p = { app: HC_APP };
+          for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; }
+          window.gtag("event", "haeba_mini_chat", p);
+        }
+      } catch (e) {}
+    }
+    function hcRender() {
+      var log = document.getElementById("hcLog");
+      if (!log) return;
+      log.innerHTML = "";
+      for (var i = 0; i < hcMsgs.length; i++) {
+        var m = hcMsgs[i];
+        var row = document.createElement("div");
+        row.className = "hc-row " + (m.r === "m" ? "me" : "bot");
+        if (m.r !== "m") {
+          var av = document.createElement("span");
+          av.className = "hc-ava";
+          av.setAttribute("aria-hidden", "true");
+          var im = document.createElement("img");
+          im.src = "haeba-helper.png"; im.alt = "";
+          av.appendChild(im);
+          row.appendChild(av);
+        }
+        var b = document.createElement("div");
+        b.className = "hc-bubble";
+        b.textContent = (m.r === "b" && m.w) ? hcT("welcome") : m.t;
+        row.appendChild(b);
+        log.appendChild(row);
+      }
+      var chipsBox = document.getElementById("hcChips");
+      if (chipsBox) {
+        chipsBox.innerHTML = "";
+        var list = hcChipsCur || hcT("chips") || [];
+        for (var c = 0; c < list.length; c++) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hc-chip";
+          btn.textContent = list[c];
+          (function (qq) { btn.addEventListener("click", function () { hcAsk(qq, "chip"); }); })(list[c]);
+          chipsBox.appendChild(btn);
+        }
+      }
+      log.scrollTop = log.scrollHeight;
+    }
+    function hcApplyLabels() {
+      var inp = document.getElementById("hcInput");
+      if (inp) { inp.placeholder = hcT("ph"); inp.setAttribute("aria-label", hcT("ph")); }
+      var send = document.getElementById("hcSend");
+      if (send) send.setAttribute("aria-label", hcT("send"));
+      var note = document.getElementById("hcNote");
+      if (note) note.textContent = hcT("note");
+      var l1 = document.getElementById("hcLinkChat");
+      if (l1) l1.textContent = hcT("linkChat");
+      var l2 = document.getElementById("hcLinkLounge");
+      if (l2) l2.textContent = hcT("linkLounge");
+      var log = document.getElementById("hcLog");
+      if (log) log.setAttribute("aria-label", hcT("logAria"));
+      var ch = document.getElementById("hcChips");
+      if (ch) ch.setAttribute("aria-label", hcT("chipsAria"));
+      var tf = document.getElementById("haebaTabFaq");
+      if (tf) tf.textContent = hcT("tabFaq");
+      var tc = document.getElementById("haebaTabChat");
+      if (tc) tc.textContent = hcT("tabChat");
+      hcRender();
+    }
+    function hcDetectTextLang(t) {
+      t = String(t || "");
+      if (/[\u3040-\u30FF]/.test(t)) return "ja";
+      if (/[\uAC00-\uD7A3]/.test(t)) return "ko";
+      var w = t.match(/[A-Za-z]{2,}/g) || [];
+      if (w.length >= 2) return "en";
+      return "";
+    }
+    function hcAsk(raw, via) {
+      var q = String(raw == null ? "" : raw).trim();
+      if (!q) return;
+      if (HC_LANG_AUTO) {
+        var det = hcDetectTextLang(q);
+        if (det && det !== hcLang) { hcLang = det; hcChipsCur = null; }
+      }
+      hcMsgs.push({ r: "m", t: q });
+      var it = hcPick(q);
+      var text = "";
+      if (it && it.id === "__hello") text = hcT("hello");
+      else if (it && it.id === "__thanks") text = hcT("thanks");
+      else if (it) {
+        if (typeof hcAppLive === "function") text = hcAppLive(it.id, hcLang) || "";
+        if (!text) text = hcItemA(it);
+      }
+      if (!text) text = hcT("fallback");
+      hcMsgs.push({ r: "b", t: text });
+      hcChipsCur = (it && it.id !== "__hello" && it.id !== "__thanks" && text !== hcT("fallback")) ? null : (hcT("altChips") || null);
+      hcTrack({ via: via || "input", hit: (it && text !== hcT("fallback")) ? "y" : "n", lang: hcLang });
+      hcApplyLabels();
+      var inp2 = document.getElementById("hcInput");
+      if (inp2) { inp2.value = ""; hcDraft = ""; }
+    }
+    function hcAfterRender() {
+      var inp = document.getElementById("hcInput");
+      if (inp) {
+        inp.value = hcDraft;
+        inp.addEventListener("input", function () { hcDraft = inp.value; });
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); hcAsk(inp.value, "input"); }
+        });
+      }
+      var send = document.getElementById("hcSend");
+      if (send) send.addEventListener("click", function () { hcAsk(inp ? inp.value : "", "input"); });
+      if (!hcMsgs.length || hcMsgs[0].r !== "b") hcMsgs.unshift({ r: "b", t: "", w: 1 });
+      hcApplyLabels();
+    }
+    function hcSetLang(lang) {
+      if (!HC_I18N[lang]) lang = "ko";
+      if (hcLang !== lang) hcChipsCur = null;
+      hcLang = lang;
+      hcApplyLabels();
+    }
+    function hcPaneHtml() {
+      return '<div class="hc-pane" id="hcPane">'
+        + '<div class="hc-log" id="hcLog" role="log" aria-live="polite" aria-relevant="additions"></div>'
+        + '<div class="hc-chips" id="hcChips" role="group"></div>'
+        + '<div class="hc-form">'
+        + '<input class="hc-input" id="hcInput" type="text" autocomplete="off" enterkeyhint="send" placeholder="">'
+        + '<button class="hc-send" id="hcSend" type="button" aria-label="보내기">➤</button>'
+        + '</div>'
+        + '<div class="hc-links">'
+        + '<a class="hc-link" id="hcLinkChat" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer"></a>'
+        + '<a class="hc-link" id="hcLinkLounge" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer"></a>'
+        + '</div>'
+        + '<p class="hc-note" id="hcNote"></p>'
+        + '</div>';
+    }
+
+    function hcAppExtra() {
+      var out = [];
+      try {
+        var d = pkT();
+        var faq = d.faq || [];
+        for (var i = 0; i < faq.length; i++) {
+          out.push({ id: "faq" + i, k: faq[i].keys || [], _q: faq[i].q, _a: faq[i].a });
+        }
+      } catch (e) {}
+      return out;
+    }
     let pickleHelperQuery = "";
     let pkView = "list";
     let pkEmail = "";
@@ -4913,6 +5189,7 @@
         + '<div class="pk-notice">' + pkEsc(d.packNotice) + '</div>';
     }
     function renderPickleHelperBody(d) {
+      if (pickleHelperTab === "chat") { hcSetLang(currentLang); return hcPaneHtml(); }
       if (pickleHelperTab === "tune") {
         return '<div class="pickle-helper-card"><div class="pickle-helper-card-title">' + pkEsc(d.tuneTitle) + '</div><div>' + pkEsc(d.tuneIntro) + '</div></div>'
           + d.tuneSteps.map((s, i) => '<div class="pickle-helper-step"><span class="pickle-helper-num">' + (i + 1) + '</span><div>' + pkEsc(s) + '</div></div>').join("")
@@ -4943,6 +5220,9 @@
     function renderPickleHelper() {
       const el = (id) => document.getElementById(id);
       const d = pkT();
+      hcSetLang(currentLang);
+      var _hcSw = document.querySelector("#pickleHelperBackdrop .pickle-helper-search-wrap");
+      if (_hcSw) _hcSw.style.display = (pickleHelperTab === "chat") ? "none" : "";
       const title = el("pickleHelperTitle");
       if (title) title.textContent = d.title;
       const fab = el("btnPickleHelper");
@@ -4967,6 +5247,7 @@
       if (body) {
         body.hidden = !!query;
         if (!query) body.innerHTML = renderPickleHelperBody(d);
+        if (pickleHelperTab === "chat" && !query) { body.classList.add("hc-body"); try { hcAfterRender(); } catch (e) {} } else { body.classList.remove("hc-body"); }
       }
       const callBtn = el("pickleHelperCall");
       if (callBtn) { callBtn.style.display = (pickleHelperTab === "tune" && !query) ? "" : "none"; if (d.tuneCall) callBtn.textContent = d.tuneCall; }
