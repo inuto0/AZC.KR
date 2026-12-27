@@ -666,6 +666,12 @@
     .sc-link .chev { font-size: 16px; line-height: 1; }
     .sc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
     .sc-foot .sc-link { margin-top: 0; }
+    /* v1.4.0 — 피클 미니앱 전용 '내 피클로 바로 리서치' prompt: 블록 (웹 /chat/ 빌드에서는 통째로 제거) */
+    .pickle-prompt { margin-top: 8px; padding: 9px 0 8px; border-top: 1px dashed var(--line); min-width: 0; }
+    .pickle-prompt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; box-sizing: border-box; min-height: 40px; padding: 8px 12px; border: 1px solid rgba(180, 83, 9, 0.28); border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; text-decoration: none; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+    .pickle-prompt-btn:active { opacity: 0.6; }
+    .pickle-prompt-desc { margin-top: 5px; font-size: 11.5px; font-weight: 600; line-height: 1.5; color: var(--quiet); word-break: keep-all; overflow-wrap: anywhere; }
+    .pickle-prompt-slot { display: block; min-width: 0; }
     .sc-share {
       position: relative;
       display: inline-flex;
@@ -1262,7 +1268,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.3.0</span>
+            <span class="ver">v1.4.0</span>
           </div>
         </div>
       </div>
@@ -1529,6 +1535,7 @@
     </div>
   </div>
 
+
   <!-- ≡ Menu sheet -->
   <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
     <div class="sheet">
@@ -1620,8 +1627,9 @@
     "use strict";
 
     /* ============================================================
-       해바 · v1.3.0 — 🆕 신규·업데이트 종목 알림(AZC X pro v3.4.0+ 와 동일 룰): 최신 반영일 기준 1~5건은 중앙 팝업 모달("현대모비스 · 현대오토에버 · AMAT 추가되었습니다." · 오늘 하루 보지 않기 / 확인 · 닫아도 상단 1줄 띠 유지) / 6건 이상은 팝업 대신 상단 띠 + 3.8초 토스트 자동 전환 · 띠·토스트·팝업 종목을 누르면 바로 조회 · 감지 소스는 실시간 latest API stocks[].date · 저장은 haeba_new_stocks_* (pro 와 분리)
-       + ⏳ 최신 분석 요청 접수 안내에 "데이터 분석·내부 계산 등으로 30분 이상 소요될 수 있으며, 추가되면 팝업 또는 상단 알림으로 알려 드립니다." + 5분 자동 채점 안내 추가 · 정책 문구 정리: 옛 3단 리그 요일별 일정 문구 삭제 → 현재 실시간 기준(3단 리그 + 요청 종목 5분 자동 채점 + 반영 시 팝업·상단 알림)으로 통일
+       해바 · v1.4.0 — 🤖 피클 미니앱 전용 '내 피클로 바로 리서치' prompt: 정적 링크(일반 종목 카드·후속 카드·미등록 안내 하단 · 마지막 조회 종목 haeba_last_stock 저장 · 웹 /chat/ 빌드에서는 완전 제거) + 🧹 내부 운영 룰 비노출 정리(azc-dev-rules §7): 업데이트 안내 "실시간 수시 업데이트" · 요청 접수·FAQ "내부 계산 등으로 30분 이상 소요될 수 있으며, 반영되면 팝업 또는 상단 알림으로 알려 드립니다." · 미등록 안내 "※ 아직 접수 전이야 — 위 ⚡ {ticker} 분석 요청을 누르면 접수돼." · 내부 일정·채점 주기 문구 0건
+       + v1.3.0 — 🆕 신규·업데이트 종목 알림(AZC X pro v3.4.0+ 와 동일 룰): 최신 반영일 기준 1~5건은 중앙 팝업 모달("현대모비스 · 현대오토에버 · AMAT 추가되었습니다." · 오늘 하루 보지 않기 / 확인 · 닫아도 상단 1줄 띠 유지) / 6건 이상은 팝업 대신 상단 띠 + 3.8초 토스트 자동 전환 · 띠·토스트·팝업 종목을 누르면 바로 조회 · 감지 소스는 실시간 latest API stocks[].date · 저장은 haeba_new_stocks_* (pro 와 분리)
+       + ⏳ 최신 분석 요청 접수 안내에 "데이터 분석·내부 계산 등으로 30분 이상 소요될 수 있으며, 추가되면 팝업 또는 상단 알림으로 알려 드립니다." 안내 추가 · 정책 문구 정리: 옛 3단 리그 요일별 일정 문구 삭제 → 현재 실시간 기준(3단 리그 + 반영 시 팝업·상단 알림)으로 통일
        + 🏷️ 미등록 종목 안내 개선: "아직 등록되지 않은 종목이야! {종목}은 요청 후 내부 계산 등으로 30분 이상 소요될 수 있고, 추가되면 팝업이나 상단 알림으로 보여 줄게. 그동안 다른 종목을 먼저 문의해 줘!" + ⚡ {종목} 분석 요청 버튼(data-ur-ticker · 티커 대소문자 구분 없이 인식: deLL → DELL · 버튼을 눌러야 action=request 접수 + 30분 이상 소요 접수 안내) + AZC X pro 열기 링크 유지
        + v1.2.11 — ⚡ ETF 랭킹·탐색 TOP 5(점수·배당률·상승여력) 추가: "etf 중에서 점수 높은 순으로"·"ETF TOP 5"·"배당 높은 ETF 추천" → 실제 데이터(category·이름·티커) 기준으로 ETF만 골라(거짓 종목 0) 점수/배당률/상승여력 순 TOP 5 목록 카드 · 🎙️ 음성 인식 별칭 정규화("아저씨 x"·"아저씨엑스"·"완전 cx"·"RJCX"·"azc-x" → AZC X) · 📉 실패 질문 익명 수집(GA4 haeba_miss · 이메일·전화번호·숫자 6자리 이상 마스킹 · 80자 이하)
        + v1.2.10 — 💎 종목 카드 SEXY Profiles 배지 추가: 티커 + 리그 배지 줄에 실제 profile 값이 있을 때만 PX/PY/P3/PS 칩(★ = 주 프로파일 · 2개면 둘 다 · 없는 종목은 생략) · 탭하면 AZC X 정의 그대로 한 줄 설명 토스트(PS 🧤 골키퍼·안전금고(파킹·안전) · P3 🛡️ 든든한 기둥·코어(균형·지수) · PX ⚽ 미드필더·배당·인컴(배당·가치) · PY 🚀 공격수·성장(성장·텐배거))
@@ -1629,7 +1637,7 @@
        + v1.2.8 — 📲 설치 안내 답변을 아이콘 우선 카드로 개선: 둥근 해바 앱 아이콘(웹 icon-192.png · 미니앱 haeba-helper.png) + '해바 · 주식 AI' + 'www.azc.kr/chat/' 탭 가능한 카드(standalone '이미 해바 앱으로 실행 중이야!' · 일반 설치 안내 둘 다) · 기존 설치 버튼·기기별 안내 문구 유지
        + v1.2.7 — 🖼️ 헤더 좌측 해바라기 아이콘 → AZC 패밀리 공통 로고(azc-logo.jpg · https://www.azc.kr/ 링크) 교체 · 상단 자체 웹 안내 띠(azc.kr/chat/, 피클 미니앱 전용) 추가 + 미니앱 띠 확인창 [열기] 예고 1줄
        + v1.2.6 — 🎉 상단 바 5번째 슬라이드(광고 문의 ›) 링크를 공식 오픈 프로모션 페이지 https://www.azc.kr/ad.html 로 변경(단가·오픈 특가 확인 후 그 안에서 사전 신청 · GA4 house_promo_click target ad_inquiry 유지)
-       + v1.2.5 — 📈 상단 1줄 바에 실제 코스피·코스닥 지수 슬라이드 추가: 5개 슬라이드 5.5초 교대(코스피 → 코스닥 → AZC X pro → AZC 악보집 → 광고 문의 · 상승 빨강/하락 파랑 · 클릭 시 코스피=KODEX 200 즉시 조회·코스닥=코스닥 지수 안내 · GA4 house_promo_click target kospi/kosdaq/ad_inquiry) · chat/market.json(Yahoo Finance ^KS11·^KQ11 · GitHub Actions 평일 장중·마감 자동 갱신 · 빌드 시 인라인 폴백 window.__MARKET_FALLBACK__) + v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 60초 폴링 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
+       + v1.2.5 — 📈 상단 1줄 바에 실제 코스피·코스닥 지수 슬라이드 추가: 5개 슬라이드 5.5초 교대(코스피 → 코스닥 → AZC X pro → AZC 악보집 → 광고 문의 · 상승 빨강/하락 파랑 · 클릭 시 코스피=KODEX 200 즉시 조회·코스닥=코스닥 지수 안내 · GA4 house_promo_click target kospi/kosdaq/ad_inquiry) · chat/market.json(Yahoo Finance ^KS11·^KQ11 · GitHub Actions 평일 장중·마감 자동 갱신 · 빌드 시 인라인 폴백 window.__MARKET_FALLBACK__) + v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 주기 확인 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일 14일 이상 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(하루 5회 · 같은 종목 세션 중복 방지)
@@ -1861,10 +1869,10 @@
       var d = s ? mmdd(s.date) : "";
       var pool = "정제된 종목들은";
       var msg = (s && d)
-        ? (esc(s.name) + "의 기준일은 <b>" + esc(d) + "</b>야! " + pool + " 매주 자동 갱신되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.")
-        : (pool + " 매주 자동 갱신돼! 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.");
+        ? (esc(s.name) + "의 기준일은 <b>" + esc(d) + "</b>야! " + pool + " 실시간 수시 업데이트되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.")
+        : (pool + " 실시간 수시 업데이트돼! 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.");
       var philosophy = '<br><span class="faq-dim">단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 <b>증류 정제된 알짜 종목</b>만 엄선해서 관리해.</span>'
-        + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대(80점+) · 🏆 1부 리그(70~79점) · 🥈 2부 리그(60~69점). ⚡ 요청 종목은 <b>5분 자동 채점</b>으로 접수되고, 데이터 분석·내부 계산 등으로 <b>30분 이상 소요될 수 있어</b>. 반영되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줘!</span>';
+        + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대(80점+) · 🏆 1부 리그(70~79점) · 🥈 2부 리그(60~69점). ⚡ 요청 종목은 접수 후 <b>내부 계산 등으로 30분 이상 소요될 수 있으며</b>, 반영되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줘!</span>';
       if (!s) msg += '<br>어떤 종목을 분석할지 종목명을 보내 줘.';
       botRich(msg + philosophy + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>', "fresh");
     }
@@ -1899,8 +1907,8 @@
     function freshReqGuide(label) {
       var nm = esc(label);
       return '<span class="req-guide">'
-        + '<span class="req-line">⏳ 요청이 접수되었습니다. 데이터 분석·내부 계산 등으로 <b>30분 이상 소요될 수 있으며</b>, 추가되면 <b>팝업 또는 상단 알림</b>으로 알려 드립니다.</span>'
-        + '<span class="req-line">• 신규 종목은 <b>5분 자동 채점</b>으로 접수돼. 잠시 뒤 새로고침 후 "<b>' + nm + '</b>" 다시 물어봐 줘!</span>'
+        + '<span class="req-line">⏳ 요청이 접수되었습니다. <b>내부 계산 등으로 30분 이상 소요될 수 있으며</b>, 반영되면 <b>팝업 또는 상단 알림</b>으로 알려 드립니다.</span>'
+        + '<span class="req-line">• 잠시 뒤 새로고침 후 "<b>' + nm + '</b>" 다시 물어봐 줘!</span>'
         + '<span class="req-line">• 알림 · 빠른 조회: 이메일 알림과 더 빠르고 편한 조회는 <b>AZC X pro</b>에서 이용할 수 있어!</span>'
         + '</span>';
     }
@@ -1965,7 +1973,7 @@
 
     /* ---------- 🔔 최신 분석 도착 감지 (v1.2.0) ----------
        '최신 분석 요청' 접수 종목을 localStorage 대기열에 저장해 두고,
-       앱이 열려 있을 때만(초기 로드 직후 · 탭 복귀 시 · 대기열이 있을 때 60초 폴링)
+       앱이 열려 있을 때만(초기 로드 직후 · 탭 복귀 시 · 대기열이 있을 때만 확인)
        기준일이 새 날짜로 바뀌었는지 조용히 확인해서 도착 말풍선을 띄운다.
        서버비 0원 · 대기열이 0건이면 타이머를 완전히 정지해 네트워크 요청 0건. */
     var WATCH_KEY = "haeba_pending_watches_v1";
@@ -2527,7 +2535,23 @@
     }
     function cardFootHtml(s, label) {
       if (!s) return proLinkHtml(label);
-      return '<div class="sc-foot">' + proLinkHtml(label) + shareBtnHtml(s) + '</div>';
+      return '<div class="sc-foot">' + proLinkHtml(label) + shareBtnHtml(s) + '</div>' + picklePromptSlotHtml();
+    }
+    /* ---------- v1.4.0 — 피클 미니앱 전용 '내 피클로 바로 리서치' (prompt: 정적 링크 · 웹 /chat/에서는 미노출) ---------- */
+    var LAST_STOCK_KEY = "haeba_last_stock";
+    function picklePromptSlotHtml() {
+      return IS_MINI ? '<div class="pickle-prompt-slot"></div>' : "";
+    }
+    function mountPicklePrompt(root) {
+      if (!IS_MINI || !root) return;
+      var tpl = document.getElementById("haebaPicklePromptTpl");
+      if (!tpl || !tpl.content) return;
+      var slots = root.querySelectorAll(".pickle-prompt-slot");
+      for (var i = 0; i < slots.length; i++) {
+        if (slots[i].getAttribute("data-mounted") === "1") continue;
+        slots[i].appendChild(tpl.content.cloneNode(true));
+        slots[i].setAttribute("data-mounted", "1");
+      }
     }
     function deltaInfoText(s) {
       if (s.delta == null || !isFinite(Number(s.delta))) return "전월 비교 없음 (신규 반영)";
@@ -2752,6 +2776,13 @@
     function setLastStock(s) {
       if (!s) return;
       state.lastStock = s;
+      /* v1.4.0 — 피클 미니앱: 마지막으로 조회한 종목을 저장(질문·선택 시에만 기록 · 초기 로드에는 쓰지 않음) */
+      if (IS_MINI) {
+        try {
+          var rec = { ticker: String(s.ticker || "").trim().toUpperCase(), name: String(s.name || s.ticker || "").trim(), ts: Date.now() };
+          if (rec.ticker || rec.name) localStorage.setItem(LAST_STOCK_KEY, JSON.stringify(rec));
+        } catch (e) {}
+      }
       var wrap = $("ctxWrap"), nm = $("ctxName");
       if (nm) nm.textContent = s.name;
       if (wrap) wrap.hidden = false;
@@ -2823,6 +2854,7 @@
     function addStockCard(s) {
       setLastStock(s);
       var row = pushRow("bot card-msg", '<div class="stock-card">' + stockCardInner(s) + '</div>');
+      mountPicklePrompt(row);
       addHaebaNote(s);
       return row;
     }
@@ -2906,7 +2938,7 @@
       var tag = topics.map(function (tp) { return FU_LABELS[tp] || tp; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(" · ");
       var foot = (has.verdict && topics.length === 1) ? '<div class="fu-foot">※ 투자 참고용이야.</div>' : "";
 
-      return pushRow("bot card-msg", ''
+      var row = pushRow("bot card-msg", ''
         + '<div class="stock-card fu-card">'
         +   '<div class="fu-head">'
         +     '<div class="sc-id"><span class="sc-name">' + esc(s.name) + '</span>' + stockSubHtml(s) + '</div>'
@@ -2917,6 +2949,8 @@
         +   foot
         +   cardFootHtml(s)
         + '</div>');
+      mountPicklePrompt(row);
+      return row;
     }
 
     function addCompareCard(a, b) {
@@ -3172,9 +3206,14 @@
       var html = '아직 등록되지 않은 종목이야! ' + (label ? '<b>' + esc(label) + '</b>' : '이 종목')
         + '은 요청 후 내부 계산 등으로 <b>30분 이상 소요될 수 있고</b>, 추가되면 <b>팝업이나 상단 알림</b>으로 보여 줄게. 그동안 다른 종목을 먼저 문의해 줘!'
         + (label ? '<div class="faq-actions"><button class="btn-ghost unreg-req-btn" type="button" data-ur-ticker="' + esc(tk) + '" data-ur-name="' + esc(nm) + '">⚡ ' + esc(label) + ' 분석 요청</button></div>'
-                  + '<span class="faq-dim">※ 아직 접수 전이야 — 위 <b>⚡ ' + esc(label) + ' 분석 요청</b>을 누르면 <b>5분 자동 채점</b>으로 접수돼.</span>' : '')
+                  + '<span class="faq-dim">※ 아직 접수 전이야 — 위 <b>⚡ ' + esc(label) + ' 분석 요청</b>을 누르면 접수돼.</span>' : '')
         + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
-      return botRich(html, "quiet");
+      if (IS_MINI && (tk || nm)) {
+        try { localStorage.setItem(LAST_STOCK_KEY, JSON.stringify({ ticker: tk, name: nm || tk, ts: Date.now() })); } catch (e) {}
+      }
+      var row = botRich(html + picklePromptSlotHtml(), "quiet");
+      mountPicklePrompt(row);
+      return row;
     }
 
     /* ---------- AZC X 용어·FAQ 즉답 사전 (pro 해바 도우미 기준) ---------- */
@@ -3270,12 +3309,12 @@
         return;
       }
       if (id === "fast") {
-        botRich('<b>신규 종목은 어떻게 분석돼?</b><br>등록된 종목은 바로 조회되고, 신규 종목은 최신 종가·재무·수주·리스크·배당까지 <b>12개+ 항목</b>으로 새로 검증·채점한 뒤 자동으로 분석·반영돼.<br>요청한 종목은 <b>5분 자동 채점</b>으로 접수되고, 데이터 분석·내부 계산 등으로 <b>30분 이상 소요될 수 있어</b>. 추가되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줄게!<br>미등록 종목을 보내면 바로 접수할 수 있어.', "faq");
+        botRich('<b>신규 종목은 어떻게 분석돼?</b><br>등록된 종목은 바로 조회되고, 신규 종목은 최신 종가·재무·수주·리스크·배당까지 <b>12개+ 항목</b>으로 새로 검증·채점한 뒤 자동으로 분석·반영돼.<br>요청한 종목은 접수 후 <b>내부 계산 등으로 30분 이상 소요될 수 있으며</b>, 반영되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줄게!<br>미등록 종목을 보내면 바로 접수할 수 있어.', "faq");
         return;
       }
       if (id === "score") {
         botRich('<b>AZC X 점수 (SLTI) · 등급</b><br>SLTI 100점 만점으로 펀더멘털·해자, 밸류에이션(PER·PBR), 주주환원(배당·자사주), 미래 성장 잠재력, 안정성·텐배거 등 <b>12개+ 항목</b>을 검증해 채점해.<br>등급은 90+ <b>A+</b> · 80대 <b>A</b> · 70~80 <b>B+/B</b> · 60~70 <b>C</b> · 50~60 <b>D</b> · 50 미만 <b>F</b>이고, 점수가 높을수록 매수 매력이 커.<br>점수 옆에는 AI 판정(강력매수·분할매수·눈림목 분할매수·보유/관망·신규금지 등)이 붙어.<br><span class="faq-dim">단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 <b>증류 정제된 알짜 종목</b>만 엄선해서 관리해. “정보 3만 개보다 알짜 3백 개가 낫다.”</span>'
-        + '<span class="faq-dim">점수는 3단 리그로 관리해 — 🇰🇷 국대(80점+) · 🏆 1부 리그(70~79점) · 🥈 2부 리그(60~69점). ⚡ 요청 종목은 5분 자동 채점으로 접수되고, 반영되면 팝업 또는 상단 알림으로 알려 줘.</span>', "faq");
+        + '<span class="faq-dim">점수는 3단 리그로 관리해 — 🇰🇷 국대(80점+) · 🏆 1부 리그(70~79점) · 🥈 2부 리그(60~69점). ⚡ 요청 종목은 내부 계산 등으로 30분 이상 소요될 수 있으며, 반영되면 팝업 또는 상단 알림으로 알려 줘.</span>', "faq");
         return;
       }
       if (id === "fair") {
@@ -3970,17 +4009,17 @@
     function philosophyAskHtml() {
       var pool = "<b>정제된 알짜 종목들</b>";
       return '<b>“정보 3만 개보다 알짜 3백 개가 낫다.”</b><br>'
-        + '이게 내 철학이야! 🌻 단순 수천 개 나열 대신, 저품질·F등급은 가급적 걸러 내고 ' + pool + '만 엄선해서 알려 줘. 매주 자동 갱신되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.'
-        + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대(80점+) · 🏆 1부 리그(70~79점) · 🥈 2부 리그(60~69점) → 70점 넘으면 1부·80점 넘으면 국대로 승격! ⚡ 요청 종목은 5분 자동 채점으로 접수되고, 반영되면 팝업 또는 상단 알림으로 알려 줘. (내부 계산으로 30분 이상 소요될 수 있어)</span>'
+        + '이게 내 철학이야! 🌻 단순 수천 개 나열 대신, 저품질·F등급은 가급적 걸러 내고 ' + pool + '만 엄선해서 알려 줘. 실시간 수시 업데이트되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.'
+        + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대(80점+) · 🏆 1부 리그(70~79점) · 🥈 2부 리그(60~69점) → 70점 넘으면 1부·80점 넘으면 국대로 승격! ⚡ 요청 종목은 내부 계산 등으로 30분 이상 소요될 수 있으며, 반영되면 팝업 또는 상단 알림으로 알려 줘.</span>'
         + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
     }
     function leagueAskHtml() {
       return '<b>우리는 축구처럼 3단으로 정제해서 관리해! ⚽</b><br>'
         + '🇰🇷 <b>국대 (80점+)</b>: 국가대표급 에이스 — 70점 넘으면 1부·80점 넘으면 국대로 승격!<br>'
-        + '🏆 <b>1부 리그 (70~79점)</b>: 섹터 대표 주전급 — 보유·요청·관심 종목은 5분 자동 채점으로 바로 반영<br>'
+        + '🏆 <b>1부 리그 (70~79점)</b>: 섹터 대표 주전급 — 보유·요청·관심 종목은 실시간 수시 업데이트<br>'
         + '🥈 <b>2부 리그 (60~69점)</b>: 유망 후보군 — 70점 넘으면 1부·80점 넘으면 국대로 승격!'
-        + '<span class="faq-dim">⚡ 요청 종목은 <b>5분 자동 채점</b>으로 접수되고, 데이터 분석·내부 계산 등으로 <b>30분 이상 소요될 수 있어</b>. 반영되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줘.</span>'
-        + '<span class="faq-dim">60점 미만은 신규 자동 배치에서 빼고, 요청이 있을 때만 조회해.</span>'
+        + '<span class="faq-dim">⚡ 요청 종목은 <b>내부 계산 등으로 30분 이상 소요될 수 있으며</b>, 반영되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줘.</span>'
+        + '<span class="faq-dim">60점 미만은 기본 목록에서 빼고, 요청이 있을 때만 조회해.</span>'
         + '<span class="faq-dim">“정보 3만 개보다 알짜 3백 개가 낫다.”</span>';
     }
     function answerLeagueAsk() {
@@ -4258,7 +4297,7 @@
       if (s.indexOf("D") === 0) return "g-d";
       return "g-na";
     }
-    /* 최신 반영일 배치 추출 — pro v3.4.0 buildBatch 와 동일 규칙 */
+    /* 최신 반영일 묶음 추출 — pro v3.4.0 buildBatch 와 동일 규칙 */
     function nsBuildBatch(stocks) {
       if (!stocks || !stocks.length) return null;
       var latest = "";
