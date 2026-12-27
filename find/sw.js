@@ -1,5 +1,5 @@
-/* 해바 물건찾기 v2.0.1 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
-const CACHE_NAME = "azc-find-v2.0.1";
+/* 해바 물건찾기 v2.0.2 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
+const CACHE_NAME = "azc-find-v2.0.2";
 const SCOPE_PATH = "/find/";
 const SHELL = [
   "/find/",

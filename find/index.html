@@ -436,6 +436,25 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .photo-prev img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .photo-side { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
   .photo-hint { font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
+  .photo-prev { border: 0; padding: 0; font: inherit; cursor: pointer; transition: transform 120ms ease-out; }
+  .photo-prev:active { transform: scale(0.96); }
+  .photo-prev:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  /* ===== v2.0.2 사진 붙이기 선택(카메라 · 파일) · 실시간 카메라 ===== */
+  .photo-choice { display: flex; flex-direction: column; gap: 10px; }
+  .choice-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--fill); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: transform 120ms ease-out; }
+  .choice-btn:active { transform: scale(0.985); }
+  .choice-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .choice-ico { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; font-size: 24px; line-height: 1; }
+  .choice-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .choice-t { font-size: 15px; font-weight: 800; }
+  .choice-s { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+  .cam-wrap { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #0B1220; border-radius: 16px; overflow: hidden; display: grid; place-items: center; }
+  .cam-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0B1220; }
+  .cam-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: #E8ECF4; font-size: 13px; font-weight: 600; line-height: 1.5; }
+  .cam-msg[hidden] { display: none; }
+  .cam-btns { display: flex; gap: 8px; }
+  .cam-btns .btn { flex: 1; }
+  .cam-btns .btn.primary { flex: 1.6; }
 
   /* ===== Switch / loan box ===== */
   .loan-box { background: var(--fill); border-radius: 16px; padding: 2px 14px 4px; }
@@ -757,7 +776,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <a class="brand" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr">
         <img class="brand-logo" src="azc-logo.jpg" alt="AZC">
         <span class="brand-text">
-          <span class="brand-title-row"><h1>해바 물건찾기</h1><span class="ver-pill" id="heroVer">v2.0.1</span></span>
+          <span class="brand-title-row"><h1>해바 물건찾기</h1><span class="ver-pill" id="heroVer">v2.0.2</span></span>
           <span class="brand-sub">어디 뒀는지, 물어보면 바로 찾아드려요</span>
         </span>
       </a>
@@ -868,7 +887,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     </div>
   </div>
 
-  <p class="foot-note">해바 물건찾기 <b>v2.0.1</b> · 기록은 이 브라우저에만, 사진은 이 기기에만 저장돼요 · 외부 서버 전송 0건</p>
+  <p class="foot-note">해바 물건찾기 <b>v2.0.2</b> · 기록은 이 브라우저에만, 사진은 이 기기에만 저장돼요 · 외부 서버 전송 0건</p>
 </main>
 
 <button class="fab-add" id="fabAdd" type="button" aria-label="물건 등록">
@@ -897,7 +916,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
           <button class="menu-item" id="menuRefresh" type="button">
-            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.0.1 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
+            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.0.2 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
         </section>
@@ -963,7 +982,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </a>
       </nav>
-      <p class="menu-ver">해바 물건찾기 v2.0.1 · 외부 서버로 보내지 않아요</p>
+      <p class="menu-ver">해바 물건찾기 v2.0.2 · 외부 서버로 보내지 않아요</p>
     </div>
   </div>
 </div>
@@ -1102,13 +1121,14 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     </div>
     <div class="sheet-body" id="edBody">
       <div class="photo-row">
-        <div class="photo-prev" id="photoPrev"><svg class="glyph big" aria-hidden="true"><use href="#glyph-camera"></use></svg></div>
+        <button type="button" class="photo-prev" id="photoPrev" aria-label="사진 붙이기 (카메라 · 파일)"><svg class="glyph big" aria-hidden="true"><use href="#glyph-camera"></use></svg></button>
         <div class="photo-side">
-          <button class="btn ghost sm" id="btnPickPhoto" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>사진 1장 붙이기</button>
+          <button class="btn ghost sm" id="btnPickPhoto" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>사진 붙이기</button>
           <button class="btn ghost sm" id="btnClearPhoto" type="button" hidden>사진 빼기</button>
-          <span class="photo-hint">찍거나 골라서 · 최대 600px로 줄여 저장</span>
+          <span class="photo-hint">카메라로 찍거나 파일에서 골라요 · 최대 600px로 줄여 저장</span>
         </div>
         <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+        <input type="file" id="photoFileInput" accept="image/*" hidden>
       </div>
       <div class="field">
         <label for="fName">물품명 <em>*</em></label>
@@ -1162,6 +1182,50 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         <span class="menu-main"><span class="menu-t">한번에 물품 등록 (사진 · 파일 · 메모)</span><span class="menu-s">사진·캡처·메모 붙여넣기 또는 파일 업로드</span></span>
         <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== v2.0.2 사진 붙이기 선택 (카메라 · 파일) ===== -->
+<div class="backdrop" id="photoChoiceBackdrop" aria-hidden="true">
+  <div class="sheet sheet-sm" role="dialog" aria-modal="true" aria-labelledby="photoChoiceTitle">
+    <div class="sheet-head">
+      <h2 id="photoChoiceTitle">사진 붙이기</h2>
+      <button class="icon-btn" id="photoChoiceClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="photo-choice">
+        <button class="choice-btn" id="photoChoiceCamera" type="button">
+          <span class="choice-ico" aria-hidden="true">📷</span>
+          <span class="choice-txt"><span class="choice-t">카메라로 찍기</span><span class="choice-s" id="photoChoiceCamSub">이 기기의 카메라로 바로 찍어요</span></span>
+        </button>
+        <button class="choice-btn" id="photoChoiceFile" type="button">
+          <span class="choice-ico" aria-hidden="true">📁</span>
+          <span class="choice-txt"><span class="choice-t">파일에서 붙이기</span><span class="choice-s">갤러리 · 사진 폴더에서 고르기</span></span>
+        </button>
+      </div>
+      <p class="sheet-note">사진은 이 기기에만 저장되고, 자동으로 <b id="photoChoiceMax">600px</b> 이하로 줄여요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== v2.0.2 카메라로 찍기 (랩탑 · 데스크톱 실시간 카메라) ===== -->
+<div class="backdrop" id="camBackdrop" aria-hidden="true">
+  <div class="sheet sheet-sm" role="dialog" aria-modal="true" aria-labelledby="camTitle">
+    <div class="sheet-head">
+      <h2 id="camTitle">카메라로 찍기</h2>
+      <button class="icon-btn" id="camClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="cam-wrap">
+        <video id="camVideo" playsinline autoplay muted aria-label="카메라 미리보기"></video>
+        <div class="cam-msg" id="camMsg" hidden>카메라를 준비하는 중…</div>
+      </div>
+      <div class="cam-btns">
+        <button class="btn ghost" id="camCancel" type="button">취소</button>
+        <button class="btn primary" id="camShot" type="button" disabled>촬영</button>
+      </div>
+      <p class="sheet-note">찍은 사진은 자동으로 줄여서 물건 사진으로 붙어요.</p>
     </div>
   </div>
 </div>
@@ -1238,7 +1302,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <button class="icon-btn" id="bulkClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
     <div class="sheet-body" id="bulkBody">
-      <p class="sheet-lead" id="bulkLead">사진·캡처는 물건을 열어 <b>사진 1장 붙이기</b>로 넣고, 여러 개는 엑셀·CSV 파일이나 구글 시트 표·메모를 그대로 복사해 붙여넣으세요. 메모처럼 <b>한 줄씩 자유롭게 적어도</b> 돼요. 예) <b>여권 - 거실 서랍</b><br><span class="bulk-reco">권장 열: <b>물품명 · 위치 · 카테고리 · 메모 · 만료일 · 빌려준 대상</b> · 100% 이 기기에서만 처리</span></p>
+      <p class="sheet-lead" id="bulkLead">사진·캡처는 물건을 열어 <b>사진 붙이기</b>로 넣고, 여러 개는 엑셀·CSV 파일이나 구글 시트 표·메모를 그대로 복사해 붙여넣으세요. 메모처럼 <b>한 줄씩 자유롭게 적어도</b> 돼요. 예) <b>여권 - 거실 서랍</b><br><span class="bulk-reco">권장 열: <b>물품명 · 위치 · 카테고리 · 메모 · 만료일 · 빌려준 대상</b> · 100% 이 기기에서만 처리</span></p>
       <div class="bulk-actions">
         <label class="bulk-file-btn" for="bulkFileInput">📄 CSV / 엑셀 파일 선택</label>
         <input id="bulkFileInput" type="file" accept=".xlsx,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/tab-separated-values" hidden>
@@ -1321,7 +1385,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   var LS_PREFIX = 'hf.item.';
   var DB_NAME = 'haeba-finder';
   var DB_STORE = 'photos';
-  var APP_VERSION = '2.0.1';
+  var APP_VERSION = '2.0.2';
   var SHEET_LINKED = false; /* 웹 PWA: 외부 시트 자동 연동 없음 — 파일 가져오기로 이 브라우저에만 저장 */
   /* ===== 웹 PWA 설정 (이 브라우저에만 저장 · 서버 전송 0건) ===== */
   var SETTINGS_KEY = 'hf.settings';
@@ -1908,6 +1972,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function closeSheet(id) {
     var el = document.getElementById(id);
     if (!el) return;
+    if (id === 'camBackdrop') stopCamera();
     el.classList.remove('open');
     el.setAttribute('aria-hidden', 'true');
     var i = sheetStack.lastIndexOf(id);
@@ -1951,11 +2016,13 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     var box = $('#photoPrev');
     if (edState && edState.photo) {
       box.innerHTML = '<img src="' + edState.photo + '" alt="물건 사진">';
+      box.setAttribute('aria-label', '사진 바꾸기 (카메라 · 파일)');
       $('#btnPickPhoto').innerHTML = glyph('camera') + ' 다른 사진으로 바꾸기';
       $('#btnClearPhoto').hidden = false;
     } else {
       box.innerHTML = glyph('camera', 'glyph big');
-      $('#btnPickPhoto').innerHTML = glyph('camera') + ' 사진 1장 붙이기';
+      box.setAttribute('aria-label', '사진 붙이기 (카메라 · 파일)');
+      $('#btnPickPhoto').innerHTML = glyph('camera') + ' 사진 붙이기';
       $('#btnClearPhoto').hidden = true;
     }
   }
@@ -1990,6 +2057,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     $('#fLoanDate').value = loan ? (loan.date || todayStr()) : '';
     var errEl = $('#edErr'); errEl.hidden = true; errEl.textContent = '';
     $('#photoInput').value = '';
+    $('#photoFileInput').value = '';
     buildEdCatChips();
     renderEditorPhoto();
     renderLocSuggests($('#locSuggests'), isEdit ? item.id : null);
@@ -2026,10 +2094,91 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function onPhotoPick(e) {
     var file = e.target.files && e.target.files[0];
     if (!file || !edState) return;
-    shrinkImage(file).then(function (dataUrl) {
+    applyPhotoBlob(file);
+  }
+  function applyPhotoBlob(blob) {
+    shrinkImage(blob).then(function (dataUrl) {
       if (!edState) return;
       edState.photo = dataUrl; edState.photoChanged = true; renderEditorPhoto();
     }).catch(function () { toast('사진을 읽지 못했어요. 다른 사진으로 해보세요.'); });
+  }
+  /* ---- v2.0.2: 사진 붙이기 — 카메라로 찍기 / 파일에서 붙이기 ---- */
+  var camStream = null;
+  var CAP_MAX = 1600;
+  function isTouchDevice() {
+    try { return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (('ontouchstart' in window) && navigator.maxTouchPoints > 0); } catch (e) { return false; }
+  }
+  function openPhotoChooser() {
+    if (!edState) return;
+    var sub = $('#photoChoiceCamSub');
+    if (sub) sub.textContent = isTouchDevice() ? '스마트폰 · 태블릿 카메라로 바로 찍어요' : ((navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ? '랩탑 · PC 카메라로 바로 찍어요' : '카메라 앱에서 찍은 사진을 골라요');
+    openSheet('photoChoiceBackdrop');
+  }
+  function pickPhotoFromCamera() {
+    closeSheet('photoChoiceBackdrop');
+    if (!edState) return;
+    if (isTouchDevice()) { $('#photoInput').value = ''; try { $('#photoInput').click(); } catch (e) {} return; }
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) { openLiveCamera(); return; }
+    toast('이 기기에서는 카메라를 바로 열 수 없어요. 파일에서 사진을 골라 주세요.');
+    $('#photoFileInput').value = ''; try { $('#photoFileInput').click(); } catch (e) {}
+  }
+  function pickPhotoFromFile() {
+    closeSheet('photoChoiceBackdrop');
+    if (!edState) return;
+    $('#photoFileInput').value = '';
+    try { $('#photoFileInput').click(); } catch (e) {}
+  }
+  function stopCamera() {
+    if (camStream) {
+      try { camStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+      camStream = null;
+    }
+    var v = $('#camVideo');
+    if (v) { try { v.pause(); } catch (e) {} try { v.srcObject = null; } catch (e) {} }
+    var shot = $('#camShot'); if (shot) shot.disabled = true;
+  }
+  function cameraUnavailable(text) {
+    stopCamera();
+    closeSheet('camBackdrop');
+    toast(text);
+    if (edState) { $('#photoFileInput').value = ''; try { $('#photoFileInput').click(); } catch (e) {} }
+  }
+  function openLiveCamera() {
+    if (!edState) return;
+    var v = $('#camVideo'), msg = $('#camMsg'), shot = $('#camShot');
+    if (msg) { msg.hidden = false; msg.textContent = '카메라를 준비하는 중…'; }
+    if (shot) shot.disabled = true;
+    openSheet('camBackdrop');
+    var md = navigator.mediaDevices;
+    if (!md || !md.getUserMedia) { cameraUnavailable('카메라를 열 수 없어요. 파일에서 사진을 골라 주세요.'); return; }
+    md.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }).then(function (stream) {
+      if (sheetStack.indexOf('camBackdrop') < 0) {
+        try { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+        return;
+      }
+      camStream = stream;
+      try { v.srcObject = stream; } catch (e) {}
+      try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+      if (msg) msg.hidden = true;
+      if (shot) shot.disabled = false;
+    }).catch(function () {
+      cameraUnavailable('카메라를 열 수 없어요 (권한 거부 · 카메라 없음). 파일에서 사진을 골라 주세요.');
+    });
+  }
+  function captureFromCamera() {
+    var v = $('#camVideo');
+    if (!camStream || !v || !v.videoWidth) return;
+    var w = v.videoWidth, h = v.videoHeight;
+    var sc = Math.min(1, CAP_MAX / Math.max(w, h));
+    w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(v, 0, 0, w, h);
+    c.toBlob(function (blob) {
+      if (!blob) { toast('사진을 저장하지 못했어요. 다시 찍어 보세요.'); return; }
+      stopCamera();
+      closeSheet('camBackdrop');
+      if (edState) applyPhotoBlob(blob);
+    }, 'image/jpeg', 0.92);
   }
   function saveEditor() {
     if (!edState) return;
@@ -3575,12 +3724,21 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     $('#edClose').addEventListener('click', closeEditor);
     $('#edCancel').addEventListener('click', closeEditor);
     $('#edSave').addEventListener('click', saveEditor);
-    $('#btnPickPhoto').addEventListener('click', function () { $('#photoInput').click(); });
+    $('#btnPickPhoto').addEventListener('click', openPhotoChooser);
+    $('#photoPrev').addEventListener('click', function () { if (edState) openPhotoChooser(); });
     $('#photoInput').addEventListener('change', onPhotoPick);
+    $('#photoFileInput').addEventListener('change', onPhotoPick);
+    $('#photoChoiceClose').addEventListener('click', function () { closeSheet('photoChoiceBackdrop'); });
+    $('#photoChoiceCamera').addEventListener('click', pickPhotoFromCamera);
+    $('#photoChoiceFile').addEventListener('click', pickPhotoFromFile);
+    $('#camClose').addEventListener('click', function () { closeSheet('camBackdrop'); });
+    $('#camCancel').addEventListener('click', function () { closeSheet('camBackdrop'); });
+    $('#camShot').addEventListener('click', captureFromCamera);
     $('#btnClearPhoto').addEventListener('click', function () {
       if (!edState) return;
       edState.photo = null; edState.photoChanged = true; renderEditorPhoto();
       $('#photoInput').value = '';
+      $('#photoFileInput').value = '';
     });
     $('#fExp').addEventListener('input', function () { $('#btnClearExp').hidden = !$('#fExp').value; });
     $('#btnClearExp').addEventListener('click', function () { $('#fExp').value = ''; $('#btnClearExp').hidden = true; });
@@ -3711,7 +3869,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     bindBulkDrop();
 
     // Backdrop click to dismiss (sheets that hold no unsaved work)
-    ['menuBackdrop', 'faqBackdrop', 'backupBackdrop', 'chatBackdrop', 'locBackdrop', 'loanBackdrop', 'bulkBackdrop', 'shareBackdrop', 'settingsBackdrop'].forEach(function (id) {
+    ['menuBackdrop', 'faqBackdrop', 'backupBackdrop', 'chatBackdrop', 'locBackdrop', 'loanBackdrop', 'bulkBackdrop', 'shareBackdrop', 'settingsBackdrop', 'photoChoiceBackdrop', 'camBackdrop'].forEach(function (id) {
       var el = document.getElementById(id);
       el.addEventListener('click', function (e) { if (e.target === el) closeSheet(id); });
     });
