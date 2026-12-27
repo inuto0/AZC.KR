@@ -1,5 +1,5 @@
-/* 1인 사장님 비서 v1.3.0 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
-const CACHE_NAME = "azc-boss-v1.3.0";
+/* 1인 사장님 비서 v1.3.1 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
+const CACHE_NAME = "azc-boss-v1.3.1";
 const SCOPE_PATH = "/boss/";
 const SHELL = [
   "/boss/",
