@@ -1324,7 +1324,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title">월1천수익플래너</h1>
-          <span class="ver-badge">v1.3.0</span>
+          <span class="ver-badge">v1.3.1</span>
         </div>
         <p class="hero-sub">파이프라인별 월 수익 목표 · 실적 기록 · 실행 체크리스트</p>
       </div>
@@ -2736,5 +2736,400 @@
     });
   })();
   </script>
+
+<style id="azcFamCss">
+/* ===== AZC Family common (2026-12-27): 🎁 공개 초대 · 🎤 음성 검색 · 🔄 최신 버전 새로고침 ===== */
+#azcHdrGift { margin-left: auto; }
+.azc-hdr-gift { appearance: none; -webkit-appearance: none; flex: 0 0 40px; width: 40px; height: 40px; min-width: 40px; min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid var(--line, rgba(0,0,0,.14)); background: var(--card, #FFFFFF); color: var(--text, var(--ink, #111214)); font-size: 18px; line-height: 1; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.azc-hdr-gift:active { transform: scale(0.94); }
+.hero-right .azc-hdr-gift { margin-left: 0; }
+.azc-inv-sheet-text { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: var(--quiet, #6B7078); word-break: keep-all; overflow-wrap: anywhere; }
+.azc-inv-url { width: 100%; box-sizing: border-box; min-height: 52px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line, rgba(0,0,0,.16)); background: var(--fill, var(--bubble, #F3F4F6)); color: var(--text, var(--ink, #111214)); font-family: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.4; resize: none; word-break: break-all; }
+.azc-inv-btn { appearance: none; -webkit-appearance: none; width: 100%; box-sizing: border-box; min-height: 46px; margin-top: 10px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--key, var(--ink, #111214)); color: var(--on-key, #FFFFFF); font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.azc-inv-btn.secondary { margin-top: 8px; background: var(--fill, var(--bubble, #F3F4F6)); color: var(--text, var(--ink, #111214)); border: 1.5px solid var(--line, rgba(0,0,0,.14)); }
+.azc-inv-btn:active { transform: scale(0.985); }
+.azc-inv-status { min-height: 18px; margin: 6px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--green, #15803D); }
+.azc-rf-card { flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 1px; }
+.azc-rf-btn { appearance: none; -webkit-appearance: none; width: 100%; box-sizing: border-box; border: 1.5px solid var(--line, rgba(0,0,0,.14)); background: var(--fill, var(--bubble, #F3F4F6)); color: var(--text, var(--ink, #111214)); font-family: inherit; border-radius: 14px; padding: 10px 12px; min-height: 44px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.azc-rf-btn:active { transform: scale(0.985); }
+.azc-rf-title { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+.azc-rf-sub { font-size: 11.5px; font-weight: 600; line-height: 1.4; color: var(--quiet, #6B7078); overflow-wrap: anywhere; }
+.azc-rf-status { padding: 0 4px; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--text, var(--ink, #111214)); }
+.azc-rf-status[hidden] { display: none; }
+.azc-mic-btn { appearance: none; -webkit-appearance: none; flex: 0 0 40px; width: 40px; height: 40px; min-width: 40px; min-height: 40px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--line, rgba(0,0,0,.14)); background: var(--fill, var(--bubble, #F3F4F6)); color: var(--text, var(--ink, #111214)); font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+.azc-mic-btn:active { transform: scale(0.94); }
+.azc-mic-btn.listening { background: #E5484D; border-color: #E5484D; color: #FFFFFF; animation: azcMicPulse 1.1s ease-in-out infinite; }
+.azc-mic-btn.azc-mic-dark { background: #1A1E26; border-color: #374151; color: #F9FAFB; }
+@keyframes azcMicPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.55); } 50% { box-shadow: 0 0 0 8px rgba(229, 72, 77, 0); } }
+.azc-mic-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.search-box > .azc-has-mic, .haeba-search-row > .azc-has-mic, .hc-form > .azc-has-mic, .hb-composer > .azc-has-mic, .azc-mic-row > .azc-has-mic { flex: 1 1 auto; min-width: 0; width: auto; }
+.azc-fam-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(10px); z-index: 10060; max-width: calc(100vw - 32px); width: max-content; box-sizing: border-box; padding: 10px 16px; border-radius: 14px; background: rgba(17, 18, 20, 0.94); color: #FFFFFF; font-size: 13px; font-weight: 700; line-height: 1.4; text-align: center; opacity: 0; pointer-events: none; transition: opacity 180ms ease-out, transform 180ms ease-out; }
+.azc-fam-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#azcInviteBackdrop { z-index: 10050; }
+</style>
+
+<!-- AZC_FAMILY_COMMON_START -->
+<div class="backdrop" id="azcInviteBackdrop" role="dialog" aria-modal="true" aria-labelledby="azcInviteTitle" aria-hidden="true">
+  <div class="sheet" id="azcInviteSheet">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="azcInviteTitle">🎁 친구 초대</h2>
+      <button class="icon-btn" id="azcInviteClose" type="button" aria-label="닫기"><span aria-hidden="true" style="font-size:18px;line-height:1;">✕</span></button>
+    </div>
+    <p class="azc-inv-sheet-text" id="azcInviteDesc">공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.</p>
+    <textarea class="azc-inv-url" id="azcInviteUrl" readonly rows="2" aria-label="초대 링크">https://www.azc.kr/beta100.html?ref=R-VRY4WU</textarea>
+    <button class="azc-inv-btn" id="azcInviteCopy" type="button">📋 초대 링크 복사</button>
+    <button class="azc-inv-btn secondary" id="azcInviteShare" type="button">🔗 공유하기</button>
+    <p class="azc-inv-status" id="azcInviteStatus" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<div class="azc-fam-toast" id="azcFamToast" role="status" aria-live="polite"></div>
+<!-- AZC_FAMILY_COMMON_END -->
+
+<!-- AZC_FAMILY_COMMON_JS_START -->
+<script id="azcFamJs">
+(function () {
+  "use strict";
+  var IS_MINI = false;
+  var APP_KEY = "10m";
+  var APP_VERSION = "v1.3.1";
+  var FEAT = {"refresh": true, "invite": true, "mic": true};
+  var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
+  var MULTI_LANG = false;
+  var MIC_DARK_IDS = [];
+  var STR = {"ko": {"hdrAria": "친구 초대", "inviteTitle": "🎁 친구 초대", "inviteDesc": "공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.", "inviteCopy": "📋 초대 링크 복사", "inviteShare": "🔗 공유하기", "inviteCopied": "초대 링크를 복사했어요!", "inviteCopyFail": "복사가 안 되면 길게 눌러 직접 복사해 주세요.", "menuInviteTitle": "🎁 친구 초대하기", "menuInviteSub": "공개 초대 링크 복사 · Beta 100", "refreshTitle": "🔄 최신 버전 새로고침", "refreshSub": "현재 {v} · 캐시만 비우고 다시 열기 — 저장된 기록은 안전하게 유지", "refreshing": "최신 버전으로 새로고침 중...", "micLabel": "음성으로 검색", "micQ": "음성으로 질문", "micStop": "음성 인식 중지", "micLimit": "이 화면에서는 음성 인식이 제한돼요. 키보드 마이크 버튼을 이용해 주세요!", "micNoSpeech": "잘 안 들렸어요. 한 번 더 말해 주세요.", "close": "닫기", "shareText": "AZC — 정보 3만 개보다 알짜 3백 개가 낫다"}, "en": {"hdrAria": "Invite a friend", "inviteTitle": "🎁 Invite a friend", "inviteDesc": "Only your public invite link is included. No login code.", "inviteCopy": "📋 Copy invite link", "inviteShare": "🔗 Share", "inviteCopied": "Invite link copied!", "inviteCopyFail": "If copying fails, long-press the link to copy it.", "menuInviteTitle": "🎁 Invite a friend", "menuInviteSub": "Copy public invite link · Beta 100", "refreshTitle": "🔄 Force refresh (latest)", "refreshSub": "Current {v} · clears cache only and reopens — your saved data stays", "refreshing": "Refreshing to the latest version...", "micLabel": "Voice search", "micQ": "Ask by voice", "micStop": "Stop voice input", "micLimit": "Voice input is limited on this screen. Please use the keyboard mic button!", "micNoSpeech": "I didn't catch that. Please try again.", "close": "Close", "shareText": "AZC — 300 quality picks beat 30,000 noisy tips."}, "ja": {"hdrAria": "友だちを招待", "inviteTitle": "🎁 友だちを招待", "inviteDesc": "公開招待リンクのみが含まれます。ログインコードは含まれません。", "inviteCopy": "📋 招待リンクをコピー", "inviteShare": "🔗 共有", "inviteCopied": "招待リンクをコピーしました！", "inviteCopyFail": "コピーできない場合は長押しでコピーしてください。", "menuInviteTitle": "🎁 友だちを招待", "menuInviteSub": "公開招待リンクをコピー · Beta 100", "refreshTitle": "🔄 最新版に更新", "refreshSub": "現在 {v} · キャッシュのみ消去して再読み込み — 保存データはそのまま", "refreshing": "最新版に更新中...", "micLabel": "音声検索", "micQ": "音声で質問", "micStop": "音声入力を停止", "micLimit": "この画面では音声認識が制限されています。キーボードのマイクボタンをご利用ください！", "micNoSpeech": "聞き取れませんでした。もう一度お試しください。", "close": "閉じる", "shareText": "AZC — 情報3万件より、厳選300件。"}};
+
+  function curLang() {
+    if (!MULTI_LANG) return "ko";
+    var l = "";
+    try { l = String(document.documentElement.lang || "ko").toLowerCase().slice(0, 2); } catch (e) {}
+    return STR[l] ? l : "ko";
+  }
+  function t(k) {
+    var d = STR[curLang()] || STR.ko;
+    var v = d[k] != null ? d[k] : STR.ko[k];
+    if (k === "refreshSub") v = String(v).replace("{v}", APP_VERSION);
+    return v;
+  }
+
+  /* ---------- 인앱 토스트 ---------- */
+  var famToastTimer = null;
+  function famToast(msg) {
+    var el = document.getElementById("azcFamToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (famToastTimer) clearTimeout(famToastTimer);
+    famToastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- 웹: _v 캐시버스터 주소 정리 ---------- */
+  try {
+    if (true && /[?&]_v=/.test(location.search)) {
+      var u0 = new URL(location.href);
+      u0.searchParams.delete("_v");
+      history.replaceState(null, "", u0.pathname + (u0.search || "") + (u0.hash || ""));
+    }
+  } catch (e) {}
+
+  /* ---------- i18n 적용 ---------- */
+  function setText(id, val) { var n = document.getElementById(id); if (n) n.textContent = val; }
+  function setAria(id, val) { var n = document.getElementById(id); if (n) n.setAttribute("aria-label", val); }
+  function famApplyI18n() {
+    setText("azcInviteTitle", t("inviteTitle"));
+    setText("azcInviteDesc", t("inviteDesc"));
+    setText("azcInviteCopy", t("inviteCopy"));
+    setText("azcInviteShare", t("inviteShare"));
+    setAria("azcInviteClose", t("close"));
+    setAria("azcHdrGift", t("hdrAria"));
+    setText("azcMenuInviteTitle", t("menuInviteTitle"));
+    setText("azcMenuInviteSub", t("menuInviteSub"));
+    setText("azcMenuRefreshTitle", t("refreshTitle"));
+    setText("azcMenuRefreshSub", t("refreshSub"));
+    setText("azcHelperRefreshTitle", t("refreshTitle"));
+    setText("azcHelperRefreshSub", t("refreshSub"));
+  }
+
+  /* ---------- 🔄 최신 버전 새로고침 (SW 캐시만 비우기 · localStorage/IndexedDB 무접촉) ---------- */
+  function famRefreshStatus(text) {
+    var st = document.getElementById("azcHelperRefreshStatus");
+    if (st) { st.textContent = text || ""; st.hidden = !text; }
+  }
+  var famRefreshBusy = false;
+  function famForceRefresh(source) {
+    if (famRefreshBusy) return;
+    famRefreshBusy = true;
+    var msg = t("refreshing");
+    famRefreshStatus(msg);
+    famToast(msg);
+    gtagSwap(source);
+    var go = function () { try { if (/^https?:$/.test(location.protocol)) { var u = new URL(location.href); u.searchParams.set('_v', String(Date.now())); location.replace(u.toString()); } else { location.reload(); } } catch (e1) { try { location.reload(); } catch (e2) {} } };
+    var work = Promise.resolve();
+    try {
+      if (typeof caches !== "undefined" && caches && typeof caches.keys === "function") {
+        work = work.then(function () { return caches.keys(); }).then(function (keys) {
+          return Promise.all(keys.map(function (k) { return Promise.resolve(caches.delete(k)).catch(function () { return false; }); }));
+        }).catch(function () {});
+      }
+    } catch (e) {}
+    work = work.then(function () {
+      try {
+        if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) {
+          return navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (r) {
+              return Promise.resolve().then(function () { return r.update(); }).catch(function () {})
+                .then(function () { return Promise.resolve(r.unregister()).catch(function () { return false; }); });
+            }));
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    }).catch(function () {});
+    Promise.race([work, new Promise(function (res) { setTimeout(res, 1200); })]).then(function () { setTimeout(go, 220); });
+  }
+  function gtagSwap(source) { try { if (typeof gtag === 'function') gtag('event', 'force_refresh_click', { source: source || 'menu', app: APP_KEY, version: APP_VERSION }); } catch (e) {} }
+
+  /* ---------- 🎁 공개 초대 링크 ---------- */
+  function famCopy(text, cb) {
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); } catch (e) {}
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    cb(!!ok);
+  }
+  function famOpenInvite() {
+    var bd = document.getElementById("azcInviteBackdrop");
+    if (!bd) return;
+    famApplyI18n();
+    var ta = document.getElementById("azcInviteUrl");
+    if (ta) ta.value = INVITE_URL;
+    var st = document.getElementById("azcInviteStatus");
+    if (st) st.textContent = "";
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+  }
+  function famCloseInvite() {
+    var bd = document.getElementById("azcInviteBackdrop");
+    if (!bd) return;
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+  }
+  function famCloseAppMenu() {
+    try {
+      var b = document.getElementById("btnCloseMenu") || document.getElementById("btnMenuClose");
+      if (b) { b.click(); return; }
+      var mb = document.getElementById("menuBackdrop");
+      if (mb) mb.classList.remove("open");
+    } catch (e) {}
+  }
+
+  /* ---------- 🎤 음성 검색 (Web Speech API) ---------- */
+  var SR = null;
+  try { SR = window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) {}
+  var micRec = null, micBtn = null, micBase = "";
+  function micLang() { var l = curLang(); return l === "en" ? "en-US" : (l === "ja" ? "ja-JP" : "ko-KR"); }
+  function micSetState(btn, on) {
+    if (!btn) return;
+    btn.classList.toggle("listening", !!on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    var lbl = on ? t("micStop") : (btn.getAttribute("data-azc-mic-kind") === "chat" ? t("micQ") : t("micLabel"));
+    btn.setAttribute("aria-label", lbl);
+    btn.title = lbl;
+  }
+  function micStop() {
+    if (micRec) { try { micRec.abort(); } catch (e) {} }
+    micRec = null;
+    if (micBtn) { micSetState(micBtn, false); micBtn = null; }
+  }
+  function micStart(btn, input) {
+    if (micBtn === btn && micRec) { micStop(); return; }
+    micStop();
+    if (IS_MINI || !SR) { famToast(t("micLimit")); return; }
+    var rec;
+    try { rec = new SR(); } catch (e) { famToast(t("micLimit")); return; }
+    try { rec.lang = micLang(); rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false; } catch (e) {}
+    micRec = rec; micBtn = btn; micSetState(btn, true);
+    rec.onresult = function (ev) {
+      var txt = "";
+      try { for (var i = ev.resultIndex || 0; i < ev.results.length; i++) { txt += ev.results[i][0].transcript + " "; } } catch (e) {}
+      txt = String(txt || "").replace(/\s+/g, " ").trim();
+      if (!txt) return;
+      try { input.value = txt; } catch (e) {}
+      try { input.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+      try { input.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+    };
+    rec.onerror = function (ev) {
+      var err = ev && ev.error;
+      if (err === "no-speech" || err === "aborted") { if (err === "no-speech") famToast(t("micNoSpeech")); }
+      else { famToast(t("micLimit")); }
+      micStop();
+    };
+    rec.onend = function () { micStop(); };
+    try { rec.start(); } catch (e) { famToast(t("micLimit")); micStop(); }
+  }
+  function attachMics() {
+    if (!FEAT.mic) return;
+    var list = [];
+    try { list = document.querySelectorAll('input[type="search"], input.hc-input, input.hb-input, #hbInput'); } catch (e) { list = []; }
+    for (var i = 0; i < list.length; i++) {
+      var inp = list[i];
+      if (!inp || inp.getAttribute("data-azc-mic") === "1") continue;
+      try { if (inp.closest("#azcInviteBackdrop")) continue; } catch (e) {}
+      if (inp.disabled || inp.readOnly) continue;
+      var isChat = !!(inp.id === "hbInput" || (inp.classList && inp.classList.contains("hc-input")) || (inp.classList && inp.classList.contains("hb-input")));
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "azc-mic-btn";
+      btn.setAttribute("data-azc-mic", "1");
+      btn.setAttribute("data-azc-mic-kind", isChat ? "chat" : "search");
+      btn.setAttribute("aria-label", isChat ? t("micQ") : t("micLabel"));
+      btn.setAttribute("aria-pressed", "false");
+      btn.title = isChat ? t("micQ") : t("micLabel");
+      btn.textContent = "🎤";
+      if (MIC_DARK_IDS && inp.id && MIC_DARK_IDS.indexOf(inp.id) !== -1) btn.classList.add("azc-mic-dark");
+      inp.setAttribute("data-azc-mic", "1");
+      inp.classList.add("azc-has-mic");
+      (function (b, el) {
+        b.addEventListener("click", function (ev) { ev.preventDefault(); micStart(b, el); });
+      })(btn, inp);
+      try {
+        var host = inp.parentNode;
+        if (inp.id === "trendSearchInput" && host && host.parentNode) {
+          host.parentNode.insertBefore(btn, host.nextSibling);
+        } else {
+          host.insertBefore(btn, inp.nextSibling);
+          var cls = (host.className || "");
+          if (host.classList && !/(search-box|haeba-search-row|hc-form|hb-composer)/.test(cls)) host.classList.add("azc-mic-row");
+        }
+      } catch (e) {}
+    }
+  }
+
+  /* ---------- UI 주입 ---------- */
+  function buildMenuButton(idBase, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "menu-item";
+    b.id = idBase;
+    b.innerHTML = '<span class="menu-item-main"><span class="menu-item-title" id="' + idBase + 'Title"></span><span class="menu-item-sub" id="' + idBase + 'Sub"></span></span><span class="menu-item-chev" aria-hidden="true">›</span>';
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function buildRefreshCard() {
+    var card = document.createElement("div");
+    card.className = "azc-rf-card";
+    card.id = "azcHelperRefresh";
+    card.innerHTML = '<button class="azc-rf-btn" id="azcHelperRefreshBtn" type="button"><span class="azc-rf-title" id="azcHelperRefreshTitle"></span><span class="azc-rf-sub" id="azcHelperRefreshSub"></span></button><div class="azc-rf-status" id="azcHelperRefreshStatus" role="status" aria-live="polite" hidden></div>';
+    return card;
+  }
+  function famBindUi() {
+    /* 헤더 🎁 + ≡ 메뉴 */
+    if (FEAT.invite) {
+      var btnMenu = document.getElementById("btnMenu");
+      if (btnMenu && btnMenu.parentNode && !document.getElementById("azcHdrGift")) {
+        var g = document.createElement("button");
+        g.type = "button"; g.id = "azcHdrGift"; g.className = "azc-hdr-gift";
+        g.setAttribute("aria-label", t("hdrAria")); g.title = t("hdrAria"); g.textContent = "🎁";
+        btnMenu.parentNode.insertBefore(g, btnMenu);
+        g.addEventListener("click", famOpenInvite);
+      }
+      var ml = document.querySelector(".menu-list");
+      if (ml) {
+        if (FEAT.refresh && !document.getElementById("azcMenuRefresh")) {
+          var rb = buildMenuButton("azcMenuRefresh", function () { famCloseAppMenu(); setTimeout(function () { famForceRefresh("menu"); }, 30); });
+          ml.insertBefore(rb, ml.firstChild);
+        }
+        if (!document.getElementById("azcMenuInvite")) {
+          var ib = buildMenuButton("azcMenuInvite", function () { famCloseAppMenu(); setTimeout(famOpenInvite, 30); });
+          var anchor = document.getElementById("azcMenuRefresh");
+          if (anchor && anchor.parentNode === ml) ml.insertBefore(ib, anchor.nextSibling);
+          else ml.insertBefore(ib, ml.firstChild);
+        }
+      }
+      var ibd = document.getElementById("azcInviteBackdrop");
+      if (ibd && !ibd.getAttribute("data-bound")) {
+        ibd.setAttribute("data-bound", "1");
+        ibd.addEventListener("click", function (ev) { if (ev.target === ibd) famCloseInvite(); });
+        var cbtn = document.getElementById("azcInviteClose");
+        if (cbtn) cbtn.addEventListener("click", famCloseInvite);
+        var cp = document.getElementById("azcInviteCopy");
+        if (cp) cp.addEventListener("click", function () {
+          var text = (document.getElementById("azcInviteUrl") || {}).value || INVITE_URL;
+          famCopy(text, function (ok) {
+            var st = document.getElementById("azcInviteStatus");
+            if (st) st.textContent = ok ? t("inviteCopied") : t("inviteCopyFail");
+            famToast(ok ? t("inviteCopied") : t("inviteCopyFail"));
+          });
+        });
+        var sh = document.getElementById("azcInviteShare");
+        if (sh) sh.addEventListener("click", function () {
+          var payload = { title: "AZC", text: t("shareText"), url: INVITE_URL };
+          if (navigator.share && typeof navigator.share === "function") {
+            try {
+              var p = navigator.share(payload);
+              if (p && p.catch) p.catch(function (err) { if (!err || err.name !== "AbortError") { famCopy(INVITE_URL, function (ok) { famToast(ok ? t("inviteCopied") : t("inviteCopyFail")); }); } });
+              return;
+            } catch (e) {}
+          }
+          famCopy(INVITE_URL, function (ok) {
+            var st = document.getElementById("azcInviteStatus");
+            if (st) st.textContent = ok ? t("inviteCopied") : t("inviteCopyFail");
+            famToast(ok ? t("inviteCopied") : t("inviteCopyFail"));
+          });
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape") { var b = document.getElementById("azcInviteBackdrop"); if (b && b.classList.contains("open")) famCloseInvite(); }
+        });
+      }
+    } else if (FEAT.refresh) {
+      var ml2 = document.querySelector(".menu-list");
+      if (ml2 && !document.getElementById("azcMenuRefresh")) {
+        var rb2 = buildMenuButton("azcMenuRefresh", function () { famCloseAppMenu(); setTimeout(function () { famForceRefresh("menu"); }, 30); });
+        ml2.insertBefore(rb2, ml2.firstChild);
+      }
+    }
+    /* 해바 도우미 상단 🔄 카드 */
+    if (FEAT.refresh) {
+      var hb = document.getElementById("helperBackdrop") || document.getElementById("pickleHelperBackdrop");
+      if (hb && !document.getElementById("azcHelperRefresh")) {
+        var tabs = hb.querySelector(".haeba-tabs, .pickle-helper-tabs, #haebaTabs, #pickleHelperTabs");
+        if (tabs && tabs.parentNode) {
+          var card = buildRefreshCard();
+          tabs.parentNode.insertBefore(card, tabs);
+          var rbtn = document.getElementById("azcHelperRefreshBtn");
+          if (rbtn) rbtn.addEventListener("click", function () { famForceRefresh("helper"); });
+        }
+      }
+    }
+    famApplyI18n();
+    attachMics();
+  }
+
+  function famBoot() {
+    try { famBindUi(); } catch (e) {}
+    if (FEAT.mic) {
+      try {
+        var mo = new MutationObserver(function () { attachMics(); });
+        mo.observe(document.body, { childList: true, subtree: true });
+      } catch (e) {}
+      try { setTimeout(attachMics, 400); setTimeout(attachMics, 1500); } catch (e) {}
+    }
+    if (MULTI_LANG) {
+      try {
+        var mo2 = new MutationObserver(function () { famApplyI18n(); });
+        mo2.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      } catch (e) {}
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", famBoot);
+  else famBoot();
+})();
+</script>
+<!-- AZC_FAMILY_COMMON_JS_END -->
+
 </body>
 </html>
