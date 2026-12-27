@@ -1753,6 +1753,28 @@
     .local-viewer-body iframe { width: 100%; height: 62vh; border: 0; border-radius: 8px; background: #fff; }
     .local-viewer-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .local-viewer-actions .btn-ghost { width: 100%; }
+
+    /* ===== v1.4.0: 메트로놈 진자·램프·사운드 칩 · A4 조율 허용 오차 게이지 ===== */
+    .tm-pendulum-wrap { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 12px; padding: 8px 10px; }
+    .tm-pendulum-svg { flex: 0 0 auto; width: 150px; height: 86px; display: block; color: var(--text); }
+    .tm-lamps { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-width: 0; }
+    .tm-lamp { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: var(--quiet); padding: 4px 8px; border-radius: 999px; background: var(--fill); border: 1px solid rgba(128,128,128,.22); white-space: nowrap; }
+    .tm-lamp::before { content: ""; width: 9px; height: 9px; border-radius: 999px; background: var(--faint); opacity: .45; flex-shrink: 0; }
+    .tm-lamp.on { color: var(--text); }
+    .tm-lamp-accent.on { border-color: #DC2626; background: rgba(220,38,38,.12); }
+    .tm-lamp-accent.on::before { background: #DC2626; opacity: 1; box-shadow: 0 0 8px rgba(220,38,38,.8); }
+    .tm-lamp-weak.on { border-color: var(--blue); background: var(--blue-bg); }
+    .tm-lamp-weak.on::before { background: var(--blue); opacity: 1; box-shadow: 0 0 8px rgba(29,99,216,.75); }
+    .tm-snd-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tm-snd-row .tm-snd { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: 12px; }
+    .tn-tol { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(127,127,127,.18); }
+    .tn-tol-row .tm-sig { flex: 1 1 0; min-width: 0; padding: 0 2px; }
+    .tn-tol-track { background: rgba(220, 38, 38, 0.16) !important; overflow: visible; }
+    .tn-gauge-safe { position: absolute; top: 0; bottom: 0; left: 25%; width: 50%; border-radius: 999px; background: #16A34A; transition: left 160ms ease, width 160ms ease; }
+    .tn-gauge-needle { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 3px; border-radius: 999px; background: #111214; transform: translateX(-50%); transition: left 160ms ease-out, background 120ms ease; box-shadow: 0 0 0 1.5px rgba(255,255,255,.9); }
+    .tn-gauge-needle.over { background: #DC2626; }
+    .tn-tol-msg { line-height: 1.45; }
+    .tn-tol-msg.warn { color: var(--red); font-weight: 800; }
   </style>
 </head>
 <body>
@@ -1771,7 +1793,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.3.0</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.4.0</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1864,7 +1886,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.3.0</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.4.0</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2025,6 +2047,14 @@
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuInstallTitle">📲 앱으로 설치하기</span>
             <span class="menu-item-sub" id="menuInstallSub">홈 화면에 악보집 아이콘으로 추가</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+
+        <button class="menu-item" id="btnMenuTuner" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuTunerTitle">🥁 메트로놈 · 🎹 A4 조율</span>
+            <span class="menu-item-sub" id="menuTunerSub">박자 연습 · A4 기준음 · 마이크 측정</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2304,13 +2334,30 @@
 
   <!-- Metronome & Tuner Sheet -->
   <div class="backdrop" id="tmBackdrop" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
-    <div class="sheet">
+    <div class="sheet" id="tmModal">
       <div class="sheet-head">
         <h2 class="sheet-title" id="tmTitle">메트로놈 · 조율 기준음</h2>
         <button class="icon-btn" id="btnCloseTm" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
       </div>
       <div class="tm-card">
         <div class="tm-card-title">🥁 메트로놈</div>
+        <div class="tm-pendulum-wrap">
+          <svg class="tm-pendulum-svg" id="tmPendulumSvg" viewBox="0 0 150 86" role="img" aria-label="메트로놈 진자">
+            <rect x="4" y="2" width="142" height="80" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.16"></rect>
+            <path d="M75 12 L38 76 L112 76 Z" fill="currentColor" fill-opacity="0.07" stroke="none"></path>
+            <g id="tmPendulumArm">
+              <line x1="75" y1="12" x2="75" y2="66" stroke="currentColor" stroke-width="3" stroke-linecap="round"></line>
+              <rect x="68.5" y="33" width="13" height="15" rx="3" fill="currentColor" fill-opacity="0.88"></rect>
+              <circle cx="75" cy="67" r="7.5" fill="currentColor"></circle>
+            </g>
+            <circle cx="75" cy="12" r="4.2" fill="currentColor"></circle>
+            <line x1="40" y1="80" x2="110" y2="80" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-opacity="0.5"></line>
+          </svg>
+          <div class="tm-lamps">
+            <span class="tm-lamp tm-lamp-accent" id="tmLampAccent">강박</span>
+            <span class="tm-lamp tm-lamp-weak" id="tmLampWeak">약박</span>
+          </div>
+        </div>
         <div class="tm-bpm-row">
           <button class="tm-step" id="tmMinus5" type="button">−5</button>
           <button class="tm-step" id="tmMinus1" type="button">−1</button>
@@ -2331,6 +2378,11 @@
           <button class="tm-sig" data-sig="6/8" type="button">6/8</button>
         </div>
         <div class="tm-dots" id="tmDots"></div>
+        <div class="tm-snd-row" id="tmSndRow" role="group" aria-label="메트로놈 소리">
+          <button class="tm-sig tm-snd active" data-snd="wood" type="button">우드블록</button>
+          <button class="tm-sig tm-snd" data-snd="tick" type="button">전자 틱</button>
+          <button class="tm-sig tm-snd" data-snd="beep" type="button">뽕뽕 비프</button>
+        </div>
       </div>
             <div class="tm-card">
         <div class="tm-card-title">🎹 조율 기준음 · A키</div>
@@ -2357,20 +2409,34 @@
           <button class="tm-btn" id="tnAutoBtn" type="button">자동 정지: 계속</button>
         </div>
         <div class="card-cap" id="tnStatus">기준음을 누르면 소리가 나고, 다시 누르면 멈춰요. 정지하면 서서히 사라져요.</div>
+        <div class="tn-tol" id="tnTolBox">
+          <div class="tm-card-title" id="tnTolTitle">🎯 A4 조율 허용 오차</div>
+          <div class="tm-row tn-tol-row" id="tnTolRow" role="group" aria-label="A4 조율 허용 오차">
+            <button class="tm-sig tn-tol" data-tol="5" type="button">±5c</button>
+            <button class="tm-sig tn-tol" data-tol="10" type="button">±10c</button>
+            <button class="tm-sig tn-tol" data-tol="15" type="button">±15c</button>
+            <button class="tm-sig tn-tol active" data-tol="20" type="button">±20c</button>
+            <button class="tm-sig tn-tol" data-tol="30" type="button">±30c</button>
+          </div>
+          <div class="tn-gauge tn-tol-gauge">
+            <div class="tn-gauge-track tn-tol-track" id="tnTolTrack">
+              <span class="tn-gauge-safe" id="tnTolSafe"></span>
+              <span class="tn-gauge-tick" style="left:12.5%"></span><span class="tn-gauge-tick" style="left:25%"></span>
+              <span class="tn-gauge-tick" style="left:37.5%"></span>
+              <span class="tn-gauge-tick t50"></span>
+              <span class="tn-gauge-tick" style="left:62.5%"></span><span class="tn-gauge-tick" style="left:75%"></span>
+              <span class="tn-gauge-tick" style="left:87.5%"></span>
+              <span class="tn-gauge-needle" id="tnTolNeedle"></span>
+            </div>
+            <div class="tn-gauge-labels"><span>−40c</span><span class="mid">0</span><span>+40c</span></div>
+          </div>
+          <div class="card-cap tn-tol-msg" id="tnTolMsg" aria-live="polite">허용 오차 ±20c 선택됨 · 마이크로 측정하면 바늘이 움직여요</div>
+        </div>
         <div class="tn-mic">
           <button class="tm-btn tm-main tn-mic-btn" id="tnMicBtn" type="button">🎤 내 피아노 A4 측정</button>
           <div class="tn-mic-result" id="tnMicResult" hidden aria-live="polite">
             <div class="tn-mic-msg" id="tnMicMsg">—</div>
             <div class="tn-mic-read" id="tnMicRead">—</div>
-            <div class="tn-gauge" aria-hidden="true">
-              <div class="tn-gauge-track">
-                <span class="tn-gauge-tick t30"></span><span class="tn-gauge-tick t40"></span>
-                <span class="tn-gauge-tick t50"></span>
-                <span class="tn-gauge-tick t60"></span><span class="tn-gauge-tick t70"></span>
-                <span class="tn-gauge-marker" id="tnMicMarker"></span>
-              </div>
-              <div class="tn-gauge-labels"><span>−50</span><span class="mid">0 (기준)</span><span>+50 cents</span></div>
-            </div>
             <a class="tm-btn tn-call-btn" id="tnCallBtn" href="tel:050714541109" hidden>📞 영통피아노조율에 조율 문의</a>
           </div>
           <div class="card-cap tn-mic-note" id="tnMicNote">A4 건반 소리를 마이크로 들어, 지금 고른 기준음(440/442/432/415Hz)과 비교해 드려요.</div>
@@ -3075,6 +3141,24 @@
         urlErr: "링크는 http:// 또는 https:// 주소로 입력해 주세요.",
         pasteBtn: "📋 붙여넣기",
         pickFileBtn: "📁 PDF·사진 담기",
+        menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
+        menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
+        tmSndWood: "우드블록",
+        tmSndTick: "전자 틱",
+        tmSndBeep: "뽕뽕 비프",
+        tmLampAccent: "강박",
+        tmLampWeak: "약박",
+        tmPendAria: "메트로놈 진자",
+        tmSndAria: "메트로놈 소리",
+        tnTolTitle: "🎯 A4 조율 허용 오차",
+        tnTolIdle: "허용 오차 ±{tol}c 선택됨 · 마이크로 측정하면 바늘이 움직여요",
+        tnTolOver: "선택 기준(±{tol}c) 이상 이탈됐습니다 (현재 ±{cur}c)",
+        tnTolIn: "허용 오차(±{tol}c) 이내입니다 (현재 ±{cur}c)",
+        tnVerdictNeed: "조율이 필요합니다",
+        tnVerdictGood: "정확합니다 (조율 양호)",
+        tnMicStay: "측정 중… A4 건반을 계속 울리면 값이 더 안정돼요.",
+        tnMicCallNote: "기준 {ref}Hz와 {cents}센트 차이예요. 영통피아노조율(0507-1454-1109)에 조율을 문의해 보세요.",
+        tnRefWord: "기준",
         pasteOk: "링크를 붙여넣었어요",
         pasteNoUrl: "클립보드에 링크(http/https)가 없어요",
         pasteManual: "칸을 길게 눌러 붙여넣어 주세요",
@@ -3167,6 +3251,24 @@
         urlErr: "Please enter an http/https link.",
         pasteBtn: "📋 Paste",
         pickFileBtn: "📁 Add PDF · Photo",
+        menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
+        menuTunerSub: "Beat practice · A4 reference · mic measure",
+        tmSndWood: "Woodblock",
+        tmSndTick: "Digital Tick",
+        tmSndBeep: "Beep Beep",
+        tmLampAccent: "Strong",
+        tmLampWeak: "Weak",
+        tmPendAria: "Metronome pendulum",
+        tmSndAria: "Metronome sound",
+        tnTolTitle: "🎯 A4 Tuning Tolerance",
+        tnTolIdle: "Tolerance ±{tol}c selected · the needle moves when you measure with the mic",
+        tnTolOver: "Beyond your selected limit (±{tol}c) (now ±{cur}c)",
+        tnTolIn: "Within your tolerance (±{tol}c) (now ±{cur}c)",
+        tnVerdictNeed: "Tuning needed",
+        tnVerdictGood: "Accurate (in good tune)",
+        tnMicStay: "Measuring… keep playing A4 for a steadier reading.",
+        tnMicCallNote: "It is {cents} cents off the {ref}Hz reference. Contact Yeongtong Piano (0507-1454-1109) for tuning.",
+        tnRefWord: "ref",
         pasteOk: "Link pasted",
         pasteNoUrl: "No link (http/https) on the clipboard",
         pasteManual: "Press and hold the field to paste",
@@ -3259,6 +3361,24 @@
         urlErr: "http:// または https:// のリンクを入力してください。",
         pasteBtn: "📋 貼り付け",
         pickFileBtn: "📁 PDF・写真を追加",
+        menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
+        menuTunerSub: "拍子練習・A4 基準音・マイク測定",
+        tmSndWood: "ウッドブロック",
+        tmSndTick: "電子ティック",
+        tmSndBeep: "ビープ音",
+        tmLampAccent: "強拍",
+        tmLampWeak: "弱拍",
+        tmPendAria: "メトロノームの振り子",
+        tmSndAria: "メトロノームの音",
+        tnTolTitle: "🎯 A4 調律の許容誤差",
+        tnTolIdle: "許容誤差 ±{tol}c を選択中 · マイクで測定すると針が動きます",
+        tnTolOver: "選択基準（±{tol}c）を超えて外れています（現在 ±{cur}c）",
+        tnTolIn: "許容範囲（±{tol}c）以内です（現在 ±{cur}c）",
+        tnVerdictNeed: "調律が必要です",
+        tnVerdictGood: "正確です（調律良好）",
+        tnMicStay: "測定中… A4 鍵盤を鳴らし続けると値が安定します。",
+        tnMicCallNote: "基準 {ref}Hz と {cents} セント差があります。ヨントンピアノ調律（0507-1454-1109）へご相談ください。",
+        tnRefWord: "基準",
         pasteOk: "リンクを貼り付けました",
         pasteNoUrl: "クリップボードにリンク(http/https)がありません",
         pasteManual: "欄を長押しして貼り付けてください",
@@ -3360,6 +3480,8 @@
       document.getElementById("guideTitle").textContent = t.guideTitle;
       document.getElementById("menuTitleEditLabel").textContent = t.titleEdit;
       document.getElementById("menuTitleEditSub").textContent = t.titleSub;
+      const menuTunerTitleEl = document.getElementById("menuTunerTitle"); if (menuTunerTitleEl) menuTunerTitleEl.textContent = t.menuTunerTitle;
+      const menuTunerSubEl = document.getElementById("menuTunerSub"); if (menuTunerSubEl) menuTunerSubEl.textContent = t.menuTunerSub;
       document.getElementById("btnSaveTitle").textContent = t.save;
       document.getElementById("menuQuickLabel").textContent = t.quickLabel;
       document.getElementById("menuQuickNote").textContent = t.quickNote;
@@ -3399,6 +3521,8 @@
       document.getElementById("guideBody").innerHTML = t.guides[currentGuideTab] || t.guides.list;
       if (typeof psInstallApplyLang === "function") psInstallApplyLang();
       if (typeof psUpdateLifetimeDom === "function") psUpdateLifetimeDom();
+      if (typeof tmApplyLang === "function") tmApplyLang();
+      if (typeof tnTolApplySelection === "function") tnTolApplySelection(false);
       if (typeof renderPdCounts === "function") renderPdCounts();
       if (typeof renderCurrent === "function") renderCurrent();
       if (typeof renderPickleHelper === "function") renderPickleHelper();
@@ -3984,7 +4108,32 @@
 
     let tmOn = false, tmBpm = 90, tmSig = "4/4", tmAccent = true, tmBeat = 0, tmTimer = null, tmTaps = [];
     const TM_SIGS = { "2/4": 2, "3/4": 3, "4/4": 4, "6/8": 6 };
+    const TM_SND_KEY = "ps_metronome_sound";
+    const TM_SND_TYPES = ["wood", "tick", "beep"];
+    function tmLoadSound() {
+      try { const v = String(localStorage.getItem(TM_SND_KEY) || ""); return TM_SND_TYPES.indexOf(v) >= 0 ? v : "wood"; } catch (e) { return "wood"; }
+    }
+    let tmSound = tmLoadSound();
+    const TM_PEND_MAX = 26;
+    let tmPendRaf = 0, tmPendStart = 0, tmPendSign = 1;
 
+    function tmApplyLang() {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      const map = { wood: tU.tmSndWood, tick: tU.tmSndTick, beep: tU.tmSndBeep };
+      document.querySelectorAll("#tmSndRow .tm-snd").forEach(b => {
+        const v = map[b.dataset.snd];
+        if (v) b.textContent = v;
+      });
+      const la = document.getElementById("tmLampAccent"); if (la) la.textContent = tU.tmLampAccent || "강박";
+      const lw = document.getElementById("tmLampWeak"); if (lw) lw.textContent = tU.tmLampWeak || "약박";
+      const svg = document.getElementById("tmPendulumSvg"); if (svg) svg.setAttribute("aria-label", tU.tmPendAria || "메트로놈 진자");
+      const row = document.getElementById("tmSndRow"); if (row) row.setAttribute("aria-label", tU.tmSndAria || "메트로놈 소리");
+    }
+    function tmSetSound(snd, persist) {
+      tmSound = TM_SND_TYPES.indexOf(snd) >= 0 ? snd : "wood";
+      document.querySelectorAll("#tmSndRow .tm-snd").forEach(b => b.classList.toggle("active", b.dataset.snd === tmSound));
+      if (persist) { try { localStorage.setItem(TM_SND_KEY, tmSound); } catch (e) {} }
+    }
     function tmBuildDots() {
       const n = TM_SIGS[tmSig];
       const dots = document.getElementById("tmDots");
@@ -3994,6 +4143,10 @@
       document.querySelectorAll("#tmDots .tm-dot").forEach((d, i) => {
         d.classList.toggle("on", i === idx);
       });
+      const la = document.getElementById("tmLampAccent"), lw = document.getElementById("tmLampWeak");
+      const accentOn = !!accent && idx === 0;
+      if (la) la.classList.toggle("on", accentOn);
+      if (lw) lw.classList.toggle("on", !accentOn);
     }
     function tmClick(accent) {
       const ctx = getAudioCtx();
@@ -4001,28 +4154,64 @@
       try {
         const t = ctx.currentTime;
         const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "square";
-        o.frequency.value = accent ? 1400 : 950;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(accent ? 0.16 : 0.085, t + 0.003);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(t); o.stop(t + 0.07);
+        if (tmSound === "tick") {
+          o.type = "square";
+          o.frequency.setValueAtTime(accent ? 2000 : 1450, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(accent ? 0.15 : 0.075, t + 0.002);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.028);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 0.04);
+        } else if (tmSound === "beep") {
+          o.type = "triangle";
+          o.frequency.setValueAtTime(accent ? 880 : 587.33, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(accent ? 0.22 : 0.12, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 0.15);
+        } else {
+          o.type = "square";
+          o.frequency.value = accent ? 1400 : 950;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(accent ? 0.16 : 0.085, t + 0.003);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 0.07);
+        }
       } catch {}
+    }
+    function tmPendSetAngle(ang) {
+      const arm = document.getElementById("tmPendulumArm");
+      if (arm) arm.setAttribute("transform", "rotate(" + ang.toFixed(2) + " 75 12)");
+    }
+    function tmPendTick(ts) {
+      if (!tmOn) { tmPendRaf = 0; tmPendSetAngle(0); return; }
+      const beatMs = 60000 / tmBpm;
+      const elapsed = (typeof ts === "number" ? ts : performance.now()) - tmPendStart;
+      tmPendSetAngle(tmPendSign * TM_PEND_MAX * Math.cos(Math.PI * elapsed / beatMs));
+      tmPendRaf = requestAnimationFrame(tmPendTick);
     }
     function tmStop() {
       tmOn = false;
       if (tmTimer) { clearTimeout(tmTimer); tmTimer = null; }
+      if (tmPendRaf) { cancelAnimationFrame(tmPendRaf); tmPendRaf = 0; }
+      tmPendSetAngle(0);
       const btn = document.getElementById("tmToggle");
       btn.textContent = "▶ 시작";
       btn.classList.remove("active");
       document.querySelectorAll("#tmDots .tm-dot").forEach(d => d.classList.remove("on"));
+      const la = document.getElementById("tmLampAccent"), lw = document.getElementById("tmLampWeak");
+      if (la) la.classList.remove("on");
+      if (lw) lw.classList.remove("on");
     }
     function tmStep() {
       if (!tmOn) return;
       const accent = tmAccent && tmBeat === 0;
       tmClick(accent);
       tmFlash(tmBeat, accent);
+      tmPendSign = (tmBeat % 2 === 0) ? 1 : -1;
+      tmPendStart = performance.now();
       tmBeat = (tmBeat + 1) % TM_SIGS[tmSig];
       tmTimer = setTimeout(tmStep, 60000 / tmBpm);
     }
@@ -4050,6 +4239,7 @@
       btn.textContent = "■ 정지";
       btn.classList.add("active");
       tmStep();
+      if (!tmPendRaf) tmPendRaf = requestAnimationFrame(tmPendTick);
     });
     document.getElementById("tmTap").addEventListener("click", () => {
       const now = performance.now();
@@ -4075,6 +4265,13 @@
         tmBuildDots();
       });
     });
+    document.querySelectorAll("#tmSndRow .tm-snd").forEach(b => {
+      b.addEventListener("click", () => {
+        tmSetSound(b.dataset.snd, true);
+        getAudioCtx();
+        tmClick(false);
+      });
+    });
 
     function closeTmSheet() {
       tmStop();
@@ -4086,16 +4283,65 @@
       tmBuildDots();
       document.getElementById("tmBackdrop").classList.add("open");
     });
+    document.getElementById("btnMenuTuner").addEventListener("click", () => {
+      closeMenu();
+      tmBuildDots();
+      const tmBd = document.getElementById("tmBackdrop");
+      if (tmBd) tmBd.classList.add("open");
+    });
     document.getElementById("btnCloseTm").addEventListener("click", closeTmSheet);
     document.getElementById("tmBackdrop").addEventListener("click", e => {
       if (e.target.id === "tmBackdrop") closeTmSheet();
     });
     tmSyncBpm();
     tmBuildDots();
-    
+    tmSetSound(tmSound, false);
+    tmApplyLang();
+    tmPendSetAngle(0);
+
     /* ===== Tuner: A-key reference tones (Pro) ===== */
     const TN_BASE = { A2: 110, A3: 220, A4: 440, A5: 880, C4: 261.6256 };
     let tnRef = 440, tnAutoSec = 0, tnOsc = null, tnGain = null, tnCur = null, tnTimer = null;
+    const TN_TOL_OPTS = [5, 10, 15, 20, 30];
+    const TN_TOL_KEY = "ps_tuner_tol";
+    function tnLoadTol() {
+      try { const v = Number(localStorage.getItem(TN_TOL_KEY)); return TN_TOL_OPTS.indexOf(v) >= 0 ? v : 20; } catch (e) { return 20; }
+    }
+    let tnTolCents = tnLoadTol();
+    function tnTolTxt(key, dflt, tol, cur) {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      return String(tU[key] || dflt).split("{tol}").join(String(tol)).split("{cur}").join(String(cur == null ? 0 : cur));
+    }
+    function tnTolSetMsg(text, warn) {
+      const el = document.getElementById("tnTolMsg");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle("warn", !!warn);
+    }
+    function tnTolMoveNeedle(cents) {
+      const needle = document.getElementById("tnTolNeedle");
+      if (!needle) return;
+      const c = Math.max(-40, Math.min(40, Number(cents) || 0));
+      needle.style.left = (((c + 40) / 80) * 100).toFixed(2) + "%";
+      needle.classList.toggle("over", cents != null && Math.abs(cents) > tnTolCents);
+    }
+    function tnTolApplySelection(persist) {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      document.querySelectorAll("#tnTolRow .tn-tol").forEach(b => b.classList.toggle("active", Number(b.dataset.tol) === tnTolCents));
+      const zone = document.getElementById("tnTolSafe");
+      if (zone) {
+        const half = (tnTolCents / 40) * 50;
+        zone.style.left = (50 - half) + "%";
+        zone.style.width = (half * 2) + "%";
+      }
+      const title = document.getElementById("tnTolTitle"); if (title) title.textContent = tU.tnTolTitle || "🎯 A4 조율 허용 오차";
+      const row = document.getElementById("tnTolRow"); if (row) row.setAttribute("aria-label", tU.tnTolTitle || "A4 조율 허용 오차");
+      if (persist) { try { localStorage.setItem(TN_TOL_KEY, String(tnTolCents)); } catch (e) {} }
+      if (tnMicActive && tnMicHz > 0) { tnMicRender(tnMicHz); return; }
+      const needle = document.getElementById("tnTolNeedle");
+      if (needle) needle.classList.remove("over");
+      tnTolSetMsg(tnTolTxt("tnTolIdle", "허용 오차 ±{tol}c 선택됨 · 마이크로 측정하면 바늘이 움직여요", tnTolCents), false);
+    }
     function tnFreq(note) { return TN_BASE[note] * (tnRef / 440); }
     function tnStatus(msg) { document.getElementById("tnStatus").textContent = msg; }
     function tnStopTone(silent) {
@@ -4175,6 +4421,12 @@
       e.currentTarget.classList.toggle("active", tnAutoSec > 0);
       if (tnCur) tnPlay(tnCur);
     });
+    document.querySelectorAll("#tnTolRow .tn-tol").forEach(b => {
+      b.addEventListener("click", () => {
+        tnTolCents = Number(b.dataset.tol) || 20;
+        tnTolApplySelection(true);
+      });
+    });
     /* ===== Mic A4 pitch measurement (normalized autocorrelation) ===== */
     const TN_MIC_MIN_HZ = 380, TN_MIC_MAX_HZ = 510, TN_MIC_RMS = 0.015, TN_MIC_PEAK = 0.5, TN_MIC_FRAMES = 5;
     const TN_MIC_IDLE_NOTE = "A4 건반 소리를 마이크로 들어, 지금 고른 기준음(440/442/432/415Hz)과 비교해 드려요.";
@@ -4230,11 +4482,12 @@
     }
     function tnMicCents(hz, ref) { return Math.round(1200 * Math.log2(hz / ref)); }
     function tnMicVerdict(cents) {
-      const a = Math.abs(cents);
-      if (a >= 20) return { state: "red", label: "조율이 필요합니다" };
-      if (a >= 10) return { state: "amber", label: "약간 어긋났어요" };
-      return { state: "green", label: "정확합니다 (조율 양호)" };
+      const over = Math.abs(cents) > tnTolCents;
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      if (over) return { state: "red", label: tU.tnVerdictNeed || "조율이 필요합니다" };
+      return { state: "green", label: tU.tnVerdictGood || "정확합니다 (조율 양호)" };
     }
+
     function tnMicMedian(arr) {
       const s = arr.slice().sort((a, b) => a - b);
       const m = Math.floor(s.length / 2);
@@ -4247,22 +4500,31 @@
       el.classList.toggle("warn", !!warn);
     }
     function tnMicRender(hz) {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
       const box = document.getElementById("tnMicResult");
       if (!box || !hz) return;
       const cents = tnMicCents(hz, tnRef);
+      const absC = Math.abs(cents);
+      const over = absC > tnTolCents;
       const v = tnMicVerdict(cents);
       box.hidden = false;
       box.dataset.state = v.state;
       document.getElementById("tnMicMsg").textContent = v.label;
       const cs = cents > 0 ? "+" + cents : String(cents);
-      document.getElementById("tnMicRead").textContent = hz.toFixed(1) + " Hz (" + cs + " cents · 기준 " + tnRef + "Hz)";
-      const clamped = Math.max(-50, Math.min(50, cents));
-      document.getElementById("tnMicMarker").style.left = (clamped + 50) + "%";
+      document.getElementById("tnMicRead").textContent = hz.toFixed(1) + " Hz (" + cs + " cents · " + (tU.tnRefWord || "기준") + " " + tnRef + "Hz)";
+      tnTolMoveNeedle(cents);
       const call = document.getElementById("tnCallBtn");
-      if (call) call.hidden = v.state !== "red";
-      if (v.state === "red") tnMicSetNote("기준 " + tnRef + "Hz와 " + Math.abs(cents) + "센트 차이예요. 영통피아노조율(0507-1454-1109)에 조율을 문의해 보세요.", false);
-      else tnMicSetNote("측정 중… A4 건반을 계속 울리면 값이 더 안정돼요.", false);
+      if (call) call.hidden = !over;
+      if (over) {
+        tnTolSetMsg(tnTolTxt("tnTolOver", "선택 기준(±{tol}c) 이상 이탈됐습니다 (현재 ±{cur}c)", tnTolCents, absC), true);
+        const note = tnTolTxt("tnMicCallNote", "기준 {ref}Hz와 {cents}센트 차이예요. 영통피아노조율(0507-1454-1109)에 조율을 문의해 보세요.", tnTolCents, absC).split("{ref}").join(String(tnRef)).split("{cents}").join(String(absC));
+        tnMicSetNote(note, false);
+      } else {
+        tnTolSetMsg(tnTolTxt("tnTolIn", "허용 오차(±{tol}c) 이내입니다 (현재 ±{cur}c)", tnTolCents, absC), false);
+        tnMicSetNote(tU.tnMicStay || "측정 중… A4 건반을 계속 울리면 값이 더 안정돼요.", false);
+      }
     }
+
     function tnMicFallback() {
       tnMicStop();
       tnMicSetNote(TN_MIC_BLOCKED_NOTE, true);
@@ -4284,6 +4546,8 @@
       const box = document.getElementById("tnMicResult");
       if (box) { box.hidden = true; box.removeAttribute("data-state"); }
       tnMicSetNote(TN_MIC_IDLE_NOTE, false);
+      if (typeof tnTolApplySelection === "function") tnTolApplySelection(false);
+      const nd = document.getElementById("tnTolNeedle"); if (nd) nd.style.left = "50%";
     }
     function tnMicTick(ts) {
       if (!tnMicActive || !tnMicAnalyser) return;
