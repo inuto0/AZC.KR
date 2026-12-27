@@ -1787,7 +1787,8 @@
     .tm-snd-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .tm-snd-row .tm-snd { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: 12px; }
     .tn-tol { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(127,127,127,.18); }
-    .tn-tol-row .tm-sig { flex: 1 1 0; min-width: 0; padding: 0 2px; }
+    /* v1.5.2: 허용 오차 칩 — .tn-tol(상자)의 column-flex 영향을 덮어쓰고 40px 터치 타깃에 글자 가운데 정렬 */
+    .tn-tol-row .tm-sig { flex: 1 1 0; min-width: 0; min-height: 40px; height: 40px; padding: 0 2px; flex-direction: row; align-items: center; justify-content: center; gap: 0; border-top: 0; line-height: 1; }
     .tn-tol-track { background: rgba(220, 38, 38, 0.16) !important; overflow: visible; }
     .tn-gauge-safe { position: absolute; top: 0; bottom: 0; left: 25%; width: 50%; border-radius: 999px; background: #16A34A; transition: left 160ms ease, width 160ms ease; }
     .tn-gauge-needle { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 3px; border-radius: 999px; background: #111214; transform: translateX(-50%); transition: left 160ms ease-out, background 120ms ease; box-shadow: 0 0 0 1.5px rgba(255,255,255,.9); }
@@ -1904,7 +1905,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.1</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.2</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -2030,7 +2031,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.1</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.2</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2197,7 +2198,7 @@
         <button class="menu-item" id="btnMenuRefresh" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</span>
-            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.1 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.2 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2598,13 +2599,13 @@
           <div class="card-cap tn-tol-msg" id="tnTolMsg" aria-live="polite">허용 오차 ±20c 선택됨 · 마이크로 측정하면 바늘이 움직여요</div>
         </div>
         <div class="tn-mic">
+          <div class="card-cap tn-mic-note" id="tnMicNote">A4 건반 소리를 마이크로 들어, 지금 고른 기준음(440/442/432/415Hz)과 비교해 드려요.</div>
           <button class="tm-btn tm-main tn-mic-btn" id="tnMicBtn" type="button">🎤 내 피아노 A4 측정</button>
           <div class="tn-mic-result" id="tnMicResult" hidden aria-live="polite">
             <div class="tn-mic-msg" id="tnMicMsg">—</div>
             <div class="tn-mic-read" id="tnMicRead">—</div>
             <a class="tm-btn tn-call-btn" id="tnCallBtn" href="tel:050714541109" hidden>📞 영통피아노조율에 조율 문의</a>
           </div>
-          <div class="card-cap tn-mic-note" id="tnMicNote">A4 건반 소리를 마이크로 들어, 지금 고른 기준음(440/442/432/415Hz)과 비교해 드려요.</div>
         </div>
       </div>
 
@@ -2638,7 +2639,7 @@
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.1 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.2 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -2733,7 +2734,7 @@
     /* ===== v1.5.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (내 악보·연습 기록·이용권·설정 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    const PS_APP_VERSION = "v1.5.1";
+    const PS_APP_VERSION = "v1.5.2";
     let psRefreshBusy = false;
     function psRefreshSetStatus(text) {
       const st = document.getElementById("pkRefreshStatus");
@@ -3953,7 +3954,7 @@
         menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
         menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
         menuRefreshTitle: "🔄 최신 버전 새로고침",
-        menuRefreshSub: "현재 v1.5.1 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuRefreshSub: "현재 v1.5.2 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
         tmSndWood: "우드블록",
         tmSndTick: "전자 틱",
         tmSndBeep: "뽕뽕 비프",
@@ -3967,7 +3968,8 @@
         tnTolIn: "허용 오차(±{tol}c) 이내입니다 (현재 ±{cur}c)",
         tnVerdictNeed: "조율이 필요합니다",
         tnVerdictGood: "정확합니다 (조율 양호)",
-        tnMicStay: "측정 중… A4 건반을 계속 울리면 값이 더 안정돼요.",
+        tnMicStay: "측정 중… 오른손으로 A4(라, 440Hz) 건반을 누른 상태에서 3~5초간 유지해 주세요.",
+        tnMicGuide: "오른손으로 피아노의 A4(라, 440Hz) 건반을 누른 상태에서 3~5초간 유지해 주세요.",
         tnMicCallNote: "기준 {ref}Hz와 {cents}센트 차이예요. 영통피아노조율(0507-1454-1109)에 조율을 문의해 보세요.",
         tnRefWord: "기준",
         pasteOk: "링크를 붙여넣었어요",
@@ -4076,7 +4078,7 @@
         menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
         menuTunerSub: "Beat practice · A4 reference · mic measure",
         menuRefreshTitle: "🔄 Force refresh (latest)",
-        menuRefreshSub: "Current v1.5.1 · Clear cache and reload (your scores and pass stay safe)",
+        menuRefreshSub: "Current v1.5.2 · Clear cache and reload (your scores and pass stay safe)",
         tmSndWood: "Woodblock",
         tmSndTick: "Digital Tick",
         tmSndBeep: "Beep Beep",
@@ -4090,7 +4092,8 @@
         tnTolIn: "Within your tolerance (±{tol}c) (now ±{cur}c)",
         tnVerdictNeed: "Tuning needed",
         tnVerdictGood: "Accurate (in good tune)",
-        tnMicStay: "Measuring… keep playing A4 for a steadier reading.",
+        tnMicStay: "Measuring… hold down the A4 (la, 440Hz) key with your right hand for 3–5 seconds.",
+        tnMicGuide: "Hold down the piano's A4 (la, 440Hz) key with your right hand for 3–5 seconds.",
         tnMicCallNote: "It is {cents} cents off the {ref}Hz reference. Contact Yeongtong Piano (0507-1454-1109) for tuning.",
         tnRefWord: "ref",
         pasteOk: "Link pasted",
@@ -4199,7 +4202,7 @@
         menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
         menuTunerSub: "拍子練習・A4 基準音・マイク測定",
         menuRefreshTitle: "🔄 最新版に更新",
-        menuRefreshSub: "現在 v1.5.1 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuRefreshSub: "現在 v1.5.2 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
         tmSndWood: "ウッドブロック",
         tmSndTick: "電子ティック",
         tmSndBeep: "ビープ音",
@@ -4213,7 +4216,8 @@
         tnTolIn: "許容範囲（±{tol}c）以内です（現在 ±{cur}c）",
         tnVerdictNeed: "調律が必要です",
         tnVerdictGood: "正確です（調律良好）",
-        tnMicStay: "測定中… A4 鍵盤を鳴らし続けると値が安定します。",
+        tnMicStay: "測定中… 右手で A4（ラ、440Hz）鍵盤を押したまま 3〜5秒ほど保ってください。",
+        tnMicGuide: "右手でピアノの A4（ラ、440Hz）鍵盤を押したまま 3〜5秒ほど保ってください。",
         tnMicCallNote: "基準 {ref}Hz と {cents} セント差があります。ヨントンピアノ調律（0507-1454-1109）へご相談ください。",
         tnRefWord: "基準",
         pasteOk: "リンクを貼り付けました",
@@ -5388,6 +5392,10 @@
       el.textContent = text;
       el.classList.toggle("warn", !!warn);
     }
+    function tnMicGuideNote() {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      return tU.tnMicGuide || "오른손으로 피아노의 A4(라, 440Hz) 건반을 누른 상태에서 3~5초간 유지해 주세요.";
+    }
     function tnMicRender(hz) {
       const tU = UI_LANG[currentLang] || UI_LANG.ko;
       const box = document.getElementById("tnMicResult");
@@ -5410,7 +5418,7 @@
         tnMicSetNote(note, false);
       } else {
         tnTolSetMsg(tnTolTxt("tnTolIn", "허용 오차(±{tol}c) 이내입니다 (현재 ±{cur}c)", tnTolCents, absC), false);
-        tnMicSetNote(tU.tnMicStay || "측정 중… A4 건반을 계속 울리면 값이 더 안정돼요.", false);
+        tnMicSetNote(tU.tnMicStay || "측정 중… 오른손으로 A4(라, 440Hz) 건반을 누른 상태에서 3~5초간 유지해 주세요.", false);
       }
     }
 
@@ -5472,7 +5480,7 @@
         tnMicHz = 0; tnMicBuf = [];
         const box = document.getElementById("tnMicResult");
         if (box) { box.hidden = true; box.removeAttribute("data-state"); }
-        tnMicSetNote("A4 건반 소리를 듣고 있어요… 피아노의 A4(도 위의 라) 건반을 2~3초간 울려 주세요.", false);
+        tnMicSetNote(tnMicGuideNote(), false);
       }
     }
     async function tnMicStart() {
@@ -5534,7 +5542,7 @@
       if (btn) { btn.textContent = "■ 측정 중지"; btn.classList.add("active"); }
       const box = document.getElementById("tnMicResult");
       if (box) { box.hidden = true; box.removeAttribute("data-state"); }
-      tnMicSetNote("A4 건반 소리를 듣고 있어요… 피아노의 A4(도 위의 라) 건반을 2~3초간 울려 주세요.", false);
+      tnMicSetNote(tnMicGuideNote(), false);
       tnMicRaf = requestAnimationFrame(tnMicTick);
     }
     document.getElementById("tnMicBtn").addEventListener("click", () => {
@@ -5552,7 +5560,7 @@
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         refreshTitle: `🔄 최신 버전 새로고침`,
-        refreshSub: `현재 v1.5.1 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
+        refreshSub: `현재 v1.5.2 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
         refreshBusy: `최신 버전으로 새로고침 중...`,
         refreshDone: `최신 버전입니다`,
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
@@ -5578,7 +5586,7 @@
         tuneSteps: [
           `크롬·사파리에서 azc.kr/sheet/ 를 열어요. (마이크 권한은 웹에서 열려요)`,
           `곡을 눌러 상세창을 연 뒤 🥁 메트로놈 · 🎹 조율 (A키)를 눌러요`,
-          `기준음 A4(440Hz)를 고르고 🎤 내 피아노 A4 측정을 누른 뒤, 피아노 A4 건반을 2~3초간 울려요`,
+          `기준음 A4(440Hz)를 고르고 🎤 내 피아노 A4 측정을 누른 뒤, 오른손으로 피아노의 A4(라, 440Hz) 건반을 누른 상태에서 3~5초간 유지해 주세요`,
           `±20 cents 이상 어긋나면 빨간색 "조율이 필요합니다"가 표시돼요 — 영통피아노조율(0507-1454-1109)에 조율을 문의해 보세요`
         ],
         tuneCards: [
@@ -5688,7 +5696,7 @@
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         refreshTitle: `🔄 Force refresh (latest)`,
-        refreshSub: `Current v1.5.1 · Clear cache and reload — your scores and pass stay safe`,
+        refreshSub: `Current v1.5.2 · Clear cache and reload — your scores and pass stay safe`,
         refreshBusy: `Refreshing to the latest version...`,
         refreshDone: `You're on the latest version`,
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
@@ -5714,7 +5722,7 @@
         tuneSteps: [
           `Open azc.kr/sheet/ in Chrome or Safari (mic access works on the web).`,
           `Tap a song to open its detail sheet, then 🥁 Metronome · 🎹 Tuning (A key).`,
-          `Pick reference A4 (440Hz), tap 🎤 Measure my piano's A4, then hold the piano's A4 key for 2–3 seconds.`,
+          `Pick reference A4 (440Hz), tap 🎤 Measure my piano's A4, then hold down the piano's A4 (la, 440Hz) key with your right hand for 3–5 seconds.`,
           `If it is off by ±20 cents or more it turns red with "Tuning needed" — contact Youngtong Piano Tuning (0507-1454-1109).`
         ],
         tuneCards: [
@@ -5824,7 +5832,7 @@
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         refreshTitle: `🔄 最新版に更新`,
-        refreshSub: `現在 v1.5.1 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
+        refreshSub: `現在 v1.5.2 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
         refreshBusy: `最新版に更新中...`,
         refreshDone: `最新版です`,
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
@@ -5850,7 +5858,7 @@
         tuneSteps: [
           `Chrome・Safari で azc.kr/sheet/ を開きます。（マイク権限はウェブで有効になります）`,
           `曲を押して詳細画面を開き、🥁 メトロノーム · 🎹 調律 (Aキー) を押します。`,
-          `基準音 A4（440Hz）を選び、🎤 マイピアノの A4 測定 を押して、ピアノの A4 鍵盤を 2〜3 秒間鳴らします。`,
+          `基準音 A4（440Hz）を選び、🎤 マイピアノの A4 測定 を押して、右手でピアノの A4（ラ、440Hz）鍵盤を押したまま 3〜5秒ほど保ちます。`,
           `±20 cents 以上ずれると赤色で「調律が必要です」と表示されます — ヨントンピアノ調律（0507-1454-1109）へご相談ください。`
         ],
         tuneCards: [
@@ -6439,7 +6447,7 @@
     var HC_APP = "sheet";
     var HC_LANG_AUTO = false;
     var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 AZC 악보집의 무료 범위·선물 코드·연습 기능을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 선물 코드, 확장팩, 연습)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 악보·연습 기록은 이 기기에만 저장돼요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["선물 코드", "무료 곡 수", "확장팩 가격", "연습 모드", "백업"], "altChips": ["YT2027 선물", "무료 곡 수", "메트로놈·조율", "백업"], "hello": "안녕하세요! 🌻 AZC 악보집에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about AZC Sheet Music — free range, gift codes and practice tools.", "ph": "Ask me anything (e.g. gift code, pack, practice)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Your songs and practice records stay on this device only.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Gift codes", "Free song count", "Expansion price", "Practice mode", "Backup"], "altChips": ["YT2027 gift", "Free song count", "Metronome · tuning", "Backup"], "hello": "Hello! 🌻 Ask me anything about AZC Sheet Music.", "thanks": "You're welcome! Ask me anytime 🌻", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 AZC 楽譜集の無料範囲・ギフトコード・練習機能をすぐにお答えします。", "ph": "知りたいことを入力（例: ギフトコード、拡張パック、練習）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 楽譜・練習記録はこの端末にのみ保存されます。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["ギフトコード", "無料曲数", "拡張パック価格", "練習モード", "バックアップ"], "altChips": ["YT2027 ギフト", "無料曲数", "メトロノーム・調律", "バックアップ"], "hello": "こんにちは！ 🌻 AZC 楽譜集について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
-    var HC_QA = [{"id": "update", "k": ["업데이트", "최신 버전", "최신버전", "새 버전", "새버전", "구버전", "구 버전", "옛 버전", "옛버전", "버전", "새로고침", "강력 새로고침", "강력새로고침", "캐시", "캐시 삭제", "안 바뀜", "안바뀜", "바뀌지", "최신으로", "update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "still old", "not changing", "更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ"], "q": {"ko": "앱이 예전 버전 그대로인데 최신 버전으로 어떻게 바꾸나요?", "en": "The app still looks like an old version — how do I get the latest one?", "ja": "アプリが古いバージョンのままです。最新版にするには？"}, "a": {"ko": "≡ 메뉴 맨 위의 '🔄 최신 버전 새로고침' 버튼을 한 번 누르면 돼요. 캐시만 비우고 다시 열기 때문에 저장된 내 악보·연습 기록·이용권은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키는 몰라도 괜찮아요. 이 도우미의 '🔄 최신 버전 새로고침' 버튼도 똑같이 동작해요.", "en": "Tap '🔄 Force refresh (latest)' at the top of the ≡ menu once. It only clears the cache and reloads, so your saved scores, practice records and pass stay exactly as they are — no Ctrl+Shift+R shortcut needed. The '🔄 Force refresh (latest)' button in this helper does the same.", "ja": "≡メニュー上部の「🔄 最新版に更新」を1回押してください。キャッシュだけを消して再読み込みするので、保存した楽譜・練習記録・利用券はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。このヘルパーの「🔄 最新版に更新」ボタンも同じように動きます。"}}, {"id": "gifts", "k": ["선물", "선물코드", "코드", "yt2027", "azc2027", "무료이용권", "이용권", "쿠폰", "1년", "매직링크", "gift", "gift code", "code", "coupon", "free pass", "one year", "ギフト", "ギフトコード", "コード", "クーポン", "無料利用券", "1年"], "q": {"ko": "선물 코드(YT2027 · AZC2027)는 어떻게 쓰나요?", "en": "How do the gift codes (YT2027 · AZC2027) work?", "ja": "ギフトコード（YT2027・AZC2027）はどう使いますか？"}, "a": {"ko": "공용 선물 코드는 두 가지예요.\n· YT2027 — 영통피아노조율·청기와가든 고객님 선물\n· AZC2027 — azc.kr 새해 선물\n둘 다 2027년 1월 31일까지 등록할 수 있고, 등록일부터 365일(1년) 동안 무료로 써요. ≡ 메뉴의 '🎁 선물 코드로 활성화'에 코드를 넣거나 https://www.azc.kr/sheet/?gift=YT2027 (AZC2027은 /sheet/?gift=AZC2027) 링크를 누르면 바로 활성화돼요. 정확한 만료일은 ≡ 메뉴의 선물 카드에서 확인할 수 있어요.", "en": "There are two shared gift codes:\n· YT2027 — gift for Yeongtong Piano · Chungkiwa Garden customers\n· AZC2027 — azc.kr New Year gift\nBoth can be registered until Jan 31, 2027, and give you 365 days (one year) free from the day you register. Enter the code in ≡ menu → '🎁 Activate with gift code', or open https://www.azc.kr/sheet/?gift=YT2027 (/sheet/?gift=AZC2027 for AZC2027). The exact expiry date is shown on the gift card in the ≡ menu.", "ja": "共通ギフトコードは2種類です。\n・YT2027 — ヨントンピアノ調律・青瓦庭園のお客様へのギフト\n・AZC2027 — azc.kr 新年ギフト\nどちらも2027年1月31日まで登録でき、登録日から365日（1年）無料で使えます。≡メニューの「🎁 ギフトコードで有効化」にコードを入れるか、https://www.azc.kr/sheet/?gift=YT2027（AZC2027は /sheet/?gift=AZC2027）を押すとすぐ有効になります。正確な期限は≡メニューのギフトカードで確認できます。"}}, {"id": "free", "k": ["무료 곡", "무료곡", "무료 범위", "무료범위", "몇 곡", "몇곡", "곡 수", "곡수", "pd", "50곡", "20곡", "무료로 몇", "free", "free song", "how many songs", "song count", "50 songs", "20 songs", "無料", "無料曲", "何曲", "曲数", "50曲", "20曲"], "q": {"ko": "무료로는 몇 곡까지 쓸 수 있나요?", "en": "How many songs can I use for free?", "ja": "無料では何曲まで使えますか？"}, "a": {"ko": "무료는 무료 추천 악보 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이에요. 확장팩이 열리면 무료 추천 악보 전체 100곡+와 내 곡 무제한이 돼요.", "en": "Free includes 50 Free Picks songs (intro 20 · beginner 20 · intermediate 5 · advanced 5) plus 20 of your own songs. With the expansion pack, all 100+ Free Picks songs and unlimited own songs open up.", "ja": "無料は無料おすすめ 50曲（入門20・初級20・中級5・高級5）＋マイ曲20曲です。拡張パックが開くと無料おすすめ 全100曲以上とマイ曲無制限になります。"}}, {"id": "pack", "k": ["확장팩", "유료", "가격", "얼마", "10000", "10,000", "일시불", "결제", "수요 조사", "수요조사", "비용", "expansion", "pack", "price", "paid", "cost", "how much", "preorder", "拡張パック", "価格", "有料", "いくら", "支払い", "購入"], "q": {"ko": "확장팩은 얼마이고 뭐가 달라지나요?", "en": "How much is the expansion pack and what changes?", "ja": "拡張パックはいくらで、何が変わりますか？"}, "a": {"ko": "일시불 확장팩은 10,000원이에요. 무료 추천 악보 전체 100곡+(입문·초급·중급·고급 각 25곡) · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 지금은 2027년 정식 오픈 전 수요 조사 단계라 실제 결제는 전혀 없어요. 도움말의 '확장팩 안내' 탭에서 신청할 수 있어요.", "en": "The one-time expansion pack is ₩10,000. It opens all 100+ Free Picks songs (25 each of intro, beginner, intermediate and advanced), unlimited own songs, and encrypted PC↔phone sync. Right now it's a demand survey before the 2027 launch — no payment is taken at all. You can sign up on the 'Expansion Pack' tab in the helper.", "ja": "一括の拡張パックは10,000ウォンです。無料おすすめ 全100曲以上（入門・初級・中級・高級 各25曲）・マイ曲無制限・PC↔スマホ暗号化同期が開きます。今は2027年正式オープン前の需要調査段階で、実際の支払いはまったくありません。ヘルパーの「拡張パック案内」タブから申し込めます。"}}, {"id": "practice", "k": ["연습", "연습모드", "연습 진행", "연습진행", "진행 모드", "속도", "채점", "느리게", "빠르게", "연습 횟수", "연습횟수", "bpm", "완곡", "practice", "practice mode", "score", "speed", "slow", "tempo", "練習", "練習モード", "採点", "速度", "ゆっくり", "テンポ"], "q": {"ko": "연습 진행 모드는 어떻게 쓰나요?", "en": "How do I use Practice Mode?", "ja": "練習進行モードはどう使いますか？"}, "a": {"ko": "곡을 눌러 상세창을 연 뒤 '연습 진행 모드 (속도 · 채점)'를 누르면 느리게 60 · 보통 90 · 빠르게 120 속도로 연습하고 채점받을 수 있어요. 상세창의 '+1 오늘 연습'으로 오늘 연습 횟수를 올리고, 상태를 미연습 → 연습중 → 완곡으로 바꾸며 BPM·마디 메모도 남길 수 있어요.", "en": "Open a song's detail window and tap 'Practice mode (speed · score)' to practise at Slow 60 · Normal 90 · Fast 120 and get a score. '+1 today's practice' counts your practice, and you can move the status 미연습 → 연습중 → 완곡 (to do → practising → mastered) and leave BPM · bar notes.", "ja": "曲を押して詳細画面を開き、「練習進行モード（速度・採点）」を押すと、ゆっくり60・ふつう90・はやい120の速度で練習し採点を受けられます。詳細画面の「+1 今日の練習」で練習回数を増やし、状態を未練習 → 練習中 → 完了曲に変え、BPM・小節メモも残せます。"}}, {"id": "metronome", "k": ["메트로놈", "박자", "조율", "a4", "마이크", "튜닝", "음정", "기준음", "metronome", "tuner", "tuning", "mic", "microphone", "pitch", "a4 440", "メトロノーム", "調律", "マイク", "チューナー", "基準音", "音程"], "q": {"ko": "메트로놈과 A4 조율은 어디에 있나요?", "en": "Where are the metronome and A4 tuning?", "ja": "メトロノームとA4調律はどこにありますか？"}, "a": {"ko": "곡 상세창의 '🥁 메트로놈 · 🎹 조율 (A키)' 버튼에서 열려요. 조율은 기준음 A4(440·442·432·415Hz)를 고르고 '🎤 내 피아노 A4 측정'을 누른 뒤 A4 건반을 2~3초 울려 ±cents를 재요(±20 cents 이상이면 조율 필요). 마이크 측정은 웹(azc.kr/sheet/)에서 열려요.", "en": "Open it from a song's detail window with '🥁 Metronome · 🎹 Tuning (A key)'. For tuning, pick the reference A4 (440·442·432·415Hz), tap '🎤 Measure my piano A4' and hold the A4 key for 2–3 seconds — it shows ±cents (±20 cents or more means tuning is needed). Microphone measuring works on the web (azc.kr/sheet/).", "ja": "曲の詳細画面の「🥁 メトロノーム・🎹 調律（Aキー）」から開けます。調律は基準音A4（440・442・432・415Hz）を選び、「🎤 自分のピアノのA4を測定」を押してA4鍵盤を2〜3秒鳴らすと±centsを測ります（±20 cents以上なら調律が必要）。マイク測定はウェブ（azc.kr/sheet/）で使えます。"}}, {"id": "icon", "k": ["아이콘", "재설치", "새 아이콘", "안내창", "팝업", "업데이트", "icon", "reinstall", "new icon", "popup", "notice", "update", "アイコン", "再インストール", "新しいアイコン", "ポップアップ", "更新"], "q": {"ko": "새 아이콘 재설치 안내가 떴어요. 어떻게 하나요?", "en": "A new-icon reinstall notice appeared. What should I do?", "ja": "新しいアイコンの再インストール案内が出ました。どうすればいいですか？"}, "a": {"ko": "새 네이비·골드 아이콘으로 바뀌면서, 홈 화면에 이미 설치한 아이콘은 한 번 지우고 다시 설치해야 새 아이콘으로 바뀌어요. 안내 팝업의 '다시 보지 않기'를 누르면 그만 보여요. 이 안내 팝업은 웹·PWA에서만 뜨고 Pickle 미니앱에서는 뜨지 않아요. 앱이 예전 버전 그대로 보이면 ≡ 메뉴 맨 위의 '🔄 최신 버전 새로고침' 버튼을 한 번 눌러 주세요.", "en": "With the new navy · gold icon, an icon already on your home screen shows the new one only after you remove it and install it again. Tap 'Don't show again' on the notice to stop seeing it. The notice appears only on the web/PWA, not in the Pickle mini-app. If the app still looks like an old version, tap '🔄 Force refresh (latest)' at the top of the ≡ menu once.", "ja": "ネイビー・ゴールドの新しいアイコンになり、ホーム画面に追加済みのアイコンは一度削除して再インストールすると新しくなります。案内の「今後表示しない」を押すと出なくなります。この案内はウェブ・PWA でのみ表示され、Pickle ミニアプリでは表示されません。 アプリが古いバージョンのままに見えるときは、≡メニュー上部の「🔄 最新版に更新」を1回押してください。"}}, {"id": "backup", "k": ["백업", "내보내기", "기기 변경", "기기변경", "옮기기", "이전", "데이터 날아", "복원", "backup", "export", "transfer", "move", "restore", "migrate", "バックアップ", "エクスポート", "機種変更", "移行", "復元"], "q": {"ko": "내 곡이나 연습 기록을 백업할 수 있나요?", "en": "Can I back up my own songs or practice records?", "ja": "マイ曲や練習記録はバックアップできますか？"}, "a": {"ko": "아직 내보내기(백업) 버튼은 없어요. '내 곡'과 연습 기록은 이 기기 브라우저에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 꼭 필요한 곡은 원본 링크를 따로 적어 두세요.", "en": "There is no export (backup) button yet. 'My songs' and practice records are stored only in this device's browser. Before changing devices or deleting the app, note down the original links of songs you really need.", "ja": "エクスポート（バックアップ）ボタンはまだありません。「マイ曲」と練習記録はこの端末のブラウザにのみ保存されます。機種変更やアプリ削除の前に、必要な曲の元リンクを控えておいてください。"}}, {"id": "mysong", "k": ["내 곡 추가", "내곡", "악보 추가", "곡 추가", "링크 추가", "유튜브", "드라이브", "add song", "my song", "add link", "youtube", "drive", "マイ曲", "曲を追加", "追加", "リンク", "YouTube"], "q": {"ko": "내 곡은 어떻게 추가하나요?", "en": "How do I add my own songs?", "ja": "マイ曲はどう追加しますか？"}, "a": {"ko": "'전체' 또는 '내 악보' 필터에서 오른쪽 위 + 버튼을 누르고 곡명만 넣어도 내 악보로 저장돼요. 악보 링크는 📋 붙여넣기, 내 폰의 PDF·사진은 📁 PDF·사진 담기로 담을 수 있어요. 무료는 내 악보 20곡까지이고, 확장팩이 열리면 무제한이에요.", "en": "In the All or My Sheets filter, tap + at the top right — a title alone saves it as your own song. Tap 📋 Paste for a link, or 📁 Add PDF · Photo to keep a file on your phone. Free allows 20 own songs; with the expansion pack it becomes unlimited.", "ja": "「すべて」または「マイ曲」フィルターで右上の + を押し、曲名だけでもマイ曲として保存できます。リンクは 📋 貼り付け、端末の PDF・写真は 📁 PDF・写真を追加で保存できます。無料は20曲まで、拡張パックが開くと無制限です。"}}, {"id": "data", "k": ["저장", "서버", "개인정보", "프라이버시", "데이터", "위치", "data", "privacy", "server", "storage", "where is my data", "保存", "サーバー", "個人情報", "データ", "プライバシー"], "q": {"ko": "데이터는 어디에 저장되며 서버로 가나요?", "en": "Where is my data stored — does it go to a server?", "ja": "データはどこに保存され、サーバーに行きますか？"}, "a": {"ko": "내 곡·연습 기록은 이 브라우저(기기)에만 저장되고 서버로 보내지 않아요. 선물 코드 확인과 확장팩 수요 조사만 서버와 통신해요.", "en": "Your songs and practice records stay in this browser (device) and are not sent to a server. Only gift-code checks and the expansion-pack demand survey talk to the server.", "ja": "マイ曲・練習記録はこのブラウザ（端末）にのみ保存され、サーバーには送られません。ギフトコードの確認と拡張パックの需要調査だけがサーバーと通信します。"}}];
+    var HC_QA = [{"id": "update", "k": ["업데이트", "최신 버전", "최신버전", "새 버전", "새버전", "구버전", "구 버전", "옛 버전", "옛버전", "버전", "새로고침", "강력 새로고침", "강력새로고침", "캐시", "캐시 삭제", "안 바뀜", "안바뀜", "바뀌지", "최신으로", "update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "still old", "not changing", "更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ"], "q": {"ko": "앱이 예전 버전 그대로인데 최신 버전으로 어떻게 바꾸나요?", "en": "The app still looks like an old version — how do I get the latest one?", "ja": "アプリが古いバージョンのままです。最新版にするには？"}, "a": {"ko": "≡ 메뉴 맨 위의 '🔄 최신 버전 새로고침' 버튼을 한 번 누르면 돼요. 캐시만 비우고 다시 열기 때문에 저장된 내 악보·연습 기록·이용권은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키는 몰라도 괜찮아요. 이 도우미의 '🔄 최신 버전 새로고침' 버튼도 똑같이 동작해요.", "en": "Tap '🔄 Force refresh (latest)' at the top of the ≡ menu once. It only clears the cache and reloads, so your saved scores, practice records and pass stay exactly as they are — no Ctrl+Shift+R shortcut needed. The '🔄 Force refresh (latest)' button in this helper does the same.", "ja": "≡メニュー上部の「🔄 最新版に更新」を1回押してください。キャッシュだけを消して再読み込みするので、保存した楽譜・練習記録・利用券はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。このヘルパーの「🔄 最新版に更新」ボタンも同じように動きます。"}}, {"id": "gifts", "k": ["선물", "선물코드", "코드", "yt2027", "azc2027", "무료이용권", "이용권", "쿠폰", "1년", "매직링크", "gift", "gift code", "code", "coupon", "free pass", "one year", "ギフト", "ギフトコード", "コード", "クーポン", "無料利用券", "1年"], "q": {"ko": "선물 코드(YT2027 · AZC2027)는 어떻게 쓰나요?", "en": "How do the gift codes (YT2027 · AZC2027) work?", "ja": "ギフトコード（YT2027・AZC2027）はどう使いますか？"}, "a": {"ko": "공용 선물 코드는 두 가지예요.\n· YT2027 — 영통피아노조율·청기와가든 고객님 선물\n· AZC2027 — azc.kr 새해 선물\n둘 다 2027년 1월 31일까지 등록할 수 있고, 등록일부터 365일(1년) 동안 무료로 써요. ≡ 메뉴의 '🎁 선물 코드로 활성화'에 코드를 넣거나 https://www.azc.kr/sheet/?gift=YT2027 (AZC2027은 /sheet/?gift=AZC2027) 링크를 누르면 바로 활성화돼요. 정확한 만료일은 ≡ 메뉴의 선물 카드에서 확인할 수 있어요.", "en": "There are two shared gift codes:\n· YT2027 — gift for Yeongtong Piano · Chungkiwa Garden customers\n· AZC2027 — azc.kr New Year gift\nBoth can be registered until Jan 31, 2027, and give you 365 days (one year) free from the day you register. Enter the code in ≡ menu → '🎁 Activate with gift code', or open https://www.azc.kr/sheet/?gift=YT2027 (/sheet/?gift=AZC2027 for AZC2027). The exact expiry date is shown on the gift card in the ≡ menu.", "ja": "共通ギフトコードは2種類です。\n・YT2027 — ヨントンピアノ調律・青瓦庭園のお客様へのギフト\n・AZC2027 — azc.kr 新年ギフト\nどちらも2027年1月31日まで登録でき、登録日から365日（1年）無料で使えます。≡メニューの「🎁 ギフトコードで有効化」にコードを入れるか、https://www.azc.kr/sheet/?gift=YT2027（AZC2027は /sheet/?gift=AZC2027）を押すとすぐ有効になります。正確な期限は≡メニューのギフトカードで確認できます。"}}, {"id": "free", "k": ["무료 곡", "무료곡", "무료 범위", "무료범위", "몇 곡", "몇곡", "곡 수", "곡수", "pd", "50곡", "20곡", "무료로 몇", "free", "free song", "how many songs", "song count", "50 songs", "20 songs", "無料", "無料曲", "何曲", "曲数", "50曲", "20曲"], "q": {"ko": "무료로는 몇 곡까지 쓸 수 있나요?", "en": "How many songs can I use for free?", "ja": "無料では何曲まで使えますか？"}, "a": {"ko": "무료는 무료 추천 악보 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이에요. 확장팩이 열리면 무료 추천 악보 전체 100곡+와 내 곡 무제한이 돼요.", "en": "Free includes 50 Free Picks songs (intro 20 · beginner 20 · intermediate 5 · advanced 5) plus 20 of your own songs. With the expansion pack, all 100+ Free Picks songs and unlimited own songs open up.", "ja": "無料は無料おすすめ 50曲（入門20・初級20・中級5・高級5）＋マイ曲20曲です。拡張パックが開くと無料おすすめ 全100曲以上とマイ曲無制限になります。"}}, {"id": "pack", "k": ["확장팩", "유료", "가격", "얼마", "10000", "10,000", "일시불", "결제", "수요 조사", "수요조사", "비용", "expansion", "pack", "price", "paid", "cost", "how much", "preorder", "拡張パック", "価格", "有料", "いくら", "支払い", "購入"], "q": {"ko": "확장팩은 얼마이고 뭐가 달라지나요?", "en": "How much is the expansion pack and what changes?", "ja": "拡張パックはいくらで、何が変わりますか？"}, "a": {"ko": "일시불 확장팩은 10,000원이에요. 무료 추천 악보 전체 100곡+(입문·초급·중급·고급 각 25곡) · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 지금은 2027년 정식 오픈 전 수요 조사 단계라 실제 결제는 전혀 없어요. 도움말의 '확장팩 안내' 탭에서 신청할 수 있어요.", "en": "The one-time expansion pack is ₩10,000. It opens all 100+ Free Picks songs (25 each of intro, beginner, intermediate and advanced), unlimited own songs, and encrypted PC↔phone sync. Right now it's a demand survey before the 2027 launch — no payment is taken at all. You can sign up on the 'Expansion Pack' tab in the helper.", "ja": "一括の拡張パックは10,000ウォンです。無料おすすめ 全100曲以上（入門・初級・中級・高級 各25曲）・マイ曲無制限・PC↔スマホ暗号化同期が開きます。今は2027年正式オープン前の需要調査段階で、実際の支払いはまったくありません。ヘルパーの「拡張パック案内」タブから申し込めます。"}}, {"id": "practice", "k": ["연습", "연습모드", "연습 진행", "연습진행", "진행 모드", "속도", "채점", "느리게", "빠르게", "연습 횟수", "연습횟수", "bpm", "완곡", "practice", "practice mode", "score", "speed", "slow", "tempo", "練習", "練習モード", "採点", "速度", "ゆっくり", "テンポ"], "q": {"ko": "연습 진행 모드는 어떻게 쓰나요?", "en": "How do I use Practice Mode?", "ja": "練習進行モードはどう使いますか？"}, "a": {"ko": "곡을 눌러 상세창을 연 뒤 '연습 진행 모드 (속도 · 채점)'를 누르면 느리게 60 · 보통 90 · 빠르게 120 속도로 연습하고 채점받을 수 있어요. 상세창의 '+1 오늘 연습'으로 오늘 연습 횟수를 올리고, 상태를 미연습 → 연습중 → 완곡으로 바꾸며 BPM·마디 메모도 남길 수 있어요.", "en": "Open a song's detail window and tap 'Practice mode (speed · score)' to practise at Slow 60 · Normal 90 · Fast 120 and get a score. '+1 today's practice' counts your practice, and you can move the status 미연습 → 연습중 → 완곡 (to do → practising → mastered) and leave BPM · bar notes.", "ja": "曲を押して詳細画面を開き、「練習進行モード（速度・採点）」を押すと、ゆっくり60・ふつう90・はやい120の速度で練習し採点を受けられます。詳細画面の「+1 今日の練習」で練習回数を増やし、状態を未練習 → 練習中 → 完了曲に変え、BPM・小節メモも残せます。"}}, {"id": "metronome", "k": ["메트로놈", "박자", "조율", "a4", "마이크", "튜닝", "음정", "기준음", "metronome", "tuner", "tuning", "mic", "microphone", "pitch", "a4 440", "メトロノーム", "調律", "マイク", "チューナー", "基準音", "音程"], "q": {"ko": "메트로놈과 A4 조율은 어디에 있나요?", "en": "Where are the metronome and A4 tuning?", "ja": "メトロノームとA4調律はどこにありますか？"}, "a": {"ko": "곡 상세창의 '🥁 메트로놈 · 🎹 조율 (A키)' 버튼에서 열려요. 조율은 기준음 A4(440·442·432·415Hz)를 고르고 '🎤 내 피아노 A4 측정'을 누른 뒤 오른손으로 피아노의 A4(라, 440Hz) 건반을 누른 상태에서 3~5초간 유지해 ±cents를 재요(±20 cents 이상이면 조율 필요). 마이크 측정은 웹(azc.kr/sheet/)에서 열려요.", "en": "Open it from a song's detail window with '🥁 Metronome · 🎹 Tuning (A key)'. For tuning, pick the reference A4 (440·442·432·415Hz), tap '🎤 Measure my piano A4' and hold down the piano's A4 (la, 440Hz) key with your right hand for 3–5 seconds — it shows ±cents (±20 cents or more means tuning is needed). Microphone measuring works on the web (azc.kr/sheet/).", "ja": "曲の詳細画面の「🥁 メトロノーム・🎹 調律（Aキー）」から開けます。調律は基準音A4（440・442・432・415Hz）を選び、「🎤 自分のピアノのA4を測定」を押して右手でピアノのA4（ラ、440Hz）鍵盤を押したまま3〜5秒ほど保つと±centsを測ります（±20 cents以上なら調律が必要）。マイク測定はウェブ（azc.kr/sheet/）で使えます。"}}, {"id": "icon", "k": ["아이콘", "재설치", "새 아이콘", "안내창", "팝업", "업데이트", "icon", "reinstall", "new icon", "popup", "notice", "update", "アイコン", "再インストール", "新しいアイコン", "ポップアップ", "更新"], "q": {"ko": "새 아이콘 재설치 안내가 떴어요. 어떻게 하나요?", "en": "A new-icon reinstall notice appeared. What should I do?", "ja": "新しいアイコンの再インストール案内が出ました。どうすればいいですか？"}, "a": {"ko": "새 네이비·골드 아이콘으로 바뀌면서, 홈 화면에 이미 설치한 아이콘은 한 번 지우고 다시 설치해야 새 아이콘으로 바뀌어요. 안내 팝업의 '다시 보지 않기'를 누르면 그만 보여요. 이 안내 팝업은 웹·PWA에서만 뜨고 Pickle 미니앱에서는 뜨지 않아요. 앱이 예전 버전 그대로 보이면 ≡ 메뉴 맨 위의 '🔄 최신 버전 새로고침' 버튼을 한 번 눌러 주세요.", "en": "With the new navy · gold icon, an icon already on your home screen shows the new one only after you remove it and install it again. Tap 'Don't show again' on the notice to stop seeing it. The notice appears only on the web/PWA, not in the Pickle mini-app. If the app still looks like an old version, tap '🔄 Force refresh (latest)' at the top of the ≡ menu once.", "ja": "ネイビー・ゴールドの新しいアイコンになり、ホーム画面に追加済みのアイコンは一度削除して再インストールすると新しくなります。案内の「今後表示しない」を押すと出なくなります。この案内はウェブ・PWA でのみ表示され、Pickle ミニアプリでは表示されません。 アプリが古いバージョンのままに見えるときは、≡メニュー上部の「🔄 最新版に更新」を1回押してください。"}}, {"id": "backup", "k": ["백업", "내보내기", "기기 변경", "기기변경", "옮기기", "이전", "데이터 날아", "복원", "backup", "export", "transfer", "move", "restore", "migrate", "バックアップ", "エクスポート", "機種変更", "移行", "復元"], "q": {"ko": "내 곡이나 연습 기록을 백업할 수 있나요?", "en": "Can I back up my own songs or practice records?", "ja": "マイ曲や練習記録はバックアップできますか？"}, "a": {"ko": "아직 내보내기(백업) 버튼은 없어요. '내 곡'과 연습 기록은 이 기기 브라우저에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 꼭 필요한 곡은 원본 링크를 따로 적어 두세요.", "en": "There is no export (backup) button yet. 'My songs' and practice records are stored only in this device's browser. Before changing devices or deleting the app, note down the original links of songs you really need.", "ja": "エクスポート（バックアップ）ボタンはまだありません。「マイ曲」と練習記録はこの端末のブラウザにのみ保存されます。機種変更やアプリ削除の前に、必要な曲の元リンクを控えておいてください。"}}, {"id": "mysong", "k": ["내 곡 추가", "내곡", "악보 추가", "곡 추가", "링크 추가", "유튜브", "드라이브", "add song", "my song", "add link", "youtube", "drive", "マイ曲", "曲を追加", "追加", "リンク", "YouTube"], "q": {"ko": "내 곡은 어떻게 추가하나요?", "en": "How do I add my own songs?", "ja": "マイ曲はどう追加しますか？"}, "a": {"ko": "'전체' 또는 '내 악보' 필터에서 오른쪽 위 + 버튼을 누르고 곡명만 넣어도 내 악보로 저장돼요. 악보 링크는 📋 붙여넣기, 내 폰의 PDF·사진은 📁 PDF·사진 담기로 담을 수 있어요. 무료는 내 악보 20곡까지이고, 확장팩이 열리면 무제한이에요.", "en": "In the All or My Sheets filter, tap + at the top right — a title alone saves it as your own song. Tap 📋 Paste for a link, or 📁 Add PDF · Photo to keep a file on your phone. Free allows 20 own songs; with the expansion pack it becomes unlimited.", "ja": "「すべて」または「マイ曲」フィルターで右上の + を押し、曲名だけでもマイ曲として保存できます。リンクは 📋 貼り付け、端末の PDF・写真は 📁 PDF・写真を追加で保存できます。無料は20曲まで、拡張パックが開くと無制限です。"}}, {"id": "data", "k": ["저장", "서버", "개인정보", "프라이버시", "데이터", "위치", "data", "privacy", "server", "storage", "where is my data", "保存", "サーバー", "個人情報", "データ", "プライバシー"], "q": {"ko": "데이터는 어디에 저장되며 서버로 가나요?", "en": "Where is my data stored — does it go to a server?", "ja": "データはどこに保存され、サーバーに行きますか？"}, "a": {"ko": "내 곡·연습 기록은 이 브라우저(기기)에만 저장되고 서버로 보내지 않아요. 선물 코드 확인과 확장팩 수요 조사만 서버와 통신해요.", "en": "Your songs and practice records stay in this browser (device) and are not sent to a server. Only gift-code checks and the expansion-pack demand survey talk to the server.", "ja": "マイ曲・練習記録はこのブラウザ（端末）にのみ保存され、サーバーには送られません。ギフトコードの確認と拡張パックの需要調査だけがサーバーと通信します。"}}];
     var hcMsgs = [];
     var hcLang = "ko";
     var hcDraft = "";
