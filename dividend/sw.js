@@ -1,5 +1,5 @@
-/* 배당금월급계산기 v1.3.1 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
-const CACHE_NAME = "azc-dividend-v1.3.1";
+/* 배당금월급계산기 v1.3.2 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
+const CACHE_NAME = "azc-dividend-v1.3.2";
 const SCOPE_PATH = "/dividend/";
 const SHELL = [
   "/dividend/",

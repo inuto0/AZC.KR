@@ -1334,7 +1334,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title" data-i18n="docTitle">배당금월급계산기</h1>
-          <span class="ver-badge">v1.3.1</span>
+          <span class="ver-badge">v1.3.2</span>
         </div>
         <p class="hero-sub" data-i18n="hero.sub">목표 월 배당금까지 필요한 투자 원금과 잠자는 동안 버는 배당월급을 1초에 계산해요.</p>
       </div>
@@ -3710,12 +3710,24 @@
 .azc-hdr-gift { appearance: none; -webkit-appearance: none; flex: 0 0 40px; width: 40px; height: 40px; min-width: 40px; min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px solid var(--line, rgba(0,0,0,.14)); background: var(--card, #FFFFFF); color: var(--text, var(--ink, #111214)); font-size: 18px; line-height: 1; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .azc-hdr-gift:active { transform: scale(0.94); }
 .hero-right .azc-hdr-gift { margin-left: 0; }
-.azc-inv-sheet-text { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: var(--quiet, #6B7078); word-break: keep-all; overflow-wrap: anywhere; }
-.azc-inv-url { width: 100%; box-sizing: border-box; min-height: 52px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line, rgba(0,0,0,.16)); background: var(--fill, var(--bubble, #F3F4F6)); color: var(--text, var(--ink, #111214)); font-family: inherit; font-size: 13.5px; font-weight: 700; line-height: 1.4; resize: none; word-break: break-all; }
-.azc-inv-btn { appearance: none; -webkit-appearance: none; width: 100%; box-sizing: border-box; min-height: 46px; margin-top: 10px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--key, var(--ink, #111214)); color: var(--on-key, #FFFFFF); font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.azc-inv-btn.secondary { margin-top: 8px; background: var(--fill, var(--bubble, #F3F4F6)); color: var(--text, var(--ink, #111214)); border: 1.5px solid var(--line, rgba(0,0,0,.14)); }
-.azc-inv-btn:active { transform: scale(0.985); }
-.azc-inv-status { min-height: 18px; margin: 6px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--green, #15803D); }
+.azc-share-sheet { gap: 12px; }
+.azc-share-sec { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px; border-radius: 16px; border: 1.5px solid rgba(128,128,128,.26); background: var(--fill, #F3F4F6); }
+.azc-share-sec-app { background: linear-gradient(150deg, rgb(20 82 58 / .08), rgb(27 122 80 / .03)); border-color: rgb(27 122 80 / .30); }
+.azc-share-head { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.azc-share-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; color: var(--text, #111214); }
+.azc-share-name { font-size: 12.5px; font-weight: 800; line-height: 1.35; color: var(--brand-2, #1B7A50); }
+.azc-share-msg { margin: 0; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--quiet, #6B7078); word-break: keep-all; overflow-wrap: anywhere; }
+.azc-share-url { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(128,128,128,.28); background: var(--card, #FFFFFF); color: var(--text, #111214); font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: break-all; user-select: all; -webkit-user-select: all; }
+.azc-share-actions { display: flex; gap: 8px; min-width: 0; }
+.azc-share-btn { appearance: none; -webkit-appearance: none; flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid rgba(128,128,128,.28); background: var(--card, #FFFFFF); color: var(--text, #111214); font-family: inherit; font-size: 14px; font-weight: 800; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out; }
+.azc-share-btn.primary { background: var(--key, #111214); color: var(--on-key, #FFFFFF); border-color: transparent; }
+.azc-share-btn:active { transform: scale(0.98); }
+.azc-inv-status { min-height: 18px; margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--green, #15803D); text-align: center; }
+.azc-inv-status:empty { display: none; }
+@media (prefers-color-scheme: dark) {
+  .azc-share-sec-app { background: linear-gradient(150deg, rgb(53 179 119 / .16), rgb(53 179 119 / .04)); border-color: rgb(53 179 119 / .38); }
+  .azc-share-name { color: #4ADE80; }
+}
 .azc-rf-card { flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 1px; }
 .azc-rf-btn { appearance: none; -webkit-appearance: none; width: 100%; box-sizing: border-box; border: 1.5px solid var(--line, rgba(0,0,0,.14)); background: var(--fill, var(--bubble, #F3F4F6)); color: var(--text, var(--ink, #111214)); font-family: inherit; border-radius: 14px; padding: 10px 12px; min-height: 44px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .azc-rf-btn:active { transform: scale(0.985); }
@@ -3737,15 +3749,32 @@
 
 <!-- AZC_FAMILY_COMMON_START -->
 <div class="backdrop" id="azcInviteBackdrop" role="dialog" aria-modal="true" aria-labelledby="azcInviteTitle" aria-hidden="true">
-  <div class="sheet" id="azcInviteSheet">
+  <div class="sheet azc-share-sheet" id="azcInviteSheet">
     <div class="sheet-head">
-      <h2 class="sheet-title" id="azcInviteTitle">🎁 친구 초대</h2>
+      <h2 class="sheet-title" id="azcInviteTitle">공유 · 초대</h2>
       <button class="icon-btn" id="azcInviteClose" type="button" aria-label="닫기"><span aria-hidden="true" style="font-size:18px;line-height:1;">✕</span></button>
     </div>
-    <p class="azc-inv-sheet-text" id="azcInviteDesc">공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.</p>
-    <textarea class="azc-inv-url" id="azcInviteUrl" readonly rows="2" aria-label="초대 링크">https://www.azc.kr/beta100.html?ref=R-VRY4WU</textarea>
-    <button class="azc-inv-btn" id="azcInviteCopy" type="button">📋 초대 링크 복사</button>
-    <button class="azc-inv-btn secondary" id="azcInviteShare" type="button">🔗 공유하기</button>
+    <section class="azc-share-sec azc-share-sec-app" aria-labelledby="azcShareAppTitle">
+      <div class="azc-share-head">
+        <h3 class="azc-share-title" id="azcShareAppTitle">📤 이 앱 공유하기</h3>
+        <span class="azc-share-name" id="azcShareAppName">배당금월급계산기</span>
+      </div>
+      <p class="azc-share-msg" id="azcShareAppMsg">목표 월 배당금까지 필요한 원금과 배당월급을 1초에 계산해 보세요!</p>
+      <div class="azc-share-url" id="azcShareAppUrl">https://www.azc.kr/dividend/</div>
+      <div class="azc-share-actions">
+        <button class="azc-share-btn primary" id="azcShareAppCopy" type="button" aria-label="배당금월급계산기 링크 복사">복사</button>
+        <button class="azc-share-btn" id="azcShareAppShare" type="button" aria-label="배당금월급계산기 공유">공유</button>
+      </div>
+    </section>
+    <section class="azc-share-sec" aria-labelledby="azcInviteSecTitle">
+      <h3 class="azc-share-title" id="azcInviteSecTitle">🎁 AZC X Beta 100 무료 초대</h3>
+      <p class="azc-share-msg" id="azcInviteDesc">공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.</p>
+      <div class="azc-share-url" id="azcInviteUrl">https://www.azc.kr/beta100.html?ref=R-VRY4WU</div>
+      <div class="azc-share-actions">
+        <button class="azc-share-btn" id="azcInviteCopy" type="button" aria-label="Beta 100 초대 링크 복사">복사</button>
+        <button class="azc-share-btn" id="azcInviteShare" type="button" aria-label="Beta 100 초대 링크 공유">공유</button>
+      </div>
+    </section>
     <p class="azc-inv-status" id="azcInviteStatus" role="status" aria-live="polite"></p>
   </div>
 </div>
@@ -3758,12 +3787,13 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "dividend";
-  var APP_VERSION = "v1.3.1";
+  var APP_VERSION = "v1.3.2";
   var FEAT = {"refresh": true, "invite": true, "mic": true};
+  var APP_URL = "https://www.azc.kr/dividend/";
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = true;
   var MIC_DARK_IDS = [];
-  var STR = {"ko": {"hdrAria": "친구 초대", "inviteTitle": "🎁 친구 초대", "inviteDesc": "공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.", "inviteCopy": "📋 초대 링크 복사", "inviteShare": "🔗 공유하기", "inviteCopied": "초대 링크를 복사했어요!", "inviteCopyFail": "복사가 안 되면 길게 눌러 직접 복사해 주세요.", "menuInviteTitle": "🎁 친구 초대하기", "menuInviteSub": "공개 초대 링크 복사 · Beta 100", "refreshTitle": "🔄 최신 버전 새로고침", "refreshSub": "현재 {v} · 캐시만 비우고 다시 열기 — 저장된 기록은 안전하게 유지", "refreshing": "최신 버전으로 새로고침 중...", "micLabel": "음성으로 검색", "micQ": "음성으로 질문", "micStop": "음성 인식 중지", "micLimit": "이 화면에서는 음성 인식이 제한돼요. 키보드 마이크 버튼을 이용해 주세요!", "micNoSpeech": "잘 안 들렸어요. 한 번 더 말해 주세요.", "close": "닫기", "shareText": "AZC — 정보 3만 개보다 알짜 3백 개가 낫다"}, "en": {"hdrAria": "Invite a friend", "inviteTitle": "🎁 Invite a friend", "inviteDesc": "Only your public invite link is included. No login code.", "inviteCopy": "📋 Copy invite link", "inviteShare": "🔗 Share", "inviteCopied": "Invite link copied!", "inviteCopyFail": "If copying fails, long-press the link to copy it.", "menuInviteTitle": "🎁 Invite a friend", "menuInviteSub": "Copy public invite link · Beta 100", "refreshTitle": "🔄 Force refresh (latest)", "refreshSub": "Current {v} · clears cache only and reopens — your saved data stays", "refreshing": "Refreshing to the latest version...", "micLabel": "Voice search", "micQ": "Ask by voice", "micStop": "Stop voice input", "micLimit": "Voice input is limited on this screen. Please use the keyboard mic button!", "micNoSpeech": "I didn't catch that. Please try again.", "close": "Close", "shareText": "AZC — 300 quality picks beat 30,000 noisy tips."}, "ja": {"hdrAria": "友だちを招待", "inviteTitle": "🎁 友だちを招待", "inviteDesc": "公開招待リンクのみが含まれます。ログインコードは含まれません。", "inviteCopy": "📋 招待リンクをコピー", "inviteShare": "🔗 共有", "inviteCopied": "招待リンクをコピーしました！", "inviteCopyFail": "コピーできない場合は長押しでコピーしてください。", "menuInviteTitle": "🎁 友だちを招待", "menuInviteSub": "公開招待リンクをコピー · Beta 100", "refreshTitle": "🔄 最新版に更新", "refreshSub": "現在 {v} · キャッシュのみ消去して再読み込み — 保存データはそのまま", "refreshing": "最新版に更新中...", "micLabel": "音声検索", "micQ": "音声で質問", "micStop": "音声入力を停止", "micLimit": "この画面では音声認識が制限されています。キーボードのマイクボタンをご利用ください！", "micNoSpeech": "聞き取れませんでした。もう一度お試しください。", "close": "閉じる", "shareText": "AZC — 情報3万件より、厳選300件。"}};
+  var STR = {"ko": {"hdrAria": "공유 · 초대", "inviteTitle": "공유 · 초대", "shareAppTitle": "📤 이 앱 공유하기", "shareAppName": "배당금월급계산기", "shareAppMsg": "목표 월 배당금까지 필요한 원금과 배당월급을 1초에 계산해 보세요!", "shareAppCopy": "복사", "shareAppShare": "공유", "shareAppCopied": "앱 공유 문구를 복사했어요!", "shareAppAriaCopy": "배당금월급계산기 링크 복사", "shareAppAriaShare": "배당금월급계산기 공유", "inviteSecTitle": "🎁 AZC X Beta 100 무료 초대", "inviteDesc": "공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.", "inviteMsg": "AZC X pro 무료 Beta에 초대해요 — 이 링크로 신청하면 두 분 모두 Pro 1개월 무료!", "inviteCopy": "복사", "inviteShare": "공유", "inviteCopied": "초대 링크를 복사했어요!", "inviteCopyFail": "복사가 안 되면 길게 눌러 직접 복사해 주세요.", "inviteAriaCopy": "Beta 100 초대 링크 복사", "inviteAriaShare": "Beta 100 초대 링크 공유", "menuInviteTitle": "🎁 친구 초대하기", "menuInviteSub": "이 앱 공유 · Beta 100 초대", "refreshTitle": "🔄 최신 버전 새로고침", "refreshSub": "현재 {v} · 캐시만 비우고 다시 열기 — 저장된 기록은 안전하게 유지", "refreshing": "최신 버전으로 새로고침 중...", "micLabel": "음성으로 검색", "micQ": "음성으로 질문", "micStop": "음성 인식 중지", "micLimit": "이 화면에서는 음성 인식이 제한돼요. 키보드 마이크 버튼을 이용해 주세요!", "micNoSpeech": "잘 안 들렸어요. 한 번 더 말해 주세요.", "close": "닫기"}, "en": {"hdrAria": "Share · Invite", "inviteTitle": "Share · Invite", "shareAppTitle": "📤 Share this app", "shareAppName": "Dividend Monthly Calculator", "shareAppMsg": "See the capital you need for your target monthly dividend — and your dividend paycheck — in 1 second!", "shareAppCopy": "Copy", "shareAppShare": "Share", "shareAppCopied": "App share text copied!", "shareAppAriaCopy": "Copy Dividend Monthly Calculator link", "shareAppAriaShare": "Share Dividend Monthly Calculator", "inviteSecTitle": "🎁 AZC X Beta 100 Free Invite", "inviteDesc": "Only your public invite link is included. No login code.", "inviteMsg": "You're invited to AZC X pro free Beta — sign up with this link and we both get 1 month of Pro free!", "inviteCopy": "Copy", "inviteShare": "Share", "inviteCopied": "Invite link copied!", "inviteCopyFail": "If copying fails, long-press the link to copy it.", "inviteAriaCopy": "Copy Beta 100 invite link", "inviteAriaShare": "Share Beta 100 invite link", "menuInviteTitle": "🎁 Invite a friend", "menuInviteSub": "Share this app · Beta 100 invite", "refreshTitle": "🔄 Force refresh (latest)", "refreshSub": "Current {v} · clears cache only and reopens — your saved data stays", "refreshing": "Refreshing to the latest version...", "micLabel": "Voice search", "micQ": "Ask by voice", "micStop": "Stop voice input", "micLimit": "Voice input is limited on this screen. Please use the keyboard mic button!", "micNoSpeech": "I didn't catch that. Please try again.", "close": "Close"}, "ja": {"hdrAria": "共有・招待", "inviteTitle": "共有・招待", "shareAppTitle": "📤 このアプリを共有", "shareAppName": "配当金月給計算機", "shareAppMsg": "目標の月額配当に必要な元本と配当給料を1秒で計算してみましょう！", "shareAppCopy": "コピー", "shareAppShare": "共有", "shareAppCopied": "アプリ共有文をコピーしました！", "shareAppAriaCopy": "配当金月給計算機のリンクをコピー", "shareAppAriaShare": "配当金月給計算機を共有", "inviteSecTitle": "🎁 AZC X Beta 100 無料招待", "inviteDesc": "公開招待リンクのみが含まれます。ログインコードは含まれません。", "inviteMsg": "AZC X pro 無料 Beta へ招待します — このリンクから登録すると、お二人とも Pro 1か月無料！", "inviteCopy": "コピー", "inviteShare": "共有", "inviteCopied": "招待リンクをコピーしました！", "inviteCopyFail": "コピーできない場合は長押しでコピーしてください。", "inviteAriaCopy": "Beta 100 招待リンクをコピー", "inviteAriaShare": "Beta 100 招待リンクを共有", "menuInviteTitle": "🎁 友だちを招待", "menuInviteSub": "このアプリを共有 · Beta 100 招待", "refreshTitle": "🔄 最新版に更新", "refreshSub": "現在 {v} · キャッシュのみ消去して再読み込み — 保存データはそのまま", "refreshing": "最新版に更新中...", "micLabel": "音声検索", "micQ": "音声で質問", "micStop": "音声入力を停止", "micLimit": "この画面では音声認識が制限されています。キーボードのマイクボタンをご利用ください！", "micNoSpeech": "聞き取れませんでした。もう一度お試しください。", "close": "閉じる"}};
 
   function curLang() {
     if (!MULTI_LANG) return "ko";
@@ -3803,9 +3833,19 @@
   function setAria(id, val) { var n = document.getElementById(id); if (n) n.setAttribute("aria-label", val); }
   function famApplyI18n() {
     setText("azcInviteTitle", t("inviteTitle"));
+    setText("azcShareAppTitle", t("shareAppTitle"));
+    setText("azcShareAppName", t("shareAppName"));
+    setText("azcShareAppMsg", t("shareAppMsg"));
+    setText("azcShareAppCopy", t("shareAppCopy"));
+    setText("azcShareAppShare", t("shareAppShare"));
+    setAria("azcShareAppCopy", t("shareAppAriaCopy"));
+    setAria("azcShareAppShare", t("shareAppAriaShare"));
+    setText("azcInviteSecTitle", t("inviteSecTitle"));
     setText("azcInviteDesc", t("inviteDesc"));
     setText("azcInviteCopy", t("inviteCopy"));
     setText("azcInviteShare", t("inviteShare"));
+    setAria("azcInviteCopy", t("inviteAriaCopy"));
+    setAria("azcInviteShare", t("inviteAriaShare"));
     setAria("azcInviteClose", t("close"));
     setAria("azcHdrGift", t("hdrAria"));
     setText("azcMenuInviteTitle", t("menuInviteTitle"));
@@ -3854,28 +3894,69 @@
   }
   function gtagSwap(source) { try { if (typeof gtag === 'function') gtag('event', 'force_refresh_click', { source: source || 'menu', app: APP_KEY, version: APP_VERSION }); } catch (e) {} }
 
-  /* ---------- 🎁 공개 초대 링크 ---------- */
-  function famCopy(text, cb) {
+  /* ---------- 🎁 공유 · 초대 — (1) 📤 이 앱 공유하기 (2) 🎁 AZC X Beta 100 무료 초대 ---------- */
+  function famLegacyCopy(text) {
     var ok = false;
     try {
       var ta = document.createElement("textarea");
       ta.value = text; ta.setAttribute("readonly", "");
-      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "0"; ta.style.opacity = "0";
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0";
       document.body.appendChild(ta);
       try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); } catch (e) {}
       ok = document.execCommand("copy");
       document.body.removeChild(ta);
     } catch (e) { ok = false; }
-    cb(!!ok);
+    return !!ok;
   }
+  function famCopy(text, cb) {
+    var done = function (ok) { try { cb(!!ok); } catch (e) {} };
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(famLegacyCopy(text)); });
+        return;
+      }
+    } catch (e) {}
+    done(famLegacyCopy(text));
+  }
+  function famGa(name, params) {
+    try {
+      if (typeof gtag === "function") {
+        var p = { app: APP_KEY, version: APP_VERSION };
+        if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+        gtag("event", name, p);
+      }
+    } catch (e) {}
+  }
+  function famShareFeedback(msg) {
+    var st = document.getElementById("azcInviteStatus");
+    if (st) st.textContent = msg || "";
+    if (msg) famToast(msg);
+  }
+  function famShareOrCopy(payload, copyText, copiedMsg, failMsg) {
+    if (navigator.share && typeof navigator.share === "function") {
+      try {
+        var p = navigator.share(payload);
+        if (p && typeof p.catch === "function") {
+          p.catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            famCopy(copyText, function (ok) { famShareFeedback(ok ? copiedMsg : failMsg); });
+          });
+        }
+        return;
+      } catch (e) {}
+    }
+    famCopy(copyText, function (ok) { famShareFeedback(ok ? copiedMsg : failMsg); });
+  }
+  function famAppShareText() { return t("shareAppMsg") + "\n" + APP_URL; }
+  function famAppSharePayload() { return { title: t("shareAppName"), text: t("shareAppMsg"), url: APP_URL }; }
+  function famInviteSharePayload() { return { title: String(t("inviteSecTitle")).replace(/^🎁\s*/, ""), text: t("inviteMsg"), url: INVITE_URL }; }
   function famOpenInvite() {
     var bd = document.getElementById("azcInviteBackdrop");
     if (!bd) return;
     famApplyI18n();
-    var ta = document.getElementById("azcInviteUrl");
-    if (ta) ta.value = INVITE_URL;
-    var st = document.getElementById("azcInviteStatus");
-    if (st) st.textContent = "";
+    var a1 = document.getElementById("azcShareAppUrl"); if (a1) a1.textContent = APP_URL;
+    var a2 = document.getElementById("azcInviteUrl"); if (a2) a2.textContent = INVITE_URL;
+    famShareFeedback("");
     bd.classList.add("open");
     bd.setAttribute("aria-hidden", "false");
   }
@@ -4023,30 +4104,29 @@
         ibd.addEventListener("click", function (ev) { if (ev.target === ibd) famCloseInvite(); });
         var cbtn = document.getElementById("azcInviteClose");
         if (cbtn) cbtn.addEventListener("click", famCloseInvite);
-        var cp = document.getElementById("azcInviteCopy");
+        var cp = document.getElementById("azcShareAppCopy");
         if (cp) cp.addEventListener("click", function () {
-          var text = (document.getElementById("azcInviteUrl") || {}).value || INVITE_URL;
-          famCopy(text, function (ok) {
-            var st = document.getElementById("azcInviteStatus");
-            if (st) st.textContent = ok ? t("inviteCopied") : t("inviteCopyFail");
-            famToast(ok ? t("inviteCopied") : t("inviteCopyFail"));
+          famCopy(famAppShareText(), function (ok) {
+            famShareFeedback(ok ? t("shareAppCopied") : t("inviteCopyFail"));
+            famGa("share_copy", { target: "app" });
           });
         });
-        var sh = document.getElementById("azcInviteShare");
+        var sh = document.getElementById("azcShareAppShare");
         if (sh) sh.addEventListener("click", function () {
-          var payload = { title: "AZC", text: t("shareText"), url: INVITE_URL };
-          if (navigator.share && typeof navigator.share === "function") {
-            try {
-              var p = navigator.share(payload);
-              if (p && p.catch) p.catch(function (err) { if (!err || err.name !== "AbortError") { famCopy(INVITE_URL, function (ok) { famToast(ok ? t("inviteCopied") : t("inviteCopyFail")); }); } });
-              return;
-            } catch (e) {}
-          }
+          famGa("share_click", { target: "app" });
+          famShareOrCopy(famAppSharePayload(), famAppShareText(), t("shareAppCopied"), t("inviteCopyFail"));
+        });
+        var cp2 = document.getElementById("azcInviteCopy");
+        if (cp2) cp2.addEventListener("click", function () {
           famCopy(INVITE_URL, function (ok) {
-            var st = document.getElementById("azcInviteStatus");
-            if (st) st.textContent = ok ? t("inviteCopied") : t("inviteCopyFail");
-            famToast(ok ? t("inviteCopied") : t("inviteCopyFail"));
+            famShareFeedback(ok ? t("inviteCopied") : t("inviteCopyFail"));
+            famGa("share_copy", { target: "beta100" });
           });
+        });
+        var sh2 = document.getElementById("azcInviteShare");
+        if (sh2) sh2.addEventListener("click", function () {
+          famGa("share_click", { target: "beta100" });
+          famShareOrCopy(famInviteSharePayload(), INVITE_URL, t("inviteCopied"), t("inviteCopyFail"));
         });
         document.addEventListener("keydown", function (ev) {
           if (ev.key === "Escape") { var b = document.getElementById("azcInviteBackdrop"); if (b && b.classList.contains("open")) famCloseInvite(); }
