@@ -1553,6 +1553,27 @@
       .sponsor-bar a { color: #D6D1C5; }
     }
 
+    /* ===== v1.5.5: 검색 결과 0건 빈 화면 카드 (전체·내 악보·무료 추천) + 내 악보에 추가 CTA ===== */
+    .ps-empty-search { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px 24px; text-align: center; background: var(--fill); border-radius: 18px; grid-column: 1 / -1; }
+    .ps-empty-ico { font-size: 30px; line-height: 1; }
+    .ps-empty-title { font-size: 15.5px; font-weight: 800; line-height: 1.4; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+    .ps-empty-desc { font-size: 13px; line-height: 1.6; color: var(--quiet); max-width: 340px; word-break: keep-all; overflow-wrap: anywhere; }
+    .ps-empty-add, .ps-empty-yt { width: 100%; max-width: 320px; min-height: 46px; box-sizing: border-box; }
+    .ps-empty-yt { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    /* ===== v1.5.5: 내 악보 카드·목록 옆 ▶ 유튜브 버튼 (저장된 YouTube URL 있으면 그 영상, 없으면 검색 링크) ===== */
+    .cv-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .cv-yt { align-self: flex-start; display: inline-flex; align-items: center; gap: 3px; max-width: 100%; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(217, 48, 37, 0.28); background: rgba(217, 48, 37, 0.10); color: #C62828; font-size: 10.5px; font-weight: 800; line-height: 1.35; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .cv-yt:active { transform: scale(0.96); }
+    .cv-yt .yt-ico, .row-yt .yt-ico { font-size: 9px; line-height: 1; }
+    .row-yt { display: inline-flex; align-items: center; gap: 3px; min-height: 34px; padding: 0 9px; border-radius: 999px; border: 1px solid rgba(217, 48, 37, 0.28); background: rgba(217, 48, 37, 0.10); color: #C62828; font-size: 11.5px; font-weight: 800; line-height: 1.2; text-decoration: none; white-space: nowrap; flex-shrink: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .row-yt:active { transform: scale(0.96); }
+    @media (prefers-color-scheme: dark) {
+      .cv-yt, .row-yt { background: rgba(255, 110, 110, 0.16); border-color: rgba(255, 110, 110, 0.36); color: #FF9B9B; }
+    }
+    @media (max-width: 420px) {
+      .row-yt { padding: 0 7px; font-size: 10.5px; min-height: 30px; }
+      .cv-yt { font-size: 10px; padding: 2px 7px; }
+    }
     /* ===== v1.5.4: 🎁 공유 시트 (2갈래: 📤 이 앱 공유하기 · 🎁 AZC X Beta 100 무료 초대) + 헤더 🎁 ===== */
     #shareBackdrop { z-index: 9100; }
     .sh-sheet { gap: 12px; }
@@ -1944,7 +1965,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.4</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.5</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -2073,7 +2094,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.4</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.5</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2229,6 +2250,14 @@
           </div>
         </div>
 
+        <button class="menu-item" id="btnMenuAdd" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title" id="menuAddTitle">+ 악보 추가</span>
+            <span class="menu-item-sub" id="menuAddSub">새 곡을 내 악보에 추가 (무료 50곡 + 내 곡 20곡 포함)</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+
         <button class="guide-banner" id="btnOpenGuide" type="button">
           <div class="guide-banner-left">
             <span class="guide-dot" aria-hidden="true"></span>
@@ -2240,7 +2269,7 @@
         <button class="menu-item" id="btnMenuRefresh" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</span>
-            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.4 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.5 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2287,14 +2316,6 @@
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuGiftTitle">🎁 선물 코드로 활성화</span>
             <span class="menu-item-sub" id="menuGiftSub">조율 고객 감사 선물 · 1년 무료 이용권</span>
-          </span>
-          <span class="menu-item-chev" aria-hidden="true">›</span>
-        </button>
-
-        <button class="menu-item" id="btnMenuAdd" type="button">
-          <span class="menu-item-main">
-            <span class="menu-item-title" id="menuAddTitle">+ 악보 추가</span>
-            <span class="menu-item-sub" id="menuAddSub">새 곡을 내 악보에 추가 (무료 50곡 + 내 곡 20곡 포함)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2723,7 +2744,7 @@
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.4 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.5 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -2818,7 +2839,7 @@
     /* ===== v1.5.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (내 악보·연습 기록·이용권·설정 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    const PS_APP_VERSION = "v1.5.4";
+    const PS_APP_VERSION = "v1.5.5";
     let psRefreshBusy = false;
     function psRefreshSetStatus(text) {
       const st = document.getElementById("pkRefreshStatus");
@@ -3324,6 +3345,72 @@
       psSyncViewButtons();
     })();
 
+    /* ===== v1.5.5: 검색 결과 0건 빈 화면 — "{검색어}" 내 악보에 추가 CTA (전체 · 내 악보 · 무료 추천) ===== */
+    let psSkipPdEmptySearch = false;
+    function psPdFilter(q, effLevel) {
+      const set = pdFreeNos();
+      const qq = String(q || "").toLowerCase();
+      return PD_SONGS.filter(p => {
+        if (!set[p.no]) return false;
+        if (effLevel !== "all" && String(p.lv) !== String(effLevel)) return false;
+        if (!qq) return true;
+        return [p.kr, p.en, p.ck, PD_LV[p.lv].label].join(" ").toLowerCase().includes(qq);
+      });
+    }
+    /* ===== v1.5.5: ▶ 유튜브 링크 — 저장된 YouTube URL이 있으면 그 영상, 없으면 "작곡가 제목 피아노" 검색 ===== */
+    function psYtIsUrl(u) {
+      return /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(String(u || "").trim());
+    }
+    function psYtHrefForSong(s) {
+      const u = String((s && s.url) || "").trim();
+      if (psYtIsUrl(u)) return u;
+      const artist = String((s && s.artist) || "").trim();
+      const title = String((s && s.title) || "").trim();
+      const skipArtist = !artist || /^(직접\s*추가|custom)$/i.test(artist);
+      const q = ((skipArtist ? "" : artist + " ") + title + " 피아노").trim();
+      return "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+    }
+    function psYtAriaForSong(s) {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      const q = String((s && s.title) || "").trim();
+      return String(tU.ytAria || '유튜브에서 "{q}" 보기').split("{q}").join(q);
+    }
+
+    function psEmptySearchHtml(qRaw, mode) {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      const q = String(qRaw || "").trim();
+      const isFree = mode === "free" || mode === "freePartial";
+      const titleTpl = (mode === "freePartial") ? (tU.searchEmptyFreeTitle || '무료 추천에는 "{q}"가 없어요.') : (tU.searchEmptyTitle || '"{q}" 악보가 아직 없어요.');
+      const descTpl = (isFree) ? (tU.searchEmptyFreeDesc || "무료 추천 목록엔 없어요. 내 악보에 직접 추가할 수 있어요!") : (mode === "partial" ? (tU.searchEmptyPartial || '내 악보에는 "{q}"가 없어요. 아래 무료 추천 결과를 확인해 보세요.') : (tU.searchEmptyDesc || "검색어를 바꾸거나, 내 악보에 새로 추가해 보세요."));
+      const ctaTpl = tU.searchEmptyCta || '＋ "{q}" 내 악보에 추가';
+      const ytTpl = tU.searchEmptyYt || "🔍 유튜브에서 악보 검색";
+      const title = titleTpl.split("{q}").join(q);
+      const desc = descTpl.split("{q}").join(q);
+      const cta = ctaTpl.split("{q}").join(q);
+      const ytHref = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + (tU.searchSuffix || " 피아노 악보"));
+      const qAttr = escapeHtml(q);
+      return '<div class="ps-empty-search" role="status">'
+        + '<div class="ps-empty-ico" aria-hidden="true">' + (isFree ? "🎁" : "🔍") + '</div>'
+        + '<div class="ps-empty-title">' + escapeHtml(title) + '</div>'
+        + '<div class="ps-empty-desc">' + escapeHtml(desc) + '</div>'
+        + '<button class="btn-primary ps-empty-add" type="button" data-empty-q="' + qAttr + '">' + escapeHtml(cta) + '</button>'
+        + '<a class="btn-ghost ps-empty-yt" href="' + escapeHtml(ytHref) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(ytTpl) + '</a>'
+        + '</div>';
+    }
+    function psBindEmptySearch(rootEl, qRaw) {
+      if (!rootEl) return;
+      const q = String(qRaw || "").trim();
+      rootEl.querySelectorAll(".ps-empty-add").forEach(btn => {
+        btn.addEventListener("click", () => psAddFromSearch(btn.dataset.emptyQ || q));
+      });
+    }
+    function psAddFromSearch(qRaw) {
+      const query = String(qRaw || "").trim();
+      if (currentSource !== "mine") applySource("mine");
+      if (typeof openAddModal === "function") openAddModal({ prefillTitle: query });
+      try { if (typeof gtag === "function") gtag("event", "search_empty_add", { app: "sheet", version: PS_APP_VERSION }); } catch (e) {}
+    }
+
     function renderSongs() {
       const all = loadSongs();
       document.getElementById("statAll").innerHTML = `${all.length}<span class="stat-unit">곡</span>`;
@@ -3334,7 +3421,8 @@
 
       const tU = UI_LANG[currentLang] || UI_LANG.ko;
       const effFilter = currentSource === "mine" ? currentFilter : "all";
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const qRaw = document.getElementById("searchInput").value.trim();
+      const q = qRaw.toLowerCase();
       const filtered = all.filter(s => {
         if (effFilter === "practicing" && s.status !== "practicing") return false;
         if (effFilter === "mastered" && s.status !== "mastered") return false;
@@ -3347,7 +3435,20 @@
       const isCard = psViewMode !== "list";
       const listEl = document.getElementById("songList");
       listEl.classList.toggle("cover-grid", isCard);
+      psSkipPdEmptySearch = false;
       if (!filtered.length) {
+        if (q) {
+          if (currentSource === "all") {
+            const pdHits = psPdFilter(q, "all").length;
+            listEl.innerHTML = psEmptySearchHtml(qRaw, pdHits ? "partial" : "all");
+            psBindEmptySearch(listEl, qRaw);
+            if (!pdHits) psSkipPdEmptySearch = true;
+          } else {
+            listEl.innerHTML = psEmptySearchHtml(qRaw, "mine");
+            psBindEmptySearch(listEl, qRaw);
+          }
+          return;
+        }
         if (!all.length) {
           if (currentSource === "all") {
             listEl.innerHTML = `<div class="mine-empty-mini"><span>` + escapeHtml(tU.emptyMineMini || tU.emptyMineDesc || "") + `</span><button class="btn-ghost" type="button" id="emptyAddBtn">` + escapeHtml(tU.emptyMineCta || "") + `</button></div>`;
@@ -3372,15 +3473,23 @@
       if (isCard) {
         listEl.innerHTML = head + filtered.map(s => {
           const lv = getSongLevel(s);
+          const ytHref = psYtHrefForSong(s);
+          const ytAria = psYtAriaForSong(s);
           return `
-          <button class="cv-card" data-id="${escapeHtml(s.id)}" type="button">
-            ${psCoverMarkup("mine", s, "cv-art", `<span class="cv-tags"><span class="cv-lv" aria-hidden="true">${PS_LV_EMOJI[lv] || "🎵"}</span><span class="cv-src">${escapeHtml(tU.cvMineShort || "내")}</span></span>`)}
-            <span class="cv-ttl">${escapeHtml(s.title)}</span>
-            <span class="cv-artist">${escapeHtml(s.artist || "")}</span>
-          </button>`;
+          <div class="cv-wrap">
+            <button class="cv-card" data-id="${escapeHtml(s.id)}" type="button">
+              ${psCoverMarkup("mine", s, "cv-art", `<span class="cv-tags"><span class="cv-lv" aria-hidden="true">${PS_LV_EMOJI[lv] || "🎵"}</span><span class="cv-src">${escapeHtml(tU.cvMineShort || "내")}</span></span>`)}
+              <span class="cv-ttl">${escapeHtml(s.title)}</span>
+              <span class="cv-artist">${escapeHtml(s.artist || "")}</span>
+            </button>
+            <a class="cv-yt" href="${escapeHtml(ytHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(ytAria)}" title="${escapeHtml(ytAria)}" data-yt-for="${escapeHtml(s.id)}"><span class="yt-ico" aria-hidden="true">▶</span><span>${escapeHtml(tU.ytBtn || "유튜브")}</span></a>
+          </div>`;
         }).join("");
         listEl.querySelectorAll(".cv-card").forEach(btn => {
           btn.addEventListener("click", () => openDetail(btn.dataset.id));
+        });
+        listEl.querySelectorAll(".cv-yt").forEach(a => {
+          a.addEventListener("click", (e) => e.stopPropagation());
         });
         psHydratePhotoCovers(listEl);
         return;
@@ -3401,6 +3510,7 @@
           </button>
           <div class="row-actions">
             <button class="badge ${ST_CLASS[s.status || "todo"]} st-toggle" data-id="${escapeHtml(s.id)}" type="button">${ST_LABEL[s.status || "todo"]}</button>
+            <a class="row-yt" href="${escapeHtml(psYtHrefForSong(s))}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(psYtAriaForSong(s))}" title="${escapeHtml(psYtAriaForSong(s))}" data-yt-for="${escapeHtml(s.id)}"><span class="yt-ico" aria-hidden="true">▶</span><span>${escapeHtml(tU.ytBtn || "유튜브")}</span></a>
             ${s.url ? `<a class="open-pdf" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="악보 열기"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg></a>` : ""}
           </div>
         </div>
@@ -3408,6 +3518,9 @@
 
       listEl.querySelectorAll(".row-main-btn").forEach(btn => {
         btn.addEventListener("click", () => openDetail(btn.dataset.id));
+      });
+      listEl.querySelectorAll(".row-yt").forEach(a => {
+        a.addEventListener("click", (e) => e.stopPropagation());
       });
       listEl.querySelectorAll(".st-toggle").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -3802,14 +3915,15 @@
       const errEl = document.getElementById("aUrlErr");
       if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
     }
-    function openAddModal() {
-      if (currentSource === "free") return;
+    function openAddModal(opts) {
+      if (currentSource === "free") applySource("mine"); // v1.5.5: 무료 추천(읽기 전용)에서도 추가 모달 → 새 곡은 내 악보에만 저장
       if (!psLifetimeUnlocked() && getCustomIds().length >= psMineFreeLimit()) {
         showToast(pkT().giftLimitToast || "무료 내 곡 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 곡을 무제한으로 열어 보세요.");
         psOpenGiftTab();
         return;
       }
-      document.getElementById("aTitle").value = "";
+      const psPrefillTitle = (opts && typeof opts === "object" && typeof opts.prefillTitle === "string") ? opts.prefillTitle.trim() : "";
+      document.getElementById("aTitle").value = psPrefillTitle;
       document.getElementById("aArtist").value = "";
       document.getElementById("aCat").value = "kpop";
       document.getElementById("aLevel").value = "intermediate";
@@ -4038,7 +4152,7 @@
         menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
         menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
         menuRefreshTitle: "🔄 최신 버전 새로고침",
-        menuRefreshSub: "현재 v1.5.4 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuRefreshSub: "현재 v1.5.5 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
         menuInviteTitle: "🎁 친구 초대하기",
         menuInviteSub: "이 앱 공유 · Beta 100 초대",
         tmSndWood: "우드블록",
@@ -4107,6 +4221,15 @@
         emptyMineCta: "＋ 내 곡 추가하기",
         emptyPdCta: "무료 추천 보기",
         emptyFiltered: "조건에 맞는 악보가 없어요.",
+        searchEmptyTitle: "\"{q}\" 악보가 아직 없어요.",
+        searchEmptyDesc: "검색어를 바꾸거나, 내 악보에 새로 추가해 보세요.",
+        searchEmptyPartial: "내 악보에는 \"{q}\"가 없어요. 아래 무료 추천 결과를 확인해 보세요.",
+        searchEmptyFreeTitle: "무료 추천에는 \"{q}\"가 없어요.",
+        searchEmptyFreeDesc: "무료 추천 목록엔 없어요. 내 악보에 직접 추가할 수 있어요!",
+        searchEmptyCta: "＋ \"{q}\" 내 악보에 추가",
+        searchEmptyYt: "🔍 유튜브에서 악보 검색",
+        ytBtn: "유튜브",
+        ytAria: '유튜브에서 "{q}" 보기',
         bugTitle: "🐞 문제 신고", bugSub: "버그 · 오류 제보하기",
         fbTitle: "💬 의견 보내기", fbSub: "기능 제안 · 피드백 보내기",
         ptTitle: "🤝 업무 제휴", ptSub: "제휴 · 협업 제안하기",
@@ -4165,7 +4288,7 @@
         menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
         menuTunerSub: "Beat practice · A4 reference · mic measure",
         menuRefreshTitle: "🔄 Force refresh (latest)",
-        menuRefreshSub: "Current v1.5.4 · Clear cache and reload (your scores and pass stay safe)",
+        menuRefreshSub: "Current v1.5.5 · Clear cache and reload (your scores and pass stay safe)",
         menuInviteTitle: "🎁 Invite a friend",
         menuInviteSub: "Share this app · Beta 100 invite",
         tmSndWood: "Woodblock",
@@ -4234,6 +4357,15 @@
         emptyMineCta: "＋ Add my song",
         emptyPdCta: "Browse Free Picks",
         emptyFiltered: "No sheets match this filter.",
+        searchEmptyTitle: "No sheet for \"{q}\" yet.",
+        searchEmptyDesc: "Try another keyword, or add it to My Sheets.",
+        searchEmptyPartial: "\"{q}\" isn't in My Sheets. Check the Free Picks below.",
+        searchEmptyFreeTitle: "\"{q}\" isn't in Free Picks.",
+        searchEmptyFreeDesc: "It's not in Free Picks. You can add it to My Sheets yourself!",
+        searchEmptyCta: "＋ Add \"{q}\" to My Sheets",
+        searchEmptyYt: "🔍 Search YouTube for sheets",
+        ytBtn: "YouTube",
+        ytAria: 'Watch "{q}" on YouTube',
         bugTitle: "🐞 Report an issue", bugSub: "Report a bug or error",
         fbTitle: "💬 Send feedback", fbSub: "Suggest a feature or share feedback",
         ptTitle: "🤝 Business Partnership", ptSub: "Partnership & collaboration proposals",
@@ -4292,7 +4424,7 @@
         menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
         menuTunerSub: "拍子練習・A4 基準音・マイク測定",
         menuRefreshTitle: "🔄 最新版に更新",
-        menuRefreshSub: "現在 v1.5.4 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuRefreshSub: "現在 v1.5.5 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
         menuInviteTitle: "🎁 友だちを招待",
         menuInviteSub: "このアプリを共有 · Beta 100 招待",
         tmSndWood: "ウッドブロック",
@@ -4361,6 +4493,15 @@
         emptyMineCta: "＋ マイ曲を追加",
         emptyPdCta: "無料おすすめを見る",
         emptyFiltered: "条件に合う楽譜がありません。",
+        searchEmptyTitle: "「{q}」の楽譜はまだありません。",
+        searchEmptyDesc: "別の言葉で探すか、マイ楽譜に追加してみてください。",
+        searchEmptyPartial: "マイ楽譜に「{q}」はありません。下の無料おすすめ結果をご確認ください。",
+        searchEmptyFreeTitle: "無料おすすめに「{q}」はありません。",
+        searchEmptyFreeDesc: "無料おすすめにはありません。マイ楽譜に自分で追加できます！",
+        searchEmptyCta: "＋ 「{q}」をマイ楽譜に追加",
+        searchEmptyYt: "🔍 YouTubeで楽譜を検索",
+        ytBtn: "YouTube",
+        ytAria: 'YouTubeで「{q}」を見る',
         bugTitle: "🐞 不具合の報告", bugSub: "バグ・エラーのご報告",
         fbTitle: "💬 ご意見を送る", fbSub: "機能の提案・フィードバック",
         ptTitle: "🤝 業務提携", ptSub: "提携・コラボのご提案",
@@ -4920,21 +5061,30 @@
     }
 
     function renderPdSongs() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const qRaw = document.getElementById("searchInput").value.trim();
+      const q = qRaw.toLowerCase();
       const listEl = document.getElementById("pdList");
       const unlocked = pdExpansionUnlocked();
       const tU = UI_LANG[currentLang] || UI_LANG.ko;
-      const set = pdFreeNos();
       const effLevel = currentSource === "free" ? pdLevel : "all";
-      const filtered = PD_SONGS.filter(p => {
-        if (!set[p.no]) return false;
-        if (effLevel !== "all" && String(p.lv) !== String(effLevel)) return false;
-        if (!q) return true;
-        return [p.kr, p.en, p.ck, PD_LV[p.lv].label].join(" ").toLowerCase().includes(q);
-      });
+      const filtered = psPdFilter(q, effLevel);
       const isCard = psViewMode !== "list";
       listEl.classList.toggle("cover-grid", isCard);
       if (!filtered.length) {
+        if (q) {
+          if (currentSource === "free") {
+            listEl.innerHTML = psEmptySearchHtml(qRaw, "free");
+            psBindEmptySearch(listEl, qRaw);
+          } else if (currentSource === "all") {
+            if (psSkipPdEmptySearch) {
+              listEl.innerHTML = "";
+            } else {
+              listEl.innerHTML = psEmptySearchHtml(qRaw, "freePartial");
+              psBindEmptySearch(listEl, qRaw);
+            }
+          }
+          return;
+        }
         listEl.innerHTML = '<div class="card-cap" style="padding: 18px 8px;">' + escapeHtml(tU.emptyFiltered || "조건에 맞는 곡이 없어요.") + '</div>';
         return;
       }
@@ -5029,8 +5179,8 @@
       });
       const addBtn = document.getElementById("btnAdd");
       if (addBtn) {
-        addBtn.hidden = isFree;
-        addBtn.style.display = isFree ? "none" : "";
+        addBtn.hidden = false; // v1.5.5: 무료 추천 탭에서도 + 악보 추가 상시 표시 (누르면 내 악보로 전환 후 새 곡 추가)
+        addBtn.style.display = "";
       }
       const hs = document.querySelector(".hero-stats");
       if (hs) hs.style.display = isFree ? "none" : "";
@@ -5661,7 +5811,7 @@
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         refreshTitle: `🔄 최신 버전 새로고침`,
-        refreshSub: `현재 v1.5.4 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
+        refreshSub: `현재 v1.5.5 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
         refreshBusy: `최신 버전으로 새로고침 중...`,
         refreshDone: `최신 버전입니다`,
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
@@ -5799,7 +5949,7 @@
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         refreshTitle: `🔄 Force refresh (latest)`,
-        refreshSub: `Current v1.5.4 · Clear cache and reload — your scores and pass stay safe`,
+        refreshSub: `Current v1.5.5 · Clear cache and reload — your scores and pass stay safe`,
         refreshBusy: `Refreshing to the latest version...`,
         refreshDone: `You're on the latest version`,
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
@@ -5937,7 +6087,7 @@
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         refreshTitle: `🔄 最新版に更新`,
-        refreshSub: `現在 v1.5.4 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
+        refreshSub: `現在 v1.5.5 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
         refreshBusy: `最新版に更新中...`,
         refreshDone: `最新版です`,
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
@@ -6255,7 +6405,7 @@
       try { seen = localStorage.getItem(PS_GIFT_EXPIRED_NOTICE_KEY) || ""; } catch (e) {}
       if (seen !== String(exp)) {
         try { localStorage.setItem(PS_GIFT_EXPIRED_NOTICE_KEY, String(exp)); } catch (e) {}
-        // v1.5.4 제휴 업장 보호: 만료 안내에는 업장·전화번호를 절대 넣지 않고 AZC 문의 창구만 안내한다. (차단·오류 없음 · 기존 악보 100% 유지)
+        // v1.5.5 제휴 업장 보호: 만료 안내에는 업장·전화번호를 절대 넣지 않고 AZC 문의 창구만 안내한다. (차단·오류 없음 · 기존 악보 100% 유지)
         const d = (typeof pkT === "function") ? pkT() : {};
         const isMonth = def.family === "azc";
         const fallback = "🎁 1년 무료 혜택이 끝나 기본 무료로 전환됐어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr";
@@ -6297,7 +6447,7 @@
       const def = psCampaignDef(code) || PS_CAMPAIGNS[PS_CAMPAIGN_CODE];
       const d = pkT();
       if (!ok) {
-        // v1.5.4 제휴 업장 보호: 등록 기간 종료 안내에도 업장·전화번호 없이 AZC 문의 창구만 안내한다.
+        // v1.5.5 제휴 업장 보호: 등록 기간 종료 안내에도 업장·전화번호 없이 AZC 문의 창구만 안내한다.
         const closedKo = "저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr";
         return def.family === "azc"
           ? (d.giftMonthCampaignExpired || ("새해 선물 코드(AZC2027) 등록 기간이 끝났어요. " + closedKo))
