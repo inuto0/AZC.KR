@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script id="azcx-preview-js">
-/* === v3.5.3 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
+/* === v3.5.4 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
  * - 로그인 게이트 [무료 체험] 클릭 → sessionStorage azcx_preview_v1=1 → 새로고침
  * - 미리보기 중에는 localStorage 를 메모리 샌드박스로 교체 → 실제 사용자 데이터·보유 잔고 읽기/덮어쓰기 0건
  * - 외부 API 쓰기(sync_put · sync_get · sync_ping · refresh_consume · refresh_status · verify · ticket_survey · request) 차단
@@ -1896,7 +1896,7 @@
       align-items: center;
       gap: 7px;
     }
-    /* v3.5.3 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
+    /* v3.5.4 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
     .azc-app-link {
       display: flex;
       align-items: center;
@@ -2773,6 +2773,16 @@
     .pickle-helper-body[hidden], .pickle-helper-faq[hidden] { display: none; }
     .pickle-helper-faq-a { white-space: pre-line; }
     .pickle-helper-faq-empty { padding: 6px 2px; color: var(--quiet); font-size: 12.5px; line-height: 1.5; }
+    /* ===== v3.5.4: 🔄 최신 버전 새로고침 카드 (해바 도우미 안 원탭 버튼 · KO/EN/JA) ===== */
+    .pk-refresh-card { flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .pk-refresh-btn { appearance: none; width: 100%; box-sizing: border-box; border: 1.5px solid rgba(128, 128, 128, 0.26); background: var(--fill); color: var(--text); font-family: inherit; border-radius: 14px; padding: 9px 13px; min-height: 48px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background 120ms ease-out; }
+    .pk-refresh-btn:hover { background: var(--fill-2, rgba(128, 128, 128, 0.16)); }
+    .pk-refresh-btn:active { transform: scale(0.985); }
+    .pk-refresh-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .pk-refresh-title { font-size: 13.5px; font-weight: 800; line-height: 1.3; color: var(--text); }
+    .pk-refresh-sub { font-size: 11.5px; line-height: 1.4; color: var(--quiet); overflow-wrap: anywhere; }
+    .pk-refresh-status { padding: 0 4px; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--text); }
+    .pk-refresh-status[hidden] { display: none; }
     .pickle-helper-card {
       background: var(--fill);
       border-radius: 14px;
@@ -3036,7 +3046,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.5.3 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.5.4 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3401,7 +3411,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
 </style>
 
 <style id="azcx-preview-style">
-/* v3.5.3 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
+/* v3.5.4 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
 #azcxPreviewBar{display:none;position:fixed;top:0;left:0;right:0;z-index:9500;box-sizing:border-box;height:calc(40px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;align-items:center;gap:6px;width:100%;max-width:100vw;background:#0B2149;color:#F8FAFC;border-bottom:1px solid rgba(147,197,253,0.35);box-shadow:0 2px 10px rgba(0,0,0,0.22);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;}
 html.azcx-preview-active #azcxPreviewBar{display:flex;}
 html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));}
@@ -3419,7 +3429,7 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
 .azcx-pv-close{min-height:44px;border-radius:12px;border:1px solid rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);color:#e2e8f0;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}
 </style>
 <style id="azcx-newstocks-style">
-/* === v3.5.3 신규·업데이트 종목 알림 — 상단 1줄 띠 · 중앙 팝업 모달 · 가벼운 토스트 === */
+/* === v3.5.4 신규·업데이트 종목 알림 — 상단 1줄 띠 · 중앙 팝업 모달 · 가벼운 토스트 === */
 html.azcx-strip-on body { padding-top: calc(34px + env(safe-area-inset-top)); }
 html.azcx-preview-active.azcx-strip-on body { padding-top: calc(74px + env(safe-area-inset-top)); }
 #azcxNewStocksStrip { display: none; }
@@ -3520,7 +3530,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 .nsp-btn.ghost { flex: 1 1 auto; background: transparent; color: var(--quiet, #6B7078); border: 1px solid rgba(128,128,128,0.32); font-size: 12.5px; }
 .nsp-btn.primary { flex: 0 0 auto; min-width: 96px; background: var(--key, #000000); color: var(--on-key, #FFFFFF); }
 
-/* === 상세 프리뷰 모달 (내 목록에 없는 신규 종목 · v3.5.3) === */
+/* === 상세 프리뷰 모달 (내 목록에 없는 신규 종목 · v3.5.4) === */
 #azcxNewStockPreview {
   display: none; position: fixed; inset: 0; z-index: 9750;
   align-items: center; justify-content: center;
@@ -3566,7 +3576,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
 </style>
 <script id="azcx-newstocks-js">
-/* === v3.5.3 신규·업데이트 종목 알림 — 중앙 팝업 모달(≤5건) / 상단 1줄 띠 + 가벼운 토스트(>5건 자동 전환) ===
+/* === v3.5.4 신규·업데이트 종목 알림 — 중앙 팝업 모달(≤5건) / 상단 1줄 띠 + 가벼운 토스트(>5건 자동 전환) ===
  * - 최신 반영일의 신규·업데이트 종목이 1~5건이면 중앙 팝업 모달을 먼저 자동 표시
  *   (닫기·확인·오늘 하루 보지 않기 후에도 상단 띠 #azcxNewStocksStrip 로 요약 유지)
  * - 6건 이상이면 팝업을 자동으로 띄우지 않고 상단 띠 + 3.8초 토스트로 자동 전환
@@ -4036,7 +4046,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
   }
 
   /* ※ 이름을 showToast 로 두면 이 IIFE 안에서 전역 window.showToast(앱 토스트)를 가려
-     *    종목 열기 안내가 신규종목 토스트를 재발화해 무한 루프가 났다(v3.5.3 근본 수정). showNsToast 로 분리. */
+     *    종목 열기 안내가 신규종목 토스트를 재발화해 무한 루프가 났다(v3.5.4 근본 수정). showNsToast 로 분리. */
   function showNsToast() {
     var b = state.batch;
     if (!b || !ensureDom()) return;
@@ -4551,7 +4561,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
 </script>
 <style id="azcx-haebachat-style">
-/* === v3.5.3 해바챗 탭 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) === */
+/* === v3.5.4 해바챗 탭 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) === */
 /* 탭 5개(소개·CSV·보안·다른 기능·해바챗)를 360px에서도 한 줄로 — 줄바꿈 대신 가로 스크롤 */
 .pickle-helper-tabs { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .pickle-helper-tabs::-webkit-scrollbar { display: none; }
@@ -4597,7 +4607,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .hb-send svg { width: 19px; height: 19px; display: block; }
 .hb-note { flex: 0 0 auto; font-size: 10.5px; line-height: 1.45; color: var(--quiet); text-align: center; padding: 0 2px; }
 
-/* v3.5.3 상단 골드 교대 배너 — 링크 슬라이드(어워드·라운지) 탭 가능 */
+/* v3.5.4 상단 골드 교대 배너 — 링크 슬라이드(어워드·라운지) 탭 가능 */
 .disclaimer-banner .db-slide.is-active { pointer-events: auto; }
 .disclaimer-banner .db-slide a.db-text { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .disclaimer-banner .db-slide a.db-text:hover,
@@ -4606,7 +4616,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
 </style>
 <script id="azcx-haebachat-js">
-/* === v3.5.3 해바챗 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) ===
+/* === v3.5.4 해바챗 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) ===
  * - 기존 해바 도우미 FAQ(PICKLE_HELPER_I18N) · 불러온 종목 목록(loadActiveStocks · 라이브 카탈로그 · 내장 스냅샷) 재사용
  * - 대화 기록은 페이지 메모리에만 보관 → localStorage/sessionStorage 추가 저장 0 (미니앱 저장값 불변)
  * - window.alert/confirm/prompt 미사용
@@ -5265,7 +5275,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.5.3</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.5.4</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -5937,7 +5947,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.5.3: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.5.4: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -6005,6 +6015,17 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <button class="tr-seg-btn" type="button" data-lang="ja">日本語</button>
           </div>
         </div>
+
+        <button class="tr-menu-item" id="btnMenuRefresh" type="button">
+          <div class="tr-menu-left">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
+            <div>
+              <div class="tr-menu-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</div>
+              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.5.4 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
+            </div>
+          </div>
+          <span class="sheet-title-chev" aria-hidden="true">›</span>
+        </button>
 
         <button class="guide-banner" id="btnOpenGuide" type="button">
           <div class="guide-banner-left">
@@ -6078,7 +6099,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.5.3 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.5.4 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -6238,6 +6259,13 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       <button class="pickle-helper-tab" type="button" role="tab" data-phtab="more">다른 기능들</button>
         <button class="pickle-helper-tab" type="button" role="tab" data-phtab="chat">해바챗</button>
       </div>
+      <div class="pk-refresh-card" id="pkRefreshCard">
+        <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
+          <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.5.4 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
+        </button>
+        <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
+      </div>
       <div class="pickle-helper-search-wrap">
         <input class="pickle-helper-search" id="pickleHelperSearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="질문 키워드 검색 (예: CSV, SEXY, 배당, 동기화, 추천)" aria-label="질문 키워드 검색">
       </div>
@@ -6299,7 +6327,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.5.3) ===
+    // === AZC X Live API (Google Apps Script, v3.5.4) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_HISTORY_KEY = "dash_score_history";
@@ -6454,7 +6482,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.5.3 · ${cat.count || cat.stocks.length}종목` : "v3.5.3 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.5.4 · ${cat.count || cat.stocks.length}종목` : "v3.5.4 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -6565,7 +6593,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       } catch (e) {}
     }
 
-    /* v3.5.3: 미등록 종목 요청 접수 안내 (KO/EN/JA) */
+    /* v3.5.4: 미등록 종목 요청 접수 안내 (KO/EN/JA) */
     function tickerRequestMsg() {
       const l = (typeof getLang === "function") ? getLang() : "ko";
       if (l === "en") return "Your request has been received. You'll be notified via an in-app popup or top banner once analysis is complete.";
@@ -6938,6 +6966,77 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.remove("show"), 1800);
     }
+
+
+    /* ===== v3.5.4: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
+       · localStorage · IndexedDB 는 절대 건드리지 않음 (보유종목·설정·동기화 데이터 100% 유지)
+       · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
+    var AZCX_APP_VERSION = "v3.5.4";
+    var azcxRefreshBusy = false;
+    function azcxRefreshSetStatus(text) {
+      var st = document.getElementById("pkRefreshStatus");
+      if (st) { st.textContent = text || ""; st.hidden = !text; }
+    }
+    function azcxCleanRefreshUrl() {
+      try {
+        var qs = location.search || "";
+        if (!/[?&]_v=/.test(qs)) return;
+        var params = new URLSearchParams(qs);
+        params.delete("_v");
+        var rest = params.toString();
+        history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + (location.hash || ""));
+      } catch (e) {}
+    }
+    function azcxForceRefresh(source) {
+      if (azcxRefreshBusy) return;
+      azcxRefreshBusy = true;
+      var isWeb = !!document.getElementById("syncBackdrop");
+      var busyMsg = "최신 버전으로 새로고침 중...";
+      try {
+        var lang = (typeof getLang === "function") ? getLang() : "ko";
+        var d = (typeof PICKLE_HELPER_I18N !== "undefined" && PICKLE_HELPER_I18N[lang]) ? PICKLE_HELPER_I18N[lang] : null;
+        if (d && d.forceRefreshBusy) busyMsg = d.forceRefreshBusy;
+      } catch (e) {}
+      azcxRefreshSetStatus(busyMsg);
+      try { if (typeof showToast === "function") showToast(busyMsg); } catch (e) {}
+      try { if (typeof gtag === "function") gtag("event", "force_refresh_click", { source: source || "menu", app: "pro", version: AZCX_APP_VERSION }); } catch (e) {}
+      var go = function () {
+        try {
+          if (isWeb) {
+            var u = new URL(location.href);
+            u.searchParams.set("_v", String(Date.now()));
+            location.replace(u.toString());
+          } else {
+            location.reload();
+          }
+        } catch (e) { try { location.reload(); } catch (e2) {} }
+      };
+      var work = Promise.resolve();
+      try {
+        if (typeof caches !== "undefined" && caches && typeof caches.keys === "function") {
+          work = work.then(function () { return caches.keys(); })
+            .then(function (keys) {
+              return Promise.all(keys.map(function (k) { return Promise.resolve(caches.delete(k)).catch(function () { return false; }); }));
+            })
+            .catch(function () {});
+        }
+      } catch (e) {}
+      work = work.then(function () {
+        try {
+          if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistrations) {
+            return navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (r) {
+                return Promise.resolve().then(function () { return r.update(); }).catch(function () {})
+                  .then(function () { return Promise.resolve(r.unregister()).catch(function () { return false; }); });
+              }));
+            }).catch(function () {});
+          }
+        } catch (e) {}
+      }).catch(function () {});
+      Promise.race([work, new Promise(function (res) { setTimeout(res, 1200); })]).then(function () { setTimeout(go, 220); });
+    }
+    try { azcxCleanRefreshUrl(); } catch (e) {}
+
 
     function isStale29(s) {
       const text = String(s.prevDate || s.date || s.memo || "");
@@ -8081,7 +8180,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.5.3 Live API",
+        refreshSub: "v3.5.4 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -8108,6 +8207,8 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         partnerSub: "구글 폼으로 제휴·협업 문의하기",
         copyInfoTitle: "계정 정보 복사",
         copyInfoSub: "버전·언어·통화·종목 수 정보 복사",
+        forceRefreshTitle: "🔄 최신 버전 새로고침",
+        forceRefreshSub: "현재 v3.5.4 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
         toastCopied: "앱 정보를 복사했어요",
         toastFeedbackSaved: "피드백을 저장했어요",
         guideBannerTitle: "한눈에 보는 AZC X PRO",
@@ -8146,7 +8247,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.5.3 Live API",
+        refreshSub: "v3.5.4 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -8172,6 +8273,8 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         partnerSub: "Submit inquiry via Google Form",
         copyInfoTitle: "Copy Account Info",
         copyInfoSub: "Copy version, language, currency & count",
+        forceRefreshTitle: "🔄 Force refresh (latest)",
+        forceRefreshSub: "Current v3.5.4 · Clear cache and reload (saved holdings and settings stay safe)",
         toastCopied: "Account info copied",
         toastFeedbackSaved: "Feedback draft saved",
         guideBannerTitle: "Explore AZC X PRO",
@@ -8210,7 +8313,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.5.3 Live API",
+        refreshSub: "v3.5.4 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -8236,6 +8339,8 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         partnerSub: "Googleフォームで提携・協業を問い合わせ",
         copyInfoTitle: "アカウント情報をコピー",
         copyInfoSub: "バージョン・言語・通貨・銘柄数をコピー",
+        forceRefreshTitle: "🔄 最新版に更新",
+        forceRefreshSub: "現在 v3.5.4 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
         toastCopied: "情報をコピーしました",
         toastFeedbackSaved: "フィードバックを保存しました",
         guideBannerTitle: "ひと目でわかる AZC X PRO",
@@ -8271,6 +8376,9 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
           { keys: ["기타", "도넛", "비중", "구성"], q: "도넛 차트 「기타 ▾」 펼치기", a: "자산 구성·배당 구성 도넛 차트 범례에서 「기타 ▾」를 누르면 남은 종목이 비중순으로 펼쳐져요.\n다시 누르면 접혀서 차트가 깔끔해져요." },
           { keys: ["신규", "신규 종목", "자동 분석", "자동분석", "분석", "반영"], q: "신규 종목은 어떻게 분석되나요?", a: "이미 등록된 268+종목은 즉시 조회됩니다. 신규 종목은 단순 시세가 아니라 최신 종가·재무·수주·리스크·배당까지 12개+ 항목으로 새로 검증·채점한 뒤 자동으로 분석·반영돼요. 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 드려요." },
           { keys: ["새 종목", "신규 종목", "알림", "팝업", "띠", "토스트", "추가되었습니다"], q: "새 종목 알림 팝업 · 상단 띠 기준", a: "최신 반영일 기준 신규·업데이트 종목이 5건 이하면 중앙 팝업 모달로 먼저 알려 주고, 6건 이상이면 팝업 대신 상단 1줄 띠 + 3.8초 토스트로 자동 전환해요.\n팝업·띠·토스트를 누르면 전체 목록을 열어 종목으로 바로 이동할 수 있어요." },
+          { keys: ["업데이트", "최신 버전", "최신버전", "새 버전", "새버전", "구버전", "구 버전", "옛 버전", "옛버전", "버전", "새로고침", "강력 새로고침", "강력새로고침", "캐시", "캐시 삭제", "안 바뀜", "안바뀜", "바뀌지 않", "최신으로", "update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "still old", "not changing", "更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ"], q: "앱이 예전 버전 그대로일 때 어떻게 최신 버전으로 바꾸나요?", a: "≡ 메뉴 맨 위의 「🔄 최신 버전 새로고침」 버튼을 한 번 누르면 돼요.\n캐시만 비우고 다시 열기 때문에 저장된 보유종목·설정은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키를 몰라도 괜찮아요.\n이 도우미 창 위쪽의 「🔄 최신 버전 새로고침」 버튼도 똑같이 동작해요." },
+          { keys: ["update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "not changing", "still old", "更新", "最新版", "キャッシュ", "リロード"], q: "The app still looks like an old version — how do I get the latest one?", a: "Tap 「🔄 Force refresh (latest)」 at the top of the ≡ menu once.\nIt only clears the cache and reloads, so your saved holdings and settings stay exactly as they are. No keyboard shortcut like Ctrl+Shift+R needed.\nThe 「🔄 Force refresh (latest)」 button inside this helper does the same." },
+          { keys: ["更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ", "キャッシュ削除", "更新されない", "変わらない", "update", "refresh", "cache", "latest", "version"], q: "アプリが古いバージョンのままです。どうやって最新版にしますか？", a: "≡メニュー上部の「🔄 最新版に更新」を1回押してください。\nキャッシュだけを消して再読み込みするので、保存した保有銘柄・設定はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。\nこのヘルパー内の「🔄 最新版に更新」ボタンも同じように動きます。" },
         ],
 
         viz: {"scoreRanges": ["F~C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "X세대 (50대+)", "genZ": "Gen Z (20~30대)", "sexy": [{"ico": "🧤", "short": "안전 금고"}, {"ico": "🛡️", "short": "코어 기둥"}, {"ico": "⚽", "short": "배당"}, {"ico": "🚀", "short": "성장"}], "fun": {"x": "현금·배당은 든든하게, PX 배당 미드필더가 주력! 기둥 P3가 뒤를 받쳐요.", "genz": "성장 공격수 PY가 앞장서고, P3 기둥이 중심을 잡아요!"}, "momUp": "▲ +5 상승", "momDown": "▼ −4 하락", "momFilter": "±5점 필터", "dcaLabel": "1차 · 2차 · 3차 분할", "tiers": [{"name": "Free", "desc": "가입 1회 + 매월 1회"}, {"name": "Beta", "desc": "매주 1회"}, {"name": "Pro", "desc": "매일 1회"}], "csvFlow": ["파일 선택", "미리보기", "자동 반영"], "secPc": "PC", "secPhone": "폰", "secTag": "AES-256", "secAria": "PC → AES-256 암호화 → 폰", "secNote": "🔒 AES-256-GCM 암호화 · 암호는 서버로 전송되지 않아요.", "s3Title": "한눈에 보기 — 보안·동기화 & CSV 3단계", "s3Csv": "CSV 업로드 3단계", "prev": "이전 슬라이드", "next": "다음 슬라이드", "slidesAria": "해바 도우미 한눈에 보기 슬라이드", "linkSexy": "azc.kr SEXY 프로파일 자세히 보기", "s1Note": "점수가 높을수록 매수 매력이 커요. 90점대 A+, 70~80점대 B+·B, 60점 이하면 C~F예요."},
@@ -8320,6 +8428,9 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnCsv: "CSV 업로드 열기",
         btnSync: "☁️ 동기화",
         btnGuide: "전체 가이드",
+        forceRefreshTitle: "🔄 최신 버전 새로고침",
+        forceRefreshSub: "현재 v3.5.4 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
+        forceRefreshBusy: "최신 버전으로 새로고침 중...",
         inviteTip: "더 세부적인 설명은 피클을 활용하세요.",
         inviteBtn: "🎁 피클 무료 시작하기",
         shareAzcx: "친구에게 AZC X 알려주기 · 공개 초대 링크 복사",
@@ -8394,6 +8505,9 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnCsv: "Open CSV upload",
         btnSync: "☁️ Sync",
         btnGuide: "Full guide",
+        forceRefreshTitle: "🔄 Force refresh (latest)",
+        forceRefreshSub: "Current v3.5.4 · Clear cache and reload — your holdings and settings stay safe",
+        forceRefreshBusy: "Refreshing to the latest version...",
         inviteTip: "Use Pickle for more detailed explanations.",
         inviteBtn: "🎁 Try Pickle for Free",
         shareAzcx: "Tell a friend about AZC X · Copy public invite link",
@@ -8468,6 +8582,9 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnCsv: "CSV アップロードを開く",
         btnSync: "☁️ 同期",
         btnGuide: "全体ガイド",
+        forceRefreshTitle: "🔄 最新版に更新",
+        forceRefreshSub: "現在 v3.5.4 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
+        forceRefreshBusy: "最新版に更新中...",
         inviteTip: "より詳しい説明はPickleをご利用ください。",
         inviteBtn: "🎁 Pickleを無料で始める",
         shareAzcx: "友達に AZC X を教える · 公開招待リンクをコピー",
@@ -8569,7 +8686,7 @@ function pkBindSlides() {
       pkSetDots(dots);
     }
 
-    // v3.5.3: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    // v3.5.4: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
     const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
     let pkSexyHlTimer = 0;
     function pkRevealSexyProfile() {
@@ -8708,6 +8825,9 @@ function pkBindSlides() {
       if (bSync) bSync.textContent = d.btnSync;
       const bGuide = el("btnPickleHelperGuide");
       if (bGuide) bGuide.textContent = d.btnGuide;
+      const pkRefreshTitleEl = el("pkRefreshTitle"); if (pkRefreshTitleEl) pkRefreshTitleEl.textContent = d.forceRefreshTitle || "🔄 최신 버전 새로고침";
+      const pkRefreshSubEl = el("pkRefreshSub"); if (pkRefreshSubEl) pkRefreshSubEl.textContent = d.forceRefreshSub || "";
+      const btnHelperRefreshEl = el("btnHelperRefresh"); if (btnHelperRefreshEl) btnHelperRefreshEl.setAttribute("aria-label", d.forceRefreshTitle || "🔄 최신 버전 새로고침");
       const actionForTab = pickleHelperTab === "upload" ? "csv" : (pickleHelperTab === "security" ? (isWeb ? "sync" : "guide") : "guide");
       const showAction = (btn, on) => { if (btn) btn.style.display = on ? "" : "none"; };
       showAction(bCsv, actionForTab === "csv");
@@ -8715,7 +8835,7 @@ function pkBindSlides() {
       showAction(bGuide, actionForTab === "guide");
       const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = d.inviteTip || "";
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
-      /* v3.5.3 해바챗 탭: 검색창·하단 버튼 숨김 · 초대 상자는 피클 미니앱에서만 유지 · 본문 스크롤은 챗 내부에서 처리 */
+      /* v3.5.4 해바챗 탭: 검색창·하단 버튼 숨김 · 초대 상자는 피클 미니앱에서만 유지 · 본문 스크롤은 챗 내부에서 처리 */
       const hbChatTab = pickleHelperTab === "chat";
       const hbSw = document.querySelector(".pickle-helper-search-wrap"); if (hbSw) hbSw.style.display = hbChatTab ? "none" : "";
       const hbAct = document.querySelector(".pickle-helper-actions"); if (hbAct) hbAct.style.display = hbChatTab ? "none" : "";
@@ -8774,7 +8894,7 @@ function pkBindSlides() {
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
       });
-      // v3.5.3: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      // v3.5.4: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
         if (el("syncBackdrop")) return;
         const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
@@ -8784,6 +8904,8 @@ function pkBindSlides() {
       });
       const closeBtn = el("btnPickleHelperClose");
       if (closeBtn) closeBtn.addEventListener("click", close);
+      const btnHelperRefresh = el("btnHelperRefresh");
+      if (btnHelperRefresh) btnHelperRefresh.addEventListener("click", () => { if (typeof azcxForceRefresh === "function") azcxForceRefresh("helper"); });
       backdrop.addEventListener("click", (e) => { if (e.target === backdrop) close(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && backdrop.classList.contains("open")) close(); });
       const phBodyDel = el("pickleHelperBody");
@@ -9048,6 +9170,8 @@ function pkBindSlides() {
       setText("#menuFeedbackNote", d.feedbackNote);
       setText("#menuPartnerTitle", d.partnerTitle);
       setText("#menuCopyInfoTitle", d.copyInfoTitle);
+      setText("#menuRefreshTitle", d.forceRefreshTitle || I18N.ko.forceRefreshTitle);
+      setText("#menuRefreshSub", d.forceRefreshSub || I18N.ko.forceRefreshSub);
       setText("#guideBannerTitle", d.guideBannerTitle);
       setText("#guideBannerCta", d.guideBannerCta);
       setText("#guideTitle", d.guideTitle);
@@ -9205,6 +9329,10 @@ function pkBindSlides() {
     document.getElementById("btnCloseMenu").addEventListener("click", () => {
       document.getElementById("menuBackdrop").classList.remove("open");
     });
+    document.getElementById("btnMenuRefresh").addEventListener("click", () => {
+      document.getElementById("menuBackdrop").classList.remove("open");
+      if (typeof azcxForceRefresh === "function") azcxForceRefresh("menu");
+    });
     document.getElementById("menuBackdrop").addEventListener("click", e => {
       if (e.target.id === "menuBackdrop") document.getElementById("menuBackdrop").classList.remove("open");
     });
@@ -9267,7 +9395,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X PRO v3.5.3`,
+        `App: AZC X PRO v3.5.4`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -9434,7 +9562,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.5.3), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.5.4), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -11367,7 +11495,7 @@ function pkBindSlides() {
       return changed;
     }
 
-// ===== v3.5.3: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
+// ===== v3.5.4: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
 let anPlanInclude = true; // 예정 거래(오늘 이후 날짜) 포함 토글 (예정 거래가 없으면 UI 숨김)
 let anPlanFormOpen = false;
 let anPlanEditId = "";
@@ -13085,7 +13213,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       });
     })();
 
-    // --- v3.5.3 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.5.4 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
@@ -14014,7 +14142,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 })();
 </script>
 <script id="azcx-pin-lock-js">
-/* === v3.5.3 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
+/* === v3.5.4 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
  * - opt-in: PIN을 등록하지 않은 사용자는 기존과 100% 동일하게 동작 (갑자기 잠기지 않음)
  * - 저장: azc_pro_pin_v1 {v,email,algo,salt,hash,createdAt} — 평문 PIN 절대 저장 안 함(SHA-256 + 16바이트 랜덤 salt)
  *         azc_pro_bio_v1 {v,email,credId,createdAt} — 이 기기(플랫폼 인증기) credentialId (base64url)
@@ -14780,7 +14908,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var mb = el("menuBackdrop"); if (mb) mb.classList.remove("open");
   }
 
-  // ---------------- viewport safety (v3.5.3) ----------------
+  // ---------------- viewport safety (v3.5.4) ----------------
   function settleViewport(ov, resetPage) {
     try {
       var ae = document.activeElement;
@@ -15127,7 +15255,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   });
 
   var existing = loadSession();
-  /* v3.5.3 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
+  /* v3.5.4 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
   if (window.__AZCX_PREVIEW__) {
     gate.classList.add("hidden");
     pill.classList.remove("show");
