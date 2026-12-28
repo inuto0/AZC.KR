@@ -800,6 +800,38 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .share-steps b { font-weight: 800; }
   .share-status { margin: 0; min-height: 18px; font-size: 12.5px; font-weight: 700; color: var(--green); }
 
+
+  /* ===== v2.2.2: 물건 상세 — 정보 + 사진 2열 · 사진 크게 보기 · 물건 공유 ===== */
+  .d-info-grid { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 12px; align-items: stretch; min-width: 0; }
+  .d-info-grid .d-rows { min-width: 0; }
+  .d-photo-tile {
+    width: 100%; min-height: 132px; padding: 0; border: 0; border-radius: 16px; overflow: hidden;
+    background: var(--fill); color: var(--quiet); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font: inherit; cursor: pointer; position: relative; transition: transform 120ms ease-out;
+  }
+  .d-photo-tile:active { transform: scale(0.97); }
+  .d-photo-tile:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .d-photo-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .d-photo-tile.no-photo { border: 1.5px dashed var(--faint); background: transparent; }
+  .d-photo-ph { font-size: 22px; line-height: 1; opacity: 0.7; }
+  .d-photo-t { font-size: 11.5px; font-weight: 700; color: var(--quiet); line-height: 1.2; }
+  .d-photo-s { font-size: 11px; font-weight: 800; color: var(--key); line-height: 1.2; }
+  @media (prefers-color-scheme: dark) { .d-photo-s { color: #9CC0FF; } }
+  @media (max-width: 400px) {
+    .d-info-grid { grid-template-columns: minmax(0, 1fr) 104px; gap: 8px; }
+    .d-info-grid .dlabel { flex-basis: 58px; font-size: 12px; }
+    .d-info-grid .drow { gap: 8px; }
+    .d-info-grid .dval { font-size: 14px; }
+  }
+  .lightbox { position: fixed; inset: 0; z-index: 140; background: rgba(4, 8, 15, 0.92); display: flex; align-items: center; justify-content: center; padding: 58px 14px calc(24px + env(safe-area-inset-bottom)); }
+  .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; display: block; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); background: var(--card); }
+  .lb-close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.18); color: #FFFFFF; display: grid; place-items: center; cursor: pointer; }
+  .lb-close:active { transform: scale(0.94); }
+  .lb-close:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+  .share-opts { display: flex; flex-direction: column; gap: 8px; }
+  .share-opt { width: 100%; }
+  #itemSharePreview { height: auto; min-height: 116px; }
+
   /* ===== Wide ===== */
   @media (min-width: 760px) {
     .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -824,6 +856,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol>
   <symbol id="glyph-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 20h14"/></symbol>
   <symbol id="glyph-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.5 12 4l4 3.5"/><path d="M6 11v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7"/></symbol>
   <symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
   <symbol id="glyph-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5V4zM19 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6V4z"/></symbol>
@@ -843,7 +876,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <a class="brand" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr">
         <img class="brand-logo" src="azc-logo.jpg" alt="AZC">
         <span class="brand-text">
-          <span class="brand-title-row"><h1>해바창고</h1><span class="ver-pill" id="heroVer">v2.2.1</span></span>
+          <span class="brand-title-row"><h1>해바창고</h1><span class="ver-pill" id="heroVer">v2.2.2</span></span>
           <span class="brand-sub">넣고 · 빼고 · 옮기고 · 찾기</span>
         </span>
       </a>
@@ -955,7 +988,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     </div>
   </div>
 
-  <p class="foot-note">해바창고 <b>v2.2.1</b> · 기록·사진은 이 기기에만 저장 · ⚡ 사물 AI(Pro)를 누를 때만 사진을 Google AI로 보내 분류해요</p>
+  <p class="foot-note">해바창고 <b>v2.2.2</b> · 기록·사진은 이 기기에만 저장 · ⚡ 사물 AI(Pro)를 누를 때만 사진을 Google AI로 보내 분류해요</p>
 </main>
 
 <button class="fab-add" id="fabAdd" type="button" aria-label="물건 등록">
@@ -984,7 +1017,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
           <button class="menu-item" id="menuRefresh" type="button">
-            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.2.1 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
+            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.2.2 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
         </section>
@@ -1050,7 +1083,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </a>
       </nav>
-      <p class="menu-ver">해바창고 v2.2.1 · 무료 AI 등록은 기기 안에서, ⚡ 사물 AI(Pro)만 Google AI로 분류해요</p>
+      <p class="menu-ver">해바창고 v2.2.2 · 무료 AI 등록은 기기 안에서, ⚡ 사물 AI(Pro)만 Google AI로 분류해요</p>
     </div>
   </div>
 </div>
@@ -1151,8 +1184,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <button class="icon-btn" id="detailClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
     <div class="sheet-body" id="dBody">
-      <div class="d-photo no-photo" id="dPhoto"></div>
       <div class="d-tags" id="dTags"></div>
+      <div class="d-info-grid">
       <div class="d-rows">
         <div class="drow"><span class="dlabel">위치</span><span class="dval" id="dLoc"></span></div>
         <div class="drow"><span class="dlabel">마지막 확인</span><span class="dval" id="dCheckDate"></span></div>
@@ -1160,12 +1193,15 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         <div class="drow"><span class="dlabel">빌려줌</span><span class="dval" id="dLoan"></span></div>
         <div class="drow"><span class="dlabel">메모</span><span class="dval" id="dMemo"></span></div>
       </div>
+      <button class="d-photo-tile no-photo" id="dPhotoTile" type="button" aria-label="사진 없음 · 사진 추가"></button>
+      </div>
       <div class="act-grid">
         <button class="btn ghost" id="dBtnLoc" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>위치 변경</button>
         <button class="btn ghost" id="dBtnLoan" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg><span id="dBtnLoanTxt">빌려주기</span></button>
         <button class="btn ghost" id="dBtnCheck" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>오늘 확인함</button>
         <button class="btn ghost" id="dBtnEdit" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>수정</button>
       </div>
+      <button class="btn primary" id="dBtnShareNow" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>공유하기</button>
       <button class="btn ghost" id="dBtnShare" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>위치 한 줄 복사</button>
       <p class="share-status" id="dShareStatus" role="status"></p>
       <button class="btn danger" id="dBtnDelete" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>삭제</button>
@@ -1178,6 +1214,33 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       </div>
     </div>
   </div>
+</div>
+
+<!-- ===== v2.2.2: 물건 공유 시트 ===== -->
+<div class="backdrop" id="itemShareBackdrop" aria-hidden="true">
+  <div class="sheet sheet-sm" role="dialog" aria-modal="true" aria-labelledby="itemShareTitle">
+    <div class="sheet-head">
+      <h2 id="itemShareTitle">📤 공유하기</h2>
+      <button class="icon-btn" id="itemShareClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <p class="sheet-lead" id="itemShareLead"></p>
+      <textarea class="textarea share-text" id="itemSharePreview" readonly rows="5" aria-label="공유할 문구"></textarea>
+      <div class="share-opts">
+        <a class="btn ghost share-opt" id="itemShareSms" href="#"><span aria-hidden="true">💬</span> 문자(SMS)로 보내기</a>
+        <a class="btn ghost share-opt" id="itemShareFile" href="#" download><span aria-hidden="true">📤</span> 앱으로 공유 (.txt 파일)</a>
+        <button class="btn primary share-opt" id="itemShareCopy" type="button"><span aria-hidden="true">📋</span> 문구 복사</button>
+      </div>
+      <p class="share-status" id="itemShareStatus" role="status"></p>
+      <p class="sheet-note">위치·분류·메모만 담겨 있어요. 주소·전화번호 같은 개인정보는 들어가지 않아요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== v2.2.2: 물건 사진 크게 보기 (라이트박스) ===== -->
+<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="물건 사진 크게 보기" hidden>
+  <button class="lb-close" id="lbClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+  <img id="lbImg" src="" alt="">
 </div>
 
 <!-- ===== 물건 등록 / 수정 ===== -->
@@ -1449,7 +1512,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       </section>
       <section class="share-sec">
         <h3 class="share-h">③ 물건 하나만 공유하기</h3>
-        <p class="sheet-note">물건을 열면 그 물건의 위치 한 줄을 복사해 보낼 수 있어요. 예) <b>여권 — 거실 서랍 2번째</b></p>
+        <p class="sheet-note">물건을 열고 [공유하기]를 누르면 카카오톡·문자·메일로 보낼 수 있어요. [위치 한 줄 복사]로 한 줄만 복사해도 돼요. 예) <b>여권 — 거실 서랍 2번째</b></p>
       </section>
     </div>
   </div>
@@ -1487,7 +1550,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   var LS_PREFIX = 'hf.item.';
   var DB_NAME = 'haeba-finder';
   var DB_STORE = 'photos';
-  var APP_VERSION = '2.2.1';
+  var APP_VERSION = '2.2.2';
   var SHEET_LINKED = false; /* 웹 PWA: 외부 시트 자동 연동 없음 — 파일 가져오기로 이 브라우저에만 저장 */
   /* ===== 웹 PWA 설정 (이 브라우저에만 저장 · 서버 전송 0건) ===== */
   var SETTINGS_KEY = 'hf.settings';
@@ -2403,7 +2466,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       return '<button type="button" class="pick sm" data-loc="' + esc(l) + '">' + esc(l) + '</button>';
     }).join('');
   }
-  function openEditor(item, prefillName) {
+  function openEditor(item, prefillName, noFocus) {
     var isEdit = !!(item && item.id);
     edState = {
       id: isEdit ? item.id : null,
@@ -2431,7 +2494,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     renderEditorPhoto();
     renderLocSuggests($('#locSuggests'), isEdit ? item.id : null);
     openSheet('editorBackdrop');
-    setTimeout(function () { try { $(!isEdit && prefillName ? '#fLoc' : '#fName').focus(); } catch (e) {} }, 60);
+    if (!noFocus) setTimeout(function () { try { $(!isEdit && prefillName ? '#fLoc' : '#fName').focus(); } catch (e) {} }, 60);
   }
   function closeEditor() {
     edState = null;
@@ -2603,14 +2666,23 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     renderDetail();
     openSheet('detailBackdrop');
   }
-  function closeDetail() { detailId = null; closeSheet('detailBackdrop'); }
+  function closeDetail() { detailId = null; closePhotoLightbox(); closeSheet('itemShareBackdrop'); closeSheet('detailBackdrop'); }
   function renderDetail() {
     var it = detailId ? items.get(detailId) : null;
     if (!it) { closeSheet('detailBackdrop'); return; }
     var ph = photos.get(detailId);
-    var photoBox = $('#dPhoto');
-    if (ph) { photoBox.classList.remove('no-photo'); photoBox.innerHTML = '<img src="' + ph + '" alt="' + esc(it.name) + ' 사진">'; }
-    else { photoBox.classList.add('no-photo'); photoBox.innerHTML = glyph(CAT_GLYPH[it.cat] || 'tag', 'glyph big'); }
+    var photoTile = $('#dPhotoTile');
+    if (photoTile) {
+      if (ph) {
+        photoTile.classList.remove('no-photo');
+        photoTile.setAttribute('aria-label', it.name + ' 사진 크게 보기');
+        photoTile.innerHTML = '<img src="' + ph + '" alt="' + esc(it.name) + ' 사진">';
+      } else {
+        photoTile.classList.add('no-photo');
+        photoTile.setAttribute('aria-label', '사진 없음 · 사진 추가');
+        photoTile.innerHTML = '<span class="d-photo-ph" aria-hidden="true">📷</span><span class="d-photo-t">사진 없음</span><span class="d-photo-s">＋ 사진 추가</span>';
+      }
+    }
     $('#dName').textContent = it.name;
     var ex = expInfo(it.exp);
     var tags = ['<span class="tag">' + esc(it.cat) + '</span>'];
@@ -3990,6 +4062,111 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     done(false);
   }
 
+  /* ===== v2.2.2: 물건 공유 (navigator.share + 대체 공유 시트) ===== */
+  var itemShareObjUrl = null;
+
+  function itemShareText(it) {
+    if (!it) return '';
+    var lines = ['📦 ' + (it.name || '물건')];
+    if (it.loc) lines.push('위치: ' + it.loc);
+    if (it.cat) lines.push('분류: ' + it.cat);
+    if (it.memo) lines.push('메모: ' + String(it.memo).replace(/\s*\n\s*/g, ' / ').replace(/\s+/g, ' ').trim());
+    if (it.exp) lines.push('만료일: ' + it.exp);
+    if (it.loan) {
+      var lt = '빌려줌';
+      if (it.loan.to) lt += ' (' + it.loan.to + (it.loan.date ? ' · ' + fmtDate(it.loan.date) : '') + ')';
+      else if (it.loan.date) lt += ' (' + fmtDate(it.loan.date) + ')';
+      lines.push('상태: ' + lt);
+    }
+    return lines.join('\n');
+  }
+  function itemShareFileName(it) {
+    var base = (it && it.name ? String(it.name) : '물건').replace(/[\\/:*?"<>|\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+    return '해바창고-' + (base || '물건') + '.txt';
+  }
+  function prepareItemShare(it) {
+    if (!it) return '';
+    var text = itemShareText(it);
+    var prev = $('#itemSharePreview'); if (prev) prev.value = text;
+    var lead = $('#itemShareLead');
+    if (lead) lead.textContent = '‘' + (it.name || '물건') + '’ 위치를 카카오톡 · 문자 · 메일로 보내요.';
+    var st = $('#itemShareStatus'); if (st) st.textContent = '';
+    var sms = $('#itemShareSms');
+    if (sms) sms.setAttribute('href', 'sms:?body=' + encodeURIComponent(text));
+    var file = $('#itemShareFile');
+    if (file) {
+      try { if (itemShareObjUrl) URL.revokeObjectURL(itemShareObjUrl); } catch (e) {}
+      try {
+        itemShareObjUrl = URL.createObjectURL(new Blob([text + '\n'], { type: 'text/plain;charset=utf-8' }));
+        file.setAttribute('href', itemShareObjUrl);
+      } catch (e) { file.setAttribute('href', '#'); }
+      file.setAttribute('download', itemShareFileName(it));
+    }
+    return text;
+  }
+  function openItemShare(it) {
+    if (!it) return;
+    prepareItemShare(it);
+    openSheet('itemShareBackdrop');
+  }
+  function doItemShare() {
+    var it = detailId ? items.get(detailId) : null; if (!it) return;
+    var text = itemShareText(it);
+    if (navigator.share && typeof navigator.share === 'function') {
+      try {
+        var pr = navigator.share({ title: it.name || '해바창고', text: text });
+        if (pr && pr.catch) pr.catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          openItemShare(it);
+        });
+        try { if (typeof gtag === 'function') gtag('event', 'changgo_item_share', { method: 'native', app: 'changgo', version: APP_VERSION }); } catch (e) {}
+        return;
+      } catch (e) {}
+    }
+    try { if (typeof gtag === 'function') gtag('event', 'changgo_item_share', { method: 'sheet', app: 'changgo', version: APP_VERSION }); } catch (e) {}
+    openItemShare(it);
+  }
+  function copyItemShareText() {
+    var ta = $('#itemSharePreview'); if (!ta) return;
+    var text = ta.value || '';
+    var st = $('#itemShareStatus');
+    function done(ok) {
+      if (st) st.textContent = ok ? '복사됐어요!' : '복사가 안 되면 위 문구를 길게 눌러 직접 복사해 주세요.';
+      toast(ok ? '복사됐어요!' : '길게 눌러 직접 복사해 주세요.');
+    }
+    function legacy() {
+      var ok = false;
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); } catch (e) {}
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      try { ta.blur(); } catch (e) {}
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, legacy);
+    } else { legacy(); }
+  }
+
+  /* ===== v2.2.2: 물건 사진 크게 보기(라이트박스) · 사진 없음 → 수정 모달 사진 추가 ===== */
+  function openPhotoLightbox() {
+    var it = detailId ? items.get(detailId) : null; if (!it) return;
+    var ph = photos.get(detailId); if (!ph) return;
+    var img = $('#lbImg'); if (img) { img.src = ph; img.alt = it.name + ' 사진'; }
+    var lb = $('#photoLightbox'); if (!lb) return;
+    lb.hidden = false;
+    var cl = $('#lbClose'); if (cl) { try { cl.focus(); } catch (e) {} }
+  }
+  function closePhotoLightbox() {
+    var lb = $('#photoLightbox'); if (lb) lb.hidden = true;
+    var img = $('#lbImg'); if (img) img.removeAttribute('src');
+  }
+  function onDetailPhotoTile() {
+    var it = detailId ? items.get(detailId) : null; if (!it) return;
+    if (photos.get(detailId)) { openPhotoLightbox(); return; }
+    closePhotoLightbox();
+    openEditor(it, null, true);
+    openPhotoChooser();
+  }
+
   /* ================= 음성 검색 (Web Speech API · 미지원 시 안내 토스트) ================= */
   var SR = (typeof window !== 'undefined') ? (window.SpeechRecognition || window.webkitSpeechRecognition || null) : null;
   var MIC_LIMIT_MSG = '이 화면에서는 음성 인식이 제한돼요. 키보드 마이크 버튼을 이용해 주세요!';
@@ -4259,6 +4436,32 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       var it = detailId ? items.get(detailId) : null; if (!it) return;
       copyText(it.name + ' — ' + it.loc, $('#dShareStatus'));
     });
+    /* v2.2.2: 공유하기 — 지원 기기는 OS 공유 시트, 길게 누르거나 미지원이면 대체 공유 시트 */
+    (function () {
+      var sbtn = $('#dBtnShareNow'); if (!sbtn) return;
+      var lpTimer = null, lpFired = false;
+      sbtn.addEventListener('pointerdown', function () {
+        lpFired = false; clearTimeout(lpTimer);
+        lpTimer = setTimeout(function () {
+          lpFired = true;
+          var it = detailId ? items.get(detailId) : null; if (it) openItemShare(it);
+        }, 550);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+        sbtn.addEventListener(ev, function () { clearTimeout(lpTimer); });
+      });
+      sbtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      sbtn.addEventListener('click', function () {
+        clearTimeout(lpTimer);
+        if (lpFired) { lpFired = false; return; }
+        doItemShare();
+      });
+    })();
+    $('#itemShareClose').addEventListener('click', function () { closeSheet('itemShareBackdrop'); });
+    $('#itemShareCopy').addEventListener('click', copyItemShareText);
+    var pTile = $('#dPhotoTile'); if (pTile) pTile.addEventListener('click', onDetailPhotoTile);
+    var lbEl = $('#photoLightbox'); if (lbEl) lbEl.addEventListener('click', function (e) { if (e.target === lbEl) closePhotoLightbox(); });
+    var lbCloseBtn = $('#lbClose'); if (lbCloseBtn) lbCloseBtn.addEventListener('click', function (e) { e.stopPropagation(); closePhotoLightbox(); });
     $('#faqClose').addEventListener('click', function () { closeSheet('faqBackdrop'); });
     $('#backupClose').addEventListener('click', function () { closeSheet('backupBackdrop'); });
     $('#expMeta').addEventListener('click', function () { exportBackup(false); });
@@ -4287,12 +4490,15 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     bindBulkDrop();
 
     // Backdrop click to dismiss (sheets that hold no unsaved work)
-    ['menuBackdrop', 'faqBackdrop', 'backupBackdrop', 'chatBackdrop', 'locBackdrop', 'loanBackdrop', 'bulkBackdrop', 'shareBackdrop', 'settingsBackdrop', 'photoChoiceBackdrop', 'camBackdrop', 'aiProBackdrop'].forEach(function (id) {
+    ['menuBackdrop', 'faqBackdrop', 'backupBackdrop', 'chatBackdrop', 'locBackdrop', 'loanBackdrop', 'bulkBackdrop', 'shareBackdrop', 'itemShareBackdrop', 'settingsBackdrop', 'photoChoiceBackdrop', 'camBackdrop', 'aiProBackdrop'].forEach(function (id) {
       var el = document.getElementById(id);
       el.addEventListener('click', function (e) { if (e.target === el) closeSheet(id); });
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && sheetStack.length) closeSheet(sheetStack[sheetStack.length - 1]);
+      if (e.key !== 'Escape') return;
+      var pLb = $('#photoLightbox');
+      if (pLb && !pLb.hidden) { closePhotoLightbox(); return; }
+      if (sheetStack.length) closeSheet(sheetStack[sheetStack.length - 1]);
     });
   }
 
