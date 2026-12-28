@@ -801,8 +801,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .share-status { margin: 0; min-height: 18px; font-size: 12.5px; font-weight: 700; color: var(--green); }
 
 
-  /* ===== v2.2.2: 물건 상세 — 정보 + 사진 2열 · 사진 크게 보기 · 물건 공유 ===== */
-  .d-info-grid { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 12px; align-items: stretch; min-width: 0; }
+  /* ===== v2.2.2: 물건 상세 — 정보 + 사진 2열 · 사진 크게 보기 · 물건 공유 =====
+     v2.2.3: 2열은 4행(위치·마지막 확인·만료일·빌려줌) + 사진 타일(더 넓게 160px / ≤400px 124px), 메모는 아래 전체 폭 2줄 높이 + 세로 스크롤 ===== */
+  .d-info-grid { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 12px; align-items: stretch; min-width: 0; }
   .d-info-grid .d-rows { min-width: 0; }
   .d-photo-tile {
     width: 100%; min-height: 132px; padding: 0; border: 0; border-radius: 16px; overflow: hidden;
@@ -817,11 +818,21 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .d-photo-t { font-size: 11.5px; font-weight: 700; color: var(--quiet); line-height: 1.2; }
   .d-photo-s { font-size: 11px; font-weight: 800; color: var(--key); line-height: 1.2; }
   @media (prefers-color-scheme: dark) { .d-photo-s { color: #9CC0FF; } }
+  .d-memo-row { padding: 10px 0 0; align-items: flex-start; }
+  .d-memo {
+    display: block; height: calc(3em + 10px); padding: 5px 8px; border-radius: 10px; background: var(--fill);
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  }
+  .d-memo::-webkit-scrollbar { width: 6px; }
+  .d-memo::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 999px; }
   @media (max-width: 400px) {
-    .d-info-grid { grid-template-columns: minmax(0, 1fr) 104px; gap: 8px; }
+    .d-info-grid { grid-template-columns: minmax(0, 1fr) 124px; gap: 8px; }
     .d-info-grid .dlabel { flex-basis: 58px; font-size: 12px; }
     .d-info-grid .drow { gap: 8px; }
     .d-info-grid .dval { font-size: 14px; }
+    .d-memo-row { gap: 8px; }
+    .d-memo-row .dlabel { flex-basis: 58px; font-size: 12px; }
+    .d-memo-row .dval { font-size: 14px; }
   }
   .lightbox { position: fixed; inset: 0; z-index: 140; background: rgba(4, 8, 15, 0.92); display: flex; align-items: center; justify-content: center; padding: 58px 14px calc(24px + env(safe-area-inset-bottom)); }
   .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; display: block; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); background: var(--card); }
@@ -876,7 +887,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <a class="brand" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr">
         <img class="brand-logo" src="azc-logo.jpg" alt="AZC">
         <span class="brand-text">
-          <span class="brand-title-row"><h1>해바창고</h1><span class="ver-pill" id="heroVer">v2.2.2</span></span>
+          <span class="brand-title-row"><h1>해바창고</h1><span class="ver-pill" id="heroVer">v2.2.3</span></span>
           <span class="brand-sub">넣고 · 빼고 · 옮기고 · 찾기</span>
         </span>
       </a>
@@ -988,7 +999,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     </div>
   </div>
 
-  <p class="foot-note">해바창고 <b>v2.2.2</b> · 기록·사진은 이 기기에만 저장 · ⚡ 사물 AI(Pro)를 누를 때만 사진을 Google AI로 보내 분류해요</p>
+  <p class="foot-note">해바창고 <b>v2.2.3</b> · 기록·사진은 이 기기에만 저장 · ⚡ 사물 AI(Pro)를 누를 때만 사진을 Google AI로 보내 분류해요</p>
 </main>
 
 <button class="fab-add" id="fabAdd" type="button" aria-label="물건 등록">
@@ -1017,7 +1028,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
           <button class="menu-item" id="menuRefresh" type="button">
-            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.2.2 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
+            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.2.3 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
         </section>
@@ -1083,7 +1094,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </a>
       </nav>
-      <p class="menu-ver">해바창고 v2.2.2 · 무료 AI 등록은 기기 안에서, ⚡ 사물 AI(Pro)만 Google AI로 분류해요</p>
+      <p class="menu-ver">해바창고 v2.2.3 · 무료 AI 등록은 기기 안에서, ⚡ 사물 AI(Pro)만 Google AI로 분류해요</p>
     </div>
   </div>
 </div>
@@ -1191,10 +1202,10 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         <div class="drow"><span class="dlabel">마지막 확인</span><span class="dval" id="dCheckDate"></span></div>
         <div class="drow"><span class="dlabel">만료일</span><span class="dval" id="dExp"></span></div>
         <div class="drow"><span class="dlabel">빌려줌</span><span class="dval" id="dLoan"></span></div>
-        <div class="drow"><span class="dlabel">메모</span><span class="dval" id="dMemo"></span></div>
       </div>
       <button class="d-photo-tile no-photo" id="dPhotoTile" type="button" aria-label="사진 없음 · 사진 추가"></button>
       </div>
+      <div class="drow d-memo-row"><span class="dlabel">메모</span><span class="dval d-memo" id="dMemo"></span></div>
       <div class="act-grid">
         <button class="btn ghost" id="dBtnLoc" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>위치 변경</button>
         <button class="btn ghost" id="dBtnLoan" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg><span id="dBtnLoanTxt">빌려주기</span></button>
@@ -1202,8 +1213,6 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         <button class="btn ghost" id="dBtnEdit" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>수정</button>
       </div>
       <button class="btn primary" id="dBtnShareNow" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>공유하기</button>
-      <button class="btn ghost" id="dBtnShare" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>위치 한 줄 복사</button>
-      <p class="share-status" id="dShareStatus" role="status"></p>
       <button class="btn danger" id="dBtnDelete" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>삭제</button>
       <div class="del-confirm" id="delConfirm" hidden>
         <p id="delText"></p>
@@ -1512,7 +1521,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       </section>
       <section class="share-sec">
         <h3 class="share-h">③ 물건 하나만 공유하기</h3>
-        <p class="sheet-note">물건을 열고 [공유하기]를 누르면 카카오톡·문자·메일로 보낼 수 있어요. [위치 한 줄 복사]로 한 줄만 복사해도 돼요. 예) <b>여권 — 거실 서랍 2번째</b></p>
+        <p class="sheet-note">물건을 열고 [공유하기]를 누르면 카카오톡·문자·메일로 보낼 수 있어요. 안 되면 [공유하기]를 길게 눌러 문자·파일·복사로 보낼 수 있어요. 예) <b>여권 — 거실 서랍 2번째</b></p>
       </section>
     </div>
   </div>
@@ -1550,7 +1559,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   var LS_PREFIX = 'hf.item.';
   var DB_NAME = 'haeba-finder';
   var DB_STORE = 'photos';
-  var APP_VERSION = '2.2.2';
+  var APP_VERSION = '2.2.3';
   var SHEET_LINKED = false; /* 웹 PWA: 외부 시트 자동 연동 없음 — 파일 가져오기로 이 브라우저에만 저장 */
   /* ===== 웹 PWA 설정 (이 브라우저에만 저장 · 서버 전송 0건) ===== */
   var SETTINGS_KEY = 'hf.settings';
@@ -2700,7 +2709,6 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     $('#dMemo').innerHTML = it.memo ? esc(it.memo).replace(/\n/g, '<br>') : '<span class="dv-quiet">없음</span>';
     $('#dBtnLoanTxt').textContent = it.loan ? '반납 완료' : '빌려주기';
     $('#delConfirm').hidden = true;
-    var dss = $('#dShareStatus'); if (dss) dss.textContent = '';
     $('#delText').textContent = '‘' + it.name + '’' + josa(it.name, '을', '를') + ' 삭제할까요? 사진도 함께 지워져요.';
     $('#dBody').scrollTop = 0;
   }
@@ -4432,10 +4440,6 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     $('#shareClose').addEventListener('click', function () { closeSheet('shareBackdrop'); });
     var saCopy = $('#shareAppCopy'); if (saCopy) saCopy.addEventListener('click', function () { copyText(SHARE_APP_URL, $('#shareAppStatus')); });
     $('#shareInviteCopy').addEventListener('click', function () { copyText(SHARE_INVITE_URL, $('#shareInviteStatus')); });
-    $('#dBtnShare').addEventListener('click', function () {
-      var it = detailId ? items.get(detailId) : null; if (!it) return;
-      copyText(it.name + ' — ' + it.loc, $('#dShareStatus'));
-    });
     /* v2.2.2: 공유하기 — 지원 기기는 OS 공유 시트, 길게 누르거나 미지원이면 대체 공유 시트 */
     (function () {
       var sbtn = $('#dBtnShareNow'); if (!sbtn) return;
