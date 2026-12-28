@@ -1304,7 +1304,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.4.12</span>
+            <span class="ver">v1.4.13</span>
           </div>
         </div>
       </div>
@@ -1664,6 +1664,7 @@
     "use strict";
 
     /* ============================================================
+       해바 · v1.4.13 — 🧹 내부 기준 화면 비노출(내부 지침) + 하이브리드 상대 백분위 리그: 랭킹·ETF·업종·프로파일·오늘 브리핑·뭐 살까? 부제의 "최근 35일(MM.DD~MM.DD) 기준"(EN Past 35 days · JA 直近35日) 제거 · 오늘 브리핑 요약 "정제 N종목 · MM.DD 최신 반영 M종목" · 리그 배지 "⚽ 국대 N개 · 🏆 1부 N개 · 🥈 2부 N개"(점수 컷 80+/70~79/60~69 제거) · 내부 리그 집계를 하이브리드 상대 백분위로 변경(leagueCutoffs: 60점 이상 대상 · 국대 26종목 고정[PS 골키퍼 60점 이상 상위 2종목 우선 보장 + 점수순(동점 최신 평가일→티커순)] · 1부 Math.round(N*0.30) · 2부 나머지 60점 이상 · 60점 미만 리그 제외) — 종목 배지·신규 종목 팝업 배지도 같은 룰 · 국대(80+) TOP 5 → 국대 TOP 5 · 뭐 살까? 고배당 카운트 70+ 제거 · 리그 안내·종목 리그 문구·점수 FAQ의 점수 컷 제거(필터 RECENT_RANK_DAYS=35 그대로) · 피클 미니앱 상단 노란 안내 띠 1줄화 "✨ 최신 업그레이드 · AZC.KR에서 바로 이용 ›"(부제·URL 경로 삭제 · href 유지) · sw haeba-v1.4.13 · versions.json/index APP 01 v1.4.13
        해바 · v1.4.12 — 🗓️ 기준일 최신화 + 실시간 조회 자동 재시도: 내장 예비 스냅샷(LIVE_EMBEDDED) 12-27 10:26(252종목·925행) → 2026-12-29 07:37(327종목·997행·최신 평가일 2026-12-29) · loadLiveCatalog() 첫 요청 실패·지연 시 1.5초 뒤 1회 재시도 + 15초 타임아웃 · 내장 스냅샷 표시 중 실시간 카탈로그 도착 시 고득점/배당률/강력매수/주의 TOP 5 카드의 기준일·기간·목록 자동 최신화(refreshListCards) · sw haeba-v1.4.12 · versions.json/index APP 01 v1.4.12
        해바 · v1.4.11 — 🗓️ 랭킹·브리핑 기준 최근 30일 → 35일 조정: RECENT_RANK_DAYS 30 → 35 · recentWindow() 최신 평가일(maxDate) 기준 최근 35일(2026-12-29 기준 → 2026-11-24 이후) · 고득점/배당률/강력매수/주의/ETF/업종/프로파일 TOP 부제 "최근 35일(MM.DD~MM.DD) 기준"(EN Past 35 days · JA 直近35日) · 오늘 브리핑 요약·뭐 살까? 헤더도 같은 표기 · 월 1회 갱신·연휴 31일 경계 누락 방지 5일 여유 · 🔄 최신 분석 요청 동적 기준(1일/3일)·티커 정규화 유지 · sw haeba-v1.4.11 · versions.json/index APP 01 v1.4.11
        해바 · v1.4.10 — 🔄 최신 분석 요청 노출 기준 자동 전환(KST 날짜): kstTodayStr() Asia/Seoul 고정 날짜 · ymdUTC()/daysSinceDate() KST 달력일 차이 · refreshThresholdDays() 2026-12-31 이하 1일 / 2027-01-01부터 3일 · isStaleStock() 동적 임계값 · 14일 하드코딩 제거 · sw haeba-v1.4.10 · versions.json/index APP 01 v1.4.10
@@ -1948,7 +1949,7 @@
         ? (esc(s.name) + "의 기준일은 <b>" + esc(d) + "</b>야! " + pool + " 실시간 수시 업데이트되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.")
         : (pool + " 실시간 수시 업데이트돼! 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.");
       var philosophy = '<br><span class="faq-dim">단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 <b>증류 정제된 알짜 종목</b>만 엄선해서 관리해.</span>'
-        + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대(80점+) · 🏆 1부 리그(70~79점) · 🥈 2부 리그(60~69점). ⚡ 요청한 종목은 분석이 완료되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줘!</span>';
+        + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대 · 🏆 1부 리그 · 🥈 2부 리그. ⚡ 요청한 종목은 분석이 완료되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줘!</span>';
       if (!s) msg += '<br>어떤 종목을 분석할지 종목명을 보내 줘.';
       botRich(msg + philosophy + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>', "fresh");
     }
@@ -2555,6 +2556,11 @@
       var l = haebaUiLang();
       return l === "en" ? en : (l === "ja" ? ja : ko);
     }
+    /* v1.4.13 — 미니앱 상단 노란 안내 띠: URL 경로·부제 없이 1줄, 언어별 문구 (href 는 /chat/ 그대로) */
+    (function () {
+      var el = document.getElementById("azcWebStripMain");
+      if (el) el.textContent = haebaL("✨ 최신 업그레이드 · AZC.KR에서 바로 이용 ›", "✨ Latest upgrade · Use it right at AZC.KR ›", "✨ 最新アップグレード · AZC.KRですぐ利用 ›");
+    })();
     /* 질문이 짧은 그룹·지주 이름(정확 일치)인지 — "SK" · "현대" · "삼성" · "두산 계열" … */
     function groupQueryTerm(text) {
       var s = String(text || "").toLowerCase().replace(/[?？!.,~"'()\[\]{}]/g, " ").replace(/\s+/g, " ").trim();
@@ -2691,12 +2697,10 @@
       }
       var win = recentWindow();
       var pool = u.filter(function (s) { return s && s.score > 0 && s.score <= 100 && isEligibleStock(s) && isRecentStock(s, win); });
-      var nat = [], l1 = [], l2 = [];
-      pool.forEach(function (s) {
-        var sc = Number(s.score) || 0;
-        if (sc >= 80) nat.push(s); else if (sc >= 70) l1.push(s); else if (sc >= 60) l2.push(s);
-      });
-      nat.sort(byScore); l1.sort(byScore); l2.sort(byScore);
+      /* v1.4.13 — 하이브리드 상대 백분위 리그(내부 집계 · 화면에 기준 숫자 비노출):
+         최근 창 정제 풀 N 기준 상위 10% 국대 · 누적 40%까지 1부 · 그 밖의 60점 이상 2부 (60점 미만은 리그 제외) */
+      var lc = leagueCutoffs(pool);
+      var nat = lc.nat, l1 = lc.d1, l2 = lc.d2;
       var maxDate = "";
       pool.forEach(function (s) {
         var d = String(s.date || "").trim();
@@ -2731,22 +2735,18 @@
         return;
       }
       var md = d.maxDate ? mmdd(d.maxDate) : "";
-      var mnd = d.minDate ? mmdd(d.minDate) : "";
-      var rangeKo = mnd ? ("최근 35일(" + mnd + "~" + md + ")") : "최근 35일";
-      var rangeEn = mnd ? ("Past 35 days (" + mnd + "~" + md + ")") : "Past 35 days";
-      var rangeJa = mnd ? ("直近35日(" + mnd + "~" + md + ")") : "直近35日";
       var title = haebaL("🌻 AZC 해바 · 브리핑", "🌻 AZC Haeba · Briefing", "🌻 AZC ヘバ · ブリーフィング");
       var asOf = md ? haebaL(md + " 기준", "as of " + md, md + " 基準") : "";
       var unit = haebaL("개", "", "件");
       var sumLine = haebaL(
-        rangeKo + " 정제 <b>" + d.total + "종목</b>" + (d.latest.length ? " · <b>" + esc(md) + "</b> 최신 반영 <b>" + d.latest.length + "종목</b>" : ""),
-        rangeEn + " · <b>" + d.total + "</b> curated stocks" + (d.latest.length ? " · <b>" + d.latest.length + "</b> latest on " + esc(md) : ""),
-        rangeJa + " 厳選 <b>" + d.total + "銘柄</b>" + (d.latest.length ? " · <b>" + esc(md) + "</b> 最新反映 <b>" + d.latest.length + "銘柄</b>" : "")
+        "정제 <b>" + d.total + "종목</b>" + (d.latest.length ? " · <b>" + esc(md) + "</b> 최신 반영 <b>" + d.latest.length + "종목</b>" : ""),
+        "<b>" + d.total + "</b> curated stocks" + (d.latest.length ? " · <b>" + d.latest.length + "</b> latest on " + esc(md) : ""),
+        "厳選 <b>" + d.total + "銘柄</b>" + (d.latest.length ? " · <b>" + esc(md) + "</b> 最新反映 <b>" + d.latest.length + "銘柄</b>" : "")
       );
       var lgHtml = '<div class="brf-leagues">'
-        + '<span class="brf-lg lg-nat"><span>⚽ ' + haebaL("국대 80+", "National 80+", "代表 80+") + '</span><span><b>' + d.nat + '</b>' + unit + '</span></span>'
-        + '<span class="brf-lg lg-1"><span>🏆 ' + haebaL("1부 70~79", "Div1 70~79", "1部 70~79") + '</span><span><b>' + d.l1 + '</b>' + unit + '</span></span>'
-        + '<span class="brf-lg lg-2"><span>🥈 ' + haebaL("2부 60~69", "Div2 60~69", "2部 60~69") + '</span><span><b>' + d.l2 + '</b>' + unit + '</span></span>'
+        + '<span class="brf-lg lg-nat"><span>⚽ ' + haebaL("국대", "National", "代表") + '</span><span><b>' + d.nat + '</b>' + unit + '</span></span>'
+        + '<span class="brf-lg lg-1"><span>🏆 ' + haebaL("1부", "Div 1", "1部") + '</span><span><b>' + d.l1 + '</b>' + unit + '</span></span>'
+        + '<span class="brf-lg lg-2"><span>🥈 ' + haebaL("2부", "Div 2", "2部") + '</span><span><b>' + d.l2 + '</b>' + unit + '</span></span>'
         + '</div>';
       var latestSec = "";
       if (d.latest.length) {
@@ -2757,7 +2757,7 @@
           + '</div>';
       }
       var topTitle = d.topIsNat
-        ? "⚽ " + haebaL("국대(80+) TOP 5", "National (80+) TOP 5", "代表(80+) TOP 5")
+        ? "⚽ " + haebaL("국대 TOP 5", "National TOP 5", "代表 TOP 5")
         : "🏆 " + haebaL("고득점 TOP 5", "Top score TOP 5", "高得点 TOP 5");
       var topCount = d.topIsNat
         ? haebaL("국대 " + d.nat + "종목 중 상위 " + d.top5.length, "Top " + d.top5.length + " of " + d.nat, "代表 " + d.nat + "件の上位 " + d.top5.length)
@@ -2827,12 +2827,8 @@
       }
       var win = recentWindow();
       var pool = u.filter(function (s) { return s && s.score > 0 && s.score <= 100 && isEligibleStock(s) && isRecentStock(s, win); });
-      var nat = [], l1 = [];
-      pool.forEach(function (s) {
-        var sc = Number(s.score) || 0;
-        if (sc >= 80) nat.push(s); else if (sc >= 70) l1.push(s);
-      });
-      nat.sort(byScore); l1.sort(byScore);
+      var lc = leagueCutoffs(pool);
+      var nat = lc.nat, l1 = lc.d1;
       var divSrc = nat.concat(l1).filter(function (s) { return Number(s.yieldNum) >= 4; });
       divSrc.sort(function (a, b) { return (Number(b.yieldNum) - Number(a.yieldNum)) || byScore(a, b); });
       var topSrc = nat.length ? nat : pool.slice().sort(byScore);
@@ -2864,7 +2860,7 @@
         "For reference only — the final judgment and responsibility are yours.",
         "投資参考用です。最終判断と責任はご自身にあります。");
       var topTitle = d.topIsNat
-        ? "⚽ " + haebaL("국대(80+) 상위 5종목", "National (80+) Top 5", "代表(80+) 上位5銘柄")
+        ? "⚽ " + haebaL("국대 상위 5종목", "National Top 5", "代表 上位5銘柄")
         : "🏆 " + haebaL("고득점 상위 5종목", "Top score Top 5", "高得点 上位5銘柄");
       var topCount = d.topIsNat
         ? haebaL("국대 " + d.nat + "종목 중 상위 " + d.top5.length, "Top " + d.top5.length + " of " + d.nat, "代表 " + d.nat + "件の上位 " + d.top5.length)
@@ -2877,7 +2873,7 @@
       if (d.div5.length) {
         divSec = '<div class="brf-sec" data-buy-sec="dividend">'
           + '<div class="brf-sec-head"><span class="brf-sec-title">💰 ' + haebaL("고배당 참고 · 4%+", "High dividend · 4%+", "高配当参考 · 4%+") + '</span>'
-          + '<span class="brf-sec-count">' + haebaL("국대·1부 70+ " + d.divCount + "종목 중 상위 " + d.div5.length, "Div1+ 70 · " + d.divCount + " stocks · top " + d.div5.length, "代表・1部 70+ " + d.divCount + "件 · 上位" + d.div5.length) + '</span></div>'
+          + '<span class="brf-sec-count">' + haebaL("고배당 " + d.divCount + "종목 중 상위 " + d.div5.length, d.divCount + " high-dividend stocks · top " + d.div5.length, "高配当 " + d.divCount + "件 · 上位" + d.div5.length) + '</span></div>'
           + '<div class="suggest-row">' + d.div5.map(function (s) { return buyYieldChipHtml(s, false); }).join("") + '</div>'
           + '</div>';
       }
@@ -3075,19 +3071,90 @@
       if (/^뚜렷한 경고 신호는 없어/.test(r)) return "뚜렷한 경고 신호는 없어. 변동성·환율 변동만 유의하면 돼.";
       return r + " — 이 부분만 한 번 더 챙겨 봐.";
     }
-    /* ---------- AZC X 3단 리그 (🇰🇷 국대 · 🏆 1부 리그 · 🥈 2부 리그) ---------- */
-    function leagueBadgeHtml(s) {
+    /* ---------- AZC X 3단 리그 (🇰🇷 국대 · 🏆 1부 리그 · 🥈 2부 리그) · v1.4.13 하이브리드 상대 백분위 ----------
+       내부 집계 룰(화면에 숫자 비노출): 최근 창(RECENT_RANK_DAYS) 정제 풀을 점수 내림차순 정렬 후
+       · 국대 = 전체 정제 풀 상위 10% (Math.round(N * 0.10)) — 60점 미만은 리그 제외
+       · 1부 = 다음 30% (누적 Math.round(N * 0.40)까지) — 60점 미만은 리그 제외
+       · 2부 = 그 밖의 60점 이상 나머지 전부 */
+    var LEAGUE_MIN_SCORE = 60;
+    var LEAGUE_NAT_SIZE = 26;      /* 국대 고정 26종목 (내부 룰 · 화면에 숫자 비노출) */
+    var LEAGUE_PS_MIN = 2;         /* PS 골키퍼 최소 2자리 보장 */
+    function leagueTickerKey(x) {
+      return baseTicker(x && x.ticker) || String((x && x.ticker) || "").trim().toUpperCase();
+    }
+    function leagueHasPS(s) {
+      return /(^|[^A-Z0-9])PS($|[^A-Z0-9])/i.test(String((s && (s.profile || s.sexy)) || ""));
+    }
+    /* 결정론적 정렬: 점수 내림차순 → 최신 평가일 → 티커순 */
+    function leagueRankCmp(a, b) {
+      var d = (Number(b && b.score) || 0) - (Number(a && a.score) || 0);
+      if (d) return d;
+      var da = normDateStr(a && a.date), db = normDateStr(b && b.date);
+      if (da !== db) return da < db ? 1 : -1;
+      var ta = leagueTickerKey(a), tb = leagueTickerKey(b);
+      return ta < tb ? -1 : (ta > tb ? 1 : 0);
+    }
+    function leagueCutoffs(pool) {
+      var p = pool;
+      if (!p) {
+        var c = state.catalog;
+        var u = (c && c.unique) ? c.unique : [];
+        var win = recentWindow();
+        p = u.filter(function (s) { return s && s.score > 0 && s.score <= 100 && isEligibleStock(s) && isRecentStock(s, win); });
+      }
+      var sorted = p.slice().sort(leagueRankCmp);
+      var n = sorted.length;
+      var ge60 = sorted.filter(function (s) { return (Number(s.score) || 0) >= LEAGUE_MIN_SCORE; });
+      /* ⚽ 국대 = 고정 26종목: 60점 이상 PS(골키퍼) 최상위 2종목 우선 보장 → 전체 점수순으로 나머지 채워 정확히 26 */
+      var nat = [], seen = {}, psCount = 0;
+      function pick(s) {
+        if (!s || nat.length >= LEAGUE_NAT_SIZE) return;
+        var k = leagueTickerKey(s);
+        if (!k || seen[k]) return;
+        seen[k] = 1;
+        nat.push(s);
+        if (leagueHasPS(s)) psCount++;
+      }
+      ge60.filter(leagueHasPS).slice(0, LEAGUE_PS_MIN).forEach(pick);
+      for (var i = 0; i < ge60.length && nat.length < LEAGUE_NAT_SIZE; i++) pick(ge60[i]);
+      nat.sort(leagueRankCmp);
+      var rest = ge60.filter(function (s) { var k = leagueTickerKey(s); return k && !seen[k]; });
+      var d1n = Math.min(rest.length, Math.max(0, Math.round(n * 0.30)));
+      var d1 = rest.slice(0, d1n);
+      var d2 = rest.slice(d1n);
+      var natBoundary = ge60.length >= LEAGUE_NAT_SIZE ? (Number(ge60[LEAGUE_NAT_SIZE - 1].score) || 0) : 0;
+      var cumMin = d1.length ? (Number(d1[d1.length - 1].score) || 0) : natBoundary;
+      return { n: n, natN: LEAGUE_NAT_SIZE, d1N: d1n, sorted: sorted, ge60: ge60, nat: nat, d1: d1, d2: d2, natBoundary: natBoundary, cumMin: cumMin, psCount: psCount };
+    }
+    function leagueOf(s) {
       var sc = Number(s && s.score) || 0;
-      if (sc >= 80) return '<span class="lg-badge lg-nat">🇰🇷 국대</span>';
-      if (sc >= 70) return '<span class="lg-badge lg-1">🏆 1부 리그</span>';
-      if (sc >= 60) return '<span class="lg-badge lg-2">🥈 2부 리그</span>';
+      if (!(sc >= LEAGUE_MIN_SCORE)) return "";
+      var lc = leagueCutoffs();
+      var tk = leagueTickerKey(s);
+      function has(arr) {
+        for (var i = 0; i < arr.length; i++) { if (leagueTickerKey(arr[i]) === tk && tk) return true; }
+        return false;
+      }
+      if (has(lc.nat)) return "nat";
+      if (has(lc.d1)) return "d1";
+      if (has(lc.d2)) return "d2";
+      /* 최근 창 밖 과거 기록 종목은 현재 리그 경계 점수로 배정 */
+      if (sc >= lc.natBoundary) return "nat";
+      if (sc >= lc.cumMin) return "d1";
+      return "d2";
+    }
+    function leagueBadgeHtml(s) {
+      var lg = leagueOf(s);
+      if (lg === "nat") return '<span class="lg-badge lg-nat">🇰🇷 국대</span>';
+      if (lg === "d1") return '<span class="lg-badge lg-1">🏆 1부 리그</span>';
+      if (lg === "d2") return '<span class="lg-badge lg-2">🥈 2부 리그</span>';
       return "";
     }
     function leagueLine(s) {
-      var sc = Number(s && s.score) || 0;
-      if (sc >= 80) return "AZC X 🇰🇷 국대 소속이야.";
-      if (sc >= 70) return "AZC X 1부 리그 소속이야. 80점 넘으면 국대야!";
-      if (sc >= 60) return "AZC X 2부 리그 소속이야. 70점 넘으면 1부 리그로 승격돼!";
+      var lg = leagueOf(s);
+      if (lg === "nat") return "AZC X 🇰🇷 국대 소속이야.";
+      if (lg === "d1") return "AZC X 1부 리그 소속이야.";
+      if (lg === "d2") return "AZC X 2부 리그 소속이야.";
       return "";
     }
     /* ---------- SEXY Profiles 배지 (v1.2.10) — 리그 배지 옆 · 실제 profile/sexy 값이 있을 때만(추측·임의 부여 금지) · 탭 시 한 줄 설명 토스트 ---------- */
@@ -3528,11 +3595,9 @@
       var d = normDateStr(s && s.date);
       return !!d && d >= w.min && d <= w.max;
     }
+    /* v1.4.13 — 최근 35일 창은 내부 필터로만 유지하고 화면 부제에는 노출하지 않는다 (내부 지침) */
     function recentRangeLabel() {
-      var w = recentWindow();
-      if (!w.max || !w.min) return "";
-      var span = mmdd(w.min) + "~" + mmdd(w.max);
-      return haebaL("최근 35일(" + span + ") 기준", "Past 35 days (" + span + ")", "直近35日(" + span + ") 基準");
+      return "";
     }
     /* 최근 35일 밖 기록은 연도까지 표시 — 예: 2026.07.29 */
     function dateLabelFor(sOrDate) {
@@ -3863,7 +3928,7 @@
       }
       if (id === "score") {
         botRich('<b>AZC X 점수 (SLTI) · 등급</b><br>SLTI 100점 만점으로 펀더멘털·해자, 밸류에이션(PER·PBR), 주주환원(배당·자사주), 미래 성장 잠재력, 안정성·텐배거 등 <b>12개+ 항목</b>을 검증해 채점해.<br>등급은 90+ <b>A+</b> · 80대 <b>A</b> · 70~80 <b>B+/B</b> · 60~70 <b>C</b> · 50~60 <b>D</b> · 50 미만 <b>F</b>이고, 점수가 높을수록 매수 매력이 커.<br>점수 옆에는 AI 판정(강력매수·분할매수·눈림목 분할매수·보유/관망·신규금지 등)이 붙어.<br><span class="faq-dim">단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 <b>증류 정제된 알짜 종목</b>만 엄선해서 관리해. “정보 3만 개보다 알짜 3백 개가 낫다.”</span>'
-        + '<span class="faq-dim">점수는 3단 리그로 관리해 — 🇰🇷 국대(80점+) · 🏆 1부 리그(70~79점) · 🥈 2부 리그(60~69점). ⚡ 요청한 종목은 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 줘.</span>', "faq");
+        + '<span class="faq-dim">점수는 3단 리그로 관리해 — 🇰🇷 국대 · 🏆 1부 리그 · 🥈 2부 리그. ⚡ 요청한 종목은 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 줘.</span>', "faq");
         return;
       }
       if (id === "fair") {
@@ -4072,7 +4137,7 @@
       }
       var rows = all.slice(0, q.limit).map(function (s) { return { stock: s, right: rightScoreHtml(s) }; });
       if (all.length < q.limit) {
-        botText("최근 35일 마스터에 " + q.label + " 관련 " + all.length + "종목이 등록돼 있어!");
+        botText(q.label + " 관련 " + all.length + "종목이 마스터에 등록돼 있어!");
       }
       addListCard({
         title: "📊 " + q.label + " TOP " + rows.length,
@@ -4569,16 +4634,16 @@
       var pool = "<b>정제된 알짜 종목들</b>";
       return '<b>“정보 3만 개보다 알짜 3백 개가 낫다.”</b><br>'
         + '이게 내 철학이야! 🌻 단순 수천 개 나열 대신, 저품질·F등급은 가급적 걸러 내고 ' + pool + '만 엄선해서 알려 줘. 실시간 수시 업데이트되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.'
-        + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대(80점+) · 🏆 1부 리그(70~79점) · 🥈 2부 리그(60~69점) → 70점 넘으면 1부·80점 넘으면 국대로 승격! ⚡ 요청한 종목은 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 줘.</span>'
+        + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대 · 🏆 1부 리그 · 🥈 2부 리그. ⚡ 요청한 종목은 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 줘.</span>'
         + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
     }
     function leagueAskHtml() {
       return '<b>우리는 축구처럼 3단으로 정제해서 관리해! ⚽</b><br>'
-        + '🇰🇷 <b>국대 (80점+)</b>: 국가대표급 에이스 — 70점 넘으면 1부·80점 넘으면 국대로 승격!<br>'
-        + '🏆 <b>1부 리그 (70~79점)</b>: 섹터 대표 주전급 — 보유·요청·관심 종목은 실시간 수시 업데이트<br>'
-        + '🥈 <b>2부 리그 (60~69점)</b>: 유망 후보군 — 70점 넘으면 1부·80점 넘으면 국대로 승격!'
+        + '🇰🇷 <b>국대</b>: 국가대표급 에이스<br>'
+        + '🏆 <b>1부 리그</b>: 섹터 대표 주전급 — 보유·요청·관심 종목은 실시간 수시 업데이트<br>'
+        + '🥈 <b>2부 리그</b>: 유망 후보군<br>'
         + '<span class="faq-dim">⚡ 요청한 종목은 분석이 완료되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줘.</span>'
-        + '<span class="faq-dim">60점 미만은 기본 목록에서 빼고, 요청이 있을 때만 조회해.</span>'
+        + '<span class="faq-dim">기본 목록에는 정제된 종목만 담고, 그 밖의 종목은 요청이 있을 때만 조회해.</span>'
         + '<span class="faq-dim">“정보 3만 개보다 알짜 3백 개가 낫다.”</span>';
     }
     function answerLeagueAsk() {
@@ -4841,7 +4906,18 @@
       try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {}
     }
     function nsIsUsTicker(tk) { return /^[A-Z][A-Z0-9.\-]{0,7}$/.test(String(tk || "")); }
-    function nsLeagueOf(score) { var n = Number(score) || 0; if (n >= 80) return "top"; if (n >= 70) return "l1"; if (n >= 60) return "l2"; return ""; }
+    function nsLeagueOf(stockOrScore) {
+      if (stockOrScore && typeof stockOrScore === "object") {
+        var lg = leagueOf(stockOrScore);
+        return lg === "nat" ? "top" : (lg === "d1" ? "l1" : (lg === "d2" ? "l2" : ""));
+      }
+      var n = Number(stockOrScore) || 0;
+      if (n < LEAGUE_MIN_SCORE) return "";
+      var lc = leagueCutoffs();
+      if (n >= lc.natBoundary) return "top";
+      if (n >= lc.cumMin) return "l1";
+      return "l2";
+    }
     function nsLeagueHtml(lg) {
       if (lg === "top") return '<span class="lg-badge lg-nat">🇰🇷 국대</span>';
       if (lg === "l1") return '<span class="lg-badge lg-1">🏆 1부</span>';
@@ -4947,7 +5023,7 @@
           + '<span class="nsp-row-main"><span class="nsp-row-top">'
           + '<span class="nsp-name">' + esc(r.name) + '</span>'
           + '<span class="nsp-ticker">' + esc(r.ticker) + '</span>'
-          + nsLeagueHtml(nsLeagueOf(r.score))
+          + nsLeagueHtml(nsLeagueOf(r))
           + '</span></span>'
           + '<span class="nsp-row-right">'
           + '<span class="nsp-score ' + scoreClass(r.score) + '">' + esc(String(r.score)) + '</span>'
@@ -5475,7 +5551,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.4.12";
+  var APP_VERSION = "v1.4.13";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
