@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "language": "ko",
   "categories": [
     "어워드",
@@ -7,6 +7,29 @@
     "업데이트"
   ],
   "posts": [
+    {
+      "id": "2026-12-28-changgo-beta-1st",
+      "category": "공지",
+      "date": "2026-12-28",
+      "ko": {
+        "title": "[모집] 해바창고 1차 베타 테스터 (선착순 5명)",
+        "summary": "설치·가입 없이 바로 쓰는 무료 창고·물품 정리 웹앱 해바창고 — 넣고 · 빼고 · 옮기고 · 찾기. 1차 베타 선착순 5명을 모집해요. [해바 AI 등록](무료 글자 인식) · ⚡ 사물 AI (Pro) 체험.",
+        "author": "AZC",
+        "body": "<p>안녕하세요. AZC입니다. <strong>해바창고(Haeba Changgo)</strong>는 설치·가입 없이 바로 쓰는 무료 창고·물품 정리 웹앱입니다. <strong>넣고 · 빼고 · 옮기고 · 찾기</strong> — 집 안 물건, 비품, 부품의 위치를 바로 찾아요.</p>\n<p class=\"post-callout\">🌻 <strong>1차 베타 선착순 5명</strong>을 모십니다. 이후 신청자는 2차로 순차 안내드려요.</p>\n<h2>🌻 베타에서 체험할 수 있어요</h2>\n<ul class=\"post-list\">\n<li><strong>[해바 AI 등록]</strong> — 무료 글자 인식으로 물건 이름·카테고리를 자동으로 채워요.</li>\n<li><strong>⚡ 사물 AI (Pro)</strong> — 사진 한 장으로 물건을 자동 분류해요.</li>\n<li>설치·가입 없이 브라우저에서 바로 쓰고, 자료는 <strong>내 기기에만 저장</strong>돼요.</li>\n</ul>\n<div class=\"post-box\"><strong>⚠️ 테스트 안내</strong><p>테스트 기간에는 <strong>개인정보·서류 대신 일반 물건 사진으로 테스트해 주세요.</strong> (사진은 누를 때만 분석하며 앱 서버에 저장되지 않습니다.)</p></div>\n<h2>📝 신청 방법 — 4칸이면 끝</h2>\n<p><strong>베타 신청하기</strong> 버튼을 눌러 이름(닉네임), 연락받을 이메일 또는 카카오톡 ID, 주 사용 용도, 한 줄 고민을 남겨 주세요. 선착순 5명 확정자에게는 입력하신 연락처로 순차 안내드립니다.</p>\n<div class=\"post-cta\"><a class=\"cta-primary\" href=\"https://docs.google.com/forms/d/e/1FAIpQLScmF-WJYC5ymdIgTX3JvFtbDSJoG1XptUAy93wvLtBElYyM_g/viewform\" target=\"_blank\" rel=\"noopener noreferrer\">📝 베타 신청하기</a><a class=\"cta-outline\" href=\"https://www.azc.kr/changgo/\" target=\"_blank\" rel=\"noopener noreferrer\">🌻 바로 체험하기</a><a class=\"cta-outline\" href=\"https://open.kakao.com/o/gLUDae3i\" target=\"_blank\" rel=\"noopener noreferrer\">💬 AZC 라운지 오픈채팅</a></div>\n<p class=\"post-note\">문의: <a href=\"mailto:contact@azc.kr\">contact@azc.kr</a></p>"
+      },
+      "en": {
+        "title": "[Recruiting] Haeba Changgo Round 1 Beta Testers (First 5)",
+        "summary": "Haeba Changgo is a free storage and item-tracking web app that needs no install or sign-up — put in · take out · move · find. Recruiting the first 5 beta testers. Try [Haeba AI Register] (free OCR) and ⚡ Object AI (Pro).",
+        "author": "AZC",
+        "body": "<p>Hello, this is AZC. <strong>Haeba Changgo</strong> is a free storage and item-tracking web app that works right away with no install and no sign-up. <strong>Put in · take out · move · find</strong> — locate household items, supplies and parts in seconds.</p>\n<p class=\"post-callout\">🌻 <strong>Recruiting the first 5 beta testers</strong> (first come, first served). Later applicants will be contacted in order for round 2.</p>\n<h2>🌻 What you can try in the beta</h2>\n<ul class=\"post-list\">\n<li><strong>[Haeba AI Register]</strong> — free text recognition fills in the item name and category automatically.</li>\n<li><strong>⚡ Object AI (Pro)</strong> — one photo automatically classifies the item.</li>\n<li>Use it right in the browser with no install or sign-up; your data is <strong>stored only on your device</strong>.</li>\n</ul>\n<div class=\"post-box\"><strong>⚠️ Test notice</strong><p>During the test, please <strong>use ordinary item photos instead of personal information or documents.</strong> (Photos are analyzed only when you tap, and are not stored on the app server.)</p></div>\n<h2>📝 How to apply — just 4 fields</h2>\n<p>Tap <strong>Apply for Beta</strong> and leave your name (or nickname), an email or KakaoTalk ID to reach you, your main use, and a one-line wish. The first 5 confirmed testers will be contacted at the contact they gave.</p>\n<div class=\"post-cta\"><a class=\"cta-primary\" href=\"https://docs.google.com/forms/d/e/1FAIpQLScmF-WJYC5ymdIgTX3JvFtbDSJoG1XptUAy93wvLtBElYyM_g/viewform\" target=\"_blank\" rel=\"noopener noreferrer\">📝 Apply for Beta</a><a class=\"cta-outline\" href=\"https://www.azc.kr/changgo/\" target=\"_blank\" rel=\"noopener noreferrer\">🌻 Try It Now</a><a class=\"cta-outline\" href=\"https://open.kakao.com/o/gLUDae3i\" target=\"_blank\" rel=\"noopener noreferrer\">💬 AZC Lounge Open Chat</a></div>\n<p class=\"post-note\">Contact: <a href=\"mailto:contact@azc.kr\">contact@azc.kr</a></p>"
+      },
+      "ja": {
+        "title": "[募集] ヘバ倉庫 第1次ベータテスター（先着5名）",
+        "summary": "インストールも登録も不要ですぐ使える無料の収納・物品整理アプリ「ヘバ倉庫」— 入れる・出す・移す・探す。第1次ベータテスター先着5名を募集します。[ヘバ AI 登録]（無料文字認識）・⚡ モノ AI (Pro) を体験。",
+        "author": "AZC",
+        "body": "<p>こんにちは、AZCです。<strong>ヘバ倉庫 (Haeba Changgo)</strong> は、インストールも会員登録も不要ですぐ使える無料の収納・物品整理ウェブアプリです。<strong>入れる・出す・移す・探す</strong> — 家の中の物、備品、部品の場所をすぐに見つけられます。</p>\n<p class=\"post-callout\">🌻 <strong>第1次ベータテスター 先着5名</strong>を募集します。以降の応募者は第2次として順次ご案内します。</p>\n<h2>🌻 ベータで試せること</h2>\n<ul class=\"post-list\">\n<li><strong>[ヘバ AI 登録]</strong> — 無料の文字認識で品名・カテゴリを自動入力します。</li>\n<li><strong>⚡ モノ AI (Pro)</strong> — 写真1枚で物品を自動分類します。</li>\n<li>インストール・登録なしでブラウザからすぐ使え、データは<strong>この端末だけに保存</strong>されます。</li>\n</ul>\n<div class=\"post-box\"><strong>⚠️ テストについて</strong><p>テスト期間中は<strong>個人情報や書類ではなく、一般の物品の写真でテストしてください。</strong>（写真はタップした時だけ解析し、アプリのサーバーには保存されません。）</p></div>\n<h2>📝 応募方法 — 4項目だけ</h2>\n<p><strong>ベータ申し込み</strong>ボタンから、名前（ニックネーム）、連絡先のメールまたはKakaoTalk ID、主な用途、ひとこと要望をご記入ください。先着5名の確定者にはご記入の連絡先へ順次ご案内します。</p>\n<div class=\"post-cta\"><a class=\"cta-primary\" href=\"https://docs.google.com/forms/d/e/1FAIpQLScmF-WJYC5ymdIgTX3JvFtbDSJoG1XptUAy93wvLtBElYyM_g/viewform\" target=\"_blank\" rel=\"noopener noreferrer\">📝 ベータ申し込み</a><a class=\"cta-outline\" href=\"https://www.azc.kr/changgo/\" target=\"_blank\" rel=\"noopener noreferrer\">🌻 今すぐ体験</a><a class=\"cta-outline\" href=\"https://open.kakao.com/o/gLUDae3i\" target=\"_blank\" rel=\"noopener noreferrer\">💬 AZC ラウンジ オープンチャット</a></div>\n<p class=\"post-note\">お問い合わせ: <a href=\"mailto:contact@azc.kr\">contact@azc.kr</a></p>"
+      }
+    },
     {
       "id": "beta-awards-2027",
       "category": "어워드",
