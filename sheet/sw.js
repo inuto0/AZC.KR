@@ -1,5 +1,5 @@
-/* AZC 악보집 v1.5.8 service worker — network-first with safe cache fallback (offline shell). */
-const CACHE_NAME = "azc-sheet-v1.5.8";
+/* AZC 악보집 v1.5.9 service worker — network-first with safe cache fallback (offline shell). */
+const CACHE_NAME = "azc-sheet-v1.5.9";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -13,7 +13,7 @@ const PRECACHE = [
   "./favicon.png"
 ];
 
-/* v1.5.8: 캐시·네트워크가 모두 없을 때도 반드시 진짜 Response 를 돌려줘
+/* v1.5.9: 캐시·네트워크가 모두 없을 때도 반드시 진짜 Response 를 돌려줘
    respondWith(undefined) → Chromium ERR_FAILED ("This site can't be reached") 를 원천 차단한다. */
 function offlineResponse() {
   return new Response("오프라인 상태입니다. 잠시 후 다시 시도해 주세요.", {
@@ -49,7 +49,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // v1.5.8: HTML 문서(내비게이션)는 network-first — 항상 network 의 최신본을 먼저 받고,
+  // v1.5.9: HTML 문서(내비게이션)는 network-first — 항상 network 의 최신본을 먼저 받고,
   // 실패(오프라인)일 때만 캐시한 앱 셸로 폴백한다.
   // ⚠️ navigate 요청을 new Request(req.url, {...}) 로 재구성하지 않는다 (Chromium ERR_FAILED 원인).
   //    chat/sw.js · pro/sw.js 와 동일하게 fetch(req) 를 그대로 쓴다.

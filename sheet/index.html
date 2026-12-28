@@ -1361,7 +1361,7 @@
     .pk-gs-arrow::before { content: "▼"; font-size: 8px; opacity: 0.75; }
     .hero-lifetime-bar { display: none; margin-top: 9px; padding: 7px 11px; border-radius: 11px; background: #DCFCE7; border: 1px solid #86EFAC; color: #166534; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
     .hero-lifetime-bar.show { display: block; }
-    /* v1.5.8 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내 */
+    /* v1.5.9 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내 */
     .hero-lifetime-bar.is-basic { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.30); color: #EEF3FC; cursor: pointer; font-weight: 700; -webkit-tap-highlight-color: transparent; }
     .hero-lifetime-bar.is-basic:active { opacity: 0.82; }
     @media (prefers-color-scheme: dark) { .hero-lifetime-bar { background: rgba(31, 157, 87, 0.18); border-color: rgba(61, 214, 140, 0.45); color: #6FE0A8; } .hero-lifetime-bar.is-basic { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.26); color: #E6EDF9; } }
@@ -1609,7 +1609,7 @@
       .hero-icon-btn { width: 38px; height: 38px; }
       .hero-menu-btn { width: 42px; height: 42px; }
     }
-    /* v1.5.8: 아주 좁은 화면(≤359px)에서는 헤더가 두 줄로 안전하게 줄바꿈 */
+    /* v1.5.9: 아주 좁은 화면(≤359px)에서는 헤더가 두 줄로 안전하게 줄바꿈 */
     @media (max-width: 359px) {
       .hero-top { flex-wrap: wrap; row-gap: 6px; }
       .hero-actions { margin-left: auto; }
@@ -1976,7 +1976,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.8</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.9</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -2005,9 +2005,10 @@
       </div>
     </section>
 
-    <!-- v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 promo-bar 감성) · 5초 교대 3개(영통피아노조율 → 해바 → 월 1천만원 수익 플래너) · × 닫기 sessionStorage
-         교대 확장: .yt-ad-slide 1개 추가 + 해바 도우미 i18n(adPiano/adHaeba/adPlanner) 만 넣으면 5초 로테이션에 자동 편입 -->
-    <div class="yt-ad-bar" id="ytPianoAdBar" role="complementary" aria-label="AD · 영통피아노조율 · 해바 · 월1천수익플래너">
+    <!-- v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 promo-bar 감성) · v1.5.9 5초 교대 4개(영통피아노조율 → 해바 → 월 1천만원 수익 플래너 → 청기와가든) · × 닫기 sessionStorage
+         v1.5.9: 청기와가든(화성 보양식 전문점) 슬라이드 추가 — 표시 문구·aria-label 에는 URL 미노출, 클릭 href 로만 연결
+         교대 확장: .yt-ad-slide 1개 추가 + 해바 도우미 i18n(adPiano/adHaeba/adPlanner/adChungkiwa) 만 넣으면 5초 로테이션에 자동 편입 -->
+    <div class="yt-ad-bar" id="ytPianoAdBar" role="complementary" aria-label="AD · 영통피아노조율 · 해바 · 월1천수익플래너 · 청기와가든">
       <div class="yt-ad-track" id="ytAdTrack">
         <a class="yt-ad-slide is-on" data-ad="piano" data-ga-target="piano_from_sheet" href="https://www.azc.kr/piano/" target="_blank" rel="noopener noreferrer">
           <span class="yt-ad-badge" aria-hidden="true">AD</span>
@@ -2022,6 +2023,11 @@
         <a class="yt-ad-slide" data-ad="planner" data-ga-target="planner_from_sheet" href="https://www.azc.kr/10m/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
           <span class="yt-ad-badge" aria-hidden="true">AD</span>
           <span class="yt-ad-text" data-ad-text="planner">목표 월수익 역산 · <b>월1천수익플래너</b></span>
+          <span class="yt-ad-go" aria-hidden="true">›</span>
+        </a>
+        <a class="yt-ad-slide" data-ad="chungkiwa" data-ga-target="chungkiwa_from_sheet" href="https://inuto0.github.io/chungkiwagarden/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+          <span class="yt-ad-badge" aria-hidden="true">AD</span>
+          <span class="yt-ad-text" data-ad-text="chungkiwa">화성 보양식 전문점 · <b>청기와가든</b></span>
           <span class="yt-ad-go" aria-hidden="true">›</span>
         </a>
       </div>
@@ -2105,7 +2111,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.8</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.9</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2280,7 +2286,7 @@
         <button class="menu-item" id="btnMenuRefresh" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</span>
-            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.8 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.9 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2755,7 +2761,7 @@
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.8 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.9 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -2850,7 +2856,7 @@
     /* ===== v1.5.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (내 악보·연습 기록·이용권·설정 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    const PS_APP_VERSION = "v1.5.8";
+    const PS_APP_VERSION = "v1.5.9";
     let psRefreshBusy = false;
     function psRefreshSetStatus(text) {
       const st = document.getElementById("pkRefreshStatus");
@@ -4163,7 +4169,7 @@
         menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
         menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
         menuRefreshTitle: "🔄 최신 버전 새로고침",
-        menuRefreshSub: "현재 v1.5.8 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuRefreshSub: "현재 v1.5.9 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
         menuInviteTitle: "🎁 친구 초대하기",
         menuInviteSub: "이 앱 공유 · Beta 100 초대",
         tmSndWood: "우드블록",
@@ -4302,7 +4308,7 @@
         menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
         menuTunerSub: "Beat practice · A4 reference · mic measure",
         menuRefreshTitle: "🔄 Force refresh (latest)",
-        menuRefreshSub: "Current v1.5.8 · Clear cache and reload (your scores and pass stay safe)",
+        menuRefreshSub: "Current v1.5.9 · Clear cache and reload (your scores and pass stay safe)",
         menuInviteTitle: "🎁 Invite a friend",
         menuInviteSub: "Share this app · Beta 100 invite",
         tmSndWood: "Woodblock",
@@ -4441,7 +4447,7 @@
         menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
         menuTunerSub: "拍子練習・A4 基準音・マイク測定",
         menuRefreshTitle: "🔄 最新版に更新",
-        menuRefreshSub: "現在 v1.5.8 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuRefreshSub: "現在 v1.5.9 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
         menuInviteTitle: "🎁 友だちを招待",
         menuInviteSub: "このアプリを共有 · Beta 100 招待",
         tmSndWood: "ウッドブロック",
@@ -4575,12 +4581,12 @@
       currentLang = UI_LANG[lang] ? lang : "ko";
       localStorage.setItem("ps_lang", currentLang);
       const t = UI_LANG[currentLang];
-      // v1.5.8: 헤더 타이틀·document.title — Pro 활성 시 'AZC 악보집 Pro' (KO/EN/JA), 기본은 'AZC 악보집'
+      // v1.5.9: 헤더 타이틀·document.title — Pro 활성 시 'AZC 악보집 Pro' (KO/EN/JA), 기본은 'AZC 악보집'
       if (typeof psApplyAppTitle === "function") psApplyAppTitle();
       else document.getElementById("heroTitleText").textContent = localStorage.getItem("ps_custom_title") || "AZC 악보집";
       const subEl = document.getElementById("heroSubText");
       if (subEl) subEl.textContent = t.sub;
-      // v1.5.8: 통계 카드 라벨 — 내 악보 · 연습중 · 완곡 (KO/EN/JA)
+      // v1.5.9: 통계 카드 라벨 — 내 악보 · 연습중 · 완곡 (KO/EN/JA)
       const statLabels = document.querySelectorAll(".hero-stats .stat-label");
       if (statLabels.length >= 3) {
         const statTxt = { ko: ["내 악보", "연습중", "완곡"], en: ["My Sheets", "Practicing", "Mastered"], ja: ["マイ楽譜", "練習中", "完奏"] };
@@ -5854,7 +5860,7 @@
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         refreshTitle: `🔄 최신 버전 새로고침`,
-        refreshSub: `현재 v1.5.8 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
+        refreshSub: `현재 v1.5.9 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
         refreshBusy: `최신 버전으로 새로고침 중...`,
         refreshDone: `최신 버전입니다`,
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
@@ -5987,13 +5993,14 @@
         adPiano: `수원·영통·망포 출장 피아노 조율 · <b>영통피아노조율</b>`,
         adHaeba: `부자로 가는 나침반 · <b>로그인 없이 묻는 주식 AI 해바</b>`,
         adPlanner: `목표 월수익 역산 · <b>월1천수익플래너</b>`,
+        adChungkiwa: `화성 보양식 전문점 · <b>청기와가든</b>`,
       },
       en: {
         title: `Haeba Helper`,
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         refreshTitle: `🔄 Force refresh (latest)`,
-        refreshSub: `Current v1.5.8 · Clear cache and reload — your scores and pass stay safe`,
+        refreshSub: `Current v1.5.9 · Clear cache and reload — your scores and pass stay safe`,
         refreshBusy: `Refreshing to the latest version...`,
         refreshDone: `You're on the latest version`,
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
@@ -6126,13 +6133,14 @@
         adPiano: `Piano tuning in Suwon/Yeongtong · <b>Yeongtong Piano</b>`,
         adHaeba: `A compass to wealth · <b>Stock AI Haeba, no login needed</b>`,
         adPlanner: `Work backwards from your monthly goal · <b>₩10M Monthly Income Planner</b>`,
+        adChungkiwa: `Hwaseong's nourishing Korean restaurant · <b>Chungkiwa Garden</b>`,
       },
       ja: {
         title: `ヘバアシスタント`,
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         refreshTitle: `🔄 最新版に更新`,
-        refreshSub: `現在 v1.5.8 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
+        refreshSub: `現在 v1.5.9 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
         refreshBusy: `最新版に更新中...`,
         refreshDone: `最新版です`,
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
@@ -6265,6 +6273,7 @@
         adPiano: `水原・ヨントン・マンポ 出張ピアノ調律 · <b>ヨントン・ピアノ調律</b>`,
         adHaeba: `お金持ちへの羅針盤 · <b>ログイン不要の株式AI ヘバ</b>`,
         adPlanner: `目標月収から逆算 · <b>月1千万ウォン収益プランナー</b>`,
+        adChungkiwa: `華城の保養食専門店 · <b>チョンギワガーデン</b>`,
       }
     };
 
@@ -6544,7 +6553,7 @@
       const bonus = (psRefStatus && psRefStatus.bonusSongs) ? (Number(psRefStatus.bonusSongs) || 0) : 0;
       return 20 + bonus;
     }
-    // v1.5.8: Pro 활성 판정 — 선물권(YT2027·AZC2027)·확장팩(평생 이용권) 모두 기존 판정(pdExpansionUnlocked/psLifetimeUnlocked) 기준
+    // v1.5.9: Pro 활성 판정 — 선물권(YT2027·AZC2027)·확장팩(평생 이용권) 모두 기존 판정(pdExpansionUnlocked/psLifetimeUnlocked) 기준
     function psIsProActive() {
       try {
         if (typeof pdExpansionUnlocked === "function" && pdExpansionUnlocked()) return true;
@@ -6552,7 +6561,7 @@
       } catch (e) {}
       return false;
     }
-    // v1.5.8: Pickle 미니앱 제목 끝 ' (내꺼)' 접미사는 document.title 동기화 때도 그대로 유지
+    // v1.5.9: Pickle 미니앱 제목 끝 ' (내꺼)' 접미사는 document.title 동기화 때도 그대로 유지
     const PS_DOC_TITLE_SUFFIX = /\(내꺼\)\s*$/.test(document.title) ? " (내꺼)" : "";
     const PS_APP_TITLE_PRO = { ko: "AZC 악보집 Pro", en: "AZC Sheet Library Pro", ja: "AZC 楽譜集 Pro" };
     function psAppTitleText() {
@@ -6589,7 +6598,7 @@
           bar.removeAttribute("role");
           bar.removeAttribute("tabindex");
         } else {
-          // v1.5.8 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내
+          // v1.5.9 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내
           bar.textContent = d.basicPlanBar || "기본 (추천 50곡 · 내 악보 20곡) · Pro: 100곡 + 내 악보 무제한";
           bar.classList.add("is-basic");
           bar.setAttribute("role", "button");
@@ -7404,6 +7413,8 @@
       if (h && t.adHaeba) h.innerHTML = t.adHaeba;
       const l = document.querySelector('#ytPianoAdBar .yt-ad-slide[data-ad="planner"] .yt-ad-text');
       if (l && t.adPlanner) l.innerHTML = t.adPlanner;
+      const c = document.querySelector('#ytPianoAdBar .yt-ad-slide[data-ad="chungkiwa"] .yt-ad-text');
+      if (c && t.adChungkiwa) c.innerHTML = t.adChungkiwa;
     }
     function ytAdShow(idx) {
       const slides = ytAdSlides();
@@ -7716,7 +7727,7 @@
     })();
     psCleanRefreshUrl();
     psInitSheetRef();
-    // v1.5.8 기본(무료) 안내 줄 클릭/키보드 → 확장팩·Pro 안내 (해바 도우미 확장팩 탭)
+    // v1.5.9 기본(무료) 안내 줄 클릭/키보드 → 확장팩·Pro 안내 (해바 도우미 확장팩 탭)
     (function () {
       const bar = document.getElementById("heroLifetimeBar");
       if (!bar) return;
