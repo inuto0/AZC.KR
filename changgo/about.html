@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) — GA4 AZC.KR (G-29HEFGZH80) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-29HEFGZH80"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-29HEFGZH80');
+</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B1426">
+<title>해바창고 — 넣고 · 빼고 · 옮기고 · 찾기</title>
+<meta name="description" content="설치·회원가입 없이 링크만으로 바로 쓰는 내 물건 지도, 해바창고 (Haeba Changgo). 넣고 · 빼고 · 옮기고 · 찾기. 사진·음성·엑셀·CSV·메모로 1초 등록하고 기기 안 100% 로컬 저장.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="AZC">
+<meta property="og:title" content="해바창고 — 넣고 · 빼고 · 옮기고 · 찾기">
+<meta property="og:description" content="넣고 · 빼고 · 옮기고 · 찾기 — 설치·회원가입 없이 링크만으로 바로 쓰는 내 물건 지도 (기기 안 100% 로컬 저장)">
+<meta property="og:url" content="https://www.azc.kr/changgo/about.html">
+<meta property="og:image" content="https://www.azc.kr/changgo/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="해바창고 — 넣고 · 빼고 · 옮기고 · 찾기">
+<meta name="twitter:description" content="넣고 · 빼고 · 옮기고 · 찾기 — 설치·회원가입 없이 링크만으로 바로 쓰는 내 물건 지도 (기기 안 100% 로컬 저장)">
+<meta name="twitter:image" content="https://www.azc.kr/changgo/icon-512.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="application-name" content="해바창고">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"해바창고","alternateName":["Haeba Changgo","ヘバ倉庫 (Haeba Changgo)"],"url":"https://www.azc.kr/changgo/","description":"넣고 · 빼고 · 옮기고 · 찾기 — 집 안 물건·비품 위치 1초 관리","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko"}</script>
+<style>
+  :root {
+    --navy-900: #0B1426;
+    --navy-800: #0F1B33;
+    --navy-700: #12223F;
+    --navy-600: #1B3358;
+    --gold: #F5C85B;
+    --gold-2: #E0B34C;
+    --gold-ink: #1A1305;
+    --gold-text: #8A5F0B;
+    --gold-soft: rgba(245, 200, 91, 0.18);
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F6;
+    --text: #111214;
+    --quiet: #5A6270;
+    --faint: #8A9099;
+    --line: #E7EAEF;
+    --shadow: 0 1px 0 rgba(15, 27, 51, 0.04), 0 6px 18px rgba(15, 27, 51, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html, body {
+    margin: 0; padding: 0; background: var(--ground); color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 24px; } }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 54px; padding: 0 22px;
+    border-radius: 16px; border: 0; font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+    line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: transform 120ms ease-out, filter 120ms ease-out, background 120ms ease-out;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible { outline: 2px solid var(--navy-600); outline-offset: 2px; }
+  .btn-gold { background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: var(--gold-ink); box-shadow: 0 8px 20px rgba(224, 179, 76, 0.28); }
+  .btn-gold:hover { filter: brightness(1.04); }
+  .btn-ghost { background: rgba(255, 255, 255, 0.10); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.17); }
+  .btn-sm { min-height: 48px; padding: 0 16px; font-size: 14.5px; border-radius: 14px; white-space: normal; }
+  .btn-outline { background: transparent; color: var(--navy-700); box-shadow: inset 0 0 0 1.5px var(--navy-600); }
+  .btn-outline:hover { background: var(--fill); }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative; overflow: hidden; color: #FFFFFF; padding: 18px 0 34px;
+    background:
+      radial-gradient(circle at 92% -12%, rgba(245, 200, 91, 0.26) 0, rgba(245, 200, 91, 0) 48%),
+      linear-gradient(135deg, #0B1426 0%, #12223F 55%, #1B3358 100%);
+  }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(245,200,91,0), rgba(245,200,91,0.6), rgba(245,200,91,0)); }
+  .hero-in { display: flex; flex-direction: column; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-logo { width: 66px; height: 38px; border-radius: 10px; background: #FFFFFF; padding: 3px 5px; object-fit: contain; flex: 0 0 auto; }
+  .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; white-space: nowrap; }
+  .ver { flex: 0 0 auto; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); font-size: 11px; font-weight: 800; color: rgba(255, 255, 255, 0.94); white-space: nowrap; }
+  @media (max-width: 400px) { .brand { gap: 8px; } .brand-logo { width: 56px; height: 32px; } .brand-name { font-size: 17px; } }
+  .hero-copy { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .hero h1 { margin: 0; font-size: clamp(28px, 8vw, 44px); line-height: 1.22; font-weight: 900; letter-spacing: -0.03em; }
+  .hero-sub { margin: 0; font-size: 15px; line-height: 1.62; color: rgba(255, 255, 255, 0.84); font-weight: 600; }
+  .hero-sub b { color: #FFE39A; font-weight: 800; }
+  .cta-row { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .cta-row .btn { width: 100%; }
+  @media (min-width: 560px) {
+    .cta-row { flex-direction: row; align-items: center; }
+    .cta-row .btn { width: auto; }
+  }
+  .hero-link { align-self: flex-start; font-size: 13px; font-weight: 800; color: #FFE39A; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; border-radius: 6px; }
+  .hero-link:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+  /* ===== Sections ===== */
+  .section { padding: 40px 0 4px; }
+  .sec-head { margin: 0 0 14px; }
+  .eyebrow { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--gold-text); }
+  h2 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
+  @media (min-width: 720px) { h2 { font-size: 26px; } .section { padding-top: 52px; } }
+
+  /* ===== Screenshots ===== */
+  .shots { display: grid; grid-template-columns: 1fr; gap: 20px; justify-items: center; margin-top: 18px; }
+  @media (min-width: 620px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; justify-items: center; } }
+  .shot { margin: 0; width: 100%; max-width: 262px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+  @media (min-width: 620px) { .shot { max-width: 300px; } }
+  .phone { width: 100%; padding: 7px; border-radius: 30px; background: #0F1B33; box-shadow: 0 18px 40px rgba(11, 20, 38, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+  .phone img { width: 100%; height: auto; border-radius: 23px; }
+  .shot figcaption { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--quiet); text-align: center; }
+  .shot figcaption b { color: var(--text); font-weight: 800; }
+
+  /* ===== Cards ===== */
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+  @media (min-width: 620px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+  .card { background: var(--card); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; box-shadow: var(--shadow); }
+  .card-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 27px; line-height: 1; }
+  .card-ico.navy { background: linear-gradient(150deg, #0F1B33 0%, #1B3358 100%); color: #FFFFFF; }
+  .card-ico.gold { background: linear-gradient(150deg, #F5C85B 0%, #E0B34C 100%); color: var(--gold-ink); font-weight: 800; }
+  .card h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .card p { margin: 0; font-size: 14px; line-height: 1.62; font-weight: 600; color: var(--quiet); }
+  .card p b { color: var(--text); font-weight: 800; }
+
+  /* ===== Demo JSON ===== */
+  .demo-lead { margin: 0; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--quiet); }
+  .demo-lead b { color: var(--text); font-weight: 800; }
+  .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  @media (min-width: 720px) { .demo-grid { gap: 14px; } }
+  .demo-card {
+    display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 14px 12px 12px; border-radius: 18px; background: var(--card);
+    border: 1.5px solid #EAD28C; text-decoration: none; color: var(--text); box-shadow: var(--shadow);
+    transition: transform 120ms ease-out, box-shadow 120ms ease-out, border-color 120ms ease-out;
+  }
+  .demo-card:hover { border-color: var(--gold-2); box-shadow: 0 10px 24px rgba(224, 179, 76, 0.24); }
+  .demo-card:active { transform: scale(0.98); }
+  .demo-card:focus-visible { outline: 2px solid var(--navy-600); outline-offset: 2px; }
+  .demo-t { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.32; }
+  .demo-s { font-size: 12px; line-height: 1.45; font-weight: 600; color: var(--quiet); }
+  .demo-dl { margin-top: auto; padding-top: 0; display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 38px; border-radius: 11px; background: linear-gradient(135deg, #F5C85B 0%, #E0B34C 100%); color: var(--gold-ink); font-size: 13px; font-weight: 800; }
+  .demo-s { padding-bottom: 6px; }
+  .demo-tip { margin: 12px 0 0; padding: 11px 13px; border-radius: 14px; background: var(--gold-soft); color: #5E4205; font-size: 13px; line-height: 1.55; font-weight: 700; }
+  .demo-tip b { font-weight: 900; color: #3F2C03; }
+  @media (min-width: 720px) { .demo-t { font-size: 15.5px; } .demo-s { font-size: 12.5px; } }
+
+  /* ===== Trust ===== */
+  .grid3 { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 760px) { .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+  .trust { background: var(--card); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; box-shadow: var(--shadow); }
+  .trust-ico { width: 44px; height: 44px; border-radius: 13px; background: var(--fill); display: grid; place-items: center; font-size: 22px; line-height: 1; }
+  .trust h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .trust p { margin: 0; font-size: 13.5px; line-height: 1.62; font-weight: 600; color: var(--quiet); }
+  .trust p b { color: var(--text); font-weight: 800; }
+  .trust code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; background: var(--fill); color: #27406B; padding: 2px 6px; border-radius: 6px; }
+  .trust .note { font-size: 12px; font-weight: 800; color: #5E4205; background: var(--gold-soft); padding: 8px 10px; border-radius: 10px; margin-top: 2px; }
+  .trust .note b { color: #3F2C03; }
+
+  /* ===== Install ===== */
+  .install-box { margin-top: 14px; background: var(--card); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .steps li { display: flex; align-items: center; gap: 12px; min-width: 0; background: var(--fill); border-radius: 14px; padding: 12px 14px; }
+  .step-n { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--navy-800); color: #FFFFFF; font-size: 14px; font-weight: 900; display: grid; place-items: center; }
+  .steps p { margin: 0; font-size: 14.5px; line-height: 1.45; font-weight: 600; min-width: 0; }
+  .steps b { font-weight: 800; }
+  .app-card { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, #0B1426 0%, #1B3358 100%); color: #FFFFFF; text-decoration: none; margin-top: 4px; transition: filter 120ms ease-out, transform 120ms ease-out; }
+  .app-card:hover { filter: brightness(1.08); }
+  .app-card:active { transform: scale(0.985); }
+  .app-card:focus-visible { outline: 2px solid var(--navy-600); outline-offset: 2px; }
+  .app-card img { width: 46px; height: 46px; border-radius: 12px; flex: 0 0 auto; }
+  .ac-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+  .ac-txt b { font-size: 15px; font-weight: 800; }
+  .ac-txt small { font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.76); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ac-go { flex: 0 0 auto; font-size: 13.5px; font-weight: 800; color: #FFE39A; white-space: nowrap; }
+
+  /* ===== Bottom CTA ===== */
+  .cta-band {
+    margin-top: 48px; padding: 36px 0 38px; color: #FFFFFF;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(245, 200, 91, 0.24) 0, rgba(245, 200, 91, 0) 44%),
+      linear-gradient(135deg, #0B1426 0%, #12223F 55%, #1B3358 100%);
+  }
+  .cta-in { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  @media (min-width: 720px) { .cta-in { align-items: center; text-align: center; } }
+  .cta-kicker { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.01em; color: #FFE39A; }
+  .cta-band h2 { color: #FFFFFF; }
+  .cta-band .btn-gold { margin-top: 4px; min-height: 58px; padding: 0 30px; font-size: 17px; }
+  .cta-demo { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.82); line-height: 1.55; }
+  .cta-demo a { color: #FFE39A; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .cta-demo a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; border-radius: 6px; }
+
+  /* ===== Footer ===== */
+  .footer { background: #FFFFFF; border-top: 1px solid var(--line); padding: 26px 0 calc(30px + env(safe-area-inset-bottom)); }
+  .foot-brand { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14.5px; font-weight: 800; }
+  .foot-brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .foot-brand span { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+  .foot-links { list-style: none; display: flex; flex-wrap: wrap; align-items: center; margin: 10px 0 0; padding: 0; }
+  .foot-links li { display: inline-flex; align-items: center; }
+  .foot-links li + li::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: #C5CAD3; margin: 0 1px; }
+  .foot-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 9px; border-radius: 10px; font-size: 13px; font-weight: 700; color: #3B4350; text-decoration: none; }
+  .foot-links a:hover { background: var(--fill); color: var(--text); }
+  .foot-links a:focus-visible { outline: 2px solid var(--navy-600); outline-offset: 1px; }
+  .foot-note { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--quiet); font-weight: 600; }
+  .foot-copy { margin: 4px 0 0; font-size: 11.5px; color: var(--faint); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="brand">
+      <img class="brand-logo" src="./azc-logo.jpg" width="66" height="38" alt="AZC 로고">
+      <span class="brand-name">해바창고</span>
+      <span class="ver">v2.1.0</span>
+    </div>
+    <div class="hero-copy">
+      <h1>넣고 · 빼고 · 옮기고 · 찾기</h1>
+      <p class="hero-sub">어디 뒀는지 1초 만에 찾는 내 물건 지도 — 설치 · 회원가입 없이 링크만으로 바로 쓰고 <b>기기 안 100% 로컬 저장</b></p>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="/changgo/" data-ga="hero_open">지금 바로 열기 →</a>
+      <a class="btn btn-ghost" href="#install" data-ga="hero_install">홈 화면에 추가하는 법</a>
+    </div>
+    <a class="hero-link" href="#demo" data-ga="hero_demo_jump">체험용 데모 JSON 받아 보기 ↓</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== 미리 보기 ===== -->
+  <section class="section" aria-labelledby="shots-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">미리 보기</p>
+        <h2 id="shots-h">이렇게 생겼어요</h2>
+      </header>
+      <div class="shots">
+        <figure class="shot">
+          <div class="phone">
+            <img src="./assets/about-empty.webp" width="720" height="1080" loading="lazy" decoding="async" alt="해바창고 빈 화면 — 파일·시트 연결과 1초 물건 등록, 두 가지 시작 카드">
+          </div>
+          <figcaption><b>빈 화면</b> — 파일 연결 · 1초 등록, 2가지로 시작</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone">
+            <img src="./assets/about-tiles.webp" width="720" height="1100" loading="lazy" decoding="async" alt="해바창고 홈 — 큰 아이콘 타일로 분류된 물건 목록">
+          </div>
+          <figcaption><b>큰 아이콘 타일 홈</b> — 분류별 · 공간별로 한눈에</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2가지 사용자 맞춤 구조 ===== -->
+  <section class="section" aria-labelledby="fit-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">나에게 맞는 방식</p>
+        <h2 id="fit-h">2가지 사용자 맞춤 구조</h2>
+      </header>
+      <div class="grid2">
+        <article class="card">
+          <span class="card-ico navy" aria-hidden="true">🗂️</span>
+          <h3>정리해 둔 파일이 있는 분</h3>
+          <p>엑셀 · CSV · 메모 한번에 등록 → 큰 아이콘 타일로 깔끔하게 분류</p>
+        </article>
+        <article class="card">
+          <span class="card-ico gold" aria-hidden="true">＋</span>
+          <h3>지금부터 하나씩 넣을 분</h3>
+          <p>사진 1장(자동 <b>600px · WebP</b> 초경량 압축) + 음성으로 1초 등록</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 업종별 5초 데모 JSON ===== -->
+  <section class="section" id="demo" aria-labelledby="demo-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">먼저 체험해 보기</p>
+        <h2 id="demo-h">업종별 5초 데모 JSON 받기</h2>
+      </header>
+      <p class="demo-lead">가짜 샘플 <b>100개</b>가 담긴 파일이에요. 받은 파일을 앱에 넣으면 빈 화면이 5초 만에 채워져요.</p>
+      <div class="demo-grid">
+        <a class="demo-card" href="./demo-home.json" download="haeba-finder-demo-home-100.json" data-ga="demo_home">
+          <span class="demo-t">🏠 가정용 · 100개</span>
+          <span class="demo-s">민수방 · 지우방 · 알파룸 · 고양이방 등 11개 공간</span>
+          <span class="demo-dl" aria-hidden="true">JSON 받기 ⬇</span>
+        </a>
+        <a class="demo-card" href="./demo-copier.json" download="haeba-finder-demo-copier-100.json" data-ga="demo_copier">
+          <span class="demo-t">🖨️ 복사기·컴퓨터 수리 · 100개</span>
+          <span class="demo-s">토너 창고 A랙 · 부품 서랍 B-2 · 리퍼 보관함 등 8개 구역</span>
+          <span class="demo-dl" aria-hidden="true">JSON 받기 ⬇</span>
+        </a>
+        <a class="demo-card" href="./demo-piano.json" download="haeba-finder-demo-piano-100.json" data-ga="demo_piano">
+          <span class="demo-t">🎹 피아노 조율·수리 · 100개</span>
+          <span class="demo-s">조율 가방 · 그랜드 수리대 · 업라이트 부품함 등 7개 구역</span>
+          <span class="demo-dl" aria-hidden="true">JSON 받기 ⬇</span>
+        </a>
+        <a class="demo-card" href="./demo-ac.json" download="haeba-finder-demo-ac-100.json" data-ga="demo_ac">
+          <span class="demo-t">❄️ 에어컨 설치·수리 · 100개</span>
+          <span class="demo-s">1호 탑차 · 냉매랙 · 배관 보온재 코너 등 7개 구역</span>
+          <span class="demo-dl" aria-hidden="true">JSON 받기 ⬇</span>
+        </a>
+      </div>
+      <p class="demo-tip"><b>/changgo/</b> 열고 → <b>≡</b> → <b>JSON 백업 · 가져오기</b> → 이 파일 넣으면 5초 만에 체험 끝!</p>
+    </div>
+  </section>
+
+  <!-- ===== 3가지 안심 포인트 ===== -->
+  <section class="section" aria-labelledby="safe-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">안심하고 쓰세요</p>
+        <h2 id="safe-h">3가지 안심 포인트</h2>
+      </header>
+      <ul class="grid3">
+        <li class="trust">
+          <span class="trust-ico" aria-hidden="true">🔒</span>
+          <h3>개인정보 0% 유출</h3>
+          <p>서버 전송 없이 <b>내 기기 안에만 저장</b><br><code>localStorage</code> + <code>IndexedDB</code></p>
+        </li>
+        <li class="trust">
+          <span class="trust-ico" aria-hidden="true">📷</span>
+          <h3>초경량 사진 압축</h3>
+          <p>3~5MB 원본을 <b>약 20~45KB</b>로 자동 축소 — 폰 용량 걱정 끝</p>
+        </li>
+        <li class="trust">
+          <span class="trust-ico" aria-hidden="true">👨‍👩‍👧</span>
+          <h3>가족 · 동료 공유</h3>
+          <p><b>JSON 백업</b> 파일로 원하는 사람에게만 골라 공유</p>
+          <p class="note">무료 기본: <b>100개까지 무료</b> · B2B / Pro 확장 예정</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 간단 설치 안내 ===== -->
+  <section class="section" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">간단 설치 안내 · 3줄</p>
+        <h2 id="install-h">홈 화면에 추가하는 법</h2>
+      </header>
+      <div class="install-box">
+        <ol class="steps">
+          <li><span class="step-n" aria-hidden="true">1</span><p><b>Chrome · Safari · Samsung Internet</b>에서 열기</p></li>
+          <li><span class="step-n" aria-hidden="true">2</span><p>메뉴에서 <b>홈 화면에 추가</b> 누르기</p></li>
+          <li><span class="step-n" aria-hidden="true">3</span><p>앱처럼 <b>1탭 실행!</b></p></li>
+        </ol>
+        <a class="app-card" href="/changgo/" data-ga="install_app_card">
+          <img src="./icon-192.png" width="46" height="46" alt="해바창고 앱 아이콘">
+          <span class="ac-txt"><b>해바창고</b><small>www.azc.kr/changgo/</small></span>
+          <span class="ac-go">열기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Bottom CTA ===== -->
+  <section class="cta-band" aria-labelledby="cta-h">
+    <div class="wrap cta-in">
+      <p class="cta-kicker">설치 0 · 회원가입 0 · 기기 안 100% 로컬 저장</p>
+      <h2 id="cta-h">지금 바로 열어 보세요</h2>
+      <a class="btn btn-gold" href="/changgo/" data-ga="bottom_open">지금 바로 열기 →</a>
+      <p class="cta-demo">뭘 넣을지 모르겠다면? <a href="#demo" data-ga="bottom_demo_jump">업종별 5초 데모 JSON 받기 ↑</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== AZC Family Footer ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <p class="foot-brand"><img src="./icon-192.png" width="28" height="28" alt=""> 해바창고 <span>v2.1.0</span></p>
+    <ul class="foot-links" aria-label="AZC 패밀리 링크">
+      <li><a href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">azc.kr</a></li>
+      <li><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a></li>
+      <li><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a></li>
+      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=azc.kr%20%2F%20%EA%B8%B0%ED%83%80&amp;entry.1774707205=%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88" target="_blank" rel="noopener noreferrer">문의/피드백</a></li>
+      <li><a href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer">AZC 라운지</a></li>
+    </ul>
+    <p class="foot-note">기록은 이 브라우저에만, 사진은 이 기기에만 저장돼요 · 외부 서버 전송 0건</p>
+    <p class="foot-copy">© AZC · azc.kr</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  function send(name, params) {
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ga]'), function (el) {
+    el.addEventListener('click', function () {
+      send('about_click', { link_id: el.getAttribute('data-ga'), link_url: el.getAttribute('href') || '' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

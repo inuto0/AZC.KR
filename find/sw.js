@@ -1,25 +1,8 @@
-/* 해바 물건찾기 v2.0.3 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
-const CACHE_NAME = "azc-find-v2.0.3";
-const SCOPE_PATH = "/find/";
-const SHELL = [
-  "/find/",
-  "/find/index.html",
-  "/find/manifest.json",
-  "/find/icon-192.png",
-  "/find/icon-512.png",
-  "/find/icon-maskable-512.png",
-  "/find/apple-touch-icon.png",
-  "/find/azc-logo.jpg",
-  "/find/haeba-helper.png"
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL))
-      .then(() => self.skipWaiting())
-  );
+/* /find/ → /changgo/ 이전 정리용 서비스워커 스텁 (해바창고 v2.1.0)
+   · 이전 캐시(azc-find-*)를 모두 지우고 스스로 등록 해제한다.
+   · 어떤 요청도 가로채 캐시로 응답하지 않는다(항상 네트워크). */
+self.addEventListener("install", () => {
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -29,59 +12,14 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.indexOf("azc-find-") === 0 && key !== CACHE_NAME)
+            .filter((key) => key.indexOf("azc-find-") === 0)
             .map((key) => caches.delete(key))
         )
       )
       .then(() => self.clients.claim())
+      .then(() => self.registration.unregister())
+      .catch(() => {})
   );
 });
 
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
-
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches
-              .open(CACHE_NAME)
-              .then((cache) => cache.put("/find/index.html", copy))
-              .catch(() => {});
-          }
-          return res;
-        })
-        .catch(() =>
-          caches
-            .match("/find/index.html")
-            .then((cached) => cached || caches.match("/find/"))
-        )
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const network = fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches
-              .open(CACHE_NAME)
-              .then((cache) => cache.put(req, copy))
-              .catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
-  );
-});
+/* 의도적으로 fetch 핸들러 없음 — 브라우저 기본 네트워크 요청을 그대로 사용 */
