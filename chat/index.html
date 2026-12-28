@@ -1304,7 +1304,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.4.8</span>
+            <span class="ver">v1.4.9</span>
           </div>
         </div>
       </div>
@@ -1664,6 +1664,7 @@
     "use strict";
 
     /* ============================================================
+       해바 · v1.4.9 — 🗓️ 최근 1개월(30일) 기준 랭킹·브리핑 + 티커 이모지 정규화: baseTicker()에서 '498400 ✅'·'449450 (KDEF)'·'HXSCY(예상)' 같은 장식·주석 제거(괄호 주석 제거 · 영문 대문자·숫자·'.'만 유지 · .KS/.KQ 제거 · 'PBR.A'·'7751.T' 유지) → 같은 종목 1건으로 통합(최신 평가일 행만) · newerStock() 날짜 YYYY-MM-DD 정규화 비교 · recentWindow()/isRecentStock() 헬퍼 + rankPool()·briefingStats()·buyIdeaStats()·etfPool()·sectorMatches()·프로파일 TOP 모두 최신 평가일(maxDate) 기준 최근 30일(2026-12-29 기준 → 2026-11-29 이후)만 · 고득점/배당률/강력매수/주의/ETF/업종/프로파일 TOP 카드 부제에 "최근 1개월(MM.DD~MM.DD) 기준" 표시 · 오늘 브리핑 요약·뭐 살까? 헤더에 기준 기간 표시 · 직접 종목 검색은 과거 종목도 조회 유지 + 1개월 밖 기준일은 연도까지 표시(YYYY.MM.DD) · sw haeba-v1.4.9 · versions.json/index APP 01 v1.4.9
        해바 · v1.4.8 — 💬 비교 기록 없음 문구 수정: delta 없음(dnum == null)일 때 "최근 1개월 내 비교 기록은 없어." (EN "No comparison record within the past month." / JA "直近1か月以内の比較記録はありません。") · 전월비 후속 카드의 비교 없음 표시도 같은 문구 · 최근 반영 날짜별 목록 기능 유지
        해바 · v1.4.7 — 🧭 뭐 살까? 법무 안전 즉답 카드: "오늘 뭐 살까?"·"오늘 뭐 살가?"·"뭐 살까"·"뭐 사"·"뭐 사지"·"추천 종목"·"종목 추천"·"살 만한 종목"·"유망 종목"·"사야 해?"·"지금 사도 돼?"·"투자 추천"·"what to buy"·"stock pick"·"何を買う" (종목명 미포함) → "그건 내 사전에는 없어" 대신 🧭 나침반 카드(🧭 나는 나침반이야, 방향만 제시해~ · 직접 매수 추천 대신, 데이터상 참고할 만한 상위 종목을 보여 줄게! · 한 줄 면책 · ⚽ 국대(80+) 상위 5종목 클릭 칩 · 💰 고배당 참고 국대·1부 70+ 배당률 4%+ 상위 5종목 · 후속 칩 🌻 오늘 브리핑 / 🏆 고득점 TOP 5 / 🆕 최근 반영 / ⚖️ 종목 비교 · KO/EN/JA · 하드코딩 0 · 매수 권유 표현 0)
        · 종목명 뒤 붙여쓰기 전월비·전월·지난달·변동 → 최근(전월비) 후속 카드로 연결 ("KT전월비?" → 전월 비교 없음 (신규 반영))
@@ -1911,7 +1912,7 @@
     }
     function addFreshnessNote() {
       var s = state.lastStock;
-      var d = s ? mmdd(s.date) : "";
+      var d = s ? dateLabelFor(s) : "";
       var pool = "정제된 종목들은";
       var msg = (s && d)
         ? (esc(s.name) + "의 기준일은 <b>" + esc(d) + "</b>야! " + pool + " 실시간 수시 업데이트되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.")
@@ -2089,6 +2090,7 @@
     function findCatalogStockByTicker(cat, tk) {
       if (!cat || !cat.unique) return null;
       var k = baseTicker(tk);
+      if (!k) return null;
       for (var i = 0; i < cat.unique.length; i++) {
         if (baseTicker(cat.unique[i].ticker) === k) return cat.unique[i];
       }
@@ -2195,12 +2197,23 @@
       if (c < 0xAC00 || c > 0xD7A3) return "와";
       return ((c - 0xAC00) % 28) > 0 ? "과" : "와";
     }
-    function baseTicker(tk) { return String(tk || "").toUpperCase().replace(/\.(KS|KQ)$/, ""); }
+    /* v1.4.9 — 티커 정규화 강화: '498400 ✅' · '449450 (KDEF)' · 'HXSCY(예상)' 같은 장식·주석 제거
+       (괄호 주석 제거 → 영문 대문자·숫자·'.'만 유지(이모지·변형선택자·공백 제거) → 앞뒤 점 정리 → .KS/.KQ 제거)
+       'PBR.A'·'7751.T' 같은 점 포함 티커는 그대로 유지된다. */
+    function baseTicker(tk) {
+      var s = String(tk == null ? "" : tk).toUpperCase();
+      s = s.replace(/\s*\([^)]*\)\s*/g, "");        // '449450 (KDEF)' · 'HXSCY(예상)' → 괄호 주석 제거
+      s = s.replace(/[^A-Z0-9.]/g, "");             // '498400 ✅' → 이모지·변형선택자(\uFE0F)·공백 제거
+      s = s.replace(/^\.+|\.+$/g, "");              // 앞뒤 마침표 정리
+      s = s.replace(/\.(KS|KQ)$/, "");              // 국내 거래소 접미사 제거
+      return s;
+    }
     function newerStock(a, b) {
-      var da = String(a.date || ""), db = String(b.date || "");
+      var da = normDateStr(a.date), db = normDateStr(b.date);
       if (da !== db) return da > db;
-      var aExact = String(a.ticker).toUpperCase() === baseTicker(a.ticker);
-      var bExact = String(b.ticker).toUpperCase() === baseTicker(b.ticker);
+      var at = String(a.ticker || "").trim().toUpperCase(), bt = String(b.ticker || "").trim().toUpperCase();
+      var aExact = at === baseTicker(a.ticker);
+      var bExact = bt === baseTicker(b.ticker);
       if (aExact !== bExact) return aExact;
       return a.score > b.score;
     }
@@ -2310,18 +2323,37 @@
       var list = stocks.slice();
       var byBase = {};
       var order = [];
+      var mergedNames = {};   // v1.4.9 — 같은 정규화 티커로 합쳐진 이전 행 이름 → 최신 행의 옛 이름(별칭)으로 검색 가능
+      function addFormerName(b, name, keepName) {
+        var nm = String(name || "").trim();
+        if (!nm || nm === String(keepName || "").trim()) return;
+        (mergedNames[b] = mergedNames[b] || []).push(nm);
+      }
       list.forEach(function (s) {
-        var b = baseTicker(s.ticker);
+        var b = baseTicker(s.ticker) || String(s.ticker || "").trim().toUpperCase();
         if (!byBase[b]) { byBase[b] = s; order.push(b); }
-        else if (newerStock(s, byBase[b])) { byBase[b] = s; }
+        else if (newerStock(s, byBase[b])) {
+          addFormerName(b, byBase[b].name, s.name);
+          byBase[b] = s;
+        } else {
+          addFormerName(b, s.name, byBase[b].name);
+        }
       });
-      var unique = order.map(function (b) { return byBase[b]; });
+      var unique = order.map(function (b) {
+        var s = byBase[b];
+        if (mergedNames[b] && mergedNames[b].length) s.formerNames = mergedNames[b];
+        return s;
+      });
       var byTicker = {};
       list.forEach(function (s) {
         var k = String(s.ticker).toUpperCase();
         if (!byTicker[k]) byTicker[k] = s;
       });
-      unique.forEach(function (s) { byTicker[String(s.ticker).toUpperCase()] = s; });
+      unique.forEach(function (s) {
+        byTicker[String(s.ticker).toUpperCase()] = s;
+        var kb = baseTicker(s.ticker);
+        if (kb) byTicker[kb] = s;   // v1.4.9 — 정규화 티커로도 조회(별칭·보유종목·.KS 접미사 행 대비)
+      });
       var cat = {
         source: meta.source || "embedded",
         updatedAt: meta.updatedAt || "",
@@ -2353,6 +2385,9 @@
           if (stripped.length >= 2 && stripped !== base) add(stripped, t, "ticker");
         }
         nameVariants(s.name).forEach(function (v) { add(v, t, "name"); });
+        (s.formerNames || []).forEach(function (nm) {
+          nameVariants(nm).forEach(function (v) { add(v, t, "name"); });
+        });
       });
       list.forEach(function (s) { add(s.ticker, String(s.ticker).toUpperCase(), "ticker"); });
       Object.keys(ALIASES).forEach(function (tk) {
@@ -2624,7 +2659,8 @@
         if (d) return d;
         return String(a.name || "").localeCompare(String(b.name || ""));
       }
-      var pool = u.filter(function (s) { return s && s.score > 0 && s.score <= 100 && isEligibleStock(s); });
+      var win = recentWindow();
+      var pool = u.filter(function (s) { return s && s.score > 0 && s.score <= 100 && isEligibleStock(s) && isRecentStock(s, win); });
       var nat = [], l1 = [], l2 = [];
       pool.forEach(function (s) {
         var sc = Number(s.score) || 0;
@@ -2648,7 +2684,7 @@
         latest.sort(byScore);
       }
       var topSrc = nat.length ? nat : pool.slice().sort(byScore);
-      return { total: pool.length, nat: nat.length, l1: l1.length, l2: l2.length, maxDate: maxDate, latest: latest, top5: topSrc.slice(0, 5), topIsNat: nat.length > 0 };
+      return { total: pool.length, nat: nat.length, l1: l1.length, l2: l2.length, maxDate: maxDate, minDate: win.min, latest: latest, top5: topSrc.slice(0, 5), topIsNat: nat.length > 0 };
     }
     function briefingChipsHtml(list, limit, withMore) {
       var lim = limit || list.length;
@@ -2665,13 +2701,17 @@
         return;
       }
       var md = d.maxDate ? mmdd(d.maxDate) : "";
+      var mnd = d.minDate ? mmdd(d.minDate) : "";
+      var rangeKo = mnd ? ("최근 1개월(" + mnd + "~" + md + ")") : "최근 1개월";
+      var rangeEn = mnd ? ("Past 1 month (" + mnd + "~" + md + ")") : "Past 1 month";
+      var rangeJa = mnd ? ("直近1か月(" + mnd + "~" + md + ")") : "直近1か月";
       var title = haebaL("🌻 AZC 해바 · 브리핑", "🌻 AZC Haeba · Briefing", "🌻 AZC ヘバ · ブリーフィング");
       var asOf = md ? haebaL(md + " 기준", "as of " + md, md + " 基準") : "";
       var unit = haebaL("개", "", "件");
       var sumLine = haebaL(
-        "정제 <b>" + d.total + "종목</b>" + (d.latest.length ? " · <b>" + esc(md) + "</b> 최신 반영 <b>" + d.latest.length + "종목</b>" : ""),
-        "<b>" + d.total + "</b> curated stocks" + (d.latest.length ? " · <b>" + d.latest.length + "</b> latest on " + esc(md) : ""),
-        "厳選 <b>" + d.total + "銘柄</b>" + (d.latest.length ? " · <b>" + esc(md) + "</b> 最新反映 <b>" + d.latest.length + "銘柄</b>" : "")
+        rangeKo + " 정제 <b>" + d.total + "종목</b>" + (d.latest.length ? " · <b>" + esc(md) + "</b> 최신 반영 <b>" + d.latest.length + "종목</b>" : ""),
+        rangeEn + " · <b>" + d.total + "</b> curated stocks" + (d.latest.length ? " · <b>" + d.latest.length + "</b> latest on " + esc(md) : ""),
+        rangeJa + " 厳選 <b>" + d.total + "銘柄</b>" + (d.latest.length ? " · <b>" + esc(md) + "</b> 最新反映 <b>" + d.latest.length + "銘柄</b>" : "")
       );
       var lgHtml = '<div class="brf-leagues">'
         + '<span class="brf-lg lg-nat"><span>⚽ ' + haebaL("국대 80+", "National 80+", "代表 80+") + '</span><span><b>' + d.nat + '</b>' + unit + '</span></span>'
@@ -2755,7 +2795,8 @@
         if (d) return d;
         return String(a.name || "").localeCompare(String(b.name || ""));
       }
-      var pool = u.filter(function (s) { return s && s.score > 0 && s.score <= 100 && isEligibleStock(s); });
+      var win = recentWindow();
+      var pool = u.filter(function (s) { return s && s.score > 0 && s.score <= 100 && isEligibleStock(s) && isRecentStock(s, win); });
       var nat = [], l1 = [];
       pool.forEach(function (s) {
         var sc = Number(s.score) || 0;
@@ -2765,7 +2806,7 @@
       var divSrc = nat.concat(l1).filter(function (s) { return Number(s.yieldNum) >= 4; });
       divSrc.sort(function (a, b) { return (Number(b.yieldNum) - Number(a.yieldNum)) || byScore(a, b); });
       var topSrc = nat.length ? nat : pool.slice().sort(byScore);
-      return { total: pool.length, nat: nat.length, top5: topSrc.slice(0, 5), topIsNat: nat.length > 0, div5: divSrc.slice(0, 5), divCount: divSrc.length };
+      return { total: pool.length, nat: nat.length, minDate: win.min, maxDate: win.max, top5: topSrc.slice(0, 5), topIsNat: nat.length > 0, div5: divSrc.slice(0, 5), divCount: divSrc.length };
     }
     function buyYieldChipHtml(s, hidden) {
       var yTxt = String(s.yieldStr || "").split("(")[0].trim();
@@ -2782,6 +2823,8 @@
         return;
       }
       var asOf = asOfLabel();
+      var buyRange = recentRangeLabel();
+      if (buyRange) asOf = asOf ? (asOf + " · " + buyRange.replace(/ 기준$/, "")) : buyRange;
       var title = haebaL("🧭 AZC 해바 · 뭐 살까?", "🧭 AZC Haeba · What to buy?", "🧭 AZC ヘバ · 何を買う？");
       var sign = haebaL("🧭 나는 나침반이야, 방향만 제시해~", "🧭 I'm a compass — I only point the direction~", "🧭 僕はコンパス、方向だけを示すよ〜");
       var sub = haebaL("직접 매수 추천 대신, 데이터상 참고할 만한 상위 종목을 보여 줄게!",
@@ -2835,6 +2878,10 @@
       if (base) hays.push(base);
       var noSp = base.replace(/\s+/g, "");
       if (noSp) hays.push(noSp);
+      (s.formerNames || []).forEach(function (nm) {
+        var fb = cleanName(nm);
+        if (fb) { hays.push(fb); hays.push(fb.replace(/\s+/g, "")); }
+      });
       for (var i = 0; i < hays.length; i++) {
         if (String(hays[i]).toLowerCase().replace(/\s+/g, "") === compact) return true;
       }
@@ -2867,6 +2914,8 @@
       }
       var base = cleanName(s.name);
       if (has(base)) return true;
+      var formers = s.formerNames || [];
+      for (var f = 0; f < formers.length; f++) { if (has(cleanName(formers[f]))) return true; }
       var tkRaw = String(s.ticker || "").toLowerCase();
       if (has(tkRaw) || has(baseTicker(s.ticker).toLowerCase())) return true;
       var keys = Object.keys(ALIASES);
@@ -3058,7 +3107,7 @@
 
       var second = [];
       var up = upsidePct(s);
-      var dstr = mmdd(s.date);
+      var dstr = dateLabelFor(s);
       if (up != null) {
         if (up >= 0) second.push((dstr ? dstr + " 기준 " : "") + "종가 대비 Base 공정가까지 약 +" + up + "% 여력이 있어.");
         else second.push((dstr ? dstr + " 기준 " : "") + "종가는 Base 공정가보다 약 " + Math.abs(up) + "% 높아서 가격 부담이 있어.");
@@ -3221,7 +3270,7 @@
         upHtml = '<span class="up ' + (up >= 0 ? "pos" : "neg") + '">(' + (up > 0 ? "+" : "") + up + '%)</span>';
       }
       var tickerBit = stockSubHtml(s);
-      var d = mmdd(s.date);
+      var d = dateLabelFor(s);
       var basisBit = d ? ('<span class="basis">' + d + ' 기준</span><span class="sep" aria-hidden="true">·</span>') : "";
       return ''
         + '<div class="sc-top">'
@@ -3260,7 +3309,7 @@
       var has = {};
       topics.forEach(function (tp) { has[tp] = true; });
 
-      var dstr = mmdd(s.date);
+      var dstr = dateLabelFor(s);
       var closeKey = dstr ? ("종가 (" + dstr + " 기준)") : "종가";
       var fairKey = dstr ? ("Base 공정가 (" + dstr + " 기준)") : "Base 공정가";
 
@@ -3346,7 +3395,7 @@
         rows.push('<tr><th>' + esc(label) + '</th><td class="' + (aBest ? "best" : "") + '">' + aHtml + '</td><td class="' + (bBest ? "best" : "") + '">' + bHtml + '</td></tr>');
       }
       var sc = best(a.score, b.score);
-      var da = mmdd(a.date), db = mmdd(b.date);
+      var da = dateLabelFor(a), db = dateLabelFor(b);
       push("점수", '<b>' + fmtNum(a.score) + '점</b> <span class="grade-mini ' + gradeClass(a.grade) + '">' + esc(a.grade || "—") + '</span>', '<b>' + fmtNum(b.score) + '점</b> <span class="grade-mini ' + gradeClass(b.grade) + '">' + esc(b.grade || "—") + '</span>', sc[0], sc[1]);
       push("AI 판정", esc(verdictText(a)), esc(verdictText(b)), false, false);
       push("종가", esc(a.price || "-"), esc(b.price || "-"), false, false);
@@ -3396,10 +3445,57 @@
     }
 
     /* ---------- ranking ---------- */
+    /* v1.4.9 — 최근 1개월(30일) 랭킹 기준
+       앵커 = 카탈로그의 최신 평가일(maxDate). 30일 전 날짜(포함)부터 최신 평가일까지의 평가 기록만
+       랭킹·브리핑·추천 풀에 넣는다. (예: 2026-12-29 기준 → 2026-11-29 이후)
+       직접 종목 검색은 종전처럼 과거 기록 종목도 조회되고, 1개월 밖 종목은 기준일을 연도까지 보여 준다. */
+    var RECENT_RANK_DAYS = 30;
+    function shiftYmd(ymd, deltaDays) {
+      var m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return "";
+      var d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+      if (isNaN(d.getTime())) return "";
+      d.setUTCDate(d.getUTCDate() + deltaDays);
+      var mm = String(d.getUTCMonth() + 1), dd = String(d.getUTCDate());
+      return d.getUTCFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd);
+    }
+    function recentWindow() {
+      var c = state.catalog;
+      var u = (c && c.unique) ? c.unique : [];
+      var max = "";
+      u.forEach(function (s) {
+        if (!isEligibleStock(s)) return;
+        var d = normDateStr(s.date);
+        if (d && d > max) max = d;
+      });
+      if (!max) return { max: "", min: "", days: RECENT_RANK_DAYS };
+      return { max: max, min: shiftYmd(max, -RECENT_RANK_DAYS), days: RECENT_RANK_DAYS };
+    }
+    function isRecentStock(s, win) {
+      var w = win || recentWindow();
+      if (!w.max || !w.min) return false;
+      var d = normDateStr(s && s.date);
+      return !!d && d >= w.min && d <= w.max;
+    }
+    function recentRangeLabel() {
+      var w = recentWindow();
+      if (!w.max || !w.min) return "";
+      var span = mmdd(w.min) + "~" + mmdd(w.max);
+      return haebaL("최근 1개월(" + span + ") 기준", "Past 1 month (" + span + ")", "直近1か月(" + span + ") 基準");
+    }
+    /* 최근 1개월 밖 기록은 연도까지 표시 — 예: 2026.07.29 */
+    function dateLabelFor(sOrDate) {
+      var ymd = normDateStr(typeof sOrDate === "string" ? sOrDate : (sOrDate && sOrDate.date));
+      if (!ymd) return "";
+      var w = recentWindow();
+      if (w.min && ymd < w.min) return ymd.slice(0, 4) + "." + ymd.slice(5, 7) + "." + ymd.slice(8, 10);
+      return mmdd(ymd);
+    }
     function rankPool() {
       var c = state.catalog;
       if (!c) return [];
-      return c.unique.filter(function (s) { return s.score > 0 && s.score <= 100; });
+      var win = recentWindow();
+      return c.unique.filter(function (s) { return s.score > 0 && s.score <= 100 && isRecentStock(s, win); });
     }
     function rightScoreHtml(s) {
       return '<span class="' + scoreClass(s.score) + '">' + fmtNum(s.score) + '<span style="font-size:11px">점</span></span><span class="grade ' + gradeClass(s.grade) + '">' + esc(s.grade || "—") + '</span>';
@@ -3426,7 +3522,7 @@
       var titles = { high: "🏆 고득점 TOP 5", dividend: "💰 배당률 TOP 5", strong: "🔥 강력매수 TOP 5", risk: "⚠️ 주의 종목 TOP 5" };
       var rows = rankingRows(kind);
       if (!rows.length) { botText("조건에 맞는 종목을 찾지 못했어."); return; }
-      addListCard({ title: titles[kind] || titles.high, asof: asOfLabel(), rows: rows, foot: "행을 누르면 종목 카드가 열려." });
+      addListCard({ title: titles[kind] || titles.high, sub: recentRangeLabel(), asof: asOfLabel(), rows: rows, foot: "행을 누르면 종목 카드가 열려." });
     }
 
     /* ---------- v1.2.11 — ETF 랭킹·탐색 (점수 · 배당률 · 상승여력 TOP 5) ---------- */
@@ -3463,19 +3559,19 @@
       }
       var list = pool.slice();
       var title = "📊 ETF 점수 TOP 5";
-      var sub = "AZC X 점수 높은 순 · 정제된 ETF " + pool.length + "종목 기준";
+      var sub = "AZC X 점수 높은 순 · ETF " + pool.length + "종목";
       var rightFn = rightScoreHtml;
       if (q.kind === "dividend") {
         list = list.filter(function (s) { return s.yieldNum > 0; });
         list.sort(function (a, b) { return (b.yieldNum - a.yieldNum) || (b.score - a.score); });
         title = "💰 ETF 배당률 TOP " + Math.min(q.limit, list.length);
-        sub = "배당수익률 높은 순 · 정제된 ETF " + pool.length + "종목 기준";
+        sub = "배당수익률 높은 순 · ETF " + pool.length + "종목";
         rightFn = function (s) { return '<span>' + esc(s.yieldStr) + '</span>'; };
       } else if (q.kind === "upside") {
         list = list.filter(function (s) { return upsidePct(s) != null; });
         list.sort(function (a, b) { return (upsidePct(b) - upsidePct(a)) || (b.score - a.score); });
         title = "📈 ETF 상승여력 TOP " + Math.min(q.limit, list.length);
-        sub = "공정가(Base) 대비 여력 높은 순 · 정제된 ETF " + pool.length + "종목 기준";
+        sub = "공정가(Base) 대비 여력 높은 순 · ETF " + pool.length + "종목";
         rightFn = function (s) { var u = upsidePct(s); return '<span>' + ((u > 0 ? "+" : "") + u + "%") + '</span>'; };
       } else {
         list.sort(function (a, b) { return (b.score - a.score) || (b.yieldNum - a.yieldNum); });
@@ -3486,6 +3582,8 @@
         botText("조건에 맞는 ETF 종목을 찾지 못했어.");
         return;
       }
+      var etfRange = recentRangeLabel();
+      if (etfRange) sub += " · " + etfRange;
       var top = list.slice(0, q.limit);
       addListCard({
         title: title,
@@ -3517,7 +3615,7 @@
       if (!pool.length) { botText("아직 " + t + " 프로파일 종목이 없어."); return; }
       addListCard({
         title: info.ico + " " + t + " 프로파일 TOP 3",
-        sub: info.name,
+        sub: info.name + (recentRangeLabel() ? " · " + recentRangeLabel() : ""),
         asof: asOfLabel(),
         rows: pool.slice(0, 3).map(function (s) { return { stock: s, right: rightScoreHtml(s) }; }),
         foot: "행을 누르면 종목 카드가 열려."
@@ -3918,10 +4016,11 @@
       }
       var rows = all.slice(0, q.limit).map(function (s) { return { stock: s, right: rightScoreHtml(s) }; });
       if (all.length < q.limit) {
-        botText("마스터에 " + q.label + " 관련 " + all.length + "종목이 등록돼 있어!");
+        botText("최근 1개월 마스터에 " + q.label + " 관련 " + all.length + "종목이 등록돼 있어!");
       }
       addListCard({
         title: "📊 " + q.label + " TOP " + rows.length,
+        sub: recentRangeLabel(),
         asof: asOfLabel(),
         rows: rows,
         foot: "행을 누르면 종목 카드가 열려."
@@ -5299,7 +5398,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.4.8";
+  var APP_VERSION = "v1.4.9";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
