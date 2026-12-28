@@ -1553,14 +1553,14 @@
       .sponsor-bar a { color: #D6D1C5; }
     }
 
-    /* ===== v1.5.5: 검색 결과 0건 빈 화면 카드 (전체·내 악보·무료 추천) + 내 악보에 추가 CTA ===== */
+    /* ===== v1.5.6: 검색 결과 0건 빈 화면 카드 (전체·내 악보·무료 추천) + 내 악보에 추가 CTA ===== */
     .ps-empty-search { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px 24px; text-align: center; background: var(--fill); border-radius: 18px; grid-column: 1 / -1; }
     .ps-empty-ico { font-size: 30px; line-height: 1; }
     .ps-empty-title { font-size: 15.5px; font-weight: 800; line-height: 1.4; color: var(--text); word-break: keep-all; overflow-wrap: anywhere; }
     .ps-empty-desc { font-size: 13px; line-height: 1.6; color: var(--quiet); max-width: 340px; word-break: keep-all; overflow-wrap: anywhere; }
     .ps-empty-add, .ps-empty-yt { width: 100%; max-width: 320px; min-height: 46px; box-sizing: border-box; }
     .ps-empty-yt { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-    /* ===== v1.5.5: 내 악보 카드·목록 옆 ▶ 유튜브 버튼 (저장된 YouTube URL 있으면 그 영상, 없으면 검색 링크) ===== */
+    /* ===== v1.5.6: 내 악보 카드·목록 옆 ▶ 유튜브 버튼 (저장된 YouTube URL 있으면 그 영상, 없으면 검색 링크) ===== */
     .cv-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
     .cv-yt { align-self: flex-start; display: inline-flex; align-items: center; gap: 3px; max-width: 100%; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(217, 48, 37, 0.28); background: rgba(217, 48, 37, 0.10); color: #C62828; font-size: 10.5px; font-weight: 800; line-height: 1.35; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     .cv-yt:active { transform: scale(0.96); }
@@ -1965,7 +1965,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.5</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.6</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -2094,7 +2094,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.5</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.6</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2269,7 +2269,7 @@
         <button class="menu-item" id="btnMenuRefresh" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</span>
-            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.5 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.6 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2744,7 +2744,7 @@
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.5 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.6 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -2839,7 +2839,7 @@
     /* ===== v1.5.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (내 악보·연습 기록·이용권·설정 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    const PS_APP_VERSION = "v1.5.5";
+    const PS_APP_VERSION = "v1.5.6";
     let psRefreshBusy = false;
     function psRefreshSetStatus(text) {
       const st = document.getElementById("pkRefreshStatus");
@@ -3345,7 +3345,7 @@
       psSyncViewButtons();
     })();
 
-    /* ===== v1.5.5: 검색 결과 0건 빈 화면 — "{검색어}" 내 악보에 추가 CTA (전체 · 내 악보 · 무료 추천) ===== */
+    /* ===== v1.5.6: 검색 결과 0건 빈 화면 — "{검색어}" 내 악보에 추가 CTA (전체 · 내 악보 · 무료 추천) ===== */
     let psSkipPdEmptySearch = false;
     function psPdFilter(q, effLevel) {
       const set = pdFreeNos();
@@ -3357,7 +3357,7 @@
         return [p.kr, p.en, p.ck, PD_LV[p.lv].label].join(" ").toLowerCase().includes(qq);
       });
     }
-    /* ===== v1.5.5: ▶ 유튜브 링크 — 저장된 YouTube URL이 있으면 그 영상, 없으면 "작곡가 제목 피아노" 검색 ===== */
+    /* ===== v1.5.6: ▶ 유튜브 링크 — 저장된 YouTube URL이 있으면 그 영상, 없으면 "작곡가 제목 피아노" 검색 ===== */
     function psYtIsUrl(u) {
       return /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(String(u || "").trim());
     }
@@ -3916,7 +3916,7 @@
       if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
     }
     function openAddModal(opts) {
-      if (currentSource === "free") applySource("mine"); // v1.5.5: 무료 추천(읽기 전용)에서도 추가 모달 → 새 곡은 내 악보에만 저장
+      if (currentSource === "free") applySource("mine"); // v1.5.6: 무료 추천(읽기 전용)에서도 추가 모달 → 새 곡은 내 악보에만 저장
       if (!psLifetimeUnlocked() && getCustomIds().length >= psMineFreeLimit()) {
         showToast(pkT().giftLimitToast || "무료 내 곡 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 곡을 무제한으로 열어 보세요.");
         psOpenGiftTab();
@@ -4152,7 +4152,7 @@
         menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
         menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
         menuRefreshTitle: "🔄 최신 버전 새로고침",
-        menuRefreshSub: "현재 v1.5.5 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuRefreshSub: "현재 v1.5.6 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
         menuInviteTitle: "🎁 친구 초대하기",
         menuInviteSub: "이 앱 공유 · Beta 100 초대",
         tmSndWood: "우드블록",
@@ -4183,6 +4183,10 @@
         fileStoredNote: "내 기기에 저장된 파일 · 오프라인에서도 열려요",
         openLocalFile: "📄 저장된 악보 열기",
         openLink: "악보 열기",
+        openMutopia: "악보 열기 (Mutopia)",
+        openImslp: "악보 열기 (IMSLP)",
+        openSourceTpl: "악보 열기 ({src})",
+        pdYtBtn: "▶ 유튜브에서 듣기/보기",
         searchLabel: "🔍 악보 · 유튜브 검색",
         searchYt: "YouTube 피아노 악보 검색",
         searchFree: "무료 악보 검색",
@@ -4195,7 +4199,6 @@
         badgeFree: "무료 추천",
         composerUnknown: "작곡가 미상",
         pdLicOwn: "AZC가 새로 편곡한 자체 악보예요.",
-        pdNoLink: "자체 편곡 악보라 외부 링크는 없어요. 조판 파일은 azc.kr에서 준비 중이에요.",
         tmPromoTitle: "내 피아노 A4 조율 · 진자 메트로놈",
         tmPromoSub: "마이크로 바로 음정 측정 · 박자 사운드 3종",
         tmPromoCta: "바로 열기 ›",
@@ -4288,7 +4291,7 @@
         menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
         menuTunerSub: "Beat practice · A4 reference · mic measure",
         menuRefreshTitle: "🔄 Force refresh (latest)",
-        menuRefreshSub: "Current v1.5.5 · Clear cache and reload (your scores and pass stay safe)",
+        menuRefreshSub: "Current v1.5.6 · Clear cache and reload (your scores and pass stay safe)",
         menuInviteTitle: "🎁 Invite a friend",
         menuInviteSub: "Share this app · Beta 100 invite",
         tmSndWood: "Woodblock",
@@ -4319,6 +4322,10 @@
         fileStoredNote: "Saved on this device · opens offline",
         openLocalFile: "📄 Open saved sheet",
         openLink: "Open sheet",
+        openMutopia: "Open score (Mutopia)",
+        openImslp: "Open score (IMSLP)",
+        openSourceTpl: "Open score ({src})",
+        pdYtBtn: "▶ Listen on YouTube",
         searchLabel: "🔍 Sheet · YouTube search",
         searchYt: "Search YouTube for piano sheets",
         searchFree: "Search free sheet music",
@@ -4331,7 +4338,6 @@
         badgeFree: "Free Picks",
         composerUnknown: "Unknown composer",
         pdLicOwn: "An original arrangement by AZC.",
-        pdNoLink: "Self-arranged score with no external link yet. The sheet file is coming on azc.kr.",
         tmPromoTitle: "Tune my piano A4 · Pendulum metronome",
         tmPromoSub: "Measure pitch with the mic · 3 beat sounds",
         tmPromoCta: "Open now ›",
@@ -4424,7 +4430,7 @@
         menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
         menuTunerSub: "拍子練習・A4 基準音・マイク測定",
         menuRefreshTitle: "🔄 最新版に更新",
-        menuRefreshSub: "現在 v1.5.5 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuRefreshSub: "現在 v1.5.6 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
         menuInviteTitle: "🎁 友だちを招待",
         menuInviteSub: "このアプリを共有 · Beta 100 招待",
         tmSndWood: "ウッドブロック",
@@ -4455,6 +4461,10 @@
         fileStoredNote: "この端末に保存 · オフラインでも開けます",
         openLocalFile: "📄 保存した楽譜を開く",
         openLink: "楽譜を開く",
+        openMutopia: "楽譜を開く (Mutopia)",
+        openImslp: "楽譜を開く (IMSLP)",
+        openSourceTpl: "楽譜を開く ({src})",
+        pdYtBtn: "▶ YouTubeで聴く",
         searchLabel: "🔍 楽譜・YouTube検索",
         searchYt: "YouTubeでピアノ楽譜を検索",
         searchFree: "無料楽譜を検索",
@@ -4467,7 +4477,6 @@
         badgeFree: "無料おすすめ",
         composerUnknown: "作曲者不明",
         pdLicOwn: "AZC が新しく編曲した自社楽譜です。",
-        pdNoLink: "編曲楽譜のため外部リンクはありません。楽譜ファイルは azc.kr で準備中です。",
         tmPromoTitle: "ピアノのA4調律・振り子メトロノーム",
         tmPromoSub: "マイクで音程をすぐ測定・拍子サウンド3種",
         tmPromoCta: "今すぐ開く ›",
@@ -4890,9 +4899,9 @@
 
     /* ===== PD catalog (Public Domain) ===== */
     const PD_SONGS = [
-      {"no": 1, "lv": 1, "kr": "아리랑", "en": "Arirang", "ck": "한국 전래 민요", "dy": "—", "mu": null, "ml": null, "iu": null, "s": "자체 악보"},
-      {"no": 2, "lv": 1, "kr": "도라지타령", "en": "Doraji Taryeong", "ck": "한국 전래 민요", "dy": "—", "mu": null, "ml": null, "iu": null, "s": "자체 악보"},
-      {"no": 3, "lv": 1, "kr": "봉선화", "en": "Bongseonhwa", "ck": "홍난파", "dy": "1941", "mu": null, "ml": null, "iu": null, "s": "자체 악보"},
+      {"no": 1, "lv": 1, "kr": "아리랑", "en": "Arirang", "ck": "한국 전래 민요", "dy": "—", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Arirang_%28Folk_Songs%2C_Korean%29", "s": "IMSLP"},
+      {"no": 2, "lv": 1, "kr": "도라지타령", "en": "Doraji Taryeong", "ck": "한국 전래 민요", "dy": "—", "mu": null, "ml": null, "iu": "https://www.gugak.go.kr/ency/topic/view/840", "s": "국립국악원"},
+      {"no": 3, "lv": 1, "kr": "봉선화", "en": "Bongseonhwa", "ck": "홍난파", "dy": "1941", "mu": null, "ml": null, "iu": "https://akbo.cc/sheets/247", "s": "악보곳간"},
       {"no": 4, "lv": 1, "kr": "고요한 밤 거룩한 밤", "en": "Silent Night", "ck": "프란츠 크사버 그루버", "dy": "1863", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Stille_Nacht%2C_heilige_Nacht%2C_H.145_%28Gruber%2C_Franz_Xaver%29", "s": "IMSLP"},
       {"no": 5, "lv": 1, "kr": "미뉴에트 G장조 BWV Anh. 114", "en": "Minuet in G Major, BWV Anh. 114", "ck": "크리스티안 페첼트", "dy": "1733", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=75", "ml": "CC0", "iu": "https://imslp.org/wiki/Minuet_in_G_major%2C_BWV_Anh.114_%28Pezold%2C_Christian%29", "s": "Mutopia CC0"},
       {"no": 6, "lv": 1, "kr": "미뉴에트 G단조 BWV Anh. 115", "en": "Minuet in G Minor, BWV Anh. 115", "ck": "크리스티안 페첼트", "dy": "1733", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=76", "ml": "CC0", "iu": "https://imslp.org/wiki/Minuet_in_G_minor%2C_BWV_Anh.115_%28Pezold%2C_Christian%29", "s": "Mutopia CC0"},
@@ -4914,7 +4923,7 @@
       {"no": 22, "lv": 1, "kr": "체르니 Op. 599 No. 1", "en": "Czerny Op. 599 No. 1", "ck": "카를 체르니", "dy": "1857", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Practical_Exercises_for_Beginners%2C_Op.599_%28Czerny%2C_Carl%29", "s": "IMSLP"},
       {"no": 23, "lv": 1, "kr": "소나티네 F장조 Op. 168 No. 1 (1악장)", "en": "Sonatina in F Major, Op. 168 No. 1 (1st mvt)", "ck": "안톤 디아벨리", "dy": "1858", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Piano_Sonatina_in_F_major%2C_Op.168_No.1_%28Diabelli%2C_Anton%29", "s": "IMSLP"},
       {"no": 24, "lv": 1, "kr": "환희의 송가 (교향곡 9번 주제)", "en": "Ode to Joy (Symphony No. 9 theme)", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": null, "ml": null, "iu": "https://imslp.org/wiki/Symphony_No.9%2C_Op.125_%28Beethoven%2C_Ludwig_van%29", "s": "자체 악보 · IMSLP"},
-      {"no": 25, "lv": 1, "kr": "그린슬리브즈", "en": "Greensleeves", "ck": "영국 전래 민요", "dy": "—", "mu": null, "ml": null, "iu": null, "s": "자체 악보"},
+      {"no": 25, "lv": 1, "kr": "그린슬리브즈", "en": "Greensleeves", "ck": "영국 전래 민요", "dy": "—", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1265", "ml": "Public Domain", "iu": "https://imslp.org/wiki/Greensleeves_%28Pe%C3%B3n%2C_Carlos%29", "s": "Mutopia · IMSLP"},
       {"no": 26, "lv": 2, "kr": "엘리제를 위하여 WoO 59", "en": "Für Elise, WoO 59", "ck": "루트비히 판 베토벤", "dy": "1827", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931", "ml": "CC0", "iu": "https://imslp.org/wiki/F%C3%BCr_Elise%2C_WoO_59_%28Beethoven%2C_Ludwig_van%29", "s": "Mutopia CC0"},
       {"no": 27, "lv": 2, "kr": "짐노페디 1번", "en": "Gymnopédie No. 1", "ck": "에리크 사티", "dy": "1925", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37", "ml": "CC0", "iu": "https://imslp.org/wiki/Gymnop%C3%A9die_No.1_%28Satie%2C_%C3%89ric%29", "s": "Mutopia CC0"},
       {"no": 28, "lv": 2, "kr": "그노시엔 1번", "en": "Gnossienne No. 1", "ck": "에리크 사티", "dy": "1925", "mu": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2035", "ml": "CC-BY-SA 4.0", "iu": "https://imslp.org/wiki/Gnossiennes_%28Satie%2C_Erik%29", "s": "Mutopia CC-BY-SA 4.0"},
@@ -5157,9 +5166,23 @@
       const licWrap = document.getElementById("pdLicWrap");
       if (licWrap) licWrap.style.display = licTxt ? "" : "none";
       const links = [];
-      const linkUrl = p.mu || p.iu || "";
-      if (linkUrl) links.push(`<a class="btn-ghost" href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tU.openLink || "악보 열기")}</a>`);
-      if (!links.length) links.push('<div class="card-cap" style="text-align:center;padding:6px 0;">' + escapeHtml(tU.pdNoLink || "자체 편곡 악보라 외부 링크는 없어요. 조판 파일은 azc.kr에서 준비 중이에요.") + '</div>');
+      /* v1.5.6: 실제 악보 링크(Mutopia · IMSLP · 무료 공개) 전부 + ▶ 유튜브 버튼 — 링크 없는 곡은 무료 악보 검색으로 대체 */
+      if (p.mu) links.push(`<a class="btn-ghost pd-link" data-pd-link="mu" href="${escapeHtml(p.mu)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tU.openMutopia || "악보 열기 (Mutopia)")}</a>`);
+      if (p.iu) {
+        let iuLabel;
+        if (/imslp\.org/i.test(p.iu)) iuLabel = tU.openImslp || "악보 열기 (IMSLP)";
+        else if (p.s && String(p.s).indexOf("자체") !== 0) iuLabel = String(tU.openSourceTpl || "악보 열기 ({src})").split("{src}").join(String(p.s).trim());
+        else iuLabel = tU.openLink || "악보 열기";
+        links.push(`<a class="btn-ghost pd-link" data-pd-link="iu" href="${escapeHtml(p.iu)}" target="_blank" rel="noopener noreferrer">${escapeHtml(iuLabel)}</a>`);
+      }
+      if (!links.length) {
+        const searchQ = ((p.ck ? p.ck + " " : "") + p.kr + " 피아노 악보 무료").trim();
+        const searchHref = "https://www.google.com/search?q=" + encodeURIComponent(searchQ);
+        links.push(`<a class="btn-ghost pd-link" data-pd-link="search" href="${escapeHtml(searchHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tU.searchFree || "무료 악보 검색")}</a>`);
+      }
+      const pdYtQ = ((p.ck ? p.ck + " " : "") + p.kr + " 피아노").trim();
+      const pdYtHref = "https://www.youtube.com/results?search_query=" + encodeURIComponent(pdYtQ);
+      links.push(`<a class="btn-ghost pd-link pd-yt" data-pd-link="yt" href="${escapeHtml(pdYtHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tU.pdYtBtn || "▶ 유튜브에서 듣기/보기")}</a>`);
       document.getElementById("pdLinks").innerHTML = links.join("");
       document.getElementById("pdBackdrop").classList.add("open");
     }
@@ -5179,7 +5202,7 @@
       });
       const addBtn = document.getElementById("btnAdd");
       if (addBtn) {
-        addBtn.hidden = false; // v1.5.5: 무료 추천 탭에서도 + 악보 추가 상시 표시 (누르면 내 악보로 전환 후 새 곡 추가)
+        addBtn.hidden = false; // v1.5.6: 무료 추천 탭에서도 + 악보 추가 상시 표시 (누르면 내 악보로 전환 후 새 곡 추가)
         addBtn.style.display = "";
       }
       const hs = document.querySelector(".hero-stats");
@@ -5811,7 +5834,7 @@
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         refreshTitle: `🔄 최신 버전 새로고침`,
-        refreshSub: `현재 v1.5.5 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
+        refreshSub: `현재 v1.5.6 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
         refreshBusy: `최신 버전으로 새로고침 중...`,
         refreshDone: `최신 버전입니다`,
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
@@ -5949,7 +5972,7 @@
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         refreshTitle: `🔄 Force refresh (latest)`,
-        refreshSub: `Current v1.5.5 · Clear cache and reload — your scores and pass stay safe`,
+        refreshSub: `Current v1.5.6 · Clear cache and reload — your scores and pass stay safe`,
         refreshBusy: `Refreshing to the latest version...`,
         refreshDone: `You're on the latest version`,
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
@@ -6087,7 +6110,7 @@
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         refreshTitle: `🔄 最新版に更新`,
-        refreshSub: `現在 v1.5.5 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
+        refreshSub: `現在 v1.5.6 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
         refreshBusy: `最新版に更新中...`,
         refreshDone: `最新版です`,
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
@@ -6405,7 +6428,7 @@
       try { seen = localStorage.getItem(PS_GIFT_EXPIRED_NOTICE_KEY) || ""; } catch (e) {}
       if (seen !== String(exp)) {
         try { localStorage.setItem(PS_GIFT_EXPIRED_NOTICE_KEY, String(exp)); } catch (e) {}
-        // v1.5.5 제휴 업장 보호: 만료 안내에는 업장·전화번호를 절대 넣지 않고 AZC 문의 창구만 안내한다. (차단·오류 없음 · 기존 악보 100% 유지)
+        // v1.5.6 제휴 업장 보호: 만료 안내에는 업장·전화번호를 절대 넣지 않고 AZC 문의 창구만 안내한다. (차단·오류 없음 · 기존 악보 100% 유지)
         const d = (typeof pkT === "function") ? pkT() : {};
         const isMonth = def.family === "azc";
         const fallback = "🎁 1년 무료 혜택이 끝나 기본 무료로 전환됐어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr";
@@ -6447,7 +6470,7 @@
       const def = psCampaignDef(code) || PS_CAMPAIGNS[PS_CAMPAIGN_CODE];
       const d = pkT();
       if (!ok) {
-        // v1.5.5 제휴 업장 보호: 등록 기간 종료 안내에도 업장·전화번호 없이 AZC 문의 창구만 안내한다.
+        // v1.5.6 제휴 업장 보호: 등록 기간 종료 안내에도 업장·전화번호 없이 AZC 문의 창구만 안내한다.
         const closedKo = "저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr";
         return def.family === "azc"
           ? (d.giftMonthCampaignExpired || ("새해 선물 코드(AZC2027) 등록 기간이 끝났어요. " + closedKo))
