@@ -1,5 +1,5 @@
-/* 해바창고 v2.2.3 service worker — network-first with safe cache fallback (offline shell). */
-const CACHE_NAME = "azc-changgo-v2.2.3";
+/* 해바창고 v2.2.4 service worker — network-first with safe cache fallback (offline shell). */
+const CACHE_NAME = "azc-changgo-v2.2.4";
 const SCOPE_PATH = "/changgo/";
 const PRECACHE = [
   "./",
