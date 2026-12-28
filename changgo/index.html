@@ -445,7 +445,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .photo-prev:active { transform: scale(0.96); }
   .photo-prev:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
-  /* ===== v2.2.0: 해바 AI 등록 (무료 브라우저 OCR · 해바 아이콘) + ⚡ 사물 AI (Pro) ===== */
+  /* ===== v2.2.1: 해바 AI 등록 (무료 브라우저 OCR · 해바 아이콘) + ⚡ 사물 AI (Pro) ===== */
   .photo-ai-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
   .btn-ai {
     min-height: 44px; padding: 0 11px; border: 0; border-radius: 12px; cursor: pointer;
@@ -843,7 +843,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <a class="brand" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr">
         <img class="brand-logo" src="azc-logo.jpg" alt="AZC">
         <span class="brand-text">
-          <span class="brand-title-row"><h1>해바창고</h1><span class="ver-pill" id="heroVer">v2.2.0</span></span>
+          <span class="brand-title-row"><h1>해바창고</h1><span class="ver-pill" id="heroVer">v2.2.1</span></span>
           <span class="brand-sub">넣고 · 빼고 · 옮기고 · 찾기</span>
         </span>
       </a>
@@ -955,7 +955,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     </div>
   </div>
 
-  <p class="foot-note">해바창고 <b>v2.2.0</b> · 기록은 이 브라우저에만, 사진은 이 기기에만 저장돼요 · 외부 서버 전송 0건</p>
+  <p class="foot-note">해바창고 <b>v2.2.1</b> · 기록·사진은 이 기기에만 저장 · ⚡ 사물 AI(Pro)를 누를 때만 사진을 Google AI로 보내 분류해요</p>
 </main>
 
 <button class="fab-add" id="fabAdd" type="button" aria-label="물건 등록">
@@ -984,7 +984,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
           <button class="menu-item" id="menuRefresh" type="button">
-            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.2.0 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
+            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.2.1 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
         </section>
@@ -1050,7 +1050,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </a>
       </nav>
-      <p class="menu-ver">해바창고 v2.2.0 · 외부 서버로 보내지 않아요</p>
+      <p class="menu-ver">해바창고 v2.2.1 · 무료 AI 등록은 기기 안에서, ⚡ 사물 AI(Pro)만 Google AI로 분류해요</p>
     </div>
   </div>
 </div>
@@ -1093,7 +1093,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false">사진과 기록은 어디에 저장되나요?<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></button>
-          <div class="faq-a" hidden>기록(이름·위치·메모)은 이 브라우저의 localStorage에, 사진은 이 기기의 IndexedDB에만 저장돼요. 외부 서버로 보내는 데이터는 0건이에요. 다른 기기로 옮기려면 ≡ 메뉴 → JSON 백업 · 가져오기를 쓰세요.</div>
+          <div class="faq-a" hidden>기록(이름·위치·메모)은 이 브라우저의 localStorage에, 사진은 이 기기의 IndexedDB에만 저장돼요. 자동으로 보내는 외부 서버는 없어요. 다만 ⚡ 사물 AI(Pro)를 누를 때만 그 사진을 Google AI(Gemini)로 보내 분류해요(저장 안 함). 다른 기기로 옮기려면 ≡ 메뉴 → JSON 백업 · 가져오기를 쓰세요.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false">빌려준 물건은 어떻게 기록하나요?<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></button>
@@ -1306,7 +1306,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   </div>
 </div>
 
-<!-- ===== v2.2.0: ⚡ 사물 AI (Pro) 안내 ===== -->
+<!-- ===== v2.2.1: ⚡ 사물 AI (Pro) 안내 ===== -->
 <div class="backdrop" id="aiProBackdrop" aria-hidden="true">
   <div class="sheet sheet-sm" role="dialog" aria-modal="true" aria-labelledby="aiProTitle">
     <div class="sheet-head">
@@ -1314,12 +1314,12 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <button class="icon-btn" id="aiProClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
     <div class="sheet-body">
-      <p class="sheet-lead"><b>Pro</b> 구매 시 글자가 없는 공구·케이블·생활용품 사진도 AI가 바로 알아보고 <b>제목·분류</b>를 채워 줘요.</p>
+      <p class="sheet-lead"><b>사물 AI</b> — 글자가 없는 공구·케이블·생활용품 사진도 AI가 알아보고 <b>물품명 · 카테고리 · 메모</b>를 채워 줘요.</p>
       <div class="ai-pro-now">
-        <span class="ai-pro-now-t">지금 무료로 되는 것</span>
-        <span class="ai-pro-now-s">🌻 <b>AI 등록</b> — 사진에 글자가 있으면(책 · 박스 · 라벨) 브라우저 안에서 글자를 읽어 <b>물품명 · 카테고리 · 메모</b>를 채워요. 사진은 기기 밖으로 나가지 않아요.</span>
+        <span class="ai-pro-now-t">사진은 이렇게 다뤄요</span>
+        <span class="ai-pro-now-s">⚡ <b>사물 AI</b>를 누를 때만 그 사진을 <b>Google AI(Gemini)</b>로 보내 분류해요. 보낸 사진은 저장하지 않아요. 🌻 <b>AI 등록</b>(글자 읽기)은 기기 안에서만 처리해요.</span>
       </div>
-      <p class="sheet-note">출시 알림/문의: <a class="mail-link" id="aiProMail" href="mailto:contact@azc.kr?subject=%5B%ED%95%B4%EB%B0%94%EC%B0%BD%EA%B3%A0%20Pro%5D%20%EC%82%AC%EB%AC%BC%20AI%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC">contact@azc.kr</a></p>
+      <p class="sheet-note">문의: <a class="mail-link" id="aiProMail" href="mailto:contact@azc.kr?subject=%5B%ED%95%B4%EB%B0%94%EC%B0%BD%EA%B3%A0%20Pro%5D%20%EC%82%AC%EB%AC%BC%20AI%20%EB%AC%B8%EC%9D%98">contact@azc.kr</a></p>
       <button class="btn ghost" id="aiProCloseBtn" type="button">닫기</button>
     </div>
   </div>
@@ -1463,7 +1463,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <button class="icon-btn" id="settingsClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
     </div>
     <div class="sheet-body">
-      <p class="sheet-lead">이 앱은 기록을 <b>이 브라우저(기기)</b>에만 저장해요. 외부 서버로 보내는 데이터는 0건이에요.</p>
+      <p class="sheet-lead">이 앱은 기록을 <b>이 브라우저(기기)</b>에만 저장해요. 자동으로 보내는 외부 서버는 없어요. 다만 ⚡ 사물 AI(Pro)를 누를 때만 그 사진을 Google AI(Gemini)로 보내 분류해요(저장 안 함).</p>
       <div class="set-rows">
         <div class="ms-row"><span class="ms-label">저장 위치</span><span class="ms-val">이 브라우저 (기기 로컬)</span></div>
         <div class="ms-row"><span class="ms-label">저장된 물건</span><span class="ms-val" id="setStats">0개 · 사진 0장</span></div>
@@ -1487,7 +1487,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   var LS_PREFIX = 'hf.item.';
   var DB_NAME = 'haeba-finder';
   var DB_STORE = 'photos';
-  var APP_VERSION = '2.2.0';
+  var APP_VERSION = '2.2.1';
   var SHEET_LINKED = false; /* 웹 PWA: 외부 시트 자동 연동 없음 — 파일 가져오기로 이 브라우저에만 저장 */
   /* ===== 웹 PWA 설정 (이 브라우저에만 저장 · 서버 전송 0건) ===== */
   var SETTINGS_KEY = 'hf.settings';
@@ -2090,7 +2090,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
 
-  /* ================= v2.2.0: 해바 AI 등록 (무료 브라우저 OCR) + ⚡ 사물 AI (Pro) ================= */
+  /* ================= v2.2.1: 해바 AI 등록 (무료 브라우저 OCR) + ⚡ 사물 AI (Pro) ================= */
   /* [AI 등록]을 처음 누를 때만 Tesseract.js 를 CDN 에서 불러와요(지연 로딩).
      글자 인식은 이 브라우저 안에서만 돌고, 사진은 어디로도 보내지 않아요. */
   var OCR_JS_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
@@ -2313,27 +2313,47 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       applyAiFields({ name: String(r.name || '').trim(), cat: String(r.cat || '').trim().slice(0, 20), memo: String(r.memo || '').trim().slice(0, 300) }, 'pro');
       gaAiEvent('changgo_ai_pro', { result: 'ok', ms: Date.now() - t0 });
       toast('사물 AI가 채웠어요 — 틀린 곳만 고쳐 주세요');
-    }).catch(function () {
+    }).catch(function (e) {
       gaAiEvent('changgo_ai_pro', { result: 'fail', ms: Date.now() - t0 });
-      toast('사물 AI를 지금은 쓸 수 없어요. 잠시 후 다시 시도해 주세요');
+      var code = e && e.code;
+      if (code === 'rate_limit') toast('사물 AI가 지금 많이 붐벼요. 잠시 후 다시 시도해 주세요');
+      else if (code === 'too_large') toast('사진이 너무 커요. 다른 사진으로 다시 시도해 주세요');
+      else if (e && e.name === 'AbortError') toast('사물 AI 응답이 늦어요. 잠시 후 다시 시도해 주세요');
+      else toast('사물 AI를 지금은 쓸 수 없어요. 잠시 후 다시 시도해 주세요');
     }).then(function () { setAiBusy(false); });
   }
-  /* ===== ⚡ 사물 AI (Pro) 스텁 인터페이스 =====
-     Pro 출시 시 아래 한 줄만 채우면 바로 실제 연동이 돼요.
-        window.HAEBA_AI_ENDPOINT = 'https://<중계 서버 주소>';
-     · 요청: POST <endpoint>  Content-Type: application/json   { "image": "data:image/...;base64,..." }
-     · 응답: { "name": "물품명", "cat": "카테고리", "memo": "메모" }  (없는 항목은 빼도 돼요)
-     · API 키는 절대 이 프론트엔드(HTML/JS)에 넣지 마세요. 키는 서버(Apps Script · 프록시)에만 둬요.
-     · window.HAEBA_AI_ENDPOINT 가 비어 있으면 [⚡ 사물 AI (Pro)] 는 안내 시트만 열어요. */
+  /* ===== ⚡ 사물 AI (Pro) — Apps Script 중계('해바창고 사물 AI 중계' v1.0.0) 실연동 =====
+     · 요청: POST <endpoint>  Content-Type: text/plain;charset=utf-8   { "image": "data:image/...;base64,..." }
+       (text/plain 은 CORS 사전 요청(OPTIONS)이 없어 Apps Script /exec 로 바로 붙어요)
+     · 응답: { ok:true, name, cat, memo, model }   실패: { ok:false, error:'rate_limit' | 'too_large' | ... }
+     · API 키는 절대 이 프론트엔드(HTML/JS)에 넣지 않아요. 키는 Apps Script 스크립트 속성(GEMINI_API_KEY)에만 있어요.
+     · 사진은 [⚡ 사물 AI]를 누를 때만 중계로 보내 Google AI(Gemini)로 분류하고, 어디에도 저장하지 않아요. */
+  window.HAEBA_AI_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxwg7_kvGG-qmvZhhICxD6Vt6s8dR-uKeJ7e0TU1r3A8qVfHlEjRRDWIXMYesWVHZ5J/exec';
+  var PRO_AI_TIMEOUT_MS = 45000;
   function proObjectAIReady() {
     return typeof window.HAEBA_AI_ENDPOINT === 'string' && window.HAEBA_AI_ENDPOINT.length > 0;
   }
   function recognizeObjectWithPro(dataUrl) {
     if (!proObjectAIReady()) return Promise.resolve(null);
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (e) {} }, PRO_AI_TIMEOUT_MS);
     return fetch(window.HAEBA_AI_ENDPOINT, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: dataUrl })
-    }).then(function (r) { if (!r.ok) throw new Error('pro ai ' + r.status); return r.json(); });
+      method: 'POST', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ image: dataUrl }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (!r.ok) throw new Error('pro ai ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || j.ok !== true) {
+        var err = new Error((j && j.error) || 'pro_ai_failed');
+        err.code = (j && j.error) || 'failed';
+        throw err;
+      }
+      return j;
+    }).then(function (j) { clearTimeout(timer); return j; },
+            function (e) { clearTimeout(timer); throw e; });
   }
 
   /* ================= Editor ================= */
@@ -3580,7 +3600,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     }
     if (/동기화|자동연동|연동|파일연결|파일가져|자동분류|자동분류|자동확인|설정|저장위치/.test(nq)) {
       return {
-        text: '기록은 이 브라우저(기기)에만 저장되고, 외부 서버로 보내는 데이터는 0건이에요.\n· 엑셀 · CSV · 메모에서 물건 가져오기 — ≡ 메뉴 → ⚙️ 설정 · 동기화 → 🔄 파일에서 지금 동기화\n· 카테고리 자동 분류 설정은 ⚙️ 자동 연동 설정 바꾸기에서 바꿀 수 있어요.',
+        text: '기록은 이 브라우저(기기)에만 저장되고, 자동으로 보내는 외부 서버는 없어요. ⚡ 사물 AI(Pro)를 누를 때만 그 사진을 Google AI(Gemini)로 보내 분류해요(저장 안 함).\n· 엑셀 · CSV · 메모에서 물건 가져오기 — ≡ 메뉴 → ⚙️ 설정 · 동기화 → 🔄 파일에서 지금 동기화\n· 카테고리 자동 분류 설정은 ⚙️ 자동 연동 설정 바꾸기에서 바꿀 수 있어요.',
         items: [],
         actions: [{ label: '⚙️ 설정 · 동기화 열기', act: 'settings' }]
       };
