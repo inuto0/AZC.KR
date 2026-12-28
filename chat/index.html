@@ -1304,7 +1304,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.4.7</span>
+            <span class="ver">v1.4.8</span>
           </div>
         </div>
       </div>
@@ -1664,6 +1664,7 @@
     "use strict";
 
     /* ============================================================
+       해바 · v1.4.8 — 💬 비교 기록 없음 문구 수정: delta 없음(dnum == null)일 때 "최근 1개월 내 비교 기록은 없어." (EN "No comparison record within the past month." / JA "直近1か月以内の比較記録はありません。") · 전월비 후속 카드의 비교 없음 표시도 같은 문구 · 최근 반영 날짜별 목록 기능 유지
        해바 · v1.4.7 — 🧭 뭐 살까? 법무 안전 즉답 카드: "오늘 뭐 살까?"·"오늘 뭐 살가?"·"뭐 살까"·"뭐 사"·"뭐 사지"·"추천 종목"·"종목 추천"·"살 만한 종목"·"유망 종목"·"사야 해?"·"지금 사도 돼?"·"투자 추천"·"what to buy"·"stock pick"·"何を買う" (종목명 미포함) → "그건 내 사전에는 없어" 대신 🧭 나침반 카드(🧭 나는 나침반이야, 방향만 제시해~ · 직접 매수 추천 대신, 데이터상 참고할 만한 상위 종목을 보여 줄게! · 한 줄 면책 · ⚽ 국대(80+) 상위 5종목 클릭 칩 · 💰 고배당 참고 국대·1부 70+ 배당률 4%+ 상위 5종목 · 후속 칩 🌻 오늘 브리핑 / 🏆 고득점 TOP 5 / 🆕 최근 반영 / ⚖️ 종목 비교 · KO/EN/JA · 하드코딩 0 · 매수 권유 표현 0)
        · 종목명 뒤 붙여쓰기 전월비·전월·지난달·변동 → 최근(전월비) 후속 카드로 연결 ("KT전월비?" → 전월 비교 없음 (신규 반영))
        해바 · v1.4.6 — 🌻 오늘 브리핑 즉답 카드: "오늘 브리핑?"·"브리핑"·"오늘 업데이트"·"오늘의 종목"·"오늘 시장"·"데일리 브리핑"·"today briefing"·"今日のブリーフィング" → 실시간 stocks 데이터 기반 1장 요약 카드(헤더 🌻 AZC 해바 · 브리핑 + 최신 기준일 · 한 줄 요약: 정제 N종목 · 최신 반영일 반영 N종목 · 3단 리그 분포 ⚽ 국대 80+ / 🏆 1부 70~79 / 🥈 2부 60~69 · 최신 반영 종목 클릭 칩 점수순 최대 6개 + 더 보기 토글 · 국대(80+) TOP 5 클릭 칩 · 후속 칩 🏆 고득점 TOP 5 / 🆕 최근 반영 / ⚖️ 종목 비교 · 탭하면 바로 조회) · "최근 반영"·"최근 업데이트"·"신규 종목"·"새로 추가" → 최근 반영 카드 · "리그 분포"·"리그 현황" → 리그 분포 카드 · 빠른 질문 칩 "🌻 오늘 브리핑" 추가 · GENERIC_TERM_RE 보강(브리핑·현황·분포·요약·briefing 등) · 하드코딩 0(전부 실시간 catalog 계산) · 내부 주기·시간 문구 0건)
@@ -2941,7 +2942,7 @@
     /* ---------- v1.4.1 — 피클 미니앱 전용: 마지막 조회 종목 저장(haeba_last_stock · 하단 정적 prompt: 도크가 읽음) ---------- */
     var LAST_STOCK_KEY = "haeba_last_stock";
     function deltaInfoText(s) {
-      if (s.delta == null || !isFinite(Number(s.delta))) return "전월 비교 없음 (신규 반영)";
+      if (s.delta == null || !isFinite(Number(s.delta))) return haebaL("최근 1개월 내 비교 기록은 없어.", "No comparison record within the past month.", "直近1か月以内の比較記録はありません。");
       var d = Number(s.delta);
       var prev = (s.prevScore != null) ? (" (전월 " + fmtNum(s.prevScore) + ")") : "";
       if (d > 0) return "▲ +" + fmtNum(d) + "점" + prev;
@@ -3049,7 +3050,7 @@
       var dnum = (s.delta == null || !isFinite(Number(s.delta))) ? null : Number(s.delta);
       var prev = (s.prevScore != null) ? fmtNum(s.prevScore) : null;
       var first = s.name + josaEunNeun(s.name) + " 지금 '" + verdict + "' 판정이야.";
-      if (dnum == null) first += " 이번에 새로 반영된 종목이야.";
+      if (dnum == null) first += " " + haebaL("최근 1개월 내 비교 기록은 없어.", "No comparison record within the past month.", "直近1か月以内の比較記録はありません。");
       else if (dnum > 0) first += " 전월(" + prev + "점)보다 +" + fmtNum(dnum) + "점 올라 흐름이 좋아졌어.";
       else if (dnum < 0) first += " 다만 전월(" + prev + "점)보다 " + fmtNum(dnum) + "점 내려서 조금 주춤한 상태야.";
       else first += " 전월과 같은 흐름을 유지하고 있어.";
@@ -5298,7 +5299,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.4.7";
+  var APP_VERSION = "v1.4.8";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
