@@ -717,6 +717,11 @@
     .pd-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .pd-top .lv-badge { margin-left: 0; font-size: 12px; padding: 4px 10px; }
     .pd-info { background: var(--fill); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
+    /* v1.5.10: 외부 악보 다운로드 1줄 안내 (IMSLP · Mutopia · 기타) — 그 곡에 실제로 있는 링크 출처에 맞춰 노출 */
+    .pd-guide { display: flex; flex-direction: column; gap: 3px; padding: 8px 11px; border-radius: 10px; background: var(--blue-bg); border: 1px solid rgba(29, 99, 216, 0.22); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+    .pd-guide[hidden] { display: none; }
+    .pd-guide-line { display: block; }
+    @media (prefers-color-scheme: dark) { .pd-guide { border-color: rgba(110, 168, 255, 0.30); } }
     .chip .chip-n { opacity: 0.72; font-weight: 600; }
     .tm-card { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .tm-card-title { font-size: 13px; font-weight: 800; color: var(--text); }
@@ -1361,7 +1366,7 @@
     .pk-gs-arrow::before { content: "▼"; font-size: 8px; opacity: 0.75; }
     .hero-lifetime-bar { display: none; margin-top: 9px; padding: 7px 11px; border-radius: 11px; background: #DCFCE7; border: 1px solid #86EFAC; color: #166534; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
     .hero-lifetime-bar.show { display: block; }
-    /* v1.5.9 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내 */
+    /* v1.5.10 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내 */
     .hero-lifetime-bar.is-basic { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.30); color: #EEF3FC; cursor: pointer; font-weight: 700; -webkit-tap-highlight-color: transparent; }
     .hero-lifetime-bar.is-basic:active { opacity: 0.82; }
     @media (prefers-color-scheme: dark) { .hero-lifetime-bar { background: rgba(31, 157, 87, 0.18); border-color: rgba(61, 214, 140, 0.45); color: #6FE0A8; } .hero-lifetime-bar.is-basic { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.26); color: #E6EDF9; } }
@@ -1609,7 +1614,7 @@
       .hero-icon-btn { width: 38px; height: 38px; }
       .hero-menu-btn { width: 42px; height: 42px; }
     }
-    /* v1.5.9: 아주 좁은 화면(≤359px)에서는 헤더가 두 줄로 안전하게 줄바꿈 */
+    /* v1.5.10: 아주 좁은 화면(≤359px)에서는 헤더가 두 줄로 안전하게 줄바꿈 */
     @media (max-width: 359px) {
       .hero-top { flex-wrap: wrap; row-gap: 6px; }
       .hero-actions { margin-left: auto; }
@@ -1976,7 +1981,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.9</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.10</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -2005,8 +2010,8 @@
       </div>
     </section>
 
-    <!-- v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 promo-bar 감성) · v1.5.9 5초 교대 4개(영통피아노조율 → 해바 → 월 1천만원 수익 플래너 → 청기와가든) · × 닫기 sessionStorage
-         v1.5.9: 청기와가든(화성 보양식 전문점) 슬라이드 추가 — 표시 문구·aria-label 에는 URL 미노출, 클릭 href 로만 연결
+    <!-- v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 promo-bar 감성) · v1.5.10 5초 교대 4개(영통피아노조율 → 해바 → 월 1천만원 수익 플래너 → 청기와가든) · × 닫기 sessionStorage
+         v1.5.10: 청기와가든(화성 보양식 전문점) 슬라이드 추가 — 표시 문구·aria-label 에는 URL 미노출, 클릭 href 로만 연결
          교대 확장: .yt-ad-slide 1개 추가 + 해바 도우미 i18n(adPiano/adHaeba/adPlanner/adChungkiwa) 만 넣으면 5초 로테이션에 자동 편입 -->
     <div class="yt-ad-bar" id="ytPianoAdBar" role="complementary" aria-label="AD · 영통피아노조율 · 해바 · 월1천수익플래너 · 청기와가든">
       <div class="yt-ad-track" id="ytAdTrack">
@@ -2111,7 +2116,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.9</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.10</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2142,6 +2147,7 @@
         </a>
         <button class="btn-ghost" id="btnOpenLocalFile" type="button" style="display:none;">📄 저장된 악보 열기</button>
         <div id="dUrlFallback" style="display:none;font-size:12px;color:var(--quiet);background:var(--fill);padding:8px 10px;border-radius:10px;word-break:break-all;user-select:text;-webkit-user-select:text;"></div>
+        <div id="dGuide" class="pd-guide" hidden></div>
         <div id="dSearchBlock" class="search-block" style="display:none;">
           <div class="card-cap" id="dSearchLabel" style="font-weight:700;color:var(--text);">🔍 악보 · 유튜브 검색</div>
           <a class="btn-ghost" id="btnSearchYt" href="https://www.youtube.com/results?search_query=%ED%94%BC%EC%95%84%EB%85%B8+%EC%95%85%EB%B3%B4" target="_blank" rel="noopener noreferrer">YouTube 피아노 악보 검색</a>
@@ -2286,7 +2292,7 @@
         <button class="menu-item" id="btnMenuRefresh" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</span>
-            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.9 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.10 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2592,6 +2598,7 @@
         <div class="card-cap" id="pdLicNote"></div>
       </div>
       <div id="pdLinks" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div id="pdGuide" class="pd-guide" hidden></div>
       <button class="btn-primary" id="btnClosePd2" type="button">닫기</button>
     </div>
   </div>
@@ -2761,7 +2768,7 @@
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.9 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.10 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -2856,7 +2863,7 @@
     /* ===== v1.5.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (내 악보·연습 기록·이용권·설정 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    const PS_APP_VERSION = "v1.5.9";
+    const PS_APP_VERSION = "v1.5.10";
     let psRefreshBusy = false;
     function psRefreshSetStatus(text) {
       const st = document.getElementById("pkRefreshStatus");
@@ -3608,6 +3615,7 @@
         urlFb.style.display = "none";
         urlFb.textContent = "";
       }
+      pdGuideRender(document.getElementById("dGuide"), hasUrl ? pdGuideLinesFor("", s.url, tU) : []);
       const hasFile = !!s.localFileId;
       if (localBtn) {
         localBtn.style.display = hasFile ? "inline-flex" : "none";
@@ -4169,7 +4177,7 @@
         menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
         menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
         menuRefreshTitle: "🔄 최신 버전 새로고침",
-        menuRefreshSub: "현재 v1.5.9 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuRefreshSub: "현재 v1.5.10 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
         menuInviteTitle: "🎁 친구 초대하기",
         menuInviteSub: "이 앱 공유 · Beta 100 초대",
         tmSndWood: "우드블록",
@@ -4203,6 +4211,9 @@
         openMutopia: "악보 열기 (Mutopia)",
         openImslp: "악보 열기 (IMSLP)",
         openSourceTpl: "악보 열기 ({src})",
+        guideImslp: "💡 IMSLP: ① Complete Score → ② 15초 대기 → ③ Click here to continue",
+        guideMutopia: '💡 Mutopia: 열린 페이지에서 "A4 PDF" 누르면 바로 저장돼요.',
+        guideOther: "💡 열린 페이지에서 PDF·다운로드 버튼을 누르면 저장돼요.",
         pdYtBtn: "▶ 유튜브에서 듣기/보기",
         searchLabel: "🔍 악보 · 유튜브 검색",
         searchYt: "YouTube 피아노 악보 검색",
@@ -4308,7 +4319,7 @@
         menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
         menuTunerSub: "Beat practice · A4 reference · mic measure",
         menuRefreshTitle: "🔄 Force refresh (latest)",
-        menuRefreshSub: "Current v1.5.9 · Clear cache and reload (your scores and pass stay safe)",
+        menuRefreshSub: "Current v1.5.10 · Clear cache and reload (your scores and pass stay safe)",
         menuInviteTitle: "🎁 Invite a friend",
         menuInviteSub: "Share this app · Beta 100 invite",
         tmSndWood: "Woodblock",
@@ -4342,6 +4353,9 @@
         openMutopia: "Open score (Mutopia)",
         openImslp: "Open score (IMSLP)",
         openSourceTpl: "Open score ({src})",
+        guideImslp: "💡 IMSLP: ① Complete Score → ② Wait 15s → ③ Click here to continue",
+        guideMutopia: '💡 Mutopia: Tap "A4 PDF" on the opened page to download.',
+        guideOther: "💡 Tap the PDF or Download button on the opened page.",
         pdYtBtn: "▶ Listen on YouTube",
         searchLabel: "🔍 Sheet · YouTube search",
         searchYt: "Search YouTube for piano sheets",
@@ -4447,7 +4461,7 @@
         menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
         menuTunerSub: "拍子練習・A4 基準音・マイク測定",
         menuRefreshTitle: "🔄 最新版に更新",
-        menuRefreshSub: "現在 v1.5.9 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuRefreshSub: "現在 v1.5.10 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
         menuInviteTitle: "🎁 友だちを招待",
         menuInviteSub: "このアプリを共有 · Beta 100 招待",
         tmSndWood: "ウッドブロック",
@@ -4481,6 +4495,9 @@
         openMutopia: "楽譜を開く (Mutopia)",
         openImslp: "楽譜を開く (IMSLP)",
         openSourceTpl: "楽譜を開く ({src})",
+        guideImslp: "💡 IMSLP: ① Complete Score → ② 15秒待機 → ③ Click here to continue",
+        guideMutopia: '💡 Mutopia: 開いたページで「A4 PDF」を押すと保存できます。',
+        guideOther: "💡 開いたページでPDF・ダウンロードボタンを押すと保存できます。",
         pdYtBtn: "▶ YouTubeで聴く",
         searchLabel: "🔍 楽譜・YouTube検索",
         searchYt: "YouTubeでピアノ楽譜を検索",
@@ -4581,12 +4598,12 @@
       currentLang = UI_LANG[lang] ? lang : "ko";
       localStorage.setItem("ps_lang", currentLang);
       const t = UI_LANG[currentLang];
-      // v1.5.9: 헤더 타이틀·document.title — Pro 활성 시 'AZC 악보집 Pro' (KO/EN/JA), 기본은 'AZC 악보집'
+      // v1.5.10: 헤더 타이틀·document.title — Pro 활성 시 'AZC 악보집 Pro' (KO/EN/JA), 기본은 'AZC 악보집'
       if (typeof psApplyAppTitle === "function") psApplyAppTitle();
       else document.getElementById("heroTitleText").textContent = localStorage.getItem("ps_custom_title") || "AZC 악보집";
       const subEl = document.getElementById("heroSubText");
       if (subEl) subEl.textContent = t.sub;
-      // v1.5.9: 통계 카드 라벨 — 내 악보 · 연습중 · 완곡 (KO/EN/JA)
+      // v1.5.10: 통계 카드 라벨 — 내 악보 · 연습중 · 완곡 (KO/EN/JA)
       const statLabels = document.querySelectorAll(".hero-stats .stat-label");
       if (statLabels.length >= 3) {
         const statTxt = { ko: ["내 악보", "연습중", "완곡"], en: ["My Sheets", "Practicing", "Mastered"], ja: ["マイ楽譜", "練習中", "完奏"] };
@@ -4661,6 +4678,17 @@
       if (typeof renderPickleHelper === "function") renderPickleHelper();
       if (typeof ytAdApplyLang === "function") ytAdApplyLang();
       if (typeof psIconNoticeApplyLang === "function") psIconNoticeApplyLang();
+      if (pdActiveNo != null) {
+        const pdb = document.getElementById("pdBackdrop");
+        if (pdb && pdb.classList.contains("open")) openPd(pdActiveNo);
+      }
+      if (activeId != null) {
+        const dtb = document.getElementById("detailBackdrop");
+        if (dtb && dtb.classList.contains("open")) {
+          const cur = loadSongs().find(x => x.id === activeId);
+          pdGuideRender(document.getElementById("dGuide"), cur && cur.url ? pdGuideLinesFor("", cur.url, t) : []);
+        }
+      }
     }
 
     // ≡ 메뉴 시트
@@ -5036,6 +5064,36 @@
     let pdLevel = "all";
     let pdActiveNo = null;
 
+    /* v1.5.10: 외부 악보 다운로드 1줄 안내 — 실제 링크 출처(IMSLP · Mutopia · 기타)에 맞춰 문구 선택 */
+    function pdGuideLinesFor(mu, iu, tU) {
+      const out = [];
+      const isYt = (u) => /(?:youtube\.com|youtu\.be)/i.test(u);
+      const isDirectPdf = (u) => /\.pdf(?:[?#]|$)/i.test(u);
+      const pushOnce = (s) => { if (s && out.indexOf(s) < 0) out.push(s); };
+      const addUrl = (u) => {
+        const uS = u ? String(u).trim() : "";
+        if (!/^https?:\/\//i.test(uS)) return;
+        if (/imslp\.org/i.test(uS)) pushOnce(tU.guideImslp || "💡 IMSLP: ① Complete Score → ② 15초 대기 → ③ Click here to continue");
+        else if (/mutopiaproject\.org/i.test(uS)) pushOnce(tU.guideMutopia || '💡 Mutopia: 열린 페이지에서 "A4 PDF" 누르면 바로 저장돼요.');
+        else if (!isYt(uS) && !isDirectPdf(uS)) pushOnce(tU.guideOther || "💡 열린 페이지에서 PDF·다운로드 버튼을 누르면 저장돼요.");
+      };
+      addUrl(iu);
+      addUrl(mu);
+      return out;
+    }
+    function pdGuideRender(el, lines) {
+      if (!el) return;
+      el.innerHTML = "";
+      (lines || []).forEach(line => {
+        const d = document.createElement("div");
+        d.className = "pd-guide-line";
+        d.textContent = line;
+        el.appendChild(d);
+      });
+      el.hidden = !lines || !lines.length;
+      el.style.display = !lines || !lines.length ? "none" : "";
+    }
+
     function pdLicenseNote(p) {
       const tU = UI_LANG[currentLang] || UI_LANG.ko;
       if (p.s && String(p.s).indexOf("자체") === 0) return tU.pdLicOwn || "AZC가 새로 편곡한 자체 악보예요.";
@@ -5210,6 +5268,7 @@
       const pdYtHref = "https://www.youtube.com/results?search_query=" + encodeURIComponent(pdYtQ);
       links.push(`<a class="btn-ghost pd-link pd-yt" data-pd-link="yt" href="${escapeHtml(pdYtHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tU.pdYtBtn || "▶ 유튜브에서 듣기/보기")}</a>`);
       document.getElementById("pdLinks").innerHTML = links.join("");
+      pdGuideRender(document.getElementById("pdGuide"), pdGuideLinesFor(p.mu, p.iu, tU));
       document.getElementById("pdBackdrop").classList.add("open");
     }
 
@@ -5860,7 +5919,7 @@
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         refreshTitle: `🔄 최신 버전 새로고침`,
-        refreshSub: `현재 v1.5.9 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
+        refreshSub: `현재 v1.5.10 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
         refreshBusy: `최신 버전으로 새로고침 중...`,
         refreshDone: `최신 버전입니다`,
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
@@ -6000,7 +6059,7 @@
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         refreshTitle: `🔄 Force refresh (latest)`,
-        refreshSub: `Current v1.5.9 · Clear cache and reload — your scores and pass stay safe`,
+        refreshSub: `Current v1.5.10 · Clear cache and reload — your scores and pass stay safe`,
         refreshBusy: `Refreshing to the latest version...`,
         refreshDone: `You're on the latest version`,
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
@@ -6140,7 +6199,7 @@
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         refreshTitle: `🔄 最新版に更新`,
-        refreshSub: `現在 v1.5.9 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
+        refreshSub: `現在 v1.5.10 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
         refreshBusy: `最新版に更新中...`,
         refreshDone: `最新版です`,
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
@@ -6553,7 +6612,7 @@
       const bonus = (psRefStatus && psRefStatus.bonusSongs) ? (Number(psRefStatus.bonusSongs) || 0) : 0;
       return 20 + bonus;
     }
-    // v1.5.9: Pro 활성 판정 — 선물권(YT2027·AZC2027)·확장팩(평생 이용권) 모두 기존 판정(pdExpansionUnlocked/psLifetimeUnlocked) 기준
+    // v1.5.10: Pro 활성 판정 — 선물권(YT2027·AZC2027)·확장팩(평생 이용권) 모두 기존 판정(pdExpansionUnlocked/psLifetimeUnlocked) 기준
     function psIsProActive() {
       try {
         if (typeof pdExpansionUnlocked === "function" && pdExpansionUnlocked()) return true;
@@ -6561,7 +6620,7 @@
       } catch (e) {}
       return false;
     }
-    // v1.5.9: Pickle 미니앱 제목 끝 ' (내꺼)' 접미사는 document.title 동기화 때도 그대로 유지
+    // v1.5.10: Pickle 미니앱 제목 끝 ' (내꺼)' 접미사는 document.title 동기화 때도 그대로 유지
     const PS_DOC_TITLE_SUFFIX = /\(내꺼\)\s*$/.test(document.title) ? " (내꺼)" : "";
     const PS_APP_TITLE_PRO = { ko: "AZC 악보집 Pro", en: "AZC Sheet Library Pro", ja: "AZC 楽譜集 Pro" };
     function psAppTitleText() {
@@ -6598,7 +6657,7 @@
           bar.removeAttribute("role");
           bar.removeAttribute("tabindex");
         } else {
-          // v1.5.9 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내
+          // v1.5.10 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내
           bar.textContent = d.basicPlanBar || "기본 (추천 50곡 · 내 악보 20곡) · Pro: 100곡 + 내 악보 무제한";
           bar.classList.add("is-basic");
           bar.setAttribute("role", "button");
@@ -7727,7 +7786,7 @@
     })();
     psCleanRefreshUrl();
     psInitSheetRef();
-    // v1.5.9 기본(무료) 안내 줄 클릭/키보드 → 확장팩·Pro 안내 (해바 도우미 확장팩 탭)
+    // v1.5.10 기본(무료) 안내 줄 클릭/키보드 → 확장팩·Pro 안내 (해바 도우미 확장팩 탭)
     (function () {
       const bar = document.getElementById("heroLifetimeBar");
       if (!bar) return;
