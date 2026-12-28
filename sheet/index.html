@@ -1977,7 +1977,7 @@
           </button>
         </div>
       </div>
-      <div class="hero-lifetime-bar" id="heroLifetimeBar">🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능</div>
+      <div class="hero-lifetime-bar" id="heroLifetimeBar">🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능</div>
       <div class="hero-stats">
         <button class="stat-box" id="boxAll" type="button">
           <div class="stat-label">전체 악보</div>
@@ -2253,7 +2253,7 @@
         <button class="menu-item" id="btnMenuAdd" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuAddTitle">+ 악보 추가</span>
-            <span class="menu-item-sub" id="menuAddSub">새 곡을 내 악보에 추가 (무료 50곡 + 내 곡 20곡 포함)</span>
+            <span class="menu-item-sub" id="menuAddSub">새 곡을 내 악보에 추가 (무료 50곡 + 내 악보 20곡 포함)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2402,7 +2402,7 @@
           <h3 class="sh-title" id="shAppTitle">📤 이 앱 공유하기</h3>
           <span class="sh-name" id="shAppName">AZC 악보집</span>
         </div>
-        <p class="sh-msg" id="shAppMsg">무료 추천 50곡 + 내 곡 20곡, 연습 기록·메트로놈·A4 조율까지 담은 피아노 악보집이에요.</p>
+        <p class="sh-msg" id="shAppMsg">무료 추천 50곡 + 내 악보 20곡, 연습 기록·메트로놈·A4 조율까지 담은 피아노 악보집이에요.</p>
         <div class="sh-url" id="shAppUrl">https://www.azc.kr/sheet/</div>
         <div class="sh-actions">
           <button class="sh-btn primary" id="shAppCopy" type="button" aria-label="AZC 악보집 링크 복사">복사</button>
@@ -2468,9 +2468,9 @@
       <p class="icon-notice-body" id="iconNoticeBody">예전 흰색 AZC 아이콘이 그대로 보인다면, 기존 앱을 '설치 삭제'한 뒤 다시 '앱 설치'해 주세요.</p>
       <div class="icon-notice-warn" role="note">
         <div class="icon-notice-warn-title" id="iconNoticeWarnTitle">⚠️ 삭제 전 주의</div>
-        <div class="icon-notice-warn-body" id="iconNoticeWarnBody">폰에만 저장된 '내 곡'이 있다면 먼저 백업(내보내기)해 주세요.</div>
+        <div class="icon-notice-warn-body" id="iconNoticeWarnBody">폰에만 저장된 '내 악보'가 있다면 먼저 백업(내보내기)해 주세요.</div>
       </div>
-      <p class="icon-notice-note" id="iconNoticeNote">‘내 곡’과 연습 기록은 이 기기 브라우저에만 저장돼요. 내보내기 기능은 아직 없어요 — 꼭 필요한 곡은 Drive 링크를 미리 적어 두세요.</p>
+      <p class="icon-notice-note" id="iconNoticeNote">‘내 악보’와 연습 기록은 이 기기 브라우저에만 저장돼요. 내보내기 기능은 아직 없어요 — 꼭 필요한 곡은 Drive 링크를 미리 적어 두세요.</p>
       <div class="icon-notice-actions">
         <button class="btn-ghost" id="btnIconNoticeNever" type="button">다시 보지 않기</button>
         <button class="btn-primary" id="btnIconNoticeOk" type="button">확인</button>
@@ -3918,7 +3918,7 @@
     function openAddModal(opts) {
       if (currentSource === "free") applySource("mine"); // v1.5.6: 무료 추천(읽기 전용)에서도 추가 모달 → 새 곡은 내 악보에만 저장
       if (!psLifetimeUnlocked() && getCustomIds().length >= psMineFreeLimit()) {
-        showToast(pkT().giftLimitToast || "무료 내 곡 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 곡을 무제한으로 열어 보세요.");
+        showToast(pkT().giftLimitToast || "무료 내 악보 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 악보를 무제한으로 열어 보세요.");
         psOpenGiftTab();
         return;
       }
@@ -4142,7 +4142,7 @@
         langName: "한국어", sub: "Google Drive 악보 모아보기", menuTitle: "메뉴",
         guideBanner: "한눈에 보는 AZC 악보집", guideCta: "사용 가이드 ›", guideTitle: "AZC 악보집 사용 가이드",
         titleEdit: "악보장 이름 수정", titleSub: "상단 제목 변경", save: "저장",
-        menuAddTitle: "+ 악보 추가", menuAddSub: "새 곡을 내 악보에 추가 (무료 50곡 + 내 곡 20곡 포함)", support: "지원",
+        menuAddTitle: "+ 악보 추가", menuAddSub: "새 곡을 내 악보에 추가 (무료 50곡 + 내 악보 20곡 포함)", support: "지원",
         levelAuto: "자동 추천 (직접 변경 가능)",
         urlLabel: "악보 (선택)",
         urlPlaceholder: "링크 붙여넣기 (없으면 비워두세요)",
@@ -4221,7 +4221,7 @@
         pdNoteMonthUnlocked: "전체 100곡+ ({date}까지)",
         emptyMineTitle: "아직 내 악보가 없어요",
         emptyMineDesc: "＋ 버튼으로 내 악보를 추가하거나, 무료 추천 필터에서 무료 악보를 골라 보세요.",
-        emptyMineCta: "＋ 내 곡 추가하기",
+        emptyMineCta: "＋ 내 악보 추가하기",
         emptyPdCta: "무료 추천 보기",
         emptyFiltered: "조건에 맞는 악보가 없어요.",
         searchEmptyTitle: "\"{q}\" 악보가 아직 없어요.",
@@ -4265,8 +4265,8 @@
         iconNoticeTitle: "🎹 새 아이콘으로 바뀌었어요!",
         iconNoticeBody: "예전 흰색 AZC 아이콘이 그대로 보인다면, 기존 앱을 '설치 삭제'한 뒤 다시 '앱 설치'해 주세요.",
         iconNoticeWarnTitle: "⚠️ 삭제 전 주의",
-        iconNoticeWarnBody: "폰에만 저장된 '내 곡'이 있다면 먼저 백업(내보내기)해 주세요.",
-        iconNoticeNote: "‘내 곡’과 연습 기록은 이 기기 브라우저에만 저장돼요. 내보내기 기능은 아직 없어요 — 꼭 필요한 곡은 Drive 링크를 미리 적어 두세요.",
+        iconNoticeWarnBody: "폰에만 저장된 '내 악보'가 있다면 먼저 백업(내보내기)해 주세요.",
+        iconNoticeNote: "‘내 악보’와 연습 기록은 이 기기 브라우저에만 저장돼요. 내보내기 기능은 아직 없어요 — 꼭 필요한 곡은 Drive 링크를 미리 적어 두세요.",
         iconNoticeNever: "다시 보지 않기",
         iconNoticeOk: "확인",
         guides: {
@@ -4281,7 +4281,7 @@
         langName: "English", sub: "Google Drive Sheet Music Library", menuTitle: "Menu",
         guideBanner: "Piano Library Overview", guideCta: "Guide ›", guideTitle: "Piano Library Usage Guide",
         titleEdit: "Rename Library", titleSub: "Change the header title", save: "Save",
-        menuAddTitle: "+ Add sheet", menuAddSub: "Add a new song to My Sheets (50 free + 20 personal)", support: "Support",
+        menuAddTitle: "+ Add sheet", menuAddSub: "Add a new song to My Sheets (50 free + 20 My Sheets)", support: "Support",
         levelAuto: "Auto-suggested (editable)",
         urlLabel: "Sheet (optional)",
         urlPlaceholder: "Paste a link (leave blank if none)",
@@ -4351,7 +4351,7 @@
         voiceNoSpeech: "I couldn't hear what you said. Please try again.",
         cvMineShort: "Mine",
         cvPickShort: "Pick",
-        emptyMineMini: "No personal sheets yet — tap + to add one",
+        emptyMineMini: "No My Sheets yet — tap + to add one",
         titleRequired: "Please enter a title",
         pdPackLocked: "The remaining 20 songs open with the Expansion Pack (₩10,000).",
         pdNote: "50 free · 100+ with Pack",
@@ -4360,7 +4360,7 @@
         pdNoteMonthUnlocked: "All 100+ unlocked (until {date})",
         emptyMineTitle: "No sheets yet",
         emptyMineDesc: "Tap + to add your own sheet, or pick free sheet music from the Free Picks filter.",
-        emptyMineCta: "＋ Add my song",
+        emptyMineCta: "＋ Add to My Sheets",
         emptyPdCta: "Browse Free Picks",
         emptyFiltered: "No sheets match this filter.",
         searchEmptyTitle: "No sheet for \"{q}\" yet.",
@@ -4404,8 +4404,8 @@
         iconNoticeTitle: "🎹 We have a new icon!",
         iconNoticeBody: "If you still see the old white AZC icon, please 'uninstall' the existing app and 'install the app' again.",
         iconNoticeWarnTitle: "⚠️ Before you uninstall",
-        iconNoticeWarnBody: "If you have 'My songs' saved only on this phone, back them up (export) first.",
-        iconNoticeNote: "'My songs' and practice records are saved only in this device's browser. Export isn't available yet — jot down the Drive link of any song you need first.",
+        iconNoticeWarnBody: "If you have 'My Sheets' saved only on this phone, back them up (export) first.",
+        iconNoticeNote: "'My Sheets' and practice records are saved only in this device's browser. Export isn't available yet — jot down the Drive link of any song you need first.",
         iconNoticeNever: "Don't show again",
         iconNoticeOk: "OK",
         guides: {
@@ -4420,7 +4420,7 @@
         langName: "日本語", sub: "Google Drive 楽譜まとめ", menuTitle: "メニュー",
         guideBanner: "ピアノ練習帳ガイド", guideCta: "ガイド ›", guideTitle: "ピアノ楽譜・練習帳 ガイド",
         titleEdit: "タイトル編集", titleSub: "上部のタイトルを変更", save: "保存",
-        menuAddTitle: "+ 楽譜を追加", menuAddSub: "マイ曲に新しい曲を追加（無料 50曲 + マイ曲 20曲）", support: "サポート",
+        menuAddTitle: "+ 楽譜を追加", menuAddSub: "マイ楽譜に新しい曲を追加（無料 50曲 + マイ楽譜 20曲）", support: "サポート",
         levelAuto: "自動おすすめ（変更可）",
         urlLabel: "楽譜（任意）",
         urlPlaceholder: "リンクを貼り付け（なければ空欄）",
@@ -4471,9 +4471,9 @@
         searchSuffix: " ピアノ 楽譜",
         searchFreeSuffix: " 無料",
         srcAll: "すべて",
-        srcMine: "マイ曲",
+        srcMine: "マイ楽譜",
         srcFree: "無料おすすめ",
-        badgeMine: "マイ曲",
+        badgeMine: "マイ楽譜",
         badgeFree: "無料おすすめ",
         composerUnknown: "作曲者不明",
         pdLicOwn: "AZC が新しく編曲した自社楽譜です。",
@@ -4490,7 +4490,7 @@
         voiceNoSpeech: "うまく聞き取れませんでした。もう一度お話しください。",
         cvMineShort: "マイ",
         cvPickShort: "おすすめ",
-        emptyMineMini: "マイ曲はまだありません — + ボタンで追加できます",
+        emptyMineMini: "マイ楽譜はまだありません — + ボタンで追加できます",
         titleRequired: "曲名を入力してください",
         pdPackLocked: "残りの20曲は拡張パック（₩10,000）で公開されます。",
         pdNote: "無料 50曲 · 拡張パック 100曲+",
@@ -4498,8 +4498,8 @@
         pdNoteYearUnlocked: "全 100曲+ 解放済み（{date}まで）",
         pdNoteMonthUnlocked: "全 100曲+ 解放済み（{date}まで）",
         emptyMineTitle: "マイ楽譜はまだありません",
-        emptyMineDesc: "+ ボタンでマイ曲を追加するか、無料おすすめフィルターから無料楽譜を選んでください。",
-        emptyMineCta: "＋ マイ曲を追加",
+        emptyMineDesc: "+ ボタンでマイ楽譜を追加するか、無料おすすめフィルターから無料楽譜を選んでください。",
+        emptyMineCta: "＋ マイ楽譜を追加",
         emptyPdCta: "無料おすすめを見る",
         emptyFiltered: "条件に合う楽譜がありません。",
         searchEmptyTitle: "「{q}」の楽譜はまだありません。",
@@ -4543,14 +4543,14 @@
         iconNoticeTitle: "🎹 新しいアイコンに変わりました！",
         iconNoticeBody: "以前の白いAZCアイコンがそのまま表示される場合は、既存のアプリを「インストール削除」してから、もう一度「アプリをインストール」してください。",
         iconNoticeWarnTitle: "⚠️ 削除前の注意",
-        iconNoticeWarnBody: "スマホにのみ保存された「マイ曲」がある場合は、先にバックアップ（エクスポート）してください。",
-        iconNoticeNote: "「マイ曲」と練習記録はこの端末のブラウザにのみ保存されます。エクスポート機能はまだありません — 必要な曲はDriveリンクを控えておいてください。",
+        iconNoticeWarnBody: "スマホにのみ保存された「マイ楽譜」がある場合は、先にバックアップ（エクスポート）してください。",
+        iconNoticeNote: "「マイ楽譜」と練習記録はこの端末のブラウザにのみ保存されます。エクスポート機能はまだありません — 必要な曲はDriveリンクを控えておいてください。",
         iconNoticeNever: "今後表示しない",
         iconNoticeOk: "確認",
         guides: {
-          list: `<div class="guide-card"><div class="guide-card-title">1. リスト・検索</div>上部の<b>すべて · マイ曲 · 無料おすすめ</b>フィルターで絞り込みます。マイ曲ではカード（全体・練習中・完奏）やジャンル・難易度チップ、検索欄が使えます。</div>`,
+          list: `<div class="guide-card"><div class="guide-card-title">1. リスト・検索</div>上部の<b>すべて · マイ楽譜 · 無料おすすめ</b>フィルターで絞り込みます。マイ楽譜ではカード（全体・練習中・完奏）やジャンル・難易度チップ、検索欄が使えます。</div>`,
           practice: `<div class="guide-card"><div class="guide-card-title">2. 練習回数・難易度・メモ</div>曲を開いて状態・難易度・<b>+1 今日の練習</b>・BPMメモを保存できます。</div><div class="guide-card"><div class="guide-card-title">練習進行モード（速度・採点）</div>ゆっくり(60)・ふつう(90)・はやい(120)と16/24/32区間を選択できます。<br>• 楽譜写真を読み込むと左上から145%ズームで自動スクロール。<br>• 通過した区間は<b>青</b>、ミス・遅れボタンやマスをタッチで<b>赤</b>に記録！<br>• 終了時に<b>青/赤の数・%</b>と5段階評価（🏆 🌟 👏 💪 🐢）が表示されます。</div>`,
-          add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜の追加</div><b>すべて · マイ曲</b>で右上の <b>+</b> を押し、<b>曲名だけでも</b>保存できます。<br>• <b>📋 貼り付け</b>: クリップボードのリンクを1タップで入力<br>• <b>📁 PDF・写真を追加</b>: 端末の PDF・写真を保存してオフラインでも閲覧<br>• リンクもファイルもない場合は、詳細画面の <b>YouTube・無料楽譜検索</b> をご利用ください。</div>`,
+          add: `<div class="guide-card"><div class="guide-card-title">3. 楽譜の追加</div><b>すべて · マイ楽譜</b>で右上の <b>+</b> を押し、<b>曲名だけでも</b>保存できます。<br>• <b>📋 貼り付け</b>: クリップボードのリンクを1タップで入力<br>• <b>📁 PDF・写真を追加</b>: 端末の PDF・写真を保存してオフラインでも閲覧<br>• リンクもファイルもない場合は、詳細画面の <b>YouTube・無料楽譜検索</b> をご利用ください。</div>`,
           settings: `<div class="guide-card"><div class="guide-card-title">4. 言語・お問い合わせ</div>右上の<b>≡</b>メニューで<b>한국어 · English · 日本語</b>切替、タイトル変更、不具合の報告・ご意見の送信、アプリ情報のコピーができます。</div>`,
           install: `<div class="guide-card"><a class="azc-app-link" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener"><img src="icon-192.png" alt="" width="56" height="56"><span class="txt"><span class="nm">AZC 楽譜集</span><span class="url">www.azc.kr/sheet/</span></span><span class="go" aria-hidden="true">↗</span></a><div class="guide-card-title">5. 📲 アプリとしてインストール（Android・iPhone・PC）</div><div><b>一度インストールすれば、ホーム画面のアイコンから本物のアプリのようにすぐ開けます。</b><br>• <b>Android・Galaxy（Chrome）</b>: 右上の <b>⋮</b> → <b>ホーム画面に追加</b>（または <b>アプリをインストール</b>）→ 追加！<br>• <b>iPhone（Safari）</b>: 下の <b>□↑</b>（共有）→ <b>ホーム画面に追加</b> → 追加！<br>• <b>PC（Chrome・Edge）</b>: アドレスバー右の <b>⊕（インストール）</b> アイコン → インストール後、<b>タスクバーのアイコンを右クリック →「タスクバーにピン留め」</b>！</div><div><button class="btn-primary guide-install-btn" type="button" data-install-cta="1">📲 今すぐインストール</button></div><span class="card-cap">https://www.azc.kr/sheet/ を開いて一度インストールすれば、本物のアプリのようにアイコンからすぐ開けます！</span></div>`
         }
@@ -5840,19 +5840,19 @@
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
         faqNoMatch: `찾는 답이 없나요? 아래 피클에서 직접 물어보세요!`,
         faq: [
-          { keys: ["초록", "초록 바", "등록", "활성화", "회원가입", "가입", "상단", "선물", "선물 링크", "자동 등록", "무료"], q: `상단 초록 바가 뜨면 등록된 건가요? 회원가입을 또 해야 하나요?`, a: `네, 초록 바가 떴다면 이미 등록(적용) 완료된 상태입니다!\n따로 아이디·비밀번호 회원가입이나 코드를 다시 입력할 필요 없이, 선물 링크를 누른 순간 이 브라우저에 자동 등록되어 바로 내 곡 무제한을 쓰실 수 있어요.` },
+          { keys: ["초록", "초록 바", "등록", "활성화", "회원가입", "가입", "상단", "선물", "선물 링크", "자동 등록", "무료"], q: `상단 초록 바가 뜨면 등록된 건가요? 회원가입을 또 해야 하나요?`, a: `네, 초록 바가 떴다면 이미 등록(적용) 완료된 상태입니다!\n따로 아이디·비밀번호 회원가입이나 코드를 다시 입력할 필요 없이, 선물 링크를 누른 순간 이 브라우저에 자동 등록되어 바로 내 악보 무제한을 쓰실 수 있어요.` },
           { keys: ["언제까지", "언제", "만료", "유효", "유효기간", "1년", "1개월", "30일", "365일", "yt2027", "azc2027", "기간", "마감", "선물", "무료"], q: `언제까지 무료로 쓸 수 있나요?`, a: `2027년 1월 31일까지 선물 링크로 등록하시면 됩니다.\nYT2027·AZC2027 모두 등록일+1년 동안 무료로 사용 가능하며, 정확한 만료 날짜는 ≡ 메뉴 안 선물 카드에서 바로 확인하실 수 있어요.\n기간이 끝나도 저장해 둔 악보·연습 기록은 그대로 남고 기본 무료로 조용히 전환돼요. 선물 링크를 다시 열면 오늘부터 1년으로 자연 연장돼요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr` },
           { keys: ["업데이트", "최신 버전", "최신버전", "새 버전", "새버전", "구버전", "구 버전", "옛 버전", "옛버전", "버전", "새로고침", "강력 새로고침", "강력새로고침", "캐시", "캐시 삭제", "안 바뀜", "안바뀜", "바뀌지 않", "update", "refresh", "cache", "latest", "new version", "old version", "version", "更新", "最新版", "キャッシュ", "リロード", "再読み込み"], q: `앱이 예전 버전 그대로일 때 어떻게 최신 버전으로 바꾸나요?`, a: `≡ 메뉴 맨 위의 「🔄 최신 버전 새로고침」 버튼을 한 번 누르면 돼요.\n캐시만 비우고 다시 열기 때문에 저장된 내 악보·연습 기록·이용권은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키를 몰라도 괜찮아요.\n이 도우미 창 안의 「🔄 최신 버전 새로고침」 버튼도 똑같이 동작해요.` },
         ],
-        viz: {"freeTitle": "무료로 지금 바로 — 무료 추천 50곡 + 내 곡 20곡", "freeAria": "무료 추천 50곡과 내 곡 20곡 무료", "freePd": "무료 추천", "freeMine": "내 곡", "freeNote": "무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 지금 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["무료 추천 100곡+", "내 곡 무제한", "PC↔폰 동기화"]},
+        viz: {"freeTitle": "무료로 지금 바로 — 무료 추천 50곡 + 내 악보 20곡", "freeAria": "무료 추천 50곡과 내 악보 20곡 무료", "freePd": "무료 추천", "freeMine": "내 악보", "freeNote": "무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 지금 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)이에요.", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents 양호 · 🔴 ±20 cents 이상이면 조율이 필요해요.", "a4Aria": "A4 440Hz 기준 ±20 cents 녹색·빨간 게이지", "packTitle": "일시불 확장팩", "packPrice": "₩10,000", "packTag": "2027년 정식 오픈 예정 · 수요 조사", "packItems": ["무료 추천 100곡+", "내 악보 무제한", "PC↔폰 동기화"]},
         aboutTitle: `해바가 알려주는 AZC 악보집`,
         aboutIntro: `AZC 악보집은 피아노 악보를 모아 두고 연습 상태·난이도·연습 횟수를 기록하는 악보장이에요. 아래 핵심만 알면 금방 익숙해져요.`,
         aboutCards: [
           { t: `무료 악보 — 무료 추천 50곡`, d: `무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5)을 무료로 이용해요. 확장팩에서 무료 추천 악보 전체 100곡+(입문 25 · 초급 25 · 중급 25 · 고급 25)가 열려요.` },
-          { t: `내 곡 20곡 무료`, d: `내 악보 탭에서 내가 추가한 내 곡 20곡까지 무료로 이용해요. 확장팩이 열리면 내 곡은 무제한이 돼요.` },
+          { t: `내 악보 20곡 무료`, d: `내 악보 탭에서 내가 추가한 내 악보 20곡까지 무료로 이용해요. 확장팩이 열리면 내 악보는 무제한이 돼요.` },
           { t: `난이도별 연습`, d: `🌱 입문 · 📘 초급 · 🔥 중급 · 👑 고급 난이도 배지와 연습중·완곡 상태, +1 오늘 연습 횟수, BPM·마디 메모를 기록해요. 연습 진행 모드(느리게 60 · 보통 90 · 빠르게 120)로 속도와 채점도 해 볼 수 있어요.` },
           { t: `A4 마이크 피치 조율 측정기`, d: `곡 상세창의 🥁 메트로놈 · 🎹 조율 (A키)에서 🎤 내 피아노 A4 측정을 누르면 마이크로 A4 건반 소리를 들어 기준음과 비교해요. ±20 cents 이상 어긋나면 빨간색으로 "조율이 필요합니다"라고 알려 드려요.` },
-          { t: `확장팩 (2027년 정식 오픈 예정 · 수요 조사)`, d: `무료 추천 악보 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 확장팩 안내 탭에서 수요 조사에 참여할 수 있어요.` },
+          { t: `확장팩 (2027년 정식 오픈 예정 · 수요 조사)`, d: `무료 추천 악보 전체 100곡+ · 내 악보 무제한 · PC↔폰 암호화 동기화가 열려요. 확장팩 안내 탭에서 수요 조사에 참여할 수 있어요.` },
           { t: `최신 버전으로 새로고침 (🔄 버튼)`, d: `해바 도우미 위쪽의 「🔄 최신 버전 새로고침」 버튼을 한 번 누르면 캐시만 비우고 최신 버전으로 다시 열어요. 저장된 내 악보·연습 기록·이용권은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키는 필요 없어요.` }
         ],
         tuneTitle: `A4 조율 · 연습 사용법`,
@@ -5869,10 +5869,10 @@
           { t: `영통피아노조율 연결`, d: `조율 문의·예약: 0507-1454-1109 (영통피아노조율). 아래 버튼을 누르면 바로 전화 연결돼요.` }
         ],
         tuneCall: `📞 0507-1454-1109 영통피아노조율에 조율 문의`,
-        packBadge: `🎁 현재 무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡을 무료로 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)입니다.`,
+        packBadge: `🎁 현재 무료 추천 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 악보 20곡을 무료로 이용 중이에요. 확장팩은 2027년 정식 오픈 예정(수요 조사)입니다.`,
         packCardName: `일시불 확장팩`,
         packCardPrice: `예정가 ₩10,000`,
-        packCardDesc: `무료 추천 악보 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화`,
+        packCardDesc: `무료 추천 악보 전체 100곡+ · 내 악보 무제한 · PC↔폰 암호화 동기화`,
         packCardCta: `지금 결제 금액 ₩0 · 수요 조사 신청 ›`,
         packNotice: `정식 오픈(2027년) 전까지 실제 결제는 전혀 없으며, 확장팩을 원하시는지 수요만 파악합니다. (정식 오픈 시 가격은 변동될 수 있어요.)`,
         packConfirmNotice: `지금은 수요 조사 신청(결제 없음)만 기록되며 실제 결제와 확장팩 이용 권한은 아직 이루어지지 않습니다.`,
@@ -5890,7 +5890,7 @@
         packDoneDesc: `지금은 결제가 전혀 없으며 실제 결제와 확장팩 이용 권한은 아직 이루어지지 않았습니다. 정식 오픈(2027년) 때 안내드릴게요. 빠른 확인을 원하시면 contact@azc.kr로 문의해 주세요.`,
         mailBtn: `✉️ contact@azc.kr로 수요 조사 신청 메일 보내기`,
         mailSubject: `[AZC 악보집] 일시불 확장팩 수요 조사 신청(결제 없음)`,
-        mailBody: `안녕하세요, AZC 악보집 일시불 확장팩 수요 조사 신청(결제 없음)합니다.\n\n- 상품: 일시불 확장팩 (무료 추천 악보 전체 100곡+ · 내 곡 무제한 · PC↔폰 암호화 동기화)\n- 정식 오픈 예정가: ₩10,000 (일시불)\n- 지금 결제 금액: ₩0 (수요 조사 신청 · 결제 없음)\n- 신청 이메일: {email}\n- 신청 시각: {time}`,
+        mailBody: `안녕하세요, AZC 악보집 일시불 확장팩 수요 조사 신청(결제 없음)합니다.\n\n- 상품: 일시불 확장팩 (무료 추천 악보 전체 100곡+ · 내 악보 무제한 · PC↔폰 암호화 동기화)\n- 정식 오픈 예정가: ₩10,000 (일시불)\n- 지금 결제 금액: ₩0 (수요 조사 신청 · 결제 없음)\n- 신청 이메일: {email}\n- 신청 시각: {time}`,
         copyBtn: `📋 신청 내용 복사 (네이버메일 등)`,
         copyHint: `네이버·다음 등 웹메일을 쓰시면 「신청 내용 복사」 후 contact@azc.kr로 붙여 넣어 보내 주세요.`,
         copyToast: `신청 내용을 복사했어요! 네이버 메일 등에 붙여 넣어 보내 주세요.`,
@@ -5906,16 +5906,16 @@
         inviteCopyAria: `초대 링크 복사`,
         inviteCopied: `초대 링크를 복사했어요`,
         inviteCopyFail: `복사에 실패했어요. 링크를 길게 눌러 복사해 주세요.`,
-        inviteStatusFmt: `이번 달 초대: {n} / {cap}명 · 무료 내 곡 +{x}곡`,
+        inviteStatusFmt: `이번 달 초대: {n} / {cap}명 · 무료 내 악보 +{x}곡`,
         inviteShareTitle: `AZC 악보집 — 친구 초대`,
         inviteShareText: `이 링크로 접속하면 초대가 자동으로 적용돼요 (코드 입력 없음).`,
         refWelcomeToast: `친구 초대로 접속했어요! (자동 적용 완료)`,
-        inviteEventDesc: `친구 1명을 초대해 가입하면 내 곡 한도 +5곡이 추가돼요! (월 최대 5명 = +25곡, 정식 오픈 후 확장팩 무료 미션과 연계 예정)`,
+        inviteEventDesc: `친구 1명을 초대해 가입하면 내 악보 한도 +5곡이 추가돼요! (월 최대 5명 = +25곡, 정식 오픈 후 확장팩 무료 미션과 연계 예정)`,
         inviteEventNote: `초대는 링크 접속만으로 자동 기록돼요. (정식 오픈 전까지 보상 반영은 수동 처리 · 결제 없음)`,
         inviteTip: `더 세부적인 설명은 피클을 활용하세요.`,
         inviteBtn: `🎁 피클 무료 시작하기`,
         giftTitle: `🎁 선물 코드로 활성화`,
-        giftDesc: `영통피아노조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000)을 선물 코드로 등록일부터 1년 무료로 이용하실 수 있어요. (내 곡 무제한)`,
+        giftDesc: `영통피아노조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000)을 선물 코드로 등록일부터 1년 무료로 이용하실 수 있어요. (내 악보 무제한)`,
         giftPlaceholder: `YT-XXXX-XXXX`,
         giftBtn: `활성화`,
         giftBusy: `확인 중…`,
@@ -5923,10 +5923,10 @@
         giftExample: `예) 부모님이 받으신 경우, 1회용 코드이므로 실제 사용하실 자녀분 핸드폰으로 링크를 전달해 열어 활성화해 주세요. (부모님 폰에서 먼저 누르시면 자녀분 폰에서는 '이미 사용됨'으로 뜹니다.)`,
         giftUrlBanner: `🎁 선물 코드가 입력되었어요. 실제 사용하실 기기(예: 자녀분 폰)인지 확인 후 [활성화]를 눌러 주세요.`,
         giftOnTitle: `🎁 1년 무료 사용권 적용 완료 · 사용 중`,
-        giftOnDesc: `조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000) 무료 이용권이 이 기기에 적용되었어요. 내 곡이 무제한으로 열려요.`,
+        giftOnDesc: `조율 고객 감사 선물 — 정식 유료화 예정 확장팩(₩10,000) 무료 이용권이 이 기기에 적용되었어요. 내 악보가 무제한으로 열려요.`,
         giftOnCode: `등록 코드: {code}`,
         giftBadgeOn: `🎁 1년 무료 사용권 적용 완료 · 사용 중`,
-        giftHeroBar: `🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능`,
+        giftHeroBar: `🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능`,
         giftMenuTitle: `🎁 선물 코드로 활성화`,
         giftMenuSub: `조율 고객 감사 선물 · 1년 무료 이용권`,
         giftErrInvalid: `유효하지 않은 코드입니다. 코드를 다시 확인해 주세요.`,
@@ -5934,8 +5934,8 @@
         giftErrRevoked: `사용 중지된 코드입니다.`,
         giftErrNet: `확인에 실패했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.`,
         giftErrNetMini: `확인에 실패했어요. 미니앱에서는 연결이 제한될 수 있으니 azc.kr/sheet/ 웹에서 같은 코드를 입력해 주세요.`,
-        giftOkToast: `🎁 1년 무료 사용권 적용 완료! 내 곡 무제한 사용 중`,
-        giftLimitToast: `무료 내 곡 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 곡을 무제한으로 열어 보세요.`,
+        giftOkToast: `🎁 1년 무료 사용권 적용 완료! 내 악보 무제한 사용 중`,
+        giftLimitToast: `무료 내 악보 20곡 한도에 도달했어요. 확장팩 선물 코드로 내 악보를 무제한으로 열어 보세요.`,
         giftStepsAria: `선물 코드 사용 순서: 1 부모님 폰에서 받기, 2 자녀분 폰에서 열기, 3 1년 무료 사용권 적용 완료`,
         giftGs1Title: `1. 부모님 폰 — 링크 받기`,
         giftGs1Sub: `카톡·문자로 선물 링크 받기`,
@@ -5945,21 +5945,21 @@
         giftGs2Sub: `링크 열기 → 「🎁 선물 코드로 활성화」에서 [활성화] 1번 탭`,
         giftGsArrowDone: `완료`,
         giftGs3Title: `3. 1년 무료 사용권 적용 완료`,
-        giftGs3Sub: `🎁 내 곡 무제한 초록 배지 ON!`,
+        giftGs3Sub: `🎁 내 악보 무제한 초록 배지 ON!`,
         giftCampaignOk: `🎁 영통피아노조율 새해 선물! AZC 악보집 확장팩 적용 완료! (2027-01-31까지 등록 무료)`,
         giftCampaignExpired: `새해 선물 코드(YT2027) 등록 기간이 끝났어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
-        giftYearBadge: `🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)`,
+        giftYearBadge: `🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 (등록일+1년)`,
         giftYearOnTitle: `🎁 1년 무료 사용권 적용 완료 · 사용 중`,
-        giftYearOnDesc: `영통피아노조율 새해 선물 — 확장팩(₩10,000)을 1년 무료로 이용할 수 있어요. ({date}까지 · 내 곡 무제한)`,
+        giftYearOnDesc: `영통피아노조율 새해 선물 — 확장팩(₩10,000)을 1년 무료로 이용할 수 있어요. ({date}까지 · 내 악보 무제한)`,
         giftYearMenuSub: `조율 고객 감사 선물 · 1년 무료 이용권 ({date}까지)`,
         giftYearToast: `🎁 영통피아노조율 새해 선물! AZC 악보집 1년 무료 확장팩 적용 완료 · 사용 중 ({date}까지)`,
         giftYearExpiredToast: `🎁 1년 무료 혜택이 끝나 기본 무료로 전환됐어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
         giftRenewedToast: `선물 혜택이 연장되었어요! ({date}까지 · 기존 악보 그대로)`,
         giftEndedNote: `이전 선물 혜택이 끝나 기본 무료로 이용 중이에요. 저장해 둔 악보·연습 기록은 그대로예요. 새 선물 링크를 다시 받으면 오늘부터 1년으로 연장돼요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
         giftMonthCampaignExpired: `새해 선물 코드(AZC2027) 등록 기간이 끝났어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
-        giftMonthBadge: `🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)`,
+        giftMonthBadge: `🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 (등록일+1년)`,
         giftMonthOnTitle: `🎁 1년 무료 사용권 적용 완료 · 사용 중!`,
-        giftMonthOnDesc: `AZC 새해 선물 — 확장팩(₩10,000)을 1년 무료로 이용할 수 있어요. ({date}까지 · 내 곡 무제한)`,
+        giftMonthOnDesc: `AZC 새해 선물 — 확장팩(₩10,000)을 1년 무료로 이용할 수 있어요. ({date}까지 · 내 악보 무제한)`,
         giftMonthMenuSub: `AZC 새해 선물 · 1년 무료 이용권 ({date}까지)`,
         giftMonthToast: `🎁 새해 선물! AZC 악보집 1년 무료 사용권 적용 완료 · 사용 중! ({date}까지)`,
         giftMonthExpiredToast: `🎁 1년 무료 혜택이 끝나 기본 무료로 전환됐어요. 저장해 둔 악보·연습 기록은 그대로예요. 문의·연장: AZC 앱 '≡ → 의견 보내기' 또는 contact@azc.kr`,
@@ -5978,19 +5978,19 @@
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
         faqNoMatch: `No answer found? Ask Pickle directly below!`,
         faq: [
-          { keys: ["green", "green bar", "register", "registered", "registration", "sign up", "signup", "sign-up", "activate", "activation", "already", "gift", "gift link", "free"], q: `Does the green bar at the top mean I'm registered? Do I need to sign up again?`, a: `Yes — if the green bar is showing, you are already registered (applied)!\nNo separate ID/password sign-up or re-entering the code is needed. The moment you tap the gift link, it is registered automatically in this browser and you can use unlimited own songs right away.` },
+          { keys: ["green", "green bar", "register", "registered", "registration", "sign up", "signup", "sign-up", "activate", "activation", "already", "gift", "gift link", "free"], q: `Does the green bar at the top mean I'm registered? Do I need to sign up again?`, a: `Yes — if the green bar is showing, you are already registered (applied)!\nNo separate ID/password sign-up or re-entering the code is needed. The moment you tap the gift link, it is registered automatically in this browser and you can use unlimited My Sheets right away.` },
           { keys: ["how long", "until", "when", "expire", "expires", "expiry", "expiration", "1 year", "one year", "1 month", "one month", "30 days", "365 days", "yt2027", "azc2027", "period", "gift", "free"], q: `How long can I use it for free?`, a: `Register through the gift link by January 31, 2027.\nBoth YT2027 and AZC2027 give 1 year from registration. You can check the exact expiry date right in the gift card inside the ≡ menu.\nWhen it ends, your saved sheets and practice records stay and the app quietly returns to the free plan. Open the gift link again and it renews for 1 year from that day. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr` },
           { keys: ["update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "not changing", "still old", "更新", "最新版", "キャッシュ", "リロード"], q: `The app still looks like an old version — how do I get the latest one?`, a: `Tap 「🔄 Force refresh (latest)」 at the top of the ≡ menu once.\nIt only clears the cache and reloads, so your saved scores, practice records and pass stay exactly as they are. No keyboard shortcut like Ctrl+Shift+R needed.\nThe 「🔄 Force refresh (latest)」 button inside this helper does the same.` },
         ],
-        viz: {"freeTitle": "Free right now — Free Picks 50 songs + 20 of your own", "freeAria": "50 Free Picks songs and 20 own songs free", "freePd": "Free Picks", "freeMine": "My songs", "freeNote": "Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) are available now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["Free Picks 100+ songs", "Unlimited own songs", "PC↔phone sync"]},
+        viz: {"freeTitle": "Free right now — Free Picks 50 songs + 20 My Sheets", "freeAria": "50 Free Picks songs and 20 My Sheets free", "freePd": "Free Picks", "freeMine": "My Sheets", "freeNote": "Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) are available now. The Expansion Pack is planned for 2027 (demand survey).", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents is good · 🔴 ±20 cents or more needs tuning.", "a4Aria": "A4 440Hz ±20 cents green/red gauge", "packTitle": "One-time Expansion Pack", "packPrice": "₩10,000", "packTag": "Planned for 2027 · demand survey", "packItems": ["Free Picks 100+ songs", "Unlimited My Sheets", "PC↔phone sync"]},
         aboutTitle: `Haeba explains AZC Sheet music`,
         aboutIntro: `AZC Sheet music is your piano sheet library where you keep scores and record practice status, difficulty and practice counts. These few points are all you need to get started.`,
         aboutCards: [
           { t: `Free scores — Free Picks 50 songs`, d: `Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5). The Expansion Pack opens all Free Picks 100+ songs (Intro 25 · Beginner 25 · Intermediate 25 · Advanced 25).` },
-          { t: `20 of your own songs free`, d: `In the My Sheets tab, you can use up to 20 of your own songs for free. The Expansion Pack opens unlimited own songs.` },
+          { t: `20 My Sheets free`, d: `In the My Sheets tab, you can use up to 20 My Sheets for free. The Expansion Pack opens unlimited My Sheets.` },
           { t: `Practice by difficulty`, d: `🌱 Intro · 📘 Beginner · 🔥 Intermediate · 👑 Advanced badges, practicing/mastered status, +1 practice count and BPM/bar notes. Practice mode (Slow 60 · Normal 90 · Fast 120) adds speed and scoring.` },
           { t: `A4 mic pitch tuner`, d: `In a song's detail sheet, tap 🥁 Metronome · 🎹 Tuning (A key) → 🎤 Measure my piano's A4. It listens to the A4 key and compares it with the reference; if it is off by ±20 cents or more it turns red and says "Tuning needed".` },
-          { t: `Expansion Pack (official launch planned for 2027 · demand survey)`, d: `All Free Picks 100+ songs · unlimited own songs · encrypted PC↔phone sync. You can join the demand survey on the Expansion Pack tab.` },
+          { t: `Expansion Pack (official launch planned for 2027 · demand survey)`, d: `All Free Picks 100+ songs · unlimited My Sheets · encrypted PC↔phone sync. You can join the demand survey on the Expansion Pack tab.` },
           { t: `Refresh to the latest version (🔄 button)`, d: `Tap the 「🔄 Force refresh (latest)」 button at the top of the Haeba helper once — it clears only the cache and reopens the latest version. Your scores, practice records and pass stay exactly as they are. No Ctrl+Shift+R shortcut needed.` }
         ],
         tuneTitle: `A4 tuning · practice guide`,
@@ -6007,10 +6007,10 @@
           { t: `Youngtong Piano Tuning`, d: `Tuning inquiries · booking: 0507-1454-1109 (Youngtong Piano Tuning). The button below dials right away.` }
         ],
         tuneCall: `📞 Call Youngtong Piano Tuning (0507-1454-1109)`,
-        packBadge: `🎁 You are currently using Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) + 20 of your own songs. The Expansion Pack is planned to launch officially in 2027 (demand survey).`,
+        packBadge: `🎁 You are currently using Free Picks 50 songs (Intro 20 · Beginner 20 · Intermediate 5 · Advanced 5) + 20 My Sheets. The Expansion Pack is planned to launch officially in 2027 (demand survey).`,
         packCardName: `One-time Expansion Pack`,
         packCardPrice: `Planned price ₩10,000`,
-        packCardDesc: `All Free Picks 100+ songs · unlimited own songs · encrypted PC↔phone sync`,
+        packCardDesc: `All Free Picks 100+ songs · unlimited My Sheets · encrypted PC↔phone sync`,
         packCardCta: `Pay now ₩0 · Join the demand survey ›`,
         packNotice: `No payment is taken until the official launch in 2027 — we are only gauging interest in the Expansion Pack. (Prices may change at launch.)`,
         packConfirmNotice: `For now only your demand-survey request (no payment) is recorded. No payment is taken and no Expansion Pack access is granted yet.`,
@@ -6028,7 +6028,7 @@
         packDoneDesc: `No payment has been taken and no Expansion Pack access is granted yet. We'll let you know at official launch (2027). For a quick check, write to contact@azc.kr.`,
         mailBtn: `✉️ Email contact@azc.kr about the demand survey`,
         mailSubject: `[AZC Sheet music] One-time Expansion Pack demand survey request (no payment)`,
-        mailBody: `Hello, I would like to submit a demand survey request for the AZC Sheet music one-time Expansion Pack (no payment).\n\n- Product: One-time Expansion Pack (all Free Picks 100+ songs · unlimited own songs · encrypted PC↔phone sync)\n- Planned launch price: ₩10,000 (one-time)\n- Pay now: ₩0 (survey request · no payment)\n- Email: {email}\n- Requested at: {time}`,
+        mailBody: `Hello, I would like to submit a demand survey request for the AZC Sheet music one-time Expansion Pack (no payment).\n\n- Product: One-time Expansion Pack (all Free Picks 100+ songs · unlimited My Sheets · encrypted PC↔phone sync)\n- Planned launch price: ₩10,000 (one-time)\n- Pay now: ₩0 (survey request · no payment)\n- Email: {email}\n- Requested at: {time}`,
         copyBtn: `📋 Copy request details (Naver Mail, etc.)`,
         copyHint: `Using Naver, Daum or another webmail? Tap "Copy request details" and paste it to contact@azc.kr.`,
         copyToast: `Request details copied! Paste them into Naver Mail and send to contact@azc.kr.`,
@@ -6044,16 +6044,16 @@
         inviteCopyAria: `Copy invite link`,
         inviteCopied: `Invite link copied`,
         inviteCopyFail: `Copy failed. Long-press the link to copy it.`,
-        inviteStatusFmt: `This month's invites: {n} / {cap} · +{x} free own songs`,
+        inviteStatusFmt: `This month's invites: {n} / {cap} · +{x} free My Sheets`,
         inviteShareTitle: `AZC Sheet music — invite a friend`,
         inviteShareText: `Open this link and the invite is applied automatically (no code to type).`,
         refWelcomeToast: `You joined via a friend's invite! (Applied automatically)`,
-        inviteEventDesc: `For each friend who joins through your invite, your own-song limit grows by +5 songs! (up to 5 friends a month = +25 songs · planned to link with a free Expansion Pack mission after launch)`,
+        inviteEventDesc: `For each friend who joins through your invite, your My Sheets limit grows by +5 songs! (up to 5 friends a month = +25 songs · planned to link with a free Expansion Pack mission after launch)`,
         inviteEventNote: `Invites are recorded automatically when a friend opens your link. (Rewards are applied manually before official launch · no payment)`,
         inviteTip: `Use Pickle for more detailed explanations.`,
         inviteBtn: `🎁 Try Pickle for Free`,
         giftTitle: `🎁 Activate with a Gift Code`,
-        giftDesc: `A thank-you gift from Yeongtong Piano Tuning — enter a gift code to enjoy the planned ₩10,000 Expansion Pack free for 1 year from registration. (Unlimited own songs)`,
+        giftDesc: `A thank-you gift from Yeongtong Piano Tuning — enter a gift code to enjoy the planned ₩10,000 Expansion Pack free for 1 year from registration. (Unlimited My Sheets)`,
         giftPlaceholder: `YT-XXXX-XXXX`,
         giftBtn: `Activate`,
         giftBusy: `Checking…`,
@@ -6061,10 +6061,10 @@
         giftExample: `e.g. If a parent received it: the code works only once, so forward the link to your child's phone and open and activate it there. (If it is tapped first on the parent's phone, the child's phone will show 'already used'.)`,
         giftUrlBanner: `🎁 Your gift code is filled in. Please check this is the device that will use it (e.g. your child's phone), then tap [Activate].`,
         giftOnTitle: `🎁 1-year free pass applied · In use`,
-        giftOnDesc: `Thank-you gift — your free pass for the planned ₩10,000 Expansion Pack is active on this device. Unlimited own songs are unlocked.`,
+        giftOnDesc: `Thank-you gift — your free pass for the planned ₩10,000 Expansion Pack is active on this device. Unlimited My Sheets are unlocked.`,
         giftOnCode: `Registered code: {code}`,
         giftBadgeOn: `🎁 1-year free pass applied · In use`,
-        giftHeroBar: `🎁 1-year free pass applied · Unlimited songs available`,
+        giftHeroBar: `🎁 1-year free pass applied · Unlimited My Sheets available`,
         giftMenuTitle: `🎁 Activate with a Gift Code`,
         giftMenuSub: `Thank-you gift for tuning customers · 1-year free pass`,
         giftErrInvalid: `Invalid code. Please check the code again.`,
@@ -6072,8 +6072,8 @@
         giftErrRevoked: `This code has been revoked.`,
         giftErrNet: `Could not verify. Check your internet connection and try again.`,
         giftErrNetMini: `Could not verify. The mini-app may be offline — enter the same code at azc.kr/sheet/ on the web.`,
-        giftOkToast: `🎁 1-year free pass applied! Unlimited own songs active`,
-        giftLimitToast: `You've reached the free limit of 20 own songs. Unlock unlimited own songs with an Expansion Pack gift code.`,
+        giftOkToast: `🎁 1-year free pass applied! Unlimited My Sheets active`,
+        giftLimitToast: `You've reached the free limit of 20 My Sheets. Unlock unlimited My Sheets with an Expansion Pack gift code.`,
         giftStepsAria: `Gift code steps: 1 receive on the parent's phone, 2 open on the child's phone, 3 1-year free pass applied`,
         giftGs1Title: `1. Parent's phone — receive the link`,
         giftGs1Sub: `Receive the gift link by KakaoTalk or text`,
@@ -6083,21 +6083,21 @@
         giftGs2Sub: `Open the link → tap [Activate] once in 「🎁 Activate with a Gift Code」`,
         giftGsArrowDone: `Done`,
         giftGs3Title: `3. 1-year free pass applied`,
-        giftGs3Sub: `🎁 Unlimited own songs — green badge ON!`,
+        giftGs3Sub: `🎁 Unlimited My Sheets — green badge ON!`,
         giftCampaignOk: `🎁 Yeongtong Piano Tuning New Year gift! The AZC Sheet Expansion Pack is now applied. (Free registration until 2027-01-31)`,
         giftCampaignExpired: `The New Year gift code (YT2027) registration period has ended. Your saved sheets and practice records are all still here. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
-        giftYearBadge: `🎁 1-year free pass applied · Unlimited songs available (1 year from activation)`,
+        giftYearBadge: `🎁 1-year free pass applied · Unlimited My Sheets available (1 year from activation)`,
         giftYearOnTitle: `🎁 1-year free pass applied · In use`,
-        giftYearOnDesc: `Yeongtong Piano Tuning New Year gift — the ₩10,000 Expansion Pack is free for 1 year on this device. (until {date} · unlimited own songs)`,
+        giftYearOnDesc: `Yeongtong Piano Tuning New Year gift — the ₩10,000 Expansion Pack is free for 1 year on this device. (until {date} · unlimited My Sheets)`,
         giftYearMenuSub: `Thank-you gift for tuning customers · 1-year free pass (until {date})`,
         giftYearToast: `🎁 Yeongtong Piano Tuning New Year gift! AZC Sheet 1-year free Expansion Pack applied · In use (until {date})`,
         giftYearExpiredToast: `🎁 Your 1-year free pass has ended — you're back on the free plan. Your saved sheets and practice records are all still here. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
         giftRenewedToast: `Your gift benefit has been extended! (until {date} · your sheets stay as they are)`,
         giftEndedNote: `Your previous gift benefit has ended, so you're on the free plan. Your saved sheets and practice records are all still here. Open a new gift link whenever you receive one and it renews for 1 year from that day. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
         giftMonthCampaignExpired: `The New Year gift code (AZC2027) registration period has ended. Your saved sheets and practice records are all still here. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
-        giftMonthBadge: `🎁 1-year free pass applied · Unlimited songs available (1 year from activation)`,
+        giftMonthBadge: `🎁 1-year free pass applied · Unlimited My Sheets available (1 year from activation)`,
         giftMonthOnTitle: `🎁 1-year free pass applied · In use!`,
-        giftMonthOnDesc: `AZC New Year gift — the ₩10,000 Expansion Pack is free for 1 year on this device. (until {date} · unlimited own songs)`,
+        giftMonthOnDesc: `AZC New Year gift — the ₩10,000 Expansion Pack is free for 1 year on this device. (until {date} · unlimited My Sheets)`,
         giftMonthMenuSub: `AZC New Year gift · 1-year free pass (until {date})`,
         giftMonthToast: `🎁 New Year gift! AZC Sheet 1-year free pass applied · In use! (until {date})`,
         giftMonthExpiredToast: `🎁 Your 1-year free pass has ended — you're back on the free plan. Your saved sheets and practice records are all still here. Inquiries · renewal: 'Send feedback' in the AZC app menu or contact@azc.kr`,
@@ -6116,19 +6116,19 @@
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
         faqNoMatch: `答えが見つかりませんか？下のPickleに直接聞いてみてください！`,
         faq: [
-          { keys: ["緑", "緑のバー", "登録", "有効化", "会員登録", "会員", "すでに", "上部", "ギフト", "ギフトリンク", "自動登録", "無料"], q: `上部の緑のバーが出たら登録済みですか？会員登録をまたする必要がありますか？`, a: `はい、緑のバーが表示されていれば、すでに登録（適用）完了の状態です！\n別にID・パスワードの会員登録やコードの再入力は必要なく、ギフトリンクを押した瞬間にこのブラウザへ自動で登録され、すぐにマイ曲無制限をご利用いただけます。` },
+          { keys: ["緑", "緑のバー", "登録", "有効化", "会員登録", "会員", "すでに", "上部", "ギフト", "ギフトリンク", "自動登録", "無料"], q: `上部の緑のバーが出たら登録済みですか？会員登録をまたする必要がありますか？`, a: `はい、緑のバーが表示されていれば、すでに登録（適用）完了の状態です！\n別にID・パスワードの会員登録やコードの再入力は必要なく、ギフトリンクを押した瞬間にこのブラウザへ自動で登録され、すぐにマイ楽譜無制限をご利用いただけます。` },
           { keys: ["いつまで", "期限", "有効期限", "1年", "1か月", "1ヶ月", "1カ月", "30日", "365日", "yt2027", "azc2027", "期間", "無料", "ギフト", "何日"], q: `いつまで無料で使えますか？`, a: `2027年1月31日までにギフトリンクから登録すれば対象です。\nYT2027・AZC2027 のどちらも登録日+1年間、無料でご利用いただけます。正確な有効期限は ≡ メニュー内のギフトカードですぐに確認できます。\n期間が終了しても保存した楽譜・練習記録はそのまま残り、無料プランへ静かに切り替わります。ギフトリンクをもう一度開くと、その日から1年間に自然に延長されます。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr` },
           { keys: ["更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ", "キャッシュ削除", "更新されない", "変わらない", "update", "refresh", "cache", "latest", "version"], q: `アプリが古いバージョンのままです。どうやって最新版にしますか？`, a: `≡メニュー上部の「🔄 最新版に更新」を1回押してください。\nキャッシュだけを消して再読み込みするので、保存した楽譜・練習記録・利用券はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。\nこのヘルパー内の「🔄 最新版に更新」ボタンも同じように動きます。` },
         ],
-        viz: {"freeTitle": "今すぐ無料 — 無料おすすめ 50曲 + マイ曲 20曲", "freeAria": "無料おすすめ50曲とマイ曲20曲が無料", "freePd": "無料おすすめ", "freeMine": "マイ曲", "freeNote": "無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["無料おすすめ 100曲+", "マイ曲 無制限", "PC↔スマホ同期"]},
+        viz: {"freeTitle": "今すぐ無料 — 無料おすすめ 50曲 + マイ楽譜 20曲", "freeAria": "無料おすすめ50曲とマイ楽譜20曲が無料", "freePd": "無料おすすめ", "freeMine": "マイ楽譜", "freeNote": "無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックは2027年正式オープン予定（需要調査）です。", "a4L": "−20c", "a4Mid": "A4 440Hz", "a4R": "+20c", "a4Note": "🟢 ±10 cents は良好 · 🔴 ±20 cents 以上で調律が必要です。", "a4Aria": "A4 440Hz 基準 ±20 cents 緑・赤ゲージ", "packTitle": "一括 拡張パック", "packPrice": "₩10,000", "packTag": "2027年 正式オープン予定 · 需要調査", "packItems": ["無料おすすめ 100曲+", "マイ楽譜 無制限", "PC↔スマホ同期"]},
         aboutTitle: `ヘバが教える AZC 楽譜集`,
         aboutIntro: `AZC 楽譜集は、ピアノ楽譜をまとめて練習状態・難易度・練習回数を記録する楽譜帳です。下のポイントだけ押さえればすぐに慣れます。`,
         aboutCards: [
           { t: `無料楽譜 — 無料おすすめ 50曲`, d: `無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5）をご利用いただけます。拡張パックで無料おすすめ 全100曲+（入門 25 · 初級 25 · 中級 25 · 上級 25）が解放されます。` },
-          { t: `マイ曲 20曲 無料`, d: `マイ楽譜タブで、自分で追加したマイ曲 20曲まで無料でご利用いただけます。拡張パックが開くとマイ曲は無制限になります。` },
+          { t: `マイ楽譜 20曲 無料`, d: `マイ楽譜タブで、自分で追加したマイ楽譜 20曲まで無料でご利用いただけます。拡張パックが開くとマイ楽譜は無制限になります。` },
           { t: `難易度別の練習`, d: `🌱 入門 · 📘 初級 · 🔥 中級 · 👑 上級 バッジ、練習中・完奏の状態、+1 今日の練習 回数、BPM・小節メモを記録できます。練習進行モード（ゆっくり 60 · ふつう 90 · はやい 120）で速度と採点もできます。` },
           { t: `A4 マイク ピッチ調律測定器`, d: `曲の詳細画面で 🥁 メトロノーム · 🎹 調律 (Aキー) → 🎤 マイピアノの A4 測定 を押すと、マイクで A4 鍵盤の音を聞き取り、基準音と比べます。±20 cents 以上ずれると赤色で「調律が必要です」と表示します。` },
-          { t: `拡張パック（2027年 正式オープン予定 · 需要調査）`, d: `無料おすすめ 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期 が解放されます。拡張パック案内タブで需要調査に参加できます。` },
+          { t: `拡張パック（2027年 正式オープン予定 · 需要調査）`, d: `無料おすすめ 全 100曲+ · マイ楽譜 無制限 · PC↔スマホ 暗号化同期 が解放されます。拡張パック案内タブで需要調査に参加できます。` },
           { t: `最新版に更新（🔄 ボタン）`, d: `ヘバヘルパー上部の「🔄 最新版に更新」ボタンを1回押すと、キャッシュだけを消して最新版で開き直します。保存した楽譜・練習記録・利用券はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。` }
         ],
         tuneTitle: `A4 調律・練習 使い方`,
@@ -6145,10 +6145,10 @@
           { t: `ヨントンピアノ調律`, d: `調律のご相談・ご予約: 0507-1454-1109（ヨントンピアノ調律）。下のボタンからすぐに電話できます。` }
         ],
         tuneCall: `📞 0507-1454-1109 ヨントンピアノ調律に相談する`,
-        packBadge: `🎁 現在、無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5） + マイ曲 20曲 を無料でご利用中です。拡張パックは 2027年 正式オープン予定（需要調査）です。`,
+        packBadge: `🎁 現在、無料おすすめ 50曲（入門 20 · 初級 20 · 中級 5 · 上級 5） + マイ楽譜 20曲 を無料でご利用中です。拡張パックは 2027年 正式オープン予定（需要調査）です。`,
         packCardName: `一括払い 拡張パック`,
         packCardPrice: `予定価格 ₩10,000`,
-        packCardDesc: `無料おすすめ 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期`,
+        packCardDesc: `無料おすすめ 全 100曲+ · マイ楽譜 無制限 · PC↔スマホ 暗号化同期`,
         packCardCta: `今のお支払い ₩0 · 需要調査に申し込む ›`,
         packNotice: `2027年の正式オープンまで実際のお支払いは一切なく、拡張パックをご希望かの需要調査のみを行います。（正式オープン時に価格は変動する場合があります。）`,
         packConfirmNotice: `今は需要調査のお申し込み（決済なし）のみを記録し、実際の決済や拡張パックの利用権限はまだ付与されません。`,
@@ -6166,7 +6166,7 @@
         packDoneDesc: `決済は一切なく、実際の決済・拡張パックの利用権限はまだ付与されていません。正式オープン（2027年）の際にご案内します。お急ぎの確認は contact@azc.kr まで。`,
         mailBtn: `✉️ contact@azc.kr に需要調査の申込メールを送る`,
         mailSubject: `[AZC 楽譜集] 一括払い拡張パック 需要調査申込（決済なし）`,
-        mailBody: `こんにちは。AZC 楽譜集 一括払い拡張パックの需要調査を申し込みます（決済なし）。\n\n- 商品: 一括払い拡張パック（無料おすすめ 全 100曲+ · マイ曲 無制限 · PC↔スマホ 暗号化同期）\n- 正式オープン予定価格: ₩10,000（一括）\n- 今のお支払い: ₩0（需要調査申込・決済なし）\n- 申込メール: {email}\n- 申込日時: {time}`,
+        mailBody: `こんにちは。AZC 楽譜集 一括払い拡張パックの需要調査を申し込みます（決済なし）。\n\n- 商品: 一括払い拡張パック（無料おすすめ 全 100曲+ · マイ楽譜 無制限 · PC↔スマホ 暗号化同期）\n- 正式オープン予定価格: ₩10,000（一括）\n- 今のお支払い: ₩0（需要調査申込・決済なし）\n- 申込メール: {email}\n- 申込日時: {time}`,
         copyBtn: `📋 申込内容をコピー（Naverメール等）`,
         copyHint: `Naver・Daum などのウェブメールを使う場合は「申込内容をコピー」して contact@azc.kr に貼り付けて送信してください。`,
         copyToast: `申込内容をコピーしました！Naverメールなどに貼り付けて送信してください。`,
@@ -6182,16 +6182,16 @@
         inviteCopyAria: `招待リンクをコピー`,
         inviteCopied: `招待リンクをコピーしました`,
         inviteCopyFail: `コピーに失敗しました。リンクを長押ししてコピーしてください。`,
-        inviteStatusFmt: `今月の招待: {n} / {cap}名 · マイ曲 +{x}曲 無料`,
+        inviteStatusFmt: `今月の招待: {n} / {cap}名 · マイ楽譜 +{x}曲 無料`,
         inviteShareTitle: `AZC 楽譜集 — 友だち招待`,
         inviteShareText: `このリンクを開くと招待が自動で適用されます（コード入力なし）。`,
         refWelcomeToast: `友だちの招待でアクセスしました！(自動適用済み)`,
-        inviteEventDesc: `友だち 1 名を招待して登録すると、マイ曲の上限が +5曲 追加されます！（月最大 5名 = +25曲 · 正式オープン後、拡張パック無料ミッションと連携予定）`,
+        inviteEventDesc: `友だち 1 名を招待して登録すると、マイ楽譜の上限が +5曲 追加されます！（月最大 5名 = +25曲 · 正式オープン後、拡張パック無料ミッションと連携予定）`,
         inviteEventNote: `友だちがリンクを開くだけで自動で記録されます。（正式オープン前の報酬反映は手動対応・決済なし）`,
         inviteTip: `より詳しい説明はPickleをご利用ください。`,
         inviteBtn: `🎁 Pickleを無料で始める`,
         giftTitle: `🎁 ギフトコードで有効化`,
-        giftDesc: `ヨントン・ピアノ調律のお客様への感謝ギフト — ギフトコードを入力すると、正式有料化予定の拡張パック（₩10,000）を登録日から1年間無料でご利用いただけます。（マイ曲 無制限）`,
+        giftDesc: `ヨントン・ピアノ調律のお客様への感謝ギフト — ギフトコードを入力すると、正式有料化予定の拡張パック（₩10,000）を登録日から1年間無料でご利用いただけます。（マイ楽譜 無制限）`,
         giftPlaceholder: `YT-XXXX-XXXX`,
         giftBtn: `有効化`,
         giftBusy: `確認中…`,
@@ -6199,10 +6199,10 @@
         giftExample: `例）ご両親が受け取った場合、コードは1回限りなので、実際に使うお子様のスマホにリンクを転送して開き、有効化してください。（ご両親のスマホで先に押すと、お子様のスマホでは「すでに使用済み」と表示されます。）`,
         giftUrlBanner: `🎁 ギフトコードが入力されました。実際に使う端末（例：お子様のスマホ）か確認してから［有効化］を押してください。`,
         giftOnTitle: `🎁 1年間無料 適用完了 · 利用中`,
-        giftOnDesc: `感謝ギフト — 正式有料化予定の拡張パック（₩10,000）の無料利用券がこの端末に適用されました。マイ曲が無制限に開きます。`,
+        giftOnDesc: `感謝ギフト — 正式有料化予定の拡張パック（₩10,000）の無料利用券がこの端末に適用されました。マイ楽譜が無制限に開きます。`,
         giftOnCode: `登録コード: {code}`,
         giftBadgeOn: `🎁 1年無料 適用完了 · 利用中`,
-        giftHeroBar: `🎁 1年無料 適用完了 · マイ曲無制限 利用可能`,
+        giftHeroBar: `🎁 1年無料 適用完了 · マイ楽譜無制限 利用可能`,
         giftMenuTitle: `🎁 ギフトコードで有効化`,
         giftMenuSub: `調律のお客様への感謝ギフト · 1年間無料利用券`,
         giftErrInvalid: `無効なコードです。コードをもう一度確認してください。`,
@@ -6210,8 +6210,8 @@
         giftErrRevoked: `使用停止されたコードです。`,
         giftErrNet: `確認に失敗しました。インターネット接続を確認して再試行してください。`,
         giftErrNetMini: `確認に失敗しました。ミニアプリでは接続が制限される場合があります。azc.kr/sheet/ のウェブで同じコードを入力してください。`,
-        giftOkToast: `🎁 1年間無料 適用完了！マイ曲 無制限 利用中`,
-        giftLimitToast: `無料のマイ曲20曲の上限に達しました。拡張パックのギフトコードでマイ曲を無制限にしましょう。`,
+        giftOkToast: `🎁 1年間無料 適用完了！マイ楽譜 無制限 利用中`,
+        giftLimitToast: `無料のマイ楽譜20曲の上限に達しました。拡張パックのギフトコードでマイ楽譜を無制限にしましょう。`,
         giftStepsAria: `ギフトコードの手順：1 ご両親のスマホで受け取る、2 お子様のスマホで開く、3 1年無料 適用完了`,
         giftGs1Title: `1. ご両親のスマホ — リンクを受け取る`,
         giftGs1Sub: `カカオトーク・SMSでギフトリンクを受け取る`,
@@ -6221,21 +6221,21 @@
         giftGs2Sub: `リンクを開く → 「🎁 ギフトコードで有効化」で［有効化］を1回タップ`,
         giftGsArrowDone: `完了`,
         giftGs3Title: `3. 1年無料 適用完了`,
-        giftGs3Sub: `🎁 マイ曲 無制限 緑バッジ ON！`,
+        giftGs3Sub: `🎁 マイ楽譜 無制限 緑バッジ ON！`,
         giftCampaignOk: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 拡張パック 適用完了！（2027-01-31まで無料登録）`,
         giftCampaignExpired: `新年ギフトコード（YT2027）の登録期間が終了しました。保存した楽譜・練習記録はそのままです。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
-        giftYearBadge: `🎁 1年無料 適用完了 · マイ曲無制限 利用可能（登録日+1年）`,
+        giftYearBadge: `🎁 1年無料 適用完了 · マイ楽譜無制限 利用可能（登録日+1年）`,
         giftYearOnTitle: `🎁 1年間無料 適用完了 · 利用中`,
-        giftYearOnDesc: `ヨントン・ピアノ調律 新年ギフト — 拡張パック（₩10,000）を1年間無料でご利用いただけます。（{date}まで・マイ曲 無制限）`,
+        giftYearOnDesc: `ヨントン・ピアノ調律 新年ギフト — 拡張パック（₩10,000）を1年間無料でご利用いただけます。（{date}まで・マイ楽譜 無制限）`,
         giftYearMenuSub: `調律のお客様への感謝ギフト · 1年間無料利用券（{date}まで）`,
         giftYearToast: `🎁 ヨントン・ピアノ調律 新年ギフト！AZC 楽譜集 1年間無料 拡張パック 適用完了・利用中です。（{date}まで）`,
         giftYearExpiredToast: `🎁 1年間無料の特典が終了し、無料プランに戻りました。保存した楽譜・練習記録はそのままです。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
         giftRenewedToast: `ギフト特典を延長しました！（{date}まで・既存の楽譜はそのまま）`,
         giftEndedNote: `以前のギフト特典が終了し、無料プランで利用中です。保存した楽譜・練習記録はそのままです。新しいギフトリンクをもう一度開くと、その日から1年間に延長されます。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
         giftMonthCampaignExpired: `新年ギフトコード（AZC2027）の登録期間が終了しました。保存した楽譜・練習記録はそのままです。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
-        giftMonthBadge: `🎁 1年無料 適用完了 · マイ曲無制限 利用可能（登録日+1年）`,
+        giftMonthBadge: `🎁 1年無料 適用完了 · マイ楽譜無制限 利用可能（登録日+1年）`,
         giftMonthOnTitle: `🎁 1年間無料 適用完了 · 利用中！`,
-        giftMonthOnDesc: `AZC 新年ギフト — 拡張パック（₩10,000）を1年間無料でご利用いただけます。（{date}まで・マイ曲 無制限）`,
+        giftMonthOnDesc: `AZC 新年ギフト — 拡張パック（₩10,000）を1年間無料でご利用いただけます。（{date}まで・マイ楽譜 無制限）`,
         giftMonthMenuSub: `AZC 新年ギフト · 1年間無料利用券（{date}まで）`,
         giftMonthToast: `🎁 新年ギフト！AZC 楽譜集 1年間無料 適用完了・利用中！（{date}まで）`,
         giftMonthExpiredToast: `🎁 1年間無料の特典が終了し、無料プランに戻りました。保存した楽譜・練習記録はそのままです。お問い合わせ・延長: AZC アプリの「≡ → ご意見を送る」または contact@azc.kr`,
@@ -6289,7 +6289,7 @@
       const n = (psRefStatus && psRefStatus.countMonth) ? psRefStatus.countMonth : 0;
       const cap = (psRefStatus && psRefStatus.cap) ? psRefStatus.cap : 5;
       const x = (psRefStatus && psRefStatus.bonusSongs) ? psRefStatus.bonusSongs : 0;
-      return String(d.inviteStatusFmt || "이번 달 초대: {n} / {cap}명 · 무료 내 곡 +{x}곡")
+      return String(d.inviteStatusFmt || "이번 달 초대: {n} / {cap}명 · 무료 내 악보 +{x}곡")
         .split("{n}").join(String(n)).split("{cap}").join(String(cap)).split("{x}").join(String(x));
     }
     function psUpdateInviteDom() {
@@ -6516,7 +6516,7 @@
       if (applied) psTrackGiftRedeem(def.code, source || "manual");
     }
 
-    // 무료 내 곡 한도: 20곡 + 이번 달 초대 보너스(+5곡씩) · 평생 이용권 활성 시 무제한
+    // 무료 내 악보 한도: 20곡 + 이번 달 초대 보너스(+5곡씩) · 평생 이용권 활성 시 무제한
     function psMineFreeLimit() {
       const bonus = (psRefStatus && psRefStatus.bonusSongs) ? (Number(psRefStatus.bonusSongs) || 0) : 0;
       return 20 + bonus;
@@ -6530,9 +6530,9 @@
       if (bar) {
         bar.textContent = camp
           ? (isMonth
-              ? psGiftYearTxt(d.giftMonthBadge || "🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)")
-              : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)"))
-          : (d.giftHeroBar || "🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능");
+              ? psGiftYearTxt(d.giftMonthBadge || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 (등록일+1년)")
+              : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 (등록일+1년)"))
+          : (d.giftHeroBar || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능");
         bar.classList.toggle("show", on);
       }
       const mt = document.getElementById("menuGiftTitle");
@@ -6591,7 +6591,7 @@
           ? (isMonth ? psGiftYearTxt(d.giftMonthOnDesc || "") : psGiftYearTxt(d.giftYearOnDesc || ""))
           : (d.giftOnDesc || "");
         const onBadge = camp
-          ? (isMonth ? psGiftYearTxt(d.giftMonthBadge || "🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)") : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 사용권 적용 완료 · 내 곡 무제한 사용 가능 (등록일+1년)"))
+          ? (isMonth ? psGiftYearTxt(d.giftMonthBadge || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 (등록일+1년)") : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 (등록일+1년)"))
           : (d.giftBadgeOn || "");
         return '<div class="pk-gift pk-gift-on" id="pkGiftCard">'
           + '<div class="pk-gift-head">' + pkEsc(onTitle) + '</div>'
@@ -6711,7 +6711,7 @@
         psSetGiftBusy(false);
         if (res && res.ok && res.plan === "lifetime") {
           psApplyLifetimeUnlock(code);
-          showToast(d.giftOkToast || "🎁 1년 무료 사용권 적용 완료! 내 곡 무제한 사용 중", 3600, "toast-long");
+          showToast(d.giftOkToast || "🎁 1년 무료 사용권 적용 완료! 내 악보 무제한 사용 중", 3600, "toast-long");
           return;
         }
         const err = res && res.error;
@@ -6772,8 +6772,8 @@
     /* ===== v1.2.0: 🌻 해바챗 — 해바 도우미 안 미니 채팅 탭 (클라이언트 즉답 · API 비용 0) ===== */
     var HC_APP = "sheet";
     var HC_LANG_AUTO = false;
-    var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 AZC 악보집의 무료 범위·선물 코드·연습 기능을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 선물 코드, 확장팩, 연습)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 악보·연습 기록은 이 기기에만 저장돼요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["선물 코드", "무료 곡 수", "확장팩 가격", "연습 모드", "백업"], "altChips": ["YT2027 선물", "무료 곡 수", "메트로놈·조율", "백업"], "hello": "안녕하세요! 🌻 AZC 악보집에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about AZC Sheet Music — free range, gift codes and practice tools.", "ph": "Ask me anything (e.g. gift code, pack, practice)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Your songs and practice records stay on this device only.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Gift codes", "Free song count", "Expansion price", "Practice mode", "Backup"], "altChips": ["YT2027 gift", "Free song count", "Metronome · tuning", "Backup"], "hello": "Hello! 🌻 Ask me anything about AZC Sheet Music.", "thanks": "You're welcome! Ask me anytime 🌻", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 AZC 楽譜集の無料範囲・ギフトコード・練習機能をすぐにお答えします。", "ph": "知りたいことを入力（例: ギフトコード、拡張パック、練習）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 楽譜・練習記録はこの端末にのみ保存されます。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["ギフトコード", "無料曲数", "拡張パック価格", "練習モード", "バックアップ"], "altChips": ["YT2027 ギフト", "無料曲数", "メトロノーム・調律", "バックアップ"], "hello": "こんにちは！ 🌻 AZC 楽譜集について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
-    var HC_QA = [{"id": "update", "k": ["업데이트", "최신 버전", "최신버전", "새 버전", "새버전", "구버전", "구 버전", "옛 버전", "옛버전", "버전", "새로고침", "강력 새로고침", "강력새로고침", "캐시", "캐시 삭제", "안 바뀜", "안바뀜", "바뀌지", "최신으로", "update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "still old", "not changing", "更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ"], "q": {"ko": "앱이 예전 버전 그대로인데 최신 버전으로 어떻게 바꾸나요?", "en": "The app still looks like an old version — how do I get the latest one?", "ja": "アプリが古いバージョンのままです。最新版にするには？"}, "a": {"ko": "≡ 메뉴 맨 위의 '🔄 최신 버전 새로고침' 버튼을 한 번 누르면 돼요. 캐시만 비우고 다시 열기 때문에 저장된 내 악보·연습 기록·이용권은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키는 몰라도 괜찮아요. 이 도우미의 '🔄 최신 버전 새로고침' 버튼도 똑같이 동작해요.", "en": "Tap '🔄 Force refresh (latest)' at the top of the ≡ menu once. It only clears the cache and reloads, so your saved scores, practice records and pass stay exactly as they are — no Ctrl+Shift+R shortcut needed. The '🔄 Force refresh (latest)' button in this helper does the same.", "ja": "≡メニュー上部の「🔄 最新版に更新」を1回押してください。キャッシュだけを消して再読み込みするので、保存した楽譜・練習記録・利用券はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。このヘルパーの「🔄 最新版に更新」ボタンも同じように動きます。"}}, {"id": "gifts", "k": ["선물", "선물코드", "코드", "yt2027", "azc2027", "무료이용권", "이용권", "쿠폰", "1년", "매직링크", "gift", "gift code", "code", "coupon", "free pass", "one year", "ギフト", "ギフトコード", "コード", "クーポン", "無料利用券", "1年"], "q": {"ko": "선물 코드(YT2027 · AZC2027)는 어떻게 쓰나요?", "en": "How do the gift codes (YT2027 · AZC2027) work?", "ja": "ギフトコード（YT2027・AZC2027）はどう使いますか？"}, "a": {"ko": "공용 선물 코드는 두 가지예요.\n· YT2027 — 영통피아노조율·청기와가든 고객님 선물\n· AZC2027 — azc.kr 새해 선물\n둘 다 2027년 1월 31일까지 등록할 수 있고, 등록일부터 365일(1년) 동안 무료로 써요. ≡ 메뉴의 '🎁 선물 코드로 활성화'에 코드를 넣거나 https://www.azc.kr/sheet/?gift=YT2027 (AZC2027은 /sheet/?gift=AZC2027) 링크를 누르면 바로 활성화돼요. 정확한 만료일은 ≡ 메뉴의 선물 카드에서 확인할 수 있어요.", "en": "There are two shared gift codes:\n· YT2027 — gift for Yeongtong Piano · Chungkiwa Garden customers\n· AZC2027 — azc.kr New Year gift\nBoth can be registered until Jan 31, 2027, and give you 365 days (one year) free from the day you register. Enter the code in ≡ menu → '🎁 Activate with gift code', or open https://www.azc.kr/sheet/?gift=YT2027 (/sheet/?gift=AZC2027 for AZC2027). The exact expiry date is shown on the gift card in the ≡ menu.", "ja": "共通ギフトコードは2種類です。\n・YT2027 — ヨントンピアノ調律・青瓦庭園のお客様へのギフト\n・AZC2027 — azc.kr 新年ギフト\nどちらも2027年1月31日まで登録でき、登録日から365日（1年）無料で使えます。≡メニューの「🎁 ギフトコードで有効化」にコードを入れるか、https://www.azc.kr/sheet/?gift=YT2027（AZC2027は /sheet/?gift=AZC2027）を押すとすぐ有効になります。正確な期限は≡メニューのギフトカードで確認できます。"}}, {"id": "free", "k": ["무료 곡", "무료곡", "무료 범위", "무료범위", "몇 곡", "몇곡", "곡 수", "곡수", "pd", "50곡", "20곡", "무료로 몇", "free", "free song", "how many songs", "song count", "50 songs", "20 songs", "無料", "無料曲", "何曲", "曲数", "50曲", "20曲"], "q": {"ko": "무료로는 몇 곡까지 쓸 수 있나요?", "en": "How many songs can I use for free?", "ja": "無料では何曲まで使えますか？"}, "a": {"ko": "무료는 무료 추천 악보 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 곡 20곡이에요. 확장팩이 열리면 무료 추천 악보 전체 100곡+와 내 곡 무제한이 돼요.", "en": "Free includes 50 Free Picks songs (intro 20 · beginner 20 · intermediate 5 · advanced 5) plus 20 of your own songs. With the expansion pack, all 100+ Free Picks songs and unlimited own songs open up.", "ja": "無料は無料おすすめ 50曲（入門20・初級20・中級5・高級5）＋マイ曲20曲です。拡張パックが開くと無料おすすめ 全100曲以上とマイ曲無制限になります。"}}, {"id": "pack", "k": ["확장팩", "유료", "가격", "얼마", "10000", "10,000", "일시불", "결제", "수요 조사", "수요조사", "비용", "expansion", "pack", "price", "paid", "cost", "how much", "preorder", "拡張パック", "価格", "有料", "いくら", "支払い", "購入"], "q": {"ko": "확장팩은 얼마이고 뭐가 달라지나요?", "en": "How much is the expansion pack and what changes?", "ja": "拡張パックはいくらで、何が変わりますか？"}, "a": {"ko": "일시불 확장팩은 10,000원이에요. 무료 추천 악보 전체 100곡+(입문·초급·중급·고급 각 25곡) · 내 곡 무제한 · PC↔폰 암호화 동기화가 열려요. 지금은 2027년 정식 오픈 전 수요 조사 단계라 실제 결제는 전혀 없어요. 도움말의 '확장팩 안내' 탭에서 신청할 수 있어요.", "en": "The one-time expansion pack is ₩10,000. It opens all 100+ Free Picks songs (25 each of intro, beginner, intermediate and advanced), unlimited own songs, and encrypted PC↔phone sync. Right now it's a demand survey before the 2027 launch — no payment is taken at all. You can sign up on the 'Expansion Pack' tab in the helper.", "ja": "一括の拡張パックは10,000ウォンです。無料おすすめ 全100曲以上（入門・初級・中級・高級 各25曲）・マイ曲無制限・PC↔スマホ暗号化同期が開きます。今は2027年正式オープン前の需要調査段階で、実際の支払いはまったくありません。ヘルパーの「拡張パック案内」タブから申し込めます。"}}, {"id": "practice", "k": ["연습", "연습모드", "연습 진행", "연습진행", "진행 모드", "속도", "채점", "느리게", "빠르게", "연습 횟수", "연습횟수", "bpm", "완곡", "practice", "practice mode", "score", "speed", "slow", "tempo", "練習", "練習モード", "採点", "速度", "ゆっくり", "テンポ"], "q": {"ko": "연습 진행 모드는 어떻게 쓰나요?", "en": "How do I use Practice Mode?", "ja": "練習進行モードはどう使いますか？"}, "a": {"ko": "곡을 눌러 상세창을 연 뒤 '연습 진행 모드 (속도 · 채점)'를 누르면 느리게 60 · 보통 90 · 빠르게 120 속도로 연습하고 채점받을 수 있어요. 상세창의 '+1 오늘 연습'으로 오늘 연습 횟수를 올리고, 상태를 미연습 → 연습중 → 완곡으로 바꾸며 BPM·마디 메모도 남길 수 있어요.", "en": "Open a song's detail window and tap 'Practice mode (speed · score)' to practise at Slow 60 · Normal 90 · Fast 120 and get a score. '+1 today's practice' counts your practice, and you can move the status 미연습 → 연습중 → 완곡 (to do → practising → mastered) and leave BPM · bar notes.", "ja": "曲を押して詳細画面を開き、「練習進行モード（速度・採点）」を押すと、ゆっくり60・ふつう90・はやい120の速度で練習し採点を受けられます。詳細画面の「+1 今日の練習」で練習回数を増やし、状態を未練習 → 練習中 → 完了曲に変え、BPM・小節メモも残せます。"}}, {"id": "metronome", "k": ["메트로놈", "박자", "조율", "a4", "마이크", "튜닝", "음정", "기준음", "metronome", "tuner", "tuning", "mic", "microphone", "pitch", "a4 440", "メトロノーム", "調律", "マイク", "チューナー", "基準音", "音程"], "q": {"ko": "메트로놈과 A4 조율은 어디에 있나요?", "en": "Where are the metronome and A4 tuning?", "ja": "メトロノームとA4調律はどこにありますか？"}, "a": {"ko": "곡 상세창의 '🥁 메트로놈 · 🎹 조율 (A키)' 버튼에서 열려요. 조율은 기준음 A4(440·442·432·415Hz)를 고르고 '🎤 내 피아노 A4 측정'을 누른 뒤 오른손으로 피아노의 A4(라, 440Hz) 건반을 누른 상태에서 3~5초간 유지해 ±cents를 재요(±20 cents 이상이면 조율 필요). 마이크 측정은 웹(azc.kr/sheet/)에서 열려요.", "en": "Open it from a song's detail window with '🥁 Metronome · 🎹 Tuning (A key)'. For tuning, pick the reference A4 (440·442·432·415Hz), tap '🎤 Measure my piano A4' and hold down the piano's A4 (la, 440Hz) key with your right hand for 3–5 seconds — it shows ±cents (±20 cents or more means tuning is needed). Microphone measuring works on the web (azc.kr/sheet/).", "ja": "曲の詳細画面の「🥁 メトロノーム・🎹 調律（Aキー）」から開けます。調律は基準音A4（440・442・432・415Hz）を選び、「🎤 自分のピアノのA4を測定」を押して右手でピアノのA4（ラ、440Hz）鍵盤を押したまま3〜5秒ほど保つと±centsを測ります（±20 cents以上なら調律が必要）。マイク測定はウェブ（azc.kr/sheet/）で使えます。"}}, {"id": "icon", "k": ["아이콘", "재설치", "새 아이콘", "안내창", "팝업", "업데이트", "icon", "reinstall", "new icon", "popup", "notice", "update", "アイコン", "再インストール", "新しいアイコン", "ポップアップ", "更新"], "q": {"ko": "새 아이콘 재설치 안내가 떴어요. 어떻게 하나요?", "en": "A new-icon reinstall notice appeared. What should I do?", "ja": "新しいアイコンの再インストール案内が出ました。どうすればいいですか？"}, "a": {"ko": "새 네이비·골드 아이콘으로 바뀌면서, 홈 화면에 이미 설치한 아이콘은 한 번 지우고 다시 설치해야 새 아이콘으로 바뀌어요. 안내 팝업의 '다시 보지 않기'를 누르면 그만 보여요. 이 안내 팝업은 웹·PWA에서만 뜨고 Pickle 미니앱에서는 뜨지 않아요. 앱이 예전 버전 그대로 보이면 ≡ 메뉴 맨 위의 '🔄 최신 버전 새로고침' 버튼을 한 번 눌러 주세요.", "en": "With the new navy · gold icon, an icon already on your home screen shows the new one only after you remove it and install it again. Tap 'Don't show again' on the notice to stop seeing it. The notice appears only on the web/PWA, not in the Pickle mini-app. If the app still looks like an old version, tap '🔄 Force refresh (latest)' at the top of the ≡ menu once.", "ja": "ネイビー・ゴールドの新しいアイコンになり、ホーム画面に追加済みのアイコンは一度削除して再インストールすると新しくなります。案内の「今後表示しない」を押すと出なくなります。この案内はウェブ・PWA でのみ表示され、Pickle ミニアプリでは表示されません。 アプリが古いバージョンのままに見えるときは、≡メニュー上部の「🔄 最新版に更新」を1回押してください。"}}, {"id": "backup", "k": ["백업", "내보내기", "기기 변경", "기기변경", "옮기기", "이전", "데이터 날아", "복원", "backup", "export", "transfer", "move", "restore", "migrate", "バックアップ", "エクスポート", "機種変更", "移行", "復元"], "q": {"ko": "내 곡이나 연습 기록을 백업할 수 있나요?", "en": "Can I back up my own songs or practice records?", "ja": "マイ曲や練習記録はバックアップできますか？"}, "a": {"ko": "아직 내보내기(백업) 버튼은 없어요. '내 곡'과 연습 기록은 이 기기 브라우저에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 꼭 필요한 곡은 원본 링크를 따로 적어 두세요.", "en": "There is no export (backup) button yet. 'My songs' and practice records are stored only in this device's browser. Before changing devices or deleting the app, note down the original links of songs you really need.", "ja": "エクスポート（バックアップ）ボタンはまだありません。「マイ曲」と練習記録はこの端末のブラウザにのみ保存されます。機種変更やアプリ削除の前に、必要な曲の元リンクを控えておいてください。"}}, {"id": "mysong", "k": ["내 곡 추가", "내곡", "악보 추가", "곡 추가", "링크 추가", "유튜브", "드라이브", "add song", "my song", "add link", "youtube", "drive", "マイ曲", "曲を追加", "追加", "リンク", "YouTube"], "q": {"ko": "내 곡은 어떻게 추가하나요?", "en": "How do I add my own songs?", "ja": "マイ曲はどう追加しますか？"}, "a": {"ko": "'전체' 또는 '내 악보' 필터에서 오른쪽 위 + 버튼을 누르고 곡명만 넣어도 내 악보로 저장돼요. 악보 링크는 📋 붙여넣기, 내 폰의 PDF·사진은 📁 PDF·사진 담기로 담을 수 있어요. 무료는 내 악보 20곡까지이고, 확장팩이 열리면 무제한이에요.", "en": "In the All or My Sheets filter, tap + at the top right — a title alone saves it as your own song. Tap 📋 Paste for a link, or 📁 Add PDF · Photo to keep a file on your phone. Free allows 20 own songs; with the expansion pack it becomes unlimited.", "ja": "「すべて」または「マイ曲」フィルターで右上の + を押し、曲名だけでもマイ曲として保存できます。リンクは 📋 貼り付け、端末の PDF・写真は 📁 PDF・写真を追加で保存できます。無料は20曲まで、拡張パックが開くと無制限です。"}}, {"id": "data", "k": ["저장", "서버", "개인정보", "프라이버시", "데이터", "위치", "data", "privacy", "server", "storage", "where is my data", "保存", "サーバー", "個人情報", "データ", "プライバシー"], "q": {"ko": "데이터는 어디에 저장되며 서버로 가나요?", "en": "Where is my data stored — does it go to a server?", "ja": "データはどこに保存され、サーバーに行きますか？"}, "a": {"ko": "내 곡·연습 기록은 이 브라우저(기기)에만 저장되고 서버로 보내지 않아요. 선물 코드 확인과 확장팩 수요 조사만 서버와 통신해요.", "en": "Your songs and practice records stay in this browser (device) and are not sent to a server. Only gift-code checks and the expansion-pack demand survey talk to the server.", "ja": "マイ曲・練習記録はこのブラウザ（端末）にのみ保存され、サーバーには送られません。ギフトコードの確認と拡張パックの需要調査だけがサーバーと通信します。"}}];
+    var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 AZC 악보집의 무료 범위·선물 코드·연습 기능을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 선물 코드, 확장팩, 연습)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 악보·연습 기록은 이 기기에만 저장돼요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["선물 코드", "무료 곡 수", "확장팩 가격", "연습 모드", "백업"], "altChips": ["YT2027 선물", "무료 곡 수", "메트로놈·조율", "백업"], "hello": "안녕하세요! 🌻 AZC 악보집에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about AZC Sheet Music — free range, gift codes and practice tools.", "ph": "Ask me anything (e.g. gift code, pack, practice)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Your sheets and practice records stay on this device only.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Gift codes", "Free song count", "Expansion price", "Practice mode", "Backup"], "altChips": ["YT2027 gift", "Free song count", "Metronome · tuning", "Backup"], "hello": "Hello! 🌻 Ask me anything about AZC Sheet Music.", "thanks": "You're welcome! Ask me anytime 🌻", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 AZC 楽譜集の無料範囲・ギフトコード・練習機能をすぐにお答えします。", "ph": "知りたいことを入力（例: ギフトコード、拡張パック、練習）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 楽譜・練習記録はこの端末にのみ保存されます。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["ギフトコード", "無料曲数", "拡張パック価格", "練習モード", "バックアップ"], "altChips": ["YT2027 ギフト", "無料曲数", "メトロノーム・調律", "バックアップ"], "hello": "こんにちは！ 🌻 AZC 楽譜集について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
+    var HC_QA = [{"id": "update", "k": ["업데이트", "최신 버전", "최신버전", "새 버전", "새버전", "구버전", "구 버전", "옛 버전", "옛버전", "버전", "새로고침", "강력 새로고침", "강력새로고침", "캐시", "캐시 삭제", "안 바뀜", "안바뀜", "바뀌지", "최신으로", "update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "still old", "not changing", "更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ"], "q": {"ko": "앱이 예전 버전 그대로인데 최신 버전으로 어떻게 바꾸나요?", "en": "The app still looks like an old version — how do I get the latest one?", "ja": "アプリが古いバージョンのままです。最新版にするには？"}, "a": {"ko": "≡ 메뉴 맨 위의 '🔄 최신 버전 새로고침' 버튼을 한 번 누르면 돼요. 캐시만 비우고 다시 열기 때문에 저장된 내 악보·연습 기록·이용권은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키는 몰라도 괜찮아요. 이 도우미의 '🔄 최신 버전 새로고침' 버튼도 똑같이 동작해요.", "en": "Tap '🔄 Force refresh (latest)' at the top of the ≡ menu once. It only clears the cache and reloads, so your saved scores, practice records and pass stay exactly as they are — no Ctrl+Shift+R shortcut needed. The '🔄 Force refresh (latest)' button in this helper does the same.", "ja": "≡メニュー上部の「🔄 最新版に更新」を1回押してください。キャッシュだけを消して再読み込みするので、保存した楽譜・練習記録・利用券はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。このヘルパーの「🔄 最新版に更新」ボタンも同じように動きます。"}}, {"id": "gifts", "k": ["선물", "선물코드", "코드", "yt2027", "azc2027", "무료이용권", "이용권", "쿠폰", "1년", "매직링크", "gift", "gift code", "code", "coupon", "free pass", "one year", "ギフト", "ギフトコード", "コード", "クーポン", "無料利用券", "1年"], "q": {"ko": "선물 코드(YT2027 · AZC2027)는 어떻게 쓰나요?", "en": "How do the gift codes (YT2027 · AZC2027) work?", "ja": "ギフトコード（YT2027・AZC2027）はどう使いますか？"}, "a": {"ko": "공용 선물 코드는 두 가지예요.\n· YT2027 — 영통피아노조율·청기와가든 고객님 선물\n· AZC2027 — azc.kr 새해 선물\n둘 다 2027년 1월 31일까지 등록할 수 있고, 등록일부터 365일(1년) 동안 무료로 써요. ≡ 메뉴의 '🎁 선물 코드로 활성화'에 코드를 넣거나 https://www.azc.kr/sheet/?gift=YT2027 (AZC2027은 /sheet/?gift=AZC2027) 링크를 누르면 바로 활성화돼요. 정확한 만료일은 ≡ 메뉴의 선물 카드에서 확인할 수 있어요.", "en": "There are two shared gift codes:\n· YT2027 — gift for Yeongtong Piano · Chungkiwa Garden customers\n· AZC2027 — azc.kr New Year gift\nBoth can be registered until Jan 31, 2027, and give you 365 days (one year) free from the day you register. Enter the code in ≡ menu → '🎁 Activate with gift code', or open https://www.azc.kr/sheet/?gift=YT2027 (/sheet/?gift=AZC2027 for AZC2027). The exact expiry date is shown on the gift card in the ≡ menu.", "ja": "共通ギフトコードは2種類です。\n・YT2027 — ヨントンピアノ調律・青瓦庭園のお客様へのギフト\n・AZC2027 — azc.kr 新年ギフト\nどちらも2027年1月31日まで登録でき、登録日から365日（1年）無料で使えます。≡メニューの「🎁 ギフトコードで有効化」にコードを入れるか、https://www.azc.kr/sheet/?gift=YT2027（AZC2027は /sheet/?gift=AZC2027）を押すとすぐ有効になります。正確な期限は≡メニューのギフトカードで確認できます。"}}, {"id": "free", "k": ["무료 곡", "무료곡", "무료 범위", "무료범위", "몇 곡", "몇곡", "곡 수", "곡수", "pd", "50곡", "20곡", "무료로 몇", "free", "free song", "how many songs", "song count", "50 songs", "20 songs", "無料", "無料曲", "何曲", "曲数", "50曲", "20曲"], "q": {"ko": "무료로는 몇 곡까지 쓸 수 있나요?", "en": "How many songs can I use for free?", "ja": "無料では何曲まで使えますか？"}, "a": {"ko": "무료는 무료 추천 악보 50곡(입문 20 · 초급 20 · 중급 5 · 고급 5) + 내 악보 20곡이에요. 확장팩이 열리면 무료 추천 악보 전체 100곡+와 내 악보 무제한이 돼요.", "en": "Free includes 50 Free Picks songs (intro 20 · beginner 20 · intermediate 5 · advanced 5) plus 20 My Sheets. With the expansion pack, all 100+ Free Picks songs and unlimited My Sheets open up.", "ja": "無料は無料おすすめ 50曲（入門20・初級20・中級5・高級5）＋マイ楽譜20曲です。拡張パックが開くと無料おすすめ 全100曲以上とマイ楽譜無制限になります。"}}, {"id": "pack", "k": ["확장팩", "유료", "가격", "얼마", "10000", "10,000", "일시불", "결제", "수요 조사", "수요조사", "비용", "expansion", "pack", "price", "paid", "cost", "how much", "preorder", "拡張パック", "価格", "有料", "いくら", "支払い", "購入"], "q": {"ko": "확장팩은 얼마이고 뭐가 달라지나요?", "en": "How much is the expansion pack and what changes?", "ja": "拡張パックはいくらで、何が変わりますか？"}, "a": {"ko": "일시불 확장팩은 10,000원이에요. 무료 추천 악보 전체 100곡+(입문·초급·중급·고급 각 25곡) · 내 악보 무제한 · PC↔폰 암호화 동기화가 열려요. 지금은 2027년 정식 오픈 전 수요 조사 단계라 실제 결제는 전혀 없어요. 도움말의 '확장팩 안내' 탭에서 신청할 수 있어요.", "en": "The one-time expansion pack is ₩10,000. It opens all 100+ Free Picks songs (25 each of intro, beginner, intermediate and advanced), unlimited My Sheets, and encrypted PC↔phone sync. Right now it's a demand survey before the 2027 launch — no payment is taken at all. You can sign up on the 'Expansion Pack' tab in the helper.", "ja": "一括の拡張パックは10,000ウォンです。無料おすすめ 全100曲以上（入門・初級・中級・高級 各25曲）・マイ楽譜無制限・PC↔スマホ暗号化同期が開きます。今は2027年正式オープン前の需要調査段階で、実際の支払いはまったくありません。ヘルパーの「拡張パック案内」タブから申し込めます。"}}, {"id": "practice", "k": ["연습", "연습모드", "연습 진행", "연습진행", "진행 모드", "속도", "채점", "느리게", "빠르게", "연습 횟수", "연습횟수", "bpm", "완곡", "practice", "practice mode", "score", "speed", "slow", "tempo", "練習", "練習モード", "採点", "速度", "ゆっくり", "テンポ"], "q": {"ko": "연습 진행 모드는 어떻게 쓰나요?", "en": "How do I use Practice Mode?", "ja": "練習進行モードはどう使いますか？"}, "a": {"ko": "곡을 눌러 상세창을 연 뒤 '연습 진행 모드 (속도 · 채점)'를 누르면 느리게 60 · 보통 90 · 빠르게 120 속도로 연습하고 채점받을 수 있어요. 상세창의 '+1 오늘 연습'으로 오늘 연습 횟수를 올리고, 상태를 미연습 → 연습중 → 완곡으로 바꾸며 BPM·마디 메모도 남길 수 있어요.", "en": "Open a song's detail window and tap 'Practice mode (speed · score)' to practise at Slow 60 · Normal 90 · Fast 120 and get a score. '+1 today's practice' counts your practice, and you can move the status 미연습 → 연습중 → 완곡 (to do → practising → mastered) and leave BPM · bar notes.", "ja": "曲を押して詳細画面を開き、「練習進行モード（速度・採点）」を押すと、ゆっくり60・ふつう90・はやい120の速度で練習し採点を受けられます。詳細画面の「+1 今日の練習」で練習回数を増やし、状態を未練習 → 練習中 → 完了曲に変え、BPM・小節メモも残せます。"}}, {"id": "metronome", "k": ["메트로놈", "박자", "조율", "a4", "마이크", "튜닝", "음정", "기준음", "metronome", "tuner", "tuning", "mic", "microphone", "pitch", "a4 440", "メトロノーム", "調律", "マイク", "チューナー", "基準音", "音程"], "q": {"ko": "메트로놈과 A4 조율은 어디에 있나요?", "en": "Where are the metronome and A4 tuning?", "ja": "メトロノームとA4調律はどこにありますか？"}, "a": {"ko": "곡 상세창의 '🥁 메트로놈 · 🎹 조율 (A키)' 버튼에서 열려요. 조율은 기준음 A4(440·442·432·415Hz)를 고르고 '🎤 내 피아노 A4 측정'을 누른 뒤 오른손으로 피아노의 A4(라, 440Hz) 건반을 누른 상태에서 3~5초간 유지해 ±cents를 재요(±20 cents 이상이면 조율 필요). 마이크 측정은 웹(azc.kr/sheet/)에서 열려요.", "en": "Open it from a song's detail window with '🥁 Metronome · 🎹 Tuning (A key)'. For tuning, pick the reference A4 (440·442·432·415Hz), tap '🎤 Measure my piano A4' and hold down the piano's A4 (la, 440Hz) key with your right hand for 3–5 seconds — it shows ±cents (±20 cents or more means tuning is needed). Microphone measuring works on the web (azc.kr/sheet/).", "ja": "曲の詳細画面の「🥁 メトロノーム・🎹 調律（Aキー）」から開けます。調律は基準音A4（440・442・432・415Hz）を選び、「🎤 自分のピアノのA4を測定」を押して右手でピアノのA4（ラ、440Hz）鍵盤を押したまま3〜5秒ほど保つと±centsを測ります（±20 cents以上なら調律が必要）。マイク測定はウェブ（azc.kr/sheet/）で使えます。"}}, {"id": "icon", "k": ["아이콘", "재설치", "새 아이콘", "안내창", "팝업", "업데이트", "icon", "reinstall", "new icon", "popup", "notice", "update", "アイコン", "再インストール", "新しいアイコン", "ポップアップ", "更新"], "q": {"ko": "새 아이콘 재설치 안내가 떴어요. 어떻게 하나요?", "en": "A new-icon reinstall notice appeared. What should I do?", "ja": "新しいアイコンの再インストール案内が出ました。どうすればいいですか？"}, "a": {"ko": "새 네이비·골드 아이콘으로 바뀌면서, 홈 화면에 이미 설치한 아이콘은 한 번 지우고 다시 설치해야 새 아이콘으로 바뀌어요. 안내 팝업의 '다시 보지 않기'를 누르면 그만 보여요. 이 안내 팝업은 웹·PWA에서만 뜨고 Pickle 미니앱에서는 뜨지 않아요. 앱이 예전 버전 그대로 보이면 ≡ 메뉴 맨 위의 '🔄 최신 버전 새로고침' 버튼을 한 번 눌러 주세요.", "en": "With the new navy · gold icon, an icon already on your home screen shows the new one only after you remove it and install it again. Tap 'Don't show again' on the notice to stop seeing it. The notice appears only on the web/PWA, not in the Pickle mini-app. If the app still looks like an old version, tap '🔄 Force refresh (latest)' at the top of the ≡ menu once.", "ja": "ネイビー・ゴールドの新しいアイコンになり、ホーム画面に追加済みのアイコンは一度削除して再インストールすると新しくなります。案内の「今後表示しない」を押すと出なくなります。この案内はウェブ・PWA でのみ表示され、Pickle ミニアプリでは表示されません。 アプリが古いバージョンのままに見えるときは、≡メニュー上部の「🔄 最新版に更新」を1回押してください。"}}, {"id": "backup", "k": ["백업", "내보내기", "기기 변경", "기기변경", "옮기기", "이전", "데이터 날아", "복원", "backup", "export", "transfer", "move", "restore", "migrate", "バックアップ", "エクスポート", "機種変更", "移行", "復元"], "q": {"ko": "내 악보나 연습 기록을 백업할 수 있나요?", "en": "Can I back up My Sheets or practice records?", "ja": "マイ楽譜や練習記録はバックアップできますか？"}, "a": {"ko": "아직 내보내기(백업) 버튼은 없어요. '내 악보'와 연습 기록은 이 기기 브라우저에만 저장돼요. 기기를 바꾸거나 앱을 지우기 전에 꼭 필요한 곡은 원본 링크를 따로 적어 두세요.", "en": "There is no export (backup) button yet. 'My Sheets' and practice records are stored only in this device's browser. Before changing devices or deleting the app, note down the original links of songs you really need.", "ja": "エクスポート（バックアップ）ボタンはまだありません。「マイ楽譜」と練習記録はこの端末のブラウザにのみ保存されます。機種変更やアプリ削除の前に、必要な曲の元リンクを控えておいてください。"}}, {"id": "mysong", "k": ["내 곡 추가", "내곡", "악보 추가", "곡 추가", "링크 추가", "유튜브", "드라이브", "add song", "my song", "add link", "youtube", "drive", "マイ曲", "曲を追加", "追加", "リンク", "YouTube", "내 악보", "내 악보 추가", "my sheets", "マイ楽譜"], "q": {"ko": "내 악보는 어떻게 추가하나요?", "en": "How do I add to My Sheets?", "ja": "マイ楽譜はどう追加しますか？"}, "a": {"ko": "'전체' 또는 '내 악보' 필터에서 오른쪽 위 + 버튼을 누르고 곡명만 넣어도 내 악보로 저장돼요. 악보 링크는 📋 붙여넣기, 내 폰의 PDF·사진은 📁 PDF·사진 담기로 담을 수 있어요. 무료는 내 악보 20곡까지이고, 확장팩이 열리면 무제한이에요.", "en": "In the All or My Sheets filter, tap + at the top right — a title alone saves it to My Sheets. Tap 📋 Paste for a link, or 📁 Add PDF · Photo to keep a file on your phone. Free allows 20 My Sheets; with the expansion pack it becomes unlimited.", "ja": "「すべて」または「マイ楽譜」フィルターで右上の + を押し、曲名だけでもマイ楽譜として保存できます。リンクは 📋 貼り付け、端末の PDF・写真は 📁 PDF・写真を追加で保存できます。無料は20曲まで、拡張パックが開くと無制限です。"}}, {"id": "data", "k": ["저장", "서버", "개인정보", "프라이버시", "데이터", "위치", "data", "privacy", "server", "storage", "where is my data", "保存", "サーバー", "個人情報", "データ", "プライバシー"], "q": {"ko": "데이터는 어디에 저장되며 서버로 가나요?", "en": "Where is my data stored — does it go to a server?", "ja": "データはどこに保存され、サーバーに行きますか？"}, "a": {"ko": "내 악보·연습 기록은 이 브라우저(기기)에만 저장되고 서버로 보내지 않아요. 선물 코드 확인과 확장팩 수요 조사만 서버와 통신해요.", "en": "Your sheets and practice records stay in this browser (device) and are not sent to a server. Only gift-code checks and the expansion-pack demand survey talk to the server.", "ja": "マイ楽譜・練習記録はこのブラウザ（端末）にのみ保存され、サーバーには送られません。ギフトコードの確認と拡張パックの需要調査だけがサーバーと通信します。"}}];
     var hcMsgs = [];
     var hcLang = "ko";
     var hcDraft = "";
@@ -7572,9 +7572,9 @@
     var PS_SHARE_APP_URL = "https://www.azc.kr/sheet/";
     var PS_SHARE_INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU"; // 공개 초대 링크 고정 (로그인 코드 AZC-XXXX 미포함)
     var PS_SHARE_I18N = {
-      ko: { title: "공유 · 초대", hdrAria: "공유 · 초대", close: "닫기", appTitle: "📤 이 앱 공유하기", appName: "AZC 악보집", appMsg: "무료 추천 50곡 + 내 곡 20곡, 연습 기록·메트로놈·A4 조율까지 담은 피아노 악보집이에요.", appCopy: "복사", appShare: "공유", appCopied: "앱 공유 문구를 복사했어요!", appAriaCopy: "AZC 악보집 링크 복사", appAriaShare: "AZC 악보집 공유", betaTitle: "🎁 AZC X Beta 100 무료 초대", betaMsg: "공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.", betaCopy: "복사", betaShare: "공유", betaCopied: "초대 링크를 복사했어요!", copyFail: "복사가 안 되면 길게 눌러 직접 복사해 주세요.", betaAriaCopy: "Beta 100 초대 링크 복사", betaAriaShare: "Beta 100 초대 링크 공유", inviteMsg: "AZC X pro 무료 Beta에 초대해요 — 이 링크로 신청하면 두 분 모두 Pro 1개월 무료!" },
-      en: { title: "Share · Invite", hdrAria: "Share · Invite", close: "Close", appTitle: "📤 Share this app", appName: "AZC Sheet Music", appMsg: "A piano sheet library with 50 Free Picks + 20 own songs, practice records, a metronome and A4 tuning.", appCopy: "Copy", appShare: "Share", appCopied: "App share text copied!", appAriaCopy: "Copy AZC Sheet Music link", appAriaShare: "Share AZC Sheet Music", betaTitle: "🎁 AZC X Beta 100 Free Invite", betaMsg: "Only the public invite link is included. No login code.", betaCopy: "Copy", betaShare: "Share", betaCopied: "Invite link copied!", copyFail: "If copying fails, long-press the link to copy it.", betaAriaCopy: "Copy Beta 100 invite link", betaAriaShare: "Share Beta 100 invite link", inviteMsg: "You're invited to AZC X pro free Beta — sign up with this link and we both get 1 month of Pro free!" },
-      ja: { title: "共有・招待", hdrAria: "共有・招待", close: "閉じる", appTitle: "📤 このアプリを共有", appName: "AZC 楽譜集", appMsg: "無料おすすめ50曲＋マイ曲20曲、練習記録・メトロノーム・A4調律まで入ったピアノ楽譜集です。", appCopy: "コピー", appShare: "共有", appCopied: "アプリ共有文をコピーしました！", appAriaCopy: "AZC 楽譜集のリンクをコピー", appAriaShare: "AZC 楽譜集を共有", betaTitle: "🎁 AZC X Beta 100 無料招待", betaMsg: "公開招待リンクのみが含まれます。ログインコードは含まれません。", betaCopy: "コピー", betaShare: "共有", betaCopied: "招待リンクをコピーしました！", copyFail: "コピーできない場合は長押しでコピーしてください。", betaAriaCopy: "Beta 100 招待リンクをコピー", betaAriaShare: "Beta 100 招待リンクを共有", inviteMsg: "AZC X pro 無料 Beta へ招待します — このリンクから登録すると、お二人とも Pro 1か月無料！" }
+      ko: { title: "공유 · 초대", hdrAria: "공유 · 초대", close: "닫기", appTitle: "📤 이 앱 공유하기", appName: "AZC 악보집", appMsg: "무료 추천 50곡 + 내 악보 20곡, 연습 기록·메트로놈·A4 조율까지 담은 피아노 악보집이에요.", appCopy: "복사", appShare: "공유", appCopied: "앱 공유 문구를 복사했어요!", appAriaCopy: "AZC 악보집 링크 복사", appAriaShare: "AZC 악보집 공유", betaTitle: "🎁 AZC X Beta 100 무료 초대", betaMsg: "공개 초대 링크만 담겨 있어요. 로그인 코드는 들어가지 않아요.", betaCopy: "복사", betaShare: "공유", betaCopied: "초대 링크를 복사했어요!", copyFail: "복사가 안 되면 길게 눌러 직접 복사해 주세요.", betaAriaCopy: "Beta 100 초대 링크 복사", betaAriaShare: "Beta 100 초대 링크 공유", inviteMsg: "AZC X pro 무료 Beta에 초대해요 — 이 링크로 신청하면 두 분 모두 Pro 1개월 무료!" },
+      en: { title: "Share · Invite", hdrAria: "Share · Invite", close: "Close", appTitle: "📤 Share this app", appName: "AZC Sheet Music", appMsg: "A piano sheet library with 50 Free Picks + 20 My Sheets, practice records, a metronome and A4 tuning.", appCopy: "Copy", appShare: "Share", appCopied: "App share text copied!", appAriaCopy: "Copy AZC Sheet Music link", appAriaShare: "Share AZC Sheet Music", betaTitle: "🎁 AZC X Beta 100 Free Invite", betaMsg: "Only the public invite link is included. No login code.", betaCopy: "Copy", betaShare: "Share", betaCopied: "Invite link copied!", copyFail: "If copying fails, long-press the link to copy it.", betaAriaCopy: "Copy Beta 100 invite link", betaAriaShare: "Share Beta 100 invite link", inviteMsg: "You're invited to AZC X pro free Beta — sign up with this link and we both get 1 month of Pro free!" },
+      ja: { title: "共有・招待", hdrAria: "共有・招待", close: "閉じる", appTitle: "📤 このアプリを共有", appName: "AZC 楽譜集", appMsg: "無料おすすめ50曲＋マイ楽譜20曲、練習記録・メトロノーム・A4調律まで入ったピアノ楽譜集です。", appCopy: "コピー", appShare: "共有", appCopied: "アプリ共有文をコピーしました！", appAriaCopy: "AZC 楽譜集のリンクをコピー", appAriaShare: "AZC 楽譜集を共有", betaTitle: "🎁 AZC X Beta 100 無料招待", betaMsg: "公開招待リンクのみが含まれます。ログインコードは含まれません。", betaCopy: "コピー", betaShare: "共有", betaCopied: "招待リンクをコピーしました！", copyFail: "コピーできない場合は長押しでコピーしてください。", betaAriaCopy: "Beta 100 招待リンクをコピー", betaAriaShare: "Beta 100 招待リンクを共有", inviteMsg: "AZC X pro 無料 Beta へ招待します — このリンクから登録すると、お二人とも Pro 1か月無料！" }
     };
     function psShareT() { return PS_SHARE_I18N[currentLang] || PS_SHARE_I18N.ko; }
     function psShareApplyLang() {
