@@ -1361,7 +1361,10 @@
     .pk-gs-arrow::before { content: "▼"; font-size: 8px; opacity: 0.75; }
     .hero-lifetime-bar { display: none; margin-top: 9px; padding: 7px 11px; border-radius: 11px; background: #DCFCE7; border: 1px solid #86EFAC; color: #166534; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
     .hero-lifetime-bar.show { display: block; }
-    @media (prefers-color-scheme: dark) { .hero-lifetime-bar { background: rgba(31, 157, 87, 0.18); border-color: rgba(61, 214, 140, 0.45); color: #6FE0A8; } }
+    /* v1.5.8 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내 */
+    .hero-lifetime-bar.is-basic { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.30); color: #EEF3FC; cursor: pointer; font-weight: 700; -webkit-tap-highlight-color: transparent; }
+    .hero-lifetime-bar.is-basic:active { opacity: 0.82; }
+    @media (prefers-color-scheme: dark) { .hero-lifetime-bar { background: rgba(31, 157, 87, 0.18); border-color: rgba(61, 214, 140, 0.45); color: #6FE0A8; } .hero-lifetime-bar.is-basic { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.26); color: #E6EDF9; } }
     /* ===== v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 .promo-bar 감성 · 2개 교대 5초 · × 닫기 sessionStorage) ===== */
     .yt-ad-bar {
       display: flex;
@@ -1598,10 +1601,18 @@
       .hero-top { gap: 4px; }
       .hero-brand { gap: 5px !important; }
       #heroTitleText { font-size: 15.5px !important; }
+      #heroTitleText.is-pro { font-size: 13px !important; letter-spacing: -0.03em; }
+      .hero-top.is-pro-top { gap: 2px; }
+      .hero-top.is-pro-top .hero-brand { gap: 3px !important; }
       .hero-ver { padding: 2px 4px !important; font-size: 10px !important; }
       .hero-actions { gap: 4px; }
       .hero-icon-btn { width: 38px; height: 38px; }
       .hero-menu-btn { width: 42px; height: 42px; }
+    }
+    /* v1.5.8: 아주 좁은 화면(≤359px)에서는 헤더가 두 줄로 안전하게 줄바꿈 */
+    @media (max-width: 359px) {
+      .hero-top { flex-wrap: wrap; row-gap: 6px; }
+      .hero-actions { margin-left: auto; }
     }
     /* ===== ≡ 메뉴 시트 ===== */
     .menu-list {
@@ -1965,7 +1976,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.7</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.8</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -1980,7 +1991,7 @@
       <div class="hero-lifetime-bar" id="heroLifetimeBar">🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능</div>
       <div class="hero-stats">
         <button class="stat-box" id="boxAll" type="button">
-          <div class="stat-label">전체 악보</div>
+          <div class="stat-label">내 악보</div>
           <div class="stat-val" id="statAll">0<span class="stat-unit">곡</span></div>
         </button>
         <button class="stat-box" id="boxPracticing" type="button">
@@ -2094,7 +2105,7 @@
       <span class="sp-dot" aria-hidden="true">·</span>
       <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
     </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.7</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.8</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2269,7 +2280,7 @@
         <button class="menu-item" id="btnMenuRefresh" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</span>
-            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.7 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.8 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2744,7 +2755,7 @@
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.7 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.8 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -2839,7 +2850,7 @@
     /* ===== v1.5.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (내 악보·연습 기록·이용권·설정 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    const PS_APP_VERSION = "v1.5.7";
+    const PS_APP_VERSION = "v1.5.8";
     let psRefreshBusy = false;
     function psRefreshSetStatus(text) {
       const st = document.getElementById("pkRefreshStatus");
@@ -4152,7 +4163,7 @@
         menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
         menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
         menuRefreshTitle: "🔄 최신 버전 새로고침",
-        menuRefreshSub: "현재 v1.5.7 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuRefreshSub: "현재 v1.5.8 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
         menuInviteTitle: "🎁 친구 초대하기",
         menuInviteSub: "이 앱 공유 · Beta 100 초대",
         tmSndWood: "우드블록",
@@ -4291,7 +4302,7 @@
         menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
         menuTunerSub: "Beat practice · A4 reference · mic measure",
         menuRefreshTitle: "🔄 Force refresh (latest)",
-        menuRefreshSub: "Current v1.5.7 · Clear cache and reload (your scores and pass stay safe)",
+        menuRefreshSub: "Current v1.5.8 · Clear cache and reload (your scores and pass stay safe)",
         menuInviteTitle: "🎁 Invite a friend",
         menuInviteSub: "Share this app · Beta 100 invite",
         tmSndWood: "Woodblock",
@@ -4430,7 +4441,7 @@
         menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
         menuTunerSub: "拍子練習・A4 基準音・マイク測定",
         menuRefreshTitle: "🔄 最新版に更新",
-        menuRefreshSub: "現在 v1.5.7 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuRefreshSub: "現在 v1.5.8 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
         menuInviteTitle: "🎁 友だちを招待",
         menuInviteSub: "このアプリを共有 · Beta 100 招待",
         tmSndWood: "ウッドブロック",
@@ -4564,10 +4575,18 @@
       currentLang = UI_LANG[lang] ? lang : "ko";
       localStorage.setItem("ps_lang", currentLang);
       const t = UI_LANG[currentLang];
-      const customTitle = localStorage.getItem("ps_custom_title");
-      document.getElementById("heroTitleText").textContent = customTitle || "AZC 악보집";
+      // v1.5.8: 헤더 타이틀·document.title — Pro 활성 시 'AZC 악보집 Pro' (KO/EN/JA), 기본은 'AZC 악보집'
+      if (typeof psApplyAppTitle === "function") psApplyAppTitle();
+      else document.getElementById("heroTitleText").textContent = localStorage.getItem("ps_custom_title") || "AZC 악보집";
       const subEl = document.getElementById("heroSubText");
       if (subEl) subEl.textContent = t.sub;
+      // v1.5.8: 통계 카드 라벨 — 내 악보 · 연습중 · 완곡 (KO/EN/JA)
+      const statLabels = document.querySelectorAll(".hero-stats .stat-label");
+      if (statLabels.length >= 3) {
+        const statTxt = { ko: ["내 악보", "연습중", "완곡"], en: ["My Sheets", "Practicing", "Mastered"], ja: ["マイ楽譜", "練習中", "完奏"] };
+        const arr = statTxt[currentLang] || statTxt.ko;
+        for (let i = 0; i < 3; i++) statLabels[i].textContent = arr[i];
+      }
       document.getElementById("menuTitle").textContent = t.menuTitle;
       document.getElementById("menuLangVal").textContent = t.langName;
       document.getElementById("guideBannerTitle").textContent = t.guideBanner;
@@ -4686,7 +4705,8 @@
       const val = document.getElementById("menuTitleInput").value.trim();
       if (!val) { showToast("제목을 입력해 주세요"); return; }
       localStorage.setItem("ps_custom_title", val);
-      document.getElementById("heroTitleText").textContent = val;
+      if (typeof psApplyAppTitle === "function") psApplyAppTitle();
+      else document.getElementById("heroTitleText").textContent = val;
       document.getElementById("menuTitleBox").classList.remove("open");
       showToast("제목을 변경했어요");
     });
@@ -5061,7 +5081,7 @@
       const unlocked = pdExpansionUnlocked();
       const set = pdFreeNos();
       const freeCount = PD_SONGS.filter(p => set[p.no]).length;
-      document.getElementById("pdCountAll").textContent = " (" + freeCount + (unlocked ? "+" : "") + ")";
+      document.getElementById("pdCountAll").textContent = " (" + freeCount + ")";
       for (let lv = 1; lv <= 4; lv++) {
         const el = document.getElementById("pdCount" + lv);
         if (el) el.textContent = " (" + pdLevelCount(lv) + ")";
@@ -5834,7 +5854,7 @@
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         refreshTitle: `🔄 최신 버전 새로고침`,
-        refreshSub: `현재 v1.5.7 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
+        refreshSub: `현재 v1.5.8 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
         refreshBusy: `최신 버전으로 새로고침 중...`,
         refreshDone: `최신 버전입니다`,
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
@@ -5927,6 +5947,7 @@
         giftOnCode: `등록 코드: {code}`,
         giftBadgeOn: `🎁 1년 무료 사용권 적용 완료 · 사용 중`,
         giftHeroBar: `🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능`,
+        basicPlanBar: `기본 (추천 50곡 · 내 악보 20곡) · Pro: 100곡 + 내 악보 무제한`,
         giftMenuTitle: `🎁 선물 코드로 활성화`,
         giftMenuSub: `조율 고객 감사 선물 · 1년 무료 이용권`,
         giftErrInvalid: `유효하지 않은 코드입니다. 코드를 다시 확인해 주세요.`,
@@ -5972,7 +5993,7 @@
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         refreshTitle: `🔄 Force refresh (latest)`,
-        refreshSub: `Current v1.5.7 · Clear cache and reload — your scores and pass stay safe`,
+        refreshSub: `Current v1.5.8 · Clear cache and reload — your scores and pass stay safe`,
         refreshBusy: `Refreshing to the latest version...`,
         refreshDone: `You're on the latest version`,
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
@@ -6065,6 +6086,7 @@
         giftOnCode: `Registered code: {code}`,
         giftBadgeOn: `🎁 1-year free pass applied · In use`,
         giftHeroBar: `🎁 1-year free pass applied · Unlimited My Sheets available`,
+        basicPlanBar: `Basic (50 free · 20 My Sheets) · Pro: 100 + Unlimited`,
         giftMenuTitle: `🎁 Activate with a Gift Code`,
         giftMenuSub: `Thank-you gift for tuning customers · 1-year free pass`,
         giftErrInvalid: `Invalid code. Please check the code again.`,
@@ -6110,7 +6132,7 @@
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         refreshTitle: `🔄 最新版に更新`,
-        refreshSub: `現在 v1.5.7 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
+        refreshSub: `現在 v1.5.8 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
         refreshBusy: `最新版に更新中...`,
         refreshDone: `最新版です`,
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
@@ -6203,6 +6225,7 @@
         giftOnCode: `登録コード: {code}`,
         giftBadgeOn: `🎁 1年無料 適用完了 · 利用中`,
         giftHeroBar: `🎁 1年無料 適用完了 · マイ楽譜無制限 利用可能`,
+        basicPlanBar: `基本（50曲・マイ楽譜20曲）・Pro：100曲＋無制限`,
         giftMenuTitle: `🎁 ギフトコードで有効化`,
         giftMenuSub: `調律のお客様への感謝ギフト · 1年間無料利用券`,
         giftErrInvalid: `無効なコードです。コードをもう一度確認してください。`,
@@ -6521,19 +6544,58 @@
       const bonus = (psRefStatus && psRefStatus.bonusSongs) ? (Number(psRefStatus.bonusSongs) || 0) : 0;
       return 20 + bonus;
     }
+    // v1.5.8: Pro 활성 판정 — 선물권(YT2027·AZC2027)·확장팩(평생 이용권) 모두 기존 판정(pdExpansionUnlocked/psLifetimeUnlocked) 기준
+    function psIsProActive() {
+      try {
+        if (typeof pdExpansionUnlocked === "function" && pdExpansionUnlocked()) return true;
+        if (psLifetimeUnlocked()) return true;
+      } catch (e) {}
+      return false;
+    }
+    // v1.5.8: Pickle 미니앱 제목 끝 ' (내꺼)' 접미사는 document.title 동기화 때도 그대로 유지
+    const PS_DOC_TITLE_SUFFIX = /\(내꺼\)\s*$/.test(document.title) ? " (내꺼)" : "";
+    const PS_APP_TITLE_PRO = { ko: "AZC 악보집 Pro", en: "AZC Sheet Library Pro", ja: "AZC 楽譜集 Pro" };
+    function psAppTitleText() {
+      let custom = "";
+      try { custom = localStorage.getItem("ps_custom_title") || ""; } catch (e) {}
+      if (custom) return custom;
+      if (psIsProActive()) return PS_APP_TITLE_PRO[currentLang] || PS_APP_TITLE_PRO.ko;
+      return "AZC 악보집";
+    }
+    function psApplyAppTitle() {
+      const title = psAppTitleText();
+      let custom = "";
+      try { custom = localStorage.getItem("ps_custom_title") || ""; } catch (e) {}
+      const el = document.getElementById("heroTitleText");
+      if (el) { el.textContent = title; el.classList.toggle("is-pro", psIsProActive() && !custom); }
+      const topEl = document.querySelector(".hero-top");
+      if (topEl) topEl.classList.toggle("is-pro-top", psIsProActive() && !custom);
+      try { document.title = title + PS_DOC_TITLE_SUFFIX; } catch (e) {}
+    }
     function psUpdateLifetimeDom() {
       const d = (typeof pkT === "function") ? pkT() : {};
-      const on = psLifetimeUnlocked();
+      const on = psIsProActive();
       const camp = psCampaignActive();
       const isMonth = camp && psCampaignFamily() === "azc";
       const bar = document.getElementById("heroLifetimeBar");
       if (bar) {
-        bar.textContent = camp
-          ? (isMonth
-              ? psGiftYearTxt(d.giftMonthBadge || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 ({date}까지)")
-              : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 ({date}까지)"))
-          : (d.giftHeroBar || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능");
-        bar.classList.toggle("show", on);
+        if (on) {
+          bar.textContent = camp
+            ? (isMonth
+                ? psGiftYearTxt(d.giftMonthBadge || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 ({date}까지)")
+                : psGiftYearTxt(d.giftYearBadge || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능 ({date}까지)"))
+            : (d.giftHeroBar || "🎁 1년 무료 사용권 적용 완료 · 내 악보 무제한 사용 가능");
+          bar.classList.remove("is-basic");
+          bar.removeAttribute("role");
+          bar.removeAttribute("tabindex");
+        } else {
+          // v1.5.8 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내
+          bar.textContent = d.basicPlanBar || "기본 (추천 50곡 · 내 악보 20곡) · Pro: 100곡 + 내 악보 무제한";
+          bar.classList.add("is-basic");
+          bar.setAttribute("role", "button");
+          bar.setAttribute("tabindex", "0");
+        }
+        bar.classList.add("show");
       }
       const mt = document.getElementById("menuGiftTitle");
       if (mt) mt.textContent = d.giftMenuTitle || "🎁 선물 코드로 활성화";
@@ -6543,6 +6605,7 @@
             ? psGiftYearTxt(d.giftMonthMenuSub || "AZC 새해 선물 · 1년 무료 이용권 ({date}까지)")
             : psGiftYearTxt(d.giftYearMenuSub || "조율 고객 감사 선물 · 1년 무료 이용권 ({date}까지)"))
         : (d.giftMenuSub || "조율 고객 감사 선물 · 1년 무료 이용권");
+      if (typeof psApplyAppTitle === "function") psApplyAppTitle();
     }
     function psOpenGiftTab() {
       try {
@@ -7653,6 +7716,14 @@
     })();
     psCleanRefreshUrl();
     psInitSheetRef();
+    // v1.5.8 기본(무료) 안내 줄 클릭/키보드 → 확장팩·Pro 안내 (해바 도우미 확장팩 탭)
+    (function () {
+      const bar = document.getElementById("heroLifetimeBar");
+      if (!bar) return;
+      const go = () => { if (!psIsProActive()) { try { psOpenGiftTab(); } catch (e) {} } };
+      bar.addEventListener("click", go);
+      bar.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    })();
     psInitGift();
     applyLang(currentLang);
     initPdSource();
