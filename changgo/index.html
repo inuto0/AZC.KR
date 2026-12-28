@@ -2226,6 +2226,14 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     if (filled) return 'filled';
     return kept ? 'kept' : 'none';
   }
+  function withOcrTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('ocr timeout')); } }, ms);
+      promise.then(function (v) { if (!done) { done = true; clearTimeout(timer); resolve(v); } },
+                   function (e) { if (!done) { done = true; clearTimeout(timer); reject(e); } });
+    });
+  }
   /* OCR 전처리 — 저장용으로 줄여 둔 사진을 3배까지 키우고 흑백 대비를 살려 글자를 더 잘 읽게 해요. */
   function prepareOcrImage(dataUrl) {
     return new Promise(function (resolve) {
@@ -2266,8 +2274,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     var t0 = Date.now();
     setAiBusy(true);
     gaAiEvent('changgo_ai_ocr', { result: 'start' });
-    getOcrWorker()
-      .then(function (w) { return prepareOcrImage(photo).then(function (imgUrl) { return w.recognize(imgUrl); }); })
+    withOcrTimeout(getOcrWorker().then(function (w) {
+      return prepareOcrImage(photo).then(function (imgUrl) { return w.recognize(imgUrl); });
+    }), 45000)
       .then(function (res) {
         var data = (res && res.data) || {};
         var lines = collectOcrLines(data);
