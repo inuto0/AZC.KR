@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
 <!-- Google tag (gtag.js) — GA4 AZC.KR (G-29HEFGZH80) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-29HEFGZH80"></script>
 <script>
@@ -442,6 +444,42 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   .photo-prev { border: 0; padding: 0; font: inherit; cursor: pointer; transition: transform 120ms ease-out; }
   .photo-prev:active { transform: scale(0.96); }
   .photo-prev:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  /* ===== v2.2.0: 해바 AI 등록 (무료 브라우저 OCR · 해바 아이콘) + ⚡ 사물 AI (Pro) ===== */
+  .photo-ai-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .btn-ai {
+    min-height: 44px; padding: 0 11px; border: 0; border-radius: 12px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: linear-gradient(180deg, #FFDF80 0%, #F5C85B 100%); color: #1A1305;
+    font: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+    box-shadow: inset 0 0 0 1px rgba(26, 19, 5, 0.16);
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn-ai:active { transform: scale(0.97); }
+  .btn-ai:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .btn-ai[aria-busy="true"] { opacity: 0.82; cursor: progress; }
+  .btn-ai .ai-ico { width: 20px; height: 20px; border-radius: 50%; display: block; flex: 0 0 auto; object-fit: cover; background: #FFFFFF; }
+  .btn-ai .ai-ico[hidden] { display: none; }
+  .btn-ai .ai-spin { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(26, 19, 5, 0.22); border-top-color: #1A1305; animation: aiSpin 0.8s linear infinite; flex: 0 0 auto; box-sizing: border-box; }
+  .btn-ai .ai-spin[hidden] { display: none; }
+  @keyframes aiSpin { to { transform: rotate(360deg); } }
+  .ai-pro-chip {
+    position: relative; min-height: 36px; padding: 0 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    border: 1px solid rgba(138, 78, 6, 0.32); background: var(--amber-bg); color: #8A4E06;
+    font: inherit; font-size: 11.5px; font-weight: 800; line-height: 1.1; display: inline-flex; align-items: center; gap: 3px;
+    transition: transform 120ms ease-out;
+  }
+  .ai-pro-chip::after { content: ""; position: absolute; inset: -4px; border-radius: 999px; }
+  .ai-pro-chip:active { transform: scale(0.96); }
+  .ai-pro-chip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .ai-pro-chip { color: var(--amber); border-color: rgba(251, 191, 36, 0.36); }
+  }
+  .ai-pro-now { background: var(--fill); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ai-pro-now-t { font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .ai-pro-now-s { font-size: 13px; line-height: 1.55; color: var(--text); }
+  .pro-tag { display: inline-block; padding: 2px 7px; border-radius: 999px; background: var(--gold); color: #1A1305; font-size: 12px; font-weight: 800; vertical-align: 2px; }
+  .mail-link { color: inherit; font-weight: 800; text-decoration: underline; word-break: break-all; }
   /* ===== v2.0.2 사진 붙이기 선택(카메라 · 파일) · 실시간 카메라 ===== */
   .photo-choice { display: flex; flex-direction: column; gap: 10px; }
   .choice-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--fill); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: transform 120ms ease-out; }
@@ -805,7 +843,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <a class="brand" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr">
         <img class="brand-logo" src="azc-logo.jpg" alt="AZC">
         <span class="brand-text">
-          <span class="brand-title-row"><h1>해바창고</h1><span class="ver-pill" id="heroVer">v2.1.0</span></span>
+          <span class="brand-title-row"><h1>해바창고</h1><span class="ver-pill" id="heroVer">v2.2.0</span></span>
           <span class="brand-sub">넣고 · 빼고 · 옮기고 · 찾기</span>
         </span>
       </a>
@@ -917,7 +955,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     </div>
   </div>
 
-  <p class="foot-note">해바창고 <b>v2.1.0</b> · 기록은 이 브라우저에만, 사진은 이 기기에만 저장돼요 · 외부 서버 전송 0건</p>
+  <p class="foot-note">해바창고 <b>v2.2.0</b> · 기록은 이 브라우저에만, 사진은 이 기기에만 저장돼요 · 외부 서버 전송 0건</p>
 </main>
 
 <button class="fab-add" id="fabAdd" type="button" aria-label="물건 등록">
@@ -946,7 +984,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
           <button class="menu-item" id="menuRefresh" type="button">
-            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.1.0 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
+            <span class="menu-main"><span class="menu-t">🔄 최신 버전 새로고침</span><span class="menu-s">현재 v2.2.0 · 캐시만 비우고 새 버전으로 불러와요 · 저장된 물건·사진 그대로</span></span>
             <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
           </button>
         </section>
@@ -1012,7 +1050,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
           <svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
         </a>
       </nav>
-      <p class="menu-ver">해바창고 v2.1.0 · 외부 서버로 보내지 않아요</p>
+      <p class="menu-ver">해바창고 v2.2.0 · 외부 서버로 보내지 않아요</p>
     </div>
   </div>
 </div>
@@ -1030,7 +1068,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       <div class="faq" id="faqList">
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false">물건은 어떻게 등록하나요?<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></button>
-          <div class="faq-a" hidden>홈 아래 <b>＋ 1초 물건 등록</b> 카드를 눌러 물품명과 위치를 적으면 끝이에요. 사진은 1장까지 붙일 수 있어요. 카테고리를 비워 두면 내용을 보고 자동으로 분류해요.</div>
+          <div class="faq-a" hidden>홈 아래 <b>＋ 1초 물건 등록</b> 카드를 눌러 물품명과 위치를 적으면 끝이에요. 사진은 1장까지 붙일 수 있어요. 사진을 붙인 뒤 <b>🌻 AI 등록</b>을 누르면 사진 속 글자를 읽어 물품명·카테고리·메모를 채워 줘요(무료·이 기기 안에서만). 카테고리를 비워 두면 내용을 보고 자동으로 분류해요.</div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false">엑셀·시트·메모로 한꺼번에 여러 개 등록하려면?<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></button>
@@ -1155,6 +1193,14 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         <div class="photo-side">
           <button class="btn ghost sm" id="btnPickPhoto" type="button"><svg class="glyph" aria-hidden="true"><use href="#glyph-camera"></use></svg>사진 붙이기</button>
           <button class="btn ghost sm" id="btnClearPhoto" type="button" hidden>사진 빼기</button>
+          <div class="photo-ai-row" id="photoAiRow">
+            <button class="btn-ai" id="btnAiOcr" type="button" aria-label="해바 AI 등록 — 사진에서 글자를 읽어 물품명·카테고리·메모를 채워요" aria-busy="false">
+              <img class="ai-ico" id="btnAiIcon" src="haeba-helper.png" alt="" width="20" height="20" onerror="this.outerHTML='<span aria-hidden=&quot;true&quot;>🌻</span>'">
+              <span class="ai-spin" id="btnAiSpin" aria-hidden="true" hidden></span>
+              <span id="btnAiLabel">AI 등록</span>
+            </button>
+            <button class="ai-pro-chip" id="btnAiPro" type="button" aria-haspopup="dialog">⚡ 사물 AI (Pro)</button>
+          </div>
           <span class="photo-hint">카메라로 찍거나 파일에서 골라요 · 최대 600px로 줄여 저장</span>
         </div>
         <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
@@ -1256,6 +1302,25 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         <button class="btn primary" id="camShot" type="button" disabled>촬영</button>
       </div>
       <p class="sheet-note">찍은 사진은 자동으로 줄여서 물건 사진으로 붙어요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== v2.2.0: ⚡ 사물 AI (Pro) 안내 ===== -->
+<div class="backdrop" id="aiProBackdrop" aria-hidden="true">
+  <div class="sheet sheet-sm" role="dialog" aria-modal="true" aria-labelledby="aiProTitle">
+    <div class="sheet-head">
+      <h2 id="aiProTitle">⚡ 사물 AI <span class="pro-tag">Pro</span></h2>
+      <button class="icon-btn" id="aiProClose" type="button" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <p class="sheet-lead"><b>Pro</b> 구매 시 글자가 없는 공구·케이블·생활용품 사진도 AI가 바로 알아보고 <b>제목·분류</b>를 채워 줘요.</p>
+      <div class="ai-pro-now">
+        <span class="ai-pro-now-t">지금 무료로 되는 것</span>
+        <span class="ai-pro-now-s">🌻 <b>AI 등록</b> — 사진에 글자가 있으면(책 · 박스 · 라벨) 브라우저 안에서 글자를 읽어 <b>물품명 · 카테고리 · 메모</b>를 채워요. 사진은 기기 밖으로 나가지 않아요.</span>
+      </div>
+      <p class="sheet-note">출시 알림/문의: <a class="mail-link" id="aiProMail" href="mailto:contact@azc.kr?subject=%5B%ED%95%B4%EB%B0%94%EC%B0%BD%EA%B3%A0%20Pro%5D%20%EC%82%AC%EB%AC%BC%20AI%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC">contact@azc.kr</a></p>
+      <button class="btn ghost" id="aiProCloseBtn" type="button">닫기</button>
     </div>
   </div>
 </div>
@@ -1422,7 +1487,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   var LS_PREFIX = 'hf.item.';
   var DB_NAME = 'haeba-finder';
   var DB_STORE = 'photos';
-  var APP_VERSION = '2.1.0';
+  var APP_VERSION = '2.2.0';
   var SHEET_LINKED = false; /* 웹 PWA: 외부 시트 자동 연동 없음 — 파일 가져오기로 이 브라우저에만 저장 */
   /* ===== 웹 PWA 설정 (이 브라우저에만 저장 · 서버 전송 0건) ===== */
   var SETTINGS_KEY = 'hf.settings';
@@ -1441,14 +1506,14 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   };
   /* 스마트 자동 분류 — 카테고리를 안 적어도 물건 이름·메모를 보고 알아서 붙여요 */
   var CAT_RULES = [
-    { cat: '서류·증명', kw: ['여권', '신분증', '주민등록', '등본', '초본', '계약서', '증명서', '자격증', '면허증', '면허', '영수증', '보험증권', '보험서류', '통장', '도장', '인감', '성적표', '졸업장', '비자', '등기', '세금계산서', '명함', '카드명세서', '서류', '문서', '증서', '보험'] },
+    { cat: '서류·증명', kw: ['passport', 'document', '여권', '신분증', '주민등록', '등본', '초본', '계약서', '증명서', '자격증', '면허증', '면허', '영수증', '보험증권', '보험서류', '통장', '도장', '인감', '성적표', '졸업장', '비자', '등기', '세금계산서', '명함', '카드명세서', '서류', '문서', '증서', '보험'] },
     { cat: '열쇠·카드', kw: ['열쇠', '차키', '예비키', '현관키', '보조키', '마스터키', '키링', '신용카드', '체크카드', '교통카드', '출입카드', '사원증', '멤버십카드', '카드'] },
-    { cat: '전자기기', kw: ['보조배터리', '배터리', '충전기', '충전', '케이블', '어댑터', '노트북', '태블릿', '아이패드', '스마트폰', '휴대폰', '핸드폰', '이어폰', '에어팟', '헤드폰', '헤드셋', '스피커', '마우스', '키보드', '모니터', '리모컨', '카메라', '삼각대', '드론', 'usb', '메모리카드', '외장하드', '하드디스크', 'ssd', '스마트워치', '워치', '계산기', '프린터', '공유기', '라우터', '전자', '선풍기', '가습기', '건전지', '손전등', '프로젝터', '빔프로젝터', 'mp3', '태블릿pc'] },
-    { cat: '공구·수리', kw: ['전동드라이버', '드라이버', '공구', '공구함', '망치', '펜치', '플라이어', '렌치', '스패너', '톱', '줄자', '수평계', '못', '나사', '볼트', '너트', '접착제', '순간접착제', '글루건', '실리콘', '사다리', '연장', '전기테이프', '커터칼', '바이스', '그라인더', '드릴', '비트', '톱날', '밧줄', '장도리', '타카', '타정기', '퍼티', '실리콘건', '절연테이프', '클램프'] },
-    { cat: '의류·계절', kw: ['패딩', '코트', '잠바', '자켓', '점퍼', '바람막이', '후드', '니트', '스웨터', '가디건', '셔츠', '티셔츠', '바지', '청바지', '원피스', '치마', '스커트', '정장', '양복', '속옷', '양말', '장갑', '목도리', '머플러', '모자', '비니', '신발', '운동화', '구두', '부츠', '슬리퍼', '샌들', '수영복', '우비', '우산', '선글라스', '벨트', '스카프', '계절옷', '겨울옷', '여름옷', '옷', '의류', '패션', '장화', '등산복', '조끼'] },
-    { cat: '생활·주방', kw: ['프라이팬', '후라이팬', '냄비', '식기', '그릇', '접시', '머그컵', '텀블러', '수저', '젓가락', '숟가락', '도마', '행주', '수세미', '세제', '섬유유연제', '휴지', '화장지', '물티슈', '비누', '샴푸', '린스', '치약', '칫솔', '수건', '타월', '베개', '이불', '담요', '커튼', '매트', '돗자리', '청소기', '빗자루', '걸레', '쓰레기봉투', '비닐봉지', '랩', '호일', '밀폐용기', '반찬통', '물병', '보온병', '전기포트', '커피', '드립', '계량컵', '국자', '뒤집개', '주걱', '가위', '테이프', '손톱깎이', '면도기', '드라이어', '헤어드라이어', '빗', '옷걸이', '빨래집게', '다리미', '다리미판', '탈취제', '방향제', '모기향', '주방', '생활', '용품', '수납', '바구니', '박스', '정리함', '소파', '쇼파', '커버', '방석', '쿠션', '시계', '거울', '화분', '전구', '형광등', '주전자', '믹서', '토스터', '에어프라이어', '전자레인지', '밥솥', '밥그릇', '찬통', '물통', '도시락', '핫팩', '손난로', '빨대', '이쑤시개', '치실', '컵', '발톱깎이', '깎이', '전선', '전기', '연장통'] },
-    { cat: '건강·약', kw: ['감기약', '두통약', '소화제', '지사제', '진통제', '알레르기약', '안약', '연고', '파스', '붕대', '반창고', '밴드', '소독', '알코올', '체온계', '혈압계', '체중계', '영양제', '비타민', '유산균', '오메가', '마스크', 'kf94', '손소독', '안대', '물파스', '지혈', '냉찜질', '온찜질', '보호대', '깁스', '목발', '지팡이', '전동칫솔', '가글', '콘택트', '렌즈', '보청기', '약국', '약봉투', '약봉지', '의료', '건강', '혈당', '혈당계', '구급', '구급함', '상처', '화상', '모기패치', '코막힘', '진해', '시럽', '약'] },
-    { cat: '취미·악기', kw: ['골프드라이버', '골프채', '골프공', '골프', '퍼터', '우쿨렐레', '기타', '피아노', '바이올린', '첼로', '드럼', '하모니카', '플루트', '색소폰', '악보', '악기', '리코더', '캠핑', '텐트', '침낭', '랜턴', '버너', '코펠', '낚시', '낚싯대', '릴', '미끼', '축구공', '농구공', '야구', '배트', '라켓', '테니스', '배드민턴', '보드게임', '퍼즐', '장난감', '레고', '인형', '블록', '소설', '만화', '앨범', '포토카드', '피규어', '물감', '붓', '캔버스', '스케치북', '크로키', '자전거', '헬멧', '인라인', '스케이트', '요가', '덤벨', '아령', '줄넘기', '훌라후프', '볼링', '당구', '다트', '책', '수집', '게임기', '플레이스테이션', '닌텐도', '스위치', '보드', '카드게임', '바둑', '장기', '체스', '등산', '등산스틱', '스틱', '트레킹', '낚시대', '물총', '비눗방울'] },
+    { cat: '전자기기', kw: ['camera', 'charger', 'cable', 'adapter', 'usb', 'battery', '보조배터리', '배터리', '충전기', '충전', '케이블', '어댑터', '노트북', '태블릿', '아이패드', '스마트폰', '휴대폰', '핸드폰', '이어폰', '에어팟', '헤드폰', '헤드셋', '스피커', '마우스', '키보드', '모니터', '리모컨', '카메라', '삼각대', '드론', 'usb', '메모리카드', '외장하드', '하드디스크', 'ssd', '스마트워치', '워치', '계산기', '프린터', '공유기', '라우터', '전자', '선풍기', '가습기', '건전지', '손전등', '프로젝터', '빔프로젝터', 'mp3', '태블릿pc'] },
+    { cat: '공구·수리', kw: ['tool', 'hammer', 'screwdriver', 'wrench', '전동드라이버', '드라이버', '공구', '공구함', '망치', '펜치', '플라이어', '렌치', '스패너', '톱', '줄자', '수평계', '못', '나사', '볼트', '너트', '접착제', '순간접착제', '글루건', '실리콘', '사다리', '연장', '전기테이프', '커터칼', '바이스', '그라인더', '드릴', '비트', '톱날', '밧줄', '장도리', '타카', '타정기', '퍼티', '실리콘건', '절연테이프', '클램프'] },
+    { cat: '의류·계절', kw: ['jacket', 'coat', 'shoes', '패딩', '코트', '잠바', '자켓', '점퍼', '바람막이', '후드', '니트', '스웨터', '가디건', '셔츠', '티셔츠', '바지', '청바지', '원피스', '치마', '스커트', '정장', '양복', '속옷', '양말', '장갑', '목도리', '머플러', '모자', '비니', '신발', '운동화', '구두', '부츠', '슬리퍼', '샌들', '수영복', '우비', '우산', '선글라스', '벨트', '스카프', '계절옷', '겨울옷', '여름옷', '옷', '의류', '패션', '장화', '등산복', '조끼'] },
+    { cat: '생활·주방', kw: ['coffee', 'mug', 'towel', 'soap', '프라이팬', '후라이팬', '냄비', '식기', '그릇', '접시', '머그컵', '텀블러', '수저', '젓가락', '숟가락', '도마', '행주', '수세미', '세제', '섬유유연제', '휴지', '화장지', '물티슈', '비누', '샴푸', '린스', '치약', '칫솔', '수건', '타월', '베개', '이불', '담요', '커튼', '매트', '돗자리', '청소기', '빗자루', '걸레', '쓰레기봉투', '비닐봉지', '랩', '호일', '밀폐용기', '반찬통', '물병', '보온병', '전기포트', '커피', '드립', '계량컵', '국자', '뒤집개', '주걱', '가위', '테이프', '손톱깎이', '면도기', '드라이어', '헤어드라이어', '빗', '옷걸이', '빨래집게', '다리미', '다리미판', '탈취제', '방향제', '모기향', '주방', '생활', '용품', '수납', '바구니', '박스', '정리함', '소파', '쇼파', '커버', '방석', '쿠션', '시계', '거울', '화분', '전구', '형광등', '주전자', '믹서', '토스터', '에어프라이어', '전자레인지', '밥솥', '밥그릇', '찬통', '물통', '도시락', '핫팩', '손난로', '빨대', '이쑤시개', '치실', '컵', '발톱깎이', '깎이', '전선', '전기', '연장통'] },
+    { cat: '건강·약', kw: ['vitamin', 'medicine', 'mask', '감기약', '두통약', '소화제', '지사제', '진통제', '알레르기약', '안약', '연고', '파스', '붕대', '반창고', '밴드', '소독', '알코올', '체온계', '혈압계', '체중계', '영양제', '비타민', '유산균', '오메가', '마스크', 'kf94', '손소독', '안대', '물파스', '지혈', '냉찜질', '온찜질', '보호대', '깁스', '목발', '지팡이', '전동칫솔', '가글', '콘택트', '렌즈', '보청기', '약국', '약봉투', '약봉지', '의료', '건강', '혈당', '혈당계', '구급', '구급함', '상처', '화상', '모기패치', '코막힘', '진해', '시럽', '약'] },
+    { cat: '취미·악기', kw: ['piano', 'music', 'guitar', 'violin', 'ukulele', '골프드라이버', '골프채', '골프공', '골프', '퍼터', '우쿨렐레', '기타', '피아노', '바이올린', '첼로', '드럼', '하모니카', '플루트', '색소폰', '악보', '악기', '리코더', '캠핑', '텐트', '침낭', '랜턴', '버너', '코펠', '낚시', '낚싯대', '릴', '미끼', '축구공', '농구공', '야구', '배트', '라켓', '테니스', '배드민턴', '보드게임', '퍼즐', '장난감', '레고', '인형', '블록', '소설', '만화', '앨범', '포토카드', '피규어', '물감', '붓', '캔버스', '스케치북', '크로키', '자전거', '헬멧', '인라인', '스케이트', '요가', '덤벨', '아령', '줄넘기', '훌라후프', '볼링', '당구', '다트', '책', '수집', '게임기', '플레이스테이션', '닌텐도', '스위치', '보드', '카드게임', '바둑', '장기', '체스', '등산', '등산스틱', '스틱', '트레킹', '낚시대', '물총', '비눗방울'] },
     { cat: '차량·용품', kw: ['차량용', '차량', '자동차', '쏘렌토', '타이어', '와이퍼', '엔진오일', '오일', '냉각수', '워셔액', '점프스타터', '시가잭', '거치대', '블랙박스', '네비게이션', '네비', '선쉐이드', '카매트', '제설제', '스노우체인', '소화기', '스페어', '잭', '세차', '광택', '오토바이', '바이크', '킥보드', '전동킥보드', '차박', '파라솔', '트렁크'] }
   ];
   function catAliasOf(v) {
@@ -2025,6 +2090,243 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
   }
 
+  /* ================= v2.2.0: 해바 AI 등록 (무료 브라우저 OCR) + ⚡ 사물 AI (Pro) ================= */
+  /* [AI 등록]을 처음 누를 때만 Tesseract.js 를 CDN 에서 불러와요(지연 로딩).
+     글자 인식은 이 브라우저 안에서만 돌고, 사진은 어디로도 보내지 않아요. */
+  var OCR_JS_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  var ocrScriptPromise = null;
+  var ocrWorker = null;
+  var ocrBusy = false;
+
+  function loadTesseractScript() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (ocrScriptPromise) return ocrScriptPromise;
+    ocrScriptPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      var settled = false;
+      var timer = setTimeout(function () { if (!settled) { settled = true; reject(new Error('ocr script timeout')); } }, 15000);
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = OCR_JS_URL;
+      s.onload = function () {
+        if (settled) return; settled = true; clearTimeout(timer);
+        if (window.Tesseract) resolve(window.Tesseract); else reject(new Error('ocr script missing'));
+      };
+      s.onerror = function () { if (settled) return; settled = true; clearTimeout(timer); reject(new Error('ocr script load failed')); };
+      document.head.appendChild(s);
+    });
+    ocrScriptPromise.catch(function () { ocrScriptPromise = null; });
+    return ocrScriptPromise;
+  }
+  function getOcrWorker() {
+    if (ocrWorker) return Promise.resolve(ocrWorker);
+    return loadTesseractScript().then(function (T) {
+      return T.createWorker('kor+eng', 1);
+    }).then(function (w) { ocrWorker = w; return w; });
+  }
+  function setAiBusy(on, label) {
+    ocrBusy = on;
+    var b = $('#btnAiOcr'), lbl = $('#btnAiLabel'), ico = $('#btnAiIcon'), spin = $('#btnAiSpin');
+    if (b) { b.setAttribute('aria-busy', on ? 'true' : 'false'); b.disabled = on; }
+    if (lbl) lbl.textContent = on ? (label || '읽는 중…') : 'AI 등록';
+    if (ico) ico.hidden = on;
+    if (spin) spin.hidden = !on;
+  }
+  function gaAiEvent(name, params) {
+    try {
+      if (typeof gtag === 'function') {
+        var p = { app: 'changgo', version: APP_VERSION };
+        if (params) { for (var k in params) { p[k] = params[k]; } }
+        gtag('event', name, p);
+      }
+    } catch (e) {}
+  }
+  /* OCR 글자 정리 — 장식 기호를 걷어 내고 제목다운 줄을 고른다 */
+  function tidyOcrText(s) {
+    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    s = s.replace(/^[\s|「」『』\[\]{}()<>〈〉《》·•_~^*"'`“”‘’«»£¥¢§©®™=+\\\/\-—–:;,.!?…]+/, '');
+    s = s.replace(/[\s|「」『』\[\]{}()<>〈〉《》·•_~^*"'`“”‘’«»£¥¢§©®™=+\\\/\-—–:;,.!?…]+$/, '');
+    s = s.replace(/^[a-z]\s+(?=[A-Za-z가-힣]{2,})/, ''); /* "«f Piano" → "Piano" 앞자락 노이즈 정리 */
+    return s.trim();
+  }
+  function ocrLineScore(t, conf, h) {
+    if (!t) return 0;
+    var chars = t.replace(/\s/g, '');
+    if (chars.length < 2 || chars.length > 40) return 0;
+    if (((t.match(/[A-Za-z가-힣]/g) || []).length) < 2) return 0;
+    var nice = (t.match(/\b[A-Z][a-z]{2,}\b/g) || []).length + (t.match(/[가-힣]{2,}/g) || []).length;
+    var digits = (t.match(/\d/g) || []).length;
+    var odd = (t.match(/[^A-Za-z0-9가-힣\s]/g) || []).length;
+    var sc = Math.min(chars.length, 16) * (0.35 + Math.max(0, Math.min(100, conf || 0)) / 100);
+    sc *= 1 + Math.min(h || 0, 200) / 200;
+    if (!nice) sc *= 0.45;
+    if (digits) sc *= 0.6;
+    if (odd) sc *= 0.5;
+    return sc;
+  }
+  function collectOcrLines(data) {
+    var out = [];
+    if (data && Array.isArray(data.lines) && data.lines.length) {
+      data.lines.forEach(function (l) {
+        var t = tidyOcrText(l && l.text);
+        if (!t) return;
+        var bb = (l && l.bbox) || {};
+        out.push({ text: t, conf: (l && typeof l.confidence === 'number') ? l.confidence : 0, h: Math.max(0, (bb.y1 || 0) - (bb.y0 || 0)) });
+      });
+    } else if (data && data.text) {
+      String(data.text).split(/\n+/).forEach(function (line) {
+        var t = tidyOcrText(line);
+        if (t) out.push({ text: t, conf: 60, h: 0 });
+      });
+    }
+    return out;
+  }
+  function pickOcrTitle(lines) {
+    var best = null, bestScore = 0;
+    lines.forEach(function (l) {
+      var sc = ocrLineScore(l.text, l.conf, l.h);
+      if (sc > bestScore) { bestScore = sc; best = l; }
+    });
+    if (!best) return '';
+    return best.text.slice(0, 40).trim();
+  }
+  function pickOcrMemo(lines, title) {
+    var seen = {}, parts = [];
+    lines.forEach(function (l) {
+      if (!l || l.text === title) return;
+      if (l.conf < 55) return;
+      if (/[^A-Za-z0-9가-힣\s·]/.test(l.text)) return;
+      if (((l.text.match(/[A-Za-z가-힣]/g) || []).length) < 3) return;
+      if (ocrLineScore(l.text, l.conf, l.h) < 2.2) return;
+      if (seen[l.text]) return;
+      seen[l.text] = 1; parts.push(l.text);
+    });
+    var memo = parts.slice(0, 3).join(' · ');
+    if (memo.length > 160) memo = memo.slice(0, 160).trim();
+    return memo;
+  }
+  /* 빈 칸 우선 채움 — 이미 직접 적어 둔 값은 지켜요. AI 가 채운 칸은 다시 누르면 새로 채워요. */
+  function applyAiFields(fields, source) {
+    if (!edState || !fields) return 'none';
+    var af = edState.aiFilled || (edState.aiFilled = {});
+    var filled = 0, kept = 0;
+    var nameEl = $('#fName'), catEl = $('#fCat'), memoEl = $('#fMemo');
+    if (fields.name) {
+      if (!nameEl.value.trim() || af.name) { nameEl.value = fields.name; af.name = true; filled++; } else { kept++; }
+    }
+    if (fields.cat) {
+      if (!catEl.value.trim() || af.cat) {
+        catEl.value = fields.cat; edState.cat = fields.cat; af.cat = true; updateEdCatChips(); filled++;
+      } else { kept++; }
+    }
+    if (fields.memo) {
+      if (!memoEl.value.trim() || af.memo) { memoEl.value = fields.memo; af.memo = true; filled++; } else { kept++; }
+    }
+    gaAiEvent('changgo_ai_fill', { source: source || 'ocr', filled: filled, kept: kept });
+    if (filled) return 'filled';
+    return kept ? 'kept' : 'none';
+  }
+  /* OCR 전처리 — 저장용으로 줄여 둔 사진을 3배까지 키우고 흑백 대비를 살려 글자를 더 잘 읽게 해요. */
+  function prepareOcrImage(dataUrl) {
+    return new Promise(function (resolve) {
+      try {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+            if (!w0 || !h0) { resolve(dataUrl); return; }
+            var sc = Math.min(3, Math.max(1, 1800 / Math.max(w0, h0)));
+            var w = Math.round(w0 * sc), h = Math.round(h0 * sc);
+            var c = document.createElement('canvas'); c.width = w; c.height = h;
+            var ctx = c.getContext('2d');
+            ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
+            try {
+              var d = ctx.getImageData(0, 0, w, h), a = d.data;
+              for (var i = 0; i < a.length; i += 4) {
+                var g = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2];
+                g = Math.max(0, Math.min(255, (g - 128) * 1.5 + 128));
+                a[i] = a[i + 1] = a[i + 2] = g;
+              }
+              ctx.putImageData(d, 0, 0);
+            } catch (e) {}
+            resolve(c.toDataURL('image/png'));
+          } catch (e) { resolve(dataUrl); }
+        };
+        img.onerror = function () { resolve(dataUrl); };
+        img.src = dataUrl;
+      } catch (e) { resolve(dataUrl); }
+    });
+  }
+  function onAiOcrClick() {
+    if (!edState) return;
+    if (!edState.photo) { toast('사진을 먼저 붙여 주세요.'); return; }
+    if (ocrBusy) return;
+    var photo = edState.photo;
+    var t0 = Date.now();
+    setAiBusy(true);
+    gaAiEvent('changgo_ai_ocr', { result: 'start' });
+    getOcrWorker()
+      .then(function (w) { return prepareOcrImage(photo).then(function (imgUrl) { return w.recognize(imgUrl); }); })
+      .then(function (res) {
+        var data = (res && res.data) || {};
+        var lines = collectOcrLines(data);
+        var title = pickOcrTitle(lines);
+        if (!title) throw new Error('no readable text');
+        var memo = pickOcrMemo(lines, title);
+        var cat = autoCategorize(title + ' ' + memo);
+        var r = applyAiFields({ name: title, cat: cat, memo: memo }, 'ocr');
+        gaAiEvent('changgo_ai_ocr', { result: 'ok', ms: Date.now() - t0 });
+        if (r === 'kept') toast('읽은 글자는 있어요 — 이미 적어 둔 값은 그대로 뒀어요');
+        else toast('읽은 글자로 채웠어요 — 틀린 곳만 고쳐 주세요');
+      })
+      .catch(function () {
+        gaAiEvent('changgo_ai_ocr', { result: 'fail', ms: Date.now() - t0 });
+        toast('글자가 잘 안 보여요. 직접 입력하거나 Pro 사물 AI를 기다려 주세요');
+      })
+      .then(function () { setAiBusy(false); });
+  }
+  function onAiProClick() {
+    gaAiEvent('changgo_ai_pro_tap', { ready: proObjectAIReady() ? 1 : 0 });
+    if (proObjectAIReady()) { runProObjectAI(); return; }
+    openSheet('aiProBackdrop');
+  }
+  function runProObjectAI() {
+    if (!edState) return;
+    if (!proObjectAIReady()) { openSheet('aiProBackdrop'); return; }
+    if (!edState.photo) { toast('사진을 먼저 붙여 주세요.'); return; }
+    if (ocrBusy) return;
+    var t0 = Date.now();
+    setAiBusy(true, '사물 AI…');
+    gaAiEvent('changgo_ai_pro', { result: 'start' });
+    recognizeObjectWithPro(edState.photo).then(function (r) {
+      if (!r || (!r.name && !r.cat && !r.memo)) throw new Error('empty');
+      applyAiFields({ name: String(r.name || '').trim(), cat: String(r.cat || '').trim().slice(0, 20), memo: String(r.memo || '').trim().slice(0, 300) }, 'pro');
+      gaAiEvent('changgo_ai_pro', { result: 'ok', ms: Date.now() - t0 });
+      toast('사물 AI가 채웠어요 — 틀린 곳만 고쳐 주세요');
+    }).catch(function () {
+      gaAiEvent('changgo_ai_pro', { result: 'fail', ms: Date.now() - t0 });
+      toast('사물 AI를 지금은 쓸 수 없어요. 잠시 후 다시 시도해 주세요');
+    }).then(function () { setAiBusy(false); });
+  }
+  /* ===== ⚡ 사물 AI (Pro) 스텁 인터페이스 =====
+     Pro 출시 시 아래 한 줄만 채우면 바로 실제 연동이 돼요.
+        window.HAEBA_AI_ENDPOINT = 'https://<중계 서버 주소>';
+     · 요청: POST <endpoint>  Content-Type: application/json   { "image": "data:image/...;base64,..." }
+     · 응답: { "name": "물품명", "cat": "카테고리", "memo": "메모" }  (없는 항목은 빼도 돼요)
+     · API 키는 절대 이 프론트엔드(HTML/JS)에 넣지 마세요. 키는 서버(Apps Script · 프록시)에만 둬요.
+     · window.HAEBA_AI_ENDPOINT 가 비어 있으면 [⚡ 사물 AI (Pro)] 는 안내 시트만 열어요. */
+  function proObjectAIReady() {
+    return typeof window.HAEBA_AI_ENDPOINT === 'string' && window.HAEBA_AI_ENDPOINT.length > 0;
+  }
+  function recognizeObjectWithPro(dataUrl) {
+    if (!proObjectAIReady()) return Promise.resolve(null);
+    return fetch(window.HAEBA_AI_ENDPOINT, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: dataUrl })
+    }).then(function (r) { if (!r.ok) throw new Error('pro ai ' + r.status); return r.json(); });
+  }
+
   /* ================= Editor ================= */
   function catPickerList() {
     var info = chipList();
@@ -2078,7 +2380,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       id: isEdit ? item.id : null,
       cat: isEdit ? item.cat : '',
       photo: isEdit ? (photos.get(item.id) || null) : null,
-      photoChanged: false
+      photoChanged: false,
+      aiFilled: {}
     };
     $('#edTitle').textContent = isEdit ? '물건 수정' : '물건 등록';
     $('#fCat').value = isEdit ? item.cat : '';
@@ -3816,6 +4119,15 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       $('#photoInput').value = '';
       $('#photoFileInput').value = '';
     });
+    $('#btnAiOcr').addEventListener('click', onAiOcrClick);
+    $('#btnAiPro').addEventListener('click', onAiProClick);
+    $('#aiProClose').addEventListener('click', function () { closeSheet('aiProBackdrop'); });
+    $('#aiProCloseBtn').addEventListener('click', function () { closeSheet('aiProBackdrop'); });
+    /* 직접 고치면 'AI 가 채운 칸' 표시를 지워 — 내가 적은 값은 다음에 다시 눌러도 지켜요 */
+    [['#fName', 'name'], ['#fCat', 'cat'], ['#fMemo', 'memo']].forEach(function (p) {
+      var el = $(p[0]);
+      if (el) el.addEventListener('input', function () { if (edState && edState.aiFilled) delete edState.aiFilled[p[1]]; });
+    });
     $('#fExp').addEventListener('input', function () { $('#btnClearExp').hidden = !$('#fExp').value; });
     $('#btnClearExp').addEventListener('click', function () { $('#fExp').value = ''; $('#btnClearExp').hidden = true; });
     $('#fLoanOn').addEventListener('change', function () {
@@ -3946,7 +4258,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     bindBulkDrop();
 
     // Backdrop click to dismiss (sheets that hold no unsaved work)
-    ['menuBackdrop', 'faqBackdrop', 'backupBackdrop', 'chatBackdrop', 'locBackdrop', 'loanBackdrop', 'bulkBackdrop', 'shareBackdrop', 'settingsBackdrop', 'photoChoiceBackdrop', 'camBackdrop'].forEach(function (id) {
+    ['menuBackdrop', 'faqBackdrop', 'backupBackdrop', 'chatBackdrop', 'locBackdrop', 'loanBackdrop', 'bulkBackdrop', 'shareBackdrop', 'settingsBackdrop', 'photoChoiceBackdrop', 'camBackdrop', 'aiProBackdrop'].forEach(function (id) {
       var el = document.getElementById(id);
       el.addEventListener('click', function (e) { if (e.target === el) closeSheet(id); });
     });
