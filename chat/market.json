@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-25T21:33:42+09:00",
-  "source": "Yahoo Finance (^KS11, ^KQ11)",
+  "updated_at": "2026-12-30T06:34:00+09:00",
+  "source": "KRX close (연합뉴스·전자신문·뉴스1 교차 확인)",
   "kospi": {
-    "price": 5246.43,
-    "change": 22.99,
-    "pct": 0.44,
-    "date": "2026-12-24"
+    "price": 5238.44,
+    "change": 99.35,
+    "pct": 1.93,
+    "date": "2026-12-29"
   },
   "kosdaq": {
-    "price": 737.23,
-    "change": -3.3,
-    "pct": -0.45,
-    "date": "2026-12-24"
+    "price": 761.8,
+    "change": 24.1,
+    "pct": 3.27,
+    "date": "2026-12-29"
   }
 }
