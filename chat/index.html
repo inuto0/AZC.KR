@@ -846,27 +846,34 @@
 
     /* ===== Composer ===== */
     .composer { position: relative; z-index: 2; flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px; padding: 2px 12px 4px; min-width: 0; }
+    /* v1.4.14 — 하단 빠른 칩 3개를 한 줄로 고정(모바일 2줄 내려감 수정):
+       넘치면 가로 스크롤 · 스크롤바 숨김. 360px 기준 합계 300.6px + 간격 12px = 312.6px ≤ 332px(여유 약 19px) */
     .quick-chips {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px 8px;
+      flex-wrap: nowrap;
+      gap: 6px;
       padding: 2px 2px 3px;
       min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
+    .quick-chips::-webkit-scrollbar { display: none; }
     .chip {
       flex: 0 0 auto;
       appearance: none;
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--ink);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       border-radius: 999px;
       min-height: 44px;
-      padding: 0 14px;
+      padding: 7px 11px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 1px 4px rgba(120, 80, 10, 0.06);
@@ -1304,7 +1311,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바</h1>
-            <span class="ver">v1.4.13</span>
+            <span class="ver">v1.4.14</span>
           </div>
         </div>
       </div>
@@ -1664,6 +1671,7 @@
     "use strict";
 
     /* ============================================================
+       해바 · v1.4.14 — 📱 하단 빠른 칩 한 줄 배치: 모바일에서 🌻 오늘 브리핑 · 🏆 고득점 TOP 5 · ⚖️ 종목 비교 3개 중 마지막이 2줄로 내려가던 문제 수정 · ".quick-chips" flex-wrap wrap → nowrap · gap 6px · overflow-x auto · overflow-y hidden · -webkit-overflow-scrolling touch · scrollbar-width none · ::-webkit-scrollbar display none · ".chip" font-size 13px → 12px · padding 0 14px → 7px 11px · gap 5px → 6px · white-space nowrap · flex 0 0 auto 유지 · min-height 44px 유지 · 360px에서 3개 합계 300.6px + 간격 12px = 312.6px ≤ 332px(스크롤 없이 한 줄 · 여유 약 19px) · 클릭 동작·다크/라이트 테마·KO/EN/JA 문구·v1.4.13 리그 로직(국대 26·PS 2자리)·노란 안내 띠 유지 · sw haeba-v1.4.14 · versions.json/index APP 01 v1.4.14
        해바 · v1.4.13 — 🧹 내부 기준 화면 비노출(내부 지침) + 하이브리드 상대 백분위 리그: 랭킹·ETF·업종·프로파일·오늘 브리핑·뭐 살까? 부제의 "최근 35일(MM.DD~MM.DD) 기준"(EN Past 35 days · JA 直近35日) 제거 · 오늘 브리핑 요약 "정제 N종목 · MM.DD 최신 반영 M종목" · 리그 배지 "⚽ 국대 N개 · 🏆 1부 N개 · 🥈 2부 N개"(점수 컷 80+/70~79/60~69 제거) · 내부 리그 집계를 하이브리드 상대 백분위로 변경(leagueCutoffs: 60점 이상 대상 · 국대 26종목 고정[PS 골키퍼 60점 이상 상위 2종목 우선 보장 + 점수순(동점 최신 평가일→티커순)] · 1부 Math.round(N*0.30) · 2부 나머지 60점 이상 · 60점 미만 리그 제외) — 종목 배지·신규 종목 팝업 배지도 같은 룰 · 국대(80+) TOP 5 → 국대 TOP 5 · 뭐 살까? 고배당 카운트 70+ 제거 · 리그 안내·종목 리그 문구·점수 FAQ의 점수 컷 제거(필터 RECENT_RANK_DAYS=35 그대로) · 피클 미니앱 상단 노란 안내 띠 1줄화 "✨ 최신 업그레이드 · AZC.KR에서 바로 이용 ›"(부제·URL 경로 삭제 · href 유지) · sw haeba-v1.4.13 · versions.json/index APP 01 v1.4.13
        해바 · v1.4.12 — 🗓️ 기준일 최신화 + 실시간 조회 자동 재시도: 내장 예비 스냅샷(LIVE_EMBEDDED) 12-27 10:26(252종목·925행) → 2026-12-29 07:37(327종목·997행·최신 평가일 2026-12-29) · loadLiveCatalog() 첫 요청 실패·지연 시 1.5초 뒤 1회 재시도 + 15초 타임아웃 · 내장 스냅샷 표시 중 실시간 카탈로그 도착 시 고득점/배당률/강력매수/주의 TOP 5 카드의 기준일·기간·목록 자동 최신화(refreshListCards) · sw haeba-v1.4.12 · versions.json/index APP 01 v1.4.12
        해바 · v1.4.11 — 🗓️ 랭킹·브리핑 기준 최근 30일 → 35일 조정: RECENT_RANK_DAYS 30 → 35 · recentWindow() 최신 평가일(maxDate) 기준 최근 35일(2026-12-29 기준 → 2026-11-24 이후) · 고득점/배당률/강력매수/주의/ETF/업종/프로파일 TOP 부제 "최근 35일(MM.DD~MM.DD) 기준"(EN Past 35 days · JA 直近35日) · 오늘 브리핑 요약·뭐 살까? 헤더도 같은 표기 · 월 1회 갱신·연휴 31일 경계 누락 방지 5일 여유 · 🔄 최신 분석 요청 동적 기준(1일/3일)·티커 정규화 유지 · sw haeba-v1.4.11 · versions.json/index APP 01 v1.4.11
@@ -5551,7 +5559,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.4.13";
+  var APP_VERSION = "v1.4.14";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
