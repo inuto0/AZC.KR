@@ -3372,6 +3372,59 @@
     .azcx-share-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .azcx-share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: 12px; font-size: 13.5px; font-weight: 800; width: 100%; }
 
+
+/* ===== v3.6.0: 검색창 일체형 알약(입력 + 🎤) · 추이 통화 토글 · SEXY 프로파일 비중 카드 ===== */
+.azc-pill-host { display: flex; align-items: center; gap: 2px; min-width: 0; box-sizing: border-box; padding: 0 3px 0 0; border-radius: 999px; border: 1.5px solid rgba(128, 128, 128, 0.32); background: var(--fill, #F3F4F6); }
+.azc-pill-host > input { flex: 1 1 auto; min-width: 0; width: auto; border: 0; background: transparent; box-shadow: none; outline: none; }
+.azc-pill-host:focus-within { border-color: var(--key, #1D63D8); box-shadow: 0 0 0 3px rgba(29, 99, 216, 0.16); }
+.azc-pill-host > .azc-mic-btn { flex: 0 0 32px; width: 32px; height: 32px; min-width: 32px; min-height: 32px; font-size: 14px; border: 0; background: rgba(128, 128, 128, 0.18); color: var(--text, #111214); }
+.azc-pill-host > .azc-mic-btn.listening { background: #E5484D; border-color: #E5484D; color: #FFFFFF; }
+.search-box.azc-pill-host { min-height: 44px; padding: 0 5px 0 0; }
+.search-box.azc-pill-host .input { background: transparent; border-radius: 999px; box-shadow: none; }
+.search-box.azc-pill-host .input:focus { box-shadow: none; }
+.search-box.azc-pill-host > .azc-mic-btn { flex: 0 0 34px; width: 34px; height: 34px; min-width: 34px; min-height: 34px; font-size: 15px; }
+.pickle-helper-search-wrap.azc-pill-host { min-height: 40px; }
+.pickle-helper-search-wrap.azc-pill-host .pickle-helper-search { flex: 1 1 auto; min-width: 0; width: auto; border: 0; background: transparent; padding: 0 6px 0 12px; }
+.pickle-helper-search-wrap.azc-pill-host .pickle-helper-search:focus { outline: none; }
+.pickle-helper-search-wrap.azc-pill-host > .azc-mic-btn { flex: 0 0 34px; width: 34px; height: 34px; min-width: 34px; min-height: 34px; font-size: 15px; }
+@media (max-width: 420px) {
+  .search-box.azc-pill-host .glyph { left: 8px; }
+  .search-box.azc-pill-host .input { font-size: 11.5px; padding-left: 27px; padding-right: 2px; }
+  .search-box.azc-pill-host > .azc-mic-btn { flex: 0 0 32px; width: 32px; height: 32px; min-width: 32px; min-height: 32px; font-size: 14px; }
+}
+/* 추이 탭 종목 검색 — 입력 + 🎤 일체형 알약 (추이 카드는 항상 다크 팔레트) */
+.tr-search-pill { position: relative; display: flex; align-items: center; gap: 2px; flex: 1 1 0%; min-width: 155px; max-width: 210px; min-height: 34px; box-sizing: border-box; padding: 0 3px 0 0; border-radius: 999px; border: 1px solid #2D3545; background: #151A23; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.tr-search-pill:focus-within { border-color: #60A5FA; box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.22); }
+.tr-search-pill > input#trendSearchInput { flex: 1 1 auto; min-width: 0; width: auto; box-sizing: border-box; padding: 7px 2px 7px 12px; border: 0; border-radius: 999px; background: transparent; color: #F9FAFB; font-family: inherit; font-size: 12px; line-height: 1.3; outline: none; appearance: none; -webkit-appearance: none; }
+.tr-search-pill > input#trendSearchInput::placeholder { color: #93A0B4; opacity: 1; }
+.tr-search-pill > input#trendSearchInput::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.tr-search-pill > .azc-mic-btn { flex: 0 0 28px; width: 28px; height: 28px; min-width: 28px; min-height: 28px; font-size: 13px; border: 0; background: #222B3A; color: #F9FAFB; }
+.tr-search-pill > .azc-mic-btn.listening { background: #E5484D; border-color: #E5484D; color: #FFFFFF; }
+/* 추이 탭 원/$ 통화 토글 */
+.tr-ccy-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin: 4px 0 0; }
+.tr-ccy { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: #161B24; border: 1px solid #2A3342; }
+.tr-ccy-btn { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: #9CA3AF; font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1; min-width: 32px; height: 24px; padding: 0 9px; border-radius: 999px; cursor: pointer; }
+.tr-ccy-btn.active { background: #3B82F6; color: #FFFFFF; }
+.tr-ccy-rate { font-size: 10.5px; font-weight: 600; color: #8B93A3; white-space: nowrap; }
+/* 추이 탭 SEXY 프로파일 비중 추이 카드 */
+.pt-card { margin-top: 14px; padding: 13px 12px 12px; border-radius: 14px; background: #141821; border: 1px solid #222732; }
+.pt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+.pt-title { font-size: 12.5px; font-weight: 800; color: #F3F4F6; letter-spacing: -0.01em; }
+.pt-title-sub { font-size: 10.5px; font-weight: 600; color: #8B93A3; margin-left: 5px; }
+.pt-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.pt-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: #1B212C; border: 1px solid #2A3342; color: #CBD5E1; font-size: 11px; font-weight: 700; white-space: nowrap; line-height: 1.1; }
+.pt-chip i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: 0 0 7px; }
+.pt-chip b { color: #F9FAFB; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pt-rows { display: flex; flex-direction: column; gap: 5px; }
+.pt-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.pt-date { flex: 0 0 40px; font-size: 10.5px; font-weight: 700; color: #8B93A3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pt-row.pt-live .pt-date { color: #93C5FD; }
+.pt-bar { flex: 1 1 auto; min-width: 0; height: 14px; display: flex; border-radius: 999px; overflow: hidden; background: #1F2937; }
+.pt-bar > span { display: block; height: 100%; min-width: 0; }
+.pt-row.pt-live .pt-bar { box-shadow: inset 0 0 0 1px rgba(147, 197, 250, 0.35); }
+.pt-note { margin-top: 9px; font-size: 10.5px; font-weight: 500; line-height: 1.45; color: #8B93A3; }
+.pt-empty { font-size: 11.5px; color: #9CA3AF; padding: 6px 0 2px; }
+
   </style>
 
 <style id="azcx-auth-gate-style">
@@ -3469,58 +3522,6 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
 .azcx-pv-card-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:2px;}
 .azcx-pv-cta{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border-radius:12px;background:#FACC15;color:#0B2149;font-size:14.5px;font-weight:800;text-decoration:none;}
 .azcx-pv-close{min-height:44px;border-radius:12px;border:1px solid rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);color:#e2e8f0;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}
-
-/* ===== v3.6.0: 검색창 일체형 알약(입력 + 🎤) · 추이 통화 토글 · SEXY 프로파일 비중 카드 ===== */
-.azc-pill-host { display: flex; align-items: center; gap: 2px; min-width: 0; box-sizing: border-box; padding: 0 3px 0 0; border-radius: 999px; border: 1.5px solid rgba(128, 128, 128, 0.32); background: var(--fill, #F3F4F6); }
-.azc-pill-host > input { flex: 1 1 auto; min-width: 0; width: auto; border: 0; background: transparent; box-shadow: none; outline: none; }
-.azc-pill-host:focus-within { border-color: var(--key, #1D63D8); box-shadow: 0 0 0 3px rgba(29, 99, 216, 0.16); }
-.azc-pill-host > .azc-mic-btn { flex: 0 0 32px; width: 32px; height: 32px; min-width: 32px; min-height: 32px; font-size: 14px; border: 0; background: rgba(128, 128, 128, 0.18); color: var(--text, #111214); }
-.azc-pill-host > .azc-mic-btn.listening { background: #E5484D; border-color: #E5484D; color: #FFFFFF; }
-.search-box.azc-pill-host { min-height: 44px; padding: 0 5px 0 0; }
-.search-box.azc-pill-host .input { background: transparent; border-radius: 999px; box-shadow: none; }
-.search-box.azc-pill-host .input:focus { box-shadow: none; }
-.search-box.azc-pill-host > .azc-mic-btn { flex: 0 0 34px; width: 34px; height: 34px; min-width: 34px; min-height: 34px; font-size: 15px; }
-.pickle-helper-search-wrap.azc-pill-host { min-height: 40px; }
-.pickle-helper-search-wrap.azc-pill-host .pickle-helper-search { flex: 1 1 auto; min-width: 0; width: auto; border: 0; background: transparent; padding: 0 6px 0 12px; }
-.pickle-helper-search-wrap.azc-pill-host .pickle-helper-search:focus { outline: none; }
-.pickle-helper-search-wrap.azc-pill-host > .azc-mic-btn { flex: 0 0 34px; width: 34px; height: 34px; min-width: 34px; min-height: 34px; font-size: 15px; }
-@media (max-width: 420px) {
-  .search-box.azc-pill-host .glyph { left: 8px; }
-  .search-box.azc-pill-host .input { font-size: 11.5px; padding-left: 27px; padding-right: 2px; }
-  .search-box.azc-pill-host > .azc-mic-btn { flex: 0 0 32px; width: 32px; height: 32px; min-width: 32px; min-height: 32px; font-size: 14px; }
-}
-/* 추이 탭 종목 검색 — 입력 + 🎤 일체형 알약 (추이 카드는 항상 다크 팔레트) */
-.tr-search-pill { position: relative; display: flex; align-items: center; gap: 2px; flex: 1 1 0%; min-width: 155px; max-width: 210px; min-height: 34px; box-sizing: border-box; padding: 0 3px 0 0; border-radius: 999px; border: 1px solid #2D3545; background: #151A23; transition: border-color 150ms ease, box-shadow 150ms ease; }
-.tr-search-pill:focus-within { border-color: #60A5FA; box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.22); }
-.tr-search-pill > input#trendSearchInput { flex: 1 1 auto; min-width: 0; width: auto; box-sizing: border-box; padding: 7px 2px 7px 12px; border: 0; border-radius: 999px; background: transparent; color: #F9FAFB; font-family: inherit; font-size: 12px; line-height: 1.3; outline: none; appearance: none; -webkit-appearance: none; }
-.tr-search-pill > input#trendSearchInput::placeholder { color: #93A0B4; opacity: 1; }
-.tr-search-pill > input#trendSearchInput::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-.tr-search-pill > .azc-mic-btn { flex: 0 0 28px; width: 28px; height: 28px; min-width: 28px; min-height: 28px; font-size: 13px; border: 0; background: #222B3A; color: #F9FAFB; }
-.tr-search-pill > .azc-mic-btn.listening { background: #E5484D; border-color: #E5484D; color: #FFFFFF; }
-/* 추이 탭 원/$ 통화 토글 */
-.tr-ccy-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin: 4px 0 0; }
-.tr-ccy { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: #161B24; border: 1px solid #2A3342; }
-.tr-ccy-btn { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: #9CA3AF; font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1; min-width: 32px; height: 24px; padding: 0 9px; border-radius: 999px; cursor: pointer; }
-.tr-ccy-btn.active { background: #3B82F6; color: #FFFFFF; }
-.tr-ccy-rate { font-size: 10.5px; font-weight: 600; color: #8B93A3; white-space: nowrap; }
-/* 추이 탭 SEXY 프로파일 비중 추이 카드 */
-.pt-card { margin-top: 14px; padding: 13px 12px 12px; border-radius: 14px; background: #141821; border: 1px solid #222732; }
-.pt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
-.pt-title { font-size: 12.5px; font-weight: 800; color: #F3F4F6; letter-spacing: -0.01em; }
-.pt-title-sub { font-size: 10.5px; font-weight: 600; color: #8B93A3; margin-left: 5px; }
-.pt-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
-.pt-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: #1B212C; border: 1px solid #2A3342; color: #CBD5E1; font-size: 11px; font-weight: 700; white-space: nowrap; line-height: 1.1; }
-.pt-chip i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: 0 0 7px; }
-.pt-chip b { color: #F9FAFB; font-weight: 800; font-variant-numeric: tabular-nums; }
-.pt-rows { display: flex; flex-direction: column; gap: 5px; }
-.pt-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
-.pt-date { flex: 0 0 40px; font-size: 10.5px; font-weight: 700; color: #8B93A3; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pt-row.pt-live .pt-date { color: #93C5FD; }
-.pt-bar { flex: 1 1 auto; min-width: 0; height: 14px; display: flex; border-radius: 999px; overflow: hidden; background: #1F2937; }
-.pt-bar > span { display: block; height: 100%; min-width: 0; }
-.pt-row.pt-live .pt-bar { box-shadow: inset 0 0 0 1px rgba(147, 197, 250, 0.35); }
-.pt-note { margin-top: 9px; font-size: 10.5px; font-weight: 500; line-height: 1.45; color: #8B93A3; }
-.pt-empty { font-size: 11.5px; color: #9CA3AF; padding: 6px 0 2px; }
 </style>
 <style id="azcx-newstocks-style">
 /* === v3.6.0 신규·업데이트 종목 알림 — 상단 1줄 띠 · 중앙 팝업 모달 · 가벼운 토스트 === */
