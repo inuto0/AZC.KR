@@ -9,7 +9,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-29HEFGZH80');
+    gtag('config', 'G-29HEFGZH80', { page_title: 'AZC 악보집 | 무료 피아노 악보·연습장' });
   </script>
 
   <meta name="theme-color" content="#0B2149">
@@ -17,7 +17,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="AZC 악보집">
-  <title>AZC 악보집</title>
+  <title>AZC 악보집 | 무료 피아노 악보·연습장</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
@@ -717,7 +717,7 @@
     .pd-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .pd-top .lv-badge { margin-left: 0; font-size: 12px; padding: 4px 10px; }
     .pd-info { background: var(--fill); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
-    /* v1.5.10: 외부 악보 다운로드 1줄 안내 (IMSLP · Mutopia · 기타) — 그 곡에 실제로 있는 링크 출처에 맞춰 노출 */
+    /* v1.6.0: 외부 악보 다운로드 1줄 안내 (IMSLP · Mutopia · 기타) — 그 곡에 실제로 있는 링크 출처에 맞춰 노출 */
     .pd-guide { display: flex; flex-direction: column; gap: 3px; padding: 8px 11px; border-radius: 10px; background: var(--blue-bg); border: 1px solid rgba(29, 99, 216, 0.22); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
     .pd-guide[hidden] { display: none; }
     .pd-guide-line { display: block; }
@@ -1095,7 +1095,7 @@
     #btnPickleHelper {
       position: fixed;
       right: 14px;
-      bottom: calc(52px + env(safe-area-inset-bottom));
+      bottom: calc(18px + env(safe-area-inset-bottom));
       z-index: 9050;
       width: 48px;
       height: 48px;
@@ -1366,7 +1366,7 @@
     .pk-gs-arrow::before { content: "▼"; font-size: 8px; opacity: 0.75; }
     .hero-lifetime-bar { display: none; margin-top: 9px; padding: 7px 11px; border-radius: 11px; background: #DCFCE7; border: 1px solid #86EFAC; color: #166534; font-size: 12px; font-weight: 800; line-height: 1.45; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
     .hero-lifetime-bar.show { display: block; }
-    /* v1.5.10 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내 */
+    /* v1.6.0 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내 */
     .hero-lifetime-bar.is-basic { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.30); color: #EEF3FC; cursor: pointer; font-weight: 700; -webkit-tap-highlight-color: transparent; }
     .hero-lifetime-bar.is-basic:active { opacity: 0.82; }
     @media (prefers-color-scheme: dark) { .hero-lifetime-bar { background: rgba(31, 157, 87, 0.18); border-color: rgba(61, 214, 140, 0.45); color: #6FE0A8; } .hero-lifetime-bar.is-basic { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.26); color: #E6EDF9; } }
@@ -1505,62 +1505,9 @@
       .pd-note { font-size: 11px; padding: 6px 9px; }
       body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
       .legal-links { padding: 8px 60px 12px 12px !important; font-size: 11px !important; }
-      #btnPickleHelper { width: 44px !important; height: 44px !important; right: 12px !important; bottom: calc(52px + env(safe-area-inset-bottom)) !important; }
+      #btnPickleHelper { width: 44px !important; height: 44px !important; right: 12px !important; bottom: calc(16px + env(safe-area-inset-bottom)) !important; }
       #btnPickleHelper svg, #btnPickleHelper img { width: 26px !important; height: 26px !important; }
     }
-    /* ===== 하단 제작지원 바 (모든 화면 폭에서 하단 고정 · 소프트크림 1줄) ===== */
-    .sponsor-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 8900;
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
-      background: #F3F0E8;
-      border-top: 1px solid rgba(120, 110, 90, 0.28);
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.10);
-      color: #33302A;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      text-align: center;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
-    .sponsor-bar a {
-      color: #33302A;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      min-height: 30px;
-      padding: 0 4px;
-      border-radius: 6px;
-    }
-    .sponsor-bar a:active { opacity: .6; }
-    .sponsor-bar .sp-home { text-decoration: underline; text-underline-offset: 3px; }
-    .sponsor-bar .sp-dot { opacity: .55; }
-    @media (max-width: 640px) {
-      .sponsor-bar { gap: 6px; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); font-size: 12.5px; }
-    }
-    @media (prefers-color-scheme: dark) {
-      .sponsor-bar {
-        background: #1A1B1E;
-        border-top-color: rgba(255, 255, 255, 0.14);
-        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
-        color: #D6D1C5;
-      }
-      .sponsor-bar a { color: #D6D1C5; }
-    }
-
     /* ===== v1.5.6: 검색 결과 0건 빈 화면 카드 (전체·내 악보·무료 추천) + 내 악보에 추가 CTA ===== */
     .ps-empty-search { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px 24px; text-align: center; background: var(--fill); border-radius: 18px; grid-column: 1 / -1; }
     .ps-empty-ico { font-size: 30px; line-height: 1; }
@@ -1614,7 +1561,7 @@
       .hero-icon-btn { width: 38px; height: 38px; }
       .hero-menu-btn { width: 42px; height: 42px; }
     }
-    /* v1.5.10: 아주 좁은 화면(≤359px)에서는 헤더가 두 줄로 안전하게 줄바꿈 */
+    /* v1.6.0: 아주 좁은 화면(≤359px)에서는 헤더가 두 줄로 안전하게 줄바꿈 */
     @media (max-width: 359px) {
       .hero-top { flex-wrap: wrap; row-gap: 6px; }
       .hero-actions { margin-left: auto; }
@@ -1889,7 +1836,9 @@
     .list.cover-grid > .list-sec-head,
     .list.cover-grid > .mine-empty-mini,
     .list.cover-grid > .pd-lock-banner,
-    .list.cover-grid > .card-cap { grid-column: 1 / -1; }
+    .list.cover-grid > .card-cap,
+    .list.cover-grid > .pk-empty,
+    .list.cover-grid > .sample-bar { grid-column: 1 / -1; }
     .cv-card { appearance: none; border: 0; background: transparent; padding: 0; margin: 0; font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 6px; min-width: 0; cursor: pointer; border-radius: 12px; }
     .cv-art { width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05); transition: transform 120ms ease-out; }
     .cv-card:active .cv-art { transform: scale(0.97); }
@@ -1963,6 +1912,19 @@
       .d-hero-sub { font-size: 12.5px; }
       .d-hero-text { padding-right: 28px; }
     }
+    /* ===== v1.6.0: 유튜브 썸네일 카드 · 샘플 바 · 상세 유튜브 플레이어 ===== */
+    .cvr-yt { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+    .cv-yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: rgba(15, 23, 42, 0.72); color: #FFFFFF; display: grid; place-items: center; font-size: 13px; line-height: 1; pointer-events: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+    .cv-src.cv-src-sample { background: rgba(180, 83, 9, 0.86); }
+    .sample-bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 8px 12px; border-radius: 12px; background: var(--fill); font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.4; }
+    .sample-bar-txt { flex: 1 1 auto; min-width: 0; }
+    .sample-bar-btn { flex: 0 0 auto; appearance: none; border: 1px solid rgba(128, 128, 128, 0.28); background: var(--card); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 999px; min-height: 34px; cursor: pointer; white-space: nowrap; }
+    .sample-bar-btn:active { transform: scale(0.97); }
+    .d-yt { display: none; flex-direction: column; gap: 8px; }
+    .d-yt.is-on { display: flex; }
+    .d-yt-label { font-size: 13px; font-weight: 800; color: var(--text); }
+    .d-yt-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; }
+    .d-yt-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
   </style>
 </head>
 <body>
@@ -1981,7 +1943,7 @@
             <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
           </a>
           <h1 class="hero-title" id="heroTitleText" style="margin:0;white-space:nowrap;font-size:clamp(18px, 4.9vw, 22px);">AZC 악보집</h1>
-          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.5.10</span>
+          <span class="hero-ver" style="font-size:11px;font-weight:800;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 7px;line-height:1.5;flex-shrink:0;">v1.6.0</span>
         </div>
         <div class="hero-actions">
           <button class="hero-icon-btn" id="btnAdd" type="button" aria-label="악보 추가">
@@ -2010,8 +1972,8 @@
       </div>
     </section>
 
-    <!-- v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 promo-bar 감성) · v1.5.10 5초 교대 4개(영통피아노조율 → 해바 → 월 1천만원 수익 플래너 → 청기와가든) · × 닫기 sessionStorage
-         v1.5.10: 청기와가든(화성 보양식 전문점) 슬라이드 추가 — 표시 문구·aria-label 에는 URL 미노출, 클릭 href 로만 연결
+    <!-- v1.1.2 상단 슬림 광고 배너 (크림·골드 · 해바 promo-bar 감성) · v1.6.0 5초 교대 4개(영통피아노조율 → 해바 → 월 1천만원 수익 플래너 → 청기와가든) · × 닫기 sessionStorage
+         v1.6.0: 청기와가든(화성 보양식 전문점) 슬라이드 추가 — 표시 문구·aria-label 에는 URL 미노출, 클릭 href 로만 연결
          교대 확장: .yt-ad-slide 1개 추가 + 해바 도우미 i18n(adPiano/adHaeba/adPlanner/adChungkiwa) 만 넣으면 5초 로테이션에 자동 편입 -->
     <div class="yt-ad-bar" id="ytPianoAdBar" role="complementary" aria-label="AD · 영통피아노조율 · 해바 · 월1천수익플래너 · 청기와가든">
       <div class="yt-ad-track" id="ytAdTrack">
@@ -2066,7 +2028,8 @@
           <button class="chip" data-filter="mastered" type="button">완곡</button>
           <button class="chip" data-filter="kpop" type="button">가요·발라드</button>
           <button class="chip" data-filter="ost" type="button">OST·뉴에이지</button>
-          <button class="chip" data-filter="classic" type="button">클래식·재즈·팝</button>
+          <button class="chip" data-filter="classic" type="button">클래식</button>
+          <button class="chip" data-filter="jazzpop" type="button">재즈·팝</button>
           <button class="chip" data-filter="lv-intro" type="button">🌱 입문</button>
           <button class="chip" data-filter="lv-beginner" type="button">📘 초급</button>
           <button class="chip" data-filter="lv-intermediate" type="button">🔥 중급</button>
@@ -2110,13 +2073,7 @@
       </button>
       <div class="list" id="pdList" style="display:none;"></div>
     </div>
-    <!-- 하단 제작지원 바 (모든 화면 폭에서 하단 고정) -->
-    <div class="sponsor-bar" role="contentinfo" aria-label="제작지원 azc.kr">
-      <a class="sp-name" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">제작지원 · azc.kr</a>
-      <span class="sp-dot" aria-hidden="true">·</span>
-      <a class="sp-home" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
-    </div>
-    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.5.10</span></div>
+    <div class="legal-links" style="text-align:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));font-size:12px;line-height:1.6;color:var(--quiet);"><a href="https://www.azc.kr/privacy/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 보호</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">개인정보 처리방침</a><span style="opacity:.5;"> · </span><a href="https://www.azc.kr/terms.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">이용약관</a><span style="opacity:.5;"> · </span><span style="font-weight:700;">v1.6.0</span></div>
   </div>
 
   <!-- Detail Sheet -->
@@ -2137,6 +2094,14 @@
         <button class="icon-btn d-hero-close" id="btnCloseDetail" type="button" aria-label="닫기">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
+      </div>
+
+      <div id="dYtBlock" class="d-yt" aria-label="YouTube">
+        <div class="d-yt-label" id="dYtLabel">🎬 유튜브 영상으로 연습</div>
+        <div class="d-yt-frame-wrap">
+          <iframe id="dYtFrame" class="d-yt-frame" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <a class="btn-ghost" id="dYtOpen" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;">▶ 유튜브에서 열기 ↗</a>
       </div>
 
       <div id="dOpenLinkWrap" style="display:flex;flex-direction:column;gap:8px;">
@@ -2220,7 +2185,8 @@
           <select class="select" id="aCat">
             <option value="kpop">가요·발라드</option>
             <option value="ost">OST·뉴에이지</option>
-            <option value="classic">클래식·재즈·팝</option>
+            <option value="classic">클래식</option>
+            <option value="jazzpop">재즈·팝</option>
           </select>
         </div>
       </div>
@@ -2246,6 +2212,11 @@
           <button class="file-preview-del" id="btnRemoveFile" type="button">삭제</button>
         </div>
         <div class="card-cap" id="aUrlErr" hidden role="alert" style="color:var(--red);font-weight:700;font-size:12px;"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="aYtUrl" id="aYtLabel">유튜브 링크 (선택)</label>
+        <input class="input" id="aYtUrl" type="url" inputmode="url" autocomplete="off" placeholder="youtube.com/watch?v=… 또는 youtu.be/…">
+        <div class="card-cap" id="aYtErr" hidden role="alert" style="color:var(--red);font-weight:700;font-size:12px;"></div>
       </div>
       <button class="btn-primary" id="btnSubmitAdd" type="button">목록에 추가하기</button>
     </div>
@@ -2292,7 +2263,7 @@
         <button class="menu-item" id="btnMenuRefresh" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</span>
-            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.5.10 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
+            <span class="menu-item-sub" id="menuRefreshSub">현재 v1.6.0 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2768,7 +2739,7 @@
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.5.10 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v1.6.0 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -2786,7 +2757,31 @@
   <script>
     const SEED_SONGS = [];
 
-    const CAT_LABEL = { kpop: "가요·발라드", ost: "OST·뉴에이지", classic: "클래식·재즈·팝" };
+    /* ===== v1.6.0: 내 악보 장르별 유튜브 샘플 5곡씩 (4장르 × 5 = 20곡) — 모두 youtube.com/oembed HTTP 200 검증 완료 · 저작권 안전한 임베드/링크만 사용 ===== */
+    const PS_SAMPLE_SONGS = [
+      { id: "sample-kpop-1", title: "서른 즈음에", artist: "김광석", cat: "kpop", level: "intermediate", yt: "sXEnxmquEAA", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-kpop-2", title: "거리에서", artist: "성시경", cat: "kpop", level: "intermediate", yt: "A0XIuLJU818", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-kpop-3", title: "밤편지", artist: "아이유", cat: "kpop", level: "intermediate", yt: "0nROjv1QCn4", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-kpop-4", title: "아시나요", artist: "조성모", cat: "kpop", level: "intermediate", yt: "XsmWdN5twgc", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-kpop-5", title: "좋니", artist: "윤종신", cat: "kpop", level: "intermediate", yt: "UdZgV4-sLZY", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-ost-1", title: "인생의 회전목마 (하울의 움직이는 성)", artist: "히사이시 조", cat: "ost", level: "intermediate", yt: "5u5oCjrIu60", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-ost-2", title: "River Flows in You", artist: "이루마", cat: "ost", level: "intermediate", yt: "7maJOI3QMu0", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-ost-3", title: "Kiss the Rain", artist: "이루마", cat: "ost", level: "intermediate", yt: "imGaOIm5HOk", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-ost-4", title: "Summer (기쿠지로의 여름)", artist: "히사이시 조", cat: "ost", level: "beginner", yt: "e2hfX_Yr6Wg", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-ost-5", title: "언제나 몇번이라도 (센과 치히로의 행방불명)", artist: "히사이시 조", cat: "ost", level: "beginner", yt: "7VzMIw--sQQ", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-classic-1", title: "엘리제를 위하여", artist: "베토벤", cat: "classic", level: "beginner", yt: "RN_8mBtynCg", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-classic-2", title: "녹턴 Op.9 No.2", artist: "쇼팽", cat: "classic", level: "intermediate", yt: "eG2XbNpcb2E", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-classic-3", title: "터키 행진곡", artist: "모차르트", cat: "classic", level: "intermediate", yt: "MscO89GFPck", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-classic-4", title: "달빛 (Clair de Lune)", artist: "드뷔시", cat: "classic", level: "advanced", yt: "97_VJve7UVc", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-classic-5", title: "캐논 변주곡", artist: "파헬벨", cat: "classic", level: "intermediate", yt: "1elGqARTb1Q", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-jazzpop-1", title: "The Entertainer", artist: "Scott Joplin", cat: "jazzpop", level: "intermediate", yt: "TSoXBkF832I", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-jazzpop-2", title: "Autumn Leaves", artist: "재즈 스탠다드", cat: "jazzpop", level: "intermediate", yt: "xIZePc_aqOI", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-jazzpop-3", title: "Fly Me to the Moon", artist: "Bart Howard", cat: "jazzpop", level: "intermediate", yt: "TfgBHC5gvTI", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-jazzpop-4", title: "Let It Be", artist: "The Beatles", cat: "jazzpop", level: "beginner", yt: "3Oyd5LfWBlg", sample: true, status: "todo", count: 0, memo: "" },
+      { id: "sample-jazzpop-5", title: "My Way", artist: "Frank Sinatra", cat: "jazzpop", level: "intermediate", yt: "wB-rw5Wg2X0", sample: true, status: "todo", count: 0, memo: "" }
+    ];
+
+    const CAT_LABEL = { kpop: "가요·발라드", ost: "OST·뉴에이지", classic: "클래식", jazzpop: "재즈·팝" };
     const ST_LABEL = { todo: "미연습", practicing: "연습중", mastered: "완곡" };
     const ST_CLASS = { todo: "st-todo", practicing: "st-practicing", mastered: "st-mastered" };
     const LV_LABEL = { intro: "🌱 입문", beginner: "📘 초급", intermediate: "🔥 중급", advanced: "👑 고급" };
@@ -2842,7 +2837,54 @@
           try { list.push(JSON.parse(saved)); } catch {}
         }
       }
+      // v1.6.0: 장르별 유튜브 샘플 (숨기기 · 개별 삭제 가능 · 기존 내 악보 데이터는 그대로)
+      if (!psSamplesHidden()) {
+        for (const ss of PS_SAMPLE_SONGS) {
+          if (localStorage.getItem("ps_deleted_" + ss.id) === "1") continue;
+          const saved = localStorage.getItem("ps_item_" + ss.id);
+          if (saved) {
+            try { list.push({ ...ss, ...JSON.parse(saved) }); } catch { list.push(ss); }
+          } else {
+            list.push(ss);
+          }
+        }
+      }
       return list;
+    }
+    function psSamplesHidden() {
+      try { return localStorage.getItem("ps_samples_hidden") === "1"; } catch (e) { return false; }
+    }
+    function psSampleBarHtml(all) {
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      if (psSamplesHidden()) {
+        return '<div class="sample-bar is-off"><span class="sample-bar-txt">' + escapeHtml(tU.sampleBarOff || "샘플을 숨겼어요.") + '</span><button class="sample-bar-btn" type="button" id="btnShowSamples">' + escapeHtml(tU.sampleShow || "샘플 다시 보기") + '</button></div>';
+      }
+      const n = (all || []).filter(x => x.sample).length;
+      if (!n) return "";
+      const txt = String(tU.sampleBarText || "🎬 샘플 {n}곡 · 유튜브 영상으로 바로 연습해 보세요").split("{n}").join(String(n));
+      return '<div class="sample-bar"><span class="sample-bar-txt">' + escapeHtml(txt) + '</span><button class="sample-bar-btn" type="button" id="btnHideSamples">' + escapeHtml(tU.sampleHide || "샘플 숨기기") + '</button></div>';
+    }
+    function psBindSampleBar(rootEl) {
+      if (!rootEl) return;
+      const tU = UI_LANG[currentLang] || UI_LANG.ko;
+      const h = rootEl.querySelector("#btnHideSamples");
+      if (h) h.addEventListener("click", () => {
+        try { localStorage.setItem("ps_samples_hidden", "1"); } catch (e) {}
+        renderCurrent();
+        showToast(tU.sampleHiddenToast || "샘플을 숨겼어요");
+      });
+      const sh = rootEl.querySelector("#btnShowSamples");
+      if (sh) sh.addEventListener("click", () => {
+        try { localStorage.removeItem("ps_samples_hidden"); } catch (e) {}
+        renderCurrent();
+        showToast(tU.sampleShownToast || "샘플을 다시 보여요");
+      });
+      const es = rootEl.querySelector("#emptyShowSamplesBtn");
+      if (es) es.addEventListener("click", () => {
+        try { localStorage.removeItem("ps_samples_hidden"); } catch (e) {}
+        renderCurrent();
+        showToast(tU.sampleShownToast || "샘플을 다시 보여요");
+      });
     }
 
     function escapeHtml(str) {
@@ -2863,7 +2905,7 @@
     /* ===== v1.5.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (내 악보·연습 기록·이용권·설정 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    const PS_APP_VERSION = "v1.5.10";
+    const PS_APP_VERSION = "v1.6.0";
     let psRefreshBusy = false;
     function psRefreshSetStatus(text) {
       const st = document.getElementById("pkRefreshStatus");
@@ -3014,6 +3056,7 @@
       const cat = String((s && s.cat) || "");
       if (cat === "ost") return "ost";
       if (cat === "classic") return "classic";
+      if (cat === "jazzpop") return "pop";
       return "pop";
     }
     function psIsLocalImage(s) {
@@ -3301,6 +3344,12 @@
       const grad = "background:linear-gradient(155deg," + pal.bg[0] + " 0%," + pal.bg[1] + " 52%," + pal.bg[2] + " 100%)";
       const open = '<span class="' + cls + ' cvr" style="' + grad + '">';
       const close = (extra || "") + '</span>';
+      if (kind === "mine" && data) {
+        const yid = psYtVideoId(data.yt || "");
+        if (yid) {
+          return '<span class="' + cls + ' cvr cvr-yt" style="background-image:url(' + psYtThumbUrl(yid) + ')"><span class="cv-yt-play" aria-hidden="true">▶</span>' + close;
+        }
+      }
       if (kind === "mine" && data && data.localFileId) {
         if (psIsLocalImage(data)) {
           return '<span class="' + cls + ' cvr cvr-photo" data-photo-id="' + escapeHtml(data.localFileId) + '" style="' + grad + '">' + PS_PHOTO_PLACEHOLDER_SVG + close;
@@ -3327,6 +3376,18 @@
       cover.style.background = "linear-gradient(155deg," + pal.bg[0] + " 0%," + pal.bg[1] + " 52%," + pal.bg[2] + " 100%)";
       cover.classList.remove("has-photo", "cvr-photo");
       cover.removeAttribute("data-photo-id");
+      const heroYt = kind === "mine" && data ? psYtVideoId(data.yt || "") : "";
+      if (heroYt) {
+        const tu = psYtThumbUrl(heroYt);
+        cover.innerHTML = "";
+        cover.style.backgroundImage = 'url("' + tu + '")';
+        cover.style.backgroundSize = "cover";
+        cover.style.backgroundPosition = "center";
+        cover.classList.add("has-photo");
+        if (bg) bg.style.backgroundImage = 'url("' + tu + '")';
+        hero.classList.add("has-photo");
+        return;
+      }
       if (kind === "mine" && data && data.localFileId && psIsLocalImage(data)) {
         cover.innerHTML = PS_PHOTO_PLACEHOLDER_SVG;
         cover.setAttribute("data-photo-id", data.localFileId);
@@ -3385,9 +3446,38 @@
     function psYtIsUrl(u) {
       return /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(String(u || "").trim());
     }
+    /* ===== v1.6.0: 유튜브 URL → videoId (11자) · watch / youtu.be / shorts / embed / live 지원 ===== */
+    function psYtVideoId(u) {
+      const s = String(u || "").trim();
+      if (!s) return "";
+      if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+      let url = s;
+      if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+      let parsed = null;
+      try { parsed = new URL(url); } catch (e) { return ""; }
+      const host = String(parsed.hostname || "").toLowerCase().replace(/^(www|m)\./, "");
+      if (host !== "youtube.com" && host !== "youtu.be" && host !== "youtube-nocookie.com") return "";
+      let id = "";
+      const path = String(parsed.pathname || "");
+      if (host === "youtu.be") {
+        id = path.split("/").filter(Boolean)[0] || "";
+      } else if (/^\/watch/i.test(path)) {
+        id = parsed.searchParams.get("v") || "";
+      } else if (/^\/(shorts|embed|live|v)\b/i.test(path)) {
+        id = path.split("/").filter(Boolean)[1] || "";
+      } else {
+        id = parsed.searchParams.get("v") || "";
+      }
+      return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+    }
+    function psYtThumbUrl(id) { return "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg"; }
+    function psYtWatchUrl(id) { return "https://www.youtube.com/watch?v=" + encodeURIComponent(id); }
+    function psYtEmbedUrl(id) { return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0&playsinline=1"; }
     function psYtHrefForSong(s) {
+      const yid = psYtVideoId(s && s.yt);
+      if (yid) return psYtWatchUrl(yid);
       const u = String((s && s.url) || "").trim();
-      if (psYtIsUrl(u)) return u;
+      if (psYtIsUrl(u)) { const uid = psYtVideoId(u); if (uid) return psYtWatchUrl(uid); return u; }
       const artist = String((s && s.artist) || "").trim();
       const title = String((s && s.title) || "").trim();
       const skipArtist = !artist || /^(직접\s*추가|custom)$/i.test(artist);
@@ -3450,7 +3540,7 @@
       const filtered = all.filter(s => {
         if (effFilter === "practicing" && s.status !== "practicing") return false;
         if (effFilter === "mastered" && s.status !== "mastered") return false;
-        if (["kpop", "ost", "classic"].includes(effFilter) && s.cat !== effFilter) return false;
+        if (["kpop", "ost", "classic", "jazzpop"].includes(effFilter) && s.cat !== effFilter) return false;
         if (effFilter.startsWith("lv-") && getSongLevel(s) !== effFilter.slice(3)) return false;
         if (!q) return true;
         return [s.title, s.artist, CAT_LABEL[s.cat] || "", LV_LABEL[getSongLevel(s)] || "", s.memo || ""].join(" ").toLowerCase().includes(q);
@@ -3479,11 +3569,12 @@
             const ea = document.getElementById("emptyAddBtn");
             if (ea) ea.addEventListener("click", () => { const b = document.getElementById("btnAdd"); if (b) b.click(); });
           } else {
-            listEl.innerHTML = `<div class="pk-empty"><div class="pk-empty-ico" aria-hidden="true">🎼</div><div class="pk-empty-title">` + escapeHtml(tU.emptyMineTitle || "") + `</div><div class="pk-empty-desc">` + escapeHtml(tU.emptyMineDesc || "") + `</div><button class="btn-primary" type="button" id="emptyAddBtn">` + escapeHtml(tU.emptyMineCta || "") + `</button><button class="btn-ghost" type="button" id="emptyPdBtn">` + escapeHtml(tU.emptyPdCta || "") + `</button></div>`;
+            listEl.innerHTML = `<div class="pk-empty"><div class="pk-empty-ico" aria-hidden="true">🎼</div><div class="pk-empty-title">` + escapeHtml(tU.emptyMineTitle || "") + `</div><div class="pk-empty-desc">` + escapeHtml(tU.emptyMineDesc || "") + `</div><button class="btn-primary" type="button" id="emptyAddBtn">` + escapeHtml(tU.emptyMineCta || "") + `</button><button class="btn-ghost" type="button" id="emptyPdBtn">` + escapeHtml(tU.emptyPdCta || "") + `</button>` + (psSamplesHidden() ? `<button class="btn-ghost" type="button" id="emptyShowSamplesBtn">` + escapeHtml(tU.sampleShow || "샘플 다시 보기") + `</button>` : "") + `</div>`;
             const ea = document.getElementById("emptyAddBtn");
             if (ea) ea.addEventListener("click", () => { const b = document.getElementById("btnAdd"); if (b) b.click(); });
             const ep = document.getElementById("emptyPdBtn");
             if (ep) ep.addEventListener("click", () => { const b = document.getElementById("tabPd"); if (b) b.click(); });
+            psBindSampleBar(listEl);
           }
         } else {
           listEl.innerHTML = `<div class="card-cap" style="padding: 18px 8px;">` + escapeHtml(tU.emptyFiltered || "조건에 맞는 악보가 없어요.") + `</div>`;
@@ -3494,15 +3585,16 @@
       const head = currentSource === "all"
         ? `<div class="list-sec-head"><span class="list-sec-title">${escapeHtml(tU.badgeMine || "내 악보")}</span><span class="list-sec-count">${filtered.length}</span></div>`
         : "";
+      const sampleBar = currentSource === "mine" ? psSampleBarHtml(all) : "";
       if (isCard) {
-        listEl.innerHTML = head + filtered.map(s => {
+        listEl.innerHTML = sampleBar + head + filtered.map(s => {
           const lv = getSongLevel(s);
           const ytHref = psYtHrefForSong(s);
           const ytAria = psYtAriaForSong(s);
           return `
           <div class="cv-wrap">
             <button class="cv-card" data-id="${escapeHtml(s.id)}" type="button">
-              ${psCoverMarkup("mine", s, "cv-art", `<span class="cv-tags"><span class="cv-lv" aria-hidden="true">${PS_LV_EMOJI[lv] || "🎵"}</span><span class="cv-src">${escapeHtml(tU.cvMineShort || "내")}</span></span>`)}
+              ${psCoverMarkup("mine", s, "cv-art", `<span class="cv-tags"><span class="cv-lv" aria-hidden="true">${PS_LV_EMOJI[lv] || "🎵"}</span><span class="cv-src${s.sample ? " cv-src-sample" : ""}">${escapeHtml(s.sample ? (tU.sampleBadge || "샘플") : (tU.cvMineShort || "내"))}</span></span>`)}
               <span class="cv-ttl">${escapeHtml(s.title)}</span>
               <span class="cv-artist">${escapeHtml(s.artist || "")}</span>
             </button>
@@ -3516,16 +3608,17 @@
           a.addEventListener("click", (e) => e.stopPropagation());
         });
         psHydratePhotoCovers(listEl);
+        psBindSampleBar(listEl);
         return;
       }
 
-      listEl.innerHTML = head + filtered.map(s => `
+      listEl.innerHTML = sampleBar + head + filtered.map(s => `
         <div class="row-wrap">
           ${psCoverMarkup("mine", s, "row-cv")}
           <button class="row-main-btn" data-id="${escapeHtml(s.id)}" type="button">
             <div class="row-title">${escapeHtml(s.title)}</div>
             <div class="row-meta">
-              <span class="src-badge src-mine">${escapeHtml(tU.badgeMine || "내 악보")}</span>
+              <span class="src-badge src-mine">${escapeHtml(s.sample ? (tU.sampleBadge || "샘플") : (tU.badgeMine || "내 악보"))}</span>
               <span>${escapeHtml(s.artist || "")}</span>
               <span>· ${CAT_LABEL[s.cat] || "기타"}</span>
               <span class="lv-badge ${LV_CLASS[getSongLevel(s)]}">${LV_LABEL[getSongLevel(s)]}</span>
@@ -3558,6 +3651,7 @@
         });
       });
       psHydratePhotoCovers(listEl);
+      psBindSampleBar(listEl);
     }
 
 
@@ -3579,7 +3673,26 @@
       document.getElementById("dTitle").textContent = s.title;
       document.getElementById("dSub").textContent = `${s.artist || ""} · ${CAT_LABEL[s.cat] || ""}`;
       if (typeof psHeroApply === "function") psHeroApply("dHero", "dHeroCover", "mine", s);
-      const dHeroSrcEl = document.getElementById("dHeroSrc"); if (dHeroSrcEl) dHeroSrcEl.textContent = tU.badgeMine || "";
+      const dHeroSrcEl = document.getElementById("dHeroSrc"); if (dHeroSrcEl) dHeroSrcEl.textContent = s.sample ? (tU.sampleBadge || "샘플") : (tU.badgeMine || "");
+      // v1.6.0: 유튜브 영상 — youtube-nocookie 임베드 플레이어 + 유튜브에서 열기
+      const ytId = psYtVideoId(s.yt || "");
+      const ytBlock = document.getElementById("dYtBlock");
+      const ytFrame = document.getElementById("dYtFrame");
+      const ytOpen = document.getElementById("dYtOpen");
+      const ytLabel = document.getElementById("dYtLabel");
+      if (ytBlock && ytFrame && ytOpen) {
+        if (ytId) {
+          ytBlock.classList.add("is-on");
+          if (ytFrame.getAttribute("src") !== psYtEmbedUrl(ytId)) ytFrame.setAttribute("src", psYtEmbedUrl(ytId));
+          ytOpen.href = psYtWatchUrl(ytId);
+          if (ytLabel) ytLabel.textContent = tU.dYtLabel || "🎬 유튜브 영상으로 연습";
+          ytOpen.textContent = tU.dYtOpen || "▶ 유튜브에서 열기 ↗";
+        } else {
+          ytBlock.classList.remove("is-on");
+          ytFrame.removeAttribute("src");
+          ytOpen.href = "#";
+        }
+      }
       document.getElementById("dCountText").textContent = `${activeCount}회`;
       document.getElementById("dMemo").value = s.memo || "";
       const slot = document.getElementById("dStaticLinkSlot");
@@ -3625,7 +3738,7 @@
         localBtn.dataset.fileType = hasFile ? (s.localFileType || "") : "";
       }
       if (searchBlock) {
-        const showSearch = !hasUrl && !hasFile;
+        const showSearch = !hasUrl && !hasFile && !psYtVideoId(s.yt || "");
         searchBlock.style.display = showSearch ? "flex" : "none";
         if (showSearch) {
           const title = String(s.title || "").trim();
@@ -3768,9 +3881,19 @@
       psVoiceApplyUi();
     })();
     document.getElementById("searchInput").addEventListener("input", renderCurrent);
-    document.getElementById("btnCloseDetail").addEventListener("click", () => document.getElementById("detailBackdrop").classList.remove("open"));
+    function psDetailYtStop() {
+      const fr = document.getElementById("dYtFrame");
+      if (fr) fr.removeAttribute("src");
+      const yb = document.getElementById("dYtBlock");
+      if (yb) yb.classList.remove("is-on");
+    }
+    function psCloseDetail() {
+      psDetailYtStop();
+      document.getElementById("detailBackdrop").classList.remove("open");
+    }
+    document.getElementById("btnCloseDetail").addEventListener("click", psCloseDetail);
     document.getElementById("detailBackdrop").addEventListener("click", e => {
-      if (e.target.id === "detailBackdrop") document.getElementById("detailBackdrop").classList.remove("open");
+      if (e.target.id === "detailBackdrop") psCloseDetail();
     });
 
     document.querySelectorAll("#statusPills .status-pill").forEach(p => {
@@ -3811,7 +3934,7 @@
         count: activeCount,
         memo: document.getElementById("dMemo").value.trim()
       });
-      document.getElementById("detailBackdrop").classList.remove("open");
+      psCloseDetail();
       renderCurrent();
       showToast("저장했어요");
     });
@@ -3827,7 +3950,7 @@
       const delSong = loadSongs().find(x => x.id === activeId);
       if (delSong && delSong.localFileId) psFileDelete(delSong.localFileId);
       localStorage.setItem("ps_deleted_" + activeId, "1");
-      document.getElementById("detailBackdrop").classList.remove("open");
+      psCloseDetail();
       renderCurrent();
       showToast("삭제했어요");
     });
@@ -3953,6 +4076,10 @@
       document.getElementById("aCat").value = "kpop";
       document.getElementById("aLevel").value = "intermediate";
       document.getElementById("aUrl").value = "";
+      const ytInp = document.getElementById("aYtUrl");
+      if (ytInp) ytInp.value = "";
+      const ytErrEl = document.getElementById("aYtErr");
+      if (ytErrEl) { ytErrEl.hidden = true; ytErrEl.textContent = ""; }
       addLevelTouched = false;
       psSetAutoLevelBadge(false);
       psResetUrlError();
@@ -4022,6 +4149,22 @@
         document.getElementById("aUrl").focus();
         return;
       }
+      // v1.6.0: 유튜브 링크 (선택) — videoId 추출 · 잘못된 링크는 안내 후 저장 막음
+      const ytRaw = (document.getElementById("aYtUrl").value || "").trim();
+      const ytErrEl = document.getElementById("aYtErr");
+      let ytId = "";
+      if (ytRaw) {
+        ytId = psYtVideoId(ytRaw);
+        if (!ytId) {
+          if (ytErrEl) { ytErrEl.textContent = tAdd.ytErr || "유튜브 링크를 확인해 주세요 (youtube.com/watch?v=… · youtu.be/… · shorts)"; ytErrEl.hidden = false; }
+          showToast(tAdd.ytErr || "유튜브 링크를 확인해 주세요");
+          document.getElementById("aYtUrl").focus();
+          return;
+        }
+      } else if (urlVal) {
+        ytId = psYtVideoId(urlVal);
+      }
+      if (ytErrEl) { ytErrEl.hidden = true; ytErrEl.textContent = ""; }
       const id = "custom-" + Date.now();
       const obj = {
         id,
@@ -4031,6 +4174,7 @@
         level: document.getElementById("aLevel").value,
         date: new Date().toISOString().slice(0, 10),
         url: urlVal,
+        yt: ytId,
         status: "practicing",
         count: 0,
         memo: ""
@@ -4177,7 +4321,7 @@
         menuTunerTitle: "🥁 메트로놈 · 🎹 A4 조율",
         menuTunerSub: "박자 연습 · A4 기준음 · 마이크 측정",
         menuRefreshTitle: "🔄 최신 버전 새로고침",
-        menuRefreshSub: "현재 v1.5.10 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
+        menuRefreshSub: "현재 v1.6.0 · 캐시만 비우고 다시 열기 (내 악보·이용권은 그대로 유지)",
         menuInviteTitle: "🎁 친구 초대하기",
         menuInviteSub: "이 앱 공유 · Beta 100 초대",
         tmSndWood: "우드블록",
@@ -4261,6 +4405,18 @@
         searchEmptyYt: "🔍 유튜브에서 악보 검색",
         ytBtn: "유튜브",
         ytAria: '유튜브에서 "{q}" 보기',
+        sampleBadge: "샘플",
+        sampleBarText: "🎬 샘플 {n}곡 · 유튜브 영상으로 바로 연습해 보세요",
+        sampleBarOff: "샘플을 숨겼어요. 내 악보는 그대로예요.",
+        sampleHide: "샘플 숨기기",
+        sampleShow: "샘플 다시 보기",
+        sampleHiddenToast: "샘플을 숨겼어요. 내 악보는 그대로예요.",
+        sampleShownToast: "샘플을 다시 보여요",
+        ytLabel: "유튜브 링크 (선택)",
+        ytPlaceholder: "youtube.com/watch?v=… 또는 youtu.be/…",
+        ytErr: "유튜브 링크를 확인해 주세요 (youtube.com/watch?v=… · youtu.be/… · shorts)",
+        dYtLabel: "🎬 유튜브 영상으로 연습",
+        dYtOpen: "▶ 유튜브에서 열기 ↗",
         bugTitle: "🐞 문제 신고", bugSub: "버그 · 오류 제보하기",
         fbTitle: "💬 의견 보내기", fbSub: "기능 제안 · 피드백 보내기",
         ptTitle: "🤝 업무 제휴", ptSub: "제휴 · 협업 제안하기",
@@ -4319,7 +4475,7 @@
         menuTunerTitle: "🥁 Metronome · 🎹 A4 Tuning",
         menuTunerSub: "Beat practice · A4 reference · mic measure",
         menuRefreshTitle: "🔄 Force refresh (latest)",
-        menuRefreshSub: "Current v1.5.10 · Clear cache and reload (your scores and pass stay safe)",
+        menuRefreshSub: "Current v1.6.0 · Clear cache and reload (your scores and pass stay safe)",
         menuInviteTitle: "🎁 Invite a friend",
         menuInviteSub: "Share this app · Beta 100 invite",
         tmSndWood: "Woodblock",
@@ -4403,6 +4559,18 @@
         searchEmptyYt: "🔍 Search YouTube for sheets",
         ytBtn: "YouTube",
         ytAria: 'Watch "{q}" on YouTube',
+        sampleBadge: "Sample",
+        sampleBarText: "🎬 {n} sample songs — practise right along with the YouTube videos",
+        sampleBarOff: "Samples hidden. Your own sheets stay as they are.",
+        sampleHide: "Hide samples",
+        sampleShow: "Show samples",
+        sampleHiddenToast: "Samples hidden. Your own sheets stay as they are.",
+        sampleShownToast: "Samples are back",
+        ytLabel: "YouTube link (optional)",
+        ytPlaceholder: "youtube.com/watch?v=… or youtu.be/…",
+        ytErr: "Please check the YouTube link (youtube.com/watch?v=… · youtu.be/… · shorts)",
+        dYtLabel: "🎬 Practise with the YouTube video",
+        dYtOpen: "▶ Open on YouTube ↗",
         bugTitle: "🐞 Report an issue", bugSub: "Report a bug or error",
         fbTitle: "💬 Send feedback", fbSub: "Suggest a feature or share feedback",
         ptTitle: "🤝 Business Partnership", ptSub: "Partnership & collaboration proposals",
@@ -4461,7 +4629,7 @@
         menuTunerTitle: "🥁 メトロノーム・🎹 A4 調律",
         menuTunerSub: "拍子練習・A4 基準音・マイク測定",
         menuRefreshTitle: "🔄 最新版に更新",
-        menuRefreshSub: "現在 v1.5.10 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
+        menuRefreshSub: "現在 v1.6.0 · キャッシュだけ消して再読み込み（保存した楽譜・利用券はそのまま）",
         menuInviteTitle: "🎁 友だちを招待",
         menuInviteSub: "このアプリを共有 · Beta 100 招待",
         tmSndWood: "ウッドブロック",
@@ -4545,6 +4713,18 @@
         searchEmptyYt: "🔍 YouTubeで楽譜を検索",
         ytBtn: "YouTube",
         ytAria: 'YouTubeで「{q}」を見る',
+        sampleBadge: "サンプル",
+        sampleBarText: "🎬 サンプル {n}曲・YouTube 動画と一緒にそのまま練習できます",
+        sampleBarOff: "サンプルを隠しました。マイ楽譜はそのままです。",
+        sampleHide: "サンプルを隠す",
+        sampleShow: "サンプルを表示",
+        sampleHiddenToast: "サンプルを隠しました。マイ楽譜はそのままです。",
+        sampleShownToast: "サンプルを再表示しました",
+        ytLabel: "YouTube リンク（任意）",
+        ytPlaceholder: "youtube.com/watch?v=… または youtu.be/…",
+        ytErr: "YouTube リンクを確認してください（youtube.com/watch?v=…・youtu.be/…・shorts）",
+        dYtLabel: "🎬 YouTube 動画で練習",
+        dYtOpen: "▶ YouTube で開く ↗",
         bugTitle: "🐞 不具合の報告", bugSub: "バグ・エラーのご報告",
         fbTitle: "💬 ご意見を送る", fbSub: "機能の提案・フィードバック",
         ptTitle: "🤝 業務提携", ptSub: "提携・コラボのご提案",
@@ -4598,12 +4778,12 @@
       currentLang = UI_LANG[lang] ? lang : "ko";
       localStorage.setItem("ps_lang", currentLang);
       const t = UI_LANG[currentLang];
-      // v1.5.10: 헤더 타이틀·document.title — Pro 활성 시 'AZC 악보집 Pro' (KO/EN/JA), 기본은 'AZC 악보집'
+      // v1.6.0: 헤더 타이틀·document.title — Pro 활성 시 'AZC 악보집 Pro' (KO/EN/JA), 기본은 'AZC 악보집'
       if (typeof psApplyAppTitle === "function") psApplyAppTitle();
       else document.getElementById("heroTitleText").textContent = localStorage.getItem("ps_custom_title") || "AZC 악보집";
       const subEl = document.getElementById("heroSubText");
       if (subEl) subEl.textContent = t.sub;
-      // v1.5.10: 통계 카드 라벨 — 내 악보 · 연습중 · 완곡 (KO/EN/JA)
+      // v1.6.0: 통계 카드 라벨 — 내 악보 · 연습중 · 완곡 (KO/EN/JA)
       const statLabels = document.querySelectorAll(".hero-stats .stat-label");
       if (statLabels.length >= 3) {
         const statTxt = { ko: ["내 악보", "연습중", "완곡"], en: ["My Sheets", "Practicing", "Mastered"], ja: ["マイ楽譜", "練習中", "完奏"] };
@@ -4647,6 +4827,11 @@
       document.getElementById("menuHomeSub").textContent = t.famHomeSub;
       const aUrlLabelEl = document.getElementById("aUrlLabel"); if (aUrlLabelEl) aUrlLabelEl.textContent = t.urlLabel;
       const aUrlInputEl = document.getElementById("aUrl"); if (aUrlInputEl) aUrlInputEl.placeholder = t.urlPlaceholder;
+      const aYtLabelEl = document.getElementById("aYtLabel"); if (aYtLabelEl) aYtLabelEl.textContent = t.ytLabel || "";
+      const aYtInputEl = document.getElementById("aYtUrl"); if (aYtInputEl) aYtInputEl.placeholder = t.ytPlaceholder || "";
+      const aYtErrEl = document.getElementById("aYtErr"); if (aYtErrEl && !aYtErrEl.hidden) aYtErrEl.textContent = t.ytErr || "";
+      const dYtLabelEl = document.getElementById("dYtLabel"); if (dYtLabelEl) dYtLabelEl.textContent = t.dYtLabel || "";
+      const dYtOpenEl = document.getElementById("dYtOpen"); if (dYtOpenEl) dYtOpenEl.textContent = t.dYtOpen || "";
       const pasteBtnEl = document.getElementById("btnPasteUrl"); if (pasteBtnEl) pasteBtnEl.textContent = t.pasteBtn;
       const pickFileBtnEl = document.getElementById("btnPickFile"); if (pickFileBtnEl) pickFileBtnEl.textContent = t.pickFileBtn;
       const srcAllEl = document.getElementById("srcAll"); if (srcAllEl) srcAllEl.textContent = t.srcAll;
@@ -5064,7 +5249,7 @@
     let pdLevel = "all";
     let pdActiveNo = null;
 
-    /* v1.5.10: 외부 악보 다운로드 1줄 안내 — 실제 링크 출처(IMSLP · Mutopia · 기타)에 맞춰 문구 선택 */
+    /* v1.6.0: 외부 악보 다운로드 1줄 안내 — 실제 링크 출처(IMSLP · Mutopia · 기타)에 맞춰 문구 선택 */
     function pdGuideLinesFor(mu, iu, tU) {
       const out = [];
       const isYt = (u) => /(?:youtube\.com|youtu\.be)/i.test(u);
@@ -5919,7 +6104,7 @@
         close: `닫기`,
         tabs: { about: `악보집 소개`, tune: `A4 조율 · 연습`, pack: `확장팩 안내`, chat: `해바챗` },
         refreshTitle: `🔄 최신 버전 새로고침`,
-        refreshSub: `현재 v1.5.10 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
+        refreshSub: `현재 v1.6.0 · 캐시만 비우고 다시 열기 — 저장된 내 악보·이용권은 안전하게 유지`,
         refreshBusy: `최신 버전으로 새로고침 중...`,
         refreshDone: `최신 버전입니다`,
         faqPlaceholder: `질문 키워드 검색 (예: 선물, 등록, 초록, 만료)`,
@@ -6059,7 +6244,7 @@
         close: `Close`,
         tabs: { about: `About the Library`, tune: `A4 Tuning · Practice`, pack: `Expansion Pack`, chat: `Haeba Chat` },
         refreshTitle: `🔄 Force refresh (latest)`,
-        refreshSub: `Current v1.5.10 · Clear cache and reload — your scores and pass stay safe`,
+        refreshSub: `Current v1.6.0 · Clear cache and reload — your scores and pass stay safe`,
         refreshBusy: `Refreshing to the latest version...`,
         refreshDone: `You're on the latest version`,
         faqPlaceholder: `Search keywords (e.g. gift, register, green, expiry)`,
@@ -6199,7 +6384,7 @@
         close: `閉じる`,
         tabs: { about: `楽譜集の紹介`, tune: `A4 調律・練習`, pack: `拡張パック案内`, chat: `ヘバチャット` },
         refreshTitle: `🔄 最新版に更新`,
-        refreshSub: `現在 v1.5.10 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
+        refreshSub: `現在 v1.6.0 · キャッシュだけ消して再読み込み — 保存した楽譜・利用券はそのまま`,
         refreshBusy: `最新版に更新中...`,
         refreshDone: `最新版です`,
         faqPlaceholder: `キーワード検索（例: ギフト, 登録, 緑, 期限）`,
@@ -6612,7 +6797,7 @@
       const bonus = (psRefStatus && psRefStatus.bonusSongs) ? (Number(psRefStatus.bonusSongs) || 0) : 0;
       return 20 + bonus;
     }
-    // v1.5.10: Pro 활성 판정 — 선물권(YT2027·AZC2027)·확장팩(평생 이용권) 모두 기존 판정(pdExpansionUnlocked/psLifetimeUnlocked) 기준
+    // v1.6.0: Pro 활성 판정 — 선물권(YT2027·AZC2027)·확장팩(평생 이용권) 모두 기존 판정(pdExpansionUnlocked/psLifetimeUnlocked) 기준
     function psIsProActive() {
       try {
         if (typeof pdExpansionUnlocked === "function" && pdExpansionUnlocked()) return true;
@@ -6620,8 +6805,11 @@
       } catch (e) {}
       return false;
     }
-    // v1.5.10: Pickle 미니앱 제목 끝 ' (내꺼)' 접미사는 document.title 동기화 때도 그대로 유지
+    // v1.6.0: Pickle 미니앱 제목 끝 ' (내꺼)' 접미사는 document.title 동기화 때도 그대로 유지
     const PS_DOC_TITLE_SUFFIX = /\(내꺼\)\s*$/.test(document.title) ? " (내꺼)" : "";
+    const PS_GA_PAGE_TITLE = "AZC 악보집 | 무료 피아노 악보·연습장";
+    /* v1.6.0: <title> = '{앱명} | 한 줄 정체성' — GA4 page_title 은 Pro 상태에서도 PS_GA_PAGE_TITLE 한 줄로 고정 */
+    const PS_DOC_SUB = { ko: "무료 피아노 악보·연습장", en: "Free piano sheet music & practice", ja: "無料ピアノ楽譜・練習帳" };
     const PS_APP_TITLE_PRO = { ko: "AZC 악보집 Pro", en: "AZC Sheet Library Pro", ja: "AZC 楽譜集 Pro" };
     function psAppTitleText() {
       let custom = "";
@@ -6638,7 +6826,9 @@
       if (el) { el.textContent = title; el.classList.toggle("is-pro", psIsProActive() && !custom); }
       const topEl = document.querySelector(".hero-top");
       if (topEl) topEl.classList.toggle("is-pro-top", psIsProActive() && !custom);
-      try { document.title = title + PS_DOC_TITLE_SUFFIX; } catch (e) {}
+      try { document.title = title + " | " + (PS_DOC_SUB[currentLang] || PS_DOC_SUB.ko) + PS_DOC_TITLE_SUFFIX; } catch (e) {}
+      // v1.6.0: GA4 page_title 은 Pro 상태에서도 한 줄로 고정 (통계 분산 방지)
+      try { if (typeof gtag === "function") gtag("set", "page_title", PS_GA_PAGE_TITLE); } catch (e) {}
     }
     function psUpdateLifetimeDom() {
       const d = (typeof pkT === "function") ? pkT() : {};
@@ -6657,7 +6847,7 @@
           bar.removeAttribute("role");
           bar.removeAttribute("tabindex");
         } else {
-          // v1.5.10 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내
+          // v1.6.0 기본(무료) 안내 줄 — Pro 초록 배너와 같은 자리, 누르면 확장팩/Pro 안내
           bar.textContent = d.basicPlanBar || "기본 (추천 50곡 · 내 악보 20곡) · Pro: 100곡 + 내 악보 무제한";
           bar.classList.add("is-basic");
           bar.setAttribute("role", "button");
@@ -7786,7 +7976,7 @@
     })();
     psCleanRefreshUrl();
     psInitSheetRef();
-    // v1.5.10 기본(무료) 안내 줄 클릭/키보드 → 확장팩·Pro 안내 (해바 도우미 확장팩 탭)
+    // v1.6.0 기본(무료) 안내 줄 클릭/키보드 → 확장팩·Pro 안내 (해바 도우미 확장팩 탭)
     (function () {
       const bar = document.getElementById("heroLifetimeBar");
       if (!bar) return;
