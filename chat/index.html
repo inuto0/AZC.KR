@@ -806,6 +806,19 @@
     .lc-cta { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; text-decoration: none; text-align: center; }
     .lc-cta:active { opacity: 0.72; }
     .lc-cta .chev { font-size: 16px; line-height: 1; }
+    /* v1.4.17 — 1위 잠금 행(🔒 1위 · AZC X Pro에서 확인): 실제 1위 데이터는 DOM에 없음 · 가림용 더미(blur 5px · user-select none) + AZC X Pro 전환 링크 */
+    .lc-row-lock { text-decoration: none; background: linear-gradient(135deg, rgba(245, 179, 1, 0.20), rgba(245, 179, 1, 0.07)); border: 1.5px dashed rgba(180, 83, 9, 0.45); }
+    .lc-row-lock:active { transform: scale(0.985); }
+    .lc-lock-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+    .lc-lock-dummy { display: block; max-width: 100%; font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; filter: blur(5px); -webkit-filter: blur(5px); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; opacity: 0.55; }
+    .lc-lock-label { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.3; color: var(--accent); }
+    .lc-lock-label .chev { font-size: 15px; line-height: 1; margin-left: 2px; }
+    .lc-cta-lock { background: var(--accent); color: #FFFFFF; }
+    .lc-cta-lock:active { opacity: 0.78; }
+    @media (prefers-color-scheme: dark) {
+      .lc-row-lock { background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(251, 191, 36, 0.05)); border-color: rgba(251, 191, 36, 0.42); }
+      .lc-cta-lock { color: #1B1508; }
+    }
     .lc-foot { font-size: 11px; color: var(--faint); margin: 8px 2px 0; line-height: 1.45; }
 
     /* request card */
@@ -1317,7 +1330,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.4.16</span>
+            <span class="ver">v1.4.17</span>
           </div>
         </div>
       </div>
@@ -1681,6 +1694,7 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.4.17 — 🔒 랭킹·맛보기 카드 1위 잠금 + 2~5위 공개: 고득점 TOP 5 · 배당률 TOP 5 · 저평가 종목 TOP 5 · 국대/1부/2부 리스트 맛보기 TOP 5의 1위 자리는 실제 종목명·티커·점수·등급을 DOM·텍스트에 넣지 않고(가림용 더미 블러 filter: blur(5px) · user-select: none) '🔒 1위 · AZC X Pro에서 확인' 잠금 행으로 표시(클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위 4종목은 기존 그대로 선명하게 공개 · 하단 CTA 'AZC X Pro에서 1위·전체 보기 →' (EN See #1 and all in AZC X Pro / JA AZC X Proで1位・全体を見る) · KO/EN/JA 문구 · AZC X Pro(/pro/) 통합 검색은 그대로(회원은 1위 포함 전체) · sw haeba-v1.4.17 · versions.json/index APP 01 v1.4.17
        해바주식 · v1.4.16 — 🏆 상단 promo-bar 1순위(첫 슬라이드)에 '🏆 AZC BETA AWARDS 2027' 추가 (data-key="beta_awards" · data-badge="어워드" · 새 탭 이동 · GA4 house_promo_click target beta_awards · 슬라이드 순서: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 광고 문의) · 사용자 표시 문구 AZC X Pro 대소문자 표기 통일 · 🔎 저평가 종목 발굴 의도 추가("저평가 종목 30초 만에 발굴해 줘"·"저평가 종목 추천"·"저평가 발굴"·"안전마진 큰 종목" → Base 공정가 대비 상승여력 TOP 5) · ⚽ 국대/1부/2부 리스트 맛보기(상위 5종목 + AZC X Pro에서 전체 보기 CTA) · 음성 오타 "리프트"→"리스트" 정규화 · sw haeba-v1.4.16 · versions.json/index APP 01 v1.4.16
        해바주식 · v1.4.15 — 🏷️ 앱 표시 이름 '해바' → '해바주식' (EN Haeba Stock · JA ヘバ株式): 헤더 제목·히어로·<title>·OG/Twitter·apple-mobile-web-app-title·매니페스트(name·short_name)·입력창 placeholder·≡ 메뉴(공유 라벨·홈 화면 아이콘 안내)·설치/공유/서비스 FAQ·공유 제목·브리핑·뭐 살까? 카드 제목·인사말을 해바주식으로 통일 · URL /chat/ · manifest id/start_url/scope · GA4 유지 · 해바창고·해바 도우미·해바챗·해바라기 그대로 · sw haeba-v1.4.15 · versions.json/index APP 01 v1.4.15
        해바 · v1.4.14 — 📱 하단 빠른 칩 한 줄 배치: 모바일에서 🌻 오늘 브리핑 · 🏆 고득점 TOP 5 · ⚖️ 종목 비교 3개 중 마지막이 2줄로 내려가던 문제 수정 · ".quick-chips" flex-wrap wrap → nowrap · gap 6px · overflow-x auto · overflow-y hidden · -webkit-overflow-scrolling touch · scrollbar-width none · ::-webkit-scrollbar display none · ".chip" font-size 13px → 12px · padding 0 14px → 7px 11px · gap 5px → 6px · white-space nowrap · flex 0 0 auto 유지 · min-height 44px 유지 · 360px에서 3개 합계 300.6px + 간격 12px = 312.6px ≤ 332px(스크롤 없이 한 줄 · 여유 약 19px) · 클릭 동작·다크/라이트 테마·KO/EN/JA 문구·v1.4.13 리그 로직(국대 26·PS 2자리)·노란 안내 띠 유지 · sw haeba-v1.4.14 · versions.json/index APP 01 v1.4.14
@@ -3542,15 +3556,37 @@
         +   proLinkHtml()
         + '</div>');
     }
+    /* v1.4.17 — 1위 잠금 행: 실제 1위 종목명·티커·점수·등급은 DOM·텍스트에 넣지 않는다(가림용 블러 더미만) · 클릭 시 AZC X Pro 새 탭 + GA4 haeba_pro_cta_click */
+    function lockFirstRowHtml() {
+      var dummy = haebaL("1위 종목 · 점수 · 등급", "No.1 stock · score · grade", "1位の銘柄・スコア・グレード");
+      var label = haebaL("1위 · AZC X Pro에서 확인", "#1 · See it in AZC X Pro", "1位 · AZC X Proで確認");
+      return '<li><a class="lc-row lc-row-lock" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer" data-pro-cta="rank1">'
+        + '<span class="lc-rank lc-rank-lock" aria-hidden="true">🔒</span>'
+        + '<span class="lc-lock-body">'
+        +   '<span class="lc-lock-dummy" aria-hidden="true">' + esc(dummy) + '</span>'
+        +   '<span class="lc-lock-label">' + esc(label) + '<span class="chev" aria-hidden="true">›</span></span>'
+        + '</span>'
+        + '</a></li>';
+    }
+    function proLockCtaHtml() {
+      var label = haebaL("AZC X Pro에서 1위·전체 보기", "See #1 and all in AZC X Pro", "AZC X Proで1位・全体を見る");
+      return '<a class="lc-cta lc-cta-lock" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer" data-pro-cta="cta">' + esc(label) + ' <span class="chev" aria-hidden="true">→</span></a>';
+    }
+    function lockFootText() {
+      return haebaL("2~5위 행을 누르면 종목 카드가 열려. 1위는 AZC X Pro에서 확인할 수 있어.", "Tap rows 2–5 to open the stock card. No.1 is available in AZC X Pro.", "2〜5位の行を押すと銘柄カードが開きます。1位はAZC X Proで確認できます。");
+    }
     function listCardHtml(opts) {
-      var rowsHtml = opts.rows.map(function (r, i) {
-        var s = r.stock;
-        return '<li><button class="lc-row" type="button" data-stock-name="' + esc(s.name) + '">'
-          + '<span class="lc-rank">' + (i + 1) + '</span>'
-          + '<span class="lc-name">' + esc(s.name) + '</span>'
-          + '<span class="lc-right">' + r.right + '</span>'
-          + '</button></li>';
-      }).join("");
+      var rows = opts.rows || [];
+      var lockFirst = !!opts.lockFirst && rows.length > 0;   /* v1.4.17 — 1위 잠금 + 2~5위 공개 */
+      var rowsHtml = (lockFirst ? lockFirstRowHtml() : "")
+        + rows.slice(lockFirst ? 1 : 0).map(function (r, i) {
+            var s = r.stock;
+            return '<li><button class="lc-row" type="button" data-stock-name="' + esc(s.name) + '">'
+              + '<span class="lc-rank">' + (lockFirst ? i + 2 : i + 1) + '</span>'
+              + '<span class="lc-name">' + esc(s.name) + '</span>'
+              + '<span class="lc-right">' + r.right + '</span>'
+              + '</button></li>';
+          }).join("");
       return ''
         + '<div class="list-card">'
         +   '<div class="lc-head">'
@@ -3560,7 +3596,7 @@
         +   (opts.sub ? '<span class="lc-sub">' + esc(opts.sub) + '</span>' : '')
         +   '<ol class="lc-rows">' + rowsHtml + '</ol>'
         +   (opts.foot ? '<div class="lc-foot">' + esc(opts.foot) + '</div>' : "")
-        +   (opts.ctaHtml || proLinkHtml())
+        +   (opts.ctaHtml || (lockFirst ? proLockCtaHtml() : proLinkHtml()))
         + '</div>';
     }
     /* v1.4.12 — 카탈로그가 최신으로 바뀌면 다시 그릴 수 있게 rebuild 함수를 가진 목록 카드를 기억한다 */
@@ -3656,10 +3692,11 @@
     }
     function addRankingCard(kind) {
       var titles = { high: "🏆 고득점 TOP 5", dividend: "💰 배당률 TOP 5", strong: "🔥 강력매수 TOP 5", risk: "⚠️ 주의 종목 TOP 5" };
+      var lockFirst = (kind === "high" || kind === "dividend");   /* v1.4.17 — 고득점 TOP 5 · 배당률 TOP 5는 1위 잠금 */
       function build() {
         var r = rankingRows(kind);
         if (!r.length) return null;
-        return { title: titles[kind] || titles.high, sub: recentRangeLabel(), asof: asOfLabel(), rows: r, foot: "행을 누르면 종목 카드가 열려.", rebuild: build };
+        return { title: titles[kind] || titles.high, sub: recentRangeLabel(), asof: asOfLabel(), rows: r, lockFirst: lockFirst, foot: lockFirst ? lockFootText() : "행을 누르면 종목 카드가 열려.", rebuild: build };
       }
       var opts = build();
       if (!opts) { botText("조건에 맞는 종목을 찾지 못했어."); return; }
@@ -3707,7 +3744,8 @@
           sub: "종가 대비 Base 공정가가 높은 순 · 상승여력(괴리율) 기준이야. 투자 참고용이며 최종 판단·책임은 본인에게 있어.",
           asof: asOfLabel(),
           rows: rows,
-          foot: "행을 누르면 종목 카드가 열려. 상승여력 = (Base 공정가 − 종가) ÷ 종가",
+          lockFirst: true,
+          foot: lockFootText() + haebaL(" 상승여력 = (Base 공정가 − 종가) ÷ 종가", " Upside = (Base fair − close) ÷ close", " 上昇余地 = (Base適正価格 − 終値) ÷ 終値"),
           rebuild: build
         };
       }
@@ -4322,8 +4360,8 @@
         var shown = arr.slice(0, TEASER);
         var rest = Math.max(0, arr.length - shown.length);
         var countTxt = league === "nat"
-          ? ("국대 " + arr.length + "종목(PS 골키퍼 2자리 포함) 중 상위 " + shown.length + "종목 맛보기야.")
-          : (name + " " + arr.length + "종목 중 상위 " + shown.length + "종목 맛보기야.");
+          ? ("국대 " + arr.length + "종목(PS 골키퍼 2자리 포함) 중 상위 " + shown.length + "종목 맛보기(1위는 🔒 잠금 · 2~5위 공개)야.")
+          : (name + " " + arr.length + "종목 중 상위 " + shown.length + "종목 맛보기(1위는 🔒 잠금 · 2~5위 공개)야.");
         var restTxt = rest > 0
           ? ("나머지 " + rest + "종목과 국대·1부·2부 전체 리스트는 AZC X Pro에서 바로 볼 수 있어.")
           : ("전체 리스트는 AZC X Pro에서 바로 볼 수 있어.");
@@ -4334,8 +4372,9 @@
           rows: shown.map(function (s) {
             return { stock: s, right: '<span class="lc-tk">' + esc(s.ticker) + '</span>' + rightScoreHtml(s) };
           }),
-          foot: "행을 누르면 종목 카드가 열려.",
-          ctaHtml: '<a class="lc-cta" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro에서 전체 보기 <span class="chev" aria-hidden="true">›</span></a>',
+          lockFirst: true,
+          foot: lockFootText(),
+          ctaHtml: proLockCtaHtml(),
           rebuild: build
         };
       }
@@ -5598,6 +5637,12 @@
           if (shareMsg) shareStockText(shareMsg);
           return;
         }
+        var proCta = t.closest("[data-pro-cta]");
+        if (proCta) {
+          /* v1.4.17 — 1위 잠금 행 · 1위·전체 보기 CTA → AZC X Pro 새 탭 이동(기본 동작 유지) + GA4 클릭 이벤트 */
+          try { if (typeof gtag === "function") gtag("event", "haeba_pro_cta_click", { target: proCta.getAttribute("data-pro-cta") || "cta", link_url: proCta.getAttribute("href") || PRO_URL }); } catch (e) {}
+          return;
+        }
         var rowBtn = t.closest("[data-stock-name]");
         if (rowBtn) { submitUserText(rowBtn.getAttribute("data-stock-name")); return; }
         var arrBtn = t.closest("[data-arrival-ticker]");
@@ -5691,7 +5736,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.4.16";
+  var APP_VERSION = "v1.4.17";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
