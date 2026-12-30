@@ -800,6 +800,12 @@
     .lc-name { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
     .lc-right { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
     .lc-right .grade { font-size: 11.5px; padding: 2px 7px; }
+    .lc-up { color: var(--green); }
+    .lc-up.neg { color: var(--red); }
+    .lc-tk { font-size: 11px; font-weight: 700; color: var(--quiet); letter-spacing: -0.01em; }
+    .lc-cta { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; text-decoration: none; text-align: center; }
+    .lc-cta:active { opacity: 0.72; }
+    .lc-cta .chev { font-size: 16px; line-height: 1; }
     .lc-foot { font-size: 11px; color: var(--faint); margin: 8px 2px 0; line-height: 1.45; }
 
     /* request card */
@@ -1190,7 +1196,7 @@
     @media (min-width: 820px) { .azc-web-strip { margin: 2px 18px 0; } }
 
     /* ===== v1.3.0 신규·업데이트 종목 알림 — 상단 1줄 띠(인라인) · 중앙 팝업 모달(≤5건) · 3.8초 토스트(>5건 자동 전환) =====
-       AZC X pro v3.4.0+ 와 동일 룰: 1~5건 중앙 팝업 먼저(닫아도 상단 띠 유지) / 6건 이상 상단 띠 + 토스트 자동 전환 */
+       AZC X Pro v3.4.0+ 와 동일 룰: 1~5건 중앙 팝업 먼저(닫아도 상단 띠 유지) / 6건 이상 상단 띠 + 토스트 자동 전환 */
     #haebaNewStocksStrip {
       display: none;
       flex: 0 0 auto;
@@ -1297,7 +1303,7 @@
   </svg>
 
   <div class="app" id="app">
-    <!-- v1.3.0 신규·업데이트 종목 상단 1줄 띠 (AZC X pro v3.4.0+ 동일 · ≤5건 중앙 팝업 / 6건+ 띠+토스트 자동 전환) -->
+    <!-- v1.3.0 신규·업데이트 종목 상단 1줄 띠 (AZC X Pro v3.4.0+ 동일 · ≤5건 중앙 팝업 / 6건+ 띠+토스트 자동 전환) -->
     <div id="haebaNewStocksStrip" role="region" aria-label="최근 반영 종목" aria-hidden="true">
       <div class="nss-scroll" id="haebaNewStocksStripScroll"></div>
       <button type="button" class="nss-x" id="haebaNewStocksStripX" aria-label="닫기">×</button>
@@ -1311,7 +1317,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.4.15</span>
+            <span class="ver">v1.4.16</span>
           </div>
         </div>
       </div>
@@ -1321,12 +1327,17 @@
     </header>
 
 
-    <!-- Top promo bar — 코스피·코스닥 지수 + AZC 소식 5개 슬라이드 교대 (v1.2.5) -->
-    <div class="promo-bar" id="promoBar" role="complementary" aria-label="코스피·코스닥 지수와 AZC 추천">
+    <!-- Top promo bar — 1순위 🏆 AZC BETA AWARDS 2027 + 코스피·코스닥 지수 + AZC 소식 6개 슬라이드 교대 (v1.4.16) -->
+    <div class="promo-bar" id="promoBar" role="complementary" aria-label="AZC 어워드 소식과 코스피·코스닥 지수">
       <a class="promo-link" id="promoLink" href="#kospi" data-slide="kospi">
         <span class="promo-badge" id="promoBadge" aria-hidden="true">코스피</span>
         <span class="promo-slides" id="promoSlides">
-          <span class="promo-slide is-on is-up" data-key="kospi" data-badge="코스피" data-query="KODEX 200">
+          <span class="promo-slide is-on" data-key="beta_awards" data-badge="어워드" data-href="https://www.azc.kr/board/?post=beta-awards-2027">
+            <span class="promo-text">함께 만든 7개 앱</span>
+            <b class="promo-cta">🏆 AZC BETA AWARDS 2027</b>
+            <span class="promo-go" aria-hidden="true">›</span>
+          </span>
+          <span class="promo-slide is-up" data-key="kospi" data-badge="코스피" data-query="KODEX 200" aria-hidden="true">
             <b class="promo-cta promo-mkt-val" id="mktKospiVal">5,246.43</b>
             <span class="promo-mkt-chg" id="mktKospiChg">+0.44%</span>
             <span class="promo-date" id="mktKospiDate">(12.24)</span>
@@ -1338,7 +1349,7 @@
           </span>
           <span class="promo-slide" data-key="pro" data-badge="AZC" data-href="https://www.azc.kr/pro/" aria-hidden="true">
             <span class="promo-text">내 보유종목·배당·추이·비중까지</span>
-            <b class="promo-cta">AZC X pro</b>
+            <b class="promo-cta">AZC X Pro</b>
             <span class="promo-go" aria-hidden="true">›</span>
           </span>
           <span class="promo-slide" data-key="sheet" data-badge="AZC" data-href="https://www.azc.kr/sheet/" aria-hidden="true">
@@ -1411,7 +1422,9 @@
               slide.classList.add(dir);
             }
           });
-          if (idx === 0 || idx === 1) syncAria(slides[idx]);
+          /* v1.4.16: 슬라이드 순서 변경(1순위 beta_awards 추가) 대비 — key 기준으로 코스피·코스닥만 aria 동기화 */
+          var curSlideKey = slides[idx] && slides[idx].getAttribute("data-key");
+          if (curSlideKey === "kospi" || curSlideKey === "kosdaq") syncAria(slides[idx]);
         }
         function refreshMarket() {
           if (IS_MINI) return;
@@ -1606,7 +1619,7 @@
         </button>
         <a class="menu-item menu-item-primary" id="menuPro" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer">
           <span class="menu-item-main">
-            <span class="menu-item-title">AZC X pro에서 자세히</span>
+            <span class="menu-item-title">AZC X Pro에서 자세히</span>
             <span class="menu-item-sub">상세 리포트 · 보유종목 · 대시보드</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
@@ -1614,7 +1627,7 @@
         <button class="menu-item" id="menuHoldings" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title">📊 내 보유종목</span>
-            <span class="menu-item-sub">AZC X pro에 등록한 보유종목 요약</span>
+            <span class="menu-item-sub">AZC X Pro에 등록한 보유종목 요약</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -1671,6 +1684,7 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.4.16 — 🏆 상단 promo-bar 1순위(첫 슬라이드)에 '🏆 AZC BETA AWARDS 2027' 추가 (data-key="beta_awards" · data-badge="어워드" · 새 탭 이동 · GA4 house_promo_click target beta_awards · 슬라이드 순서: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 광고 문의) · 사용자 표시 문구 AZC X Pro 대소문자 표기 통일 · 🔎 저평가 종목 발굴 의도 추가("저평가 종목 30초 만에 발굴해 줘"·"저평가 종목 추천"·"저평가 발굴"·"안전마진 큰 종목" → Base 공정가 대비 상승여력 TOP 5) · ⚽ 국대/1부/2부 리스트 맛보기(상위 5종목 + AZC X Pro에서 전체 보기 CTA) · 음성 오타 "리프트"→"리스트" 정규화 · sw haeba-v1.4.16 · versions.json/index APP 01 v1.4.16
        해바주식 · v1.4.15 — 🏷️ 앱 표시 이름 '해바' → '해바주식' (EN Haeba Stock · JA ヘバ株式): 헤더 제목·히어로·<title>·OG/Twitter·apple-mobile-web-app-title·매니페스트(name·short_name)·입력창 placeholder·≡ 메뉴(공유 라벨·홈 화면 아이콘 안내)·설치/공유/서비스 FAQ·공유 제목·브리핑·뭐 살까? 카드 제목·인사말을 해바주식으로 통일 · URL /chat/ · manifest id/start_url/scope · GA4 유지 · 해바창고·해바 도우미·해바챗·해바라기 그대로 · sw haeba-v1.4.15 · versions.json/index APP 01 v1.4.15
        해바 · v1.4.14 — 📱 하단 빠른 칩 한 줄 배치: 모바일에서 🌻 오늘 브리핑 · 🏆 고득점 TOP 5 · ⚖️ 종목 비교 3개 중 마지막이 2줄로 내려가던 문제 수정 · ".quick-chips" flex-wrap wrap → nowrap · gap 6px · overflow-x auto · overflow-y hidden · -webkit-overflow-scrolling touch · scrollbar-width none · ::-webkit-scrollbar display none · ".chip" font-size 13px → 12px · padding 0 14px → 7px 11px · gap 5px → 6px · white-space nowrap · flex 0 0 auto 유지 · min-height 44px 유지 · 360px에서 3개 합계 300.6px + 간격 12px = 312.6px ≤ 332px(스크롤 없이 한 줄 · 여유 약 19px) · 클릭 동작·다크/라이트 테마·KO/EN/JA 문구·v1.4.13 리그 로직(국대 26·PS 2자리)·노란 안내 띠 유지 · sw haeba-v1.4.14 · versions.json/index APP 01 v1.4.14
        해바 · v1.4.13 — 🧹 내부 기준 화면 비노출(내부 지침) + 하이브리드 상대 백분위 리그: 랭킹·ETF·업종·프로파일·오늘 브리핑·뭐 살까? 부제의 "최근 35일(MM.DD~MM.DD) 기준"(EN Past 35 days · JA 直近35日) 제거 · 오늘 브리핑 요약 "정제 N종목 · MM.DD 최신 반영 M종목" · 리그 배지 "⚽ 국대 N개 · 🏆 1부 N개 · 🥈 2부 N개"(점수 컷 80+/70~79/60~69 제거) · 내부 리그 집계를 하이브리드 상대 백분위로 변경(leagueCutoffs: 60점 이상 대상 · 국대 26종목 고정[PS 골키퍼 60점 이상 상위 2종목 우선 보장 + 점수순(동점 최신 평가일→티커순)] · 1부 Math.round(N*0.30) · 2부 나머지 60점 이상 · 60점 미만 리그 제외) — 종목 배지·신규 종목 팝업 배지도 같은 룰 · 국대(80+) TOP 5 → 국대 TOP 5 · 뭐 살까? 고배당 카운트 70+ 제거 · 리그 안내·종목 리그 문구·점수 FAQ의 점수 컷 제거(필터 RECENT_RANK_DAYS=35 그대로) · 피클 미니앱 상단 노란 안내 띠 1줄화 "✨ 최신 업그레이드 · AZC.KR에서 바로 이용 ›"(부제·URL 경로 삭제 · href 유지) · sw haeba-v1.4.13 · versions.json/index APP 01 v1.4.13
@@ -1687,16 +1701,16 @@
        해바 · v1.4.3 — 🔄 최신 버전 새로고침 버튼(≡ 메뉴 맨 위 · SW 캐시만 비우고 다시 열기 · 대화·저장값 100% 유지)
        해바 · v1.4.2 — 🧹 시간 문구 전면 제거(azc-dev-rules §7): 리그 안내 "⚡ 요청한 종목은 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 줘." · 요청 접수 "⏳ 요청이 접수되었습니다. 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 드립니다." · 신규 종목 FAQ·점수 FAQ·철학·최신 안내 모두 "분석이 완료되면 앱 내 팝업 또는 상단 알림"으로 통일 · 중복 접수 "이미 접수했어! 분석이 완료되면 팝업 또는 상단 알림으로 알려 줄게." · 대기 표현 제거 · 신규 종목 팝업 닫기 버튼 "오늘은 다시 보지 않기" · 인사 "반가워! 🌻 궁금한 종목이나 투자 질문 있으면 편하게 물어봐!" · 처리 시간·내부 주기 문구 0건
        + v1.4.1 — 🤖 피클 미니앱 전용 '바로 리서치' prompt: 정적 링크 도크(일반 DOM 고정 · 입력창 바로 위 · 웹 /chat/ 빌드에서는 완전 제거 · 마지막 조회 종목 haeba_last_stock 저장) + v1.4.0 피클 prompt 링크 템플릿/동적 복제 제거(클릭 무반응 수정) · 미등록 종목 안내 최종 문구 "{ticker}는 아직 등록 전이에요! 분석이 완료되면 알림으로 알려드릴게요." + ⚡ {ticker} 분석 요청 · "※ 아직 접수 전이에요 — 위 버튼을 누르면 접수돼요." + 🧹 내부 운영 룰 비노출 정리(azc-dev-rules §7): 업데이트 안내 "실시간 수시 업데이트" · 요청 접수·FAQ "반영되면 팝업 또는 상단 알림으로 알려 드립니다." · 미등록 안내 "※ 아직 접수 전이야 — 위 ⚡ {ticker} 분석 요청을 누르면 접수돼." · 내부 일정·채점 주기 문구 0건
-       + v1.3.0 — 🆕 신규·업데이트 종목 알림(AZC X pro v3.4.0+ 와 동일 룰): 최신 반영일 기준 1~5건은 중앙 팝업 모달("현대모비스 · 현대오토에버 · AMAT 추가되었습니다." · 오늘은 다시 보지 않기 / 확인 · 닫아도 상단 1줄 띠 유지) / 6건 이상은 팝업 대신 상단 띠 + 3.8초 토스트 자동 전환 · 띠·토스트·팝업 종목을 누르면 바로 조회 · 감지 소스는 실시간 latest API stocks[].date · 저장은 haeba_new_stocks_* (pro 와 분리)
+       + v1.3.0 — 🆕 신규·업데이트 종목 알림(AZC X Pro v3.4.0+ 와 동일 룰): 최신 반영일 기준 1~5건은 중앙 팝업 모달("현대모비스 · 현대오토에버 · AMAT 추가되었습니다." · 오늘은 다시 보지 않기 / 확인 · 닫아도 상단 1줄 띠 유지) / 6건 이상은 팝업 대신 상단 띠 + 3.8초 토스트 자동 전환 · 띠·토스트·팝업 종목을 누르면 바로 조회 · 감지 소스는 실시간 latest API stocks[].date · 저장은 haeba_new_stocks_* (pro 와 분리)
        + ⏳ 최신 분석 요청 접수 안내에 "추가되면 팝업 또는 상단 알림으로 알려 드립니다." 안내 추가 · 정책 문구 정리: 옛 3단 리그 요일별 일정 문구 삭제 → 현재 실시간 기준(3단 리그 + 반영 시 팝업·상단 알림)으로 통일
-       + 🏷️ 미등록 종목 안내 개선: 미등록 티커 안내 + ⚡ {종목} 분석 요청 버튼(data-ur-ticker · 티커 대소문자 구분 없이 인식: deLL → DELL · 버튼을 눌러야 action=request 접수) + AZC X pro 열기 링크 유지
+       + 🏷️ 미등록 종목 안내 개선: 미등록 티커 안내 + ⚡ {종목} 분석 요청 버튼(data-ur-ticker · 티커 대소문자 구분 없이 인식: deLL → DELL · 버튼을 눌러야 action=request 접수) + AZC X Pro 열기 링크 유지
        + v1.2.11 — ⚡ ETF 랭킹·탐색 TOP 5(점수·배당률·상승여력) 추가: "etf 중에서 점수 높은 순으로"·"ETF TOP 5"·"배당 높은 ETF 추천" → 실제 데이터(category·이름·티커) 기준으로 ETF만 골라(거짓 종목 0) 점수/배당률/상승여력 순 TOP 5 목록 카드 · 🎙️ 음성 인식 별칭 정규화("아저씨 x"·"아저씨엑스"·"완전 cx"·"RJCX"·"azc-x" → AZC X) · 📉 실패 질문 익명 수집(GA4 haeba_miss · 이메일·전화번호·숫자 6자리 이상 마스킹 · 80자 이하)
        + v1.2.10 — 💎 종목 카드 SEXY Profiles 배지 추가: 티커 + 리그 배지 줄에 실제 profile 값이 있을 때만 PX/PY/P3/PS 칩(★ = 주 프로파일 · 2개면 둘 다 · 없는 종목은 생략) · 탭하면 AZC X 정의 그대로 한 줄 설명 토스트(PS 🧤 골키퍼·안전금고(파킹·안전) · P3 🛡️ 든든한 기둥·코어(균형·지수) · PX ⚽ 미드필더·배당·인컴(배당·가치) · PY 🚀 공격수·성장(성장·텐배거))
        + v1.2.9 — 🏷️ 배경 워터마크 AZC X → azc.kr/chat 교체(우하단 은은한 6% · 360px/1280px 유동 크기) + 🍂 "이번 달 배당락 있는 것 중 최상위" 같은 배당락+종목 탐색·랭킹 질문이 용어 FAQ로 가로채이지 않게 수정(배당락은 용어 질문만 FAQ · 탐색 질문은 배당률 TOP 5 + 정확한 배당락 날짜는 공시·증권사 확인 안내)
        + v1.2.8 — 📲 설치 안내 답변을 아이콘 우선 카드로 개선: 둥근 해바 앱 아이콘(웹 icon-192.png · 미니앱 haeba-helper.png) + '해바 · 주식 AI' + 'www.azc.kr/chat/' 탭 가능한 카드(standalone '이미 해바 앱으로 실행 중이야!' · 일반 설치 안내 둘 다) · 기존 설치 버튼·기기별 안내 문구 유지
        + v1.2.7 — 🖼️ 헤더 좌측 해바라기 아이콘 → AZC 패밀리 공통 로고(azc-logo.jpg · https://www.azc.kr/ 링크) 교체 · 상단 자체 웹 안내 띠(azc.kr/chat/, 피클 미니앱 전용) 추가 + 미니앱 띠 확인창 [열기] 예고 1줄
        + v1.2.6 — 🎉 상단 바 5번째 슬라이드(광고 문의 ›) 링크를 공식 오픈 프로모션 페이지 https://www.azc.kr/ad.html 로 변경(단가·오픈 특가 확인 후 그 안에서 사전 신청 · GA4 house_promo_click target ad_inquiry 유지)
-       + v1.2.5 — 📈 상단 1줄 바에 실제 코스피·코스닥 지수 슬라이드 추가: 5개 슬라이드 5.5초 교대(코스피 → 코스닥 → AZC X pro → AZC 악보집 → 광고 문의 · 상승 빨강/하락 파랑 · 클릭 시 코스피=KODEX 200 즉시 조회·코스닥=코스닥 지수 안내 · GA4 house_promo_click target kospi/kosdaq/ad_inquiry) · chat/market.json(Yahoo Finance ^KS11·^KQ11 · GitHub Actions 평일 장중·마감 자동 갱신 · 빌드 시 인라인 폴백 window.__MARKET_FALLBACK__) + v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 주기 확인 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
+       + v1.2.5 — 📈 상단 1줄 바에 실제 코스피·코스닥 지수 슬라이드 추가: 5개 슬라이드 5.5초 교대(코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 광고 문의 · 상승 빨강/하락 파랑 · 클릭 시 코스피=KODEX 200 즉시 조회·코스닥=코스닥 지수 안내 · GA4 house_promo_click target kospi/kosdaq/ad_inquiry) · chat/market.json(Yahoo Finance ^KS11·^KQ11 · GitHub Actions 평일 장중·마감 자동 갱신 · 빌드 시 인라인 폴백 window.__MARKET_FALLBACK__) + v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X Pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 주기 확인 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
        · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일이 노출 임계 일수(KST 2026-12-31까지 1일 이상 · 2027-01-01부터 3일 이상) 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(일 5회 · 같은 종목 세션 중복 방지)
@@ -1955,12 +1969,12 @@
       var d = s ? dateLabelFor(s) : "";
       var pool = "정제된 종목들은";
       var msg = (s && d)
-        ? (esc(s.name) + "의 기준일은 <b>" + esc(d) + "</b>야! " + pool + " 실시간 수시 업데이트되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.")
-        : (pool + " 실시간 수시 업데이트돼! 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.");
+        ? (esc(s.name) + "의 기준일은 <b>" + esc(d) + "</b>야! " + pool + " 실시간 수시 업데이트되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X Pro</b>에서 최신 분석을 요청할 수 있어.")
+        : (pool + " 실시간 수시 업데이트돼! 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X Pro</b>에서 최신 분석을 요청할 수 있어.");
       var philosophy = '<br><span class="faq-dim">단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 <b>증류 정제된 알짜 종목</b>만 엄선해서 관리해.</span>'
         + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대 · 🏆 1부 리그 · 🥈 2부 리그. ⚡ 요청한 종목은 분석이 완료되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 줘!</span>';
       if (!s) msg += '<br>어떤 종목을 분석할지 종목명을 보내 줘.';
-      botRich(msg + philosophy + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>', "fresh");
+      botRich(msg + philosophy + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>', "fresh");
     }
     /* ---------- 🔄 최신 분석 요청 → Requested_Tickers 자동 접수 (비로그인 · 일 5회) ---------- */
     var REQ_LIMIT = 5;
@@ -1995,13 +2009,13 @@
       return '<span class="req-guide">'
         + '<span class="req-line">⏳ 요청이 접수되었습니다. 분석이 완료되면 앱 내 <b>팝업 또는 상단 알림</b>으로 알려 드립니다.</span>'
         + '<span class="req-line">• 새로고침 후 "<b>' + nm + '</b>" 다시 물어봐 줘!</span>'
-        + '<span class="req-line">• 알림 · 빠른 조회: 이메일 알림과 더 빠르고 편한 조회는 <b>AZC X pro</b>에서 이용할 수 있어!</span>'
+        + '<span class="req-line">• 알림 · 빠른 조회: 이메일 알림과 더 빠르고 편한 조회는 <b>AZC X Pro</b>에서 이용할 수 있어!</span>'
         + '</span>';
     }
     function freshReqBubble(kind, s, n) {
       var label = (s && (s.name || s.ticker)) || "";
       var nm = esc(label);
-      var pro = '<div class="faq-actions">' + proLinkHtml("AZC X pro 열기") + '</div>';
+      var pro = '<div class="faq-actions">' + proLinkHtml("AZC X Pro 열기") + '</div>';
       if (kind === "done") {
         return botRich('✅ <b>' + nm + '</b> 최신 분석 요청이 접수됐어! (오늘 ' + n + '/' + REQ_LIMIT + '회)'
           + freshReqGuide(label) + pro, "fresh");
@@ -2011,9 +2025,9 @@
           + freshReqGuide(label) + pro, "fresh");
       }
       if (kind === "limit") {
-        return botRich('오늘의 무료 분석 요청 ' + REQ_LIMIT + '회를 다 썼어! 내일 다시 요청하거나 AZC X pro에서 확인해 줘.' + pro, "fresh");
+        return botRich('오늘의 무료 분석 요청 ' + REQ_LIMIT + '회를 다 썼어! 내일 다시 요청하거나 AZC X Pro에서 확인해 줘.' + pro, "fresh");
       }
-      return botRich('요청을 접수하지 못했어. 다시 시도하거나 AZC X pro에서 확인해 줘.' + pro, "fresh");
+      return botRich('요청을 접수하지 못했어. 다시 시도하거나 AZC X Pro에서 확인해 줘.' + pro, "fresh");
     }
     async function submitStockRequest(tk, nm) {
       var s = { ticker: String(tk || "").trim().toUpperCase(), name: String(nm || "").trim() };
@@ -3004,7 +3018,7 @@
         + '<span class="grade ' + gradeClass(s.grade) + '">' + esc(s.grade || "—") + '</span>';
     }
     function proLinkHtml(label) {
-      return '<a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">' + esc(label || "AZC X pro에서 자세히") + ' <span class="chev" aria-hidden="true">›</span></a>';
+      return '<a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">' + esc(label || "AZC X Pro에서 자세히") + ' <span class="chev" aria-hidden="true">›</span></a>';
     }
     /* ---------- 1탭 공유 ---------- */
     var SHARE_URL = "https://www.azc.kr/chat/";
@@ -3549,7 +3563,7 @@
         +   (opts.sub ? '<span class="lc-sub">' + esc(opts.sub) + '</span>' : '')
         +   '<ol class="lc-rows">' + rowsHtml + '</ol>'
         +   (opts.foot ? '<div class="lc-foot">' + esc(opts.foot) + '</div>' : "")
-        +   proLinkHtml()
+        +   (opts.ctaHtml || proLinkHtml())
         + '</div>';
     }
     /* v1.4.12 — 카탈로그가 최신으로 바뀌면 다시 그릴 수 있게 rebuild 함수를 가진 목록 카드를 기억한다 */
@@ -3655,6 +3669,61 @@
       addListCard(opts);
     }
 
+    /* ---------- v1.4.16 — 🔎 저평가 종목 발굴 (Base 공정가 대비 상승여력 TOP 5) ----------
+       예: "저평가 종목 30초 만에 발굴해 줘" · "저평가 종목 추천" · "저평가 발굴" · "안전마진 큰 종목" */
+    function underValueQueryFor(t) {
+      var low = String(t || "").toLowerCase();
+      if (!low) return null;
+      if (!/저\s*평가|안전\s*마진|상승\s*여력|업사이드|업 ?사이드|upside|undervalue|괴리율|공정가\s*대비/.test(low)) return null;
+      var wantsList = /발굴|찾아|찾기|추천|골라|뽑아|순위|랭킹|\btop\b|탑|상위|목록|리스트|보여|알려|후보|종목|주식|\d+\s*(?:개|종목)|초\s*만에|초만에/.test(low);
+      if (!wantsList) return null;
+      var defQ = /(뭐|무엇|뜻|의미|이란|설명|정의|무슨|기준|어떻게|왜)/.test(low);
+      if (defQ && !/발굴|찾아|추천|순위|랭킹|\btop\b|탑|상위|목록|리스트/.test(low)) return null;
+      var numM = low.match(/(?:top|탑|상위|랭킹|베스트)\s*(\d+)/i);
+      if (!numM) numM = low.match(/(\d+)\s*(?:개|종목)/);
+      var limit = numM ? parseInt(numM[1], 10) : 5;
+      if (!isFinite(limit) || limit < 1) limit = 5;
+      if (limit > 10) limit = 10;
+      return { limit: limit };
+    }
+    function underValueRows(limit) {
+      var pool = rankPool().filter(function (s) { var u = upsidePct(s); return u != null && u > 0; });
+      pool.sort(function (a, b) {
+        var d = upsidePct(b) - upsidePct(a);
+        if (d) return d;
+        var ds = (Number(b.score) || 0) - (Number(a.score) || 0);
+        if (ds) return ds;
+        return String(a.name || "").localeCompare(String(b.name || ""));
+      });
+      return pool.slice(0, limit || 5);
+    }
+    function addUnderValueCard(q) {
+      var limit = (q && q.limit) || 5;
+      function build() {
+        var rows = underValueRows(limit).map(function (s) {
+          var up = upsidePct(s);
+          return { stock: s, right: '<span class="lc-up">' + (up > 0 ? "+" : "") + up + '%</span>' };
+        });
+        if (!rows.length) return null;
+        return {
+          title: "🔎 저평가 종목 TOP " + rows.length,
+          sub: "종가 대비 Base 공정가가 높은 순 · 상승여력(괴리율) 기준이야. 투자 참고용이며 최종 판단·책임은 본인에게 있어.",
+          asof: asOfLabel(),
+          rows: rows,
+          foot: "행을 누르면 종목 카드가 열려. 상승여력 = (Base 공정가 − 종가) ÷ 종가",
+          rebuild: build
+        };
+      }
+      var opts = build();
+      if (!opts) {
+        botText(haebaL("지금 데이터에는 Base 공정가가 종가보다 높은 저평가 종목이 없어. 종목명을 보내면 바로 조회해 줄게!",
+          "No undervalued stocks (base fair value above close) in the current data. Send a stock name and I'll look it up right away!",
+          "現在のデータには、終値よりBase適正価格が高い割安銘柄がありません。銘柄名を送ってください。"));
+        return;
+      }
+      addListCard(opts);
+    }
+
     /* ---------- v1.2.11 — ETF 랭킹·탐색 (점수 · 배당률 · 상승여력 TOP 5) ---------- */
     function etfPool() {
       return rankPool().filter(function (s) { return s.isEtf === true; });
@@ -3752,7 +3821,7 @@
       });
     }
 
-    /* ---------- holdings (AZC X pro 로컬 저장값) ---------- */
+    /* ---------- holdings (AZC X Pro 로컬 저장값) ---------- */
     function collectHoldings() {
       var out = [];
       if (IS_MINI) return out;
@@ -3783,8 +3852,8 @@
     function addHoldingsCard() {
       var held = collectHoldings();
       if (!held.length) {
-        botText("아직 불러온 보유종목이 없어. AZC X pro에서 보유종목을 등록하면 여기서도 바로 요약해 줄게.");
-        botQuiet('보유종목 등록은 <a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro</a>에서 할 수 있어.');
+        botText("아직 불러온 보유종목이 없어. AZC X Pro에서 보유종목을 등록하면 여기서도 바로 요약해 줄게.");
+        botQuiet('보유종목 등록은 <a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro</a>에서 할 수 있어.');
         return;
       }
       var list = held.slice().sort(function (a, b) { return b.score - a.score; });
@@ -3805,7 +3874,7 @@
                 + '<span class="lc-right">' + r.right + '</span></button></li>';
             }).join("") + '</ol>'
         +   (list.length > 5 ? '<div class="lc-foot">상위 5종목만 보여 줄게.</div>' : "")
-        +   proLinkHtml("AZC X pro에서 보유종목 관리")
+        +   proLinkHtml("AZC X Pro에서 보유종목 관리")
         + '</div>');
     }
 
@@ -3831,7 +3900,7 @@
         + ' 아직 등록 전이에요! 분석이 완료되면 알림으로 알려드릴게요.'
         + (label ? '<div class="faq-actions"><button class="btn-ghost unreg-req-btn" type="button" data-ur-ticker="' + esc(tk) + '" data-ur-name="' + esc(nm) + '">⚡ ' + esc(label) + ' 분석 요청</button></div>'
                   + '<span class="faq-dim">※ 아직 접수 전이에요 — 위 버튼을 누르면 접수돼요.</span>' : '')
-        + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
+        + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
       if (IS_MINI && (tk || nm)) {
         try { localStorage.setItem(LAST_STOCK_KEY, JSON.stringify({ ticker: tk, name: nm || tk, ts: Date.now() })); } catch (e) {}
       }
@@ -4035,6 +4104,8 @@
     function normalizeQueryText(t) {
       var s = String(t || "");
       s = s.replace(AZC_X_VOICE_RE, "AZC X");
+      /* v1.4.16 — 음성 인식 오타 정규화: "리프트" → "리스트" (예: "국대 26개 리프트" → "국대 26개 리스트") */
+      s = s.replace(/리프트/g, "리스트");
       for (var i = 0; i < KO_ALIAS_REPL.length; i++) {
         s = s.split(KO_ALIAS_REPL[i][0]).join(KO_ALIAS_REPL[i][1]);
       }
@@ -4224,6 +4295,61 @@
     var GLOBAL_RANK_RE = /고득점|최고점|최고 ?점수|점수\s*(?:높은|높게|좋은|순|대로)|높은\s*순|점수순|고득점\s*순|점수\s*상위|\btop\s*\d*|\btop\b|탑|상위|베스트|best|랭킹|순위|전체 ?종목|^전체$|전체 ?보여|전체 ?순위|추천 ?종목|추천해|^추천$|추천\s*$|강력 ?매수|배당주|고배당|배당률|배당 ?top|배당 ?순위|배당 ?종목|위험 ?종목|주의 ?종목|신규 ?금지|최악|리스트|목록/;
     var ANY_RANK_RE = /고득점|최고점|최고 ?점수|점수\s*(?:높은|높게|좋은|순|대로)|높은\s*순|점수순|고득점\s*순|점수\s*상위|\btop\s*\d*|\btop\b|탑|상위|베스트|best|랭킹|순위|추천|강력 ?매수|배당|인컴|yield|dividend|위험|저점수|경계|주의 ?종목|리스크|신규 ?금지|최악|리스트|목록/;
 
+    /* ---------- v1.4.16 — ⚽ 국대 · 1부 · 2부 리그 리스트 (맛보기 상위 5종목 + AZC X Pro 전체 보기 CTA) ----------
+       예: "국대 26개 리스트" · "국대 26개 리프트" · "국대 리스트" · "국대 목록" · "1부 리스트" · "2부 리스트" */
+    function leagueListQueryFor(t) {
+      var low = String(t || "").toLowerCase();
+      if (!low) return null;
+      var league = "";
+      if (/국대(?!학)|국가대표/.test(low)) league = "nat";
+      else if (/(?:^|\s)1\s*부(?=\s|리|$)/.test(low)) league = "d1";
+      else if (/(?:^|\s)2\s*부(?=\s|리|$)/.test(low)) league = "d2";
+      if (!league) return null;
+      if (!/리스트|목록|명단|멤버|구성원|전체|종목들?|몇\s*종목|몇\s*개|\d+\s*개|순위|랭킹|\btop\b|탑|상위|보여|알려|구경|볼래|볼까|보자/.test(low)) return null;
+      return { league: league };
+    }
+    function leagueListStats(league) {
+      var lc = leagueCutoffs();
+      var arr = league === "nat" ? lc.nat : (league === "d1" ? lc.d1 : lc.d2);
+      return { list: arr.slice().sort(leagueRankCmp), nat: lc.nat.length, d1: lc.d1.length, d2: lc.d2.length, total: lc.n };
+    }
+    function addLeagueListCard(q) {
+      var league = (q && q.league) || "nat";
+      var TEASER = 5;
+      var label = league === "nat" ? "⚽ 국대" : (league === "d1" ? "🏆 1부 리그" : "🥈 2부 리그");
+      var name = league === "nat" ? "국대" : (league === "d1" ? "1부 리그" : "2부 리그");
+      function build() {
+        var st = leagueListStats(league);
+        var arr = st.list;
+        if (!arr.length) return null;
+        var shown = arr.slice(0, TEASER);
+        var rest = Math.max(0, arr.length - shown.length);
+        var countTxt = league === "nat"
+          ? ("국대 " + arr.length + "종목(PS 골키퍼 2자리 포함) 중 상위 " + shown.length + "종목 맛보기야.")
+          : (name + " " + arr.length + "종목 중 상위 " + shown.length + "종목 맛보기야.");
+        var restTxt = rest > 0
+          ? ("나머지 " + rest + "종목과 국대·1부·2부 전체 리스트는 AZC X Pro에서 바로 볼 수 있어.")
+          : ("전체 리스트는 AZC X Pro에서 바로 볼 수 있어.");
+        return {
+          title: label + " 리스트 · 맛보기 TOP " + shown.length,
+          sub: countTxt + " " + restTxt,
+          asof: asOfLabel(),
+          rows: shown.map(function (s) {
+            return { stock: s, right: '<span class="lc-tk">' + esc(s.ticker) + '</span>' + rightScoreHtml(s) };
+          }),
+          foot: "행을 누르면 종목 카드가 열려.",
+          ctaHtml: '<a class="lc-cta" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro에서 전체 보기 <span class="chev" aria-hidden="true">›</span></a>',
+          rebuild: build
+        };
+      }
+      var opts = build();
+      if (!opts) {
+        botText("지금은 " + name + " 종목이 없어. 종목명을 보내면 바로 조회해 줄게!");
+        return;
+      }
+      addListCard(opts);
+    }
+
     function rankingKindFor(t, strict) {
       var low = String(t || "").toLowerCase();
       if (strict) {
@@ -4391,6 +4517,10 @@
       var eq = etfQueryFor(t);
       if (eq) { addEtfTopCard(eq, rawQuery); return; }
 
+      // 2-3a-3) v1.4.16 — 🔎 저평가 종목 발굴 (Base 공정가 대비 상승여력 TOP 5) — 예: "저평가 종목 30초 만에 발굴해 줘", "저평가 종목 추천", "저평가 발굴", "안전마진 큰 종목"
+      var uvq = underValueQueryFor(t);
+      if (uvq) { addUnderValueCard(uvq); return; }
+
       // 2-3b) 해바 자체 공유 문의 (예: "친구에게 이거 공유하고 싶은데", "카톡으로 보내줄래?") — 종목이 매칭된 경우(예: "삼성전자 공유")는 위 카드가 우선
       if (SHARE_ASK_RE.test(low)) { answerShareAsk(); return; }
 
@@ -4404,6 +4534,10 @@
       // 2-3c-1b) v1.4.7 — 🧭 뭐 살까? 법무 안전 즉답 ("오늘 뭐 살까?" · "뭐 사" · "추천 종목" · "사도 돼?" · "유망 종목" …) — 실시간 stocks 데이터 기반 동적 카드 (종목명·부분 일치가 함께 있으면 기존 종목 로직 우선)
       var buyKind = buyIdeaRouteFor(t);
       if (buyKind && !(cat && findAmbiguousMatches(t, cat).candidates.length)) { addBuyIdeaCard(buyKind); return; }
+
+      // 2-3c-1c) v1.4.16 — ⚽ 국대 · 1부 · 2부 리그 리스트 (맛보기 5종목 + AZC X Pro에서 전체 보기 CTA) — 예: "국대 26개 리스트", "국대 리스트", "1부 리스트"
+      var llq = leagueListQueryFor(t);
+      if (llq) { addLeagueListCard(llq); return; }
 
       // 2-3c-2) AZC X 3단 리그(🇰🇷 국대 · 🏆 1부 리그 · 🥈 2부 리그) 설명 질문 (예: "리그가 뭐야?", "1부 리그 기준은?", "예비군") — 종목 매칭 이후에 실행해 오매칭 방지
       if (LEAGUE_ASK_RE.test(low)) { answerLeagueAsk(); return; }
@@ -4497,7 +4631,7 @@
       if (IS_MINI) {
         botQuiet('더 궁금하면 아래 <b>🤖 피클로 바로 리서치</b> 버튼을 눌러 피클에게 물어봐!');
       } else {
-        botQuiet('더 궁금한 게 있으면 <a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 ›</a>도 해 봐!');
+        botQuiet('더 궁금한 게 있으면 <a href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro 열기 ›</a>도 해 봐!');
       }
     }
 
@@ -4642,9 +4776,9 @@
     function philosophyAskHtml() {
       var pool = "<b>정제된 알짜 종목들</b>";
       return '<b>“정보 3만 개보다 알짜 3백 개가 낫다.”</b><br>'
-        + '이게 내 철학이야! 🌻 단순 수천 개 나열 대신, 저품질·F등급은 가급적 걸러 내고 ' + pool + '만 엄선해서 알려 줘. 실시간 수시 업데이트되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X pro</b>에서 최신 분석을 요청할 수 있어.'
+        + '이게 내 철학이야! 🌻 단순 수천 개 나열 대신, 저품질·F등급은 가급적 걸러 내고 ' + pool + '만 엄선해서 알려 줘. 실시간 수시 업데이트되고, 급한 종목은 카드 아래 <b>🔄 최신 분석 요청</b>이나 <b>AZC X Pro</b>에서 최신 분석을 요청할 수 있어.'
         + '<span class="faq-dim">축구처럼 3단 리그로 운영해 — 🇰🇷 국대 · 🏆 1부 리그 · 🥈 2부 리그. ⚡ 요청한 종목은 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 줘.</span>'
-        + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
+        + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
     }
     function leagueAskHtml() {
       return '<b>우리는 축구처럼 3단으로 정제해서 관리해! ⚽</b><br>'
@@ -4700,15 +4834,15 @@
     }
     function serviceFaqHtml(id) {
       if (id === "pricing") {
-        return '<b>유료야?</b><br>해바주식은 <b>완전 무료</b>야! 로그인 없이 바로 쓸 수 있고 종목 점수·등급·공정가·배당률 순위까지 공짜야. 🌻 보유종목 관리나 최신 분석 요청처럼 더 깊은 기능은 <b>AZC X pro</b>에서 쓸 수 있어.'
-          + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
+        return '<b>유료야?</b><br>해바주식은 <b>완전 무료</b>야! 로그인 없이 바로 쓸 수 있고 종목 점수·등급·공정가·배당률 순위까지 공짜야. 🌻 보유종목 관리나 최신 분석 요청처럼 더 깊은 기능은 <b>AZC X Pro</b>에서 쓸 수 있어.'
+          + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
       }
       if (id === "signup") {
-        return '<b>회원가입</b><br>해바주식은 <b>회원가입도 로그인도 없이</b> 바로 쓸 수 있어! 🌻 보유종목 관리·최신 분석 요청 같은 기능을 쓰고 싶으면 <b>AZC X pro</b> 회원으로 가입하면 돼.'
-          + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
+        return '<b>회원가입</b><br>해바주식은 <b>회원가입도 로그인도 없이</b> 바로 쓸 수 있어! 🌻 보유종목 관리·최신 분석 요청 같은 기능을 쓰고 싶으면 <b>AZC X Pro</b> 회원으로 가입하면 돼.'
+          + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
       }
       if (id === "lang") {
-        return '<b>영어 지원</b><br>해바주식은 지금 <b>한국어 중심</b>이야! <b>AZC X pro</b>는 한국어·영어·일본어(KO/EN/JA)를 지원해. 해바주식도 영어로 쓸 수 있으면 좋겠으면 의견으로 남겨 줘, 챙겨 볼게!';
+        return '<b>영어 지원</b><br>해바주식은 지금 <b>한국어 중심</b>이야! <b>AZC X Pro</b>는 한국어·영어·일본어(KO/EN/JA)를 지원해. 해바주식도 영어로 쓸 수 있으면 좋겠으면 의견으로 남겨 줘, 챙겨 볼게!';
       }
       if (id === "dark") {
         return '<b>다크 모드</b><br>아직은 <b>라이트 모드만</b> 지원하고 있어! 🌻 다크 모드가 필요하면 아래 의견 보내기로 한 번 알려 줘 — 많이 찾으면 챙길게.'
@@ -4718,7 +4852,7 @@
         return '<b>글씨 크기</b><br>글씨가 작게 느껴지면 휴대폰 <b>설정 → 디스플레이 → 글꼴 크기</b>에서 키우거나, 브라우저 <b>설정 → 글꼴 크기</b>를 조절하면 돼! PC에서는 <b>Ctrl + / Ctrl -</b>로 확대·축소할 수 있어. 해바주식 화면도 그 설정을 따라가.';
       }
       if (id === "close") {
-        return '<b>어제 종가</b><br>해바주식 카드에는 <b>최신 기준일 종가</b>가 표시돼! 실시간 시세가 아니라 정제 데이터의 기준일 종가라서, 종목명을 보내 주면 그 기준일 종가와 Base 공정가를 바로 보여 줄게. 더 최신 숫자는 <b>AZC X pro</b>에서 확인할 수 있어.';
+        return '<b>어제 종가</b><br>해바주식 카드에는 <b>최신 기준일 종가</b>가 표시돼! 실시간 시세가 아니라 정제 데이터의 기준일 종가라서, 종목명을 보내 주면 그 기준일 종가와 Base 공정가를 바로 보여 줄게. 더 최신 숫자는 <b>AZC X Pro</b>에서 확인할 수 있어.';
       }
       if (id === "scalp") {
         return '<b>단타</b><br>해바주식과 AZC X는 단타용이 아니라 <b>중장기 정제 데이터</b>로 밸류·모멘텀·주주환원을 분석하는 도구야. 점수·등급·공정가 여력으로 천천히 판단하는 쪽에 잘 맞아! 🌻';
@@ -4879,7 +5013,7 @@
       }
     }
 
-    /* ---------- 🆕 신규·업데이트 종목 알림 (v1.3.0 · AZC X pro v3.4.0+ 와 동일 룰) ----------
+    /* ---------- 🆕 신규·업데이트 종목 알림 (v1.3.0 · AZC X Pro v3.4.0+ 와 동일 룰) ----------
        최신 반영일의 신규·업데이트 종목이 1~5건이면 중앙 팝업 모달을 먼저 자동 표시
        (닫기·확인·오늘은 다시 보지 않기 후에도 상단 띠 #haebaNewStocksStrip 로 요약 유지)
        6건 이상이면 팝업을 자동으로 띄우지 않고 상단 띠 + 3.8초 토스트로 자동 전환
@@ -5560,7 +5694,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.4.15";
+  var APP_VERSION = "v1.4.16";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;

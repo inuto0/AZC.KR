@@ -961,6 +961,11 @@
         var id = '';
         try { id = decodeURIComponent((window.location.hash || '').replace(/^#/, '')); }
         catch (e) { id = (window.location.hash || '').replace(/^#/, ''); }
+        /* v2026-12-31: ?post=<id> 쿼리 딥링크 지원 (예: /board/?post=beta-awards-2027 · 해시 없을 때만) */
+        if (!id) {
+          try { id = new URLSearchParams(window.location.search).get('post') || ''; }
+          catch (e) { id = ''; }
+        }
         var post = null;
         for (var i = 0; i < posts.length; i++) {
           if (posts[i].id === id) { post = posts[i]; break; }
@@ -980,8 +985,14 @@
       }
 
       function goList() {
-        if (window.location.hash) {
-          window.history.pushState(null, '', window.location.pathname + window.location.search);
+        if (window.location.hash || /[?&]post=/.test(window.location.search)) {
+          var next = window.location.pathname, qs = '';
+          try {
+            var sp = new URLSearchParams(window.location.search);
+            sp.delete('post');
+            qs = sp.toString();
+          } catch (e) { qs = ''; }
+          window.history.pushState(null, '', next + (qs ? '?' + qs : ''));
         }
         route(false);
       }
