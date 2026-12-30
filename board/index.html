@@ -14,7 +14,7 @@
   </script>
 
   <title>게시판 | AZC</title>
-  <meta name="description" content="AZC 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요. — AZC Board">
+  <meta name="description" content="AZC의 공지·업데이트, 리서치 하이라이트, 활용 팁, 어워드를 한 곳에서 확인하세요. — AZC Board">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#F7F9FC">
   <link rel="canonical" href="https://www.azc.kr/board/">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="AZC">
   <meta property="og:title" content="게시판 | AZC">
-  <meta property="og:description" content="AZC 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.">
+  <meta property="og:description" content="AZC의 공지·업데이트, 리서치 하이라이트, 활용 팁, 어워드를 한 곳에서 확인하세요.">
   <meta property="og:url" content="https://www.azc.kr/board/">
   <meta property="og:image" content="https://www.azc.kr/assets/azc-logo-full.png">
   <meta property="og:image:width" content="948">
@@ -34,7 +34,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="게시판 | AZC">
-  <meta name="twitter:description" content="AZC 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.">
+  <meta name="twitter:description" content="AZC의 공지·업데이트, 리서치 하이라이트, 활용 팁, 어워드를 한 곳에서 확인하세요.">
   <meta name="twitter:image" content="https://www.azc.kr/assets/azc-logo-full.png">
 
   <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -260,6 +260,96 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+
+    /* ============================================================
+       2026-12-30 board redesign preview — additions
+       ============================================================ */
+    :root {
+      --teal-700: #0b6b52; --teal-100: #e3f5ef; --teal-line: #b4e2d2;
+      --violet-700: #5b3fc4; --violet-100: #f1ecff; --violet-line: #d6c8ff;
+    }
+
+    /* ---------- Board head + hub actions ---------- */
+    .bhead { padding: 40px 0 30px; }
+    .bhead-lead { max-width: 660px; }
+    .hub-cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 840px; margin: 22px auto 0; text-align: left; }
+    .hub-card { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 15px 16px; border-radius: 18px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow-sm); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .hub-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #b9cdea; }
+    .hub-card.hub-primary { background: linear-gradient(135deg, var(--navy-900) 0%, var(--blue-600) 100%); border-color: transparent; box-shadow: 0 14px 30px rgba(15, 94, 201, .25); }
+    .hub-card.hub-primary:hover { border-color: transparent; }
+    .hub-ico { flex: 0 0 auto; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: var(--blue-050); font-size: 21px; line-height: 1; }
+    .hub-primary .hub-ico { background: rgba(255, 255, 255, .16); }
+    .hub-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .hub-txt strong { color: var(--navy-950); font-size: 15.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1.35; }
+    .hub-primary .hub-txt strong { color: #fff; }
+    .hub-txt small { color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+    .hub-primary .hub-txt small { color: rgba(255, 255, 255, .88); }
+    .hub-go { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 34px; padding: 6px 12px; border-radius: 999px; border: 1px solid #c9ddfb; background: var(--blue-050); color: var(--blue-700); font-size: 12.5px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+    .hub-primary .hub-go { background: #fff; border-color: #fff; color: var(--blue-700); }
+    .hub-sub { margin: 16px auto 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .hub-sub .lounge-row { margin: 0; }
+
+    /* ---------- Chips with dots + counts ---------- */
+    .chip { display: inline-flex; align-items: center; gap: 6px; }
+    .chip .dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--blue-600); }
+    .dot-notice { background: var(--blue-600); }
+    .dot-research { background: #12967a; }
+    .dot-tip { background: #7b5cd6; }
+    .dot-awards { background: #e2b52b; }
+    .chip-n { font-size: 11px; font-weight: 800; opacity: .62; font-variant-numeric: tabular-nums; }
+    .chip[aria-pressed="true"] .chip-n { opacity: .88; }
+    html[lang="en"] .chip .dot, html[lang="ja"] .chip .dot { display: none; }
+
+    /* ---------- Category colours ---------- */
+    .cat-notice { background: var(--blue-100); border-color: #c9ddfb; color: var(--blue-700); }
+    .cat-research { background: var(--teal-100); border-color: var(--teal-line); color: var(--teal-700); }
+    .cat-tip { background: var(--violet-100); border-color: var(--violet-line); color: var(--violet-700); }
+
+    /* ---------- Post cards ---------- */
+    .post-cards { grid-template-columns: minmax(0, 1fr); }
+    .post-card { border-left-width: 4px; }
+    .post-card.c-awards { border-left-color: #e2b52b; }
+    .post-card.c-notice { border-left-color: var(--blue-600); }
+    .post-card.c-research { border-left-color: #12967a; }
+    .post-card.c-tip { border-left-color: #7b5cd6; }
+    .pc-sum { -webkit-line-clamp: 2; }
+    @media (min-width: 900px) {
+      .post-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    }
+
+    /* ---------- Article bottom CTA block ---------- */
+    .art-cta { margin-top: 26px; padding: 18px 18px 16px; border-radius: 20px; border: 1px solid #c9ddfb; background: linear-gradient(180deg, #f6faff 0%, #ffffff 100%); }
+    .art-cta[hidden] { display: none; }
+    .art-cta-kicker { color: var(--blue-700); font-size: 11.5px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; }
+    .art-cta-title { margin-top: 4px; color: var(--navy-950); font-size: clamp(16px, 2.2vw, 19px); font-weight: 900; letter-spacing: -.02em; line-height: 1.35; }
+    .art-cta-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .art-cta-btns a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; max-width: 100%; padding: 11px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy-900); font-size: 14px; font-weight: 800; line-height: 1.3; text-decoration: none; word-break: keep-all; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .art-cta-btns a:hover { transform: translateY(-2px); border-color: var(--blue-600); color: var(--blue-700); }
+    .art-cta-btns a.cta-primary { border-color: transparent; background: linear-gradient(135deg, var(--navy-900) 0%, var(--blue-600) 100%); color: #fff; box-shadow: 0 10px 24px rgba(15, 94, 201, .24); }
+    .art-cta-btns a.cta-primary:hover { color: #fff; }
+    .art-cta-btns a.cta-lounge { border-color: #ecd36b; background: #fef9df; color: #5b4a00; }
+    .art-cta-note { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    /* ---------- Article content helpers (new sample posts) ---------- */
+    .art-body code { padding: 1px 6px; border-radius: 6px; background: var(--bg-alt); color: var(--navy-900); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+    .art-body .post-steps { display: grid; gap: 10px; margin: 14px 0 16px; counter-reset: step; }
+    .art-body .post-steps li { position: relative; padding: 13px 14px 13px 52px; border: 1px solid var(--line); border-radius: 16px; background: #fff; color: #334b60; font-size: 14.5px; line-height: 1.75; }
+    .art-body .post-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 14px; top: 13px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(135deg, var(--navy-900), var(--blue-600)); color: #fff; font-size: 13px; font-weight: 900; line-height: 1; }
+    .art-body .post-steps strong { color: var(--navy-950); }
+
+    @media (max-width: 720px) {
+      .hub-cta { grid-template-columns: minmax(0, 1fr); }
+      .hub-card { flex-wrap: wrap; padding: 14px; gap: 10px; }
+      .hub-txt { flex: 1 1 calc(100% - 56px); }
+      .hub-go { margin-left: 52px; }
+    }
+    @media (max-width: 600px) {
+      .bhead { padding: 22px 0 18px; }
+      .hub-cta { margin-top: 14px; gap: 10px; }
+      .hub-sub { margin-top: 12px; }
+      .art-cta { padding: 16px 14px 14px; border-radius: 18px; }
+      .art-cta-btns a { flex: 1 1 100%; }
+    }
   </style>
 </head>
 <body>
@@ -279,11 +369,31 @@
       <div class="wrap">
         <p class="eyebrow" data-i18n="head.eyebrow">AZC BOARD</p>
         <h1 data-i18n="head.h1">게시판</h1>
-        <p class="bhead-lead" data-i18n="head.lead">AZC의 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.</p>
-        <div class="lounge-row">
-          <a class="lounge-pill" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer" data-i18n="head.lounge" data-i18n-aria="head.loungeAria">💬 AZC 라운지 (오픈채팅)</a>
+        <p class="bhead-lead" data-i18n="head.lead">공지·업데이트, 리서치 하이라이트, 활용 팁, 어워드를 한 곳에서. 궁금한 종목은 해바주식에게 바로 물어보세요.</p>
+        <div class="hub-cta">
+          <a class="hub-card hub-primary" href="https://www.azc.kr/chat/">
+            <span class="hub-ico" aria-hidden="true">🌻</span>
+            <span class="hub-txt">
+              <strong data-i18n="hub.reqTitle">종목 분석 요청</strong>
+              <small data-i18n="hub.reqDesc">해바주식에 종목명·테마·ETF를 보내면 점수·공정가·배당을 대화로 알려 줘요. 로그인 없이 무료.</small>
+            </span>
+            <span class="hub-go" data-i18n="hub.reqGo">해바주식 열기 →</span>
+          </a>
+          <a class="hub-card" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVgM9dGwsILz25Q/viewform" target="_blank" rel="noopener noreferrer">
+            <span class="hub-ico" aria-hidden="true">📝</span>
+            <span class="hub-txt">
+              <strong data-i18n="hub.fbTitle">피드백 · 문의</strong>
+              <small data-i18n="hub.fbDesc">버그 제보, 개선 아이디어, 새 종목 요청, 업무 제휴를 통합 피드백 폼으로 받아요.</small>
+            </span>
+            <span class="hub-go" data-i18n="hub.fbGo">피드백 보내기 →</span>
+          </a>
         </div>
-        <p class="cafe-line" data-i18n="head.cafe">네이버 카페(<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>)와 병행 운영 중 · 2027년 7월부터 azc.kr 단독 제공</p>
+        <div class="hub-sub">
+          <div class="lounge-row">
+            <a class="lounge-pill" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer" data-i18n="head.lounge" data-i18n-aria="head.loungeAria">💬 AZC 라운지 (Beta) · 오픈채팅</a>
+          </div>
+          <p class="cafe-line" data-i18n="head.cafe">네이버 카페(<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>)와 병행 운영 중 · 2027년 7월부터 azc.kr 단독 제공</p>
+        </div>
       </div>
     </section>
 
@@ -292,10 +402,11 @@
         <div id="listView">
           <div class="toolbar">
             <div class="chips" role="group" aria-label="카테고리 필터" data-i18n-aria="filter.aria">
-              <button type="button" class="chip" data-cat="" aria-pressed="true" data-i18n="filter.all">전체</button>
-              <button type="button" class="chip" data-cat="어워드" aria-pressed="false" data-i18n="filter.awards">어워드</button>
-              <button type="button" class="chip" data-cat="공지" aria-pressed="false" data-i18n="filter.notice">공지</button>
-              <button type="button" class="chip" data-cat="업데이트" aria-pressed="false" data-i18n="filter.update">업데이트</button>
+              <button type="button" class="chip" data-cat="" aria-pressed="true"><span data-i18n="filter.all">전체</span><span class="chip-n" data-count="all"></span></button>
+              <button type="button" class="chip" data-cat="공지·업데이트" aria-pressed="false"><span class="dot dot-notice" aria-hidden="true"></span><span data-i18n="filter.combo">공지·업데이트</span><span class="chip-n" data-count="공지·업데이트"></span></button>
+              <button type="button" class="chip" data-cat="리서치" aria-pressed="false"><span class="dot dot-research" aria-hidden="true"></span><span data-i18n="filter.research">리서치</span><span class="chip-n" data-count="리서치"></span></button>
+              <button type="button" class="chip" data-cat="활용 팁" aria-pressed="false"><span class="dot dot-tip" aria-hidden="true"></span><span data-i18n="filter.tip">활용 팁</span><span class="chip-n" data-count="활용 팁"></span></button>
+              <button type="button" class="chip" data-cat="어워드" aria-pressed="false"><span class="dot dot-awards" aria-hidden="true"></span><span data-i18n="filter.awards">어워드</span><span class="chip-n" data-count="어워드"></span></button>
             </div>
             <div class="search-box">
               <span class="search-ico" aria-hidden="true">⌕</span>
@@ -320,6 +431,7 @@
             <p class="art-meta" id="artMeta"></p>
           </header>
           <div class="art-body" id="artBody"></div>
+          <section class="art-cta" id="artCta" aria-label="이어서 해 보기" hidden></section>
           <div class="art-bottom">
             <button type="button" class="btn btn-outline" id="backBottom"><span aria-hidden="true">←</span> <span data-i18n="art.back">목록으로</span></button>
             <button type="button" class="btn btn-primary" id="copyBottom"><span aria-hidden="true">🔗</span> <span data-i18n="art.copy">링크 복사</span></button>
@@ -354,15 +466,22 @@
           'bar.home': 'azc.kr ↗',
           'head.eyebrow': 'AZC BOARD',
           'head.h1': '게시판',
-          'head.lead': 'AZC의 어워드와 공지, 업데이트 소식을 한 곳에서 확인하세요.',
-          'head.lounge': '💬 AZC 라운지 (오픈채팅)',
+          'head.lead': '공지·업데이트, 리서치 하이라이트, 활용 팁, 어워드를 한 곳에서. 궁금한 종목은 해바주식에게 바로 물어보세요.',
+          'hub.reqTitle': '종목 분석 요청',
+          'hub.reqDesc': '해바주식에 종목명·테마·ETF를 보내면 점수·공정가·배당을 대화로 알려 줘요. 로그인 없이 무료.',
+          'hub.reqGo': '해바주식 열기 →',
+          'hub.fbTitle': '피드백 · 문의',
+          'hub.fbDesc': '버그 제보, 개선 아이디어, 새 종목 요청, 업무 제휴를 통합 피드백 폼으로 받아요.',
+          'hub.fbGo': '피드백 보내기 →',
+          'head.lounge': '💬 AZC 라운지 (Beta) · 오픈채팅',
           'head.loungeAria': 'AZC 라운지 카카오톡 오픈채팅 참여 (새 창)',
           'head.cafe': '네이버 카페(<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>)와 병행 운영 중 · 2027년 7월부터 azc.kr 단독 제공',
           'filter.aria': '카테고리 필터',
           'filter.all': '전체',
           'filter.awards': '어워드',
-          'filter.notice': '공지',
-          'filter.update': '업데이트',
+          'filter.combo': '공지·업데이트',
+          'filter.research': '리서치',
+          'filter.tip': '활용 팁',
           'search.aria': '게시물 검색',
           'search.ph': '제목·내용 검색',
           'list.count': '게시물 {n}건',
@@ -371,6 +490,9 @@
           'list.error': '게시물을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.',
           'art.back': '목록으로',
           'art.copy': '링크 복사',
+          'art.ctaKicker': '이어서 해 보기',
+          'art.ctaTitle': '이 글과 이어지는 앱',
+          'art.ctaNote': '※ 투자 관련 내용은 참고용 나침반이며 매수·매도 권유가 아닙니다. 투자 판단과 책임은 투자자 본인에게 있습니다.',
           'toast.copied': '링크가 복사되었습니다',
           'toast.copyFail': '링크를 복사하지 못했습니다. 주소창의 링크를 복사해 주세요.',
           'foot.support': '제작지원 · azc.kr',
@@ -385,15 +507,22 @@
           'bar.home': 'azc.kr ↗',
           'head.eyebrow': 'AZC BOARD',
           'head.h1': 'Board',
-          'head.lead': 'AZC awards, notices and updates in one place.',
-          'head.lounge': '💬 AZC Lounge (KakaoTalk)',
+          'head.lead': 'Notices & updates, research highlights, practical tips and awards in one place. Ask Haeba Stock about any ticker right away.',
+          'hub.reqTitle': 'Request a stock analysis',
+          'hub.reqDesc': 'Send a ticker, theme or ETF to Haeba Stock and get the score, fair value and dividend in conversation. Free, no login.',
+          'hub.reqGo': 'Open Haeba Stock →',
+          'hub.fbTitle': 'Feedback · Contact',
+          'hub.fbDesc': 'Bug reports, ideas, new ticker requests and partnership inquiries — all through one feedback form.',
+          'hub.fbGo': 'Send feedback →',
+          'head.lounge': '💬 AZC Lounge (Beta) · Open Chat',
           'head.loungeAria': 'Join the AZC Lounge on KakaoTalk Open Chat (new window)',
           'head.cafe': 'Running alongside Naver Cafe (<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>) · azc.kr only from July 2027',
           'filter.aria': 'Category filter',
           'filter.all': 'All',
           'filter.awards': 'Awards',
-          'filter.notice': 'Notices',
-          'filter.update': 'Updates',
+          'filter.combo': 'Notices & Updates',
+          'filter.research': 'Research',
+          'filter.tip': 'Tips & Guides',
           'search.aria': 'Search posts',
           'search.ph': 'Search title and content',
           'list.count': '{n} posts',
@@ -402,6 +531,9 @@
           'list.error': 'Could not load posts. Please refresh in a moment.',
           'art.back': 'Back to list',
           'art.copy': 'Copy link',
+          'art.ctaKicker': 'Try next',
+          'art.ctaTitle': 'Apps connected to this post',
+          'art.ctaNote': '※ Investment content is a compass for reference only, not a recommendation to buy or sell. Investment decisions and their outcomes are your own responsibility.',
           'toast.copied': 'Link copied',
           'toast.copyFail': 'Could not copy the link. Please copy the address bar URL.',
           'foot.support': 'Made with · azc.kr',
@@ -416,15 +548,22 @@
           'bar.home': 'azc.kr ↗',
           'head.eyebrow': 'AZC BOARD',
           'head.h1': '掲示板',
-          'head.lead': 'AZC のアワード・お知らせ・アップデートをひとつの場所で。',
-          'head.lounge': '💬 AZC ラウンジ (オープンチャット)',
+          'head.lead': 'お知らせ・アップデート、リサーチハイライト、活用のヒント、アワードをひとつの場所に。気になる銘柄はヘバ株式にすぐ聞いてみましょう。',
+          'hub.reqTitle': '銘柄分析リクエスト',
+          'hub.reqDesc': 'ヘバ株式に銘柄名・テーマ・ETFを送ると、スコア・適正価格・配当を会話で教えてくれます。ログイン不要・無料。',
+          'hub.reqGo': 'ヘバ株式を開く →',
+          'hub.fbTitle': 'フィードバック・お問い合わせ',
+          'hub.fbDesc': 'バグ報告、改善アイデア、新規銘柄のリクエスト、業務提携は統合フィードバックフォームへ。',
+          'hub.fbGo': 'フィードバックを送る →',
+          'head.lounge': '💬 AZC ラウンジ (Beta) · オープンチャット',
           'head.loungeAria': 'AZC ラウンジ KakaoTalk オープンチャットに参加（新しいウィンドウ）',
           'head.cafe': 'Naverカフェ（<a href="https://cafe.naver.com/azckr" target="_blank" rel="noopener noreferrer">cafe.naver.com/azckr</a>）と並行運営中 · 2027年7月から azc.kr 単独提供',
           'filter.aria': 'カテゴリフィルター',
           'filter.all': 'すべて',
           'filter.awards': 'アワード',
-          'filter.notice': 'お知らせ',
-          'filter.update': 'アップデート',
+          'filter.combo': 'お知らせ・アップデート',
+          'filter.research': 'リサーチ',
+          'filter.tip': '活用のヒント',
           'search.aria': '投稿を検索',
           'search.ph': 'タイトル・本文を検索',
           'list.count': '{n}件',
@@ -433,6 +572,9 @@
           'list.error': '投稿を読み込めませんでした。しばらくしてから再読み込みしてください。',
           'art.back': '一覧へ',
           'art.copy': 'リンクをコピー',
+          'art.ctaKicker': '次はこちら',
+          'art.ctaTitle': 'この記事につながるアプリ',
+          'art.ctaNote': '※ 投資に関する内容は参考のための羅針盤であり、売買を勧誘するものではありません。投資判断とその責任はご自身にあります。',
           'toast.copied': 'リンクをコピーしました',
           'toast.copyFail': 'リンクをコピーできませんでした。アドレスバーのURLをコピーしてください。',
           'foot.support': '制作協力 · azc.kr',
@@ -441,9 +583,25 @@
       };
 
       var CAT_LABEL = {
-        ko: { '어워드': '어워드', '공지': '공지', '업데이트': '업데이트' },
-        en: { '어워드': 'Awards', '공지': 'Notices', '업데이트': 'Updates' },
-        ja: { '어워드': 'アワード', '공지': 'お知らせ', '업데이트': 'アップデート' }
+        ko: { '어워드': '어워드', '공지·업데이트': '공지·업데이트', '리서치': '리서치', '활용 팁': '활용 팁' },
+        en: { '어워드': 'Awards', '공지·업데이트': 'Notices & Updates', '리서치': 'Research', '활용 팁': 'Tips & Guides' },
+        ja: { '어워드': 'アワード', '공지·업데이트': 'お知らせ・アップデート', '리서치': 'リサーチ', '활용 팁': '活用のヒント' }
+      };
+
+      var CAT_CLASS = { '어워드': 'cat-awards', '공지·업데이트': 'cat-notice', '리서치': 'cat-research', '활용 팁': 'cat-tip' };
+      var CARD_CLASS = { '어워드': 'c-awards', '공지·업데이트': 'c-notice', '리서치': 'c-research', '활용 팁': 'c-tip' };
+
+      var APP_CTA = {
+        chat: { icon: '🌻', url: 'https://www.azc.kr/chat/', label: { ko: '해바주식 바로 열기', en: 'Open Haeba Stock', ja: 'ヘバ株式を開く' } },
+        pro: { icon: '📊', url: 'https://www.azc.kr/pro/', label: { ko: 'AZC X Pro 열기', en: 'Open AZC X Pro', ja: 'AZC X Pro を開く' } },
+        sheet: { icon: '🎼', url: 'https://www.azc.kr/sheet/', label: { ko: 'AZC 악보집 열기', en: 'Open AZC Sheet', ja: 'AZC 楽譜集を開く' } },
+        boss: { icon: '🗂️', url: 'https://www.azc.kr/boss/', label: { ko: '1인 사장님 비서 열기', en: 'Open Solo Boss Assistant', ja: '1人社長の秘書を開く' } },
+        tuner: { icon: '🎹', url: 'https://www.azc.kr/tuner/', label: { ko: '피아노조율사 열기', en: 'Open Piano Tuner', ja: 'ピアノ調律師を開く' } },
+        dividend: { icon: '💵', url: 'https://www.azc.kr/dividend/', label: { ko: '배당금월급계산기 열기', en: 'Open Dividend Salary Calculator', ja: '配当金給料計算機を開く' } },
+        tenm: { icon: '📈', url: 'https://www.azc.kr/10m/', label: { ko: '월1천수익플래너 열기', en: 'Open Monthly Income Planner', ja: '月1000万収益プランナーを開く' } },
+        changgo: { icon: '📦', url: 'https://www.azc.kr/changgo/', label: { ko: '해바창고 열기', en: 'Open Haeba Changgo', ja: 'ヘバ倉庫を開く' } },
+        feedback: { icon: '📝', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVgM9dGwsILz25Q/viewform', ext: true, label: { ko: '피드백 · 문의', en: 'Feedback · Contact', ja: 'フィードバック・お問い合わせ' } },
+        lounge: { icon: '💬', url: 'https://open.kakao.com/o/gLUDae3i', ext: true, label: { ko: 'AZC 라운지 (Beta)', en: 'AZC Lounge (Beta)', ja: 'AZC ラウンジ (Beta)' } }
       };
 
       var DEFAULT_LANG = 'ko';
@@ -483,11 +641,8 @@
         var m = CAT_LABEL[current] || CAT_LABEL.ko;
         return m[c] || c;
       }
-      function catClass(c) {
-        if (c === '어워드') return 'cat-awards';
-        if (c === '공지') return 'cat-notice';
-        return 'cat-update';
-      }
+      function catClass(c) { return CAT_CLASS[c] || 'cat-notice'; }
+      function cardClass(c) { return CARD_CLASS[c] || 'c-notice'; }
       function stripHtml(html) {
         var d = document.createElement('div');
         d.innerHTML = html || '';
@@ -547,6 +702,18 @@
         } catch (e) {}
       }
 
+      function renderCounts() {
+        var els = document.querySelectorAll('.chip-n');
+        for (var i = 0; i < els.length; i++) {
+          var key = els[i].getAttribute('data-count');
+          var n = 0;
+          for (var j = 0; j < posts.length; j++) {
+            if (key === 'all' || posts[j].category === key) n++;
+          }
+          els[i].textContent = String(n);
+        }
+      }
+
       function renderList() {
         var box = $('postList');
         if (!box) return;
@@ -573,7 +740,7 @@
         list.forEach(function (p) {
           var o = loc(p);
           var a = document.createElement('a');
-          a.className = 'post-card';
+          a.className = 'post-card ' + cardClass(p.category);
           a.href = '#' + encodeURIComponent(p.id);
           var top = document.createElement('div');
           top.className = 'pc-top';
@@ -605,8 +772,32 @@
         box.appendChild(frag);
       }
 
+      function renderCta(post) {
+        var box = $('artCta');
+        if (!box) return;
+        var apps = Array.isArray(post.apps) ? post.apps : [];
+        var html = '';
+        for (var i = 0; i < apps.length; i++) {
+          var def = APP_CTA[apps[i]];
+          if (!def) continue;
+          var lbl = (def.label && (def.label[current] || def.label.ko)) || '';
+          var cls = (html === '') ? 'cta-primary' : (apps[i] === 'lounge' ? 'cta-lounge' : '');
+          var ext = def.ext ? ' target="_blank" rel="noopener noreferrer"' : '';
+          html += '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + def.url + '"' + ext + '>' + def.icon + ' ' + lbl + '</a>';
+        }
+        if (!html) { box.hidden = true; box.innerHTML = ''; return; }
+        box.hidden = false;
+        box.setAttribute('aria-label', tr('art.ctaKicker'));
+        box.innerHTML = '<p class="art-cta-kicker">' + tr('art.ctaKicker') + '</p>' +
+          '<p class="art-cta-title">' + tr('art.ctaTitle') + '</p>' +
+          '<div class="art-cta-btns">' + html + '</div>' +
+          (post.finance ? '<p class="art-cta-note">' + tr('art.ctaNote') + '</p>' : '');
+      }
+
       function showPost(post) {
         currentPost = post;
+        var bhead = document.querySelector('.bhead');
+        if (bhead) bhead.hidden = true;
         $('listView').hidden = true;
         $('postView').hidden = false;
         var o = loc(post);
@@ -630,11 +821,14 @@
         $('artSub').textContent = o.subtitle || '';
         $('artMeta').textContent = metaText(post);
         $('artBody').innerHTML = o.body || '';
+        renderCta(post);
         document.title = (o.title ? o.title + ' | AZC' : tr('doc.title'));
       }
 
       function showList(restoreScroll) {
         var wasArticle = !$('postView').hidden;
+        var bhead = document.querySelector('.bhead');
+        if (bhead) bhead.hidden = false;
         $('postView').hidden = true;
         $('listView').hidden = false;
         currentPost = null;
@@ -756,6 +950,7 @@
             posts = arr;
             loaded = true;
             if (err) err.hidden = true;
+            renderCounts();
             route(true);
           })
           .catch(function () {
