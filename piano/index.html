@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>영통 피아노 | YoungTong Piano Center - 조율 및 세심한 수리 전문</title>
+  <title>영통피아노 | 조율·수리 전문</title>
   <meta name="description" content="수원 영통 피아노 전문 조율 및 세심한 수리. 가정용 업라이트부터 연주용 그랜드 피아노까지. 문의: 0507-1454-1109">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.azc.kr/piano/">
@@ -16,20 +16,20 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-29HEFGZH80');
+    gtag('config', 'G-29HEFGZH80', { page_title: '영통피아노 | 조율·수리 전문' });
   </script>
 
   <!-- Open Graph / 카카오톡 공유 -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="영통피아노조율">
-  <meta property="og:title" content="영통 피아노 | YoungTong Piano Center - 조율 및 세심한 수리 전문">
+  <meta property="og:title" content="영통피아노 | 조율·수리 전문">
   <meta property="og:description" content="수원 영통 피아노 전문 조율 및 세심한 수리. 가정용 업라이트부터 연주용 그랜드 피아노까지. 문의: 0507-1454-1109">
   <meta property="og:url" content="https://www.azc.kr/piano/">
   <meta property="og:image" content="https://www.azc.kr/piano/assets/img/grand-piano-tuning.webp">
   <meta property="og:image:alt" content="열린 그랜드 피아노의 조율 핀을 조정하는 모습">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="영통 피아노 | YoungTong Piano Center - 조율 및 세심한 수리 전문">
+  <meta name="twitter:title" content="영통피아노 | 조율·수리 전문">
   <meta name="twitter:description" content="수원 영통 피아노 전문 조율 및 세심한 수리. 가정용 업라이트부터 연주용 그랜드 피아노까지. 문의: 0507-1454-1109">
   <meta name="twitter:image" content="https://www.azc.kr/piano/assets/img/grand-piano-tuning.webp">
   <!-- Tailwind CSS (로컬 사본 · 원본 https://cdn.tailwindcss.com 3.4.17) -->
@@ -617,7 +617,7 @@
         twTitle: 'meta[name="twitter:title"]',
         twDesc: 'meta[name="twitter:description"]'
       };
-      var EN_TITLE = 'Yeongtong Piano Tuning | YoungTong Piano Center — Professional Tuning & Care';
+      var EN_TITLE = '영통피아노 | 조율·수리 전문';
       var EN_DESC = 'Professional piano tuning and meticulous repairs in Yeongtong, Suwon. From home uprights to conservatory grands. Call 0507-1454-1109.';
       var EN_META = {
         title: EN_TITLE, desc: EN_DESC, ogTitle: EN_TITLE, ogDesc: EN_DESC,
@@ -651,7 +651,7 @@
         attrEls.forEach(function (x) {
           x.el.setAttribute(x.attr, (isEn && EN_ATTR[x.key] != null) ? EN_ATTR[x.key] : x.ko);
         });
-        document.title = isEn ? EN_META.title : koMeta.title;
+        document.title = koMeta.title;
         Object.keys(META_SEL).forEach(function (k) {
           var m = document.querySelector(META_SEL[k]);
           if (m) m.setAttribute('content', isEn ? EN_META[k] : koMeta[k]);

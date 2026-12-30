@@ -9,11 +9,11 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-29HEFGZH80');
+    gtag('config', 'G-29HEFGZH80', { page_title: '배당금월급계산기 | 월배당 시뮬레이터' });
   </script>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0E1B16">
-  <title>배당금월급계산기</title>
+  <title>배당금월급계산기 | 월배당 시뮬레이터</title>
   <meta name="description" content="목표 월 배당금으로 필요한 투자 원금을 1초에 역산 · 잠자는 동안 배당 수입 · 복리(DRIP) 도달 기간 시뮬레이터 — 배당금월급계산기.">
   <!-- 📲 앱으로 설치하기 — PWA manifest·service worker·beforeinstallprompt + 사용 가이드 설치 안내 -->
   <link rel="manifest" href="/dividend/manifest.webmanifest">
@@ -24,13 +24,13 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="AZC">
-  <meta property="og:title" content="배당금월급계산기">
+  <meta property="og:title" content="배당금월급계산기 | 월배당 시뮬레이터">
   <meta property="og:description" content="목표 월 배당금으로 필요한 투자 원금을 1초에 역산 · 복리(DRIP) 도달 기간 시뮬레이터">
   <meta property="og:url" content="https://www.azc.kr/dividend/">
   <meta property="og:image" content="https://www.azc.kr/dividend/icon-512.png">
   <meta property="og:image:alt" content="배당금월급계산기 — AZC">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="배당금월급계산기">
+  <meta name="twitter:title" content="배당금월급계산기 | 월배당 시뮬레이터">
   <meta name="twitter:description" content="목표 월 배당금으로 필요한 투자 원금을 1초에 역산 · 복리(DRIP) 도달 기간 시뮬레이터">
   <meta name="twitter:image" content="https://www.azc.kr/dividend/icon-512.png">
   <style>
@@ -88,7 +88,7 @@
       word-break: keep-all;
       overflow-wrap: break-word;
       -webkit-tap-highlight-color: transparent;
-      padding: 14px 14px calc(112px + env(safe-area-inset-bottom));
+      padding: 14px 14px calc(72px + env(safe-area-inset-bottom));
     }
     .wrap {
       max-width: 720px;
@@ -1172,7 +1172,7 @@
     #btnHaebaHelper {
       position: fixed;
       right: 14px;
-      bottom: calc(46px + env(safe-area-inset-bottom));
+      bottom: calc(16px + env(safe-area-inset-bottom));
       z-index: 9050;
       width: 48px;
       height: 48px;
@@ -1193,7 +1193,7 @@
     #btnHaebaHelper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #FFF; display: block; }
     body:has(.backdrop.open) #btnHaebaHelper { display: none !important; }
     @media (max-width: 640px) {
-      #btnHaebaHelper { width: 44px; height: 44px; right: 12px; bottom: calc(44px + env(safe-area-inset-bottom)); }
+      #btnHaebaHelper { width: 44px; height: 44px; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); }
     }
     .haeba-sheet {
       max-height: 88vh;
@@ -1563,11 +1563,6 @@
     <p class="disclaimer" data-i18n="disclaimer">※ 본 계산기는 투자 참고용 정보 도구이며 수익을 보장하지 않습니다. 세율은 통화·국가별 기본값(KR 15.4% · US 15% · JP 20.315%)을 쓰며, 금융소득 종합과세·계좌 유형 등에 따라 실제 세금은 달라질 수 있어요. 투자 판단과 책임은 투자자 본인에게 있습니다.</p>
   </div>
 
-  <!-- 하단 제작지원 바 -->
-  <div class="sponsor-bar" role="contentinfo" aria-label="제작지원 azc.kr">
-    <a class="sp-name" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">제작지원 · azc.kr</a>
-  </div>
-
   <!-- ≡ 메뉴 시트 -->
   <div class="backdrop" id="menuBackdrop" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
     <div class="sheet">
@@ -1638,7 +1633,6 @@
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </a>
       </nav>
-      <p class="menu-credit">제작지원 · <a href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer">azc.kr</a></p>
     </div>
   </div>
 
@@ -2769,7 +2763,7 @@
       if (!I18N[lang]) lang = "ko";
       state.lang = lang;
       document.documentElement.lang = lang;
-      document.title = t("docTitle");
+      document.title = "배당금월급계산기 | 월배당 시뮬레이터";
       var nodes = document.querySelectorAll("[data-i18n]");
       for (var i = 0; i < nodes.length; i++) {
         var key = nodes[i].getAttribute("data-i18n");

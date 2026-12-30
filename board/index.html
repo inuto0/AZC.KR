@@ -10,10 +10,10 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-29HEFGZH80');
+    gtag('config', 'G-29HEFGZH80', { page_title: 'AZC 게시판 | 공지 · 리서치 · 어워드' });
   </script>
 
-  <title>게시판 | AZC</title>
+  <title>AZC 게시판 | 공지 · 리서치 · 어워드</title>
   <meta name="description" content="AZC의 공지·업데이트, 리서치 하이라이트, 활용 팁, 어워드를 한 곳에서 확인하세요. — AZC Board">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#F7F9FC">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="AZC">
-  <meta property="og:title" content="게시판 | AZC">
+  <meta property="og:title" content="AZC 게시판 | 공지 · 리서치 · 어워드">
   <meta property="og:description" content="AZC의 공지·업데이트, 리서치 하이라이트, 활용 팁, 어워드를 한 곳에서 확인하세요.">
   <meta property="og:url" content="https://www.azc.kr/board/">
   <meta property="og:image" content="https://www.azc.kr/assets/azc-logo-full.png">
@@ -33,7 +33,7 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="게시판 | AZC">
+  <meta name="twitter:title" content="AZC 게시판 | 공지 · 리서치 · 어워드">
   <meta name="twitter:description" content="AZC의 공지·업데이트, 리서치 하이라이트, 활용 팁, 어워드를 한 곳에서 확인하세요.">
   <meta name="twitter:image" content="https://www.azc.kr/assets/azc-logo-full.png">
 
@@ -527,7 +527,6 @@
   <footer class="site-foot">
     <div class="wrap">
       <div class="foot-in">
-        <span data-i18n="foot.support">제작지원 · azc.kr</span>
         <a class="foot-back" href="https://www.azc.kr/" data-i18n="foot.back">← AZC 메인으로</a>
       </div>
     </div>
@@ -541,7 +540,7 @@
 
       var UI = {
         ko: {
-          'doc.title': '게시판 | AZC',
+          'doc.title': 'AZC 게시판 | 공지 · 리서치 · 어워드',
           'lang.aria': '언어 선택',
           'skip': '본문으로 바로가기',
           'header.brandAria': 'AZC 홈',
@@ -590,11 +589,10 @@
           'art.ctaNote': '※ 투자 관련 내용은 참고용 나침반이며 매수·매도 권유가 아닙니다. 투자 판단과 책임은 투자자 본인에게 있습니다.',
           'toast.copied': '링크가 복사되었습니다',
           'toast.copyFail': '링크를 복사하지 못했습니다. 주소창의 링크를 복사해 주세요.',
-          'foot.support': '제작지원 · azc.kr',
           'foot.back': '← AZC 메인으로'
         },
         en: {
-          'doc.title': 'Board | AZC',
+          'doc.title': 'AZC 게시판 | 공지 · 리서치 · 어워드',
           'lang.aria': 'Select language',
           'skip': 'Skip to content',
           'header.brandAria': 'AZC home',
@@ -643,11 +641,10 @@
           'art.ctaNote': '※ Investment content is a compass for reference only, not a recommendation to buy or sell. Investment decisions and their outcomes are your own responsibility.',
           'toast.copied': 'Link copied',
           'toast.copyFail': 'Could not copy the link. Please copy the address bar URL.',
-          'foot.support': 'Made with · azc.kr',
           'foot.back': '← Back to AZC'
         },
         ja: {
-          'doc.title': '掲示板 | AZC',
+          'doc.title': 'AZC 게시판 | 공지 · 리서치 · 어워드',
           'lang.aria': '言語の選択',
           'skip': '本文へスキップ',
           'header.brandAria': 'AZC ホーム',
@@ -696,7 +693,6 @@
           'art.ctaNote': '※ 投資に関する内容は参考のための羅針盤であり、売買を勧誘するものではありません。投資判断とその責任はご自身にあります。',
           'toast.copied': 'リンクをコピーしました',
           'toast.copyFail': 'リンクをコピーできませんでした。アドレスバーのURLをコピーしてください。',
-          'foot.support': '制作協力 · azc.kr',
           'foot.back': '← AZC メインへ'
         }
       };
@@ -941,7 +937,7 @@
         $('artMeta').textContent = metaText(post);
         $('artBody').innerHTML = o.body || '';
         renderCta(post);
-        document.title = (o.title ? o.title + ' | AZC' : tr('doc.title'));
+        document.title = tr('doc.title');
       }
 
       function showList(restoreScroll) {

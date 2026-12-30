@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script id="azcx-preview-js">
-/* === v3.7.1 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
+/* === v3.8.0 무료 체험(미리보기) 모드 — 가입 없이 샘플 대시보드만 읽기 전용으로 체험 ===
  * - 로그인 게이트 [무료 체험] 클릭 → sessionStorage azcx_preview_v1=1 → 새로고침
  * - 미리보기 중에는 localStorage 를 메모리 샌드박스로 교체 → 실제 사용자 데이터·보유 잔고 읽기/덮어쓰기 0건
  * - 외부 API 쓰기(sync_put · sync_get · sync_ping · refresh_consume · refresh_status · verify · ticket_survey · request) 차단
@@ -229,7 +229,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-29HEFGZH80');
+    gtag('config', 'G-29HEFGZH80', { page_title: 'AZC X Pro | 주식·ETF 나침반' });
   </script>
 
   <meta name="theme-color" content="#0B2149">
@@ -237,7 +237,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="AZC X Pro">
-  <title>AZC X Pro</title>
+  <title>AZC X Pro | 주식·ETF 나침반</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="64x64" href="/pro/favicon.png?v=ax2">
   <link rel="icon" type="image/png" sizes="192x192" href="/pro/icon-192.png?v=ax2">
@@ -1570,7 +1570,7 @@
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
-      /* v3.7.1: 나가는 문구가 먼저 사라진 뒤(0.18s) 다음 문구가 나타나 겹쳐 보이지 않게 */
+      /* v3.8.0: 나가는 문구가 먼저 사라진 뒤(0.18s) 다음 문구가 나타나 겹쳐 보이지 않게 */
       transition: opacity 0.3s ease 0.18s, transform 0.3s ease 0.18s, visibility 0s linear 0.18s;
     }
     .db-slide.is-prev {
@@ -1905,7 +1905,7 @@
       align-items: center;
       gap: 7px;
     }
-    /* v3.7.1 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
+    /* v3.8.0 아이콘 우선 앱 링크 카드 (설치 시트 · 사용 가이드 공통) */
     .azc-app-link {
       display: flex;
       align-items: center;
@@ -2782,7 +2782,7 @@
     .pickle-helper-body[hidden], .pickle-helper-faq[hidden] { display: none; }
     .pickle-helper-faq-a { white-space: pre-line; }
     .pickle-helper-faq-empty { padding: 6px 2px; color: var(--quiet); font-size: 12.5px; line-height: 1.5; }
-    /* ===== v3.7.1: 🔄 최신 버전 새로고침 카드 (해바 도우미 안 원탭 버튼 · KO/EN/JA) ===== */
+    /* ===== v3.8.0: 🔄 최신 버전 새로고침 카드 (해바 도우미 안 원탭 버튼 · KO/EN/JA) ===== */
     .pk-refresh-card { flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .pk-refresh-btn { appearance: none; width: 100%; box-sizing: border-box; border: 1.5px solid rgba(128, 128, 128, 0.26); background: var(--fill); color: var(--text); font-family: inherit; border-radius: 14px; padding: 9px 13px; min-height: 48px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out, background 120ms ease-out; }
     .pk-refresh-btn:hover { background: var(--fill-2, rgba(128, 128, 128, 0.16)); }
@@ -3055,7 +3055,7 @@
       .hero-title { font-size: 14px; }
     }
 
-/* === v3.7.1 OCR capture (잔고 캡처 사진 로컬 OCR) === */
+/* === v3.8.0 OCR capture (잔고 캡처 사진 로컬 OCR) === */
 #ocrBackdrop [hidden] { display: none !important; }
 .ocr-entry-btn {
   appearance: none;
@@ -3339,7 +3339,7 @@
   font-family: "JetBrains Mono", monospace;
 }
 
-    /* ===== v3.7.1: 검색 중복 계열 후보군 (SK·현대·삼성·LG… 점수 높은순 칩 · 내 목록 외 마스터 종목은 미리보기/추가) ===== */
+    /* ===== v3.8.0: 검색 중복 계열 후보군 (SK·현대·삼성·LG… 점수 높은순 칩 · 내 목록 외 마스터 종목은 미리보기/추가) ===== */
     .azcx-cand { margin: 2px 0 10px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid rgba(128,128,128,0.25); background: var(--fill); }
     .azcx-cand[hidden] { display: none !important; }
     .azcx-cand-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 8px; font-size: 13px; font-weight: 800; line-height: 1.35; color: var(--text); }
@@ -3362,7 +3362,7 @@
       .azcx-cand-mine { color: #6EA8FF; }
     }
 
-    /* ===== v3.7.1: 초성 검색 후보군 드롭다운 + 추가 폼 빈 안내/키보드 선택 ===== */
+    /* ===== v3.8.0: 초성 검색 후보군 드롭다운 + 추가 폼 빈 안내/키보드 선택 ===== */
     .azcx-chosung-menu { position: fixed; z-index: 140; box-sizing: border-box; max-width: calc(100vw - 16px); max-height: min(360px, 56vh); overflow-y: auto; padding: 6px; border-radius: 14px; border: 1.5px solid rgba(128,128,128,0.32); background: var(--card, #FFFFFF); color: var(--text, #111214); box-shadow: 0 14px 34px rgba(0,0,0,0.30); -webkit-overflow-scrolling: touch; }
     .azcx-chosung-menu[hidden] { display: none !important; }
     .azcx-cs-head { padding: 5px 8px 6px; font-size: 11.5px; font-weight: 700; color: var(--quiet, #6B7078); line-height: 1.3; }
@@ -3378,7 +3378,7 @@
     .azcx-cs-empty { padding: 14px 10px; text-align: center; font-size: 13px; font-weight: 600; color: var(--quiet, #6B7078); line-height: 1.4; }
     .suggest-empty { padding: 12px 10px; text-align: center; font-size: 13px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
     .suggest-item.is-active { background: var(--card); box-shadow: inset 0 0 0 2px var(--key); }
-    /* ===== v3.7.1: 비중 → 프로파일별 보유 종목 현황 리스트 (자산·배당 도넛 '기타' 펼침 스타일 재사용) ===== */
+    /* ===== v3.8.0: 비중 → 프로파일별 보유 종목 현황 리스트 (자산·배당 도넛 '기타' 펼침 스타일 재사용) ===== */
     .an-weight-other-panel { margin: 6px 0 10px; }
     .an-weight-other-panel .an-other-scroll { max-height: 280px; }
     .an-weight-subhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 4px 6px; font-size: 11.5px; font-weight: 700; color: #93A0B4; }
@@ -3393,7 +3393,7 @@
       .azcx-cs-score.sc-b { color: #6EA8FF; }
     }
 
-    /* ===== v3.7.1: 🎁 공유 시트 (간단 2갈래 — 이 앱 공유 / AZC X Beta 100 무료 초대) ===== */
+    /* ===== v3.8.0: 🎁 공유 시트 (간단 2갈래 — 이 앱 공유 / AZC X Beta 100 무료 초대) ===== */
     .tr-menu-ico { display: inline-flex; align-items: center; justify-content: center; width: 18px; font-size: 15px; line-height: 1; flex: 0 0 auto; }
     #azcxShareBackdrop { z-index: 70; }
     .azcx-share-sheet { max-width: 440px; max-height: 86vh; display: flex; flex-direction: column; }
@@ -3412,7 +3412,7 @@
     .azcx-share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: 12px; font-size: 13.5px; font-weight: 800; width: 100%; }
 
 
-/* ===== v3.7.1: 검색창 일체형 알약(입력 + 🎤) · 추이 통화 토글 ===== */
+/* ===== v3.8.0: 검색창 일체형 알약(입력 + 🎤) · 추이 통화 토글 ===== */
 .azc-pill-host { display: flex; align-items: center; gap: 2px; min-width: 0; box-sizing: border-box; padding: 0 3px 0 0; border-radius: 999px; border: 1.5px solid rgba(128, 128, 128, 0.32); background: var(--fill, #F3F4F6); }
 .azc-pill-host > input { flex: 1 1 auto; min-width: 0; width: auto; border: 0; background: transparent; box-shadow: none; outline: none; }
 .azc-pill-host:focus-within { border-color: var(--key, #1D63D8); box-shadow: 0 0 0 3px rgba(29, 99, 216, 0.16); }
@@ -3435,7 +3435,7 @@
   .search-box.azc-pill-host .input { font-size: 11.5px; padding-left: 27px; padding-right: 2px; }
   .search-box.azc-pill-host > .azc-mic-btn { flex: 0 0 32px; width: 32px; height: 32px; min-width: 32px; min-height: 32px; font-size: 14px; }
 }
-/* v3.7.1: 추이 탭 도구줄 — 종목 검색 알약(왼쪽, 남는 폭 채움) + 원/$ 토글(오른쪽 고정) 한 줄 */
+/* v3.8.0: 추이 탭 도구줄 — 종목 검색 알약(왼쪽, 남는 폭 채움) + 원/$ 토글(오른쪽 고정) 한 줄 */
 .tr-toolbar { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; box-sizing: border-box; }
 /* 추이 탭 종목 검색 — 입력 + 🎤 일체형 알약 (추이 카드는 항상 다크 팔레트) */
 .tr-search-pill { position: relative; display: flex; align-items: center; gap: 2px; flex: 1 1 auto; min-width: 0; min-height: 34px; box-sizing: border-box; padding: 0 3px 0 0; border-radius: 999px; border: 1px solid #2D3545; background: #151A23; transition: border-color 150ms ease, box-shadow 150ms ease; }
@@ -3445,14 +3445,14 @@
 .tr-search-pill > input#trendSearchInput::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .tr-search-pill > .azc-mic-btn { flex: 0 0 28px; width: 28px; height: 28px; min-width: 28px; min-height: 28px; font-size: 13px; border: 0; background: #222B3A; color: #F9FAFB; }
 .tr-search-pill > .azc-mic-btn.listening { background: #E5484D; border-color: #E5484D; color: #FFFFFF; }
-/* 추이 탭 원/$ 통화 토글 — v3.7.1: 검색 알약과 같은 줄(도구줄) 오른쪽 고정 · 환율 문구는 범례 아래 별도 줄 */
+/* 추이 탭 원/$ 통화 토글 — v3.8.0: 검색 알약과 같은 줄(도구줄) 오른쪽 고정 · 환율 문구는 범례 아래 별도 줄 */
 .tr-ccy-toggle { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; padding: 2px; border-radius: 999px; background: #161B24; border: 1px solid #2A3342; }
 .tr-ccy-btn { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: #9CA3AF; font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1; min-width: 32px; height: 24px; padding: 0 9px; border-radius: 999px; cursor: pointer; }
 .tr-ccy-btn.active { background: #3B82F6; color: #FFFFFF; }
 .tr-ccy-rate-row { display: flex; align-items: center; justify-content: flex-end; width: 100%; max-width: 560px; margin: 0 auto 2px; padding: 0 2px; box-sizing: border-box; min-width: 0; }
 .tr-ccy-rate { display: block; max-width: 100%; font-size: 10.5px; font-weight: 600; color: #8B93A3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* ===== v3.7.1: 상단 광고 1순위 — 🏆 AZC BETA AWARDS 2027 슬림 1줄 배너 (hero 위 · 인플로우) ===== */
+    /* ===== v3.8.0: 상단 광고 1순위 — 🏆 AZC BETA AWARDS 2027 슬림 1줄 배너 (hero 위 · 인플로우) ===== */
     .azcx-awards-bar {
       position: relative;
       z-index: 2;
@@ -3642,7 +3642,7 @@ body:has(#azcxInstallGuide.open){overflow:hidden;}
 </style>
 
 <style id="azcx-preview-style">
-/* v3.7.1 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
+/* v3.8.0 무료 체험(미리보기) 모드 — 상단 고정 띠 · 저장 시도 안내 모달 */
 #azcxPreviewBar{display:none;position:fixed;top:0;left:0;right:0;z-index:9500;box-sizing:border-box;height:calc(40px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;align-items:center;gap:6px;width:100%;max-width:100vw;background:#0B2149;color:#F8FAFC;border-bottom:1px solid rgba(147,197,253,0.35);box-shadow:0 2px 10px rgba(0,0,0,0.22);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap;overflow:hidden;}
 html.azcx-preview-active #azcxPreviewBar{display:flex;}
 html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));}
@@ -3660,7 +3660,7 @@ html.azcx-preview-active body{padding-top:calc(40px + env(safe-area-inset-top));
 .azcx-pv-close{min-height:44px;border-radius:12px;border:1px solid rgba(148,163,184,0.35);background:rgba(148,163,184,0.12);color:#e2e8f0;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}
 </style>
 <style id="azcx-newstocks-style">
-/* === v3.7.1 신규·업데이트 종목 알림 — 상단 1줄 띠 · 중앙 팝업 모달 · 가벼운 토스트 === */
+/* === v3.8.0 신규·업데이트 종목 알림 — 상단 1줄 띠 · 중앙 팝업 모달 · 가벼운 토스트 === */
 html.azcx-strip-on body { padding-top: calc(34px + env(safe-area-inset-top)); }
 html.azcx-preview-active.azcx-strip-on body { padding-top: calc(74px + env(safe-area-inset-top)); }
 #azcxNewStocksStrip { display: none; }
@@ -3765,7 +3765,7 @@ body.azcx-ns-modal-open #azcxInstallPill { display: none !important; }
 .nsp-btn.ghost { flex: 1 1 auto; background: transparent; color: var(--quiet, #6B7078); border: 1px solid rgba(128,128,128,0.32); font-size: 12.5px; }
 .nsp-btn.primary { flex: 0 0 auto; min-width: 96px; background: var(--key, #000000); color: var(--on-key, #FFFFFF); }
 
-/* === 상세 프리뷰 모달 (내 목록에 없는 신규 종목 · v3.7.1) === */
+/* === 상세 프리뷰 모달 (내 목록에 없는 신규 종목 · v3.8.0) === */
 #azcxNewStockPreview {
   display: none; position: fixed; inset: 0; z-index: 9750;
   align-items: center; justify-content: center;
@@ -3787,7 +3787,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .nsv-body::-webkit-scrollbar { width: 5px; }
 .nsv-body::-webkit-scrollbar-track { background: transparent; }
 .nsv-body::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.45); border-radius: 999px; }
-/* v3.7.1: 자식(.nsv-hero · .nsv-list)이 flex-basis 를 유지해 줄어들지 않게 — .nsv-list overflow:hidden 클리핑으로 하단 행이 잘리던 버그 수정 */
+/* v3.8.0: 자식(.nsv-hero · .nsv-list)이 flex-basis 를 유지해 줄어들지 않게 — .nsv-list overflow:hidden 클리핑으로 하단 행이 잘리던 버그 수정 */
 .nsv-body > * { flex: 0 0 auto; }
 .nsv-hero { display: flex; flex-direction: column; gap: 8px; flex: 0 0 auto; }
 .nsv-hero-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -3816,7 +3816,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
 </style>
 <script id="azcx-newstocks-js">
-/* === v3.7.1 신규·업데이트 종목 알림 — 중앙 팝업 모달(≤5건) / 상단 1줄 띠 + 가벼운 토스트(>5건 자동 전환) ===
+/* === v3.8.0 신규·업데이트 종목 알림 — 중앙 팝업 모달(≤5건) / 상단 1줄 띠 + 가벼운 토스트(>5건 자동 전환) ===
  * - 최신 반영일의 신규·업데이트 종목이 1~5건이면 중앙 팝업 모달을 먼저 자동 표시
  *   (닫기·확인·오늘 하루 보지 않기 후에도 상단 띠 #azcxNewStocksStrip 로 요약 유지)
  * - 6건 이상이면 팝업을 자동으로 띄우지 않고 상단 띠 + 3.8초 토스트로 자동 전환
@@ -4016,7 +4016,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     if (s.indexOf("B") === 0) return "sc-b";
     return "sc-c";
   }
-  /* v3.7.1 — 하이브리드 상대 백분위 리그 (해바 v1.4.13 leagueCutoffs 와 동일 기준 · 내부 룰 숫자 비노출) */
+  /* v3.8.0 — 하이브리드 상대 백분위 리그 (해바 v1.4.13 leagueCutoffs 와 동일 기준 · 내부 룰 숫자 비노출) */
   function leagueOf(stock) {
     try { if (typeof azcxLeagueOfStock === "function") return azcxLeagueOfStock(stock); } catch (e) {}
     return "";
@@ -4284,7 +4284,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
   }
 
   /* ※ 이름을 showToast 로 두면 이 IIFE 안에서 전역 window.showToast(앱 토스트)를 가려
-     *    종목 열기 안내가 신규종목 토스트를 재발화해 무한 루프가 났다(v3.7.1 근본 수정). showNsToast 로 분리. */
+     *    종목 열기 안내가 신규종목 토스트를 재발화해 무한 루프가 났다(v3.8.0 근본 수정). showNsToast 로 분리. */
   function showNsToast() {
     var b = state.batch;
     if (!b || !ensureDom()) return;
@@ -4803,7 +4803,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
 </script>
 <style id="azcx-haebachat-style">
-/* === v3.7.1 해바챗 탭 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) === */
+/* === v3.8.0 해바챗 탭 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) === */
 /* 탭 5개(소개·CSV·보안·다른 기능·해바챗)를 360px에서도 한 줄로 — 줄바꿈 대신 가로 스크롤 */
 .pickle-helper-tabs { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .pickle-helper-tabs::-webkit-scrollbar { display: none; }
@@ -4849,14 +4849,14 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .hb-send svg { width: 19px; height: 19px; display: block; }
 .hb-note { flex: 0 0 auto; font-size: 10.5px; line-height: 1.45; color: var(--quiet); text-align: center; padding: 0 2px; }
 
-/* v3.7.1 상단 골드 교대 배너 — 링크 슬라이드(어워드·라운지) 탭 가능 */
+/* v3.8.0 상단 골드 교대 배너 — 링크 슬라이드(어워드·라운지) 탭 가능 */
 .disclaimer-banner .db-slide.is-active { pointer-events: auto; }
 .disclaimer-banner .db-slide a.db-text { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .disclaimer-banner .db-slide a.db-text:hover,
 .disclaimer-banner .db-slide a.db-text:focus-visible { text-decoration: underline; }
 .disclaimer-banner .db-slide a.db-text:focus-visible { outline: 2px solid #9CC0FF; outline-offset: 2px; border-radius: 4px; }
 
-/* === v3.7.1 해바챗 — 같은 계열 후보군 칩 (SK · 현대 · 삼성 · LG … 점수 높은순) === */
+/* === v3.8.0 해바챗 — 같은 계열 후보군 칩 (SK · 현대 · 삼성 · LG … 점수 높은순) === */
 .hb-group { margin-top: 7px; }
 .hb-group-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .hb-gchip { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid rgba(128,128,128,0.28); background: var(--card, #FFFFFF); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1.25; cursor: pointer; -webkit-tap-highlight-color: transparent; max-width: 100%; white-space: normal; }
@@ -4868,9 +4868,32 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .hb-gmore { appearance: none; -webkit-appearance: none; border: 1.5px dashed rgba(128,128,128,0.35); background: transparent; color: var(--quiet); font-family: inherit; font-size: 11.5px; font-weight: 800; min-height: 36px; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
 .hb-gmore:active { transform: scale(0.97); }
 
+/* ===== v3.8.0: 중앙 통합 검색 — 리그 전체 리스트 · 해바 즉답 인라인 카드 · 플로팅 해바라기 버튼 정리 ===== */
+#btnPickleHelper { display: none !important; }
+.azcx-ia { position: relative; margin: 2px 0 10px; padding: 12px 14px 13px; border-radius: 16px; border: 1.5px solid rgba(128,128,128,0.25); background: var(--card); color: var(--text); }
+.azcx-ia[hidden] { display: none !important; }
+.azcx-ia-head { display: flex; align-items: center; gap: 6px; min-height: 22px; padding-right: 42px; margin-bottom: 4px; }
+.azcx-ia-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--quiet); }
+.azcx-ia-close { appearance: none; -webkit-appearance: none; position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--quiet); font-family: inherit; font-size: 21px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.azcx-ia-close:active { background: rgba(128,128,128,0.14); }
+.azcx-ia-body { font-size: 13px; line-height: 1.56; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
+.azcx-ia-body b { font-weight: 800; }
+.azcx-ia-body .hb-link { margin-top: 8px; }
+.azcx-lg-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 12px 4px 8px; }
+.azcx-lg-head:first-child { padding-top: 4px; }
+.azcx-lg-title { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+.azcx-lg-sub { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+@media (max-width: 430px) {
+  .azcx-ia { padding: 11px 12px 12px; }
+  .azcx-lg-title { font-size: 14.5px; }
+  .search-sort { gap: 6px; }
+  .search-box.azc-pill-host .input { padding-right: 0; }
+  #searchInput::placeholder { font-size: 11px; letter-spacing: -0.01em; }
+}
+
 </style>
 <script id="azcx-haebachat-js">
-/* === v3.7.1 해바챗 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) ===
+/* === v3.8.0 해바챗 — 해바 도우미 모달 5번째 탭 (인라인 미니 챗 · 클라이언트 즉답 · 외부 API 비용 0) ===
  * - 기존 해바 도우미 FAQ(PICKLE_HELPER_I18N) · 불러온 종목 목록(loadActiveStocks · 라이브 카탈로그 · 내장 스냅샷) 재사용
  * - 대화 기록은 페이지 메모리에만 보관 → localStorage/sessionStorage 추가 저장 0 (미니앱 저장값 불변)
  * - window.alert/confirm/prompt 미사용
@@ -4900,6 +4923,12 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       greet: "안녕! 🌻 종목명·티커나 궁금한 용어를 물어보면 바로 알려 줄게.",
       thanks: "천만에! 궁금한 종목이 더 있으면 언제든 물어봐 🌻",
       moreHits: "관련 도움말 {n}개 더 있어요",
+      cmpTitle: "종목 비교",
+      cmpHelp: "비교할 종목 두 개를 함께 적어 주세요.",
+      cmpOne: "「{name}」와 비교할 다른 종목을 함께 적어 주세요.",
+      cmpExample: "예: 삼성전자 SK하이닉스 비교",
+      cmpWin: "점수 우세: {name} (+{gap}점)",
+      cmpTie: "점수가 같아요.",
       unit: "점",
       league: ["⚽ 국대", "🏆 1부", "🥈 2부"],
       rkScore: "🏆 점수 TOP {n}",
@@ -4948,6 +4977,12 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       greet: "Hi! 🌻 Ask me a stock name, ticker or term and I'll answer right away.",
       thanks: "You're welcome! Ask me about any other stock anytime 🌻",
       moreHits: "{n} more related answers",
+      cmpTitle: "Compare stocks",
+      cmpHelp: "Type two stocks together to compare.",
+      cmpOne: "Add another stock to compare with {name}.",
+      cmpExample: "e.g. 삼성전자 vs SK하이닉스",
+      cmpWin: "Higher score: {name} (+{gap})",
+      cmpTie: "Same score.",
       unit: "",
       league: ["⚽ National", "🏆 Div 1", "🥈 Div 2"],
       rkScore: "🏆 Score TOP {n}",
@@ -4996,6 +5031,12 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       greet: "こんにちは！🌻 銘柄名・ティッカーや用語を聞けばすぐ答えるよ。",
       thanks: "どういたしまして！ほかの銘柄もいつでも聞いてね 🌻",
       moreHits: "関連ヘルプが他に {n}件あります",
+      cmpTitle: "銘柄比較",
+      cmpHelp: "比較する2銘柄を一緒に入力してください。",
+      cmpOne: "「{name}」と比較する別の銘柄も一緒に入力してください。",
+      cmpExample: "例：삼성전자 SK하이닉스 비교",
+      cmpWin: "スコア優勢：{name}（+{gap}点）",
+      cmpTie: "スコアは同じです。",
       unit: "点",
       league: ["⚽ 国代", "🏆 1部", "🥈 2部"],
       rkScore: "🏆 スコア TOP {n}",
@@ -5134,7 +5175,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     if (isWebCtx() && !isPreview() && !hasLoginSession()) return false;
     return holdingsList().length > 0;
   }
-  /* v3.7.1 — 하이브리드 상대 백분위 리그 (해바 v1.4.13 leagueCutoffs 와 동일 기준 · 내부 룰 숫자 비노출) */
+  /* v3.8.0 — 하이브리드 상대 백분위 리그 (해바 v1.4.13 leagueCutoffs 와 동일 기준 · 내부 룰 숫자 비노출) */
   function leagueOf(stock, T) {
     if (!T || !T.league) return "";
     var key = "";
@@ -5174,6 +5215,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
   function isGreeting(q) { return q.length <= 24 && /(^|\s)(안녕|안녕하세요|하이|헬로|반가워|반가워요|hi|hello|hey|hiya)(\s|[!.?]|$)/i.test(q); }
   function isThanks(q) { return /(^|\s)(고마워|고마워요|고맙습니다|감사|감사합니다|땡큐|thank|thanks|thx|ありがとう)/i.test(q); }
   function detectRanking(q) {
+    if (/저\s*평가|안전\s*마진|언더밸류|undervalued|割安/.test(q)) return "ranking_upside";
     var isTop = /(^|[^a-z])(top|rank|ranking|best)([^a-z]|$)|top\s*\d+/i.test(q) || /상위|순위|랭킹|トップ|ランキング/.test(q);
     if (!isTop) return null;
     if (/배당|dividend|配当|yield|수익률|인컴|income/.test(q)) return "ranking_dividend";
@@ -5382,7 +5424,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     return body + "\n<a class=\"hb-link\" href=\"" + CHAT_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + esc(T.openFull) + "</a>";
   }
 
-  /* ===== v3.7.1: 같은 계열·중복 이름 후보군 (SK · 현대 · 삼성 · LG …) ===== */
+  /* ===== v3.8.0: 같은 계열·중복 이름 후보군 (SK · 현대 · 삼성 · LG …) ===== */
   var GROUP_WORDS = ["sk", "lg", "ls", "kt", "cj", "gs", "hd", "posco", "포스코", "삼성", "현대", "롯데", "신한", "하나", "우리", "kb", "nh", "두산", "한화"];
   var GROUP_CHIP_LIMIT = 8;
   var GROUP_CHOOSER_LIMIT = 12;
@@ -5455,12 +5497,96 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     return '<div class="hb-group' + (rest > 0 ? ' is-collapsed' : '') + '" data-hb-group="1"><div class="hb-group-chips">' + chips + more + '</div></div>';
   }
 
+
+  /* ===== v3.8.0: ⚖️ 종목 비교 (같은 목록의 종목 2개 비교 · 부족하면 안내) ===== */
+  function isCompareQuery(q) {
+    return /비교|대비|vs\.?|versus|against|차이|比較/.test(q);
+  }
+  function compareStocksIn(raw) {
+    var pool = lookupList();
+    if (!pool || !pool.length) return [];
+    var qc = String(raw || "").toLowerCase().replace(/\s+/g, "").replace(/[?？!！.,·'"()\[\]]/g, "");
+    if (!qc) return [];
+    var hits = [];
+    pool.forEach(function (s) {
+      if (!s || !s.ticker) return;
+      var nmc = normNameL(s.name);
+      if (!nmc || nmc.length < 2) return;
+      if (qc.indexOf(nmc) >= 0) hits.push({ s: s, nmc: nmc });
+    });
+    if (hits.length > 1) {
+      hits = hits.filter(function (h) {
+        for (var i = 0; i < hits.length; i++) {
+          if (hits[i] !== h && hits[i].nmc.length > h.nmc.length && hits[i].nmc.indexOf(h.nmc) >= 0) return false;
+        }
+        return true;
+      });
+    }
+    var out = [], seen = {};
+    hits.forEach(function (h) {
+      var k = baseTkL(h.s.ticker);
+      if (!k || seen[k]) return;
+      seen[k] = 1; out.push(h.s);
+    });
+    out.sort(function (a, b) {
+      return (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.name || "").localeCompare(String(b.name || ""));
+    });
+    return out;
+  }
+  function compareHtml(raw, T) {
+    var hits = compareStocksIn(raw);
+    if (hits.length >= 2) {
+      var a = hits[0], b = hits[1];
+      function line(s) {
+        var sc = Number(s.score) || 0, gd = cleanGradeL(s.grade);
+        var up = upsideOf(s);
+        var out = "• <b>" + esc(s.name || s.ticker) + "</b> (" + esc(s.ticker) + ") · " + (sc > 0 ? sc + esc(T.unit) + (gd ? " " + esc(gd) : "") : "-");
+        var ex = [];
+        if (cleanVal(s.price)) ex.push(cleanVal(s.price));
+        if (cleanVal(s.fair)) ex.push(T.cFair + " " + cleanVal(s.fair));
+        if (up !== null) ex.push((up > 0 ? "+" : "") + up.toFixed(1) + "%");
+        var y = cleanVal(s.yieldStr); if (y) ex.push(T.cYield + " " + y);
+        if (ex.length) out += " · " + esc(ex.join(" · "));
+        return out;
+      }
+      var lines = ["<b>⚖️ " + esc(a.name) + " vs " + esc(b.name) + "</b>"];
+      lines.push(line(a)); lines.push(line(b));
+      var sa = Number(a.score) || 0, sb = Number(b.score) || 0;
+      if (sa > 0 && sb > 0) {
+        if (sa !== sb) {
+          var win = sa > sb ? a : b;
+          lines.push(esc(T.cmpWin.replace("{name}", win.name).replace("{gap}", String(Math.abs(sa - sb)))));
+        } else lines.push(esc(T.cmpTie));
+      }
+      lines.push("<span class=\"hb-muted\">" + esc(T.ref) + "</span>");
+      return lines.join("\n");
+    }
+    var msg = hits.length === 1 ? esc(rep(T.cmpOne, { name: hits[0].name })) : esc(T.cmpHelp);
+    return "<b>⚖️ " + esc(T.cmpTitle) + "</b>\n" + msg + (T.cmpExample ? "\n<span class=\"hb-muted\">" + esc(T.cmpExample) + "</span>" : "");
+  }
+  function faqExact(raw, lang) {
+    var qq = String(raw == null ? "" : raw).trim().toLowerCase();
+    if (!qq) return null;
+    var dd = helperDict(lang);
+    if (!dd || !dd.faq) return null;
+    var hits = [];
+    for (var i = 0; i < dd.faq.length; i++) {
+      var it = dd.faq[i], keys = it.keys || [];
+      for (var j = 0; j < keys.length; j++) {
+        if (String(keys[j]).toLowerCase() === qq) { hits.push(it); break; }
+      }
+    }
+    if (!hits.length) return null;
+    return { html: faqHtml(hits, txt(lang)), kind: "faq" };
+  }
+
   function answer(raw, lang) {
     var T = txt(lang), d = helperDict(lang);
     var q = normQ(raw);
     if (!q) return { html: esc(T.fallback), kind: "fallback" };
     if (isGreeting(q)) return { html: esc(T.greet), kind: "greeting" };
     if (isThanks(q)) return { html: esc(T.thanks), kind: "thanks" };
+    if (isCompareQuery(q)) return { html: compareHtml(raw, T), kind: "compare" };
     var rk = detectRanking(q);
     if (rk) return { html: rankingHtml(rk, T), kind: rk };
     if (isPortfolioQuery(q)) return { html: portfolioHtml(T), kind: "portfolio" };
@@ -5602,7 +5728,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     } catch (e) {}
   }
 
-  window.azcxHaebaChat = { bodyHtml: bodyHtml, afterRender: afterRender };
+  window.azcxHaebaChat = { bodyHtml: bodyHtml, afterRender: afterRender, answer: function (raw, lang) { return answer(raw, lang || curLang()); }, faqExact: faqExact };
 })();
 
 </script>
@@ -5659,7 +5785,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.7.1</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.8.0</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -5734,7 +5860,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           <div class="search-sort">
             <div class="search-box azc-pill-host">
               <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-              <input class="input" id="searchInput" type="search" placeholder="종목명·티커·프로파일 검색">
+              <input class="input" id="searchInput" type="search" placeholder="종목·초성·국대·질문 검색">
             </div>
             <select class="select sort-select" id="sortSelect" aria-label="정렬">
               <option value="score" selected>점수 높은순</option>
@@ -5760,6 +5886,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </div>
         </div>
         <div class="azcx-cand" id="azcxSearchCand" hidden></div>
+        <div class="azcx-ia" id="azcxInlineAnswer" hidden role="region" aria-label="해바 즉답"></div>
         <div class="list" id="stockList"></div>
       </div>
     </section>
@@ -6332,7 +6459,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     </div>
   </div>
 
-  <!-- OCR Capture Sheet (v3.7.1: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
+  <!-- OCR Capture Sheet (v3.8.0: 잔고 캡처 사진 → 기기 내 로컬 OCR → 수정 가능한 미리보기 확인 표) -->
   <div class="backdrop" id="ocrBackdrop" role="dialog" aria-modal="true" aria-labelledby="ocrTitle" style="z-index:56;">
     <div class="sheet ocr-sheet" style="max-height:92vh;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;">
       <div class="sheet-head" style="flex-shrink:0;padding:14px 16px 12px;border-bottom:1px solid rgba(128,128,128,0.18);">
@@ -6371,7 +6498,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     </div>
   </div>
 
-  <!-- v3.7.1: 🎁 공유 시트 (간단 2갈래 — 이 앱 공유 · AZC X Beta 100 무료 초대) -->
+  <!-- v3.8.0: 🎁 공유 시트 (간단 2갈래 — 이 앱 공유 · AZC X Beta 100 무료 초대) -->
   <div class="backdrop" id="azcxShareBackdrop" role="dialog" aria-modal="true" aria-labelledby="azcxShareTitle" aria-hidden="true">
     <div class="sheet azcx-share-sheet">
       <div class="sheet-head">
@@ -6445,7 +6572,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
             <div>
               <div class="tr-menu-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</div>
-              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.7.1 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
+              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.8.0 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
             </div>
           </div>
           <span class="sheet-title-chev" aria-hidden="true">›</span>
@@ -6457,6 +6584,16 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <span class="guide-banner-title" id="guideBannerTitle">한눈에 보는 AZC X Pro</span>
           </div>
           <span class="guide-banner-cta" id="guideBannerCta">사용 가이드 ›</span>
+        </button>
+        <button class="tr-menu-item" id="btnMenuHelper" type="button">
+          <div class="tr-menu-left">
+            <span class="tr-menu-ico" aria-hidden="true">🌻</span>
+            <div>
+              <div class="tr-menu-title" id="menuHelperTitle">해바 도우미</div>
+              <div class="tr-menu-sub" id="menuHelperSub">FAQ · CSV 업로드 · 보안·동기화 · 해바챗</div>
+            </div>
+          </div>
+          <span class="sheet-title-chev" aria-hidden="true">›</span>
         </button>
         <button class="tr-menu-item" id="btnMenuInvite" type="button">
           <div class="tr-menu-left">
@@ -6533,7 +6670,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.7.1 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.8.0 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -6696,7 +6833,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.7.1 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.8.0 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -6751,7 +6888,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       try {
         if (localStorage.getItem("dash_seeded") === "1") return;
         const hasExisting = localStorage.getItem("dash_custom_ids") !== null;
-        if (hasExisting) return; /* v3.7.1: 기존 데이터가 있으면 샘플 시드·기록 없이 그대로 (저장값 추가 0) */
+        if (hasExisting) return; /* v3.8.0: 기존 데이터가 있으면 샘플 시드·기록 없이 그대로 (저장값 추가 0) */
         for (const key of Object.keys(SAMPLE_STATE)) {
           if (localStorage.getItem(key) === null) localStorage.setItem(key, SAMPLE_STATE[key]);
         }
@@ -6760,7 +6897,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     }
     seedSampleDataIfNeeded();
 
-    // === AZC X Live API (Google Apps Script, v3.7.1) ===
+    // === AZC X Live API (Google Apps Script, v3.8.0) ===
     const AZCX_API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     const AZCX_LIVE_KEY = "azcx_live_catalog";
     const AZCX_QUOTES_KEY = "azcx_live_quotes";
@@ -6772,7 +6909,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       { id: "p3", text: "D/F 등급 종목 재점검 — 29일 경과 종목 포함", memo: "D/F·60점 미만 종목은 추가매수 보류 후 재산출", done: false }
     ];
 
-    /* ===== v3.7.1: AZC X 3단 리그 — 하이브리드 상대 백분위 (해바 v1.4.13 leagueCutoffs 와 100% 동일 기준 · 내부 룰 숫자는 화면에 노출하지 않음) =====
+    /* ===== v3.8.0: AZC X 3단 리그 — 하이브리드 상대 백분위 (해바 v1.4.13 leagueCutoffs 와 100% 동일 기준 · 내부 룰 숫자는 화면에 노출하지 않음) =====
        · 대상 풀: 최근 창(RECENT_RANK_DAYS) 정제 종목 — 점수 1~100 · 이름/티커 있음 · 정규화 티커 기준 최신 평가일 행 1개
        · ⚽ 국대 = 26종목 고정: 60점 이상 PS(골키퍼) 최상위 2종목 우선 보장 → 전체 점수 내림차순(동점 최신 평가일 → 티커순)으로 26종목 채움
        · 🏆 1부 = 국대 26 제외한 60점 이상 중 상위 Math.round(N × 0.30) (N = 최근 창 정제 풀 전체 수)
@@ -7059,7 +7196,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.7.1 · ${cat.count || cat.stocks.length}종목` : "v3.7.1 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.8.0 · ${cat.count || cat.stocks.length}종목` : "v3.8.0 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -7117,7 +7254,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }
     }
 
-    /* ===== v3.7.1: 확정 종가·환율 (AZCx_Master Quotes 탭 · GOOGLEFINANCE) · 매일 18:00 KST 이후 확정 종가 반영 ===== */
+    /* ===== v3.8.0: 확정 종가·환율 (AZCx_Master Quotes 탭 · GOOGLEFINANCE) · 매일 18:00 KST 이후 확정 종가 반영 ===== */
     function loadLiveQuotes() {
       try {
         const raw = localStorage.getItem(AZCX_QUOTES_KEY);
@@ -7250,7 +7387,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       } catch (e) {}
     }
 
-    /* v3.7.1: 미등록 종목 요청 접수 안내 (KO/EN/JA) */
+    /* v3.8.0: 미등록 종목 요청 접수 안내 (KO/EN/JA) */
     function tickerRequestMsg() {
       const l = (typeof getLang === "function") ? getLang() : "ko";
       if (l === "en") return "Your request has been received. You'll be notified via an in-app popup or top banner once analysis is complete.";
@@ -7626,10 +7763,10 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     }
 
 
-    /* ===== v3.7.1: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
+    /* ===== v3.8.0: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (보유종목·설정·동기화 데이터 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    var AZCX_APP_VERSION = "v3.7.1";
+    var AZCX_APP_VERSION = "v3.8.0";
     var azcxRefreshBusy = false;
     function azcxRefreshSetStatus(text) {
       var st = document.getElementById("pkRefreshStatus");
@@ -7747,6 +7884,23 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const down5 = allStocks.filter(s => s.delta !== null && s.delta !== undefined && Number(s.delta) <= -5).length;
       document.getElementById("statDelta").innerHTML = `${up5}<span class="stat-unit">↑</span> · ${down5}<span class="stat-unit">↓</span>`;
 
+      // v3.8.0: 중앙 통합 검색 — 리그 전체 리스트 / 해바 즉답 인라인 카드
+      let usxLeague = null, usxAnswer = null;
+      if (rawQ) {
+        try { usxLeague = (typeof azcxUnifiedLeagueKey === "function") ? azcxUnifiedLeagueKey(rawQ) : null; } catch (e) {}
+        if (!usxLeague) { try { usxAnswer = (typeof azcxUnifiedAnswerIntent === "function") ? azcxUnifiedAnswerIntent(rawQ) : null; } catch (e) {} }
+      }
+      try {
+        if (usxLeague) {
+          if (typeof azcxUnifiedClearAnswer === "function") azcxUnifiedClearAnswer();
+          try { if (typeof azcxRenderSearchCand === "function") azcxRenderSearchCand(""); } catch (e) {}
+          if (typeof azcxUnifiedRenderLeague === "function") azcxUnifiedRenderLeague(usxLeague);
+          return;
+        }
+        if (usxAnswer) { if (typeof azcxUnifiedRenderAnswer === "function") azcxUnifiedRenderAnswer(rawQ, usxAnswer); }
+        else if (typeof azcxUnifiedClearAnswer === "function") azcxUnifiedClearAnswer();
+      } catch (e) {}
+
       let list = allStocks.filter(s => {
         if (currentFilter === "strong" && !(s.verdict || "").includes("강력매수")) return false;
         if (currentFilter === "delta5" && (s.delta === null || s.delta === undefined || Math.abs(Number(s.delta)) < 5)) return false;
@@ -7756,6 +7910,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (currentFilter === "kr" && s.market !== "kr") return false;
         if (currentFilter === "starred" && !isStarred(s.ticker)) return false;
         if (currentProfileFilter && getPrimaryProfile(s.profile) !== currentProfileFilter) return false;
+        if (usxAnswer) return true;
         if (!q) return true;
         if (isCsQ) { try { return azcxChosungMatches(s.name || "", csQ); } catch (e) { return false; } }
         return [s.name, s.ticker, s.verdict, s.sector, s.profile].join(" ").toLowerCase().includes(q);
@@ -7767,7 +7922,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       else list = [...list].sort((a, b) => (a.order || 999) - (b.order || 999));
 
       const container = document.getElementById("stockList");
-      try { if (typeof azcxRenderSearchCand === "function") azcxRenderSearchCand(isCsQ ? "" : rawQ); } catch (e) {}
+      try { if (typeof azcxRenderSearchCand === "function") azcxRenderSearchCand((isCsQ || usxAnswer) ? "" : rawQ); } catch (e) {}
       if (!list.length) {
         if (q && isCsQ) {
           container.innerHTML = `<div class="card-cap" style="padding: 18px 8px;">${escapeHtml(azcxCsTxt().empty)}</div>`;
@@ -7865,7 +8020,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     }
 
 
-    /* ===== v3.7.1: 검색 중복 계열 후보군 (SK · 현대 · 삼성 · LG … 점수 높은순 칩)
+    /* ===== v3.8.0: 검색 중복 계열 후보군 (SK · 현대 · 삼성 · LG … 점수 높은순 칩)
        · 짧은 그룹·지주 이름(정확 일치 종목 있음) → 같은 계열 종목을 점수 내림차순 칩으로 나열
        · 정확 일치 없고 2개 이상 매칭 → 관련 종목 후보 칩 전체 나열
        · 고유 단일 종목명(삼성전자 · SK하이닉스 · 엔비디아) → 칩 없이 깔끔하게
@@ -7940,7 +8095,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         return hit || null;
       } catch (e) { return null; }
     }
-    /* ===== v3.7.1: 한글 종목명·티커 자동 매칭 + 초성(ㄱㄴㄷ) 후보군 선택 ===== */
+    /* ===== v3.8.0: 한글 종목명·티커 자동 매칭 + 초성(ㄱㄴㄷ) 후보군 선택 ===== */
     var AZCX_CHOSEONG = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
     function getChosung(str) {
       var s = String(str == null ? "" : str), out = "";
@@ -8540,6 +8695,203 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       });
     })();
 
+    /* ===== v3.8.0: 중앙 통합 검색 — 리그 전체 리스트 · 해바 즉답 인라인 카드 (플로팅 해바라기 버튼 정리) ===== */
+    var AZCX_USX_TXT = {
+      ko: {
+        iaTag: "🌻 해바 즉답", close: "즉답 닫기", unit: "점", divWord: "배당", holdTag: "보유",
+        lgTop: "⚽ 국대 26종목", lgTopSub: "PS 골키퍼 2자리 포함 · 점수 높은순",
+        lg1: "🏆 1부 리스트", lg1Sub: "국대 다음 리그 · 점수 높은순",
+        lg2: "🥈 2부 리스트", lg2Sub: "점수 높은순",
+        lgAll: "3단 리그 전체 리스트", lgAllSub: "⚽ 국대 · 🏆 1부 · 🥈 2부",
+        lgCount: "{n}종목", lgEmpty: "리그 목록을 불러올 수 없어요.",
+        grpLess: "접기",
+        menuTitle: "해바 도우미", menuSub: "FAQ · CSV 업로드 · 보안·동기화 · 해바챗"
+      },
+      en: {
+        iaTag: "🌻 Haeba instant answer", close: "Close answer", unit: "", divWord: "Div", holdTag: "Held",
+        lgTop: "⚽ National Team 26", lgTopSub: "Includes 2 PS goalkeepers · by score",
+        lg1: "🏆 League 1 list", lg1Sub: "Next tier after National · by score",
+        lg2: "🥈 League 2 list", lg2Sub: "By score",
+        lgAll: "All three leagues", lgAllSub: "⚽ National · 🏆 League 1 · 🥈 League 2",
+        lgCount: "{n} stocks", lgEmpty: "Could not load the league list.",
+        grpLess: "Show less",
+        menuTitle: "Haeba Helper", menuSub: "FAQ · CSV upload · Sync & security · Haeba Chat"
+      },
+      ja: {
+        iaTag: "🌻 ヘバ即答", close: "即答を閉じる", unit: "点", divWord: "配当", holdTag: "保有",
+        lgTop: "⚽ 国代 26銘柄", lgTopSub: "PS GK 2枠を含む · スコア順",
+        lg1: "🏆 1部リスト", lg1Sub: "国代の次のリーグ · スコア順",
+        lg2: "🥈 2部リスト", lg2Sub: "スコア順",
+        lgAll: "3段リーグ全リスト", lgAllSub: "⚽ 国代 · 🏆 1部 · 🥈 2部",
+        lgCount: "{n}銘柄", lgEmpty: "リーグ一覧を読み込めませんでした。",
+        grpLess: "閉じる",
+        menuTitle: "ヘバヘルパー", menuSub: "FAQ · CSVアップロード · 同期・セキュリティ · ヘバチャット"
+      }
+    };
+    function azcxUsxTxt() {
+      var l = "ko";
+      try { l = (typeof getLang === "function") ? getLang() : "ko"; } catch (e) {}
+      return AZCX_USX_TXT[l] || AZCX_USX_TXT.ko;
+    }
+    function azcxUnifiedLeagueKey(rawQ) {
+      var q0 = String(rawQ == null ? "" : rawQ).toLowerCase().replace(/\s+/g, " ").trim();
+      if (!q0) return null;
+      var compact = q0.replace(/\s+/g, "");
+      if (!compact || compact.length > 16) return null;
+      if (/^(국대|국가대표|national|国代|代表)/.test(compact)) return "top";
+      if (/^(1부|１부|1部|div1|division1)/.test(compact)) return "l1";
+      if (/^(2부|２부|2部|div2|division2)/.test(compact)) return "l2";
+      if (/^(리그|league|リーグ)/.test(compact)) return "all";
+      return null;
+    }
+    function azcxUnifiedAnswerIntent(rawQ) {
+      var q0 = String(rawQ == null ? "" : rawQ).trim();
+      if (!q0) return null;
+      var chat = window.azcxHaebaChat;
+      if (!chat || typeof chat.answer !== "function") return null;
+      var lang = "ko";
+      try { lang = (typeof getLang === "function") ? getLang() : "ko"; } catch (e) {}
+      if (q0.length <= 12 && !/\s/.test(q0) && typeof chat.faqExact === "function") {
+        try { var fx = chat.faqExact(q0, lang); if (fx) return fx; } catch (e) {}
+      }
+      var a = null;
+      try { a = chat.answer(q0, lang); } catch (e) { a = null; }
+      if (!a || !a.kind) return null;
+      if (/^(ranking_|portfolio$|concept_score$|concept_about$|faq$|compare$|plans$)/.test(a.kind)) return a;
+      return null;
+    }
+    function azcxUnifiedClearAnswer() {
+      var box = document.getElementById("azcxInlineAnswer");
+      if (box) { box.hidden = true; box.innerHTML = ""; }
+    }
+    function azcxUnifiedRenderAnswer(rawQ, ans) {
+      var box = document.getElementById("azcxInlineAnswer");
+      if (!box) return;
+      var T = azcxUsxTxt();
+      box.innerHTML = '<div class="azcx-ia-head"><span class="azcx-ia-tag">' + escapeHtml(T.iaTag) + '</span>' +
+        '<button type="button" class="azcx-ia-close" id="azcxInlineAnswerClose" aria-label="' + escapeHtml(T.close) + '">×</button></div>' +
+        '<div class="azcx-ia-body" id="azcxInlineAnswerBody">' + ans.html + '</div>';
+      box.setAttribute("aria-label", T.iaTag);
+      box.hidden = false;
+    }
+    function azcxUnifiedLeagueRowHtml(s, T) {
+      var nm = "";
+      try { nm = azcxCleanLabel(s.name || s.ticker || ""); } catch (e) { nm = String(s.name || s.ticker || ""); }
+      var gd = "";
+      try { gd = azcxCleanGrade(s.grade || ""); } catch (e2) { gd = String(s.grade || ""); }
+      var sc = Number(s.score) || 0;
+      var mine = null;
+      try { mine = azcxFindInMyList(s.ticker); } catch (e3) {}
+      var isHold = !!(mine && mine.holding === true);
+      var price = (s.price && s.price !== "-") ? s.price : "-";
+      var fair = (s.fair && s.fair !== "-") ? s.fair : "-";
+      var yld = (s.yieldStr && s.yieldStr !== "-") ? s.yieldStr : "-";
+      var prof = "";
+      try { prof = s.profile ? displayProfileLabel(s.profile) : ""; } catch (e4) {}
+      var verdict = (s.verdict && s.verdict !== "-") ? s.verdict : "";
+      return '<button class="row-btn azcx-lg-row" data-usx-ticker="' + escapeHtml(s.ticker || "") + '" type="button">' +
+        '<div class="row-main">' +
+          '<div class="row-title-line">' +
+            '<span class="row-name">' + escapeHtml(nm) + '</span>' +
+            '<span class="row-ticker">' + escapeHtml(s.ticker || "") + '</span>' +
+            (isHold ? '<span class="tag-pill" style="background:#EFF6FF;color:#1D4ED8;font-weight:700;padding:2px 7px;font-size:11px;">' + escapeHtml(T.holdTag) + '</span>' : "") +
+          '</div>' +
+          '<div class="row-sub">' + escapeHtml(price) + ' → ' + escapeHtml(fair) + ' · ' + escapeHtml(T.divWord) + ' ' + escapeHtml(yld) + '</div>' +
+          '<div class="tag-row">' +
+            (prof ? '<span class="tag-pill">' + escapeHtml(prof) + '</span>' : "") +
+            (verdict ? '<span class="tag-pill tag-verdict">' + escapeHtml(verdict) + '</span>' : "") +
+          '</div>' +
+        '</div>' +
+        '<div class="row-right">' +
+          (sc > 0 ? '<span class="score-pill ' + scoreClass(gd || "B") + '">' + escapeHtml(String(sc) + T.unit + " " + gd) + '</span>' : '') +
+        '</div>' +
+      '</button>';
+    }
+    function azcxUnifiedRenderLeague(key) {
+      var container = document.getElementById("stockList");
+      if (!container) return;
+      var T = azcxUsxTxt();
+      var lc = null;
+      try { lc = (typeof azcxLeagueCutoffs === "function") ? azcxLeagueCutoffs() : null; } catch (e) { lc = null; }
+      if (!lc) { container.innerHTML = '<div class="card-cap" style="padding:18px 8px;">' + escapeHtml(T.lgEmpty) + '</div>'; return; }
+      var secs = [];
+      if (key === "top") secs.push({ t: T.lgTop, s: T.lgTopSub, list: lc.nat || [] });
+      else if (key === "l1") secs.push({ t: T.lg1, s: T.lg1Sub, list: lc.d1 || [] });
+      else if (key === "l2") secs.push({ t: T.lg2, s: T.lg2Sub, list: lc.d2 || [] });
+      else {
+        secs.push({ t: T.lgTop, s: T.lgTopSub, list: lc.nat || [] });
+        secs.push({ t: T.lg1, s: T.lg1Sub, list: lc.d1 || [] });
+        secs.push({ t: T.lg2, s: T.lg2Sub, list: lc.d2 || [] });
+      }
+      var html = "";
+      secs.forEach(function (sec) {
+        html += '<div class="azcx-lg-head"><span class="azcx-lg-title">' + escapeHtml(sec.t) + '</span>' +
+          '<span class="azcx-lg-sub">' + escapeHtml(sec.s) + ' · ' + escapeHtml(T.lgCount.replace("{n}", String(sec.list.length))) + '</span></div>';
+        html += sec.list.map(function (st) { return azcxUnifiedLeagueRowHtml(st, T); }).join("");
+      });
+      container.innerHTML = html;
+      container.querySelectorAll(".azcx-lg-row").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var tk = btn.getAttribute("data-usx-ticker") || "";
+          try {
+            var mine = azcxFindInMyList(tk);
+            if (mine) { openDetail(mine.ticker); return; }
+            if (window.azcxNewStocks && typeof window.azcxNewStocks.preview === "function") { window.azcxNewStocks.preview(tk); return; }
+            if (typeof openAddSheet === "function") openAddSheet();
+          } catch (e) {}
+        });
+      });
+    }
+    (function () {
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var box = document.getElementById("azcxInlineAnswer");
+        if (!box || box.hidden || !box.contains(t)) return;
+        if (t.closest("#azcxInlineAnswerClose")) {
+          e.preventDefault();
+          var si = document.getElementById("searchInput");
+          if (si) si.value = "";
+          azcxUnifiedClearAnswer();
+          try { if (typeof renderStocks === "function") renderStocks(); } catch (er) {}
+          try { if (si) si.focus(); } catch (er2) {}
+          return;
+        }
+        var tg = t.closest("[data-hb-toggle]");
+        if (tg) {
+          var grp = tg.closest(".hb-group");
+          if (grp) {
+            var col = grp.classList.toggle("is-collapsed");
+            if (col) tg.textContent = tg.getAttribute("data-hb-rest") || tg.textContent;
+            else tg.textContent = azcxUsxTxt().grpLess || tg.textContent;
+          }
+          return;
+        }
+        var chip = t.closest(".hb-gchip[data-hb-q]");
+        if (chip) {
+          var qv = chip.getAttribute("data-hb-q") || chip.textContent || "";
+          var si2 = document.getElementById("searchInput");
+          if (si2) { si2.value = qv; try { renderStocks(); } catch (er3) {} }
+        }
+      });
+      function syncHelperMenuLabel() {
+        var T = azcxUsxTxt();
+        var mt = document.getElementById("menuHelperTitle"); if (mt) mt.textContent = T.menuTitle;
+        var ms = document.getElementById("menuHelperSub"); if (ms) ms.textContent = T.menuSub;
+      }
+      var btnMenuHelper = document.getElementById("btnMenuHelper");
+      if (btnMenuHelper) {
+        btnMenuHelper.addEventListener("click", function () {
+          var mb = document.getElementById("menuBackdrop"); if (mb) mb.classList.remove("open");
+          var fab = document.getElementById("btnPickleHelper");
+          if (fab) { try { fab.click(); } catch (er) {} }
+        });
+      }
+      var moreBtn = document.getElementById("btnMoreMenu");
+      if (moreBtn) moreBtn.addEventListener("click", syncHelperMenuLabel);
+      try { syncHelperMenuLabel(); } catch (er) {}
+    })();
+
     function openDetail(ticker) {
       const s = loadActiveStocks().find(x => x.ticker === ticker);
       if (!s) return;
@@ -8702,7 +9054,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }
       if (sourceId === "aTicker") azcxAddAutoTicker = false;
       if (sourceId === "aName") azcxAddAutoName = false;
-      // v3.7.1: 초성(ㄱㄴㄷ) 입력 → 후보군 드롭다운 (종목명 · 티커 · AZC X 점수/등급)
+      // v3.8.0: 초성(ㄱㄴㄷ) 입력 → 후보군 드롭다운 (종목명 · 티커 · AZC X 점수/등급)
       if (isChosungQuery(q)) {
         const T = azcxCsTxt();
         const cands = azcxChosungCandidates(q, 12);
@@ -8735,7 +9087,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         box.classList.add("open");
         return;
       }
-      // v3.7.1: 한글 종목명만 입력해도 AZCx_Master 실제 티커 자동 세팅 (예: 현대모비스 → 012330)
+      // v3.8.0: 한글 종목명만 입력해도 AZCx_Master 실제 티커 자동 세팅 (예: 현대모비스 → 012330)
       try { azcxAutoFillAddFields(q, sourceId); } catch (e) {}
       const matches = findSimilarStocks(q);
       let html = matches.map((s, idx) => `
@@ -8855,7 +9207,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       let pendingRequest = false;
       const addAsWatch = addKind === "watch";
 
-      // 1) Match the live AZCx_Master catalog first (v3.7.1: 한글 종목명 정규화 매칭 + 스냅샷 포함)
+      // 1) Match the live AZCx_Master catalog first (v3.8.0: 한글 종목명 정규화 매칭 + 스냅샷 포함)
       const restHit = (typeof azcxResolveCatalogStock === "function") ? azcxResolveCatalogStock(ticker, name, "") : null;
       if (restHit && restHit.ticker) {
         const oldName = name;
@@ -9552,7 +9904,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         tabHoldings: "보유 종목",
         tabRisk: "위험요인",
         tabPlan: "2027 플랜",
-        searchPh: "종목명·티커·프로파일 검색",
+        searchPh: "종목·초성·국대·질문 검색",
         sortScore: "점수 높은순",
         sortDelta: "변동 큰순",
         sortYield: "배당 높은순",
@@ -9570,7 +9922,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.7.1 Live API",
+        refreshSub: "v3.8.0 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -9598,7 +9950,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "계정 정보 복사",
         copyInfoSub: "버전·언어·통화·종목 수 정보 복사",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.7.1 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
+        forceRefreshSub: "현재 v3.8.0 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
         toastCopied: "앱 정보를 복사했어요",
         toastFeedbackSaved: "피드백을 저장했어요",
         guideBannerTitle: "한눈에 보는 AZC X Pro",
@@ -9619,7 +9971,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         tabHoldings: "Holdings",
         tabRisk: "Risk",
         tabPlan: "2027 Plan",
-        searchPh: "Search name, ticker, profile",
+        searchPh: "Stock · initials · league · ask",
         sortScore: "Highest Score",
         sortDelta: "Biggest Move",
         sortYield: "Highest Yield",
@@ -9637,7 +9989,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.7.1 Live API",
+        refreshSub: "v3.8.0 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -9664,7 +10016,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "Copy Account Info",
         copyInfoSub: "Copy version, language, currency & count",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.7.1 · Clear cache and reload (saved holdings and settings stay safe)",
+        forceRefreshSub: "Current v3.8.0 · Clear cache and reload (saved holdings and settings stay safe)",
         toastCopied: "Account info copied",
         toastFeedbackSaved: "Feedback draft saved",
         guideBannerTitle: "Explore AZC X Pro",
@@ -9685,7 +10037,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         tabHoldings: "保有銘柄",
         tabRisk: "リスク要因",
         tabPlan: "2027 プラン",
-        searchPh: "銘柄名・ティッカー・プロファイル検索",
+        searchPh: "銘柄・初声・国代・質問 検索",
         sortScore: "スコア高い順",
         sortDelta: "変動大きい順",
         sortYield: "配当高い順",
@@ -9703,7 +10055,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.7.1 Live API",
+        refreshSub: "v3.8.0 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -9730,7 +10082,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "アカウント情報をコピー",
         copyInfoSub: "バージョン・言語・通貨・銘柄数をコピー",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.7.1 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
+        forceRefreshSub: "現在 v3.8.0 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
         toastCopied: "情報をコピーしました",
         toastFeedbackSaved: "フィードバックを保存しました",
         guideBannerTitle: "ひと目でわかる AZC X Pro",
@@ -9769,6 +10121,11 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
           { keys: ["업데이트", "최신 버전", "최신버전", "새 버전", "새버전", "구버전", "구 버전", "옛 버전", "옛버전", "버전", "새로고침", "강력 새로고침", "강력새로고침", "캐시", "캐시 삭제", "안 바뀜", "안바뀜", "바뀌지 않", "최신으로", "update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "still old", "not changing", "更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ"], q: "앱이 예전 버전 그대로일 때 어떻게 최신 버전으로 바꾸나요?", a: "≡ 메뉴 맨 위의 「🔄 최신 버전 새로고침」 버튼을 한 번 누르면 돼요.\n캐시만 비우고 다시 열기 때문에 저장된 보유종목·설정은 그대로 유지돼요. Ctrl+Shift+R 같은 단축키를 몰라도 괜찮아요.\n이 도우미 창 위쪽의 「🔄 최신 버전 새로고침」 버튼도 똑같이 동작해요." },
           { keys: ["update", "latest", "new version", "old version", "version", "refresh", "reload", "cache", "force refresh", "hard refresh", "not changing", "still old", "更新", "最新版", "キャッシュ", "リロード"], q: "The app still looks like an old version — how do I get the latest one?", a: "Tap 「🔄 Force refresh (latest)」 at the top of the ≡ menu once.\nIt only clears the cache and reloads, so your saved holdings and settings stay exactly as they are. No keyboard shortcut like Ctrl+Shift+R needed.\nThe 「🔄 Force refresh (latest)」 button inside this helper does the same." },
           { keys: ["更新", "最新版", "新しいバージョン", "古いバージョン", "バージョン", "リロード", "再読み込み", "キャッシュ", "キャッシュ削除", "更新されない", "変わらない", "update", "refresh", "cache", "latest", "version"], q: "アプリが古いバージョンのままです。どうやって最新版にしますか？", a: "≡メニュー上部の「🔄 最新版に更新」を1回押してください。\nキャッシュだけを消して再読み込みするので、保存した保有銘柄・設定はそのまま残ります。Ctrl+Shift+R などのショートカットは不要です。\nこのヘルパー内の「🔄 最新版に更新」ボタンも同じように動きます。" },
+          { keys: ["per", "주가수익비율"], q: "PER (주가수익비율)", a: "주가를 1주당 순이익(EPS)으로 나눈 값이에요. 낮을수록 이익 대비 싸다는 뜻이고, 비슷한 업종끼리 비교해야 해요!" },
+          { keys: ["pbr", "주가순자산비율"], q: "PBR (주가순자산비율)", a: "주가를 1주당 순자산으로 나눈 값이에요. 1보다 작으면 회사가 가진 순자산보다 주가가 싸다는 뜻이에요!" },
+          { keys: ["roe", "자기자본이익률"], q: "ROE (자기자본이익률)", a: "회사가 자기 자본으로 1년에 이익을 얼마나 냈는지 보여 주는 지표예요. 높을수록 돈을 잘 굴리는 회사예요!" },
+          { keys: ["공정가", "적정가", "안전마진", "fair value", "fair price"], q: "공정가 · 안전마진", a: "공정가(Base)는 DCF 40% + 상대가치 35% + 자산·배당가치 25%로 계산한 적정가예요.\n종가가 공정가보다 낮으면 그 차이가 안전마진(공정가까지의 여력 %)이에요. 종가와 공정가는 같은 평가 기준일 기준이에요." },
+
         ],
 
         viz: {"scoreRanges": ["F~C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "X세대 (50대+)", "genZ": "Gen Z (20~30대)", "sexy": [{"ico": "🧤", "short": "안전 금고"}, {"ico": "🛡️", "short": "코어 기둥"}, {"ico": "⚽", "short": "배당"}, {"ico": "🚀", "short": "성장"}], "fun": {"x": "현금·배당은 든든하게, PX 배당 미드필더가 주력! 기둥 P3가 뒤를 받쳐요.", "genz": "성장 공격수 PY가 앞장서고, P3 기둥이 중심을 잡아요!"}, "momUp": "▲ +5 상승", "momDown": "▼ −4 하락", "momFilter": "±5점 필터", "dcaLabel": "1차 · 2차 · 3차 분할", "tiers": [{"name": "Free", "desc": "가입 1회 + 매월 1회"}, {"name": "Beta", "desc": "매주 1회"}, {"name": "Pro", "desc": "매일 1회"}], "csvFlow": ["파일 선택", "미리보기", "자동 반영"], "secPc": "PC", "secPhone": "폰", "secTag": "AES-256", "secAria": "PC → AES-256 암호화 → 폰", "secNote": "🔒 AES-256-GCM 암호화 · 암호는 서버로 전송되지 않아요.", "s3Title": "한눈에 보기 — 보안·동기화 & CSV 3단계", "s3Csv": "CSV 업로드 3단계", "prev": "이전 슬라이드", "next": "다음 슬라이드", "slidesAria": "해바 도우미 한눈에 보기 슬라이드", "linkSexy": "azc.kr SEXY 프로파일 자세히 보기", "s1Note": "점수가 높을수록 매수 매력이 커요. 90점대 A+, 70~80점대 B+·B, 60점 이하면 C~F예요."},
@@ -9819,7 +10176,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 동기화",
         btnGuide: "전체 가이드",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.7.1 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
+        forceRefreshSub: "현재 v3.8.0 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
         forceRefreshBusy: "최신 버전으로 새로고침 중...",
         inviteTip: "더 세부적인 설명은 피클을 활용하세요.",
         inviteBtn: "🎁 피클 무료 시작하기",
@@ -9846,6 +10203,11 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
           { keys: ["other", "donut", "weight", "chart", "legend"], q: "Donut chart \"Other ▾\"", a: "In the Assets / Dividends donut legend, tap \"Other ▾\" to expand the remaining stocks sorted by weight.\nTap again to collapse it and keep the chart clean." },
           { keys: ["new", "new stock", "auto", "analysis", "analyze", "criteria"], q: "How are new stocks analyzed?", a: "The 268+ registered stocks are looked up instantly. A new stock is not just a quote — it is freshly verified and scored on 12+ criteria including the latest close, financials, orders, risk and dividends, then automatically analyzed and reflected. Once analysis is complete, you'll be notified via an in-app popup or top banner." },
           { keys: ["new stock", "popup", "strip", "toast", "notification", "added"], q: "New stock popup · top strip rule", a: "When 5 or fewer stocks are added or updated on the latest date, a center popup shows first. With 6 or more, it switches automatically to a 1-line top strip + 3.8-second toast instead of the popup.\nTap the popup, strip or toast to open the full list and jump straight to a stock." },
+          { keys: ["per", "p/e", "price to earnings"], q: "PER (price-to-earnings ratio)", a: "Price divided by earnings per share (EPS). The lower it is, the cheaper the stock looks relative to its earnings — compare it with similar companies in the same sector!" },
+          { keys: ["pbr", "p/b", "price to book"], q: "PBR (price-to-book ratio)", a: "Price divided by book value per share. Under 1 means the stock trades below the company's net assets!" },
+          { keys: ["roe", "return on equity"], q: "ROE (return on equity)", a: "How much profit a company earns on its own equity in a year. Higher means it puts capital to work more efficiently!" },
+          { keys: ["fair value", "fair price", "margin of safety"], q: "Fair value · margin of safety", a: "Fair value (Base) = DCF 40% + relative valuation 35% + asset & dividend value 25%.\nWhen the price is below fair value, the gap is the margin of safety. Price and fair value use the same as-of date." },
+
         ],
 
         viz: {"scoreRanges": ["F–C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "Gen X (50s+)", "genZ": "Gen Z (20–30s)", "sexy": [{"ico": "🧤", "short": "Safe"}, {"ico": "🛡️", "short": "Core"}, {"ico": "⚽", "short": "Dividend"}, {"ico": "🚀", "short": "Growth"}], "fun": {"x": "Cash and dividends steady — PX the dividend midfielder leads, with P3 behind.", "genz": "Growth striker PY leads the line while P3 anchors the middle!"}, "momUp": "▲ +5 Up", "momDown": "▼ −4 Down", "momFilter": "±5pt filter", "dcaLabel": "3 split buys", "tiers": [{"name": "Free", "desc": "Sign-up + monthly"}, {"name": "Beta", "desc": "Weekly"}, {"name": "Pro", "desc": "Daily"}], "csvFlow": ["Pick file", "Preview", "Auto-apply"], "secPc": "PC", "secPhone": "Phone", "secTag": "AES-256", "secAria": "PC → AES-256 encrypted → phone", "secNote": "🔒 AES-256-GCM encrypted · the passphrase never leaves your device.", "s3Title": "At a glance — security & 3-step CSV", "s3Csv": "CSV upload in 3 steps", "prev": "Previous slide", "next": "Next slide", "slidesAria": "Haeba helper quick tour slides", "linkSexy": "See AZC X SEXY profiles", "s1Note": "Higher score means stronger buying appeal. 90s A+, 70–80s B+·B, 60 or below C–F."},
@@ -9896,7 +10258,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ Sync",
         btnGuide: "Full guide",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.7.1 · Clear cache and reload — your holdings and settings stay safe",
+        forceRefreshSub: "Current v3.8.0 · Clear cache and reload — your holdings and settings stay safe",
         forceRefreshBusy: "Refreshing to the latest version...",
         inviteTip: "Use Pickle for more detailed explanations.",
         inviteBtn: "🎁 Try Pickle for Free",
@@ -9923,6 +10285,11 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
           { keys: ["その他", "ドーナツ", "比重", "構成"], q: "ドーナツチャート「その他 ▾」", a: "資産構成・配当構成のドーナツ凡例で「その他 ▾」を押すと、残りの銘柄が比重順に展開されます。\nもう一度押すと閉じてすっきりします。" },
           { keys: ["新規", "新規銘柄", "自動分析", "分析", "反映", "基準"], q: "新規銘柄はどのように分析されますか？", a: "登録済みの268+銘柄は即時に照会されます。新規銘柄は単なる株価ではなく、最新終値・財務・受注・リスク・配当まで12項目以上で新たに検証・採点し、自動で分析・反映されます。分析が完了次第、アプリ内ポップアップまたは上部通知でお知らせします。" },
           { keys: ["新規銘柄", "通知", "ポップアップ", "上部帯", "トースト", "追加されました"], q: "新規銘柄の通知ポップアップ・上部帯の基準", a: "最新反映日の新規・更新銘柄が5件以下なら中央ポップアップを先に表示し、6件以上はポップアップの代わりに上部1行帯＋3.8秒トーストへ自動切替します。\nポップアップ・帯・トーストをタップすると全件リストが開き、銘柄へすぐ移動できます。" },
+          { keys: ["per", "株価収益率"], q: "PER（株価収益率）", a: "株価を1株当たり利益（EPS）で割った値です。低いほど利益に対して割安という意味で、同業種どうしで比較するといいですよ！" },
+          { keys: ["pbr", "株価純資産倍率"], q: "PBR（株価純資産倍率）", a: "株価を1株当たり純資産で割った値です。1倍を下回ると会社の純資産より株価が安いという意味です！" },
+          { keys: ["roe", "自己資本利益率"], q: "ROE（自己資本利益率）", a: "会社が自己資本で1年間にどれだけ利益を出したかを示す指標です。高いほど資本を効率よく回しています！" },
+          { keys: ["適正価格", "安全余裕", "fair value", "fair price"], q: "適正価格・安全余裕", a: "適正価格(Base)は DCF 40% + 相対価値 35% + 資産・配当価値 25% で計算した価格です。\n株価が適正価格を下回るとき、その差が安全余裕です。株価と適正価格は同じ評価基準日の値です。" },
+
         ],
 
         viz: {"scoreRanges": ["F~C 0–59", "B 60–79", "A 80–89", "A+ 90–100"], "genX": "X世代（50代+）", "genZ": "Gen Z（20〜30代）", "sexy": [{"ico": "🧤", "short": "安全金庫"}, {"ico": "🛡️", "short": "コア"}, {"ico": "⚽", "short": "配当"}, {"ico": "🚀", "short": "成長"}], "fun": {"x": "現金・配当はしっかり、PX 配当MFが主役！P3の柱が支えます。", "genz": "成長FWのPYが先頭に立ち、P3の柱が中心を守ります！"}, "momUp": "▲ +5 上昇", "momDown": "▼ −4 下落", "momFilter": "±5pt フィルター", "dcaLabel": "3回に分けて購入", "tiers": [{"name": "Free", "desc": "登録1回+毎月1回"}, {"name": "Beta", "desc": "毎週1回"}, {"name": "Pro", "desc": "毎日1回"}], "csvFlow": ["ファイル選択", "プレビュー", "自動反映"], "secPc": "PC", "secPhone": "スマホ", "secTag": "AES-256", "secAria": "PC → AES-256 暗号化 → スマホ", "secNote": "🔒 AES-256-GCM 暗号化 · パスワードはサーバーへ送信されません。", "s3Title": "ひと目でわかる — セキュリティ & CSV 3ステップ", "s3Csv": "CSV アップロード 3ステップ", "prev": "前のスライド", "next": "次のスライド", "slidesAria": "ヘバアシスタント ひと目でわかるスライド", "linkSexy": "azc.kr SEXY プロファイルを詳しく見る", "s1Note": "スコアが高いほど買いの魅力が大きいです。90点台 A+、70〜80点台 B+・B、60点以下は C〜F。"},
@@ -9973,7 +10340,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 同期",
         btnGuide: "全体ガイド",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.7.1 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
+        forceRefreshSub: "現在 v3.8.0 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
         forceRefreshBusy: "最新版に更新中...",
         inviteTip: "より詳しい説明はPickleをご利用ください。",
         inviteBtn: "🎁 Pickleを無料で始める",
@@ -10076,7 +10443,7 @@ function pkBindSlides() {
       pkSetDots(dots);
     }
 
-    // v3.7.1: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
+    // v3.8.0: 피클 미니앱은 target="_blank"가 막혀 새 탭이 열리지 않으므로, 같은 해바 도우미 시트 안 SEXY 4포지션(축구 비유) 카드로 스크롤하고 링크를 복사해 준다.
     const PK_SEXY_PROFILE_URL = "https://www.azc.kr/#sexy-profiles";
     let pkSexyHlTimer = 0;
     function pkRevealSexyProfile() {
@@ -10225,7 +10592,7 @@ function pkBindSlides() {
       showAction(bGuide, actionForTab === "guide");
       const invTip = el("pickleHelperInviteTip"); if (invTip) invTip.textContent = d.inviteTip || "";
       const invB = el("pickleHelperInviteBtn"); if (invB) invB.textContent = d.inviteBtn;
-      /* v3.7.1 해바챗 탭: 검색창·하단 버튼 숨김 · 초대 상자는 피클 미니앱에서만 유지 · 본문 스크롤은 챗 내부에서 처리 */
+      /* v3.8.0 해바챗 탭: 검색창·하단 버튼 숨김 · 초대 상자는 피클 미니앱에서만 유지 · 본문 스크롤은 챗 내부에서 처리 */
       const hbChatTab = pickleHelperTab === "chat";
       const hbSw = document.querySelector(".pickle-helper-search-wrap"); if (hbSw) hbSw.style.display = hbChatTab ? "none" : "";
       const hbAct = document.querySelector(".pickle-helper-actions"); if (hbAct) hbAct.style.display = hbChatTab ? "none" : "";
@@ -10284,7 +10651,7 @@ function pkBindSlides() {
         pkGen = gb.getAttribute("data-pk-gen") || "x";
         pkApplyGen();
       });
-      // v3.7.1: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
+      // v3.8.0: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
         if (el("syncBackdrop")) return;
         const sexyLink = e.target && e.target.closest ? e.target.closest('.pk-link[href*="#sexy-profiles"]') : null;
@@ -10601,7 +10968,7 @@ function pkBindSlides() {
       const cv = document.getElementById("menuCcyVal");
       if (cv) cv.textContent = getDisplayCcy();
       let savedTitle = localStorage.getItem("dash_custom_title");
-      // v3.7.1: 옛 기본 제목('AZC X' · pro 붙은 표기)은 'AZC X Pro'로 자동 통일 (헤더 브랜드명)
+      // v3.8.0: 옛 기본 제목('AZC X' · pro 붙은 표기)은 'AZC X Pro'로 자동 통일 (헤더 브랜드명)
       if (savedTitle && /^azc\s*x(\s*pro)?$/i.test(savedTitle.trim())) {
         savedTitle = "AZC X Pro";
         if (localStorage.getItem("dash_custom_title") !== savedTitle) localStorage.setItem("dash_custom_title", savedTitle);
@@ -10792,7 +11159,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X Pro v3.7.1`,
+        `App: AZC X Pro v3.8.0`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -10959,7 +11326,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.7.1), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.8.0), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -11882,7 +12249,7 @@ function pkBindSlides() {
       const refShareLbl = document.getElementById("rpRefShareLbl");
       if (refShareLbl) refShareLbl.textContent = T.refShare;
     }
-    /* ===== v3.7.1: 🎁 공유 시트 — 간단 2갈래 (이 앱 공유 · AZC X Beta 100 무료 초대) ===== */
+    /* ===== v3.8.0: 🎁 공유 시트 — 간단 2갈래 (이 앱 공유 · AZC X Beta 100 무료 초대) ===== */
     var AZCX_SHARE_APP_URL = "https://www.azc.kr/pro/";
     var AZCX_SHARE_INVITE_DEFAULT = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
     var AZCX_SHARE_TXT = {
@@ -11993,7 +12360,7 @@ function pkBindSlides() {
         if (bd && bd.classList.contains("open")) renderRefreshPolicy();
       });
     });
-    /* v3.7.1: 헤더 🎁 버튼 → 간단 2갈래 공유 시트 (이 앱 공유 · AZC X Beta 100 무료 초대) */
+    /* v3.8.0: 헤더 🎁 버튼 → 간단 2갈래 공유 시트 (이 앱 공유 · AZC X Beta 100 무료 초대) */
     (function bindHeroInvite() {
       const btn = document.getElementById("btnHeroInvite");
       if (!btn) return;
@@ -12489,7 +12856,7 @@ function pkBindSlides() {
     let anDivUsd = false;
     let anTrendPeriod = "1m";
     let anTrendHoverIdx = null;
-    /* v3.7.1: 추이 탭 표시 통화 토글 (원 기본 · $ 선택 시 localStorage azcx_trend_ccy 저장) */
+    /* v3.8.0: 추이 탭 표시 통화 토글 (원 기본 · $ 선택 시 localStorage azcx_trend_ccy 저장) */
     let anTrendCcy = "KRW";
     try { if (localStorage.getItem("azcx_trend_ccy") === "USD") anTrendCcy = "USD"; } catch (_) {}
     function anTrendFx() {
@@ -12632,7 +12999,7 @@ function pkBindSlides() {
     }
 
     // 보유종목 평가액으로 유형별(국내 ETF·국내 주식·미국 주식·미국 ETF·일본 주식·현금·기타)·프로파일별 비중 자동 계산
-    /* ===== v3.7.1: SEXY 프로파일(PS·P3·PX·PY) 비중 — 보유 평가액 기준 ===== */
+    /* ===== v3.8.0: SEXY 프로파일(PS·P3·PX·PY) 비중 — 보유 평가액 기준 ===== */
     function anPrimaryProfileOf(stock) {
       const pf = String((stock && stock.profile) || "").toUpperCase();
       const m = pf.match(/(PS|P3|PX|PY)\s*★/) || pf.match(/(PS|P3|PX|PY)/);
@@ -12881,7 +13248,7 @@ function pkBindSlides() {
             stock = mergedStock;
           }
         } catch (_) {}
-        // v3.7.1: 확정 종가·환율(Quotes) 기준 평가액 우선 — 수량(qty) > 0 · 유효 시세가 있으면 수량 × 확정 종가(원화 환산).
+        // v3.8.0: 확정 종가·환율(Quotes) 기준 평가액 우선 — 수량(qty) > 0 · 유효 시세가 있으면 수량 × 확정 종가(원화 환산).
         //        미지원 종목·미보유 수량이면 최근 저장 평가액(OCR·CSV·입력) 그대로 유지.
         const resolvedVal = resolveHoldingMarketValue(h, quotesPayload);
         let value = resolvedVal.value;
@@ -13026,7 +13393,7 @@ function pkBindSlides() {
         changed = true;
       }
 
-      // 2) 추이: 보유종목 평가액·원금으로 오늘(KST) 포인트를 매일 자동 기록 (v3.7.1 · 매일 18:00 KST 이후 확정 종가 규칙)
+      // 2) 추이: 보유종목 평가액·원금으로 오늘(KST) 포인트를 매일 자동 기록 (v3.8.0 · 매일 18:00 KST 이후 확정 종가 규칙)
       //    · 18:00 KST 이후: 오늘 포인트를 확정 종가·환율(Quotes) 기준으로 갱신(같은 날 제자리 갱신) → confirmed:true
       //    · 18:00 KST 이전: 같은 날 확정 스냅샷은 보존, 오늘의 미확정 포인트는 제거하고 최근 확정 포인트 유지
       //    · 과거 날짜(12.22.·12.24. 등)는 그대로 보존 · 시세를 못 읽는 오프라인에서만 저장값으로 기록(확정 아님)
@@ -13068,7 +13435,7 @@ function pkBindSlides() {
           }
           return false;
         })();
-        // v3.7.1: 추이 프로파일 비중 카드 제거 — 기존 저장된 dash_analytics_data.trend.profileSeries 는 지우지 않고 그대로 보존·무시
+        // v3.8.0: 추이 프로파일 비중 카드 제거 — 기존 저장된 dash_analytics_data.trend.profileSeries 는 지우지 않고 그대로 보존·무시
         const curProfileSeries = Array.isArray(curTrend && curTrend.profileSeries) ? curTrend.profileSeries : null;
         const allowTrendWrite = afterClose || (!todayConfirmed && !hasQuotes);
         if (allowTrendWrite) {
@@ -13167,7 +13534,7 @@ function pkBindSlides() {
       return changed;
     }
 
-// ===== v3.7.1: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
+// ===== v3.8.0: 날짜별 거래(매수·매도) 자동 반영 엔진 — 배당·추이·비중·자산 4개 탭 공통 소스 =====
 let anPlanInclude = true; // 예정 거래(오늘 이후 날짜) 포함 토글 (예정 거래가 없으면 UI 숨김)
 let anPlanFormOpen = false;
 let anPlanEditId = "";
@@ -13653,7 +14020,7 @@ ${anPlanChipsHtml(planned)}
 ${anPlanFormHtml(planned)}
 </div>`;
 }
-/* v3.7.1: 추이 Y축 — 소수 1자리 짧은 단위 (3.5억 · 5.6백 · 1.2천 · 5.6만 / $3.5M · $250K) */
+/* v3.8.0: 추이 Y축 — 소수 1자리 짧은 단위 (3.5억 · 5.6백 · 1.2천 · 5.6만 / $3.5M · $250K) */
 function anFmtAxisKrw(v, ccy, rate) {
 const n = Number(v) || 0;
 if (ccy === "USD") {
@@ -14586,7 +14953,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     }
 
     function azcxWeightNormName(s) { return String(s || "").replace(/[\s()（）·\-_,.]+/g, "").toUpperCase(); }
-    /* v3.7.1: 비중 종목별 '기타' 집계 항목의 구성 종목 (평가액 내림차순) */
+    /* v3.8.0: 비중 종목별 '기타' 집계 항목의 구성 종목 (평가액 내림차순) */
     function azcxWeightAggMembers(items, selIdx, comp, total) {
       if (!Array.isArray(items) || selIdx < 0 || selIdx >= items.length) return null;
       var it = items[selIdx] || {};
@@ -14726,7 +15093,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   }
       if (anWeightSel >= items.length) anWeightSel = 0;
       const sel = items[anWeightSel] || { name: "-", pct: 0, value: 0, color: "#2563EB" };
-      /* v3.7.1: 프로파일별(또는 종목별 '기타') 선택 시 구성 종목 보유 현황 리스트 */
+      /* v3.8.0: 프로파일별(또는 종목별 '기타') 선택 시 구성 종목 보유 현황 리스트 */
       let weightMembers = null, weightMembersTitle = "";
       if (anWeightMode === "profile" && sel && Array.isArray(sel.members) && sel.members.length) {
         weightMembers = sel.members.slice().sort((a, b) => Number(b.value || 0) - Number(a.value || 0));
@@ -15055,7 +15422,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       });
     })();
 
-    // --- v3.7.1 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
+    // --- v3.8.0 OCR Capture: 잔고 캡처 사진 → 기기 내 Tesseract.js(지연 로딩) → 수정 가능한 미리보기 표 → 선택 종목 일괄 반영 ---
     (function initOcrCapture() {
       const ocrBackdrop = document.getElementById("ocrBackdrop");
       if (!ocrBackdrop) return;
@@ -15886,7 +16253,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     fetchLiveCatalog();
     fetchLiveQuotes();
 
-    /* ===== v3.7.1: 상단 광고 1순위 — 🏆 AZC BETA AWARDS 2027 슬림 1줄 배너 (hero 위 · 인플로우 · 닫기 × 세션 숨김) ===== */
+    /* ===== v3.8.0: 상단 광고 1순위 — 🏆 AZC BETA AWARDS 2027 슬림 1줄 배너 (hero 위 · 인플로우 · 닫기 × 세션 숨김) ===== */
     (function () {
       var AWARDS_URL = "https://www.azc.kr/board/?post=beta-awards-2027";
       var AWARDS_KEY = "azcx_awards_promo_closed_v1";
@@ -16048,7 +16415,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 })();
 </script>
 <script id="azcx-pin-lock-js">
-/* === v3.7.1 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
+/* === v3.8.0 간편 재로그인 — PIN 4자리 + 기기 생체인증(WebAuthn Platform Authenticator) ===
  * - opt-in: PIN을 등록하지 않은 사용자는 기존과 100% 동일하게 동작 (갑자기 잠기지 않음)
  * - 저장: azc_pro_pin_v1 {v,email,algo,salt,hash,createdAt} — 평문 PIN 절대 저장 안 함(SHA-256 + 16바이트 랜덤 salt)
  *         azc_pro_bio_v1 {v,email,credId,createdAt} — 이 기기(플랫폼 인증기) credentialId (base64url)
@@ -16814,7 +17181,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var mb = el("menuBackdrop"); if (mb) mb.classList.remove("open");
   }
 
-  // ---------------- viewport safety (v3.7.1) ----------------
+  // ---------------- viewport safety (v3.8.0) ----------------
   function settleViewport(ov, resetPage) {
     try {
       var ae = document.activeElement;
@@ -17161,7 +17528,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   });
 
   var existing = loadSession();
-  /* v3.7.1 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
+  /* v3.8.0 무료 체험(미리보기): 로그인 게이트를 닫고 읽기 전용 샘플 대시보드를 바로 보여 준다 (세션 검증 안 함) */
   if (window.__AZCX_PREVIEW__) {
     gate.classList.add("hidden");
     pill.classList.remove("show");
@@ -18410,7 +18777,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
           var cls = (host.className || "");
           if (host.classList && !/(search-box|haeba-search-row|hc-form|hb-composer)/.test(cls)) host.classList.add("azc-mic-row");
         } else if (host.classList) {
-          /* v3.7.1: 검색창(추이·보유종목·해바도우미)은 입력+🎤 를 하나의 알약(pill) 안에 포함 */
+          /* v3.8.0: 검색창(추이·보유종목·해바도우미)은 입력+🎤 를 하나의 알약(pill) 안에 포함 */
           host.classList.add("azc-pill-host");
         }
       } catch (e) {}
