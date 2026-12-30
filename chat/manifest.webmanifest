@@ -1,6 +1,6 @@
 {
-  "name": "해바 — 로그인 없이 바로 묻는 주식 AI",
-  "short_name": "해바",
+  "name": "해바주식 — 로그인 없이 바로 묻는 주식 AI",
+  "short_name": "해바주식",
   "description": "종목명·티커를 보내면 AZC X 점수·등급·공정가를 대화로 바로.",
   "id": "/chat/",
   "start_url": "/chat/?source=pwa",
