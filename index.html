@@ -740,6 +740,24 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
 #azc-x > p.azc-tier-strip.azc-tier-mini { max-width: 490px; margin: 10px 0 0; color: #3d556b; font-size: .78rem; }
 #azc-x .service-icon { margin: 40px 0 24px; }
 #azc-x .feature-list { margin: 22px 0 16px; }
+
+/* APP 08 — 해바박스 (Haeba Box) · /box/ → /changgo/ 와이드 카드 (2026-12-30) */
+.box-new-tag { display: inline-block; margin-left: 5px; padding: 3px 8px; border-radius: 999px; background: linear-gradient(90deg, #0b6e75, #14a3a3); color: #fff; font-size: .56rem; font-style: normal; font-weight: 800; letter-spacing: .08em; line-height: 1.25; vertical-align: 1px; white-space: nowrap; }
+#azc-apps .service-box-body { display: flex; flex-direction: column; min-width: 0; }
+#azc-apps .service-box-wide .service-box-body > p:not(.service-kicker) { max-width: 540px; margin: 0; color: var(--muted); }
+#azc-apps .service-box-wide .service-box-body .service-kicker { margin-top: 12px !important; }
+#azc-apps .service-box-wide .service-shot-wrap { display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #dff4f4 0%, #ffffff 74%); }
+#azc-apps .service-box-wide .service-shot-wrap::after { display: none; }
+#azc-apps .service-box-wide .service-shot { width: auto; height: 100%; max-height: 220px; max-width: 100%; object-fit: contain; object-position: center; }
+@media (min-width: 981px) {
+  #azc-apps .service-grid > .service-box-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); column-gap: 52px; align-items: center; padding: 46px 50px; }
+  #azc-apps .service-box-wide::before { width: 380px; height: 380px; right: -110px; top: -140px; }
+  #azc-apps .service-box-wide h3 { margin-bottom: 14px; font-size: clamp(2.1rem, 3.6vw, 2.7rem); }
+  #azc-apps .service-box-wide .feature-list { margin: 22px 0 28px; gap: 10px 22px; }
+  #azc-apps .service-box-wide .service-actions { margin-top: 0; margin-bottom: 0; }
+  #azc-apps .service-box-wide .service-shot-wrap { height: 100%; min-height: 300px; max-height: 420px; }
+  #azc-apps .service-box-wide .service-shot { height: 100%; max-height: 300px; }
+}
   </style>
 
   <script>document.documentElement.classList.add('js');</script>
@@ -1340,6 +1358,27 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
             </div>
             <div class="service-shot-wrap"><img class="service-shot" src="pro/preview.png" width="720" height="1600" alt="AZC X Pro 로그인 화면 — 이메일·개인 코드 로그인 게이트" decoding="async" data-i18n-alt="app1.alt"></div>
           </article>
+
+          <article class="service-card service-s service-box-wide reveal">
+            <div class="service-box-body">
+              <div class="card-topline"><span>APP 08 <i class="box-new-tag" translate="no">NEW</i></span><b><span data-i18n="app8.name">해바박스</span> <em translate="no" class="notranslate" data-app-version="changgo">v2.2.5</em></b></div>
+              <p class="service-kicker" data-i18n="app8.kicker">Item Finder <span translate="no" class="notranslate">PWA</span></p>
+              <h3 data-i18n="app8.name">해바박스</h3>
+              <p data-i18n="app8.desc">집 안 물건·비품의 위치를 1초 만에 찾는 물건 위치 관리 앱입니다. 넣고 · 빼고 · 옮기고 · 찾기 — 사진·음성·엑셀·CSV·메모로 한번에 등록하고, 100% 이 기기에만 저장해요.</p>
+              <ul class="feature-list">
+                <li data-i18n="app8.f1">넣고 · 빼고 · 옮기고 · 찾기 — 집 안 물건·비품 위치 1초 관리</li>
+                <li data-i18n="app8.f2">“여권 어디?”처럼 물어보면 바로 찾아주는 해바 검색 · 🎤 음성 입력</li>
+                <li data-i18n="app8.f3">사진 · 음성 · 엑셀 · CSV · 메모 한번에 등록 · 해바 AI 자동 분류</li>
+                <li data-i18n="app8.f4">100% 이 기기에만 저장 · 설치·가입 없이 무료 · 홈 화면 설치(<span translate="no" class="notranslate">PWA</span>)</li>
+              </ul>
+              <div class="service-actions">
+                <a class="app-open-btn" href="https://www.azc.kr/box/" data-i18n="app8.link"><span translate="no" class="notranslate">해바박스</span> 열기 <span aria-hidden="true">→</span></a>
+                <a class="store-badge" href="https://pickle.com/i/4VGDB8Y5JGQL" target="_blank" rel="noopener noreferrer" data-i18n="app3.badge"><span translate="no" class="notranslate">Pickle Mini-App Store</span></a>
+                <span class="play-badge" aria-disabled="true"><svg class="play-badge-icon" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span translate="no" class="notranslate" data-i18n="apps.playSoon">Google Play (예정)</span></span>
+              </div>
+            </div>
+            <div class="service-shot-wrap"><img class="service-shot" src="changgo/icon-512.png" width="512" height="512" alt="해바박스 (Haeba Box) 앱 아이콘 — 상자와 돋보기" decoding="async" data-i18n-alt="app8.alt"></div>
+          </article>
         </div>
       </div>
     </section>
@@ -1484,7 +1523,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       <div class="footer-tagline"><strong translate="no" class="notranslate">Analyze. Build. Connect.</strong><span data-i18n="footer.tagline">Digital solutions and data-driven intelligence.</span></div>
       <div class="footer-links">
         <div><strong data-i18n="footer.services">Services</strong><a href="#azc-i" translate="no" class="notranslate">AZC I</a><a href="#azc-x" translate="no" class="notranslate">AZC X</a><a href="#pricing" data-i18n="footer.pricing">Pricing</a><a href="/ad.html" data-i18n="footer.ad">광고 · 오픈 프로모션 안내</a><a href="/beta100.html" data-i18n="footer.beta"><span translate="no" class="notranslate">Beta 100</span></a></div>
-        <div><strong data-i18n="footer.apps">Apps</strong><a href="/chat/" data-i18n="footer.appChat"><span translate="no" class="notranslate">해바주식</span></a><a href="/dividend/" data-i18n="footer.appDividend"><span translate="no" class="notranslate">배당금월급계산기</span></a><a href="/pro/" translate="no" class="notranslate">AZC X Pro</a><a href="/sheet/" data-i18n="footer.sheet"><span translate="no" class="notranslate">AZC 악보집</span></a><a href="/10m/" data-i18n="footer.app10m"><span translate="no" class="notranslate">월1천수익플래너</span></a><a href="/boss/" data-i18n="footer.appBoss"><span translate="no" class="notranslate">1인 사장님 비서</span></a><a href="/tuner/" data-i18n="footer.appTuner"><span translate="no" class="notranslate">피아노조율사</span></a></div>
+        <div><strong data-i18n="footer.apps">Apps</strong><a href="/chat/" data-i18n="footer.appChat"><span translate="no" class="notranslate">해바주식</span></a><a href="/box/" data-i18n="footer.appBox"><span translate="no" class="notranslate">해바박스</span></a><a href="/dividend/" data-i18n="footer.appDividend"> data-i18n="footer.appDividend"><span translate="no" class="notranslate">배당금월급계산기</span></a><a href="/pro/" translate="no" class="notranslate">AZC X Pro</a><a href="/sheet/" data-i18n="footer.sheet"><span translate="no" class="notranslate">AZC 악보집</span></a><a href="/10m/" data-i18n="footer.app10m"><span translate="no" class="notranslate">월1천수익플래너</span></a><a href="/boss/" data-i18n="footer.appBoss"><span translate="no" class="notranslate">1인 사장님 비서</span></a><a href="/tuner/" data-i18n="footer.appTuner"><span translate="no" class="notranslate">피아노조율사</span></a></div>
         <div><strong data-i18n="footer.company">Company</strong><a href="#portfolio" data-i18n="footer.portfolio">Portfolio</a><a href="#about" data-i18n="footer.about">About</a><a href="#contact" data-i18n="footer.contact">Contact</a></div>
         <div><strong data-i18n="footer.community">Community</strong><a href="#research" data-i18n="footer.research">Research</a><a href="/board/" data-i18n="footer.board">게시판</a><a href="https://cafe.naver.com/f-e/cafes/31244729/menus/14?viewType=L" target="_blank" rel="noopener noreferrer" data-i18n="footer.naver"><span translate="no" class="notranslate">네이버 카페</span></a><a href="https://www.youtube.com/@AZC-kr" target="_blank" rel="noopener noreferrer" translate="no" class="notranslate">YouTube</a></div>
       </div>
@@ -2092,6 +2131,15 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "app6.f4": "고객 후기·만족도 설문 안내 · 홈 화면 설치(<span translate=\"no\" class=\"notranslate\">PWA</span>)",
       "app6.link": "<span translate=\"no\" class=\"notranslate\">피아노조율사</span> 열기 <span aria-hidden=\"true\">→</span>",
       "app6.alt": "피아노조율사 화면 — 고객 접수·방문 일정·간편 견적 관리",
+      "app8.name": "해바박스",
+      "app8.kicker": "Item Finder <span translate=\"no\" class=\"notranslate\">PWA</span>",
+      "app8.desc": "집 안 물건·비품의 위치를 1초 만에 찾는 물건 위치 관리 앱입니다. 넣고 · 빼고 · 옮기고 · 찾기 — 사진·음성·엑셀·CSV·메모로 한번에 등록하고, 100% 이 기기에만 저장해요.",
+      "app8.f1": "넣고 · 빼고 · 옮기고 · 찾기 — 집 안 물건·비품 위치 1초 관리",
+      "app8.f2": "“여권 어디?”처럼 물어보면 바로 찾아주는 해바 검색 · 🎤 음성 입력",
+      "app8.f3": "사진 · 음성 · 엑셀 · CSV · 메모 한번에 등록 · 해바 AI 자동 분류",
+      "app8.f4": "100% 이 기기에만 저장 · 설치·가입 없이 무료 · 홈 화면 설치(<span translate=\"no\" class=\"notranslate\">PWA</span>)",
+      "app8.link": "<span translate=\"no\" class=\"notranslate\">해바박스</span> 열기 <span aria-hidden=\"true\">→</span>",
+      "app8.alt": "해바박스 (Haeba Box) 앱 아이콘 — 상자와 돋보기",
       "portfolio.eyebrow": "Selected work",
       "portfolio.title": "작은 아이디어를<br>실제 경험으로.",
       "portfolio.lead": "브랜드의 목적과 고객의 동선을 이해하고, 운영하기 쉬운 디지털 경험으로 완성합니다.",
@@ -2143,6 +2191,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "footer.apps": "Apps",
       "footer.beta": "<span translate=\"no\" class=\"notranslate\">Beta 100</span>",
       "footer.appChat": "<span translate=\"no\" class=\"notranslate\">해바주식</span>",
+      "footer.appBox": "<span translate=\"no\" class=\"notranslate\">해바박스</span>",
       "footer.appDividend": "<span translate=\"no\" class=\"notranslate\">배당금월급계산기</span>",
       "footer.app10m": "<span translate=\"no\" class=\"notranslate\">월1천수익플래너</span>",
       "footer.appBoss": "<span translate=\"no\" class=\"notranslate\">1인 사장님 비서</span>",
@@ -2433,6 +2482,15 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "app6.f4": "Customer reviews and survey guide · home-screen install (<span translate=\"no\" class=\"notranslate\">PWA</span>)",
       "app6.link": "Open <span translate=\"no\" class=\"notranslate\">피아노조율사</span> <span aria-hidden=\"true\">→</span>",
       "app6.alt": "피아노조율사 screen — customer bookings, visit schedule and quick quotes",
+      "app8.name": "Haeba Box",
+      "app8.kicker": "Item Finder <span translate=\"no\" class=\"notranslate\">PWA</span>",
+      "app8.desc": "An item-location app that finds household items and supplies in a second. Put in, take out, move and find — add them all at once by photo, voice, Excel, CSV or memo, and everything stays on this device only.",
+      "app8.f1": "In · Out · Move · Find — household items and supplies tracked in a second",
+      "app8.f2": "Ask “Where is my passport?” and Haeba finds it · 🎤 voice input",
+      "app8.f3": "Register by photo, voice, Excel, CSV or memo at once · Haeba AI auto-classify",
+      "app8.f4": "Stored on this device only · free, no install or sign-up · home-screen install (<span translate=\"no\" class=\"notranslate\">PWA</span>)",
+      "app8.link": "Open <span translate=\"no\" class=\"notranslate\">Haeba Box</span> <span aria-hidden=\"true\">→</span>",
+      "app8.alt": "Haeba Box app icon — a box and a magnifying glass",
       "portfolio.eyebrow": "Selected work",
       "portfolio.title": "Small ideas,<br>turned into real experiences.",
       "portfolio.lead": "We understand each brand's purpose and customer journey, then deliver digital experiences that are easy to run.",
@@ -2484,6 +2542,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "footer.apps": "Apps",
       "footer.beta": "<span translate=\"no\" class=\"notranslate\">Beta 100</span>",
       "footer.appChat": "<span translate=\"no\" class=\"notranslate\">Haeba Stock</span>",
+      "footer.appBox": "<span translate=\"no\" class=\"notranslate\">Haeba Box</span>",
       "footer.appDividend": "<span translate=\"no\" class=\"notranslate\">배당금월급계산기</span>",
       "footer.app10m": "<span translate=\"no\" class=\"notranslate\">월1천수익플래너</span>",
       "footer.appBoss": "<span translate=\"no\" class=\"notranslate\">1인 사장님 비서</span>",
@@ -2774,6 +2833,15 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "app6.f4": "お客様レビュー・満足度アンケート案内・ホーム画面インストール（<span translate=\"no\" class=\"notranslate\">PWA</span>）",
       "app6.link": "<span translate=\"no\" class=\"notranslate\">피아노조율사</span> を開く <span aria-hidden=\"true\">→</span>",
       "app6.alt": "피아노조율사 の画面 — 受付・訪問日程・簡易見積もりの管理",
+      "app8.name": "ヘバボックス",
+      "app8.kicker": "物品探し <span translate=\"no\" class=\"notranslate\">PWA</span>",
+      "app8.desc": "家の中の物・備品の場所を1秒で探せる物品管理アプリです。入れる・出す・移す・探す — 写真・音声・Excel・CSV・メモで一括登録でき、データはこの端末だけに保存します。",
+      "app8.f1": "入れる・出す・移す・探す — 家の中の物・備品の場所を1秒管理",
+      "app8.f2": "「パスポートどこ？」と聞けばすぐ見つかるヘバ検索・🎤 音声入力",
+      "app8.f3": "写真・音声・Excel・CSV・メモで一括登録・ヘバAI自動分類",
+      "app8.f4": "この端末だけに保存・インストール・登録なしで無料・ホーム画面インストール（<span translate=\"no\" class=\"notranslate\">PWA</span>）",
+      "app8.link": "<span translate=\"no\" class=\"notranslate\">ヘバボックス</span> を開く <span aria-hidden=\"true\">→</span>",
+      "app8.alt": "ヘバボックス のアプリアイコン — 箱と虫めがね",
       "portfolio.eyebrow": "作品紹介",
       "portfolio.title": "小さなアイデアを<br>実際の体験へ。",
       "portfolio.lead": "ブランドの目的とお客様の動線を理解し、運用しやすいデジタル体験として形にします。",
@@ -2825,6 +2893,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
       "footer.apps": "アプリ",
       "footer.beta": "<span translate=\"no\" class=\"notranslate\">Beta 100</span>",
       "footer.appChat": "<span translate=\"no\" class=\"notranslate\">ヘバ株式</span>",
+      "footer.appBox": "<span translate=\"no\" class=\"notranslate\">ヘバボックス</span>",
       "footer.appDividend": "<span translate=\"no\" class=\"notranslate\">배당금월급계산기</span>",
       "footer.app10m": "<span translate=\"no\" class=\"notranslate\">월1천수익플래너</span>",
       "footer.appBoss": "<span translate=\"no\" class=\"notranslate\">1인 사장님 비서</span>",
@@ -3268,7 +3337,7 @@ html:has(#sexy-profiles:target) { scroll-padding-top: 0; }
   </script>
   <script>
     /* 앱 버전 배지 자동 동기화 (2026-12-28) — versions.json 이 단일 기준(SSOT), HTML 정적 값은 폴백.
-       앱 버전이 오르면 /versions.json 만 고쳐도 앱 카드 배지(APP 01~07)·팝업·미리보기 표기가 최신으로 맞춰진다.
+       앱 버전이 오르면 /versions.json 만 고쳐도 앱 카드 배지(APP 01~08)·팝업·미리보기 표기가 최신으로 맞춰진다.
        규칙 문서: downloads/azc-version-sync-rule.md */
     (function () {
       var VER_RE = /^v\d+\.\d+\.\d+$/;
