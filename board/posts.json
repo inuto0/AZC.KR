@@ -274,22 +274,22 @@
       "date": "2026-12-25",
       "version": "AZC X Pro v3.2.0",
       "ko": {
-        "title": "⚽ AZC X 3단 리그 운영 안내 — 국대(80+) · 1부(70~79) · 2부(60~69) 실시간 수시 업데이트 + 구독자 BCC 리포트",
-        "summary": "국대(80점+, A·A+) · 1부 리그(70~79점, B·B+) · 2부 리그(60~69점, C)로 나눠 실시간 수시 업데이트해요. 70점+ 1부 · 80점+ 국대 자동 승격, 구독자 리포트는 contact@azc.kr BCC 자동 발송.",
+        "title": "⚽ AZC X 3단 리그 운영 안내 — 국대 · 1부 · 2부 실시간 수시 업데이트 + 주간 BCC 리포트",
+        "summary": "AZC X는 추적 중인 종목을 상대적 위치에 따라 국대 · 1부 리그 · 2부 리그 3단 리그로 나눠 관리해요. 점수는 실시간 수시로 업데이트되고, 리그 간 자동 승격·강등이 이뤄져요. 구독자 주간 통합 리포트는 매주 토요일 오전 contact@azc.kr BCC로 자동 발송.",
         "author": "AZC",
-        "body": "<p>국대(80점+, A·A+) · 1부 리그(70~79점, B·B+) · 2부 리그(60~69점, C)로 나눠 실시간 수시 업데이트해요. 70점+ 1부 · 80점+ 국대 자동 승격, 구독자 리포트는 contact@azc.kr BCC 자동 발송.</p>"
+        "body": "<p>AZC X는 추적 중인 종목을 상대적 위치에 따라 국대 · 1부 리그 · 2부 리그 3단 리그로 나눠 관리해요. 점수는 실시간 수시로 업데이트되고, 리그 간 자동 승격·강등이 이뤄져요. 구독자 주간 통합 리포트는 매주 토요일 오전 contact@azc.kr BCC로 자동 발송.</p>"
       },
       "en": {
-        "title": "⚽ AZC X 3-tier league notice — National Team (80+) · League 1 (70–79) · League 2 (60–69) real-time updates + subscriber BCC report",
-        "summary": "Split into National Team (80+, A·A+), League 1 (70–79, B·B+) and League 2 (60–69, C), scores update in real time. 70+ promotes to League 1 and 80+ to National Team automatically. Subscriber reports go out via BCC from contact@azc.kr.",
+        "title": "⚽ AZC X 3-tier league notice — National Team · League 1 · League 2 real-time updates + weekly BCC report",
+        "summary": "AZC X manages the stocks it tracks in a three-tier league — National Team, League 1 and League 2 — by relative standing. Scores update in real time with automatic promotion and relegation between tiers, and the weekly consolidated subscriber report is sent every Saturday morning via BCC from contact@azc.kr.",
         "author": "AZC",
-        "body": "<p>Split into National Team (80+, A·A+), League 1 (70–79, B·B+) and League 2 (60–69, C), scores update in real time. 70+ promotes to League 1 and 80+ to National Team automatically. Subscriber reports go out via BCC from contact@azc.kr.</p>"
+        "body": "<p>AZC X manages the stocks it tracks in a three-tier league — National Team, League 1 and League 2 — by relative standing. Scores update in real time with automatic promotion and relegation between tiers, and the weekly consolidated subscriber report is sent every Saturday morning via BCC from contact@azc.kr.</p>"
       },
       "ja": {
-        "title": "⚽ AZC X 3部リーグ運営のご案内 — 国代(80点+) · 1部(70~79) · 2部(60~69) リアルタイム随時更新 + 購読者BCCレポート",
-        "summary": "国代(80点+、A・A+)・1部リーグ(70~79点、B・B+)・2部リーグ(60~69点、C)に分け、リアルタイムに随時更新します。70点+ は1部、80点+ は国代へ自動昇格。購読者レポートは contact@azc.kr から BCC で自動送信されます。",
+        "title": "⚽ AZC X 3部リーグ運営のご案内 — 国代 · 1部リーグ · 2部リーグ リアルタイム随時更新 + 週間BCCレポート",
+        "summary": "AZC X は追跡中の銘柄を相対的な位置づけに応じて国代・1部リーグ・2部リーグの3部リーグに分けて管理しています。スコアはリアルタイムに随時更新され、リーグ間の自動昇格・降格が行われます。購読者向けの週間統合レポートは毎週土曜日の朝、contact@azc.kr から BCC で自動配信されます。",
         "author": "AZC",
-        "body": "<p>国代(80点+、A・A+)・1部リーグ(70~79点、B・B+)・2部リーグ(60~69点、C)に分け、リアルタイムに随時更新します。70点+ は1部、80点+ は国代へ自動昇格。購読者レポートは contact@azc.kr から BCC で自動送信されます。</p>"
+        "body": "<p>AZC X は追跡中の銘柄を相対的な位置づけに応じて国代・1部リーグ・2部リーグの3部リーグに分けて管理しています。スコアはリアルタイムに随時更新され、リーグ間の自動昇格・降格が行われます。購読者向けの週間統合レポートは毎週土曜日の朝、contact@azc.kr から BCC で自動配信されます。</p>"
       },
       "apps": [
         "pro",
