@@ -436,6 +436,51 @@
       margin-left: 2px;
     }
 
+    /* v3.10.2: 상단 요약 카드 3종 — 전체 ↔ 보유 기준 전환(10초 자동 교대) */
+    .stat-box .stat-label, .stat-box .stat-val { transition: opacity 170ms ease; }
+    .stat-box.stat-swap .stat-label, .stat-box.stat-swap .stat-val { opacity: 0; }
+    .stat-scope-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: -8px;
+      padding: 3px 0;
+      height: 18px;
+      font-size: 11.5px;
+      line-height: 18px;
+      color: rgba(255, 255, 255, 0.55);
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .stat-scope-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 160ms ease;
+    }
+    .stat-scope-item.is-on { color: #FFFFFF; font-weight: 800; }
+    .stat-scope-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      box-sizing: border-box;
+      border: 1.5px solid currentColor;
+      display: inline-block;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+    .stat-scope-item.is-on .stat-scope-dot {
+      background: #FFD45C;
+      border-color: #FFD45C;
+      box-shadow: 0 0 0 2px rgba(255, 212, 92, 0.22);
+      opacity: 1;
+    }
+
     /* Tabs */
     .nav-tabs {
       display: flex;
@@ -5930,7 +5975,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.10.1</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.10.2</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -5967,13 +6012,17 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           <div class="stat-val" id="statAvg">80.4<span class="stat-unit">점</span></div>
         </button>
         <button class="stat-box" id="statBoxDelta" type="button">
-          <div class="stat-label">±5점 변동</div>
+          <div class="stat-label" id="statDeltaLabel">±5점 변동</div>
           <div class="stat-val" id="statDelta">-<span class="stat-unit">↑</span> · -<span class="stat-unit">↓</span></div>
         </button>
         <button class="stat-box" id="statBoxStrong" type="button">
-          <div class="stat-label">강력매수</div>
+          <div class="stat-label" id="statStrongLabel">강력매수</div>
           <div class="stat-val" id="statStrong">5<span class="stat-unit">종목</span></div>
         </button>
+      </div>
+      <div class="stat-scope-row" id="statScopeRow" role="button" tabindex="0" aria-label="전체·보유 기준 전환 (10초마다 자동)" title="전체·보유 기준 전환 (10초마다 자동)">
+        <span class="stat-scope-item is-on" id="statScopeAll"><span class="stat-scope-dot" aria-hidden="true"></span><span id="statScopeAllTxt">전체 기준</span></span>
+        <span class="stat-scope-item" id="statScopeHold"><span class="stat-scope-dot" aria-hidden="true"></span><span id="statScopeHoldTxt">보유 기준</span></span>
       </div>
     </section>
 
@@ -6723,7 +6772,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
             <div>
               <div class="tr-menu-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</div>
-              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.10.1 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
+              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.10.2 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
             </div>
           </div>
           <span class="sheet-title-chev" aria-hidden="true">›</span>
@@ -6821,7 +6870,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.10.1 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.10.2 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -6984,7 +7033,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.10.1 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.10.2 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -7347,7 +7396,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.10.1 · ${cat.count || cat.stocks.length}종목` : "v3.10.1 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.10.2 · ${cat.count || cat.stocks.length}종목` : "v3.10.2 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -7954,7 +8003,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     /* ===== v3.10.0: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (보유종목·설정·동기화 데이터 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    var AZCX_APP_VERSION = "v3.10.1";
+    var AZCX_APP_VERSION = "v3.10.2";
     var azcxRefreshBusy = false;
     function azcxRefreshSetStatus(text) {
       var st = document.getElementById("pkRefreshStatus");
@@ -8062,15 +8111,8 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const langNow = (typeof getLang === "function") ? getLang() : "ko";
       const tabHoldingsLabel = (I18N[langNow] && I18N[langNow].tabHoldings) ? I18N[langNow].tabHoldings : I18N.ko.tabHoldings;
       setTabLabel("holdings", `${tabHoldingsLabel} (${holdingCount})`);
-      document.getElementById("statAvgLabel").textContent = `${allStocks.length}종목 평균`;
-      const scored = allStocks.filter(s => Number(s.score) > 0);
-      const avg = scored.length ? (scored.reduce((acc, s) => acc + Number(s.score), 0) / scored.length).toFixed(1) : "0.0";
-      document.getElementById("statAvg").innerHTML = `${avg}<span class="stat-unit">점</span>`;
-      const strongCount = allStocks.filter(s => (s.verdict || "").includes("강력매수")).length;
-      document.getElementById("statStrong").innerHTML = `${strongCount}<span class="stat-unit">종목</span>`;
-      const up5 = allStocks.filter(s => s.delta !== null && s.delta !== undefined && Number(s.delta) >= 5).length;
-      const down5 = allStocks.filter(s => s.delta !== null && s.delta !== undefined && Number(s.delta) <= -5).length;
-      document.getElementById("statDelta").innerHTML = `${up5}<span class="stat-unit">↑</span> · ${down5}<span class="stat-unit">↓</span>`;
+      // v3.10.2: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대
+      azcxApplyHeroStats(allStocks);
 
       // v3.10.0: 중앙 통합 검색 — 리그 전체 리스트 / 해바 즉답 인라인 카드
       let usxLeague = null, usxAnswer = null;
@@ -9799,9 +9841,136 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       document.getElementById("stockList").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    document.getElementById("statBoxAll").addEventListener("click", () => applyFilter("all"));
-    document.getElementById("statBoxDelta").addEventListener("click", () => applyFilter("delta5"));
-    document.getElementById("statBoxStrong").addEventListener("click", () => applyFilter("strong"));
+    /* ===== v3.10.2: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대 =====
+       · 평균 점수(유효 1~100) · ±5점 변동 · 강력매수 3개 카드가 하나의 기준으로 함께 전환
+       · 카드 또는 ● ○ 표시줄을 누르면 즉시 반대 기준 + 10초 타이머 리셋
+       · document.hidden 이면 교대 생략 · setInterval 은 항상 1개만 유지 */
+    var AZCX_STAT_SCOPE_MS = 10000;
+    var azcxStatScope = "all";          // "all" | "holding"
+    var azcxStatScopeTimer = null;
+    var azcxStatScopeFadeTimer = null;
+    var azcxStatScopeLastStocks = null;
+
+    function azcxStatDict() {
+      var lang = (typeof getLang === "function") ? getLang() : "ko";
+      if (typeof I18N !== "undefined") return I18N[lang] || I18N.ko || {};
+      return {};
+    }
+    function azcxHeroMetrics(stocks) {
+      var scored = stocks.filter(function (s) {
+        if (s.score === null || s.score === undefined || s.score === "") return false;
+        var n = Number(s.score);
+        return isFinite(n) && n >= 1 && n <= 100;
+      });
+      var avg = scored.length ? (scored.reduce(function (a, s) { return a + Number(s.score); }, 0) / scored.length).toFixed(1) : null;
+      var strong = 0, up5 = 0, down5 = 0;
+      stocks.forEach(function (s) {
+        if (String(s.verdict || "").indexOf("강력매수") !== -1) strong++;
+        if (s.delta !== null && s.delta !== undefined && s.delta !== "") {
+          var dv = Number(s.delta);
+          if (isFinite(dv)) { if (dv >= 5) up5++; if (dv <= -5) down5++; }
+        }
+      });
+      return { count: stocks.length, avg: avg, strong: strong, up5: up5, down5: down5 };
+    }
+    function azcxStatScopePayload() {
+      var stocks = azcxStatScopeLastStocks || loadActiveStocks();
+      var holdStocks = stocks.filter(function (s) { return s.holding === true; });
+      return { all: azcxHeroMetrics(stocks), holding: azcxHeroMetrics(holdStocks), holdingCount: holdStocks.length };
+    }
+    function azcxPaintHeroStats(payload) {
+      var d = azcxStatDict();
+      var isHold = azcxStatScope === "holding" && payload.holdingCount > 0;
+      var m = isHold ? payload.holding : payload.all;
+      var avgLab = document.getElementById("statAvgLabel");
+      if (avgLab) avgLab.textContent = String(d.statAvgTpl || "{n}종목 평균").replace("{n}", m.count);
+      var avgVal = document.getElementById("statAvg");
+      if (avgVal) avgVal.innerHTML = (m.avg === null ? "-" : m.avg) + '<span class="stat-unit">' + escapeHtml(d.statUnitPoint || "점") + '</span>';
+      var dLab = document.getElementById("statDeltaLabel");
+      if (dLab) dLab.textContent = d.statDelta || "±5점 변동";
+      var dVal = document.getElementById("statDelta");
+      if (dVal) dVal.innerHTML = m.up5 + '<span class="stat-unit">↑</span> · ' + m.down5 + '<span class="stat-unit">↓</span>';
+      var sLab = document.getElementById("statStrongLabel");
+      if (sLab) sLab.textContent = d.statStrong || "강력매수";
+      var sVal = document.getElementById("statStrong");
+      var stockUnit = (m.strong === 1 && d.statUnitStockOne) ? d.statUnitStockOne : (d.statUnitStock || "종목");
+      if (sVal) sVal.innerHTML = m.strong + '<span class="stat-unit">' + escapeHtml(stockUnit) + '</span>';
+      var row = document.getElementById("statScopeRow");
+      if (row) {
+        row.dataset.scope = isHold ? "holding" : "all";
+        var aria = d.statScopeAria || "전체·보유 기준 전환 (10초마다 자동)";
+        row.setAttribute("aria-label", aria);
+        row.title = aria;
+        var a = document.getElementById("statScopeAll"), h = document.getElementById("statScopeHold");
+        if (a) a.classList.toggle("is-on", !isHold);
+        if (h) { h.classList.toggle("is-on", isHold); h.style.display = payload.holdingCount > 0 ? "" : "none"; }
+        var at = document.getElementById("statScopeAllTxt"), ht = document.getElementById("statScopeHoldTxt");
+        if (at) at.textContent = d.statScopeAll || "전체 기준";
+        if (ht) ht.textContent = d.statScopeHold || "보유 기준";
+      }
+    }
+    function azcxSyncStatScopeTimer(payload) {
+      var p = payload || azcxStatScopePayload();
+      if (!(p.holdingCount > 0)) {
+        if (azcxStatScopeTimer) { clearInterval(azcxStatScopeTimer); azcxStatScopeTimer = null; }
+        return;
+      }
+      if (!azcxStatScopeTimer) {
+        azcxStatScopeTimer = setInterval(function () {
+          if (document.hidden) return;
+          azcxSetStatScope(azcxStatScope === "all" ? "holding" : "all", true);
+        }, AZCX_STAT_SCOPE_MS);
+      }
+    }
+    function azcxResetStatScopeTimer() {
+      if (azcxStatScopeTimer) { clearInterval(azcxStatScopeTimer); azcxStatScopeTimer = null; }
+      azcxSyncStatScopeTimer();
+    }
+    function azcxApplyHeroStats(stocks) {
+      if (stocks) azcxStatScopeLastStocks = stocks;
+      var payload = azcxStatScopePayload();
+      if (!(payload.holdingCount > 0) && azcxStatScope === "holding") azcxStatScope = "all";
+      azcxPaintHeroStats(payload);
+      azcxSyncStatScopeTimer(payload);
+    }
+    function azcxRepaintHeroStats() { azcxApplyHeroStats(null); }
+    function azcxSetStatScope(mode, animate) {
+      var payload = azcxStatScopePayload();
+      if (!(payload.holdingCount > 0)) mode = "all";
+      if (mode === azcxStatScope) { azcxPaintHeroStats(payload); return; }
+      azcxStatScope = mode;
+      if (animate === false) { azcxPaintHeroStats(payload); return; }
+      var boxes = document.querySelectorAll(".hero-stats .stat-box");
+      for (var i = 0; i < boxes.length; i++) boxes[i].classList.add("stat-swap");
+      if (azcxStatScopeFadeTimer) clearTimeout(azcxStatScopeFadeTimer);
+      azcxStatScopeFadeTimer = setTimeout(function () {
+        azcxStatScopeFadeTimer = null;
+        azcxPaintHeroStats(azcxStatScopePayload());
+        var bs = document.querySelectorAll(".hero-stats .stat-box");
+        for (var k = 0; k < bs.length; k++) bs[k].classList.remove("stat-swap");
+      }, 170);
+    }
+    function azcxUserToggleStatScope() {
+      var payload = azcxStatScopePayload();
+      if (!(payload.holdingCount > 0)) { azcxSetStatScope("all", false); return; }
+      azcxSetStatScope(azcxStatScope === "all" ? "holding" : "all", true);
+      azcxResetStatScopeTimer();
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && azcxStatScopeTimer) azcxResetStatScopeTimer();
+    });
+
+    /* v3.10.2: 상단 요약 카드 3종 · 기준 표시줄 — 누르면 전체 ↔ 보유 즉시 전환 + 10초 타이머 리셋 */
+    ["statBoxAll", "statBoxDelta", "statBoxStrong", "statScopeRow"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("click", function () { azcxUserToggleStatScope(); });
+      if (id === "statScopeRow") {
+        el.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); azcxUserToggleStatScope(); }
+        });
+      }
+    });
 
     document.getElementById("searchInput").addEventListener("input", renderStocks);
     document.getElementById("sortSelect").addEventListener("change", renderStocks);
@@ -10149,6 +10318,13 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         sexyBubbleIntro: "⚽ 축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼(Safe·PS) · 든든한 기둥(Everyone·P3) · 미드필더(X세대·PX) · 공격수(Gen Z·PY)의 균형이 필요해요.",
         statDelta: "±5점 변동",
         statStrong: "강력매수",
+        statAvgTpl: "{n}종목 평균",
+        statUnitPoint: "점",
+        statUnitStock: "종목",
+        statUnitStockOne: "종목",
+        statScopeAll: "전체 기준",
+        statScopeHold: "보유 기준",
+        statScopeAria: "전체·보유 기준 전환 (10초마다 자동)",
         tabHoldings: "보유 종목",
         tabRisk: "위험요인",
         tabPlan: "2027 플랜",
@@ -10171,7 +10347,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.10.1 Live API",
+        refreshSub: "v3.10.2 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -10199,7 +10375,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "계정 정보 복사",
         copyInfoSub: "버전·언어·통화·종목 수 정보 복사",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.10.1 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
+        forceRefreshSub: "현재 v3.10.2 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
         toastCopied: "앱 정보를 복사했어요",
         toastFeedbackSaved: "피드백을 저장했어요",
         guideBannerTitle: "한눈에 보는 AZC X Pro",
@@ -10217,6 +10393,13 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         sexyBubbleIntro: "⚽ Just as a football manager never fields 11 strikers, investing needs balance: goalkeeper (Safe·PS), pillar (Everyone·P3), midfielder (Gen X·PX) and striker (Gen Z·PY).",
         statDelta: "±5pt Move",
         statStrong: "Strong Buy",
+        statAvgTpl: "{n} stocks avg",
+        statUnitPoint: " pt",
+        statUnitStock: " stocks",
+        statUnitStockOne: " stock",
+        statScopeAll: "All stocks",
+        statScopeHold: "Holdings",
+        statScopeAria: "Switch between all stocks and holdings (auto every 10s)",
         tabHoldings: "Holdings",
         tabRisk: "Risk",
         tabPlan: "2027 Plan",
@@ -10239,7 +10422,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.10.1 Live API",
+        refreshSub: "v3.10.2 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -10266,7 +10449,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "Copy Account Info",
         copyInfoSub: "Copy version, language, currency & count",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.10.1 · Clear cache and reload (saved holdings and settings stay safe)",
+        forceRefreshSub: "Current v3.10.2 · Clear cache and reload (saved holdings and settings stay safe)",
         toastCopied: "Account info copied",
         toastFeedbackSaved: "Feedback draft saved",
         guideBannerTitle: "Explore AZC X Pro",
@@ -10284,6 +10467,13 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         sexyBubbleIntro: "⚽ サッカーの監督が FW だけ 11 人並べないように、投資もゴールキーパー（Safe·PS）・柱（Everyone·P3）・ミッドフィルダー（X世代·PX）・フォワード（Gen Z·PY）のバランスが必要です。",
         statDelta: "±5点 変動",
         statStrong: "強力買い",
+        statAvgTpl: "{n}銘柄平均",
+        statUnitPoint: "点",
+        statUnitStock: "銘柄",
+        statUnitStockOne: "銘柄",
+        statScopeAll: "全体基準",
+        statScopeHold: "保有基準",
+        statScopeAria: "全体・保有の基準を切替（10秒ごとに自動）",
         tabHoldings: "保有銘柄",
         tabRisk: "リスク要因",
         tabPlan: "2027 プラン",
@@ -10306,7 +10496,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.10.1 Live API",
+        refreshSub: "v3.10.2 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -10333,7 +10523,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "アカウント情報をコピー",
         copyInfoSub: "バージョン・言語・通貨・銘柄数をコピー",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.10.1 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
+        forceRefreshSub: "現在 v3.10.2 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
         toastCopied: "情報をコピーしました",
         toastFeedbackSaved: "フィードバックを保存しました",
         guideBannerTitle: "ひと目でわかる AZC X Pro",
@@ -10427,7 +10617,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 동기화",
         btnGuide: "전체 가이드",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.10.1 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
+        forceRefreshSub: "현재 v3.10.2 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
         forceRefreshBusy: "최신 버전으로 새로고침 중...",
         inviteTip: "더 세부적인 설명은 피클을 활용하세요.",
         inviteBtn: "🎁 피클 무료 시작하기",
@@ -10509,7 +10699,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ Sync",
         btnGuide: "Full guide",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.10.1 · Clear cache and reload — your holdings and settings stay safe",
+        forceRefreshSub: "Current v3.10.2 · Clear cache and reload — your holdings and settings stay safe",
         forceRefreshBusy: "Refreshing to the latest version...",
         inviteTip: "Use Pickle for more detailed explanations.",
         inviteBtn: "🎁 Try Pickle for Free",
@@ -10591,7 +10781,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 同期",
         btnGuide: "全体ガイド",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.10.1 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
+        forceRefreshSub: "現在 v3.10.2 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
         forceRefreshBusy: "最新版に更新中...",
         inviteTip: "より詳しい説明はPickleをご利用ください。",
         inviteBtn: "🎁 Pickleを無料で始める",
@@ -11122,6 +11312,7 @@ function pkBindSlides() {
       if (sd) sd.textContent = d.statDelta;
       const ss = document.querySelector("#statBoxStrong .stat-label");
       if (ss) ss.textContent = d.statStrong;
+      if (typeof azcxRepaintHeroStats === "function") { try { azcxRepaintHeroStats(); } catch (e) {} }
 
       const hCount = loadActiveStocks().filter(s => s.holding === true).length;
       setTabLabel("holdings", `${d.tabHoldings} (${hCount})`);
@@ -11411,7 +11602,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X Pro v3.10.1`,
+        `App: AZC X Pro v3.10.2`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -11443,9 +11634,10 @@ function pkBindSlides() {
           <div class="guide-card">
             <div class="guide-card-title">1. 상단 요약 카드 활용법</div>
             <div class="guide-kv">
-              <div class="guide-kv-row"><span class="guide-kv-k">평균 점수</span><span class="guide-kv-v">누르면 전체 종목 보기로 이동</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">±5점 변동</span><span class="guide-kv-v">전월비(Δ)가 ±5점 이상인 상승·하락 종목 필터</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">강력매수</span><span class="guide-kv-v">AI 판정이 강력매수인 종목만 모아보기</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">상단 요약 카드 3종</span><span class="guide-kv-v"><strong>전체 기준 ↔ 보유 기준</strong>을 10초마다 자동 전환 · 카드나 ● ○ 표시줄을 누르면 즉시 전환</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">평균 점수</span><span class="guide-kv-v">유효 점수(1~100) 평균 · 전체/보유 기준에 따라 함께 바뀜</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">±5점 변동</span><span class="guide-kv-v">전월비(Δ) ±5점 이상 상승·하락 종목 수 (전체/보유 기준)</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">강력매수</span><span class="guide-kv-v">AI 판정 강력매수 종목 수 (전체/보유 기준)</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">AZC 로고</span><span class="guide-kv-v">탭하면 www.azc.kr 공식 사이트 이동</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">↻ Refresh</span><span class="guide-kv-v">우측 상단(+와 ⋮ 사이) · 정책 확인 및 갱신 요청</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">기준일</span><span class="guide-kv-v">자산 탭 총 자산 옆 <strong>기준일</strong> 배지로 평가 기준일 확인</span></div>
@@ -11578,7 +11770,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.10.1), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.10.2), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -11656,9 +11848,10 @@ function pkBindSlides() {
           <div class="guide-card">
             <div class="guide-card-title">1. Top Summary Card</div>
             <div class="guide-kv">
-              <div class="guide-kv-row"><span class="guide-kv-k">Avg Score</span><span class="guide-kv-v">Tap to view all stocks</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">±5pt Move</span><span class="guide-kv-v">Filter stocks whose MoM (Δ) moved ±5pt or more</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">Strong Buy</span><span class="guide-kv-v">Show Strong Buy verdicts only</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Top 3 summary cards</span><span class="guide-kv-v">Auto-switch <strong>All stocks ↔ Holdings</strong> every 10s · tap any card or the ● ○ row to switch now</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Avg Score</span><span class="guide-kv-v">Average of valid scores (1–100) · follows the All / Holdings scope</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">±5pt Move</span><span class="guide-kv-v">Count of stocks whose MoM (Δ) moved ±5pt or more (All / Holdings)</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">Strong Buy</span><span class="guide-kv-v">Count of Strong Buy verdicts (All / Holdings)</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">AZC Logo</span><span class="guide-kv-v">Opens www.azc.kr</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">↻ Refresh</span><span class="guide-kv-v">Top right (between + and ⋮) · policy & refresh request</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">As-of date</span><span class="guide-kv-v"><strong>기준일</strong> badge beside Total Assets in the Assets tab shows the valuation date</span></div>
@@ -11816,9 +12009,10 @@ function pkBindSlides() {
           <div class="guide-card">
             <div class="guide-card-title">1. 上部サマリーカード</div>
             <div class="guide-kv">
-              <div class="guide-kv-row"><span class="guide-kv-k">平均スコア</span><span class="guide-kv-v">タップで全銘柄表示へ</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">±5点 変動</span><span class="guide-kv-v">前月比(Δ)が±5点以上の上昇・下落銘柄を抽出</span></div>
-              <div class="guide-kv-row"><span class="guide-kv-k">強力買い</span><span class="guide-kv-v">強力買い判定のみ表示</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">上部サマリーカード3種</span><span class="guide-kv-v"><strong>全体基準 ↔ 保有基準</strong>を10秒ごとに自動切替 · カードや ● ○ 行をタップで即切替</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">平均スコア</span><span class="guide-kv-v">有効スコア(1~100)の平均 · 全体/保有の基準に連動</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">±5点 変動</span><span class="guide-kv-v">前月比(Δ)±5点以上の上昇・下落銘柄数（全体/保有基準）</span></div>
+              <div class="guide-kv-row"><span class="guide-kv-k">強力買い</span><span class="guide-kv-v">強力買い判定の銘柄数（全体/保有基準）</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">AZCロゴ</span><span class="guide-kv-v">www.azc.kr を開く</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">↻ Refresh</span><span class="guide-kv-v">右上（+ と ⋮ の間）・方針確認と更新リクエスト</span></div>
               <div class="guide-kv-row"><span class="guide-kv-k">基準日</span><span class="guide-kv-v">資産タブの総資産横にある <strong>기준일</strong> バッジで評価基準日を確認</span></div>
@@ -19249,6 +19443,6 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END (mic) -->
 
-<script src="/azc-updater.js" data-azc-app="pro" data-azc-version="v3.10.1" defer></script>
+<script src="/azc-updater.js" data-azc-app="pro" data-azc-version="v3.10.2" defer></script>
 </body>
 </html>
