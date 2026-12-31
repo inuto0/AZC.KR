@@ -1,5 +1,5 @@
-/* AZC X Pro v3.11.0 service worker — network-first with cache fallback (offline shell). */
-const CACHE_NAME = "azc-x-pro-v3.11.0-live-icon2";
+/* AZC X Pro v3.11.1 service worker — network-first with cache fallback (offline shell). */
+const CACHE_NAME = "azc-x-pro-v3.11.1-live-icon2";
 function offlineResponse() {
   return new Response("오프라인 상태입니다. 잠시 후 다시 시도해 주세요.", {
     status: 503,
@@ -15,6 +15,7 @@ const PRECACHE = [
   "./favicon.png",
   "./icon-192.png",
   "./icon-512.png",
+  "./icon-maskable-512.png",
   "./apple-touch-icon.png"
 ];
 
