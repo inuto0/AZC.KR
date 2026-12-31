@@ -436,10 +436,10 @@
       margin-left: 2px;
     }
 
-    /* v3.12.1: 상단 요약 카드 3종 — 전체 ↔ 보유 기준 전환(10초 자동 교대) */
+    /* v3.13.0: 상단 요약 카드 3종 — 전체 ↔ 보유 기준 전환(10초 자동 교대) */
     .stat-box .stat-label, .stat-box .stat-val { transition: opacity 170ms ease; }
     .stat-box.stat-swap .stat-label, .stat-box.stat-swap .stat-val { opacity: 0; }
-    /* v3.12.1: PS/P3/PX/PY 프로파일 탭 개수 — 상단 카드와 같은 페이드로 함께 전환 · 숫자 변화에도 높이/폭 고정 */
+    /* v3.13.0: PS/P3/PX/PY 프로파일 탭 개수 — 상단 카드와 같은 페이드로 함께 전환 · 숫자 변화에도 높이/폭 고정 */
     #profileChips .chip { transition: opacity 170ms ease, transform 120ms ease-out; font-variant-numeric: tabular-nums; height: 36px; min-height: 36px; overflow: hidden; }
     #profileChips.stat-swap .chip { opacity: 0; }
     .stat-scope-row {
@@ -2074,7 +2074,7 @@
       border: 1px solid #222732;
       min-width: 0;
     }
-    /* ===== v3.12.1: 🎯 배당금월급계산기 시너지 루프 — 목표 월배당 배지 + 🧮 월 배당 계산기 역링크 ===== */
+    /* ===== v3.13.0: 🎯 배당금월급계산기 시너지 루프 — 목표 월배당 배지 + 🧮 월 배당 계산기 역링크 ===== */
     .dv-goal-card {
       margin: 0 0 12px;
       padding: 12px 14px;
@@ -2913,8 +2913,9 @@
     .pickle-helper-invite-tip, .pickle-helper-invite-btn { overflow-wrap: anywhere; }
     .pickle-helper-invite-btn { max-width: 100%; min-width: 0; }
     .pk-slides, .pk-slide-track, .pk-slide { width: 100%; }
-    .pk-gen-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pk-gen-btn { min-width: 0; white-space: normal; line-height: 1.25; overflow-wrap: anywhere; }
+    .pk-band-row { min-width: 0; }
+    .pk-band-label { min-width: 0; overflow-wrap: anywhere; }
+    .pk-band-select { min-width: 0; max-width: 100%; }
     .pk-gauge-legend span, .pk-wlegend span { white-space: normal; min-width: 0; }
     .pk-chip { white-space: normal; max-width: 100%; }
     .pk-sec { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
@@ -2925,7 +2926,6 @@
     .pickle-helper-actions .btn-ghost { min-width: 0; }
     #pickleHelperBackdrop.vv-fit .pickle-helper-sheet { max-height: 100%; }
     @container (max-width: 300px) {
-      .pk-gen-btns { grid-template-columns: 1fr; }
       .pickle-helper-tabs { gap: 0; }
       .pickle-helper-tab { flex: 1 1 auto; padding-left: 6px; padding-right: 6px; }
       .pk-flow { flex-wrap: wrap; }
@@ -3021,24 +3021,20 @@
     .pk-pitch-wrap { display: flex; flex-direction: column; gap: 8px; }
     @keyframes pkSexyHl { 0% { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.9); background-color: rgba(212, 160, 23, 0.18); } 35% { box-shadow: 0 0 0 5px rgba(212, 160, 23, 0.55); background-color: rgba(212, 160, 23, 0.1); } 100% { box-shadow: 0 0 0 12px rgba(212, 160, 23, 0); background-color: rgba(212, 160, 23, 0); } }
     .pk-pitch-wrap.pk-sexy-hl { border-radius: 14px; animation: pkSexyHl 1.6s ease-out; }
-    .pk-gen-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .pk-gen-btn { appearance: none; border: 1.5px solid transparent; background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 12px; font-weight: 700; padding: 8px 6px; min-height: 38px; border-radius: 10px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease-out; }
-    .pk-gen-btn:active { transform: scale(0.97); }
-    .pk-gen-btn.on { background: var(--pk-gold-bg); border-color: var(--pk-gold); color: var(--text); font-weight: 800; }
+    .pk-band-row { display: grid; gap: 4px; }
+    .pk-band-label { font-size: 11.5px; font-weight: 800; line-height: 1.3; color: var(--quiet); letter-spacing: -0.01em; }
+    .pk-band-select { appearance: none; -webkit-appearance: none; width: 100%; min-height: 42px; padding: 8px 32px 8px 11px; border: 1.5px solid var(--pk-gold); border-radius: 10px; background-color: var(--card); background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%); background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.25; cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .pk-band-select:focus { outline: none; box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.28); }
     .pk-pitch { position: relative; width: 100%; min-height: 150px; aspect-ratio: 320 / 190; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #35A864 0%, #1F8449 100%); }
     .pk-pitch-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .pk-pin { position: absolute; transform: translate(-50%, -50%); display: block; }
     .pk-pin-in { display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
     .pk-pin-ball { width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28); display: grid; place-items: center; font-size: 16px; line-height: 1; }
     .pk-pin b { font-size: 9.5px; font-weight: 800; color: #FFFFFF; background: rgba(8, 30, 17, 0.6); padding: 1px 6px; border-radius: 999px; line-height: 1.4; letter-spacing: 0.02em; }
-    .pk-pitch-wrap[data-gen="x"] .pk-pin[data-pk-pos="PX"] .pk-pin-in { transform: scale(1.22); }
-    .pk-pitch-wrap[data-gen="x"] .pk-pin[data-pk-pos="P3"] .pk-pin-in { transform: scale(1.08); }
-    .pk-pitch-wrap[data-gen="x"] .pk-pin[data-pk-pos="PS"] .pk-pin-in { transform: scale(0.94); }
-    .pk-pitch-wrap[data-gen="x"] .pk-pin[data-pk-pos="PY"] .pk-pin-in { transform: scale(0.86); opacity: 0.62; }
-    .pk-pitch-wrap[data-gen="genz"] .pk-pin[data-pk-pos="PY"] .pk-pin-in { transform: scale(1.22); }
-    .pk-pitch-wrap[data-gen="genz"] .pk-pin[data-pk-pos="P3"] .pk-pin-in { transform: scale(1.06); }
-    .pk-pitch-wrap[data-gen="genz"] .pk-pin[data-pk-pos="PX"] .pk-pin-in { transform: scale(0.9); opacity: 0.72; }
-    .pk-pitch-wrap[data-gen="genz"] .pk-pin[data-pk-pos="PS"] .pk-pin-in { transform: scale(0.82); opacity: 0.55; }
+    .pk-pitch-wrap .pk-pin[data-pk-pos="PS"] .pk-pin-in { transform: scale(var(--pk-pin-PS, 1)); opacity: var(--pk-op-PS, 1); }
+    .pk-pitch-wrap .pk-pin[data-pk-pos="P3"] .pk-pin-in { transform: scale(var(--pk-pin-P3, 1)); opacity: var(--pk-op-P3, 1); }
+    .pk-pitch-wrap .pk-pin[data-pk-pos="PX"] .pk-pin-in { transform: scale(var(--pk-pin-PX, 1)); opacity: var(--pk-op-PX, 1); }
+    .pk-pitch-wrap .pk-pin[data-pk-pos="PY"] .pk-pin-in { transform: scale(var(--pk-pin-PY, 1)); opacity: var(--pk-op-PY, 1); }
     @keyframes pkBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
     .pk-pin[data-pk-pos="PS"] .pk-pin-ball { animation: pkBounce 1.15s ease-in-out infinite; }
     .pk-wbar { display: flex; gap: 2px; height: 12px; border-radius: 999px; overflow: hidden; }
@@ -3047,9 +3043,12 @@
     .pk-wlegend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
     .pk-wlegend b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
     .pk-fun { font-size: 11.5px; line-height: 1.45; color: var(--text); background: var(--fill); border-radius: 10px; padding: 7px 9px; font-weight: 600; }
+    @keyframes pkFunShift { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .pk-fun.pk-fun-shift { animation: pkFunShift 0.28s ease; }
     @media (prefers-reduced-motion: reduce) {
       .pk-pin[data-pk-pos="PS"] .pk-pin-ball { animation: none; }
-      .pk-wseg, .pk-pin-in, .pk-dot, .pk-gen-btn, .pk-slide-btn, .pk-slide-track { transition: none !important; }
+      .pk-wseg, .pk-pin-in, .pk-dot, .pk-slide-btn, .pk-slide-track { transition: none !important; }
+      .pk-fun.pk-fun-shift { animation: none !important; }
     }
     /* Hide floating account / install pills while a sheet or modal is open */
     body:has(.backdrop.open) #azcxLogoutPill,
@@ -5021,7 +5020,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
   #searchInput::placeholder { font-size: 11px; letter-spacing: -0.01em; }
 }
 
-/* ===== v3.12.1: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 카드 3장 + 3단 리그 전체 리스트 ===== */
+/* ===== v3.13.0: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 카드 3장 + 3단 리그 전체 리스트 ===== */
 .tab-btn .tab-ico { line-height: 1; }
 .lgp-wrap { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .lgp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; padding: 2px 4px 0; }
@@ -6059,7 +6058,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.12.1</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.13.0</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -6170,7 +6169,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       </div>
     </section>
 
-    <!-- Panel: 🏆 리그 (v3.12.1) — 오늘의 리그별 1위 챔피언 3장 + 3단 리그 전체 리스트 -->
+    <!-- Panel: 🏆 리그 (v3.13.0) — 오늘의 리그별 1위 챔피언 3장 + 3단 리그 전체 리스트 -->
     <section class="panel" id="panel-league">
       <div class="lgp-wrap" id="leaguePanelWrap">
         <div class="lgp-head">
@@ -6199,7 +6198,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     </section>
 
     <section class="panel" id="panel-dividend">
-      <!-- v3.12.1: 계산기에서 넘어온 목표 월배당 배지 (?tab=dividend&goal=&yield= 없으면 hidden 그대로) -->
+      <!-- v3.13.0: 계산기에서 넘어온 목표 월배당 배지 (?tab=dividend&goal=&yield= 없으면 hidden 그대로) -->
       <div class="dv-goal-card" id="dvGoalCard" hidden></div>
       <div class="an-card" id="dividendCardWrap"></div>
     </section>
@@ -6873,7 +6872,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
             <div>
               <div class="tr-menu-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</div>
-              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.12.1 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
+              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.13.0 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
             </div>
           </div>
           <span class="sheet-title-chev" aria-hidden="true">›</span>
@@ -6971,7 +6970,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.12.1 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.13.0 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -7134,7 +7133,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.12.1 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.13.0 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -7497,7 +7496,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.12.1 · ${cat.count || cat.stocks.length}종목` : "v3.12.1 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.13.0 · ${cat.count || cat.stocks.length}종목` : "v3.13.0 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -8106,7 +8105,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     /* ===== v3.10.0: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (보유종목·설정·동기화 데이터 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    var AZCX_APP_VERSION = "v3.12.1";
+    var AZCX_APP_VERSION = "v3.13.0";
     var azcxRefreshBusy = false;
     function azcxRefreshSetStatus(text) {
       var st = document.getElementById("pkRefreshStatus");
@@ -8188,7 +8187,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return Number(s.score) > 80 || g.startsWith("S") || g.startsWith("A");
     }
 
-    /* ===== v3.12.1: PS/P3/PX/PY 프로파일 탭 개수 — 현재 필터 연동 =====
+    /* ===== v3.13.0: PS/P3/PX/PY 프로파일 탭 개수 — 현재 필터 연동 =====
        · 개수 기준 = 현재 선택된 필터(전체/보유/강력매수/±5점/A등급↑/미국/한국·ETF/관심체크)가 적용된 종목 집합
        · 프로파일 탭(PS/P3/PX/PY) 자체 선택은 개수에 영향 없음(선택 중에도 나머지 탭 개수 유지)
        · 0개인 탭도 'PS (0)'처럼 정확히 표시 · 10초 전체↔보유 자동 교대 때 상단 카드와 함께 전환 */
@@ -8236,12 +8235,12 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       document.getElementById("chipAll").textContent = `전체 (${allStocks.length})`;
       const chipHoldingEl = document.getElementById("chipHolding");
       if (chipHoldingEl) chipHoldingEl.textContent = `보유 (${holdingCount})`;
-      /* v3.12.1: PS/P3/PX/PY 개수 = 현재 필터(전체/보유/강력매수/±5점/A등급↑/미국/한국·ETF/관심체크) 기준 집합에서 집계 */
+      /* v3.13.0: PS/P3/PX/PY 개수 = 현재 필터(전체/보유/강력매수/±5점/A등급↑/미국/한국·ETF/관심체크) 기준 집합에서 집계 */
       azcxPaintProfileCounts(allStocks);
       const langNow = (typeof getLang === "function") ? getLang() : "ko";
       const tabHoldingsLabel = (I18N[langNow] && I18N[langNow].tabHoldings) ? I18N[langNow].tabHoldings : I18N.ko.tabHoldings;
       setTabLabel("holdings", tabHoldingsLabel);
-      // v3.12.1: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대
+      // v3.13.0: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대
       azcxApplyHeroStats(allStocks);
 
       // v3.10.0: 중앙 통합 검색 — 리그 전체 리스트 / 해바 즉답 인라인 카드
@@ -9201,7 +9200,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       azcxBindLeagueRows(container);
     }
 
-    /* ===== v3.12.1: 🏆 리그 탭 — 리그 행 클릭/Δ 공용 바인딩 · 종목 상세(내 목록) 또는 미리보기 모달 ===== */
+    /* ===== v3.13.0: 🏆 리그 탭 — 리그 행 클릭/Δ 공용 바인딩 · 종목 상세(내 목록) 또는 미리보기 모달 ===== */
     function azcxLeagueOpenStock(tk, ev) {
       if (ev && ev.target && ev.target.closest && ev.target.closest(".delta-trigger")) return;
       try {
@@ -9223,7 +9222,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         });
       });
     }
-    /* ===== v3.12.1: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 3장 + 리그 선택 칩 + 선택 리그 전체 리스트 (KO/EN/JA) ===== */
+    /* ===== v3.13.0: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 3장 + 리그 선택 칩 + 선택 리그 전체 리스트 (KO/EN/JA) ===== */
     var AZCX_LG_TAB_TXT = {
       ko: {
         tab: "리그",
@@ -9400,7 +9399,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       renderLeaguePanel();
       azcxNavTabIntoView(btn);
     }
-    /* ===== v3.12.1: 🎯 배당 3종 시너지 루프 — /dividend/ 계산기에서 넘어온 목표 월배당 수신 + 🧮 월 배당 계산기 역링크 ===== */
+    /* ===== v3.13.0: 🎯 배당 3종 시너지 루프 — /dividend/ 계산기에서 넘어온 목표 월배당 수신 + 🧮 월 배당 계산기 역링크 ===== */
     var AZCX_DV_GOAL = null; /* { goal: number, yield: number|null, dismissed: bool } — goal·yield 파라미터가 없으면 null (기존 화면 100% 동일) */
     var AZCX_DV_TXT = {
       ko: {
@@ -10267,7 +10266,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         chip.classList.add("active");
         currentFilter = flt;
         renderStocks();
-        /* v3.12.1: 전체·보유 칩 → 상단 3개 카드 기준 즉시 동일 전환 + 10초 타이머 리셋 */
+        /* v3.13.0: 전체·보유 칩 → 상단 3개 카드 기준 즉시 동일 전환 + 10초 타이머 리셋 */
         if ((flt === "all" || flt === "holding") && typeof azcxSyncScopeToChip === "function") azcxSyncScopeToChip(flt);
       });
     });
@@ -10283,7 +10282,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       document.getElementById("stockList").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    /* ===== v3.12.1: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대 =====
+    /* ===== v3.13.0: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대 =====
        · 평균 점수(유효 1~100) · ±5점 변동 · 강력매수 3개 카드가 하나의 기준으로 함께 전환
        · 카드 또는 ● ○ 표시줄을 누르면 즉시 반대 기준 + 10초 타이머 리셋
        · document.hidden 이면 교대 생략 · setInterval 은 항상 1개만 유지 */
@@ -10350,7 +10349,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (at) at.textContent = String(d.statScopeAll || "전체 기준 ({n})").replace("{n}", payload.all.scoredCount);
         if (ht) ht.textContent = String(d.statScopeHold || "보유 기준 ({n})").replace("{n}", payload.holding.scoredCount);
       }
-      /* v3.12.1: 상단 카드·전체/보유 칩과 같은 순간에 PS/P3/PX/PY 개수도 함께 갱신 */
+      /* v3.13.0: 상단 카드·전체/보유 칩과 같은 순간에 PS/P3/PX/PY 개수도 함께 갱신 */
       try { azcxPaintProfileCounts(null); } catch (ePF) {}
     }
     function azcxSyncStatScopeTimer(payload) {
@@ -10362,7 +10361,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (!azcxStatScopeTimer) {
         azcxStatScopeTimer = setInterval(function () {
           if (document.hidden) return;
-          if (!azcxIsBaseFilter()) return; /* v3.12.1: 세부 필터(강력매수·±5점·A등급↑·미국·한국·ETF·관심체크) 보호 — 자동 교대 일시 정지 */
+          if (!azcxIsBaseFilter()) return; /* v3.13.0: 세부 필터(강력매수·±5점·A등급↑·미국·한국·ETF·관심체크) 보호 — 자동 교대 일시 정지 */
           azcxSetStatScope(azcxStatScope === "all" ? "holding" : "all", true, false);
         }, AZCX_STAT_SCOPE_MS);
       }
@@ -10379,7 +10378,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       azcxSyncStatScopeTimer(payload);
     }
     function azcxRepaintHeroStats() { azcxApplyHeroStats(null); }
-    /* v3.12.1: 상단 기준 ↔ 하단 전체/보유 필터 칩 완전 동기화
+    /* v3.13.0: 상단 기준 ↔ 하단 전체/보유 필터 칩 완전 동기화
        · 기본 필터(전체·보유)일 때: 상단 기준이 바뀌면 아래 칩(검정 active)·목록도 함께 전환
        · 강력매수·±5점·A등급↑·미국·한국·ETF·관심체크 등 세부 필터: 자동 교대가 목록을 덮어쓰지 않도록 일시 정지
        · 카드·표시줄 탭(사용자 조작)은 세부 필터여도 기준에 맞춰 칩·목록까지 동기화 */
@@ -10420,7 +10419,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }
       azcxStatScope = mode;
       if (animate === false) { azcxSyncListToScope(!!forceList); azcxPaintHeroStats(payload); return; }
-      /* v3.12.1: 상단 3카드 + PS/P3/PX/PY 개수를 같은 페이드(170ms)로 묶어 한꺼번에 전환 */
+      /* v3.13.0: 상단 3카드 + PS/P3/PX/PY 개수를 같은 페이드(170ms)로 묶어 한꺼번에 전환 */
       var boxes = document.querySelectorAll(".hero-stats .stat-box");
       for (var i = 0; i < boxes.length; i++) boxes[i].classList.add("stat-swap");
       var pfWrap = document.getElementById("profileChips");
@@ -10448,7 +10447,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (!document.hidden && azcxStatScopeTimer) azcxResetStatScopeTimer();
     });
 
-    /* v3.12.1: 상단 요약 카드 3종 · 기준 표시줄 — 누르면 전체 ↔ 보유 즉시 전환 + 10초 타이머 리셋 */
+    /* v3.13.0: 상단 요약 카드 3종 · 기준 표시줄 — 누르면 전체 ↔ 보유 즉시 전환 + 10초 타이머 리셋 */
     ["statBoxAll", "statBoxDelta", "statBoxStrong", "statScopeRow"].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
@@ -10839,7 +10838,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.12.1 Live API",
+        refreshSub: "v3.13.0 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -10867,7 +10866,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "계정 정보 복사",
         copyInfoSub: "버전·언어·통화·종목 수 정보 복사",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.12.1 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
+        forceRefreshSub: "현재 v3.13.0 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
         toastCopied: "앱 정보를 복사했어요",
         toastFeedbackSaved: "피드백을 저장했어요",
         guideBannerTitle: "한눈에 보는 AZC X Pro",
@@ -10918,7 +10917,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.12.1 Live API",
+        refreshSub: "v3.13.0 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -10945,7 +10944,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "Copy Account Info",
         copyInfoSub: "Copy version, language, currency & count",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.12.1 · Clear cache and reload (saved holdings and settings stay safe)",
+        forceRefreshSub: "Current v3.13.0 · Clear cache and reload (saved holdings and settings stay safe)",
         toastCopied: "Account info copied",
         toastFeedbackSaved: "Feedback draft saved",
         guideBannerTitle: "Explore AZC X Pro",
@@ -10996,7 +10995,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.12.1 Live API",
+        refreshSub: "v3.13.0 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -11023,7 +11022,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "アカウント情報をコピー",
         copyInfoSub: "バージョン・言語・通貨・銘柄数をコピー",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.12.1 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
+        forceRefreshSub: "現在 v3.13.0 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
         toastCopied: "情報をコピーしました",
         toastFeedbackSaved: "フィードバックを保存しました",
         guideBannerTitle: "ひと目でわかる AZC X Pro",
@@ -11048,7 +11047,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         faqNoMatch: "찾는 답이 없나요? 아래 피클에서 직접 물어보세요!",
         faq: [
           { keys: ["csv", "업로드", "엑셀", "일괄"], q: "CSV · 엑셀 표 일괄 등록", a: "상단 + 버튼 → 보유 자산 일괄 등록 (표 · CSV)에서 잔고 표를 붙여넣거나 CSV 파일을 고릅니다.\n「미리보기」로 매칭된 종목을 확인한 뒤 「일괄 등록」을 누르면 보유·자산·배당·비중 탭에 한 번에 반영돼요." },
-          { keys: ["sexy", "ps", "p3", "px", "py", "축구", "포지션"], q: "SEXY 프로파일 — 축구 포지션 비유", a: "축구 감독이 공격수만 11명 두지 않듯, 투자도 포지션 균형이 필요해요.\nPS 🧤 골키퍼=안전금고, P3 🛡️ 기둥=코어 지수, PX ⚽ 배당·인컴, PY 🚀 공격수=성장주예요." },
+          { keys: ["sexy", "ps", "p3", "px", "py", "축구", "포지션"], q: "SEXY 프로파일 — 축구 포지션 비유", a: "축구 감독이 공격수만 11명 두지 않듯, 투자도 포지션 균형이 필요해요.\nPS 🧤 골키퍼=안전금고, P3 🛡️ 기둥=코어 지수, PX ⚽ 배당·인컴, PY 🚀 공격수=성장주예요.\nSEXY 카드의 출생연도 구간을 고르면 내 또래 목표 비중(PS·P3·PX·PY)으로 막대가 바로 바뀌어요." },
           { keys: ["배당", "2026", "2027", "배당금"], q: "배당 연도 드롭다운 · 계산 기준", a: "배당 탭에서 2026 / 2027 연도 드롭다운으로 지난 배당과 예상 배당을 바꿔 볼 수 있어요.\n금액은 공개 공시와 전년 지급일을 기준으로 자동 계산되고, 세전·세후(✓ 실수령액)와 외화 보기도 선택할 수 있어요." },
           { keys: ["동기화", "pc", "폰", "백업", "암호", "비밀번호"], q: "☁️ PC↔폰 암호화 동기화 3단계", a: "① 상단 ☁️ → 동기화 암호(4자 이상) 설정 → ② 「지금 올리기」 → ③ 다른 기기에서 같은 암호로 「지금 내려받기」.\nPBKDF2-SHA256 + AES-256-GCM으로 암호화되며, 이 암호는 로그인 코드(AZC-XXXX)와 별개인 새 암호예요." },
           { keys: ["추천", "코드", "보너스", "초대"], q: "초대 링크 · 친구 추천 +1회", a: "Refresh 정책 창의 ‘친구를 초대하기’에서 내 공개 초대 링크(…?ref=R-XXXXXX)를 복사·공유하세요.\n친구가 그 링크로 가입하면 코드 입력 없이 자동으로 Refresh 추가 +1회가 적립돼요. (월 최대 5회)\n이 링크는 로그인 코드(AZC-XXXX)와 완전히 별도인 공개 전용이라 안심하고 공유할 수 있어요." },
@@ -11078,7 +11077,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutLeague: ["⚽ 국대 · 실시간 수시 업데이트", "🏆 1부 리그 · 실시간 수시 업데이트 (보유·요청·관심)", "🥈 2부 리그 · 실시간 수시 업데이트"],
         aboutCards: [
           { t: "점수 (0~100) · 등급 (A+~F)", d: "점수가 높을수록 매수 매력이 커요. 90점대는 A+·A, 70~80점대는 B+·B, 60점 이하는 C~F로 표시되고, 점수 옆에 AI 판정(강력매수·분할매수·관망 등)이 붙어요." },
-          { t: "SEXY 프로파일 — 축구 포지션으로 이해하기 (PS · P3 · PX · PY)", d: "축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼·수비수·미드필더·공격수 균형이 필요해요. S = Safe(PS · 🧤 골키퍼 / 안전 금고): 폭락장에서 내 계좌를 지키는 최후의 수문장 — 현금·단기자금·안전채권(목표 비중: X세대 20% · Gen Z 15%). E = Everyone(P3 · 🛡️ 든든한 기둥): 모든 세대가 기본으로 꼭 가져야 하는 중심 기둥 — 지수·코어(목표 비중: X세대 30% · Gen Z 25%). X = X Generation(PX · ⚽ 배당·월세형): 60·70년생, 50대 이상·은퇴 준비 세대를 위한 꾸준한 월배당·인컴(목표 비중: X세대 40% · Gen Z 10%). Y = Young / Gen Z(PY · 🚀 공격수 / 성장형): 젊은 세대(Gen Z)를 위해 크게 오르는 공격적 종목(목표 비중: Gen Z 50% · X세대 10%). 목록의 PS·P3·PX·PY를 누르면 설명 풍선이 열려요." },
+          { t: "SEXY 프로파일 — 축구 포지션으로 이해하기 (PS · P3 · PX · PY)", d: "축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼·수비수·미드필더·공격수 균형이 필요해요. S = Safe(PS · 🧤 골키퍼 / 안전 금고): 폭락장에서 내 계좌를 지키는 최후의 수문장 — 현금·단기자금·안전채권(목표 비중: X세대 20% · Gen Z 15%). E = Everyone(P3 · 🛡️ 든든한 기둥): 모든 세대가 기본으로 꼭 가져야 하는 중심 기둥 — 지수·코어(목표 비중: X세대 30% · Gen Z 25%). X = X Generation(PX · ⚽ 배당·월세형): 60·70년생, 50대 이상·은퇴 준비 세대를 위한 꾸준한 월배당·인컴(목표 비중: X세대 40% · Gen Z 10%). Y = Young / Gen Z(PY · 🚀 공격수 / 성장형): 젊은 세대(Gen Z)를 위해 크게 오르는 공격적 종목(목표 비중: Gen Z 50% · X세대 10%). 목록의 PS·P3·PX·PY를 누르면 설명 풍선이 열려요. SEXY 카드 위의 출생연도 구간을 바꾸면 그 구간(8구간) 목표 비중으로 막대와 안내가 바로 시프트돼요. (기본 1970~1979년생 = X세대, 2000년생 이후 = Gen Z)" },
           { t: "전월비 (Δ)", d: "약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승) · 파란 −(하락)이며, ±5점 필터로 크게 바뀐 종목만 모아볼 수 있어요." },
           { t: "DCA", d: "달러 비용 평균법(분할매수). 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 투자하는 방법이에요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
           { t: "Refresh 정책 (Free · Beta · Pro)", d: "최신 점수 갱신 횟수는 회원 등급에 따라 달라요. Free는 가입 1회 + 매월 1회, Beta는 매주 1회, Pro는 매일 1회예요." }
@@ -11117,7 +11116,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 동기화",
         btnGuide: "전체 가이드",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.12.1 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
+        forceRefreshSub: "현재 v3.13.0 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
         forceRefreshBusy: "최신 버전으로 새로고침 중...",
         inviteTip: "더 세부적인 설명은 피클을 활용하세요.",
         inviteBtn: "🎁 피클 무료 시작하기",
@@ -11133,7 +11132,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         faqNoMatch: "No answer found? Ask Pickle directly below!",
         faq: [
           { keys: ["csv", "upload", "excel", "bulk", "table"], q: "CSV · Excel table bulk import", a: "Top + button → Holdings bulk import (Table · CSV): paste a balance table or pick a CSV file.\nCheck the matched stocks in Preview, then tap Bulk import — Holdings · Assets · Dividends · Weight update at once." },
-          { keys: ["sexy", "ps", "p3", "px", "py", "football", "position", "profile"], q: "SEXY profile — the football position idea", a: "A manager never fields 11 strikers; a portfolio also needs balance.\nPS 🧤 goalkeeper = safe vault, P3 🛡️ pillar = core index, PX ⚽ midfielder = dividend income, PY 🚀 striker = growth stocks." },
+          { keys: ["sexy", "ps", "p3", "px", "py", "football", "position", "profile"], q: "SEXY profile — the football position idea", a: "A manager never fields 11 strikers; a portfolio also needs balance.\nPS 🧤 goalkeeper = safe vault, P3 🛡️ pillar = core index, PX ⚽ midfielder = dividend income, PY 🚀 striker = growth stocks.\nPick your birth-year range on the SEXY card and the bar shifts to your age band's targets (PS·P3·PX·PY)." },
           { keys: ["dividend", "2026", "2027", "dividends", "yield"], q: "Dividend year dropdown · how amounts are calculated", a: "Use the 2026 / 2027 dropdown on the Dividends tab to switch between past and estimated dividends.\nAmounts are calculated from public disclosures and last year's pay dates; pick before/after tax (✓ net) and foreign currency view too." },
           { keys: ["sync", "pc", "phone", "backup", "passphrase", "password", "aes"], q: "☁️ PC↔phone encrypted sync — 3 steps", a: "① Top ☁️ → set a sync passphrase (4+ chars) → ② tap \"Upload (PC→server)\" → ③ on the other device enter the same passphrase and tap \"Download (server→phone)\".\nEncrypted with PBKDF2-SHA256 + AES-256-GCM; this passphrase is separate from your login code (AZC-XXXX)." },
           { keys: ["referral", "refer", "code", "bonus", "invite"], q: "Invite link · friend referral +1", a: "Copy or share your public invite link (…?ref=R-XXXXXX) from ‘Invite a friend’ in the Refresh policy window.\nWhen a friend signs up through the link, the code is applied automatically and you get +1 extra Refresh. (Up to 5 per month)\nThis link is public-only and completely separate from your private login code (AZC-XXXX), so it is safe to share." },
@@ -11160,7 +11159,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutLeague: ["⚽ National · real-time updates", "🏆 League 1 · real-time updates (holdings · requests · watchlist)", "🥈 League 2 · real-time updates"],
         aboutCards: [
           { t: "Score (0–100) · Grade (A+–F)", d: "A higher score means stronger buying appeal. 90s show A+·A, 70–80s B+·B, 60 or below C–F, with an AI verdict beside it (Strong Buy, Split Buy, Watch, etc.)." },
-          { t: "SEXY Profile — think football positions (PS · P3 · PX · PY)", d: "A football manager never fields 11 strikers; investing also needs a balanced mix of goalkeeper, defenders, midfielders and strikers. S = Safe (PS · 🧤 Goalkeeper / safe vault): the last line of defence in a crash — cash, short-term money and safe bonds (target: Gen X 20% · Gen Z 15%). E = Everyone (P3 · 🛡️ Solid pillar): the core every generation should hold — index funds and core holdings (target: Gen X 30% · Gen Z 25%). X = X Generation (PX · ⚽ Dividend / monthly rent): steady monthly dividends and income for the 50s+ and retirement-prep generation (target: Gen X 40% · Gen Z 10%). Y = Young / Gen Z (PY · 🚀 Striker / growth): aggressive high-growth stocks for the younger generation (target: Gen Z 50% · Gen X 10%). Tap PS·P3·PX·PY in the list to open the explanation bubble." },
+          { t: "SEXY Profile — think football positions (PS · P3 · PX · PY)", d: "A football manager never fields 11 strikers; investing also needs a balanced mix of goalkeeper, defenders, midfielders and strikers. S = Safe (PS · 🧤 Goalkeeper / safe vault): the last line of defence in a crash — cash, short-term money and safe bonds (target: Gen X 20% · Gen Z 15%). E = Everyone (P3 · 🛡️ Solid pillar): the core every generation should hold — index funds and core holdings (target: Gen X 30% · Gen Z 25%). X = X Generation (PX · ⚽ Dividend / monthly rent): steady monthly dividends and income for the 50s+ and retirement-prep generation (target: Gen X 40% · Gen Z 10%). Y = Young / Gen Z (PY · 🚀 Striker / growth): aggressive high-growth stocks for the younger generation (target: Gen Z 50% · Gen X 10%). Tap PS·P3·PX·PY in the list to open the explanation bubble. Change the birth-year range on the SEXY card to shift the bar and note to your band's targets (8 bands; default 1970–1979 = Gen X, 2000+ = Gen Z)." },
           { t: "MoM (Δ)", d: "The score change against the average of roughly 20–30 days ago. Red + is up, blue − is down; the ±5pt filter shows only big movers." },
           { t: "DCA", d: "Dollar Cost Averaging (split buying). Investing a set amount at regular intervals instead of all at once. Tap the blue-underlined DCA to see its explanation." },
           { t: "Refresh policy (Free · Beta · Pro)", d: "How often scores can be refreshed depends on your membership tier: Free once at sign-up + once a month, Beta once a week, Pro once a day." }
@@ -11199,7 +11198,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ Sync",
         btnGuide: "Full guide",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.12.1 · Clear cache and reload — your holdings and settings stay safe",
+        forceRefreshSub: "Current v3.13.0 · Clear cache and reload — your holdings and settings stay safe",
         forceRefreshBusy: "Refreshing to the latest version...",
         inviteTip: "Use Pickle for more detailed explanations.",
         inviteBtn: "🎁 Try Pickle for Free",
@@ -11281,7 +11280,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 同期",
         btnGuide: "全体ガイド",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.12.1 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
+        forceRefreshSub: "現在 v3.13.0 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
         forceRefreshBusy: "最新版に更新中...",
         inviteTip: "より詳しい説明はPickleをご利用ください。",
         inviteBtn: "🎁 Pickleを無料で始める",
@@ -11306,44 +11305,81 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
     }
 
     
-    // ---- Haeba helper visuals: generation alloc, mini pitch, slides ----
-    const PK_GEN_ALLOC = { x: { PS: 20, P3: 30, PX: 40, PY: 10 }, genz: { PS: 15, P3: 25, PX: 10, PY: 50 } };
+    // ---- Haeba helper visuals: birth-year SEXY bands, mini pitch, slides ----
+    // v3.13.0: 출생연도 8구간별 SEXY 목표 비중 (합계 100% · PS 15~30% · PX 40% 이내) · 기본 1970 = 기존 X세대 20·30·40·10
+    const PK_BIRTH_BANDS = [
+      { key: "2000p", alloc: { PS: 15, P3: 25, PX: 10, PY: 50 }, ko: "2000년생 이후 (20대)", en: "2000+ (20s)", funKo: "성장 공격수 PY 50%가 앞장서고, P3 기둥이 중심을 잡아요!", funEn: "Growth striker PY leads at 50%, while P3 anchors the middle!" },
+      { key: "1995", alloc: { PS: 15, P3: 25, PX: 15, PY: 45 }, ko: "1995~1999년생", en: "1995–1999", funKo: "성장 공격수 PY 45%가 주력! P3 기둥과 PS 안전 금고가 뒤를 받쳐요.", funEn: "Growth striker PY leads at 45%, backed by the P3 core and PS safe vault." },
+      { key: "1990", alloc: { PS: 15, P3: 30, PX: 20, PY: 35 }, ko: "1990~1994년생", en: "1990–1994", funKo: "성장 PY 35%와 기둥 P3 30%의 균형 — PX 배당 20%가 힘을 보태요.", funEn: "Balanced growth (PY 35%) and core (P3 30%) — PX dividends add 20%." },
+      { key: "1985", alloc: { PS: 15, P3: 30, PX: 25, PY: 30 }, ko: "1985~1989년생", en: "1985–1989", funKo: "성장 PY 30%와 배당 PX 25%가 나란히, 기둥 P3가 가운데를 지켜요.", funEn: "Growth PY 30% and dividend PX 25% side by side, with P3 anchoring the middle." },
+      { key: "1980", alloc: { PS: 20, P3: 30, PX: 30, PY: 20 }, ko: "1980~1984년생", en: "1980–1984", funKo: "배당 미드필더 PX 30%가 주력! 성장 PY 20%와 기둥 P3 30%가 함께 가요.", funEn: "Dividend midfielder PX leads at 30%, with PY 20% growth and P3 30% core alongside." },
+      { key: "1970", alloc: { PS: 20, P3: 30, PX: 40, PY: 10 }, ko: "1970~1979년생 (X세대 기본)", en: "1970–1979", funKo: "현금·배당은 든든하게, PX 배당 미드필더가 주력! 기둥 P3가 뒤를 받쳐요.", funEn: "Cash and dividends steady — PX the dividend midfielder leads, with P3 behind." },
+      { key: "1965", alloc: { PS: 25, P3: 25, PX: 40, PY: 10 }, ko: "1965~1969년생", en: "1965–1969", funKo: "PX 배당 40%가 주력, PS 안전 금고 25%로 든든히 — P3 기둥 25%가 받쳐요.", funEn: "PX dividends lead at 40%, the PS safe vault thickens to 25%, and P3 backs it up." },
+      { key: "1964m", alloc: { PS: 30, P3: 20, PX: 40, PY: 10 }, ko: "1964년생 이전 (60대+)", en: "~1964 (60s+)", funKo: "PS 안전 금고 30%를 든든히 챙기고, PX 배당 40%로 꾸준한 현금흐름을 받아요.", funEn: "Hold the PS safe vault at 30% and collect steady income from 40% PX dividends." }
+    ];
+    const PK_BIRTH_DEFAULT = "1970";
+    const PK_BIRTH_LS_KEY = "azcx_sexy_birth_band";
+    const PK_BIRTH_TEXT = {
+      ko: { label: "출생연도 구간", aria: "출생연도 구간 선택 — 내 구간 SEXY 목표 비중", wbar: "출생연도 구간" },
+      en: { label: "Birth year range", aria: "Choose your birth-year range — SEXY target weights", wbar: "Birth year range" }
+    };
     const PK_POS = ["PS", "P3", "PX", "PY"];
     const PK_POS_COLOR = { PS: "var(--pk-blue)", P3: "var(--pk-green)", PX: "var(--pk-gold)", PY: "var(--pk-red)" };
     const PK_PIN_XY = [[8, 50], [25, 36], [50, 66], [86, 40]];
     const PK_MORE_ICON = [["🏦", "blue"], ["📊", "green"], ["⚠️", "red"], ["🎫", "gold"]];
-    let pkGen = "x";
+    let pkBirthKey = (function () { try { var v = localStorage.getItem(PK_BIRTH_LS_KEY); return PK_BIRTH_BANDS.some(b => b.key === v) ? v : PK_BIRTH_DEFAULT; } catch (e) { return PK_BIRTH_DEFAULT; } })();
     let pkSlide = 0;
+    function pkBirthBand(key) { for (var i = 0; i < PK_BIRTH_BANDS.length; i++) { if (PK_BIRTH_BANDS[i].key === key) return PK_BIRTH_BANDS[i]; } return PK_BIRTH_BANDS[5]; }
+    function pkBirthLang() { var l = (typeof getLang === "function") ? getLang() : "ko"; return (l === "en" || l === "ja") ? "en" : "ko"; }
+    function pkBirthLabel(b) { return pkBirthLang() === "en" ? b.en : b.ko; }
+    function pkBirthFun(b) { return pkBirthLang() === "en" ? b.funEn : b.funKo; }
+    function pkBirthText() { return PK_BIRTH_TEXT[pkBirthLang()] || PK_BIRTH_TEXT.ko; }
+    function pkWbarAria(band) {
+      const t = pkBirthText();
+      return t.wbar + " " + pkBirthLabel(band) + ": PS " + band.alloc.PS + "% · P3 " + band.alloc.P3 + "% · PX " + band.alloc.PX + "% · PY " + band.alloc.PY + "%";
+    }
+    function pkPinScale(n) { return Math.max(0.84, Math.min(1.22, 0.82 + (n || 0) * 0.01)).toFixed(2); }
+    function pkPinOpacity(n) { return (n || 0) >= 25 ? "1" : ((n || 0) >= 20 ? "0.9" : "0.68"); }
+    function pkPinStyle(alloc) { return PK_POS.map(p => `--pk-pin-${p}:${pkPinScale(alloc[p])};--pk-op-${p}:${pkPinOpacity(alloc[p])};`).join(""); }
+    function pkApplyPinVars(wrap, alloc) { PK_POS.forEach(p => { wrap.style.setProperty("--pk-pin-" + p, pkPinScale(alloc[p])); wrap.style.setProperty("--pk-op-" + p, pkPinOpacity(alloc[p])); }); }
 
     function pkPitchHtml(v) {
       const pins = PK_POS.map((p, i) => `<span class="pk-pin" data-pk-pos="${p}" style="left:${PK_PIN_XY[i][0]}%;top:${PK_PIN_XY[i][1]}%"><span class="pk-pin-in"><span class="pk-pin-ball" aria-hidden="true">${v.sexy[i].ico}</span><b>${p}</b></span></span>`).join("");
       return `<div class="pk-pitch"><svg class="pk-pitch-svg" viewBox="0 0 320 190" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.82)" stroke-width="2"><rect x="10" y="10" width="300" height="170" rx="6"></rect><line x1="160" y1="10" x2="160" y2="180"></line><circle cx="160" cy="95" r="28"></circle><rect x="10" y="57" width="44" height="76" rx="3"></rect><rect x="266" y="57" width="44" height="76" rx="3"></rect><rect x="10" y="74" width="16" height="42" rx="2"></rect><rect x="294" y="74" width="16" height="42" rx="2"></rect></g><circle cx="160" cy="95" r="2.5" fill="rgba(255,255,255,.9)"></circle><rect x="2" y="77" width="6" height="36" rx="1.5" fill="rgba(255,255,255,.92)"></rect><rect x="312" y="77" width="6" height="36" rx="1.5" fill="rgba(255,255,255,.92)"></rect></svg>${pins}</div>`;
     }
     function pkSexyWidget(v) {
-      const alloc = PK_GEN_ALLOC[pkGen] || PK_GEN_ALLOC.x;
+      const band = pkBirthBand(pkBirthKey);
+      const alloc = band.alloc;
+      const t = pkBirthText();
       const segs = PK_POS.map(p => `<span class="pk-wseg" data-pk-pos="${p}" style="flex-grow:${alloc[p]};background:${PK_POS_COLOR[p]}"></span>`).join("");
       const legs = PK_POS.map((p, i) => `<span><i style="background:${PK_POS_COLOR[p]}"></i>${v.sexy[i].ico} <b>${p}</b> ${escapeHtml(v.sexy[i].short)} <b data-pk-pct="${p}">${alloc[p]}%</b></span>`).join("");
-      return `<div class="pk-pitch-wrap" data-gen="${pkGen}">`
-        + `<div class="pk-gen-btns" role="tablist">`
-        + `<button type="button" role="tab" class="pk-gen-btn${pkGen === "x" ? " on" : ""}" data-pk-gen="x" aria-selected="${pkGen === "x" ? "true" : "false"}">${escapeHtml(v.genX)}</button>`
-        + `<button type="button" role="tab" class="pk-gen-btn${pkGen === "genz" ? " on" : ""}" data-pk-gen="genz" aria-selected="${pkGen === "genz" ? "true" : "false"}">${escapeHtml(v.genZ)}</button>`
-        + `</div>` + pkPitchHtml(v)
-        + `<div class="pk-wbar" role="img" aria-label="${escapeHtml(v.genX + " / " + v.genZ)}">${segs}</div>`
+      const opts = PK_BIRTH_BANDS.map(b => `<option value="${b.key}"${b.key === band.key ? " selected" : ""}>${escapeHtml(pkBirthLabel(b))}</option>`).join("");
+      return `<div class="pk-pitch-wrap" data-band="${band.key}" style="${pkPinStyle(alloc)}">`
+        + `<div class="pk-band-row"><label class="pk-band-label" for="pkBirthBand">${escapeHtml(t.label)}</label>`
+        + `<select class="pk-band-select" id="pkBirthBand" aria-label="${escapeHtml(t.aria)}">${opts}</select></div>`
+        + pkPitchHtml(v)
+        + `<div class="pk-wbar" role="img" aria-label="${escapeHtml(pkWbarAria(band))}">${segs}</div>`
         + `<div class="pk-wlegend">${legs}</div>`
-        + `<div class="pk-fun" data-pk-fun-x="${escapeHtml(v.fun.x)}" data-pk-fun-genz="${escapeHtml(v.fun.genz)}">${escapeHtml(v.fun[pkGen] || "")}</div>`
+        + `<div class="pk-fun">${escapeHtml(pkBirthFun(band))}</div>`
         + `</div>`;
     }
-    function pkApplyGen() {
-      const alloc = PK_GEN_ALLOC[pkGen] || PK_GEN_ALLOC.x;
-      document.querySelectorAll("#pickleHelperBody .pk-pitch-wrap").forEach(w => { w.setAttribute("data-gen", pkGen); });
-      document.querySelectorAll("#pickleHelperBody .pk-gen-btn").forEach(b => {
-        const on = b.getAttribute("data-pk-gen") === pkGen;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
+    function pkApplyBand(animate) {
+      const band = pkBirthBand(pkBirthKey);
+      const alloc = band.alloc;
+      document.querySelectorAll("#pickleHelperBody .pk-pitch-wrap").forEach(w => { w.setAttribute("data-band", band.key); pkApplyPinVars(w, alloc); });
+      document.querySelectorAll("#pickleHelperBody .pk-band-select").forEach(s => { if (s.value !== pkBirthKey) s.value = pkBirthKey; });
+      document.querySelectorAll("#pickleHelperBody .pk-wbar").forEach(el => { el.setAttribute("aria-label", pkWbarAria(band)); });
       document.querySelectorAll("#pickleHelperBody .pk-wseg").forEach(s => { s.style.flexGrow = alloc[s.getAttribute("data-pk-pos")] || 0; });
       document.querySelectorAll("#pickleHelperBody .pk-wlegend [data-pk-pct]").forEach(el => { el.textContent = (alloc[el.getAttribute("data-pk-pct")] || 0) + "%"; });
-      document.querySelectorAll("#pickleHelperBody .pk-fun").forEach(el => { el.textContent = el.getAttribute("data-pk-fun-" + pkGen) || ""; });
+      document.querySelectorAll("#pickleHelperBody .pk-fun").forEach(el => {
+        el.textContent = pkBirthFun(band);
+        if (animate) { el.classList.remove("pk-fun-shift"); void el.offsetWidth; el.classList.add("pk-fun-shift"); }
+      });
+    }
+    function pkSetBirthBand(key) {
+      pkBirthKey = PK_BIRTH_BANDS.some(b => b.key === key) ? key : PK_BIRTH_DEFAULT;
+      try { localStorage.setItem(PK_BIRTH_LS_KEY, pkBirthKey); } catch (e) {}
+      pkApplyBand(true);
     }
     function pkSetDots(dots) {
       dots.forEach((d, i) => d.classList.toggle("on", i === pkSlide));
@@ -11586,11 +11622,10 @@ function pkBindSlides() {
       }
       fab.addEventListener("click", open);
       const phBodyEl = el("pickleHelperBody");
-      if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
-        const gb = e.target && e.target.closest ? e.target.closest("[data-pk-gen]") : null;
-        if (!gb) return;
-        pkGen = gb.getAttribute("data-pk-gen") || "x";
-        pkApplyGen();
+      if (phBodyEl) phBodyEl.addEventListener("change", (e) => {
+        const sb = e.target && e.target.closest ? e.target.closest(".pk-band-select") : null;
+        if (!sb) return;
+        pkSetBirthBand(sb.value);
       });
       // v3.10.0: 피클 미니앱(!isWeb)은 SEXY 프로파일 링크를 같은 시트 안 SEXY 카드로 이동 + 링크 복사, 웹(azc.kr/pro)은 기존 새 탭 유지
       if (phBodyEl) phBodyEl.addEventListener("click", (e) => {
@@ -12114,7 +12149,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X Pro v3.12.1`,
+        `App: AZC X Pro v3.13.0`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -12282,7 +12317,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.12.1), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.13.0), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -12725,7 +12760,7 @@ function pkBindSlides() {
     function initDisclaimerBanner() {
       const banner = document.getElementById("disclaimerBanner");
       if (!banner) return;
-      /* v3.12.1: 슬라이드 0~6 (7개) — 개수 하드코딩 없이 slides.length 로 1→2→…→7→1 순환 */
+      /* v3.13.0: 슬라이드 0~6 (7개) — 개수 하드코딩 없이 slides.length 로 1→2→…→7→1 순환 */
       const slides = Array.from(banner.querySelectorAll(".db-slide"));
       if (slides.length < 2) return;
       const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -19963,6 +19998,6 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END (mic) -->
 
-<script src="/azc-updater.js" data-azc-app="pro" data-azc-version="v3.12.1" defer></script>
+<script src="/azc-updater.js" data-azc-app="pro" data-azc-version="v3.13.0" defer></script>
 </body>
 </html>
