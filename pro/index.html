@@ -5930,7 +5930,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.10.0</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.10.1</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -6723,7 +6723,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
             <div>
               <div class="tr-menu-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</div>
-              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.10.0 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
+              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.10.1 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
             </div>
           </div>
           <span class="sheet-title-chev" aria-hidden="true">›</span>
@@ -6821,7 +6821,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.10.0 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.10.1 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -6984,7 +6984,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.10.0 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.10.1 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -7347,7 +7347,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.10.0 · ${cat.count || cat.stocks.length}종목` : "v3.10.0 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.10.1 · ${cat.count || cat.stocks.length}종목` : "v3.10.1 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -7954,7 +7954,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     /* ===== v3.10.0: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (보유종목·설정·동기화 데이터 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    var AZCX_APP_VERSION = "v3.10.0";
+    var AZCX_APP_VERSION = "v3.10.1";
     var azcxRefreshBusy = false;
     function azcxRefreshSetStatus(text) {
       var st = document.getElementById("pkRefreshStatus");
@@ -10171,7 +10171,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.10.0 Live API",
+        refreshSub: "v3.10.1 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -10199,7 +10199,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "계정 정보 복사",
         copyInfoSub: "버전·언어·통화·종목 수 정보 복사",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.10.0 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
+        forceRefreshSub: "현재 v3.10.1 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
         toastCopied: "앱 정보를 복사했어요",
         toastFeedbackSaved: "피드백을 저장했어요",
         guideBannerTitle: "한눈에 보는 AZC X Pro",
@@ -10239,7 +10239,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.10.0 Live API",
+        refreshSub: "v3.10.1 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -10266,7 +10266,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "Copy Account Info",
         copyInfoSub: "Copy version, language, currency & count",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.10.0 · Clear cache and reload (saved holdings and settings stay safe)",
+        forceRefreshSub: "Current v3.10.1 · Clear cache and reload (saved holdings and settings stay safe)",
         toastCopied: "Account info copied",
         toastFeedbackSaved: "Feedback draft saved",
         guideBannerTitle: "Explore AZC X Pro",
@@ -10306,7 +10306,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.10.0 Live API",
+        refreshSub: "v3.10.1 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -10333,7 +10333,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "アカウント情報をコピー",
         copyInfoSub: "バージョン・言語・通貨・銘柄数をコピー",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.10.0 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
+        forceRefreshSub: "現在 v3.10.1 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
         toastCopied: "情報をコピーしました",
         toastFeedbackSaved: "フィードバックを保存しました",
         guideBannerTitle: "ひと目でわかる AZC X Pro",
@@ -10427,7 +10427,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 동기화",
         btnGuide: "전체 가이드",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.10.0 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
+        forceRefreshSub: "현재 v3.10.1 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
         forceRefreshBusy: "최신 버전으로 새로고침 중...",
         inviteTip: "더 세부적인 설명은 피클을 활용하세요.",
         inviteBtn: "🎁 피클 무료 시작하기",
@@ -10509,7 +10509,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ Sync",
         btnGuide: "Full guide",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.10.0 · Clear cache and reload — your holdings and settings stay safe",
+        forceRefreshSub: "Current v3.10.1 · Clear cache and reload — your holdings and settings stay safe",
         forceRefreshBusy: "Refreshing to the latest version...",
         inviteTip: "Use Pickle for more detailed explanations.",
         inviteBtn: "🎁 Try Pickle for Free",
@@ -10591,7 +10591,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 同期",
         btnGuide: "全体ガイド",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.10.0 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
+        forceRefreshSub: "現在 v3.10.1 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
         forceRefreshBusy: "最新版に更新中...",
         inviteTip: "より詳しい説明はPickleをご利用ください。",
         inviteBtn: "🎁 Pickleを無料で始める",
@@ -11411,7 +11411,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X Pro v3.10.0`,
+        `App: AZC X Pro v3.10.1`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -11578,7 +11578,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.10.0), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.10.1), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -19249,5 +19249,6 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END (mic) -->
 
+<script src="/azc-updater.js" data-azc-app="pro" data-azc-version="v3.10.1" defer></script>
 </body>
 </html>

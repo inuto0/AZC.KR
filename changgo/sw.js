@@ -1,5 +1,5 @@
-/* 해바창고 v2.2.5 service worker — network-first with safe cache fallback (offline shell). */
-const CACHE_NAME = "azc-changgo-v2.2.5";
+/* 해바창고 v2.2.6 service worker — network-first with safe cache fallback (offline shell). */
+const CACHE_NAME = "azc-changgo-v2.2.6";
 const SCOPE_PATH = "/changgo/";
 const PRECACHE = [
   "./",
@@ -90,4 +90,10 @@ self.addEventListener("fetch", (event) => {
       )
       .catch(() => offlineResponse())
   );
+});
+
+/* 전체 업데이터(/azc-updater.js)의 SKIP_WAITING 요청 — 새 SW 즉시 활성화 */
+self.addEventListener("message", (event) => {
+  const d = event.data;
+  if (d && (d.type === "SKIP_WAITING" || d === "SKIP_WAITING")) self.skipWaiting();
 });

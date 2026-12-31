@@ -1,5 +1,5 @@
-/* 1인 사장님 비서 v1.3.2 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
-const CACHE_NAME = "azc-boss-v1.3.2";
+/* 1인 사장님 비서 v1.3.3 service worker — 앱 셸만 경량 캐시, HTML 문서는 network-first (오프라인 폴백) */
+const CACHE_NAME = "azc-boss-v1.3.3";
 const SCOPE_PATH = "/boss/";
 const SHELL = [
   "/boss/",
@@ -87,4 +87,10 @@ self.addEventListener("fetch", (event) => {
       return cached || network;
     })
   );
+});
+
+/* 전체 업데이터(/azc-updater.js)의 SKIP_WAITING 요청 — 새 SW 즉시 활성화 */
+self.addEventListener("message", (event) => {
+  const d = event.data;
+  if (d && (d.type === "SKIP_WAITING" || d === "SKIP_WAITING")) self.skipWaiting();
 });

@@ -1,5 +1,11 @@
-/* AZC X Pro v3.10.0 service worker — network-first with cache fallback (offline shell). */
-const CACHE_NAME = "azc-x-pro-v3.10.0-live-icon2";
+/* AZC X Pro v3.10.1 service worker — network-first with cache fallback (offline shell). */
+const CACHE_NAME = "azc-x-pro-v3.10.1-live-icon2";
+function offlineResponse() {
+  return new Response("오프라인 상태입니다. 잠시 후 다시 시도해 주세요.", {
+    status: 503,
+    headers: { "Content-Type": "text/plain; charset=utf-8" }
+  });
+}
 const PRECACHE = [
   "./",
   "./index.html",
@@ -56,10 +62,16 @@ self.addEventListener("fetch", (event) => {
         caches.match(req).then((cached) => {
           if (cached) return cached;
           if (req.mode === "navigate") {
-            return caches.match("./index.html");
+            return caches.match("./index.html").then((shell) => shell || offlineResponse());
           }
-          return undefined;
+          return offlineResponse();
         })
       )
   );
+});
+
+/* 전체 업데이터(/azc-updater.js)의 SKIP_WAITING 요청 — 새 SW 즉시 활성화 */
+self.addEventListener("message", (event) => {
+  const d = event.data;
+  if (d && (d.type === "SKIP_WAITING" || d === "SKIP_WAITING")) self.skipWaiting();
 });

@@ -5,7 +5,7 @@
    · network-first: 온라인이면 항상 최신 index.html·board/posts.json·notices.json 을 그대로 받는다.
    · 오프라인일 때만 마지막으로 받아 둔 메인 페이지(/)로 폴백한다.
 ============================================================================ */
-const CACHE = 'azc-root-v1';
+const CACHE = 'azc-root-v2';
 const SUBAPP_PREFIXES = ['/pro/', '/sheet/', '/chat/', '/dividend/', '/10m/', '/boss/', '/tuner/', '/piano/', '/find/', '/changgo/'];
 
 self.addEventListener('install', () => {
@@ -51,4 +51,10 @@ self.addEventListener('fetch', (event) => {
         })
     );
   }
+});
+
+/* 전체 업데이터(/azc-updater.js)의 SKIP_WAITING 요청 — 새 SW 즉시 활성화 */
+self.addEventListener("message", (event) => {
+  const d = event.data;
+  if (d && (d.type === "SKIP_WAITING" || d === "SKIP_WAITING")) self.skipWaiting();
 });

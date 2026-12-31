@@ -1,5 +1,5 @@
-/* AZC 악보집 v1.6.1 service worker — network-first with safe cache fallback (offline shell). */
-const CACHE_NAME = "azc-sheet-v1.6.1";
+/* AZC 악보집 v1.6.2 service worker — network-first with safe cache fallback (offline shell). */
+const CACHE_NAME = "azc-sheet-v1.6.2";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -88,4 +88,10 @@ self.addEventListener("fetch", (event) => {
       )
       .catch(() => offlineResponse())
   );
+});
+
+/* 전체 업데이터(/azc-updater.js)의 SKIP_WAITING 요청 — 새 SW 즉시 활성화 */
+self.addEventListener("message", (event) => {
+  const d = event.data;
+  if (d && (d.type === "SKIP_WAITING" || d === "SKIP_WAITING")) self.skipWaiting();
 });
