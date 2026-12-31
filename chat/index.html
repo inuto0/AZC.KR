@@ -1341,7 +1341,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.5.2</span>
+            <span class="ver">v1.5.3</span>
           </div>
         </div>
       </div>
@@ -1741,6 +1741,7 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.5.3 — 1위 🔒 잠금 카드 하단 CTA '1위 · Beta 무료로 보기 →' (EN See #1 free in Beta / JA 1位 · Beta 無料で見る) · 오늘의 픽 1위 잠금 칩도 '🔒 1위 · Beta 무료로 보기 →' · 잠금 행·CTA·칩 링크를 AZC X Pro 리그 탭 직행(국대 ?tab=league&tier=nat · 1부 &tier=t1 · 2부 &tier=t2 · 고득점·배당률·저평가·PS/P3/PX/PY·Δ 급상승 등 ?tab=league) · GA4 haeba_pro_cta_click 유지 · 1위 DOM 누출 0건 · sw haeba-v1.5.3 · versions.json/index APP 01 v1.5.3
        해바주식 · v1.5.2 — 🌻 상단 promo-bar에 꿀팁 슬라이드 '해바주식으로 10초 만에 저평가 종목 찾는 법' 추가 (data-key="haeba_tip" · data-badge="꿀팁" · https://www.azc.kr/board/?post=2026-12-30-tip-haeba-stock-10s 새 탭 · GA4 house_promo_click target haeba_tip · 7개 슬라이드 교대: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 꿀팁 → 광고 문의) · KO '해바주식으로 10초 만에 저평가 종목 찾는 법' / EN 'Find Undervalued Stocks in 10s' (Tip) / JA '10秒で割安銘柄を見つける方法' (ヒント) · sw haeba-v1.5.2 · versions.json/index APP 01 v1.5.2
        해바주식 · v1.5.0 — 🎡 10일 주기(KST 날짜 끝자리) 자동 교대 '오늘의 픽' TOP 5 (오늘 브리핑 카드의 국대 TOP 5 자리): 1일·11·21·31 🛡️ PS(안정·S) · 2 🚀 P3(성장·E) · 3 💰 PX(배당·X) · 4 📈 PY(수익·Y) · 5 ⚽ 국대 · 6 🏆 1부 리그 · 7 🥈 2부 리그 · 8 🔎 저평가(상승여력) · 9 📊 전월비 Δ 급상승(Δ 양수만·내림차순) · 0(10·20·30) 💰 고배당률 — KST 날짜로 자동 계산(URL 파라미터 없음) · 작은 배지 '오늘의 픽 · 10일 주기 N/10' · 10개 슬롯 모두 1위 자리는 '🔒 1위 · Pro' 블러 잠금 칩(가림용 더미 blur(5px) · 실제 1위 종목명·점수·등급 DOM 비노출 · 클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위는 기존 노란 칩 그대로 공개(누르면 종목 카드) · 최신 반영 종목 영역 불변 · KO/EN/JA 문구 · sw haeba-v1.5.0 · versions.json/index APP 01 v1.5.0
        해바주식 · v1.4.17 — 🔒 랭킹·맛보기 카드 1위 잠금 + 2~5위 공개: 고득점 TOP 5 · 배당률 TOP 5 · 저평가 종목 TOP 5 · 국대/1부/2부 리스트 맛보기 TOP 5의 1위 자리는 실제 종목명·티커·점수·등급을 DOM·텍스트에 넣지 않고(가림용 더미 블러 filter: blur(5px) · user-select: none) '🔒 1위 · AZC X Pro에서 확인' 잠금 행으로 표시(클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위 4종목은 기존 그대로 선명하게 공개 · 하단 CTA 'AZC X Pro에서 1위·전체 보기 →' (EN See #1 and all in AZC X Pro / JA AZC X Proで1位・全体を見る) · KO/EN/JA 문구 · AZC X Pro(/pro/) 통합 검색은 그대로(회원은 1위 포함 전체) · sw haeba-v1.4.17 · versions.json/index APP 01 v1.4.17
@@ -1783,6 +1784,14 @@
     var IS_MINI = MODE === "mini";
     var API_URL = "https://script.google.com/macros/s/AKfycbwlgXPhr4Ph5dRogSuCoQ2tYCKQTi6L8eeG9CZbIFIqS_cWpy2R4V1oP4ZSQKphY20L/exec";
     var PRO_URL = "https://www.azc.kr/pro/";
+    /* v1.5.3 — 1위 잠금 카드 CTA는 AZC X Pro 리그 탭 직행(?tab=league · 국대/1부/2부는 &tier=nat|t1|t2) */
+    var PRO_LEAGUE_URL = "https://www.azc.kr/pro/?tab=league";
+    function proLeagueUrl(tier) {
+      if (tier === "nat") return PRO_LEAGUE_URL + "&tier=nat";
+      if (tier === "t1") return PRO_LEAGUE_URL + "&tier=t1";
+      if (tier === "t2") return PRO_LEAGUE_URL + "&tier=t2";
+      return PRO_LEAGUE_URL;
+    }
     var BETA_URL = "https://www.azc.kr/beta100.html";
     var CHAT_URL = "https://www.azc.kr/chat/";
     var FEEDBACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&entry.1775273684=%ED%95%B4%EB%B0%94&entry.1774707205=%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88";
@@ -2875,10 +2884,12 @@
       return haebaL("오늘의 픽 · 10일 주기 " + slotNo + "/10", "Today's pick · 10-day cycle " + slotNo + "/10", "今日のピック · 10日周期 " + slotNo + "/10");
     }
     /* 1위 자리 칩 — 🔒 블러 잠금: 실제 1위 종목명·티커·점수·등급은 DOM에 넣지 않고 가림용 블러 더미만 둔다 · 클릭 시 AZC X Pro 새 탭 + GA4 haeba_pro_cta_click(target rank1) */
-    function dailyLockChipHtml() {
+    function dailyLockChipHtml(slotKey) {
       var dummy = haebaL("종목명 · 점수 · 등급", "Name · score · grade", "銘柄名・スコア・グレード");
-      var label = haebaL("🔒 1위 · Pro", "🔒 #1 · Pro", "🔒 1位 · Pro");
-      return '<a class="suggest-chip pick-chip group-chip daily-lock-chip" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer" data-pro-cta="rank1">'
+      var label = haebaL("🔒 1위 · Beta 무료로 보기 →", "🔒 See #1 free in Beta →", "🔒 1位 · Beta 無料で見る →");
+      /* v1.5.3 — 오늘의 픽 슬롯: 국대 → tier=nat · 1부 → tier=t1 · 2부 → tier=t2 · 그 외 → ?tab=league */
+      var tier = slotKey === "nat" ? "nat" : (slotKey === "d1" ? "t1" : (slotKey === "d2" ? "t2" : ""));
+      return '<a class="suggest-chip pick-chip group-chip daily-lock-chip" href="' + proLeagueUrl(tier) + '" target="_blank" rel="noopener noreferrer" data-pro-cta="rank1">'
         + '<span class="dl-dummy" aria-hidden="true">' + esc(dummy) + '</span>'
         + '<span class="dl-label">' + esc(label) + '</span></a>';
     }
@@ -2922,7 +2933,7 @@
       var dp = dailyPickFor(d);
       var topTitle = dailyPickTitle(dp.key);
       var topCount = dailyPickSub(dp.key, dp.total, dp.top5.length);
-      var topChips = (dp.top5.length ? dailyLockChipHtml() : "")
+      var topChips = (dp.top5.length ? dailyLockChipHtml(dp.key) : "")
         + dp.top5.slice(1).map(function (s) { return groupChipHtml(s, false); }).join("");
       var topSec = '<div class="brf-sec" data-brf-sec="top" data-brf-slot="' + dp.digit + '" data-brf-pick="' + esc(dp.key) + '">'
         + '<div class="brf-sec-head brf-day-head"><div class="brf-sec-head-l">'
@@ -3688,10 +3699,10 @@
         + '</div>');
     }
     /* v1.4.17 — 1위 잠금 행: 실제 1위 종목명·티커·점수·등급은 DOM·텍스트에 넣지 않는다(가림용 블러 더미만) · 클릭 시 AZC X Pro 새 탭 + GA4 haeba_pro_cta_click */
-    function lockFirstRowHtml() {
+    function lockFirstRowHtml(tier) {
       var dummy = haebaL("1위 종목 · 점수 · 등급", "No.1 stock · score · grade", "1位の銘柄・スコア・グレード");
       var label = haebaL("1위 · AZC X Pro에서 확인", "#1 · See it in AZC X Pro", "1位 · AZC X Proで確認");
-      return '<li><a class="lc-row lc-row-lock" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer" data-pro-cta="rank1">'
+      return '<li><a class="lc-row lc-row-lock" href="' + proLeagueUrl(tier) + '" target="_blank" rel="noopener noreferrer" data-pro-cta="rank1">'
         + '<span class="lc-rank lc-rank-lock" aria-hidden="true">🔒</span>'
         + '<span class="lc-lock-body">'
         +   '<span class="lc-lock-dummy" aria-hidden="true">' + esc(dummy) + '</span>'
@@ -3699,9 +3710,10 @@
         + '</span>'
         + '</a></li>';
     }
-    function proLockCtaHtml() {
-      var label = haebaL("AZC X Pro에서 1위·전체 보기", "See #1 and all in AZC X Pro", "AZC X Proで1位・全体を見る");
-      return '<a class="lc-cta lc-cta-lock" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer" data-pro-cta="cta">' + esc(label) + ' <span class="chev" aria-hidden="true">→</span></a>';
+    function proLockCtaHtml(tier) {
+      /* v1.5.3 — 1위 잠금 카드 하단 CTA: '1위 · Beta 무료로 보기 →' · AZC X Pro 리그 탭 직행 */
+      var label = haebaL("1위 · Beta 무료로 보기", "See #1 free in Beta", "1位 · Beta 無料で見る");
+      return '<a class="lc-cta lc-cta-lock" href="' + proLeagueUrl(tier) + '" target="_blank" rel="noopener noreferrer" data-pro-cta="cta">' + esc(label) + ' <span class="chev" aria-hidden="true">→</span></a>';
     }
     function lockFootText() {
       return haebaL("2~5위 행을 누르면 종목 카드가 열려. 1위는 AZC X Pro에서 확인할 수 있어.", "Tap rows 2–5 to open the stock card. No.1 is available in AZC X Pro.", "2〜5位の行を押すと銘柄カードが開きます。1位はAZC X Proで確認できます。");
@@ -3709,7 +3721,7 @@
     function listCardHtml(opts) {
       var rows = opts.rows || [];
       var lockFirst = !!opts.lockFirst && rows.length > 0;   /* v1.4.17 — 1위 잠금 + 2~5위 공개 */
-      var rowsHtml = (lockFirst ? lockFirstRowHtml() : "")
+      var rowsHtml = (lockFirst ? lockFirstRowHtml(opts.tier) : "")
         + rows.slice(lockFirst ? 1 : 0).map(function (r, i) {
             var s = r.stock;
             return '<li><button class="lc-row" type="button" data-stock-name="' + esc(s.name) + '">'
@@ -3727,7 +3739,7 @@
         +   (opts.sub ? '<span class="lc-sub">' + esc(opts.sub) + '</span>' : '')
         +   '<ol class="lc-rows">' + rowsHtml + '</ol>'
         +   (opts.foot ? '<div class="lc-foot">' + esc(opts.foot) + '</div>' : "")
-        +   (opts.ctaHtml || (lockFirst ? proLockCtaHtml() : proLinkHtml()))
+        +   (opts.ctaHtml || (lockFirst ? proLockCtaHtml(opts.tier) : proLinkHtml()))
         + '</div>';
     }
     /* v1.4.12 — 카탈로그가 최신으로 바뀌면 다시 그릴 수 있게 rebuild 함수를 가진 목록 카드를 기억한다 */
@@ -4484,6 +4496,7 @@
       var TEASER = 5;
       var label = league === "nat" ? "⚽ 국대" : (league === "d1" ? "🏆 1부 리그" : "🥈 2부 리그");
       var name = league === "nat" ? "국대" : (league === "d1" ? "1부 리그" : "2부 리그");
+      var tier = league === "nat" ? "nat" : (league === "d1" ? "t1" : "t2");   /* v1.5.3 — Pro 리그 탭 직행 tier */
       function build() {
         var st = leagueListStats(league);
         var arr = st.list;
@@ -4504,8 +4517,9 @@
             return { stock: s, right: '<span class="lc-tk">' + esc(s.ticker) + '</span>' + rightScoreHtml(s) };
           }),
           lockFirst: true,
+          tier: tier,
           foot: lockFootText(),
-          ctaHtml: proLockCtaHtml(),
+          ctaHtml: proLockCtaHtml(tier),
           rebuild: build
         };
       }
@@ -5867,7 +5881,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.5.2";
+  var APP_VERSION = "v1.5.3";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -6207,6 +6221,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.5.2" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.5.3" defer></script>
 </body>
 </html>
