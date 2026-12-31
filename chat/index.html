@@ -817,6 +817,9 @@
     .lc-cta { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; text-decoration: none; text-align: center; }
     .lc-cta:active { opacity: 0.72; }
     .lc-cta .chev { font-size: 16px; line-height: 1; }
+    /* v1.5.4 — 배당 답변 카드 하단 '🧮 월 배당 목표 계산하기 →' 역링크 (배당금월급계산기) */
+    .lc-calc-link { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; box-sizing: border-box; min-height: 40px; margin-top: 8px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font-size: 12.5px; font-weight: 800; text-decoration: none; text-align: center; }
+    .lc-calc-link:active { opacity: 0.72; }
     /* v1.4.17 — 1위 잠금 행(🔒 1위 · AZC X Pro에서 확인): 실제 1위 데이터는 DOM에 없음 · 가림용 더미(blur 5px · user-select none) + AZC X Pro 전환 링크 */
     .lc-row-lock { text-decoration: none; background: linear-gradient(135deg, rgba(245, 179, 1, 0.20), rgba(245, 179, 1, 0.07)); border: 1.5px dashed rgba(180, 83, 9, 0.45); }
     .lc-row-lock:active { transform: scale(0.985); }
@@ -1341,7 +1344,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.5.3</span>
+            <span class="ver">v1.5.4</span>
           </div>
         </div>
       </div>
@@ -1741,6 +1744,7 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.5.4 — 🔗 배당 3종 시너지 루프: /chat/?q=배당 등 ?q= 쿼리 자동 질문 실행(URLSearchParams → 텍스트 처리 · 제어문자·<> 제거 · 60자 제한 · esc · 입력창에 넣고 즉시 질문) → 배당률 TOP 5 카드 자동 표시 · 배당 관련 답변 카드(배당률 TOP 5 · ETF 배당률 TOP 5) 하단에 '🧮 월 배당 목표 계산하기 →' 링크(https://www.azc.kr/dividend/ · GA4 haeba_to_dividend_click) · sw haeba-v1.5.4 · versions.json/index APP 01 v1.5.4
        해바주식 · v1.5.3 — 1위 🔒 잠금 카드 하단 CTA '1위 · Beta 무료로 보기 →' (EN See #1 free in Beta / JA 1位 · Beta 無料で見る) · 오늘의 픽 1위 잠금 칩도 '🔒 1위 · Beta 무료로 보기 →' · 잠금 행·CTA·칩 링크를 AZC X Pro 리그 탭 직행(국대 ?tab=league&tier=nat · 1부 &tier=t1 · 2부 &tier=t2 · 고득점·배당률·저평가·PS/P3/PX/PY·Δ 급상승 등 ?tab=league) · GA4 haeba_pro_cta_click 유지 · 1위 DOM 누출 0건 · sw haeba-v1.5.3 · versions.json/index APP 01 v1.5.3
        해바주식 · v1.5.2 — 🌻 상단 promo-bar에 꿀팁 슬라이드 '해바주식으로 10초 만에 저평가 종목 찾는 법' 추가 (data-key="haeba_tip" · data-badge="꿀팁" · https://www.azc.kr/board/?post=2026-12-30-tip-haeba-stock-10s 새 탭 · GA4 house_promo_click target haeba_tip · 7개 슬라이드 교대: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 꿀팁 → 광고 문의) · KO '해바주식으로 10초 만에 저평가 종목 찾는 법' / EN 'Find Undervalued Stocks in 10s' (Tip) / JA '10秒で割安銘柄を見つける方法' (ヒント) · sw haeba-v1.5.2 · versions.json/index APP 01 v1.5.2
        해바주식 · v1.5.0 — 🎡 10일 주기(KST 날짜 끝자리) 자동 교대 '오늘의 픽' TOP 5 (오늘 브리핑 카드의 국대 TOP 5 자리): 1일·11·21·31 🛡️ PS(안정·S) · 2 🚀 P3(성장·E) · 3 💰 PX(배당·X) · 4 📈 PY(수익·Y) · 5 ⚽ 국대 · 6 🏆 1부 리그 · 7 🥈 2부 리그 · 8 🔎 저평가(상승여력) · 9 📊 전월비 Δ 급상승(Δ 양수만·내림차순) · 0(10·20·30) 💰 고배당률 — KST 날짜로 자동 계산(URL 파라미터 없음) · 작은 배지 '오늘의 픽 · 10일 주기 N/10' · 10개 슬롯 모두 1위 자리는 '🔒 1위 · Pro' 블러 잠금 칩(가림용 더미 blur(5px) · 실제 1위 종목명·점수·등급 DOM 비노출 · 클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위는 기존 노란 칩 그대로 공개(누르면 종목 카드) · 최신 반영 종목 영역 불변 · KO/EN/JA 문구 · sw haeba-v1.5.0 · versions.json/index APP 01 v1.5.0
@@ -3718,6 +3722,12 @@
     function lockFootText() {
       return haebaL("2~5위 행을 누르면 종목 카드가 열려. 1위는 AZC X Pro에서 확인할 수 있어.", "Tap rows 2–5 to open the stock card. No.1 is available in AZC X Pro.", "2〜5位の行を押すと銘柄カードが開きます。1位はAZC X Proで確認できます。");
     }
+    /* v1.5.4 — 배당 관련 답변 카드 하단: 🧮 월 배당 목표 계산하기 → 배당금월급계산기(/dividend/) */
+    var DIVIDEND_URL = "https://www.azc.kr/dividend/";
+    function dividendCalcLinkHtml() {
+      var label = haebaL("🧮 월 배당 목표 계산하기 →", "🧮 Calculate my monthly dividend goal →", "🧮 月配当目標を計算する →");
+      return '<a class="lc-calc-link" href="' + DIVIDEND_URL + '" target="_blank" rel="noopener noreferrer" data-haeba-dividend="1">' + esc(label) + '</a>';
+    }
     function listCardHtml(opts) {
       var rows = opts.rows || [];
       var lockFirst = !!opts.lockFirst && rows.length > 0;   /* v1.4.17 — 1위 잠금 + 2~5위 공개 */
@@ -3740,6 +3750,7 @@
         +   '<ol class="lc-rows">' + rowsHtml + '</ol>'
         +   (opts.foot ? '<div class="lc-foot">' + esc(opts.foot) + '</div>' : "")
         +   (opts.ctaHtml || (lockFirst ? proLockCtaHtml(opts.tier) : proLinkHtml()))
+        +   (opts.dividendCalc ? dividendCalcLinkHtml() : "")
         + '</div>';
     }
     /* v1.4.12 — 카탈로그가 최신으로 바뀌면 다시 그릴 수 있게 rebuild 함수를 가진 목록 카드를 기억한다 */
@@ -3839,7 +3850,7 @@
       function build() {
         var r = rankingRows(kind);
         if (!r.length) return null;
-        return { title: titles[kind] || titles.high, sub: recentRangeLabel(), asof: asOfLabel(), rows: r, lockFirst: lockFirst, foot: lockFirst ? lockFootText() : "행을 누르면 종목 카드가 열려.", rebuild: build };
+        return { title: titles[kind] || titles.high, sub: recentRangeLabel(), asof: asOfLabel(), rows: r, lockFirst: lockFirst, dividendCalc: kind === "dividend", foot: lockFirst ? lockFootText() : "행을 누르면 종목 카드가 열려.", rebuild: build };
       }
       var opts = build();
       if (!opts) { botText("조건에 맞는 종목을 찾지 못했어."); return; }
@@ -3967,6 +3978,7 @@
         sub: sub,
         asof: asOfLabel(),
         rows: top.map(function (s) { return { stock: s, right: rightFn(s) }; }),
+        dividendCalc: q.kind === "dividend",
         foot: "행을 누르면 종목 카드가 열려."
       });
     }
@@ -4816,6 +4828,29 @@
       }
     }
 
+    /* ---------- v1.5.4: ?q= 자동 질문 실행 (텍스트 처리 · XSS 방지 · 60자 제한) ---------- */
+    var URL_Q_MAX = 60;
+    function sanitizeUrlQuery(raw) {
+      var s = String(raw == null ? "" : raw);
+      s = s.replace(/[\u0000-\u001F\u007F<>]/g, " ").replace(/\s+/g, " ").trim();
+      if (s.length > URL_Q_MAX) s = s.slice(0, URL_Q_MAX).trim();
+      return s;
+    }
+    function autoRunUrlQuery() {
+      try {
+        var sp = new URLSearchParams(location.search || "");
+        var raw = sp.get("q");
+        if (!raw) return;
+        var q = sanitizeUrlQuery(raw);
+        if (!q) return;
+        var inp = $("chatInput");
+        if (inp) inp.value = q;
+        setTimeout(function () {
+          if (inp && inp.value === q) inp.value = "";
+          submitUserText(q);
+        }, 350);
+      } catch (e) {}
+    }
     /* ---------- submit flow ---------- */
     async function submitUserText(raw, opts) {
       var text = String(raw == null ? "" : raw).trim();
@@ -5611,6 +5646,7 @@
       bindEvents();
       syncInstallUi();
       updateMeta();
+      autoRunUrlQuery();
 
       if (IS_MINI) {
         refreshMiniCatalog(false).then(function () { checkPendingWatches({ useCurrent: true }); });
@@ -5782,6 +5818,12 @@
           if (shareMsg) shareStockText(shareMsg);
           return;
         }
+        var dvCalcLink = t.closest("[data-haeba-dividend]");
+        if (dvCalcLink) {
+          /* v1.5.4 — 배당 답변 카드 → 배당금월급계산기(/dividend/) 역링크 클릭 */
+          try { if (typeof gtag === "function") gtag("event", "haeba_to_dividend_click", { target: "dividend_calc", link_url: dvCalcLink.getAttribute("href") || DIVIDEND_URL }); } catch (e) {}
+          return;
+        }
         var proCta = t.closest("[data-pro-cta]");
         if (proCta) {
           /* v1.4.17 — 1위 잠금 행 · 1위·전체 보기 CTA → AZC X Pro 새 탭 이동(기본 동작 유지) + GA4 클릭 이벤트 */
@@ -5881,7 +5923,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.5.3";
+  var APP_VERSION = "v1.5.4";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -6221,6 +6263,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.5.3" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.5.4" defer></script>
 </body>
 </html>
