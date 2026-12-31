@@ -1341,7 +1341,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.5.1</span>
+            <span class="ver">v1.5.2</span>
           </div>
         </div>
       </div>
@@ -1351,7 +1351,7 @@
     </header>
 
 
-    <!-- Top promo bar — 1순위 🏆 AZC BETA AWARDS 2027 + 코스피·코스닥 지수 + AZC 소식 6개 슬라이드 교대 (v1.4.16) -->
+    <!-- Top promo bar — 1순위 🏆 AZC BETA AWARDS 2027 + 코스피·코스닥 지수 + AZC 소식 7개 슬라이드 교대 (v1.5.2) -->
     <div class="promo-bar" id="promoBar" role="complementary" aria-label="AZC 어워드 소식과 코스피·코스닥 지수">
       <a class="promo-link" id="promoLink" href="#kospi" data-slide="kospi">
         <span class="promo-badge" id="promoBadge" aria-hidden="true">코스피</span>
@@ -1379,6 +1379,11 @@
           <span class="promo-slide" data-key="sheet" data-badge="AZC" data-href="https://www.azc.kr/sheet/" aria-hidden="true">
             <span class="promo-text">무료 피아노 악보·메트로놈·연습장</span>
             <b class="promo-cta">AZC 악보집</b>
+            <span class="promo-go" aria-hidden="true">›</span>
+          </span>
+          <span class="promo-slide" data-key="haeba_tip" data-badge="꿀팁" data-href="https://www.azc.kr/board/?post=2026-12-30-tip-haeba-stock-10s" aria-hidden="true">
+            <span class="promo-text">해바주식으로 10초 만에</span>
+            <b class="promo-cta">저평가 종목 찾는 법</b>
             <span class="promo-go" aria-hidden="true">›</span>
           </span>
           <span class="promo-slide" data-key="ad_inquiry" data-badge="제휴" data-href="https://www.azc.kr/ad.html" aria-hidden="true">
@@ -1410,6 +1415,30 @@
         var timer = null;
         var idx = 0;
         var marketFetchedAt = 0;
+
+        /* v1.5.2 — 꿀팁 슬라이드(haeba_tip) KO/EN/JA 문구 (documentElement.lang 기준 · haebaL 과 같은 규칙) */
+        var TIP_L10N = {
+          ko: { badge: "꿀팁", text: "해바주식으로 10초 만에", cta: "저평가 종목 찾는 법" },
+          en: { badge: "Tip", text: "Find Undervalued Stocks", cta: "in 10s" },
+          ja: { badge: "ヒント", text: "10秒で", cta: "割安銘柄を見つける方法" }
+        };
+        function promoLang() {
+          try {
+            var l = String(document.documentElement.lang || "ko").toLowerCase().slice(0, 2);
+            if (l === "en" || l === "ja") return l;
+          } catch (e) {}
+          return "ko";
+        }
+        function applyTipLang() {
+          var tip = link.querySelector('.promo-slide[data-key="haeba_tip"]');
+          if (!tip) return;
+          var d = TIP_L10N[promoLang()] || TIP_L10N.ko;
+          var tx = tip.querySelector(".promo-text");
+          var ct = tip.querySelector(".promo-cta");
+          if (tx) tx.textContent = d.text;
+          if (ct) ct.textContent = d.cta;
+          tip.setAttribute("data-badge", d.badge);
+        }
 
         /* ---- 코스피·코스닥 지수 렌더 (실제 값만 표시 · 실패 시 빌드 시점 인라인 폴백 유지) ---- */
         function fmtPrice(v) {
@@ -1478,6 +1507,7 @@
         function apply(i) {
           if (!slides.length) return;
           idx = (i + slides.length) % slides.length;
+          applyTipLang();
           slides.forEach(function (el, n) {
             var on = n === idx;
             el.classList.toggle("is-on", on);
@@ -1534,6 +1564,12 @@
           ev.stopPropagation();
           close();
         });
+        /* v1.5.2 — 문서 언어(lang)가 바뀌면 꿀팁 슬라이드 문구·배지도 즉시 갱신 */
+        try {
+          if (typeof MutationObserver === "function") {
+            new MutationObserver(function () { apply(idx); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+          }
+        } catch (e) {}
         link.addEventListener("click", function (ev) {
           var s = slides[idx];
           var key = (s && s.getAttribute("data-key")) || "";
@@ -1705,6 +1741,7 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.5.2 — 🌻 상단 promo-bar에 꿀팁 슬라이드 '해바주식으로 10초 만에 저평가 종목 찾는 법' 추가 (data-key="haeba_tip" · data-badge="꿀팁" · https://www.azc.kr/board/?post=2026-12-30-tip-haeba-stock-10s 새 탭 · GA4 house_promo_click target haeba_tip · 7개 슬라이드 교대: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 꿀팁 → 광고 문의) · KO '해바주식으로 10초 만에 저평가 종목 찾는 법' / EN 'Find Undervalued Stocks in 10s' (Tip) / JA '10秒で割安銘柄を見つける方法' (ヒント) · sw haeba-v1.5.2 · versions.json/index APP 01 v1.5.2
        해바주식 · v1.5.0 — 🎡 10일 주기(KST 날짜 끝자리) 자동 교대 '오늘의 픽' TOP 5 (오늘 브리핑 카드의 국대 TOP 5 자리): 1일·11·21·31 🛡️ PS(안정·S) · 2 🚀 P3(성장·E) · 3 💰 PX(배당·X) · 4 📈 PY(수익·Y) · 5 ⚽ 국대 · 6 🏆 1부 리그 · 7 🥈 2부 리그 · 8 🔎 저평가(상승여력) · 9 📊 전월비 Δ 급상승(Δ 양수만·내림차순) · 0(10·20·30) 💰 고배당률 — KST 날짜로 자동 계산(URL 파라미터 없음) · 작은 배지 '오늘의 픽 · 10일 주기 N/10' · 10개 슬롯 모두 1위 자리는 '🔒 1위 · Pro' 블러 잠금 칩(가림용 더미 blur(5px) · 실제 1위 종목명·점수·등급 DOM 비노출 · 클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위는 기존 노란 칩 그대로 공개(누르면 종목 카드) · 최신 반영 종목 영역 불변 · KO/EN/JA 문구 · sw haeba-v1.5.0 · versions.json/index APP 01 v1.5.0
        해바주식 · v1.4.17 — 🔒 랭킹·맛보기 카드 1위 잠금 + 2~5위 공개: 고득점 TOP 5 · 배당률 TOP 5 · 저평가 종목 TOP 5 · 국대/1부/2부 리스트 맛보기 TOP 5의 1위 자리는 실제 종목명·티커·점수·등급을 DOM·텍스트에 넣지 않고(가림용 더미 블러 filter: blur(5px) · user-select: none) '🔒 1위 · AZC X Pro에서 확인' 잠금 행으로 표시(클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위 4종목은 기존 그대로 선명하게 공개 · 하단 CTA 'AZC X Pro에서 1위·전체 보기 →' (EN See #1 and all in AZC X Pro / JA AZC X Proで1位・全体を見る) · KO/EN/JA 문구 · AZC X Pro(/pro/) 통합 검색은 그대로(회원은 1위 포함 전체) · sw haeba-v1.4.17 · versions.json/index APP 01 v1.4.17
        해바주식 · v1.4.16 — 🏆 상단 promo-bar 1순위(첫 슬라이드)에 '🏆 AZC BETA AWARDS 2027' 추가 (data-key="beta_awards" · data-badge="어워드" · 새 탭 이동 · GA4 house_promo_click target beta_awards · 슬라이드 순서: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 광고 문의) · 사용자 표시 문구 AZC X Pro 대소문자 표기 통일 · 🔎 저평가 종목 발굴 의도 추가("저평가 종목 30초 만에 발굴해 줘"·"저평가 종목 추천"·"저평가 발굴"·"안전마진 큰 종목" → Base 공정가 대비 상승여력 TOP 5) · ⚽ 국대/1부/2부 리스트 맛보기(상위 5종목 + AZC X Pro에서 전체 보기 CTA) · 음성 오타 "리프트"→"리스트" 정규화 · sw haeba-v1.4.16 · versions.json/index APP 01 v1.4.16
@@ -5830,7 +5867,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.5.1";
+  var APP_VERSION = "v1.5.2";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -6170,6 +6207,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.5.1" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.5.2" defer></script>
 </body>
 </html>
