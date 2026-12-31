@@ -1,7 +1,7 @@
 {
-  "name": "해바창고",
-  "short_name": "해바창고",
-  "description": "넣고 · 빼고 · 옮기고 · 찾기 — 집 안 물건·비품 위치 1초 관리. 해바창고 (Haeba Changgo) · 100% 기기 로컬 저장.",
+  "name": "해바박스",
+  "short_name": "해바박스",
+  "description": "넣고 · 빼고 · 옮기고 · 찾기 — 집 안 물건·비품 위치 1초 관리. 해바박스 (Haeba Box) · 100% 기기 로컬 저장.",
   "id": "/changgo/",
   "start_url": "/changgo/",
   "scope": "/changgo/",
