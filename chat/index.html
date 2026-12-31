@@ -525,12 +525,14 @@
     .brf-sec-title { font-size: 12.5px; font-weight: 800; line-height: 1.4; color: var(--accent); min-width: 0; }
     .brf-sec-count { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--faint); white-space: nowrap; }
     .brf-sec .suggest-row { padding-left: 0; }
-    /* ===== v1.5.0 — 요일별(KST) 자동 교대 '오늘의 픽' TOP 5 (요일 힌트 배지 · 1위 잠금 칩) ===== */
+    /* ===== v1.5.0 — 10일 주기(KST 날짜 끝자리) 자동 교대 '오늘의 픽' TOP 5 (주기 배지 · 1위 🔒 블러 잠금 칩) ===== */
     .brf-sec-head.brf-day-head { align-items: flex-end; }
     .brf-sec-head-l { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
     .brf-day-badge { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; line-height: 1.3; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); letter-spacing: -0.01em; white-space: nowrap; }
-    .suggest-chip.daily-lock-chip { display: inline-flex; align-items: center; text-decoration: none; background: linear-gradient(135deg, rgba(245, 179, 1, 0.26), rgba(245, 179, 1, 0.10)); border: 1.5px dashed rgba(180, 83, 9, 0.45); color: var(--accent); }
+    .suggest-chip.daily-lock-chip { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; background: linear-gradient(135deg, rgba(245, 179, 1, 0.26), rgba(245, 179, 1, 0.10)); border: 1.5px dashed rgba(180, 83, 9, 0.45); color: var(--accent); }
     .suggest-chip.daily-lock-chip:active { transform: scale(0.97); opacity: 0.8; }
+    .suggest-chip .dl-dummy { display: inline-block; max-width: 96px; font-size: 12px; font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--quiet); filter: blur(5px); -webkit-filter: blur(5px); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; opacity: 0.55; }
+    .suggest-chip .dl-label { display: inline-block; white-space: nowrap; }
     @media (prefers-color-scheme: dark) {
       .suggest-chip.daily-lock-chip { border-color: rgba(251, 191, 36, 0.42); }
     }
@@ -1703,7 +1705,7 @@
     "use strict";
 
     /* ============================================================
-       해바주식 · v1.5.0 — 🎡 요일별(KST) 자동 교대 '오늘의 픽' TOP 5 (오늘 브리핑 카드의 국대 TOP 5 자리): 일 2부 리그 · 월 🛡️ PS(안정·S) · 화 🚀 P3(성장·E) · 수 💰 PX(배당·X) · 목 📈 PY(수익·Y) · 금 ⚽ 국대 · 토 🏆 1부 리그 — KST 날짜로 자동 계산(URL 파라미터 없음) · 작은 요일 힌트 배지 '오늘의 픽 · 목요일' · 1위 자리는 '🔒 1위 · Pro' 잠금 칩(실제 1위 종목명·점수·등급 DOM 비노출 · 클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위는 기존 노란 칩 그대로 공개(누르면 종목 카드) · 최신 반영 종목 영역 불변 · KO/EN/JA 문구 · sw haeba-v1.5.0 · versions.json/index APP 01 v1.5.0
+       해바주식 · v1.5.0 — 🎡 10일 주기(KST 날짜 끝자리) 자동 교대 '오늘의 픽' TOP 5 (오늘 브리핑 카드의 국대 TOP 5 자리): 1일·11·21·31 🛡️ PS(안정·S) · 2 🚀 P3(성장·E) · 3 💰 PX(배당·X) · 4 📈 PY(수익·Y) · 5 ⚽ 국대 · 6 🏆 1부 리그 · 7 🥈 2부 리그 · 8 🔎 저평가(상승여력) · 9 📊 전월비 Δ 급상승(Δ 양수만·내림차순) · 0(10·20·30) 💰 고배당률 — KST 날짜로 자동 계산(URL 파라미터 없음) · 작은 배지 '오늘의 픽 · 10일 주기 N/10' · 10개 슬롯 모두 1위 자리는 '🔒 1위 · Pro' 블러 잠금 칩(가림용 더미 blur(5px) · 실제 1위 종목명·점수·등급 DOM 비노출 · 클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위는 기존 노란 칩 그대로 공개(누르면 종목 카드) · 최신 반영 종목 영역 불변 · KO/EN/JA 문구 · sw haeba-v1.5.0 · versions.json/index APP 01 v1.5.0
        해바주식 · v1.4.17 — 🔒 랭킹·맛보기 카드 1위 잠금 + 2~5위 공개: 고득점 TOP 5 · 배당률 TOP 5 · 저평가 종목 TOP 5 · 국대/1부/2부 리스트 맛보기 TOP 5의 1위 자리는 실제 종목명·티커·점수·등급을 DOM·텍스트에 넣지 않고(가림용 더미 블러 filter: blur(5px) · user-select: none) '🔒 1위 · AZC X Pro에서 확인' 잠금 행으로 표시(클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위 4종목은 기존 그대로 선명하게 공개 · 하단 CTA 'AZC X Pro에서 1위·전체 보기 →' (EN See #1 and all in AZC X Pro / JA AZC X Proで1位・全体を見る) · KO/EN/JA 문구 · AZC X Pro(/pro/) 통합 검색은 그대로(회원은 1위 포함 전체) · sw haeba-v1.4.17 · versions.json/index APP 01 v1.4.17
        해바주식 · v1.4.16 — 🏆 상단 promo-bar 1순위(첫 슬라이드)에 '🏆 AZC BETA AWARDS 2027' 추가 (data-key="beta_awards" · data-badge="어워드" · 새 탭 이동 · GA4 house_promo_click target beta_awards · 슬라이드 순서: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 광고 문의) · 사용자 표시 문구 AZC X Pro 대소문자 표기 통일 · 🔎 저평가 종목 발굴 의도 추가("저평가 종목 30초 만에 발굴해 줘"·"저평가 종목 추천"·"저평가 발굴"·"안전마진 큰 종목" → Base 공정가 대비 상승여력 TOP 5) · ⚽ 국대/1부/2부 리스트 맛보기(상위 5종목 + AZC X Pro에서 전체 보기 CTA) · 음성 오타 "리프트"→"리스트" 정규화 · sw haeba-v1.4.16 · versions.json/index APP 01 v1.4.16
        해바주식 · v1.4.15 — 🏷️ 앱 표시 이름 '해바' → '해바주식' (EN Haeba Stock · JA ヘバ株式): 헤더 제목·히어로·<title>·OG/Twitter·apple-mobile-web-app-title·매니페스트(name·short_name)·입력창 placeholder·≡ 메뉴(공유 라벨·홈 화면 아이콘 안내)·설치/공유/서비스 FAQ·공유 제목·브리핑·뭐 살까? 카드 제목·인사말을 해바주식으로 통일 · URL /chat/ · manifest id/start_url/scope · GA4 유지 · 해바창고·해바 도우미·해바챗·해바라기 그대로 · sw haeba-v1.4.15 · versions.json/index APP 01 v1.4.15
@@ -2762,49 +2764,64 @@
         latest.sort(byScore);
       }
       var topSrc = nat.length ? nat : pool.slice().sort(byScore);
-      /* v1.5.0 — 요일별(KST) 자동 교대 '오늘의 픽' 계산용으로 리그 컷오프(lc)를 함께 넘긴다 */
+      /* v1.5.0 — 10일 주기(KST 날짜 끝자리) 자동 교대 '오늘의 픽' 계산용으로 리그 컷오프(lc)를 함께 넘긴다 */
       return { total: pool.length, nat: nat.length, l1: l1.length, l2: l2.length, maxDate: maxDate, minDate: win.min, latest: latest, top5: topSrc.slice(0, 5), topIsNat: nat.length > 0, lc: lc };
     }
-    /* ---------- v1.5.0 — 요일별(KST) 자동 교대 '오늘의 픽' TOP 5 ----------
-       일(0) 2부 리그 · 월(1) PS · 화(2) P3 · 수(3) PX · 목(4) PY · 금(5) 국대 · 토(6) 1부 리그
-       KST(UTC+9) 날짜의 요일을 자동 계산한다(URL 파라미터 없음).
-       1위 자리 = 🔒 잠금 칩('🔒 1위 · Pro' · 실제 1위 종목명·점수·등급 DOM 비노출 · AZC X Pro 새 탭 + GA4 haeba_pro_cta_click),
+    /* ---------- v1.5.0 — 10일 주기(KST 날짜 끝자리) 자동 교대 '오늘의 픽' TOP 5 ----------
+       KST(UTC+9) 달력 날짜의 '일' 끝자리로 10개 슬롯을 순환한다(URL 파라미터 없음):
+       1일·11·21·31 → 🛡️ PS(안정·S) · 2 → 🚀 P3(성장·E) · 3 → 💰 PX(배당·X) · 4 → 📈 PY(수익·Y) · 5 → ⚽ 국대
+       6 → 🏆 1부 리그 · 7 → 🥈 2부 리그 · 8 → 🔎 저평가(상승여력) · 9 → 📊 전월비 Δ 급상승 · 0(10·20·30) → 💰 고배당률
+       1위 자리 = 🔒 블러 잠금 칩('🔒 1위 · Pro' · 실제 1위 종목명·점수·등급 DOM 비노출 · AZC X Pro 새 탭 + GA4 haeba_pro_cta_click),
        2~5위 = 기존 노란 칩 그대로 공개(누르면 종목 카드). */
-    var DAILY_PICK_KEYS = ["d2", "PS", "P3", "PX", "PY", "nat", "d1"];
-    var KST_DAY_KO = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
-    var KST_DAY_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    var KST_DAY_JA = ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"];
-    function kstDayOfWeek(nowMs) {
+    var DAILY_SLOT_KEYS = ["dividend", "PS", "P3", "PX", "PY", "nat", "d1", "d2", "undervalue", "delta"];
+    function kstDayOfMonth(nowMs) {
       var d = new Date((nowMs == null ? Date.now() : nowMs) + 9 * 60 * 60 * 1000);
-      return d.getUTCDay();
+      return d.getUTCDate();
     }
+    function kstSlotDigit(nowMs) { return kstDayOfMonth(nowMs) % 10; }
     function hasSexyProfile(s, tag) {
       var raw = String((s && (s.profile || s.sexy)) || "").toUpperCase();
       return new RegExp("(^|[^A-Z0-9])" + tag + "($|[^A-Z0-9])").test(raw);
     }
     function dailyPickFor(st) {
-      var dow = kstDayOfWeek();
-      var key = DAILY_PICK_KEYS[dow] || "nat";
-      var list, total;
+      var digit = kstSlotDigit();
+      var key = DAILY_SLOT_KEYS[digit] || "nat";
+      var list = [], total = 0;
       if (key === "nat") { list = st.lc.nat; total = st.lc.nat.length; }
       else if (key === "d1") { list = st.lc.d1; total = st.lc.d1.length; }
       else if (key === "d2") { list = st.lc.d2; total = st.lc.d2.length; }
-      else {
+      else if (key === "PS" || key === "P3" || key === "PX" || key === "PY") {
         list = st.lc.sorted.filter(function (s) { return hasSexyProfile(s, key); });
         total = list.length;
+      } else if (key === "undervalue") {
+        list = underValueRows(99);   /* v1.4.16 저평가 종목 발굴과 같은 룰: 상승여력 = (Base 공정가 − 종가) ÷ 종가 양수 내림차순 */
+        total = list.length;
+      } else if (key === "delta") {
+        /* 전월비 Δ 급상승 — Δ 없는 종목 제외 · 양수(> 0)만 · Δ 내림차순(동률: 점수 → 최신일 → 티커) */
+        list = st.lc.sorted.filter(function (s) { return s.delta !== null && s.delta !== undefined && isFinite(Number(s.delta)) && Number(s.delta) > 0; });
+        list.sort(function (a, b) { return (Number(b.delta) - Number(a.delta)) || leagueRankCmp(a, b); });
+        total = list.length;
+      } else if (key === "dividend") {
+        list = st.lc.sorted.filter(function (s) { return Number(s.yieldNum) > 0; });
+        list.sort(function (a, b) { return (Number(b.yieldNum) - Number(a.yieldNum)) || leagueRankCmp(a, b); });
+        total = list.length;
       }
-      if (!list.length) { key = "high"; list = st.lc.sorted; total = st.total; }   /* 해당 풀이 비면 전체 고득점 폴백 */
-      return { dow: dow, key: key, list: list, total: total, top5: list.slice(0, 5) };
+      if (!list.length) { key = "high"; list = st.lc.sorted; total = st.total; }   /* 해당 풀이 비면 전체 고득점 안전 폴백 */
+      var slotNo = digit === 0 ? 10 : digit;
+      return { digit: digit, slotNo: slotNo, key: key, list: list, total: total, top5: list.slice(0, 5) };
     }
     function dailyPickTitle(key) {
-      if (key === "d2") return "🥈 " + haebaL("2부 리그 TOP 5", "Div 2 TOP 5", "2部リーグ TOP 5");
       if (key === "PS") return "🛡️ " + haebaL("PS(안정·S) TOP 5", "PS (Stable·S) TOP 5", "PS（安定・S）TOP 5");
       if (key === "P3") return "🚀 " + haebaL("P3(성장·E) TOP 5", "P3 (Growth·E) TOP 5", "P3（成長・E）TOP 5");
       if (key === "PX") return "💰 " + haebaL("PX(배당·X) TOP 5", "PX (Dividend·X) TOP 5", "PX（配当・X）TOP 5");
       if (key === "PY") return "📈 " + haebaL("PY(수익·Y) TOP 5", "PY (Return·Y) TOP 5", "PY（収益・Y）TOP 5");
+      if (key === "nat") return "⚽ " + haebaL("국대 TOP 5", "National TOP 5", "代表 TOP 5");
       if (key === "d1") return "🏆 " + haebaL("1부 리그 TOP 5", "Div 1 TOP 5", "1部リーグ TOP 5");
-      if (key === "high") return "🏆 " + haebaL("고득점 TOP 5", "Top score TOP 5", "高得点 TOP 5");
-      return "⚽ " + haebaL("국대 TOP 5", "National TOP 5", "代表 TOP 5");
+      if (key === "d2") return "🥈 " + haebaL("2부 리그 TOP 5", "Div 2 TOP 5", "2部リーグ TOP 5");
+      if (key === "undervalue") return "🔎 " + haebaL("저평가(상승여력) TOP 5", "Undervalued (Upside) TOP 5", "割安（上昇余地）TOP 5");
+      if (key === "delta") return "📊 " + haebaL("전월비 Δ 급상승 TOP 5", "MoM Δ Top Gainers TOP 5", "前月比 Δ 急上昇 TOP 5");
+      if (key === "dividend") return "💰 " + haebaL("고배당률 TOP 5", "High Dividend Yield TOP 5", "高配当利回り TOP 5");
+      return "🏆 " + haebaL("고득점 TOP 5", "Top score TOP 5", "高得点 TOP 5");
     }
     function dailyPickSub(key, total, shown) {
       if (key === "PS" || key === "P3" || key === "PX" || key === "PY")
@@ -2812,14 +2829,21 @@
       if (key === "nat") return haebaL("국대 " + total + "종목 중 상위 " + shown, "Top " + shown + " of " + total, "代表 " + total + "件の上位 " + shown);
       if (key === "d1") return haebaL("1부 리그 " + total + "종목 중 상위 " + shown, "Top " + shown + " of " + total + " · Div 1", "1部 " + total + "件の上位 " + shown);
       if (key === "d2") return haebaL("2부 리그 " + total + "종목 중 상위 " + shown, "Top " + shown + " of " + total + " · Div 2", "2部 " + total + "件の上位 " + shown);
+      if (key === "undervalue") return haebaL("상승여력 상위 " + shown, "Top " + shown + " by upside (fair vs close)", "上昇余地 上位" + shown);
+      if (key === "delta") return haebaL("전월비 Δ 상승 상위 " + shown, "Top " + shown + " by MoM Δ gain", "前月比 Δ 上昇 上位" + shown);
+      if (key === "dividend") return haebaL("배당수익률 상위 " + shown, "Top " + shown + " by dividend yield", "配当利回り 上位" + shown);
       return haebaL("전체 " + total + "종목 중 상위 " + shown, "Top " + shown + " of " + total, "全 " + total + "件の上位 " + shown);
     }
-    function dailyPickBadge(dow) {
-      return haebaL("오늘의 픽 · " + KST_DAY_KO[dow], "Today's pick · " + KST_DAY_EN[dow], "今日のピック · " + KST_DAY_JA[dow]);
+    function dailyPickBadge(slotNo) {
+      return haebaL("오늘의 픽 · 10일 주기 " + slotNo + "/10", "Today's pick · 10-day cycle " + slotNo + "/10", "今日のピック · 10日周期 " + slotNo + "/10");
     }
+    /* 1위 자리 칩 — 🔒 블러 잠금: 실제 1위 종목명·티커·점수·등급은 DOM에 넣지 않고 가림용 블러 더미만 둔다 · 클릭 시 AZC X Pro 새 탭 + GA4 haeba_pro_cta_click(target rank1) */
     function dailyLockChipHtml() {
+      var dummy = haebaL("종목명 · 점수 · 등급", "Name · score · grade", "銘柄名・スコア・グレード");
       var label = haebaL("🔒 1위 · Pro", "🔒 #1 · Pro", "🔒 1位 · Pro");
-      return '<a class="suggest-chip pick-chip group-chip daily-lock-chip" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer" data-pro-cta="rank1">' + esc(label) + '</a>';
+      return '<a class="suggest-chip pick-chip group-chip daily-lock-chip" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer" data-pro-cta="rank1">'
+        + '<span class="dl-dummy" aria-hidden="true">' + esc(dummy) + '</span>'
+        + '<span class="dl-label">' + esc(label) + '</span></a>';
     }
     function briefingChipsHtml(list, limit, withMore) {
       var lim = limit || list.length;
@@ -2857,15 +2881,15 @@
           + '<div class="suggest-row">' + briefingChipsHtml(d.latest, 6, true) + '</div>'
           + '</div>';
       }
-      /* v1.5.0 — 요일별(KST) 자동 교대 '오늘의 픽' TOP 5: 1위 자리 🔒 잠금 칩 + 2~5위 공개 칩 */
+      /* v1.5.0 — 10일 주기(KST 날짜 끝자리) 자동 교대 '오늘의 픽' TOP 5: 1위 자리 🔒 블러 잠금 칩 + 2~5위 공개 칩 */
       var dp = dailyPickFor(d);
       var topTitle = dailyPickTitle(dp.key);
       var topCount = dailyPickSub(dp.key, dp.total, dp.top5.length);
       var topChips = (dp.top5.length ? dailyLockChipHtml() : "")
         + dp.top5.slice(1).map(function (s) { return groupChipHtml(s, false); }).join("");
-      var topSec = '<div class="brf-sec" data-brf-sec="top" data-brf-day="' + dp.dow + '" data-brf-pick="' + esc(dp.key) + '">'
+      var topSec = '<div class="brf-sec" data-brf-sec="top" data-brf-slot="' + dp.digit + '" data-brf-pick="' + esc(dp.key) + '">'
         + '<div class="brf-sec-head brf-day-head"><div class="brf-sec-head-l">'
-        +   '<span class="brf-day-badge">' + esc(dailyPickBadge(dp.dow)) + '</span>'
+        +   '<span class="brf-day-badge">' + esc(dailyPickBadge(dp.slotNo)) + '</span>'
         +   '<span class="brf-sec-title">' + topTitle + '</span></div>'
         +   '<span class="brf-sec-count">' + topCount + '</span></div>'
         + '<div class="suggest-row">' + topChips + '</div>'
