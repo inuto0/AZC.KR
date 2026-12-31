@@ -1344,7 +1344,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.5.4</span>
+            <span class="ver">v1.5.5</span>
           </div>
         </div>
       </div>
@@ -1744,6 +1744,7 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.5.5 — 🏷️ 동명 종목 티커 병기: 같은 리스트(고득점·배당률·저평가 TOP 5 · 국대·1부·2부 맛보기 · 오늘의 픽 · SEXY 프로파일 · ETF · 섹터 TOP · 브리핑/뭐 살까? 칩 · 보유종목) 안에서 표시 이름이 2건 이상 겹칠 때만 'Petrobras (PBR.A)'처럼 티커를 괄호로 병기(예: 배당률 TOP 5 4위 Petrobras (PBR.A) 14.29% · 5위 Petrobras (PBR) 13.49%) · normalizeName(공백·대소문자) 기준 · 1위 🔒 잠금 행도 개수에 포함하되 1위 이름·티커는 DOM 비노출 · 겹치지 않으면 이름만 · 행 클릭은 data-stock-ticker 로 조회(동명 종목도 그 행의 종목 카드) · sw haeba-v1.5.5 · versions.json/index APP 01 v1.5.5
        해바주식 · v1.5.4 — 🔗 배당 3종 시너지 루프: /chat/?q=배당 등 ?q= 쿼리 자동 질문 실행(URLSearchParams → 텍스트 처리 · 제어문자·<> 제거 · 60자 제한 · esc · 입력창에 넣고 즉시 질문) → 배당률 TOP 5 카드 자동 표시 · 배당 관련 답변 카드(배당률 TOP 5 · ETF 배당률 TOP 5) 하단에 '🧮 월 배당 목표 계산하기 →' 링크(https://www.azc.kr/dividend/ · GA4 haeba_to_dividend_click) · sw haeba-v1.5.4 · versions.json/index APP 01 v1.5.4
        해바주식 · v1.5.3 — 1위 🔒 잠금 카드 하단 CTA '1위 · Beta 무료로 보기 →' (EN See #1 free in Beta / JA 1位 · Beta 無料で見る) · 오늘의 픽 1위 잠금 칩도 '🔒 1위 · Beta 무료로 보기 →' · 잠금 행·CTA·칩 링크를 AZC X Pro 리그 탭 직행(국대 ?tab=league&tier=nat · 1부 &tier=t1 · 2부 &tier=t2 · 고득점·배당률·저평가·PS/P3/PX/PY·Δ 급상승 등 ?tab=league) · GA4 haeba_pro_cta_click 유지 · 1위 DOM 누출 0건 · sw haeba-v1.5.3 · versions.json/index APP 01 v1.5.3
        해바주식 · v1.5.2 — 🌻 상단 promo-bar에 꿀팁 슬라이드 '해바주식으로 10초 만에 저평가 종목 찾는 법' 추가 (data-key="haeba_tip" · data-badge="꿀팁" · https://www.azc.kr/board/?post=2026-12-30-tip-haeba-stock-10s 새 탭 · GA4 house_promo_click target haeba_tip · 7개 슬라이드 교대: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 꿀팁 → 광고 문의) · KO '해바주식으로 10초 만에 저평가 종목 찾는 법' / EN 'Find Undervalued Stocks in 10s' (Tip) / JA '10秒で割安銘柄を見つける方法' (ヒント) · sw haeba-v1.5.2 · versions.json/index APP 01 v1.5.2
@@ -2718,10 +2719,11 @@
       var disp = isAscii ? term.toUpperCase() : term;
       return { term: disp, candidates: out, total: out.length };
     }
-    function groupChipHtml(s, hidden) {
+    function groupChipHtml(s, hidden, list) {
       var scoreTxt = fmtNum(s.score) + " " + (s.grade || "");
-      var label = s.name + " " + scoreTxt;
-      return '<button class="suggest-chip pick-chip group-chip' + (hidden ? ' group-extra' : '') + '" type="button" data-pick-ticker="' + esc(s.ticker) + '" title="' + esc(label) + '"' + (hidden ? ' hidden' : '') + '>' + esc(s.name) + ' <span class="gc-score">' + esc(scoreTxt) + '</span></button>';
+      var dn = rankDisplayName(s, list);   /* v1.5.5 — 같은 리스트 안에서 이름이 겹칠 때만 티커 병기 */
+      var label = dn + " " + scoreTxt;
+      return '<button class="suggest-chip pick-chip group-chip' + (hidden ? ' group-extra' : '') + '" type="button" data-pick-ticker="' + esc(s.ticker) + '" title="' + esc(label) + '"' + (hidden ? ' hidden' : '') + '>' + esc(dn) + ' <span class="gc-score">' + esc(scoreTxt) + '</span></button>';
     }
     function groupMoreBtnHtml(total, limit) {
       var lim = limit || GROUP_CHIP_LIMIT;
@@ -2734,7 +2736,7 @@
       if (!all.length) return "";
       var term = grp.term || "";
       var label = haebaL("🔎 " + term + " 계열 다른 종목 (" + all.length + "개)", "🔎 Other " + term + " stocks (" + all.length + ")", "🔎 " + term + " 系列の他の銘柄 (" + all.length + "件)");
-      var chips = all.map(function (s, i) { return groupChipHtml(s, i >= GROUP_CHIP_LIMIT); }).join("");
+      var chips = all.map(function (s, i) { return groupChipHtml(s, i >= GROUP_CHIP_LIMIT, all); }).join("");
       return '<div class="group-related" role="group" aria-label="' + esc(label) + '">'
         + '<div class="group-related-label">' + esc(label) + '</div>'
         + '<div class="suggest-row">' + chips + groupMoreBtnHtml(all.length) + '</div>'
@@ -2899,7 +2901,7 @@
     }
     function briefingChipsHtml(list, limit, withMore) {
       var lim = limit || list.length;
-      var html = list.map(function (s, i) { return groupChipHtml(s, i >= lim); }).join("");
+      var html = list.map(function (s, i) { return groupChipHtml(s, i >= lim, list); }).join("");
       if (withMore && list.length > lim) html += groupMoreBtnHtml(list.length, lim);
       return html;
     }
@@ -2938,7 +2940,7 @@
       var topTitle = dailyPickTitle(dp.key);
       var topCount = dailyPickSub(dp.key, dp.total, dp.top5.length);
       var topChips = (dp.top5.length ? dailyLockChipHtml(dp.key) : "")
-        + dp.top5.slice(1).map(function (s) { return groupChipHtml(s, false); }).join("");
+        + dp.top5.slice(1).map(function (s) { return groupChipHtml(s, false, dp.top5); }).join("");
       var topSec = '<div class="brf-sec" data-brf-sec="top" data-brf-slot="' + dp.digit + '" data-brf-pick="' + esc(dp.key) + '">'
         + '<div class="brf-sec-head brf-day-head"><div class="brf-sec-head-l">'
         +   '<span class="brf-day-badge">' + esc(dailyPickBadge(dp.slotNo)) + '</span>'
@@ -3014,11 +3016,12 @@
       var topSrc = nat.length ? nat : pool.slice().sort(byScore);
       return { total: pool.length, nat: nat.length, minDate: win.min, maxDate: win.max, top5: topSrc.slice(0, 5), topIsNat: nat.length > 0, div5: divSrc.slice(0, 5), divCount: divSrc.length };
     }
-    function buyYieldChipHtml(s, hidden) {
+    function buyYieldChipHtml(s, hidden, list) {
       var yTxt = String(s.yieldStr || "").split("(")[0].trim();
       var sc = fmtNum(s.score) + " " + (s.grade || "") + " · " + yTxt;
-      var label = s.name + " " + sc;
-      return '<button class="suggest-chip pick-chip group-chip buy-chip' + (hidden ? ' group-extra' : '') + '" type="button" data-pick-ticker="' + esc(s.ticker) + '" title="' + esc(label) + '"' + (hidden ? ' hidden' : '') + '>' + esc(s.name) + ' <span class="gc-score">' + esc(sc) + '</span></button>';
+      var dn = rankDisplayName(s, list);   /* v1.5.5 — 같은 리스트 안에서 이름이 겹칠 때만 티커 병기 */
+      var label = dn + " " + sc;
+      return '<button class="suggest-chip pick-chip group-chip buy-chip' + (hidden ? ' group-extra' : '') + '" type="button" data-pick-ticker="' + esc(s.ticker) + '" title="' + esc(label) + '"' + (hidden ? ' hidden' : '') + '>' + esc(dn) + ' <span class="gc-score">' + esc(sc) + '</span></button>';
     }
     function addBuyIdeaCard(kind) {
       var d = buyIdeaStats();
@@ -3047,14 +3050,14 @@
         : haebaL("전체 " + d.total + "종목 중 상위 " + d.top5.length, "Top " + d.top5.length + " of " + d.total, "全 " + d.total + "件の上位 " + d.top5.length);
       var topSec = '<div class="brf-sec" data-buy-sec="nat">'
         + '<div class="brf-sec-head"><span class="brf-sec-title">' + topTitle + '</span><span class="brf-sec-count">' + topCount + '</span></div>'
-        + '<div class="suggest-row">' + d.top5.map(function (s) { return groupChipHtml(s, false); }).join("") + '</div>'
+        + '<div class="suggest-row">' + d.top5.map(function (s) { return groupChipHtml(s, false, d.top5); }).join("") + '</div>'
         + '</div>';
       var divSec = "";
       if (d.div5.length) {
         divSec = '<div class="brf-sec" data-buy-sec="dividend">'
           + '<div class="brf-sec-head"><span class="brf-sec-title">💰 ' + haebaL("고배당 참고 · 4%+", "High dividend · 4%+", "高配当参考 · 4%+") + '</span>'
           + '<span class="brf-sec-count">' + haebaL("고배당 " + d.divCount + "종목 중 상위 " + d.div5.length, d.divCount + " high-dividend stocks · top " + d.div5.length, "高配当 " + d.divCount + "件 · 上位" + d.div5.length) + '</span></div>'
-          + '<div class="suggest-row">' + d.div5.map(function (s) { return buyYieldChipHtml(s, false); }).join("") + '</div>'
+          + '<div class="suggest-row">' + d.div5.map(function (s) { return buyYieldChipHtml(s, false, d.div5); }).join("") + '</div>'
           + '</div>';
       }
       var foot = '<div class="brf-foot">'
@@ -3422,7 +3425,7 @@
       var all = (amb && amb.candidates) ? amb.candidates : [];
       if (!all.length) return;
       var term = amb.term || "";
-      var chips = all.map(function (s, i) { return groupChipHtml(s, i >= GROUP_CHOOSER_LIMIT); }).join("");
+      var chips = all.map(function (s, i) { return groupChipHtml(s, i >= GROUP_CHOOSER_LIMIT, all); }).join("");
       var lead = haebaL('"' + esc(term) + '" 관련 종목 ' + all.length + '개를 찾았어요! 궁금한 종목을 눌러 주세요.',
         'Found ' + all.length + ' stocks related to "' + esc(term) + '"! Tap the one you want.',
         '「' + esc(term) + '」に関連する銘柄が' + all.length + '件あります！見たい銘柄をタップしてください。');
@@ -3702,6 +3705,31 @@
         +   proLinkHtml()
         + '</div>');
     }
+    /* ===== v1.5.5 — 동명 종목 티커 병기: 같은 리스트 안에서 표시 이름이 2건 이상 겹칠 때만 '이름 (티커)' =====
+       · normalizeName: 공백·대소문자 정규화로 같은 이름 판별
+       · list 에는 1위 🔒 잠금 행도 포함해 계산 → 잠금 1위와 이름이 겹치면 2~5위에 티커를 붙여 구분한다(1위의 이름·티커는 DOM에 넣지 않는다)
+       · 겹치지 않으면 기존처럼 이름만 표시 · 티커는 baseTicker() 기준(이모지·.KS 제거, 'PBR.A' 유지) */
+    function normalizeName(name) {
+      return String(name == null ? "" : name).replace(/\s+/g, " ").trim().toLowerCase();
+    }
+    function rankTickerLabel(stock) {
+      return baseTicker(stock && stock.ticker) || String((stock && stock.ticker) || "").trim().toUpperCase();
+    }
+    function rankDisplayName(stock, list) {
+      var nm = String((stock && stock.name) || "").trim();
+      var key = normalizeName(nm);
+      if (!key) return nm;
+      var n = 0;
+      var arr = list || [];
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        var s = (it && it.stock) ? it.stock : it;   /* 종목 배열 · {stock, right} 행 배열 모두 허용 */
+        if (normalizeName(s && s.name) === key) n++;
+      }
+      if (n < 2) return nm;
+      var tk = rankTickerLabel(stock);
+      return tk ? (nm + " (" + tk + ")") : nm;
+    }
     /* v1.4.17 — 1위 잠금 행: 실제 1위 종목명·티커·점수·등급은 DOM·텍스트에 넣지 않는다(가림용 블러 더미만) · 클릭 시 AZC X Pro 새 탭 + GA4 haeba_pro_cta_click */
     function lockFirstRowHtml(tier) {
       var dummy = haebaL("1위 종목 · 점수 · 등급", "No.1 stock · score · grade", "1位の銘柄・スコア・グレード");
@@ -3734,9 +3762,10 @@
       var rowsHtml = (lockFirst ? lockFirstRowHtml(opts.tier) : "")
         + rows.slice(lockFirst ? 1 : 0).map(function (r, i) {
             var s = r.stock;
-            return '<li><button class="lc-row" type="button" data-stock-name="' + esc(s.name) + '">'
+            /* v1.5.5 — 같은 이름이 리스트(1위 잠금 행 포함) 안에서 2건 이상이면 'Petrobras (PBR.A)'처럼 티커 병기 · 클릭은 티커로 조회 */
+            return '<li><button class="lc-row" type="button" data-stock-name="' + esc(s.name) + '" data-stock-ticker="' + esc(s.ticker) + '">'
               + '<span class="lc-rank">' + (lockFirst ? i + 2 : i + 1) + '</span>'
-              + '<span class="lc-name">' + esc(s.name) + '</span>'
+              + '<span class="lc-name">' + esc(rankDisplayName(s, rows)) + '</span>'
               + '<span class="lc-right">' + r.right + '</span>'
               + '</button></li>';
           }).join("");
@@ -4058,9 +4087,10 @@
         +   '</div>'
         +   '<span class="lc-sub">' + n + '종목 · 평균 ' + avg + '점</span>'
         +   '<ol class="lc-rows">' + rows.map(function (r, i) {
-              return '<li><button class="lc-row" type="button" data-stock-name="' + esc(r.stock.name) + '">'
+              /* v1.5.5 — 보유종목 리스트도 같은 이름이 겹치면 티커 병기 · 클릭은 티커로 조회 */
+              return '<li><button class="lc-row" type="button" data-stock-name="' + esc(r.stock.name) + '" data-stock-ticker="' + esc(r.stock.ticker) + '">'
                 + '<span class="lc-rank">' + (i + 1) + '</span>'
-                + '<span class="lc-name">' + esc(r.stock.name) + '</span>'
+                + '<span class="lc-name">' + esc(rankDisplayName(r.stock, rows)) + '</span>'
                 + '<span class="lc-right">' + r.right + '</span></button></li>';
             }).join("") + '</ol>'
         +   (list.length > 5 ? '<div class="lc-foot">상위 5종목만 보여 줄게.</div>' : "")
@@ -5831,7 +5861,12 @@
           return;
         }
         var rowBtn = t.closest("[data-stock-name]");
-        if (rowBtn) { submitUserText(rowBtn.getAttribute("data-stock-name")); return; }
+        if (rowBtn) {
+          /* v1.5.5 — 리스트 행 클릭은 그 행의 티커로 조회(동명 종목도 정확한 종목 카드) · 티커가 없으면 기존처럼 이름으로 조회 */
+          var rowTk = rowBtn.getAttribute("data-stock-ticker") || "";
+          if (rowTk && state.catalog && state.catalog.byTicker && state.catalog.byTicker[String(rowTk).toUpperCase()]) { pickStockByTicker(rowTk); return; }
+          submitUserText(rowBtn.getAttribute("data-stock-name")); return;
+        }
         var arrBtn = t.closest("[data-arrival-ticker]");
         if (arrBtn) {
           if (arrBtn.disabled || arrBtn.getAttribute("data-arrival-done") === "1") return;
@@ -5923,7 +5958,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.5.4";
+  var APP_VERSION = "v1.5.5";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -6263,6 +6298,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.5.4" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.5.5" defer></script>
 </body>
 </html>
