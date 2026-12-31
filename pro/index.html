@@ -6033,7 +6033,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     <nav class="nav-tabs" aria-label="화면 전환">
       <button class="tab-btn active" data-tab="holdings" type="button">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
-        보유 종목
+        종목
       </button>
       <button class="tab-btn" data-tab="acctrec" type="button">계좌추천</button>
       <button class="tab-btn" data-tab="risk" type="button">
@@ -8113,7 +8113,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       });
       const langNow = (typeof getLang === "function") ? getLang() : "ko";
       const tabHoldingsLabel = (I18N[langNow] && I18N[langNow].tabHoldings) ? I18N[langNow].tabHoldings : I18N.ko.tabHoldings;
-      setTabLabel("holdings", `${tabHoldingsLabel} (${holdingCount})`);
+      setTabLabel("holdings", tabHoldingsLabel);
       // v3.10.3: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대
       azcxApplyHeroStats(allStocks);
 
@@ -10368,7 +10368,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         statScopeAll: "전체 기준 ({n})",
         statScopeHold: "보유 기준 ({n})",
         statScopeAria: "전체·보유 기준 전환 (10초마다 자동)",
-        tabHoldings: "보유 종목",
+        tabHoldings: "종목",
         tabRisk: "위험요인",
         tabPlan: "2027 플랜",
         searchPh: "종목·초성·국대·질문 검색",
@@ -10444,7 +10444,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         statScopeAll: "All stocks ({n})",
         statScopeHold: "Holdings ({n})",
         statScopeAria: "Switch between all stocks and holdings (auto every 10s)",
-        tabHoldings: "Holdings",
+        tabHoldings: "Stocks",
         tabRisk: "Risk",
         tabPlan: "2027 Plan",
         searchPh: "Stock · initials · league · ask",
@@ -10519,7 +10519,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         statScopeAll: "全体基準 ({n})",
         statScopeHold: "保有基準 ({n})",
         statScopeAria: "全体・保有の基準を切替（10秒ごとに自動）",
-        tabHoldings: "保有銘柄",
+        tabHoldings: "銘柄",
         tabRisk: "リスク要因",
         tabPlan: "2027 プラン",
         searchPh: "銘柄・初声・国代・質問 検索",
@@ -11359,8 +11359,7 @@ function pkBindSlides() {
       if (ss) ss.textContent = d.statStrong;
       if (typeof azcxRepaintHeroStats === "function") { try { azcxRepaintHeroStats(); } catch (e) {} }
 
-      const hCount = loadActiveStocks().filter(s => s.holding === true).length;
-      setTabLabel("holdings", `${d.tabHoldings} (${hCount})`);
+      setTabLabel("holdings", d.tabHoldings);
       setTabLabel("risk", d.tabRisk);
       setTabLabel("plan", d.tabPlan);
 
@@ -11691,7 +11690,7 @@ function pkBindSlides() {
           <div class="guide-card">
             <div class="guide-card-title">2. 종목 카드와 상세 시트</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>종목 줄 탭</strong>: 상세 시트에서 Base 공정가, 모멘텀, KIND 신호, 배당수익률, 대표 프로파일(<strong>PS · P3 · PX · PY</strong>), 메모와 관심 별표를 확인·저장합니다.</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div><strong>보유 구분 토글</strong>: 상세창 <strong>내 매매 메모</strong> 위의 <strong>[ 보유 종목 ] / [ 관심 종목 ]</strong> 버튼으로 언제든 전환할 수 있어요. 목록의 파란 <strong>보유</strong> 배지와 상단 <strong>보유 종목 (N)</strong> · <strong>보유 (N)</strong> 숫자가 즉시 바뀝니다.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>보유 구분 토글</strong>: 상세창 <strong>내 매매 메모</strong> 위의 <strong>[ 보유 종목 ] / [ 관심 종목 ]</strong> 버튼으로 언제든 전환할 수 있어요. 목록의 파란 <strong>보유</strong> 배지와 <strong>보유 (N)</strong> 칩 숫자가 즉시 바뀝니다.</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div><strong>원탭 설명 풍선 (DCA · SEXY · 전월비)</strong>: 목록 배지나 상세창에서 파란 밑줄의 <strong>DCA</strong> · <strong>PS · P3 · PX · PY</strong> · <strong>전월비(Δ)</strong>를 누르면 상세창을 열지 않고 바로 설명 풍선이 뜹니다. 풍선은 위 <strong>×</strong> 닫기와 아래 <strong>확인</strong> 버튼이 항상 고정돼 있고 내용은 세로로 스크롤됩니다.</div></div>
             <div class="guide-step"><span class="guide-num">4</span><div><strong>상세창 맨 위 종목명 탭</strong>: 어두운 테마의 <strong>보유 현황 · 거래 내역</strong> 화면이 열립니다. 평가금액, 원금, 총 수익(률), 연간 예상 배당금, 투자 배당률을 확인하고 매수·매도 내역을 추가·삭제할 수 있어요.</div></div>
             <div class="guide-step"><span class="guide-num">5</span><div><strong>종목 삭제</strong>: 상세창 맨 아래 삭제 버튼을 두 번 연속 누르면 목록에서 안전하게 빠집니다.</div></div>
