@@ -419,6 +419,10 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       padding: 2px 12px 10px;
+      /* v1.6.1 — 💬 카톡형 하단 밀착: 스크롤 영역을 column flex로 두고 .chat-inner 에 margin-top:auto.
+         justify-content:flex-end 는 내용이 화면보다 길어질 때 위쪽 첫 메시지가 스크롤 불가로 잘리는 버그가 있어 쓰지 않는다. */
+      display: flex;
+      flex-direction: column;
     }
     .chat-inner {
       width: 100%;
@@ -428,6 +432,9 @@
       flex-direction: column;
       gap: 10px;
       min-width: 0;
+      /* v1.6.1 — 내용이 짧으면 입력창 바로 위로 밀착하고, 길어지면 auto 여백이 0이 되어 최상단까지 정상 스크롤 */
+      margin-top: auto;
+      flex: 0 0 auto;
     }
     .hero {
       display: flex;
@@ -1383,7 +1390,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.6.0</span>
+            <span class="ver">v1.6.1</span>
           </div>
         </div>
       </div>
@@ -1783,6 +1790,7 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.6.1 — 💬 카톡형 하단 밀착 레이아웃: ".chat" 스크롤 영역 display:flex · flex-direction:column · ".chat-inner" margin-top:auto(가로 margin:0 auto 유지) · flex:0 0 auto → 첫 화면(캐릭터·인사말)이 빠른 칩·입력창 바로 위에 밀착(위쪽 빈 여백 제거) · 대화가 쌓이면 auto 여백이 0이 되어 최상단 첫 메시지까지 잘림 없이 스크롤 (justify-content:flex-end 미사용) · 오늘 브리핑·고득점 TOP 5·종목 비교 3개 칩 그대로 · sw haeba-v1.6.1 · versions.json chat v1.6.1 · 루트 index.html chat 라벨 5곳
        해바주식 · v1.6.0 — 📚 주식 핵심 Q&A 100선 학습·내장: 입문·주문 · 재무·밸류 · 공시·차트 · 배당·ETF · 2026 세금·제도 · 거시·심리 6개 카테고리 100문(조현제님 전달 원문 충실 보존 · 오프라인 내장 STOCK_KB_100) · 자연어 질문 매칭(키워드 가중치 + 질문 문장 유사도 · 100문 원문 질문·자연어 질문 전수 매칭 테스트 100/100) · 답변 카드에 카테고리 배지 + Q번호 + 질문 제목 + 본문 + 관련 질문 칩 2~3개(탭하면 다음 질문 자동 전송) · "주식 공부"·"주식 가이드"·"100문"·"입문"·"FAQ" → 6개 카테고리 목록 카드(탭하면 즉시 조회) · 종목·티커 조회 최우선 유지(종목이 잡힌 질문은 강한 매칭일 때만 100선) · 기존 용어 FAQ(PER·PBR·ROE·공매도·배당락 등) 단독 질문 유지 · 7번 시간외 단일가에 NXT 애프터마켓(15:40~20:00) 안내 1줄 추가 · KO/EN 라벨 · sw haeba-v1.6.0 · versions.json chat v1.6.0 · 루트 index.html chat 라벨 5곳
        해바주식 · v1.5.5 — 🏷️ 동명 종목 티커 병기: 같은 리스트(고득점·배당률·저평가 TOP 5 · 국대·1부·2부 맛보기 · 오늘의 픽 · SEXY 프로파일 · ETF · 섹터 TOP · 브리핑/뭐 살까? 칩 · 보유종목) 안에서 표시 이름이 2건 이상 겹칠 때만 'Petrobras (PBR.A)'처럼 티커를 괄호로 병기(예: 배당률 TOP 5 4위 Petrobras (PBR.A) 14.29% · 5위 Petrobras (PBR) 13.49%) · normalizeName(공백·대소문자) 기준 · 1위 🔒 잠금 행도 개수에 포함하되 1위 이름·티커는 DOM 비노출 · 겹치지 않으면 이름만 · 행 클릭은 data-stock-ticker 로 조회(동명 종목도 그 행의 종목 카드) · sw haeba-v1.5.5 · versions.json/index APP 01 v1.5.5
        해바주식 · v1.5.4 — 🔗 배당 3종 시너지 루프: /chat/?q=배당 등 ?q= 쿼리 자동 질문 실행(URLSearchParams → 텍스트 처리 · 제어문자·<> 제거 · 60자 제한 · esc · 입력창에 넣고 즉시 질문) → 배당률 TOP 5 카드 자동 표시 · 배당 관련 답변 카드(배당률 TOP 5 · ETF 배당률 TOP 5) 하단에 '🧮 월 배당 목표 계산하기 →' 링크(https://www.azc.kr/dividend/ · GA4 haeba_to_dividend_click) · sw haeba-v1.5.4 · versions.json/index APP 01 v1.5.4
@@ -6148,7 +6156,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.6.0";
+  var APP_VERSION = "v1.6.1";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -6488,6 +6496,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.0" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.1" defer></script>
 </body>
 </html>
