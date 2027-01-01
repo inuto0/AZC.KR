@@ -1,5 +1,5 @@
-/* AZC X Pro v3.16.2 service worker — network-first with cache fallback (offline shell). */
-const CACHE_NAME = "azc-x-pro-v3.16.2-live-icon2";
+/* AZC X Pro v3.16.3 service worker — network-first with cache fallback (offline shell). */
+const CACHE_NAME = "azc-x-pro-v3.16.3-live-icon2";
 function offlineResponse() {
   return new Response("오프라인 상태입니다. 잠시 후 다시 시도해 주세요.", {
     status: 503,
