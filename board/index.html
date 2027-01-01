@@ -410,6 +410,16 @@
     @media (max-width: 600px) { .bhead { padding-top: calc(var(--header-height) + 22px); } }
     html { scroll-padding-top: calc(var(--header-height) + 18px); }
     .art-body h2 { scroll-margin-top: calc(var(--header-height) + 16px); }
+
+    /* ---------- 2027-01-01 Beta 전용 (betaOnly) 게이트 ---------- */
+    .badge-beta { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: var(--navy-950); color: #fff; font-size: 11.5px; font-weight: 900; line-height: 1.4; letter-spacing: .01em; white-space: nowrap; }
+    .pc-sum-locked { color: var(--blue-700); font-weight: 700; }
+    .art-body .beta-lock { margin: 14px 0 8px; padding: 30px 20px 28px; text-align: center; border: 1px solid #c9ddfb; border-radius: 20px; background: linear-gradient(180deg, #f6faff 0%, #ffffff 100%); }
+    .beta-lock-ico { width: 64px; height: 64px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--navy-900) 0%, var(--blue-600) 100%); color: #fff; font-size: 28px; line-height: 1; box-shadow: 0 10px 24px rgba(15, 94, 201, .24); }
+    .beta-lock-title { color: var(--navy-950); font-size: clamp(18px, 2.6vw, 22px); font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .beta-lock-desc { margin: 8px auto 0; max-width: 440px; color: var(--muted); font-size: 14px; line-height: 1.7; word-break: keep-all; }
+    .art-body a.beta-lock-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; max-width: 100%; margin-top: 18px; padding: 12px 24px; border-radius: 999px; background: linear-gradient(135deg, var(--navy-900) 0%, var(--blue-600) 100%); color: #fff; font-size: 14.5px; font-weight: 800; line-height: 1.3; text-decoration: none; box-shadow: 0 10px 24px rgba(15, 94, 201, .24); transition: transform .2s ease, box-shadow .2s ease; word-break: keep-all; }
+    .art-body a.beta-lock-btn:hover { transform: translateY(-2px); color: #fff; }
   </style>
 </head>
 <body>
@@ -580,6 +590,11 @@
           'search.ph': '제목·내용 검색',
           'list.count': '게시물 {n}건',
           'list.pin': '📌 고정',
+          'beta.badge': 'Beta 전용',
+          'beta.summaryLocked': 'Beta 100 전용 리포트입니다. 로그인 후 열람할 수 있습니다.',
+          'beta.lockTitle': 'Beta 100 전용 콘텐츠',
+          'beta.lockDesc': 'AZC X Pro에 로그인한 Beta 회원만 열람할 수 있습니다.',
+          'beta.lockBtn': 'AZC X Pro 로그인 →',
           'list.empty': '조건에 맞는 글이 없습니다.',
           'list.error': '게시물을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.',
           'art.back': '목록으로',
@@ -632,6 +647,11 @@
           'search.ph': 'Search title and content',
           'list.count': '{n} posts',
           'list.pin': '📌 Pinned',
+          'beta.badge': 'Beta only',
+          'beta.summaryLocked': 'Beta 100 only report. Sign in to view.',
+          'beta.lockTitle': 'Beta 100 only content',
+          'beta.lockDesc': 'Only Beta members signed in to AZC X Pro can view this.',
+          'beta.lockBtn': 'Sign in to AZC X Pro →',
           'list.empty': 'No posts found.',
           'list.error': 'Could not load posts. Please refresh in a moment.',
           'art.back': 'Back to list',
@@ -684,6 +704,11 @@
           'search.ph': 'タイトル・本文を検索',
           'list.count': '{n}件',
           'list.pin': '📌 固定',
+          'beta.badge': 'Beta 限定',
+          'beta.summaryLocked': 'Beta 100 限定レポートです。ログイン後に閲覧できます。',
+          'beta.lockTitle': 'Beta 100 限定コンテンツ',
+          'beta.lockDesc': 'AZC X Pro にログインした Beta 会員のみ閲覧できます。',
+          'beta.lockBtn': 'AZC X Pro にログイン →',
           'list.empty': '条件に合う投稿がありません。',
           'list.error': '投稿を読み込めませんでした。しばらくしてから再読み込みしてください。',
           'art.back': '一覧へ',
@@ -772,6 +797,22 @@
         return parts.join(' · ');
       }
 
+      /* 2027-01-01: Beta 전용(betaOnly) 게이트 — pro/index.html의 실제 회원 로그인 세션 키(azcx_member_session_v1)를 확인한다. 미리보기(preview=1)는 로그인으로 인정하지 않는다. */
+      var BETA_SESSION_KEY = 'azcx_member_session_v1';
+      function isAzcxBetaLoggedIn() {
+        try {
+          if (window.__AZCX_PREVIEW__) return false;
+          try {
+            if (/[?&]preview=1(&|$)/.test(window.location.search || '')) return false;
+          } catch (e1) {}
+          var raw = window.localStorage.getItem(BETA_SESSION_KEY);
+          if (!raw) return false;
+          var s = JSON.parse(raw);
+          return !!(s && s.email && s.myCode);
+        } catch (e) { return false; }
+      }
+      function isBetaLocked(post) { return !!(post && post.betaOnly && !isAzcxBetaLoggedIn()); }
+
       function applyLang(lang, persist) {
         lang = normalize(lang) || DEFAULT_LANG;
         current = lang;
@@ -837,7 +878,8 @@
           if (filterCat !== 'all' && p.category !== filterCat) return false;
           if (!q) return true;
           var o = loc(p);
-          var hay = [o.title || '', o.summary || '', stripHtml(o.body || ''), catLabel(p.category)].join(' ').toLowerCase();
+          var locked = isBetaLocked(p);
+          var hay = [o.title || '', locked ? tr('beta.summaryLocked') : (o.summary || ''), locked ? '' : stripHtml(o.body || ''), catLabel(p.category)].join(' ').toLowerCase();
           return hay.indexOf(q) !== -1;
         });
         list.sort(function (a, b) {
@@ -869,16 +911,23 @@
             pin.textContent = tr('list.pin');
             top.appendChild(pin);
           }
+          var locked = isBetaLocked(p);
+          if (p.betaOnly) {
+            var badge = document.createElement('span');
+            badge.className = 'badge-beta';
+            badge.textContent = (locked ? '🔒 ' : '') + tr('beta.badge');
+            top.appendChild(badge);
+          }
           var dt = document.createElement('span');
           dt.className = 'pc-date';
           dt.textContent = p.date || '';
           top.appendChild(dt);
           var h = document.createElement('h2');
           h.className = 'pc-title';
-          h.textContent = o.title || '';
+          h.textContent = (locked ? '🔒 ' : '') + (o.title || '');
           var s = document.createElement('p');
-          s.className = 'pc-sum';
-          s.textContent = o.summary || '';
+          s.className = 'pc-sum' + (locked ? ' pc-sum-locked' : '');
+          s.textContent = locked ? tr('beta.summaryLocked') : (o.summary || '');
           a.appendChild(top);
           a.appendChild(h);
           a.appendChild(s);
@@ -909,6 +958,36 @@
           (post.finance ? '<p class="art-cta-note">' + tr('art.ctaNote') + '</p>' : '');
       }
 
+      /* Beta 전용 잠금 카드: 본문·이미지(<img>)를 DOM에 전혀 렌더링하지 않는다. */
+      function renderLockCard() {
+        var body = $('artBody');
+        if (!body) return;
+        body.textContent = '';
+        var box = document.createElement('div');
+        box.className = 'beta-lock';
+        box.id = 'betaLockCard';
+        var ico = document.createElement('div');
+        ico.className = 'beta-lock-ico';
+        ico.setAttribute('aria-hidden', 'true');
+        ico.textContent = '🔒';
+        var title = document.createElement('p');
+        title.className = 'beta-lock-title';
+        title.textContent = tr('beta.lockTitle');
+        var desc = document.createElement('p');
+        desc.className = 'beta-lock-desc';
+        desc.textContent = tr('beta.lockDesc');
+        var btn = document.createElement('a');
+        btn.className = 'beta-lock-btn';
+        btn.id = 'betaLockLogin';
+        btn.href = '/pro/';
+        btn.textContent = tr('beta.lockBtn');
+        box.appendChild(ico);
+        box.appendChild(title);
+        box.appendChild(desc);
+        box.appendChild(btn);
+        body.appendChild(box);
+      }
+
       function showPost(post) {
         currentPost = post;
         var bhead = document.querySelector('.bhead');
@@ -916,6 +995,7 @@
         $('listView').hidden = true;
         $('postView').hidden = false;
         var o = loc(post);
+        var locked = isBetaLocked(post);
         var top = $('artTop');
         top.textContent = '';
         var cat = document.createElement('span');
@@ -928,15 +1008,27 @@
           pin.textContent = tr('list.pin');
           top.appendChild(pin);
         }
+        if (post.betaOnly) {
+          var badge = document.createElement('span');
+          badge.className = 'badge-beta';
+          badge.textContent = (locked ? '🔒 ' : '') + tr('beta.badge');
+          top.appendChild(badge);
+        }
         var dt = document.createElement('span');
         dt.className = 'pc-date';
         dt.textContent = post.date || '';
         top.appendChild(dt);
-        $('artTitle').textContent = o.title || '';
-        $('artSub').textContent = o.subtitle || '';
+        $('artTitle').textContent = (locked ? '🔒 ' : '') + (o.title || '');
+        $('artSub').textContent = locked ? '' : (o.subtitle || '');
         $('artMeta').textContent = metaText(post);
-        $('artBody').innerHTML = o.body || '';
-        renderCta(post);
+        if (locked) {
+          renderLockCard();
+          var ctaBox = $('artCta');
+          if (ctaBox) { ctaBox.hidden = true; ctaBox.innerHTML = ''; ctaBox.removeAttribute('aria-label'); }
+        } else {
+          $('artBody').innerHTML = o.body || '';
+          renderCta(post);
+        }
         document.title = tr('doc.title');
       }
 
