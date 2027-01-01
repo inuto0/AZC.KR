@@ -384,7 +384,7 @@
     .btn-hero-ghost:active { transform: scale(0.97); }
     .btn-hero-ghost:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 
-    /* ===== v1.4.0: 배당 3종 시너지 루프 CTA (해바주식 · AZC X Pro) ===== */
+    /* ===== v1.4.1: 배당 3종 시너지 루프 CTA (해바주식 · AZC X Pro) ===== */
     .synergy-cta {
       display: flex;
       flex-direction: column;
@@ -800,6 +800,8 @@
       font-size: 21px;
       line-height: 1;
     }
+    /* 2027-01-01: 🌻 이모지 아이콘 자리 → 실제 해바 아이콘 이미지 (/chat/icon-192.png · .haeba-ico 는 해바 도우미 헤더 전용 규칙이 있어서 스코프 지정) */
+    .funnel-ico img.haeba-ico { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; display: block; background: transparent; border: 0; }
     .funnel-body {
       flex: 1 1 auto;
       min-width: 0;
@@ -1370,7 +1372,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title" data-i18n="docTitle">배당금월급계산기</h1>
-          <span class="ver-badge">v1.4.0</span>
+          <span class="ver-badge">v1.4.1</span>
         </div>
         <p class="hero-sub" data-i18n="hero.sub">목표 월 배당금까지 필요한 투자 원금과 잠자는 동안 버는 배당월급을 1초에 계산해요.</p>
       </div>
@@ -1417,7 +1419,7 @@
         </a>
       </div>
 
-      <!-- v1.4.0: 배당 3종 시너지 루프 CTA — 해바주식 고배당 TOP 5 · AZC X Pro 배당 탭 -->
+      <!-- v1.4.1: 배당 3종 시너지 루프 CTA — 해바주식 고배당 TOP 5 · AZC X Pro 배당 탭 -->
       <div class="synergy-cta" id="synergyCta" role="group" aria-label="다음 단계" data-i18n-aria="cta.aria">
         <a class="synergy-btn synergy-btn-a" id="ctaHaeba" href="https://www.azc.kr/chat/?q=%EB%B0%B0%EB%8B%B9" target="_blank" rel="noopener noreferrer" data-cta="haeba">
           <span class="synergy-btn-lbl" data-i18n="cta.haeba">💡 고배당 알짜 종목 보기 →</span>
@@ -1588,7 +1590,7 @@
       <h2 class="card-title" data-i18n="funnel.title">더 알아보기</h2>
       <div class="funnel-list">
         <a class="funnel-card" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer" data-ga="chat">
-          <span class="funnel-ico" aria-hidden="true">🌻</span>
+          <span class="funnel-ico" aria-hidden="true"><img class="haeba-ico" src="/chat/icon-192.png" alt="해바주식" width="42" height="42"></span>
           <span class="funnel-body">
             <span class="funnel-name" data-i18n="funnel.chatTitle">해바 — 로그인 없이 묻는 주식 AI</span>
             <span class="funnel-sub" data-i18n="funnel.chatSub">종목 점수·배당·실적을 바로 물어보세요</span>
@@ -2805,7 +2807,7 @@
       el("resMonthly").textContent = fmtBig(r.basisMonthly);
       el("resDaily").textContent = fmtUnit(r.daily);
       el("resHourly").textContent = fmtUnit(r.hourly);
-      /* v1.4.0: 시너지 루프 CTA — 계산기 입력값(천단위 콤마 없이 숫자)을 /pro/ 배당 탭으로 전달 */
+      /* v1.4.1: 시너지 루프 CTA — 계산기 입력값(천단위 콤마 없이 숫자)을 /pro/ 배당 탭으로 전달 */
       var proLink = el("ctaPro");
       if (proLink) {
         var goalNum = Math.round(Number(state.target) || 0);
@@ -3752,7 +3754,7 @@
         })(funnels[n]);
       }
 
-      /* v1.4.0: 시너지 루프 CTA GA4 클릭 이벤트 */
+      /* v1.4.1: 시너지 루프 CTA GA4 클릭 이벤트 */
       var ctaHaebaEl = el("ctaHaeba"), ctaProEl = el("ctaPro");
       if (ctaHaebaEl) ctaHaebaEl.addEventListener("click", function () {
         gaEvent("dividend_to_haeba_click", { target: "chat_dividend", lang: state.lang, goal: Math.round(Number(state.target) || 0), yield: Number(state.yieldPct) || 0 });
@@ -3854,7 +3856,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "dividend";
-  var APP_VERSION = "v1.4.0";
+  var APP_VERSION = "v1.4.1";
   var FEAT = {"refresh": true, "invite": true, "mic": true};
   var APP_URL = "https://www.azc.kr/dividend/";
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
@@ -4245,6 +4247,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="dividend" data-azc-version="v1.4.0" defer></script>
+<script src="/azc-updater.js" data-azc-app="dividend" data-azc-version="v1.4.1" defer></script>
 </body>
 </html>

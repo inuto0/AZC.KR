@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "home": "v1.0.1",
-  "chat": "v1.6.1",
-  "dividend": "v1.4.0",
+  "chat": "v1.6.2",
+  "dividend": "v1.4.1",
   "sheet": "v1.6.2",
   "10m": "v1.3.2",
   "boss": "v1.3.3",
   "tuner": "v1.3.3",
-  "changgo": "v2.2.7",
-  "pro": "v3.15.3"
+  "changgo": "v2.2.8",
+  "pro": "v3.15.4"
 }
