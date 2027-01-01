@@ -1,5 +1,5 @@
-/* AZC 악보집 v1.6.2 service worker — network-first with safe cache fallback (offline shell). */
-const CACHE_NAME = "azc-sheet-v1.6.2";
+/* AZC 악보집 v1.6.3 service worker — network-first with safe cache fallback (offline shell). */
+const CACHE_NAME = "azc-sheet-v1.6.3";
 const PRECACHE = [
   "./",
   "./index.html",

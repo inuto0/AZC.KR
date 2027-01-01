@@ -1372,7 +1372,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title" data-i18n="docTitle">배당금월급계산기</h1>
-          <span class="ver-badge">v1.4.1</span>
+          <span class="ver-badge">v1.4.2</span>
         </div>
         <p class="hero-sub" data-i18n="hero.sub">목표 월 배당금까지 필요한 투자 원금과 잠자는 동안 버는 배당월급을 1초에 계산해요.</p>
       </div>
@@ -1645,6 +1645,13 @@
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </a>
+        <a class="menu-item" id="menuAdInquiry" href="https://www.azc.kr/ad.html" target="_blank" rel="noopener noreferrer">
+          <span class="menu-item-main">
+            <span class="menu-item-title" data-i18n="menu.ad">📢 광고 문의</span>
+            <span class="menu-item-sub" data-i18n="menu.adSub">이 자리에 광고를 넣고 싶다면? · 광고·제휴 안내</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </a>
         <a class="menu-item" href="https://docs.google.com/forms/d/e/1FAIpQLSfR43cXL1Mej4eNP2N0qWrmC563LYHy-VoeVGM9dGwsILz25Q/viewform?usp=pp_url&amp;entry.1775273684=azc.kr%20%2F%20%EA%B8%B0%ED%83%80&amp;entry.1774707205=%EC%98%A4%EB%A5%98%C2%B7%EB%B2%84%EA%B7%B8%20%EC%A0%9C%EB%B3%B4" target="_blank" rel="noopener noreferrer">
           <span class="menu-item-main">
             <span class="menu-item-title" data-i18n="menu.bug">🐞 문제 신고</span>
@@ -1806,7 +1813,6 @@
         </div>
         <div class="hc-links">
           <a class="hc-link" id="hcLinkChat" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer">전체 해바 챗 열기 →</a>
-          <a class="hc-link" id="hcLinkLounge" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer">AZC 라운지 (카톡) →</a>
         </div>
         <p class="hc-note" id="hcNote"></p>
       </div>
@@ -1976,6 +1982,8 @@
         "menu.sectionSupport": "지원",
         "menu.partner": "🤝 업무 제휴",
         "menu.partnerSub": "제휴 · 협업 제안하기",
+        "menu.ad": "📢 광고 문의",
+        "menu.adSub": "이 자리에 광고를 넣고 싶다면? · 광고·제휴 안내",
         "menu.bug": "🐞 문제 신고",
         "menu.bugSub": "버그 · 오류 제보하기",
         "menu.feedback": "💬 의견 보내기",
@@ -2171,6 +2179,8 @@
         "menu.sectionSupport": "Support",
         "menu.partner": "🤝 Partnership",
         "menu.partnerSub": "Propose a partnership",
+        "menu.ad": "📢 Ad inquiry",
+        "menu.adSub": "Want to put an ad here? · Ad & partnership info",
         "menu.bug": "🐞 Report a bug",
         "menu.bugSub": "Report a bug or error",
         "menu.feedback": "💬 Send feedback",
@@ -2366,6 +2376,8 @@
         "menu.sectionSupport": "サポート",
         "menu.partner": "🤝 業務提携",
         "menu.partnerSub": "提携・協業の提案",
+        "menu.ad": "📢 広告のお問い合わせ",
+        "menu.adSub": "ここに広告を載せませんか？ · 広告・提携のご案内",
         "menu.bug": "🐞 問題を報告",
         "menu.bugSub": "バグ・エラーを報告",
         "menu.feedback": "💬 意見を送る",
@@ -3369,7 +3381,7 @@
     /* ===== v1.2.0: 🌻 해바챗 — 해바 도우미 안 미니 채팅 탭 (클라이언트 즉답 · API 비용 0) ===== */
     var HC_APP = "dividend";
     var HC_LANG_AUTO = false;
-    var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 배당금월급계산기 사용법·세율·계산 공식을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 15.4, DRIP, 원금)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)과 AZC 라운지에서 더 자세히 물어보세요.", "chips": ["세율 차이", "필요 원금 공식", "지금 내 계산", "통화 바꾸기", "DRIP 복리", "SEXY 배지"], "altChips": ["세전 세후 차이", "지금 입력값 결과", "통화 바꾸기", "앱 설치 방법"], "hello": "안녕하세요! 🌻 배당금월급계산기에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "tabFaq": "자주 묻는 질문", "tabChat": "해바챗", "linkChat": "전체 해바 챗 열기 →", "linkLounge": "AZC 라운지 (카톡) →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about the Dividend Monthly Calculator — tax rates, formulas, or how to use it.", "ph": "Ask me anything (e.g. 15.4, DRIP, capital)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Results are for reference only and do not guarantee returns.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/) and AZC Lounge.", "chips": ["Tax by country", "Capital formula", "My current result", "Switch currency", "DRIP compounding", "SEXY badges"], "altChips": ["Pre-tax vs after-tax", "My current numbers", "Switch currency", "How to install"], "hello": "Hello! 🌻 Ask me anything about the Dividend Monthly Calculator.", "thanks": "You're welcome! Ask me anytime 🌻", "tabFaq": "FAQ", "tabChat": "Haeba Chat", "linkChat": "Open full Haeba chat →", "linkLounge": "AZC Lounge (Kakao) →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 配当金月給計算機の使い方・税率・計算式をすぐにお答えします。下の質問を押すか、直接入力してください。", "ph": "知りたいことを入力（例: 15.4、DRIP、元本）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 計算結果は投資参考用で、収益を保証しません。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)・AZCラウンジで聞いてみてください。", "chips": ["国の税率", "必要元本の式", "今の計算結果", "通貨切替", "DRIP複利", "SEXYバッジ"], "altChips": ["税引前・税引後", "今の入力値", "通貨切替", "インストール方法"], "hello": "こんにちは！ 🌻 配当金月給計算機について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "tabFaq": "よくある質問", "tabChat": "ヘバチャット", "linkChat": "全体ヘバチャットを開く →", "linkLounge": "AZCラウンジ (Kakao) →"}};
+    var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 배당금월급계산기 사용법·세율·계산 공식을 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 15.4, DRIP, 원금)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)에서 더 자세히 물어보세요.", "chips": ["세율 차이", "필요 원금 공식", "지금 내 계산", "통화 바꾸기", "DRIP 복리", "SEXY 배지"], "altChips": ["세전 세후 차이", "지금 입력값 결과", "통화 바꾸기", "앱 설치 방법"], "hello": "안녕하세요! 🌻 배당금월급계산기에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "tabFaq": "자주 묻는 질문", "tabChat": "해바챗", "linkChat": "전체 해바 챗 열기 →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about the Dividend Monthly Calculator — tax rates, formulas, or how to use it.", "ph": "Ask me anything (e.g. 15.4, DRIP, capital)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Results are for reference only and do not guarantee returns.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/).", "chips": ["Tax by country", "Capital formula", "My current result", "Switch currency", "DRIP compounding", "SEXY badges"], "altChips": ["Pre-tax vs after-tax", "My current numbers", "Switch currency", "How to install"], "hello": "Hello! 🌻 Ask me anything about the Dividend Monthly Calculator.", "thanks": "You're welcome! Ask me anytime 🌻", "tabFaq": "FAQ", "tabChat": "Haeba Chat", "linkChat": "Open full Haeba chat →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 配当金月給計算機の使い方・税率・計算式をすぐにお答えします。下の質問を押すか、直接入力してください。", "ph": "知りたいことを入力（例: 15.4、DRIP、元本）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 計算結果は投資参考用で、収益を保証しません。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)で聞いてみてください。", "chips": ["国の税率", "必要元本の式", "今の計算結果", "通貨切替", "DRIP複利", "SEXYバッジ"], "altChips": ["税引前・税引後", "今の入力値", "通貨切替", "インストール方法"], "hello": "こんにちは！ 🌻 配当金月給計算機について何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "tabFaq": "よくある質問", "tabChat": "ヘバチャット", "linkChat": "全体ヘバチャットを開く →"}};
     var HC_QA = [{"id": "formula", "k": ["필요 원금", "필요원금", "원금", "공식", "계산법", "역산", "얼마나 필요", "얼마 필요", "필요한 돈", "목표 달성 계산", "formula", "capital", "how much", "calculate", "required", "reverse", "必要元本", "元本", "計算式", "逆算", "いくら必要", "計算方法"], "q": {"ko": "필요한 투자 원금은 어떻게 계산하나요?", "en": "How is the required capital calculated?", "ja": "必要な投資元本はどう計算しますか？"}, "a": {"ko": "필요한 투자 원금 = 연 배당금 ÷ 연 배당수익률이에요.\n· 세전 기준: 목표 월 배당금 × 12 ÷ 수익률\n· 세후 기준: 목표 월 배당금을 (1 − 세율)로 나눠 세전 월 배당금으로 바꾼 뒤 × 12 ÷ 수익률\n예) 목표 월 100만 원 · 연 6.0% · 세전이면 연 1,200만 ÷ 0.06 = 2억 원이에요.", "en": "Required capital = annual dividends ÷ annual yield.\n· Pre-tax: target monthly dividend × 12 ÷ yield\n· After-tax: divide the target by (1 − tax rate) to get the pre-tax monthly dividend, then × 12 ÷ yield\nExample: target 1,000,000 a month at a 6.0% yield (pre-tax) → 12,000,000 ÷ 0.06 = 200,000,000.", "ja": "必要投資元本 = 年間配当 ÷ 年間配当利回りです。\n・税引前：目標月配当 × 12 ÷ 利回り\n・税引後：目標月配当を (1 − 税率) で割って税引前の月配当に直し、× 12 ÷ 利回り\n例）目標月100万・年6.0%・税引前 → 年1,200万 ÷ 0.06 = 2億円"}}, {"id": "live", "k": ["지금", "현재", "내 계산", "내계산", "내 값", "내값", "입력값", "입력한", "결과가 얼마", "얼마인데", "내 결과", "내결과", "current", "my result", "my numbers", "right now", "my inputs", "now", "今の", "現在", "入力値", "今の結果", "いくら"], "q": {"ko": "지금 입력한 값으로 결과가 얼마인가요?", "en": "What is my result with the current inputs?", "ja": "今の入力値での結果はいくらですか？"}, "a": {"ko": "", "en": "", "ja": ""}}, {"id": "custom_tax", "k": ["세율 직접", "직접 입력", "직접입력", "세율 바꾸", "세율 수정", "세율 변경", "세율 고치", "내 세율", "소득 구간", "isa", "nisa", "종합과세", "custom tax", "edit tax", "change tax", "my tax rate", "bracket", "税率変更", "税率入力", "直接入力", "修正", "所得"], "q": {"ko": "세율을 직접 바꿀 수 있나요?", "en": "Can I change the tax rate myself?", "ja": "税率は自分で変更できますか？"}, "a": {"ko": "네! '세후'를 고르면 세율 옆 입력칸에서 직접 고칠 수 있고, KR 15.4% · US 15% · JP 20.315% 칩을 누르면 그 세율로 바로 바뀌어요. 직접 수정한 세율은 기억되고 ↺ 버튼으로 기본값으로 되돌릴 수 있어요. ISA·NISA 같은 비과세 계좌는 해당 세율을 0으로 넣어 보세요.", "en": "Yes. Pick 'After tax' and edit the number next to the tax rate, or tap the KR 15.4% · US 15% · JP 20.315% chips. Your custom rate is remembered and ↺ restores the default. For tax-free accounts like ISA or NISA, enter 0.", "ja": "はい。「税引後」を選ぶと税率の横の入力欄で直接変更でき、KR 15.4%・US 15%・JP 20.315% のチップを押すとその税率になります。変更した税率は記憶され、↺ で既定値に戻せます。ISA・NISA など非課税口座は 0 を入力してください。"}}, {"id": "disclaimer", "k": ["보장", "수익보장", "안전한", "위험", "투자 책임", "참고용", "믿어도", "괜찮아", "손해", "보장되나", "guarantee", "guaranteed", "risk", "safe", "disclaimer", "reliable", "保証", "危険", "参考", "責任", "安全"], "q": {"ko": "이 계산 결과를 믿고 투자해도 되나요?", "en": "Can I rely on these results to invest?", "ja": "この計算結果を信じて投資しても大丈夫ですか？"}, "a": {"ko": "계산 결과는 투자 참고용 정보이며 수익을 보장하지 않아요. 예시 수익률(3.5·3.8·6.0·8.5·1.5%)도 실제 수익이 아니에요. 세금은 금융소득 종합과세·계좌 유형에 따라 달라질 수 있고, 투자 판단과 책임은 투자자 본인에게 있어요.", "en": "The results are reference information only and returns are not guaranteed. The example yields (3.5·3.8·6.0·8.5·1.5%) are not actual returns. Taxes can differ with comprehensive taxation and account type, and every investment decision and its responsibility is the investor's own.", "ja": "計算結果は投資参考用の情報で、収益を保証しません。例示利回り(3.5・3.8・6.0・8.5・1.5%)も実際の収益ではありません。税金は総合課税や口座の種類で変わり、投資の判断と責任は投資家ご自身にあります。"}}, {"id": "start", "k": ["사용법", "어떻게 써", "어떻게 사용", "시작", "처음", "뭐부터", "순서", "어떻게 하", "쓰는 법", "how to use", "how do i use", "start", "begin", "guide", "tutorial", "使い方", "どうやって", "始め", "最初", "手順"], "q": {"ko": "이 계산기는 어떻게 사용하나요?", "en": "How do I use this calculator?", "ja": "この計算機はどう使いますか？"}, "a": {"ko": "① 통화(₩ KRW · $ USD · ¥ JPY)를 고르면 그 나라 기본 세율이 자동으로 맞춰져요.\n② '목표 월 배당금'과 '연 배당수익률'을 입력하거나 프리셋을 눌러요.\n③ 세전/세후를 고르면 필요한 투자 원금과 월·일·시급이 바로 나와요.\n④ 복리(DRIP) 도달 시뮬레이터에서 현재 투자금·매월 추가 투자금·재투자를 넣으면 목표까지 걸리는 기간을 계산해요.", "en": "① Pick a currency (₩ KRW · $ USD · ¥ JPY) and the country's default tax rate follows automatically.\n② Enter a target monthly dividend and an annual yield, or tap a preset.\n③ Choose pre-tax or after-tax to see the required capital and the monthly · daily · hourly payout.\n④ In the DRIP simulator, enter your current capital, monthly contribution and reinvest toggle to see how long until you reach the goal.", "ja": "① 通貨(₩ KRW・$ USD・¥ JPY)を選ぶと、その国の基本税率が自動で合います。\n②「目標月配当」と「年間配当利回り」を入力するか、プリセットを押します。\n③ 税引前／税引後を選ぶと、必要投資元本と月・日・時給がすぐ出ます。\n④ DRIPシミュレーターで現在の投資金・毎月の追加投資金・再投資を入れると、目標までの期間を計算します。"}}, {"id": "save", "k": ["저장", "기억", "다음에", "꺼지면", "유지", "남아", "초기화", "지워", "localstorage", "save", "saved", "remember", "persist", "reset", "clear", "保存", "記憶", "リセット", "初期化", "残る"], "q": {"ko": "입력한 값은 저장되나요?", "en": "Are my inputs saved?", "ja": "入力した値は保存されますか？"}, "a": {"ko": "네, 이 기기 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않고, 다음에 열면 목표·수익률·통화·세율이 그대로 남아 있어요. 초기화는 브라우저의 사이트 데이터를 지우면 돼요.", "en": "Yes — only in this device's browser (localStorage). Nothing is sent to a server, and your target, yield, currency and tax rate are still there next time you open it. To reset, clear the site data in your browser.", "ja": "はい、この端末のブラウザ(localStorage)にだけ保存されます。サーバーには送られず、次に開いても目標・利回り・通貨・税率がそのまま残ります。初期化はブラウザのサイトデータを消去してください。"}}, {"id": "sexy", "k": ["sexy", "ps", "p3", "px", "py", "배지", "프로파일", "골키퍼", "미드필더", "공격수", "기둥", "안전금고", "안전 금고", "포지션", "badge", "profile", "goalkeeper", "midfielder", "striker", "pillar", "vault", "プロファイル", "バッジ", "ゴールキーパー", "ミッドフィルダー", "フォワード", "柱", "安全金庫"], "q": {"ko": "대표 예시 옆 PS · P3 · PX · PY 배지는 무슨 뜻인가요?", "en": "What do the PS · P3 · PX · PY badges next to the examples mean?", "ja": "例の横にある PS・P3・PX・PY バッジはどういう意味ですか？"}, "a": {"ko": "AZC X의 SEXY 프로파일 배지예요.\n· PS 🧤 골키퍼 — Safe & Stability · 채권/현금/단기자금으로 방어\n· P3 🛡️ 든든한 기둥 — Index & Core · 지수/코어 대형주\n· PX ⚽ 미드필더 — Dividend & Income · 배당수익률/배당성장/FCF 지속성\n· PY 🚀 공격수 — Growth & Tenbagger · 고성장/텐배거 잠재력\n예시 카드의 배지를 누르면 정의 시트가 열려요.", "en": "They are AZC X's SEXY profile badges.\n· PS 🧤 Goalkeeper — Safe & Stability · defend with bonds, cash and short-term money\n· P3 🛡️ Solid pillar — Index & Core · index ETFs and core large caps\n· PX ⚽ Midfielder — Dividend & Income · yield, dividend growth, FCF sustainability\n· PY 🚀 Striker — Growth & Tenbagger · high growth and tenbagger potential\nTap a badge on an example card to open the definitions.", "ja": "AZC X の SEXY プロファイルバッジです。\n・PS 🧤 ゴールキーパー — Safe & Stability・債券・現金・短期資金で防御\n・P3 🛡️ 頼れる柱 — Index & Core・指数ETF・コア大型株\n・PX ⚽ ミッドフィルダー — Dividend & Income・配当利回り・配当成長・FCF持続性\n・PY 🚀 フォワード — Growth & Tenbagger・高成長・テンバガー潜在力\n例のカードのバッジを押すと定義が開きます。"}}];
     var hcMsgs = [];
     var hcLang = "ko";
@@ -3509,8 +3521,6 @@
       if (note) note.textContent = hcT("note");
       var l1 = document.getElementById("hcLinkChat");
       if (l1) l1.textContent = hcT("linkChat");
-      var l2 = document.getElementById("hcLinkLounge");
-      if (l2) l2.textContent = hcT("linkLounge");
       var log = document.getElementById("hcLog");
       if (log) log.setAttribute("aria-label", hcT("logAria"));
       var ch = document.getElementById("hcChips");
@@ -3583,7 +3593,6 @@
         + '</div>'
         + '<div class="hc-links">'
         + '<a class="hc-link" id="hcLinkChat" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer"></a>'
-        + '<a class="hc-link" id="hcLinkLounge" href="https://open.kakao.com/o/gLUDae3i" target="_blank" rel="noopener noreferrer"></a>'
         + '</div>'
         + '<p class="hc-note" id="hcNote"></p>'
         + '</div>';
@@ -3856,7 +3865,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "dividend";
-  var APP_VERSION = "v1.4.1";
+  var APP_VERSION = "v1.4.2";
   var FEAT = {"refresh": true, "invite": true, "mic": true};
   var APP_URL = "https://www.azc.kr/dividend/";
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
@@ -4247,6 +4256,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="dividend" data-azc-version="v1.4.1" defer></script>
+<script src="/azc-updater.js" data-azc-app="dividend" data-azc-version="v1.4.2" defer></script>
 </body>
 </html>
