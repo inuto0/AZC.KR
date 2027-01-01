@@ -4116,6 +4116,9 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .nsv-v { margin: 0; min-width: 0; text-align: right; font-size: 13px; font-weight: 800; color: var(--text, #111214); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
 .nsv-v.up { color: var(--red, #D9383A); }
 .nsv-v.down { color: var(--blue, #1D63D8); }
+.nsv-actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 0; min-width: 0; }
+.nsv-actions .azcx-fresh-row { min-width: 0; }
+.nsv-actions .azcx-chart-panel { min-width: 0; }
 .nsv-foot { justify-content: space-between; }
 .nsv-foot .nsp-btn.primary { flex: 1 1 auto; min-width: 0; font-size: 13px; padding: 0 12px; }
 .nsv-foot .nsp-btn.ghost { flex: 0 0 auto; min-width: 84px; }
@@ -4431,6 +4434,31 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
               '<div class="nsp-sub" id="azcxNewStockPreviewSub"></div>' +
             '</div>' +
             '<button type="button" class="nsp-x" id="azcxNewStockPreviewX" aria-label="' + esc(t().close) + '">×</button>' +
+          '</div>' +
+          /* v3.16.0: 일반 종목 상세 모달과 같은 50:50 [⚡ 최신 분석 요청 | 📈 차트] 줄 + 인라인 차트 패널 */
+          '<div class="nsv-actions" id="nsvActions">' +
+            '<div class="azcx-fresh-row" id="nsvFreshRow">' +
+              '<button class="azcx-fresh-btn" id="nsvReRun" type="button" aria-label="최신 분석 요청">' +
+                '<span class="azcx-fresh-ico" aria-hidden="true">⚡</span>' +
+                '<span class="azcx-fresh-lbl" data-la-lbl="1">최신 분석 요청</span>' +
+              '</button>' +
+              '<button class="azcx-fresh-btn azcx-chart-toggle" id="nsvChartToggle" type="button" aria-label="차트 보기" aria-expanded="false" aria-controls="nsvChartPanel">' +
+                '<span class="azcx-fresh-ico" aria-hidden="true">📈</span>' +
+                '<span class="azcx-fresh-lbl" data-chart-lbl="1">차트</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="azcx-chart-panel" id="nsvChartPanel" hidden>' +
+              '<div class="azcx-chart-top">' +
+                '<div class="azcx-chart-seg" id="nsvChartSeg" role="tablist" aria-label="차트 기간">' +
+                  '<button class="azcx-chart-seg-btn is-on" type="button" role="tab" aria-selected="true" data-chart-iv="1d">일</button>' +
+                  '<button class="azcx-chart-seg-btn" type="button" role="tab" aria-selected="false" data-chart-iv="1wk">주</button>' +
+                  '<button class="azcx-chart-seg-btn" type="button" role="tab" aria-selected="false" data-chart-iv="1mo">월</button>' +
+                '</div>' +
+                '<a class="azcx-tv-link" id="nsvTvLink" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener noreferrer">TradingView ↗</a>' +
+              '</div>' +
+              '<div class="azcx-chart-body" id="nsvChartBody"></div>' +
+              '<div class="azcx-chart-foot" id="nsvChartFoot"></div>' +
+            '</div>' +
           '</div>' +
           '<div class="nsv-body" id="azcxNewStockPreviewBody"></div>' +
           '<div class="nsp-foot nsv-foot">' +
@@ -4828,6 +4856,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     pv.classList.add("open");
     pv.setAttribute("aria-hidden", "false");
     try { document.documentElement.classList.add("azcx-nsv-modal-open"); } catch (e) {}
+    try { if (typeof window.azcxNsvOnOpen === "function") window.azcxNsvOnOpen(info); } catch (e0) {}
     track("new_stocks_preview_view", { ticker: info.ticker, source: source || "", score: info.score });
     try { var addBtn = document.getElementById("azcxNewStockPreviewAdd"); if (addBtn && addBtn.focus) addBtn.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -4835,6 +4864,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     var pv = document.getElementById("azcxNewStockPreview");
     if (pv) { pv.classList.remove("open"); pv.setAttribute("aria-hidden", "true"); }
     try { document.documentElement.classList.remove("azcx-nsv-modal-open"); } catch (e) {}
+    try { if (typeof window.azcxNsvOnClose === "function") window.azcxNsvOnClose(); } catch (e0) {}
     state.preview = null;
     try { if (state.previewLastFocus && state.previewLastFocus.focus) state.previewLastFocus.focus({ preventScroll: true }); } catch (e) {}
     state.previewLastFocus = null;
@@ -5105,6 +5135,31 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     getBatch: function () { return state.batch; },
     preview: function (ticker) { openPreview(ticker, null, "api"); },
     isPreviewOpen: function () { return !!state.preview; },
+    /* v3.16.0: 미리보기 모달 [⚡ 최신 분석 요청] — 현재 미리보기 정보 조회 + 최신 quote 반영 */
+    getPreview: function () { return state.preview ? Object.assign({}, state.preview) : null; },
+    applyLiveQuote: function (live) {
+      if (!state.preview || !live) return false;
+      var p = state.preview;
+      var sc = Number(live.score);
+      if (isFinite(sc) && sc > 0) p.score = sc;
+      if (cleanVal(live.grade)) p.grade = normGrade(live.grade);
+      if (cleanVal(live.date)) p.date = cleanVal(live.date);
+      if (cleanVal(live.price)) p.price = cleanVal(live.price);
+      if (cleanVal(live.fairPrice)) p.fair = cleanVal(live.fairPrice);
+      var pn = moneyToNum(p.price), fn = moneyToNum(p.fair);
+      p.upside = (pn > 0 && fn > 0) ? ((fn - pn) / pn) * 100 : p.upside;
+      if (cleanVal(live.yield)) p.yieldStr = cleanVal(live.yield);
+      if (cleanVal(live.profile)) p.profile = cleanVal(live.profile);
+      if (cleanVal(live.growth)) p.growth = cleanVal(live.growth);
+      if (cleanVal(live.tenbagger)) p.tenbagger = cleanVal(live.tenbagger);
+      if (cleanVal(live.kind)) p.kind = cleanVal(live.kind);
+      if (cleanVal(live.momentum)) p.momentum = cleanVal(live.momentum);
+      if (cleanVal(live.summary)) p.verdict = cleanVal(live.summary);
+      if (cleanVal(live.category)) p.category = cleanVal(live.category);
+      if (cleanVal(live.taxNote)) p.taxNote = cleanVal(live.taxNote);
+      renderPreview();
+      return true;
+    },
     _limitedTo: LIMIT_POPUP
   };
   window.azcxNewStocksApplyLang = applyLang;
@@ -11119,13 +11174,13 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return out;
     }
 
-    function azcxChartApply(j, ticker, iv) {
+    function azcxChartApply(j, ticker, iv, ui) {
       var T = azcxChartTxt();
-      var body = document.getElementById("azcxChartBody");
-      var foot = document.getElementById("azcxChartFoot");
+      var body = (ui && ui.body) ? ui.body : document.getElementById("azcxChartBody");
+      var foot = (ui && ui.foot) ? ui.foot : document.getElementById("azcxChartFoot");
       if (!body) return;
       var cs = azcxChartParseCandles(j);
-      if (cs.length < 20) { azcxChartShowFallback(ticker); return; }
+      if (cs.length < 20) { azcxChartShowFallback(ticker, ui); return; }
       var closes = cs.map(function (c) { return c[1]; });
       var dates = cs.map(function (c) { return c[0]; });
       var rsi = azcxChartRsi(closes, 14);
@@ -11144,17 +11199,17 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       html += '<div class="azcx-chart-block"><div class="azcx-chart-cap"><span class="azcx-chart-ind">' + escapeHtml(T.macd) + '</span><span class="azcx-chart-val">' + escapeHtml(azcxChartSigned(lastMacd, dpM)) + '</span><span class="azcx-chart-sub">' + escapeHtml(T.signal) + ' ' + escapeHtml(azcxChartSigned(lastSig, dpM)) + '</span></div>' + azcxChartSvgMacd(macdV, T, W, 96, lang !== "en") + '</div>';
       body.innerHTML = html;
       if (foot) foot.textContent = T.foot.replace("{n}", String(cs.length)).replace("{range}", (dates[0] || "-") + " ~ " + (dates[dates.length - 1] || "-"));
-      _azcxChartState.rendered = { ticker: ticker, iv: iv };
+      ((ui && ui.state) ? ui.state : _azcxChartState).rendered = { ticker: ticker, iv: iv };
     }
 
     /* ?action=chart 미배포/실패 시: 가짜 데이터 없이 시트 momentum 요약 수치 + TradingView 링크만 */
-    function azcxChartShowFallback(ticker) {
+    function azcxChartShowFallback(ticker, ui) {
       var T = azcxChartTxt();
-      var body = document.getElementById("azcxChartBody");
-      var foot = document.getElementById("azcxChartFoot");
+      var body = (ui && ui.body) ? ui.body : document.getElementById("azcxChartBody");
+      var foot = (ui && ui.foot) ? ui.foot : document.getElementById("azcxChartFoot");
       if (!body) return;
-      var s = null;
-      try { s = (typeof azcxFindActiveStock === "function") ? azcxFindActiveStock(ticker) : loadActiveStocks().find(function (x) { return x.ticker === ticker; }); } catch (e) {}
+      var s = (ui && ui.stock) ? ui.stock : null;
+      if (!s) { try { s = (typeof azcxFindActiveStock === "function") ? azcxFindActiveStock(ticker) : loadActiveStocks().find(function (x) { return x.ticker === ticker; }); } catch (e) {} }
       var mo = (s && typeof azcxParseMomentum === "function") ? azcxParseMomentum(s.momentum) : null;
       var rows = [];
       if (mo) {
@@ -11174,7 +11229,8 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       html += '<a class="azcx-chart-go" href="' + escapeHtml(azcxTradingViewUrl(ticker)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(T.tvGo) + '</a>';
       body.innerHTML = html;
       if (foot) foot.textContent = "";
-      _azcxChartState.rendered = { ticker: ticker, iv: _azcxChartState.iv, fallback: true };
+      var stt = (ui && ui.state) ? ui.state : _azcxChartState;
+      stt.rendered = { ticker: ticker, iv: stt.iv, fallback: true };
     }
 
     function azcxChartLoad() {
@@ -11275,6 +11331,179 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (!_azcxChartState.open) return;
         clearTimeout(tmr);
         tmr = setTimeout(function () { try { azcxChartApplyLang(); } catch (e) {} }, 200);
+      });
+    })();
+
+    /* ===== v3.16.0: 신규 종목 상세 미리보기 모달(#azcxNewStockPreview) — 50:50 [⚡ 최신 분석 요청 | 📈 차트] =====
+       · 차트: 상세 모달과 같은 렌더러(azcxChartApply/azcxChartShowFallback) + 캐시(_azcxChartCache)를 미리보기 전용 패널(#nsvChart*)에 그린다
+       · 최신 분석 요청: 상세 모달의 refreshActiveTickerQuote() 와 같은 ?action=quote 흐름(최근 7일 내 유효 점수 즉시 반영 · 아니면 요청 접수)
+       · 미리보기 모달이 열리면 newstocks 모듈이 window.azcxNsvOnOpen(info) / window.azcxNsvOnClose() 로 알려 준다 */
+    var _azcxNsvChartState = { ticker: "", iv: "1d", open: false, reqId: 0, rendered: null };
+    function azcxNsvChartUi() {
+      var pv = null;
+      try { pv = (window.azcxNewStocks && window.azcxNewStocks.getPreview) ? window.azcxNewStocks.getPreview() : null; } catch (e) {}
+      return {
+        body: document.getElementById("nsvChartBody"),
+        foot: document.getElementById("nsvChartFoot"),
+        state: _azcxNsvChartState,
+        stock: pv
+      };
+    }
+    function azcxNsvChartSetOpen(open) {
+      _azcxNsvChartState.open = !!open;
+      var panel = document.getElementById("nsvChartPanel");
+      var btn = document.getElementById("nsvChartToggle");
+      if (panel) panel.hidden = !open;
+      if (btn) { btn.classList.toggle("is-on", !!open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+    }
+    function azcxNsvChartPaintSeg() {
+      var seg = document.getElementById("nsvChartSeg");
+      if (!seg) return;
+      seg.querySelectorAll("[data-chart-iv]").forEach(function (b) {
+        var on = b.dataset.chartIv === _azcxNsvChartState.iv;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    function azcxNsvChartUpdateTvLink() {
+      var a = document.getElementById("nsvTvLink");
+      if (!a) return;
+      a.href = azcxTradingViewUrl(_azcxNsvChartState.ticker || "");
+    }
+    function azcxNsvChartReset(ticker) {
+      _azcxNsvChartState.ticker = ticker || "";
+      _azcxNsvChartState.iv = "1d";
+      _azcxNsvChartState.reqId++;
+      _azcxNsvChartState.rendered = null;
+      azcxNsvChartSetOpen(false);
+      azcxNsvChartPaintSeg();
+      azcxNsvChartUpdateTvLink();
+      var body = document.getElementById("nsvChartBody"); if (body) body.innerHTML = "";
+      var foot = document.getElementById("nsvChartFoot"); if (foot) foot.textContent = "";
+    }
+    function azcxNsvChartLoad() {
+      var tk = _azcxNsvChartState.ticker;
+      if (!tk) return;
+      var iv = _azcxNsvChartState.iv;
+      var T = azcxChartTxt();
+      var body = document.getElementById("nsvChartBody");
+      var foot = document.getElementById("nsvChartFoot");
+      var rid = ++_azcxNsvChartState.reqId;
+      _azcxNsvChartState.rendered = { ticker: tk, iv: iv, loading: true };
+      if (body) body.innerHTML = '<div class="azcx-chart-skel"><span class="azcx-chart-spin" aria-hidden="true"></span><span>' + escapeHtml(T.loading) + '</span></div>';
+      if (foot) foot.textContent = "";
+      var key = azcxNormTickerKey(tk) || tk;
+      var ck = key + "|" + iv;
+      var cached = _azcxChartCache[ck];
+      if (cached && (Date.now() - cached.ts) < AZCX_CHART_API_TTL) { azcxChartApply(cached.payload, tk, iv, azcxNsvChartUi()); return; }
+      var url = AZCX_API_URL + "?action=chart&ticker=" + encodeURIComponent(key) + "&interval=" + encodeURIComponent(iv) + "&_=" + Date.now();
+      fetch(url, { method: "GET", cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        if (rid !== _azcxNsvChartState.reqId) return;
+        if (j && j.ok === true && Array.isArray(j.candles) && j.candles.length) {
+          _azcxChartCache[ck] = { ts: Date.now(), payload: j };
+          azcxChartApply(j, tk, iv, azcxNsvChartUi());
+        } else {
+          azcxChartShowFallback(tk, azcxNsvChartUi());
+        }
+      }).catch(function () {
+        if (rid !== _azcxNsvChartState.reqId) return;
+        azcxChartShowFallback(tk, azcxNsvChartUi());
+      });
+    }
+    function azcxNsvChartSetIv(iv) {
+      if (AZCX_CHART_IVS.indexOf(iv) < 0) return;
+      if (_azcxNsvChartState.iv === iv) return;
+      _azcxNsvChartState.iv = iv;
+      azcxNsvChartPaintSeg();
+      if (_azcxNsvChartState.open) azcxNsvChartLoad();
+    }
+    function azcxNsvChartToggle() {
+      if (_azcxNsvChartState.open) { azcxNsvChartSetOpen(false); return; }
+      if (!_azcxNsvChartState.ticker) {
+        var p = null;
+        try { p = (window.azcxNewStocks && window.azcxNewStocks.getPreview) ? window.azcxNewStocks.getPreview() : null; } catch (e) {}
+        if (p && p.ticker) _azcxNsvChartState.ticker = String(p.ticker);
+      }
+      if (!_azcxNsvChartState.ticker) return;
+      azcxNsvChartUpdateTvLink();
+      azcxNsvChartSetOpen(true);
+      azcxNsvChartLoad();
+    }
+    function azcxNsvChartApplyLang() {
+      try {
+        var lang = (typeof getLang === "function") ? getLang() : "ko";
+        var d = (typeof I18N !== "undefined" && I18N[lang]) ? I18N[lang] : (I18N ? I18N.ko : {});
+        document.querySelectorAll("#nsvFreshRow [data-la-lbl]").forEach(function (el) { el.textContent = d.latestAnalysis || "최신 분석 요청"; });
+        document.querySelectorAll("#nsvFreshRow [data-chart-lbl]").forEach(function (el) { el.textContent = d.chartLbl || "차트"; });
+        document.querySelectorAll("#nsvChartSeg [data-chart-iv]").forEach(function (b) {
+          var ck = b.dataset.chartIv;
+          b.textContent = (ck === "1d" ? (d.chartDay || "일") : (ck === "1wk" ? (d.chartWeek || "주") : (d.chartMonth || "월")));
+        });
+        if (_azcxNsvChartState.open && _azcxNsvChartState.rendered && !_azcxNsvChartState.rendered.loading) {
+          var r = _azcxNsvChartState.rendered;
+          if (r.fallback) { azcxChartShowFallback(r.ticker, azcxNsvChartUi()); }
+          else {
+            var ck2 = (azcxNormTickerKey(r.ticker) || r.ticker) + "|" + r.iv;
+            if (_azcxChartCache[ck2]) azcxChartApply(_azcxChartCache[ck2].payload, r.ticker, r.iv, azcxNsvChartUi());
+          }
+        }
+      } catch (e) {}
+    }
+    window.azcxNsvChartApplyLang = azcxNsvChartApplyLang;
+    window.azcxNsvOnOpen = function (info) {
+      try {
+        var tk = (info && info.ticker) ? String(info.ticker) : "";
+        if (tk && _azcxNsvChartState.ticker && azcxNormTickerKey(tk) === azcxNormTickerKey(_azcxNsvChartState.ticker)) { azcxNsvChartApplyLang(); return; }
+        azcxNsvChartReset(tk);
+        azcxNsvChartApplyLang();
+      } catch (e) {}
+    };
+    window.azcxNsvOnClose = function () {
+      try { _azcxNsvChartState.reqId++; azcxNsvChartSetOpen(false); _azcxNsvChartState.ticker = ""; _azcxNsvChartState.rendered = null; } catch (e) {}
+    };
+    var _azcxNsvLatestBusy = false;
+    async function azcxNsvLatestAnalysis() {
+      var p = null;
+      try { p = (window.azcxNewStocks && window.azcxNewStocks.getPreview) ? window.azcxNewStocks.getPreview() : null; } catch (e) {}
+      var tk = (p && p.ticker) ? String(p.ticker) : (_azcxNsvChartState.ticker || "");
+      if (!tk || _azcxNsvLatestBusy) return;
+      var btn = document.getElementById("nsvReRun");
+      _azcxNsvLatestBusy = true;
+      if (btn) { btn.disabled = true; btn.classList.add("is-busy"); }
+      showToast(latestAnalysisTxt("loading"));
+      try {
+        const res = await fetch(`${AZCX_API_URL}?action=quote&ticker=${encodeURIComponent(tk)}&_=${Date.now()}`, { method: "GET", cache: "no-store" });
+        const json = await res.json();
+        const live = (json && json.ok === true && json.found && json.stock) ? json.stock : null;
+        const sc = live ? Number(live.score) : NaN;
+        const age = live ? azcxFreshAgeDays(live.date) : null;
+        const fresh = !!(live && isFinite(sc) && sc >= 1 && sc <= 100 && age !== null && age <= AZCX_LATEST_FRESH_DAYS);
+        if (fresh) {
+          try { if (window.azcxNewStocks && window.azcxNewStocks.applyLiveQuote) window.azcxNewStocks.applyLiveQuote(live); } catch (eA) {}
+          showToast(latestAnalysisTxt("applied"));
+        } else if (json && json.ok === true) {
+          logTickerRequest(tk, (p && p.name) || tk);
+          showToast(tickerRequestMsg());
+        } else {
+          showToast(latestAnalysisTxt("fail"));
+        }
+      } catch (e) {
+        showToast(latestAnalysisTxt("offline"));
+      } finally {
+        _azcxNsvLatestBusy = false;
+        if (btn) { btn.disabled = false; btn.classList.remove("is-busy"); }
+      }
+    }
+    (function bindNsvFreshRow() {
+      document.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var pv = document.getElementById("azcxNewStockPreview");
+        if (!pv || !pv.classList.contains("open") || !pv.contains(t)) return;
+        if (t.closest("#nsvReRun")) { ev.preventDefault(); azcxNsvLatestAnalysis(); return; }
+        if (t.closest("#nsvChartToggle")) { ev.preventDefault(); azcxNsvChartToggle(); return; }
+        var segb = t.closest("#nsvChartSeg [data-chart-iv]");
+        if (segb) { ev.preventDefault(); azcxNsvChartSetIv(segb.dataset.chartIv); }
       });
     })();
 
@@ -13811,11 +14040,12 @@ function pkBindSlides() {
       document.querySelectorAll("[data-la-lbl]").forEach(el => { el.textContent = d.latestAnalysis || I18N.ko.latestAnalysis; });
       /* v3.16.0: 📈 차트 토글·기간 세그먼트 라벨 KO/EN/JA */
       document.querySelectorAll("[data-chart-lbl]").forEach(el => { el.textContent = d.chartLbl || I18N.ko.chartLbl; });
-      document.querySelectorAll("#azcxChartSeg [data-chart-iv]").forEach(b => {
+      document.querySelectorAll("#azcxChartSeg [data-chart-iv], #nsvChartSeg [data-chart-iv]").forEach(b => {
         var ck = b.dataset.chartIv;
         b.textContent = (ck === "1d" ? (d.chartDay || I18N.ko.chartDay) : (ck === "1wk" ? (d.chartWeek || I18N.ko.chartWeek) : (d.chartMonth || I18N.ko.chartMonth)));
       });
       try { if (typeof azcxChartApplyLang === "function") azcxChartApplyLang(); } catch (eCh) {}
+      try { if (typeof window.azcxNsvChartApplyLang === "function") window.azcxNsvChartApplyLang(); } catch (eNsv) {}
       document.querySelectorAll("#guideTabs .guide-tab").forEach(b => {
         if (d.gTabs && d.gTabs[b.dataset.gtab]) b.textContent = d.gTabs[b.dataset.gtab];
       });
