@@ -691,6 +691,13 @@
         </label>
       </div>
 
+      <div class="field">
+        <label class="consent-row" for="emailOptIn">
+          <input type="checkbox" id="emailOptIn" name="emailOptIn">
+          <span id="emailOptInText" data-en="(Optional) I agree to receive reliability reports and service updates by email. (Unsubscribe anytime by replying.)">(선택) 신뢰도 리포트 및 서비스 업데이트 이메일 수신에 동의합니다. (언제든 회신으로 철회 가능)</span>
+        </label>
+      </div>
+
       <div class="hp-field" aria-hidden="true">
         <label for="hpWebsite">Website</label>
         <input type="text" id="hpWebsite" name="website" tabindex="-1" autocomplete="off">
@@ -744,6 +751,8 @@
         if (sel) Array.prototype.forEach.call(sel.options, function (o) { var en = o.getAttribute("data-en"); if (en) o.textContent = en; });
         var hint = document.getElementById("birthHint");
         if (hint) hint.textContent = hint.getAttribute("data-en") || hint.textContent;
+        var optInText = document.getElementById("emailOptInText");
+        if (optInText) optInText.textContent = optInText.getAttribute("data-en") || optInText.textContent;
       })();
 
       var form = document.getElementById("betaForm");
@@ -752,6 +761,7 @@
       var birthBandInput = document.getElementById("birthBand");
       var refInput = document.getElementById("refCode");
       var consentInput = document.getElementById("consent");
+      var emailOptInInput = document.getElementById("emailOptIn");
       var hpInput = document.getElementById("hpWebsite");
       var submitBtn = document.getElementById("submitBtn");
       var errorBox = document.getElementById("formError");
@@ -837,7 +847,7 @@
           submitBtn.disabled = busy;
           submitBtn.textContent = busy ? "신청 중…" : "무료 Beta 신청하기";
         }
-        [emailInput, nameInput, birthBandInput, refInput, consentInput].forEach(function (el) {
+        [emailInput, nameInput, birthBandInput, refInput, consentInput, emailOptInInput].forEach(function (el) {
           if (el) el.disabled = busy;
         });
       }
@@ -1001,6 +1011,8 @@
             name: name,
             referralCode: refCode,
             consent: true,
+            /* 선택: 이메일 수신 동의 — 미체크여도 제출 가능. 값은 true/false 로만 전달 */
+            emailOptIn: !!(emailOptInInput && emailOptInInput.checked),
             website: hpInput ? hpInput.value : ""
           };
           /* v3.13.0: 출생연도 구간(선택) — 골랐을 때만 payload 에 포함 (미선택 시 기존과 동일) */
