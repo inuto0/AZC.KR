@@ -149,6 +149,7 @@ h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;marg
     <li><strong>회원 정보</strong>: 이름(또는 닉네임), 이메일 주소, 발급된 개인 코드(<code>AZC-XXXX</code>), 추천 코드(추천인 이메일·코드), 가입 시각, 회원 등급(Beta · Pro), Pro 이용 만료일</li>
     <li><strong>이용 기록</strong>: Refresh 이용 일시·횟수, 친구 추천으로 지급된 추가 Refresh(보너스) 적립 기록, Refresh 티켓 수요 조사 선택 기록(이메일·회원 등급·선택한 팩·수량·예정가·언어·접수 시각)</li>
     <li><strong>고객 문의</strong>: 문의 시 직접 입력한 이메일 주소와 문의 내용</li>
+    <li><strong>소셜 로그인(네이버·카카오·구글)</strong>: 인증 중계(Supabase Inc., 서울 리전)를 거쳐 해당 제공자로부터 전달받는 이메일 주소, 계정 식별자, 닉네임만 수신하며 비밀번호는 받지 않습니다.</li>
   </ul>
   <p><strong>서버로 보내지 않는 정보</strong>: 보유 종목, 평단가, 수량, 배당, 공정가치·투자 메모, 거래내역, CSV 업로드 내용, 사용 가이드 설정 등은 이용자 기기의 <code>localStorage</code>에만 저장되며 서버로 평문 전송되지 않습니다. PC↔폰 동기화를 이용자가 직접 켠 경우에만, 기기에서 암호화한 봉투(암호문)가 <code>UserSync</code>에 저장되고 회사는 복호화 키를 받지 않습니다.</p>
 
@@ -179,7 +180,7 @@ h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;marg
 
   <h2>3. 보관 기간 · 보안 · 파기</h2>
   <ul>
-    <li><strong>보관 장소</strong>: azc.kr은 GitHub Pages의 정적 호스팅으로 제공되며, 회원 정보와 기록은 Google Workspace(Google Sheets, Apps Script, Gmail)에 저장됩니다.</li>
+    <li><strong>보관 장소</strong>: azc.kr은 GitHub Pages의 정적 호스팅으로 제공되며, 회원 정보와 기록은 Google Workspace(Google Sheets, Apps Script, Gmail)에 저장됩니다. 소셜 로그인 인증 중계 정보는 Supabase Inc.(서울 리전 ap-northeast-2)에 회원 탈퇴 또는 연동 해제 시까지 보관됩니다.</li>
     <li><strong>보관 기간</strong>: 회원 탈퇴 또는 이용 목적 달성 시까지 보관합니다. 관계 법령에 따라 보존이 필요한 경우 그 기간 동안만 보관합니다.</li>
     <li><strong>보안</strong>: <code>UserSync</code>에는 브라우저에서 <code>PBKDF2-SHA-256 + AES-256-GCM</code>으로 암호화된 봉투만 저장되며, 동기화 암호는 서버로 전송되지 않습니다.</li>
     <li><strong>파기</strong>: 목적 달성 또는 삭제 요청 시 지체 없이 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제합니다.</li>
@@ -191,6 +192,7 @@ h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;marg
     <tbody>
       <tr><td>호스팅</td><td>GitHub Pages</td><td>azc.kr 정적 페이지 배포</td></tr>
       <tr><td>인증·저장·메일</td><td>Google Workspace (Google Sheets, Apps Script, Gmail)</td><td>회원 인증, 기록 저장(암호문 포함), 안내 메일 발송</td></tr>
+      <tr><td>인증 중계(수탁)</td><td>Supabase Inc. (azc-x-auth, 서울 리전 ap-northeast-2)</td><td>소셜 로그인(네이버·카카오·구글) OAuth 인증 중계 · 이메일·식별자·닉네임만 처리 · 회원 탈퇴 또는 연동 해제 시까지</td></tr>
     </tbody>
   </table>
   <p>회사는 개인정보를 판매하지 않으며, 광고 목적으로 제3자에게 제공하지 않습니다. 다만 법령에 근거한 적법한 요청이 있는 경우에는 예외로 합니다.</p>
@@ -236,6 +238,7 @@ h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;marg
     <li><strong>Member information</strong>: name (or nickname), email address, issued personal code (<code>AZC-XXXX</code>), referral code (referrer email/code), sign-up time, member tier (Beta · Pro), Pro expiry date</li>
     <li><strong>Usage records</strong>: Refresh time and count, extra Refresh (bonus) records earned from friend referrals, Refresh ticket demand survey choices (email, tier, chosen pack, quantity, planned price, language, received time)</li>
     <li><strong>Inquiries</strong>: email address and message you enter when contacting us</li>
+    <li><strong>Social sign-in (Naver · Kakao · Google)</strong>: through the authentication relay (Supabase Inc., Seoul region) we receive only the email address, account identifier and nickname provided by that provider; we never receive your password.</li>
   </ul>
   <p><strong>Information never sent to the server</strong>: holdings, average cost, quantity, dividends, fair value and investment memos, trades, CSV uploads and guide settings stay only in your device’s <code>localStorage</code>. Only when you choose to turn on PC↔phone sync is a device-encrypted envelope (ciphertext) stored in <code>UserSync</code>; we never receive your decryption key.</p>
 
@@ -266,7 +269,7 @@ h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;marg
 
   <h2>3. Retention · Security · Deletion</h2>
   <ul>
-    <li><strong>Where</strong>: azc.kr is served as static hosting on GitHub Pages; member information and records are stored in Google Workspace (Google Sheets, Apps Script, Gmail).</li>
+    <li><strong>Where</strong>: azc.kr is served as static hosting on GitHub Pages; member information and records are stored in Google Workspace (Google Sheets, Apps Script, Gmail). Social sign-in relay data is stored by Supabase Inc. (Seoul region, ap-northeast-2) until withdrawal or unlinking.</li>
     <li><strong>How long</strong>: until withdrawal or until the purpose is fulfilled. Where law requires retention for a period, we keep it only for that period.</li>
     <li><strong>Security</strong>: <code>UserSync</code> stores only envelopes encrypted in your browser with <code>PBKDF2-SHA-256 + AES-256-GCM</code>; the sync passphrase is never sent to the server.</li>
     <li><strong>Deletion</strong>: on request or when the purpose is fulfilled, we delete without undue delay, using irrecoverable methods for electronic files.</li>
@@ -278,6 +281,7 @@ h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;marg
     <tbody>
       <tr><td>Hosting</td><td>GitHub Pages</td><td>Static delivery of azc.kr pages</td></tr>
       <tr><td>Verification · storage · mail</td><td>Google Workspace (Google Sheets, Apps Script, Gmail)</td><td>Member verification, record storage (incl. ciphertext), notice emails</td></tr>
+      <tr><td>Authentication relay (processor)</td><td>Supabase Inc. (azc-x-auth, Seoul region ap-northeast-2)</td><td>OAuth relay for social sign-in (Naver · Kakao · Google) · processes email, identifier and nickname only · retained until withdrawal or unlinking</td></tr>
     </tbody>
   </table>
   <p>We do not sell personal information and do not provide it to third parties for advertising, except where required by lawful legal requests.</p>
@@ -323,6 +327,7 @@ h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;marg
     <li><strong>会員情報</strong>: 名前（またはニックネーム）、メールアドレス、発行された個人コード（<code>AZC-XXXX</code>）、紹介コード（紹介者のメール・コード）、登録日時、会員ランク（Beta · Pro）、Pro 利用期限</li>
     <li><strong>利用記録</strong>: Refresh の利用日時・回数、友達紹介で付与された追加 Refresh（ボーナス）の記録、Refresh チケット需要調査の選択記録（メール・ランク・選択パック・数量・予定価格・言語・受付日時）</li>
     <li><strong>お問い合わせ</strong>: お問い合わせ時に直接入力されたメールアドレスと内容</li>
+    <li><strong>ソーシャルログイン（Naver・Kakao・Google）</strong>: 認証中継（Supabase Inc.、ソウルリージョン）を経由し、当該プロバイダから受け取るメールアドレス・アカウント識別子・ニックネームのみを受領し、パスワードは受け取りません。</li>
   </ul>
   <p><strong>サーバーへ送らない情報</strong>: 保有銘柄、平均取得単価、数量、配当、適正価値・投資メモ、取引履歴、CSV アップロード内容、ガイド設定などは利用者の端末の <code>localStorage</code> にのみ保存され、サーバーへ平文送信されません。PC↔スマホ同期を利用者が自らオンにした場合のみ、端末で暗号化した封筒（暗号文）が <code>UserSync</code> に保存され、当社は復号鍵を受け取りません。</p>
 
@@ -353,7 +358,7 @@ h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;marg
 
   <h2>3. 保管期間 · セキュリティ · 破棄</h2>
   <ul>
-    <li><strong>保管場所</strong>: azc.kr は GitHub Pages の静的ホスティングで提供され、会員情報と記録は Google Workspace（Google Sheets、Apps Script、Gmail）に保存されます。</li>
+    <li><strong>保管場所</strong>: azc.kr は GitHub Pages の静的ホスティングで提供され、会員情報と記録は Google Workspace（Google Sheets、Apps Script、Gmail）に保存されます。ソーシャルログインの認証中継情報は Supabase Inc.（ソウルリージョン ap-northeast-2）に退会または連携解除まで保存されます。</li>
     <li><strong>保管期間</strong>: 退会または利用目的の達成まで保管します。関連法令により保存が必要な場合はその期間のみ保管します。</li>
     <li><strong>セキュリティ</strong>: <code>UserSync</code> にはブラウザで <code>PBKDF2-SHA-256 + AES-256-GCM</code> により暗号化された封筒のみが保存され、同期パスフレーズはサーバーへ送信されません。</li>
     <li><strong>破棄</strong>: 目的達成または削除依頼時には遅滞なく破棄し、電子的ファイルは復元できない方法で削除します。</li>
@@ -365,6 +370,7 @@ h1{font-size:clamp(26px,5.2vw,38px);line-height:1.24;letter-spacing:-0.03em;marg
     <tbody>
       <tr><td>ホスティング</td><td>GitHub Pages</td><td>azc.kr 静的ページの配信</td></tr>
       <tr><td>認証・保管・メール</td><td>Google Workspace（Google Sheets、Apps Script、Gmail）</td><td>会員認証、記録保存（暗号文を含む）、案内メール送信</td></tr>
+      <tr><td>認証中継（受託）</td><td>Supabase Inc.（azc-x-auth、ソウルリージョン ap-northeast-2）</td><td>ソーシャルログイン（Naver・Kakao・Google）の OAuth 認証中継 · メール・識別子・ニックネームのみ処理 · 退会または連携解除まで</td></tr>
     </tbody>
   </table>
   <p>当社は個人情報を販売せず、広告目的で第三者へ提供しません。ただし法令に基づく適法な要請がある場合は例外とします。</p>
