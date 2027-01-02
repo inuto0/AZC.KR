@@ -137,7 +137,8 @@
       display: flex;
       flex-direction: column;
       width: 100%;
-      height: calc(100dvh - var(--sponsor-h) - env(safe-area-inset-bottom));
+      /* v1.7.2 — 하단 여백 1줄: 안전영역(env(safe-area-inset-bottom))은 composer padding-bottom 이 흡수한다 */
+      height: calc(100dvh - var(--sponsor-h));
       min-height: 0;
       overflow: hidden;
     }
@@ -482,7 +483,8 @@
     }
     .bubble.bot { background: var(--bubble); color: var(--bubble-ink); border-radius: 20px 20px 20px 6px; }
     .bubble.user { background: linear-gradient(135deg, var(--sun-1), var(--sun-2)); color: #3A2A00; border-radius: 20px 20px 6px 20px; font-weight: 700; }
-    .bubble.quiet { font-size: 12.5px; color: var(--quiet); line-height: 1.5; padding: 8px 12px; }
+    /* v1.7.2 — 미등록 안내 등 quiet 말풍선: 12.5px 에서 1배율 화면 첫 줄 위쪽이 잘려 보이던 문제 수정(13px 정수 크기) + 위쪽 여백 여유 */
+    .bubble.quiet { font-size: 13px; color: var(--quiet); line-height: 1.55; padding: 10px 13px; }
     .bubble.quiet a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .bubble.faq b { font-weight: 800; }
     .bubble.fresh b { font-weight: 800; }
@@ -953,7 +955,8 @@
     .gate-err { font-size: 12.5px; color: var(--red); font-weight: 700; line-height: 1.5; margin: 8px 0 6px; }
 
     /* ===== Composer ===== */
-    .composer { position: relative; z-index: 2; flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px; padding: 2px 12px 4px; min-width: 0; }
+    /* v1.7.2 — 바닥 1줄 높임: 입력창·면책 줄 아래 여백 +22px (+ 안전영역) → 화면 바닥에 뜨는 것(제스처 바·토스트 등)이 입력창을 가리지 않게 */
+    .composer { position: relative; z-index: 2; flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px; padding: 2px 12px calc(22px + env(safe-area-inset-bottom, 0px)); min-width: 0; }
     /* v1.4.14 — 하단 빠른 칩 3개를 한 줄로 고정(모바일 2줄 내려감 수정):
        넘치면 가로 스크롤 · 스크롤바 숨김. 360px 기준 합계 300.6px + 간격 12px = 312.6px ≤ 332px(여유 약 19px) */
     .quick-chips {
@@ -1226,7 +1229,7 @@
       .topbar { padding: 14px 18px 6px; }
       .promo-bar { margin: 2px 18px 4px; }
       .chat { padding: 4px 20px 12px; }
-      .composer { padding: 4px 18px 10px; }
+      .composer { padding: 4px 18px calc(28px + env(safe-area-inset-bottom, 0px)); }
       .sheet { max-width: 440px; }
     }
     /* ===== Desktop (720px+) : 메뉴는 뒤 대화를 가리지 않는 떠 있는 카드 ===== */
@@ -1419,7 +1422,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.7.1</span>
+            <span class="ver">v1.7.2</span>
           </div>
         </div>
       </div>
@@ -1831,6 +1834,19 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.7.2 — 🌻 쉬운 말 전용 한글화 + 한글 초성 검색 + 하단 여백 1줄 (PATCH)
+       · 쉬운 말 전용(토글 없음 · 원문 숫자·상세 근거는 AZC X Pro에서): AZC X Pro v3.18.4~v3.18.6 '쉬운 말'과 같은 한글 치환
+         DPS→주당 배당 · DCA→나눠서 사기 · PER→이익 대비 주가 · PBR→순자산 대비 주가(티커 PBR.A 유지) · ROE→자기자본이익률 · EPS→주당순이익
+         FCF→현금흐름 · CAGR→연평균 성장 · CAPEX→설비투자 · YoY→전년 대비 · QoQ→전분기 대비 · TTM→최근 1년 · NTM→향후 1년 · USD→달러 · 텐배거→10배 가능성
+       · 종목 카드 SEXY 배지 역할 이름: PS 안전 금고 · P3 든든한 기둥 · PX 배당 월세형 · PY 공격수 성장형 (★ 대표 유지 · data-sexy 코드·툴팁 유지)
+       · 후속 카드: 배당수익률(DPS·TTM…) · 모멘텀(지금 타이밍·과열 여부·단기 신호·추세 강도: 뚜렷함/보통/약함/확인 중) · 10배 가능성 · 공시 분위기(매우 긍정적/긍정적/보통/주의 필요/지켜보기) · 판정 근거(나눠서 사기·이익 대비 주가 …)
+       · 목록: 배당률·ETF 배당률 yieldString 치환 · PY 프로파일 부제 '성장·10배 가능성' · 기존 카드 footer(AZC X Pro에서 자세히 ›) 그대로
+       · 검색·매칭 트리거는 옛 표기와 새 표기 둘 다 허용(faqIdFor · topicsFromText) · ISA·IRP·ETF·AI·HBM·적정가 깨끗
+       · 한글 초성 검색: ㅅㅅㅈㅈ → 삼성전자 · ㅎㄷㅊ → 현대차 · ㅋㅇㅈㄱ → 키움증권 · ㅅㅋㅎㅇㄴㅅ/SKㅎㅇㄴㅅ/ㅎㅇㄴㅅ → SK하이닉스 · ㄹㅈㅈㅈ → LG전자
+         정확 일치 1종목 → 종목 카드 바로 · 여러 종목(ㅅㅅ · ㅎㄷ · ㅅㅅㅈㄱ …) → 선택 칩 · 일치 종목이 있으면 미등록 안내를 띄우지 않는다
+       · 미등록 안내 말풍선(.bubble.quiet) 12.5px → 13px · 패딩 10px 13px — 1배율 화면에서 첫 줄 위쪽이 잘려 보이던 문제 수정
+       · 하단 입력창·면책 줄 아래 여백 1줄 높임: composer padding-bottom calc(22px + env(safe-area-inset-bottom, 0px)) (데스크톱 28px) → 화면 바닥에 뜨는 것에 입력창이 가리지 않게
+       · sw haeba-v1.7.2 · versions.json chat v1.7.2 · 루트 index.html chat 라벨 5곳 · 피클 미니앱 해바주식 (내꺼) 동일
        해바주식 · v1.7.1 — ✂️ 본문 문구 옛 표기 → '적정가' 통일 (PATCH · 용어 일관성 · 검색 트리거는 옛 표기와 적정가 둘 다 허용)
        · 사용자 표시 문구 전부 적정가: SHARE_TEXT · 첫 인사 · 적정가 FAQ(제목·본문) · 사용법 FAQ · 무료 FAQ · 어제 종가 FAQ · 단타 FAQ · 코스피·코스닥 FAQ · 미매칭 fallback 안내
        · 검색·매칭 정규식은 옛 표기와 적정가 둘 다 허용: GENERIC_TERM_RE · 저평가 발굴 대비 · ETF 상승여력(weak·kind) · faqIdFor · topicsFromText → 옛 표기 질문도 같은 적정가 FAQ로 안내
@@ -2924,6 +2940,100 @@
       return cat;
     }
 
+    /* ===== v1.7.2 — 한글 초성 검색 (ㅅㅅㅈㅈ → 삼성전자 · ㅎㄷㅊ → 현대차 · ㅋㅇㅈㄱ → 키움증권 · ㅅㅋㅎㅇㄴㅅ → SK하이닉스) =====
+       · 입력에 초성(ㄱ~ㅎ)만 2자 이상 온 토큰이 있을 때만 동작 (일반 종목명·티커·질문은 기존 그대로)
+       · 종목 이름·옛 이름·별칭의 초성 키 두 가지: 글자 그대로(영문 유지 SKㅎㅇㄴㅅ · 온전한 한글 이름은 ㅎㅇㄴㅅ)와 영문 발음 첫소리(ㅅㅋㅎㅇㄴㅅ)
+       · 정확히 1종목(전체 초성 일치) → 그 종목 카드 바로 · 여러 종목(ㅅㅅ · ㅎㄷ · ㅅㅅㅈㄱ 등) → 선택 칩
+       · ㅋㅋ·ㅎㅎ·ㅇㅇ·ㄱㄱ 같은 웃음·대답은 초성 검색이 아니다 */
+    var HAEBA_HANGUL_CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+    var HAEBA_EN_SOUND = { a: "ㅇ", b: "ㅂ", c: "ㅅ", d: "ㄷ", e: "ㅇ", f: "ㅍ", g: "ㅈ", h: "ㅇ", i: "ㅇ", j: "ㅈ", k: "ㅋ", l: "ㄹ", m: "ㅁ", n: "ㄴ", o: "ㅇ", p: "ㅍ", q: "ㅋ", r: "ㄹ", s: "ㅅ", t: "ㅌ", u: "ㅇ", v: "ㅂ", w: "ㅇ", x: "ㅅ", y: "ㅇ", z: "ㅈ" };
+    function haebaChoOfSyllable(ch) {
+      var c = ch.charCodeAt(0);
+      if (c < 0xAC00 || c > 0xD7A3) return "";
+      return HAEBA_HANGUL_CHO.charAt(Math.floor((c - 0xAC00) / 588));
+    }
+    /* 초성 검색어인지: 초성(ㄱ~ㅎ) 2자 이상 · 완성형 한글/모음 없음 · 영문·초성만 */
+    function haebaChosungQuery(text) {
+      var compact = String(text == null ? "" : text).replace(/[\s?？!.,~"'()\[\]{}·\/]+/g, "").toLowerCase();
+      if (!compact) return "";
+      if (/[가-힣]/.test(compact)) return "";                       /* 완성형 한글(삼성·삼성전자…)은 일반 검색 */
+      if (/[ㅏ-ㅣ]/.test(compact)) return "";                      /* 모음이 있으면 초성만 친 것이 아니다 */
+      var choN = 0;
+      for (var i = 0; i < compact.length; i++) {
+        var ch = compact.charAt(i);
+        if (ch >= "a" && ch <= "z") continue;
+        if (HAEBA_HANGUL_CHO.indexOf(ch) < 0) return "";
+        choN++;
+      }
+      if (choN < 2) return "";
+      if (/^(.)\1+$/.test(compact) && /[ㅋㅎㅇㄱ]/.test(compact)) return "";   /* ㅋㅋ · ㅎㅎ · ㅇㅇ · ㄱㄱ 제외 */
+      return compact;
+    }
+    function haebaChosungKeys(variant) {
+      var v = String(variant || "").toLowerCase();
+      if (!v) return [];
+      var ka = "", kb = "";
+      for (var i = 0; i < v.length; i++) {
+        var ch = v.charAt(i);
+        var cho = haebaChoOfSyllable(ch);
+        if (cho) { ka += cho; kb += cho; continue; }
+        if (ch >= "a" && ch <= "z") { ka += ch; kb += (HAEBA_EN_SOUND[ch] || ""); continue; }
+      }
+      var out = [];
+      if (ka.length >= 2) out.push(ka);
+      if (kb && kb !== ka && kb.length >= 2) out.push(kb);
+      return out;
+    }
+    function haebaChosungCandidates(q, cat) {
+      var exact = [], pref = [], seen = {};
+      for (var i = 0; i < cat.unique.length; i++) {
+        var s = cat.unique[i];
+        if (!s || !isEligibleStock(s)) continue;
+        var names = nameVariants(s.name).slice();
+        (s.formerNames || []).forEach(function (nm) { nameVariants(nm).forEach(function (v) { names.push(v); }); });
+        stockAliasesFor(s).forEach(function (a) { names.push(a); });
+        var hitExact = false, hitPref = false;
+        for (var j = 0; j < names.length && !hitExact; j++) {
+          var keys = haebaChosungKeys(names[j]);
+          for (var k = 0; k < keys.length; k++) {
+            if (keys[k] === q) { hitExact = true; break; }
+            if (keys[k].indexOf(q) === 0) hitPref = true;
+          }
+        }
+        if (!hitExact && !hitPref) continue;
+        var b = baseTicker(s.ticker) || String(s.ticker || "").toUpperCase();
+        if (!b || seen[b]) continue;
+        seen[b] = 1;
+        if (hitExact) exact.push(s); else pref.push(s);
+      }
+      var list = exact.length ? exact : pref;
+      list.sort(function (a, b2) { return (Number(b2.score) || 0) - (Number(a.score) || 0); });
+      return list;
+    }
+    /* 입력 토큰 중 초성 토큰을 찾아 종목 이름으로 바꿔 돌려준다 · 여러 종목이면 chips */
+    function haebaChosungApply(text, cat) {
+      if (!cat || !cat.unique || !cat.unique.length) return null;
+      var tokens = String(text || "").split(/\s+/);
+      var outTokens = [], changed = false, multi = null, multiTerm = "";
+      for (var i = 0; i < tokens.length; i++) {
+        var tok = tokens[i];
+        if (multi) { outTokens.push(tok); continue; }
+        var core = tok.replace(/[?？!.,~"'()\[\]{}·\/]+$/g, "");
+        var tail = tok.slice(core.length);
+        var q = haebaChosungQuery(core);
+        if (!q) {
+          var pm = core.match(/^(.*)([은는이가을를의에로와과도만야아])$/);
+          if (pm) { var q2 = haebaChosungQuery(pm[1]); if (q2) { q = q2; core = pm[1]; tail = tok.slice(core.length); } }
+        }
+        if (!q) { outTokens.push(tok); continue; }
+        var cands = haebaChosungCandidates(q, cat);
+        if (!cands.length) { outTokens.push(tok); continue; }
+        if (cands.length === 1) { outTokens.push(cands[0].name + tail); changed = true; continue; }
+        multi = cands; multiTerm = q; outTokens.push(tok);
+      }
+      return { text: outTokens.join(" "), changed: changed, multiple: !!multi, candidates: multi || [], term: multiTerm };
+    }
+
     function findMatches(text, cat) {
       if (!cat) return { matches: [], spans: [] };
       var low = " " + String(text || "").toLowerCase().replace(/\s+/g, " ") + " ";
@@ -3558,6 +3668,114 @@
       if (p == null || f == null || p <= 0 || f <= 0) return null;
       return Math.round(((f - p) / p) * 100);
     }
+    /* ===== v1.7.2 — 깨끗한 쉬운 말 전용 (토글 없음 · 원문 숫자는 AZC X Pro에서) =====
+       AZC X Pro v3.18.4~v3.18.6 '쉬운 말'과 같은 한글 치환을 해바주식 종목 카드 출력에 적용:
+       · DPS→주당 배당 · DCA→나눠서 사기 · PER→이익 대비 주가 · PBR→순자산 대비 주가 · ROE→자기자본이익률 · EPS→주당순이익
+         · FCF→현금흐름 · CAGR→연평균 성장 · CAPEX→설비투자 · YoY→전년 대비 · QoQ→전분기 대비 · TTM→최근 1년 · NTM→향후 1년 · USD→달러 · 텐배거→10배 가능성
+       · SEXY 역할 이름: PS 안전 금고 · P3 든든한 기둥 · PX 배당 월세형 · PY 공격수 성장형
+       · KIND→공시 분위기(매우 긍정적·긍정적·보통·주의 필요·지켜보기) · R²→추세 강도(뚜렷함·보통·약함·확인 중) · RSI→과열 여부 · MACD→단기 신호
+       · ISA·IRP·ETF·AI·HBM·적정가·티커(PBR.A)·지수명은 건드리지 않는다 · 내부 수식·수치 추가 없음(§18) */
+    var HAEBA_ROLE_KO = { PS: "안전 금고", P3: "든든한 기둥", PX: "배당 월세형", PY: "공격수 성장형" };
+    function haebaPlainAbbr(raw) {
+      var s = String(raw == null ? "" : raw);
+      if (!s) return s;
+      return s
+        .replace(/\bDCA\b/g, "나눠서 사기")
+        .replace(/\bDPS\b/g, "주당 배당")
+        .replace(/\bCAGR\b/gi, "연평균 성장")
+        .replace(/\bCAPEX\b/gi, "설비투자")
+        .replace(/\bPER\b/g, "이익 대비 주가")
+        .replace(/\bPBR\b(?!\.)/g, "순자산 대비 주가")
+        .replace(/\bROE\b/g, "자기자본이익률")
+        .replace(/\bEPS\b/g, "주당순이익")
+        .replace(/\bFCF\b/gi, "현금흐름")
+        .replace(/\bYoY\b/gi, "전년 대비")
+        .replace(/\bQoQ\b/gi, "전분기 대비")
+        .replace(/\bTTM\b/g, "최근 1년")
+        .replace(/\bNTM\b/g, "향후 1년")
+        .replace(/\bUSD\b/g, "달러")
+        .replace(/텐배거/g, "10배 가능성")
+        .replace(/\bBase\b/g, "적정가")
+        .replace(/추정\s*이익 대비 주가/g, "추정 이익 대비 주가")
+        .replace(/선행\s*이익 대비 주가/g, "선행 이익 대비 주가");
+    }
+    /* KIND 원문(Strong·Positive·Neutral·Negative·Watch) → 공시 분위기 한글 (점수 괄호는 유지) */
+    function haebaPlainKind(raw) {
+      var s = String(raw == null ? "" : raw).trim();
+      if (!s || s === "-" || /^n\/a/i.test(s)) return "";
+      var m = /(strong|positive|neutral|negative|watch)/i.exec(s);
+      if (!m) return s;
+      var k = m[1].toLowerCase();
+      var w = k === "strong" ? "매우 긍정적" : (k === "positive" ? "긍정적" : (k === "neutral" ? "보통" : (k === "negative" ? "주의 필요" : "지켜보기")));
+      var rest = s.replace(m[0], "").replace(/\(\s*\)/g, " ").replace(/\s+/g, " ").trim();
+      return rest ? (w + " " + rest) : w;
+    }
+    /* 모멘텀 원문 → AZC X Pro 상세 '쉬운 말' 2번 줄과 같은 문장 (지금 타이밍 · 추세 · 과열 여부 · 단기 신호 · 추세 강도) */
+    function haebaPlainMomentumWord(raw) {
+      var s = String(raw == null ? "" : raw).trim();
+      if (!s) return "";
+      if (/강력매수/.test(s)) return "적극 분할";
+      if (/분할매수/.test(s)) return "분할 가능";
+      if (/매수\s*B/i.test(s)) return "분할 가능";
+      if (/^(?:분할)?매도/.test(s)) return "축소 검토";
+      if (/보유\s*C/i.test(s) || /^C$/.test(s)) return "보통";
+      if (/관망|주의|중립|관찰|대기/.test(s)) return "지켜보기";
+      if (/매수\s*A/i.test(s) || /^A\+?$/.test(s) || /^A급/.test(s) || /^매수$/.test(s)) return "적극 분할";
+      if (/매수\s*전환/.test(s) || /^B\+?$/.test(s) || /^B급/.test(s)) return "분할 가능";
+      if (/보유|보류/.test(s)) return "보통";
+      if (/^[DF](?:\s|\/|$)/.test(s)) return "축소 검토";
+      return "";
+    }
+    function haebaPlainMomentum(raw) {
+      var s = String(raw == null ? "" : raw).trim();
+      if (!s || isNA(s)) return "";
+      var m = /^([^(（]*)[(（]([^)）]*)[)）]?\s*([\s\S]*)$/.exec(s);
+      var head = (m ? m[1] : s).trim().replace(/\s+/g, " ");
+      var inner = m ? (((m[2] || "") + " " + (m[3] || "")).trim()) : "";
+      var r2 = "", rsi = "", macd = "", trend = "";
+      if (inner) {
+        var work = inner;
+        var r2m = /R²\s*[=≈:]?\s*([0-9]*\.?[0-9]+|N\/A\s*⚠️?|미확인)/i.exec(work);
+        if (r2m) { r2 = r2m[1].replace(/\s*⚠️?\s*$/, "").trim(); work = work.replace(r2m[0], " "); }
+        var rsim = /RSI\s*([0-9]+(?:\.[0-9]+)?)/i.exec(work);
+        if (rsim) { rsi = rsim[1]; work = work.replace(rsim[0], " "); }
+        var macdm = /MACD\s*([+\-]?[0-9][0-9,.]*)?\s*(골든크로스|골든|데드|양전환|음전환)?/.exec(work);
+        if (macdm && (macdm[1] || macdm[2])) { macd = ((macdm[1] || "") + (macdm[2] ? " " + macdm[2] : "")).trim(); work = work.replace(macdm[0], " "); }
+        trend = work.replace(/[⚠️🚨]/g, " ").replace(/\s*[:：]\s*/g, "·").replace(/\s*·\s*/g, "·").replace(/\s*,\s*/g, "·").replace(/·{2,}/g, "·").replace(/^[\s·,.\-]+|[\s·,.\-]+$/g, "").replace(/\s+/g, " ").trim();
+      }
+      var seg = [];
+      var gWord = haebaPlainMomentumWord(head);
+      if (gWord) seg.push("지금 타이밍: " + gWord);
+      if (trend && !/RSI|MACD|R²|Dead|N\/A/i.test(trend) && !/^[A-Za-z]$/.test(trend) && !/^(?:매수|매도|보유|보류|적극매수|적극매도|관망|분할매수|분할매도|중립)$/.test(trend)) {
+        var tr = trend.replace(/상승장/g, "상승 흐름").replace(/하락장/g, "하락 흐름").replace(/횡보장/g, "제자리 흐름");
+        if (tr) seg.push(tr);
+      }
+      if (rsi !== "") { var n = parseFloat(rsi); if (isFinite(n)) seg.push("과열 여부: " + (n >= 70 ? "과열" : (n <= 30 ? "침체" : "적정"))); }
+      if (macd) { var mw = /데드|음전환/.test(macd) ? "하락 조짐" : (/골든|양전환/.test(macd) ? "반등 조짐" : ""); if (mw) seg.push("단기 신호: " + mw); }
+      if (r2 !== "") {
+        var rn = parseFloat(String(r2).replace(",", "."));
+        seg.push("추세 강도: " + (isFinite(rn) ? (rn >= 0.6 ? "뚜렷함" : (rn >= 0.3 ? "보통" : "약함")) : "확인 중"));
+      }
+      return seg.length ? seg.join(" · ") : momentumPlainLine(s);
+    }
+    /* 판정 괄호 안의 근거를 쉬운 말로 (예: "분할매수 (DCA / 추정 PER 3.27배 …)" → "나눠서 사기 / 추정 이익 대비 주가 3.27배 …") */
+    function haebaVerdictDetail(s) {
+      var raw = String((s && s.verdict) || "").trim();
+      if (!raw) return "";
+      var re = /\(([^()]*)\)/g, m, pick = "";
+      while ((m = re.exec(raw))) {
+        if (/\b(?:DCA|DPS|PER|PBR|ROE|EPS|FCF|CAGR|CAPEX|YoY|QoQ|TTM|NTM|USD)\b|텐배거/.test(m[1])) { pick = m[1].trim(); break; }
+      }
+      if (!pick) return "";
+      return haebaPlainAbbr(pick)
+        .replace(/MACD\s*골든(?:크로스)?/g, "반등 조짐")
+        .replace(/MACD\s*데드(?:크로스)?/g, "하락 조짐")
+        .replace(/RSI\s*\d+(?:\.\d+)?\s*과열/g, "과열")
+        .replace(/RSI\s*과열/g, "과열")
+        .replace(/RSI\s*\d+(?:\.\d+)?/g, "과열 여부")
+        .replace(/\bRSI\b/g, "과열 여부")
+        .replace(/\s+/g, " ").trim();
+    }
     /* v1.6.5 — 판정은 짧은 대표 행동만 (DCA·PER·DPS 같은 기술 괄호 제거 · 상세 근거는 AZC X Pro) */
     function verdictShortFromRaw(raw) {
       var t = String(raw == null ? "" : raw).trim();
@@ -3881,7 +4099,7 @@
           + ' data-sexy="' + it.code + '" data-sexy-star="' + (it.star ? "1" : "0") + '" data-sexy-tip="' + esc(tip) + '"'
           + ' data-badge-tip="' + esc(tip) + '"'
           + ' aria-label="SEXY 프로파일 ' + esc(tip) + '">'
-          + it.code + (it.star ? '<span class="sx-star" aria-hidden="true">★</span>' : '') + '</button>';
+          + esc(HAEBA_ROLE_KO[it.code] || it.code) + (it.star ? '<span class="sx-star" aria-hidden="true">★</span>' : '') + '</button>';   /* v1.7.2 — 쉬운 말: P3 든든한 기둥 · PY 공격수 성장형 · PX 배당 월세형 · PS 안전 금고 (data-sexy 코드·툴팁은 그대로) */
       }).join("");
     }
     /* ---------- v1.6.7 — 배지 1줄 캐주얼 안내 (호버/포커스 툴팁 + 탭 1줄 토스트 · 무거운 가이드 시트 제거) ---------- */
@@ -4158,8 +4376,10 @@
       var verdict = verdictText(s);
       var up = upsidePct(s);
       var upTxt = (up == null) ? null : ((up > 0 ? "+" : "") + up + "%");
-      var div = (s.yieldNum > 0 && s.yieldStr && s.yieldStr !== "-") ? s.yieldStr : null;
-      var mom = isNA(s.momentum) ? null : String(s.momentum).trim();
+      /* v1.7.2 — 쉬운 말 전용: 배당 원문(DPS·TTM…)·모멘텀 원문(RSI·MACD·R²…)을 한글 쉬운 말로 바꿔 보여 준다 */
+      var div = (s.yieldNum > 0 && s.yieldStr && s.yieldStr !== "-") ? haebaPlainAbbr(s.yieldStr) : null;
+      var momRaw = isNA(s.momentum) ? null : String(s.momentum).trim();
+      var mom = momRaw ? haebaPlainMomentum(momRaw) : null;
       var has = {};
       topics.forEach(function (tp) { has[tp] = true; });
 
@@ -4188,7 +4408,7 @@
         rowsMap["여력"] = upTxt != null ? upTxt : "데이터 없음";
       }
       if (has.mom) {
-        var ml = momentumLine(mom);
+        var ml = momentumLine(momRaw);
         if (mom) leads.push('모멘텀은 "' + mom + '"' + (ml ? (" — " + ml + "야.") : "이야."));
         else leads.push(s.name + "의 모멘텀 데이터가 아직 없어.");
         rowsMap["모멘텀"] = mom || "데이터 없음";
@@ -4204,11 +4424,12 @@
       }
       if (has.growth) {
         var gr = isNA(s.growth) ? null : s.growth, tb = isNA(s.tenbagger) ? null : s.tenbagger;
-        if (gr || tb) leads.push("성장성은 " + (gr ? ('"' + gr + '"') : "데이터 없음") + ", 텐배거는 " + (tb ? ('"' + tb + '"') : "데이터 없음") + "이야.");
-        else leads.push(s.name + "의 성장·텐배거 데이터가 아직 없어.");
+        if (gr || tb) leads.push("성장성은 " + (gr ? ('"' + gr + '"') : "데이터 없음") + ", 10배 가능성은 " + (tb ? ('"' + tb + '"') : "데이터 없음") + "이야.");
+        else leads.push(s.name + "의 성장·10배 가능성 데이터가 아직 없어.");
         rowsMap["성장성"] = gr || "데이터 없음";
-        rowsMap["텐배거"] = tb || "데이터 없음";
-        if (!isNA(s.kind)) rowsMap["KIND"] = s.kind;
+        rowsMap["10배 가능성"] = tb || "데이터 없음";
+        var kdPlain = haebaPlainKind(s.kind);
+        if (kdPlain) rowsMap["공시 분위기"] = kdPlain;
       }
       if (has.verdict && topics.length === 1) {
         leads.push(s.name + josaEunNeun(s.name) + " " + fmtNum(s.score) + "점 · " + (s.grade || "—") + " — " + verdict + "야.");
@@ -4218,9 +4439,11 @@
         rowsMap["모멘텀"] = mom || "데이터 없음";
       }
       rowsMap["판정"] = verdict;
+      var vDetail = haebaVerdictDetail(s);
+      if (has.verdict && vDetail) rowsMap["판정 근거"] = vDetail;
       rowsMap["기준일"] = s.date || "-";
 
-      var order = ["배당수익률", closeKey, fairKey, "여력", "전월비", "모멘텀", "해석", "성장성", "텐배거", "KIND", "강점", "주의", "판정", "기준일"];
+      var order = ["배당수익률", closeKey, fairKey, "여력", "전월비", "모멘텀", "해석", "성장성", "10배 가능성", "공시 분위기", "강점", "주의", "판정", "판정 근거", "기준일"];
       var rowsHtml = order.filter(function (k) { return rowsMap.hasOwnProperty(k); }).map(function (k) {
         return '<div class="fu-row"><span class="k">' + esc(k) + '</span><span class="v">' + esc(rowsMap[k]) + '</span></div>';
       }).join("");
@@ -4440,7 +4663,7 @@
         out = pool.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 5);
       }
       return out.map(function (s) {
-        var right = (kind === "dividend") ? ('<span>' + esc(s.yieldStr) + '</span>') : rightScoreHtml(s);
+        var right = (kind === "dividend") ? ('<span>' + esc(haebaPlainAbbr(s.yieldStr)) + '</span>') : rightScoreHtml(s);   /* v1.7.2 — DPS·TTM 쉬운 말 */
         return { stock: s, right: right };
       });
     }
@@ -4554,7 +4777,7 @@
         list.sort(function (a, b) { return (b.yieldNum - a.yieldNum) || (b.score - a.score); });
         title = "💰 ETF 배당률 TOP " + Math.min(q.limit, list.length);
         sub = "배당수익률 높은 순 · ETF " + pool.length + "종목";
-        rightFn = function (s) { return '<span>' + esc(s.yieldStr) + '</span>'; };
+        rightFn = function (s) { return '<span>' + esc(haebaPlainAbbr(s.yieldStr)) + '</span>'; };   /* v1.7.2 — DPS·TTM 쉬운 말 */
       } else if (q.kind === "upside") {
         list = list.filter(function (s) { return upsidePct(s) != null; });
         list.sort(function (a, b) { return (upsidePct(b) - upsidePct(a)) || (b.score - a.score); });
@@ -4604,7 +4827,7 @@
       if (!pool.length) { botText("아직 " + t + " 프로파일 종목이 없어."); return; }
       addListCard({
         title: info.ico + " " + t + " 프로파일 TOP 3",
-        sub: info.name + (recentRangeLabel() ? " · " + recentRangeLabel() : ""),
+        sub: haebaPlainAbbr(info.name) + (recentRangeLabel() ? " · " + recentRangeLabel() : ""),   /* v1.7.2 — PY 부제 '성장·10배 가능성' */
         asof: asOfLabel(),
         rows: pool.slice(0, 3).map(function (s) { return { stock: s, right: rightScoreHtml(s) }; }),
         foot: "행을 누르면 종목 카드가 열려."
@@ -4735,14 +4958,14 @@
       /* v1.2.11 — "AZC X 점수 높은 순" 같은 랭킹 질문은 점수 용어 FAQ로 가로채지 않는다 */
       if (/azc ?x ?점수/.test(low) && !/(?:높은|낮은|순|상위|하위|top|탑|랭킹|추천)/.test(low)) return "score";
       if (/공정가|bear|base|bull|안전마진|적정가|목표가/.test(low)) return "fair";
-      if (/모멘텀|rsi|r²|\br2\b|결정계수|macd|회귀/.test(low)) return "mom";
-      if (/kind|밸류업|value ?up/.test(low)) return "kind";
-      if (/\bdca\b|달러 ?비용|분할\s*매수|적립식/.test(low)) return "dca";
+      if (/모멘텀|rsi|r²|\br2\b|결정계수|macd|회귀|추세\s*강도|과열\s*여부|지금\s*타이밍/.test(low)) return "mom";   /* v1.7.2 — 새 표기도 같은 설명 */
+      if (/kind|밸류업|value ?up|공시\s*분위기/.test(low)) return "kind";   /* v1.7.2 — 새 표기 '공시 분위기' 도 같은 설명 */
+      if (/\bdca\b|나눠서\s*사기|달러 ?비용|분할\s*매수|적립식/.test(low)) return "dca";   /* v1.7.2 — 새 표기 '나눠서 사기' 도 같은 설명 */
       if (/전월비.*(뭐|뜻|의미|이란)|델타.*(뭐|뜻|의미|이란)|Δ.*(뭐|뜻)/.test(low)) return "delta";
       if (/텐\s*[배버]거|텐버거|배거|10\s*배/.test(low)) return "tenbagger";
       /* ---- 일반 경제·투자 용어 (비용 0원 즉답) ---- */
-      if (/\bper\b|주가수익비율/.test(low)) return "per";
-      if (/\bpbr\b|주가순자산비율/.test(low)) return "pbr";
+      if (/\bper\b|주가수익비율|이익\s*대비\s*주가/.test(low)) return "per";   /* v1.7.2 — 새 표기 '이익 대비 주가' 도 같은 설명 */
+      if (/\bpbr\b|주가순자산비율|순자산\s*대비\s*주가/.test(low)) return "pbr";   /* v1.7.2 — 새 표기 '순자산 대비 주가' 도 같은 설명 */
       if (/\broe\b|자기자본이익률/.test(low)) return "roe";
       if (/\beps\b|주당순이익/.test(low)) return "eps";
       if (/배당락/.test(low) && !isExdivExploreQuery(low)) return "exdiv"; /* v1.2.9 — 종목 탐색·랭킹 조건이 결합되면 용어 FAQ로 가로채지 않음 */
@@ -5231,10 +5454,10 @@
       f.div = /배당|분배|배당금|수익률|인컴|yield|dividend/.test(low);
       f.price = /공정가|목표가|적정가|비싸|저평가|고평가|가격|주가/.test(low)
         || (/얼마/.test(low) && !/얼마\s*(줘|주|나와|받|들어|였)/.test(low));
-      f.mom = /모멘텀|차트|추세|rsi|r²|\br2\b|기술적/.test(low);
+      f.mom = /모멘텀|차트|추세|rsi|r²|\br2\b|기술적|지금\s*타이밍|과열\s*여부|단기\s*신호/.test(low);   /* v1.7.2 — 쉬운 말 표기도 같은 후속(모멘텀) */
       f.risk = /위험|리스크|주의|단점|걱정|조심/.test(low);
       f.strength = /강점|장점|좋은 ?점|메리트|매력/.test(low);
-      f.growth = /성장|텐배거|미래|장기|비전/.test(low);
+      f.growth = /성장|텐배거|10\s*배\s*가능성|미래|장기|비전/.test(low);   /* v1.7.2 — 새 표기 '10배 가능성' 도 같은 후속(성장) */
       f.recent = /최근|요즘|근황|전망|흐름|어때|어떤지|어떤가|어떠|괜찮|생각|의견|전월(?:비|대비|비교)?|지난달|변동(?:비)?/.test(low);
       f.verdict = /매수|매도|사도|살까|팔까|팔아|판정|추천|의견|전망|어때|어떤지|최근|요즘|근황|어떤가|괜찮|좋을까|좋아|나아|분석|평가/.test(low);
       return f;
@@ -5387,6 +5610,11 @@
         botQuiet("대화 종목을 해제했어. 종목명을 새로 보내면 그 종목으로 바뀌어.");
         return;
       }
+
+      // 1-pre) v1.7.2 — 한글 초성 검색 (ㅅㅅㅈㅈ → 삼성전자 · ㅎㄷㅊ → 현대차 · ㅋㅇㅈㄱ → 키움증권 · ㅅㅅ → 선택 칩)
+      var choHit = haebaChosungApply(t, cat);
+      if (choHit && choHit.multiple) { addAmbiguousChoices({ candidates: choHit.candidates, term: choHit.term }); return; }
+      if (choHit && choHit.changed) { t = choHit.text; low = t.toLowerCase(); }
 
       // 1) 종목 매칭을 먼저 실행 (예: "하이닉스"가 "하이" 인사로 오매칭되지 않게)
       var m = findMatches(t, cat);
@@ -6777,7 +7005,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.7.1";
+  var APP_VERSION = "v1.7.2";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -7117,6 +7345,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.7.1" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.7.2" defer></script>
 </body>
 </html>
