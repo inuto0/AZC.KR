@@ -5559,6 +5559,10 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .stf-chips:hover::-webkit-scrollbar-thumb, .stf-chips:focus-within::-webkit-scrollbar-thumb { background: rgba(100,116,139,.65); }
 .stf-chips.is-scrolling::-webkit-scrollbar-thumb { background: rgba(148,163,184,.75); }
 .stf-chips.is-scroll { -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%); }
+/* v3.18.2: 넓은 화면(641px↑)에서는 필터 칩이 2줄로 접혀도 전부 보이게 — 640px 이하 모바일은 §17 1줄 가로 스크롤 그대로 */
+@media (min-width: 641px) {
+  .stf-chips, .lgp-chips { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
+}
 .stf-grp { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; flex-wrap: nowrap; min-width: 0; }
 .stf-sep { flex: 0 0 auto; width: 1px; height: 22px; align-self: center; background: #CBD5E1; margin: 0 4px; }
 .stf-chip, .stf-subchip, .stf-ligchip, .stf-mktchip {
