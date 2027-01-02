@@ -704,43 +704,11 @@
       .sx-badge.sx-px { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.30); }
       .sx-badge.sx-py { color: #FDA4AF; background: rgba(251, 113, 133, 0.14); box-shadow: inset 0 0 0 1px rgba(253, 164, 175, 0.30); }
     }
-    /* v1.6.5 — 리그·SEXY 프로파일 배지 공통 안내 (호버 툴팁 + 클릭 가이드 시트) */
+    /* v1.6.6 — 리그·SEXY 배지 1줄 캐주얼 안내 (호버 툴팁 · 탭 1줄 토스트 · 무거운 시트 없음) */
     button.lg-badge { appearance: none; -webkit-appearance: none; border: none; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     button.lg-badge:active { transform: scale(0.95); }
     .lg-badge.lg-gen { color: var(--quiet); background: var(--bubble); box-shadow: inset 0 0 0 1px var(--line); }
-    .bdg-tip { position: fixed; z-index: 520; max-width: min(300px, calc(100vw - 24px)); padding: 8px 10px; border-radius: 10px; background: rgba(24, 24, 27, 0.94); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; box-shadow: 0 8px 22px rgba(0,0,0,.28); pointer-events: none; word-break: keep-all; overflow-wrap: anywhere; }
-    .bdg-backdrop { position: fixed; inset: 0; z-index: 430; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(20, 14, 4, 0.48); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-    .bdg-backdrop.open { display: flex; }
-    .bdg-sheet { width: 100%; max-width: 430px; max-height: 86dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.28); display: flex; flex-direction: column; gap: 10px; }
-    .bdg-hero { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .bdg-ico { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; background: var(--bubble); }
-    .bdg-title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
-    .bdg-sub { font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.4; word-break: keep-all; }
-    .bdg-body { display: flex; flex-direction: column; gap: 11px; }
-    .bdg-sec { display: flex; flex-direction: column; gap: 4px; }
-    .bdg-sec-h { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.01em; }
-    .bdg-sec p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
-    .bdg-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
-    .bdg-list li { position: relative; padding-left: 15px; font-size: 13px; line-height: 1.5; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
-    .bdg-list li::before { content: "•"; position: absolute; left: 2px; top: 0; color: var(--accent); font-weight: 800; }
-    .bdg-star { display: flex; gap: 6px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
-    .bdg-tier-table { display: flex; flex-direction: column; gap: 4px; }
-    .bdg-tier-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 10px; background: var(--bubble); font-size: 12px; font-weight: 700; }
-    .bdg-tier-row span:first-child { min-width: 0; }
-    .bdg-tier-row span:last-child { flex-shrink: 0; color: var(--quiet); font-weight: 700; text-align: right; }
-    .bdg-tier-row.is-on { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
-    .bdg-tier-row.is-on span:last-child { color: var(--ink); }
-    .bdg-chiprow { display: flex; flex-wrap: wrap; gap: 6px; }
-    .bdg-chip { display: inline-flex; align-items: center; gap: 2px; padding: 3px 8px; border-radius: 999px; background: var(--bubble); font-size: 11.5px; font-weight: 800; color: var(--ink); }
-    .bdg-chip.is-star { background: var(--accent-soft); color: var(--accent); }
-    .bdg-wbar { display: grid; grid-template-columns: 62px 1fr 38px; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; }
-    .bdg-wbar .bdg-wtrack { height: 8px; border-radius: 999px; background: var(--bubble); overflow: hidden; }
-    .bdg-wbar .bdg-wfill { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
-    .bdg-wbar .bdg-wv { text-align: right; color: var(--quiet); }
-    .bdg-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
-    .bdg-cta { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 46px; padding: 0 12px; border-radius: 13px; background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); font-size: 14px; font-weight: 800; text-decoration: none; text-align: center; }
-    .bdg-cta:active { transform: scale(0.98); }
-    .bdg-close2 { appearance: none; min-height: 44px; border-radius: 13px; border: 1px solid var(--line); background: var(--bubble); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .bdg-tip { position: fixed; z-index: 520; max-width: calc(100vw - 16px); padding: 6px 11px; border-radius: 999px; background: rgba(24, 24, 27, 0.94); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; white-space: nowrap; box-shadow: 0 8px 22px rgba(0,0,0,.28); pointer-events: none; overflow: hidden; text-overflow: ellipsis; }
 
     .sc-scorebox { display: flex; align-items: baseline; gap: 5px; flex-shrink: 0; white-space: nowrap; }
     .sc-score { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
@@ -1435,7 +1403,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.6.5</span>
+            <span class="ver">v1.6.6</span>
           </div>
         </div>
       </div>
@@ -1721,26 +1689,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- v1.6.5 — 리그·SEXY 프로파일 배지 공통 안내 (호버 툴팁 + 클릭 상세 가이드 시트) -->
+  <!-- v1.6.6 — 리그·SEXY 배지 1줄 캐주얼 안내 (호버 툴팁 · 탭 1줄 토스트 · 무거운 가이드 시트 없음) -->
   <div class="bdg-tip" id="badgeTip" role="tooltip" hidden></div>
-  <div class="bdg-backdrop" id="badgeGuideBackdrop" role="dialog" aria-modal="true" aria-labelledby="badgeGuideTitle" aria-hidden="true">
-    <div class="bdg-sheet" id="badgeGuideSheet">
-      <div class="sheet-head">
-        <div class="bdg-hero">
-          <span class="bdg-ico" id="badgeGuideIco" aria-hidden="true"></span>
-          <div>
-            <h2 class="bdg-title" id="badgeGuideTitle"></h2>
-            <div class="bdg-sub" id="badgeGuideSub"></div>
-          </div>
-        </div>
-        <button class="icon-btn" id="badgeGuideX" type="button" aria-label="닫기">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
-        </button>
-      </div>
-      <div class="bdg-body" id="badgeGuideBody"></div>
-      <div class="bdg-actions" id="badgeGuideActions"></div>
-    </div>
-  </div>
 
   <!-- v1.3.0 신규·업데이트 종목 알림 — 3.8초 토스트(>5건) · 중앙 팝업 모달(≤5건 · 오늘은 다시 보지 않기 / 확인) -->
   <button type="button" id="haebaNewStocksToast" aria-live="polite">
@@ -1856,6 +1806,10 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.6.6 — 배지 안내를 가볍게: 무거운 가이드 시트 제거 → 리그·SEXY 배지 모두 탭/클릭/호버 시 1줄 캐주얼 안내
+       · 리그: 🇰🇷 국대 "상위 10% 대표 종목" · 🏆 1부 리그 "상위 10~40% 주전 종목" · 🥈 2부 리그 "60점 이상 예비 종목" · 🌱 일반 "60점 미만 일반 종목"
+       · SEXY: PS "골키퍼 · 안전자산" · P3 "든든한 기둥 · 코어" · PX "미드필더 · 배당·인컴" · PY "공격수 · 성장주" · ★ 대표면 " · 대표★" (EN/JA 1줄)
+       · v1.6.5 3줄 요약 · 적정가 · 단기 과열 수정 그대로 · sw haeba-v1.6.6 · versions.json chat v1.6.6 · 루트 index.html chat 라벨 5곳 · 피클 미니앱 해바주식 (내꺼) 동일
        해바주식 · v1.6.5 — 3줄 평문 요약 · Base→적정가 · 단기 과열 오표기(⚠️ 아이콘) 수정
        · 종목 카드: Base → 적정가 (KO/EN/JA) · 판정은 짧은 대표 행동만 (DCA·PER·괄호 제거 → 상세 근거는 AZC X Pro)
        · 말풍선 3줄: ① 판정·전월비 ② 적정가 여력·배당·단기 흐름 ③ 강점·주의점 + AZC X Pro 안내
@@ -3552,18 +3506,18 @@
       if (sc >= lc.cumMin) return "d1";
       return "d2";
     }
-    /* v1.6.5 — 리그 배지(국대·1부·2부·일반) 모두 툴팁 + 클릭 가이드 */
+    /* v1.6.6 — 리그 배지(국대·1부·2부·일반) 1줄 캐주얼 안내 (호버 툴팁 · 탭 1줄 토스트) */
     function leagueBadgeHtml(s) {
       var lg = leagueOf(s) || "gen";
       var map = {
-        nat: { cls: "lg-nat", text: "🇰🇷 국대", tip: "🇰🇷 국대 · 상위 10% 국가대표급 — 눌러서 기준 보기" },
-        d1: { cls: "lg-1", text: "🏆 1부 리그", tip: "🏆 1부 리그 · 상위 10~40% 주전급 — 눌러서 기준 보기" },
-        d2: { cls: "lg-2", text: "🥈 2부 리그", tip: "🥈 2부 리그 · 60점 이상 유망 후보군 — 눌러서 기준 보기" },
-        gen: { cls: "lg-gen", text: "일반", tip: "🌱 일반 · 60점 미만, 아직 3단 리그 밖 — 눌러서 기준 보기" }
+        nat: { cls: "lg-nat", text: "🇰🇷 국대", tip: haebaL("🇰🇷 국대 · 상위 10% 대표 종목", "🇰🇷 National · Top 10% picks", "🇰🇷 代表 · 上位10% 代表銘柄") },
+        d1: { cls: "lg-1", text: "🏆 1부 리그", tip: haebaL("🏆 1부 리그 · 상위 10~40% 주전 종목", "🏆 Div 1 · Top 10–40% starters", "🏆 1部 · 上位10〜40% 主力銘柄") },
+        d2: { cls: "lg-2", text: "🥈 2부 리그", tip: haebaL("🥈 2부 리그 · 60점 이상 예비 종목", "🥈 Div 2 · 60+ reserve picks", "🥈 2部 · 60点以上 予備銘柄") },
+        gen: { cls: "lg-gen", text: "일반", tip: haebaL("🌱 일반 · 60점 미만 일반 종목", "🌱 General · Under 60 picks", "🌱 一般 · 60点未満 一般銘柄") }
       };
       var o = map[lg] || map.gen;
       return '<button type="button" class="lg-badge lg-btn ' + o.cls + '" data-league="' + lg + '"'
-        + ' data-badge-tip="' + esc(o.tip) + '" aria-label="' + esc(o.text + " 리그 — 눌러서 자세히 보기") + '">' + o.text + '</button>';
+        + ' data-badge-tip="' + esc(o.tip) + '" aria-label="' + esc(o.tip) + '">' + o.text + '</button>';
     }
     function leagueLine(s) {
       var lg = leagueOf(s);
@@ -3585,38 +3539,34 @@
       }
       return starred.concat(rest);
     }
+    /* v1.6.6 — SEXY 프로파일 배지 1줄 캐주얼 안내 (축구 비유 · ★ 대표면 '대표★' 한 마디) */
+    function sexyBadgeTipText(code, star) {
+      var map = {
+        PS: haebaL("골키퍼 · 안전자산", "Goalkeeper · Safe assets", "ゴールキーパー · 安全資産"),
+        P3: haebaL("든든한 기둥 · 코어", "Pillar · Core", "柱 · コア"),
+        PX: haebaL("미드필더 · 배당·인컴", "Midfielder · Dividend/Income", "ミッドフィールダー · 配当・インカム"),
+        PY: haebaL("공격수 · 성장주", "Striker · Growth", "フォワード · 成長株")
+      };
+      var base = map[code];
+      if (!base) return "";
+      return code + " · " + base + (star ? haebaL(" · 대표★", " · Lead★", " · 代表★") : "");
+    }
     function sexyBadgeHtml(s) {
       var list = sexyProfileList(s);
       if (!list.length) return "";
       return list.map(function (it) {
         var info = PROFILE_INFO[it.code];
         if (!info) return "";
-        var tip = info.ico + " " + it.code + (it.star ? " ★" : "") + " · " + info.name;
+        var tip = sexyBadgeTipText(it.code, it.star);
+        if (!tip) return "";
         return '<button type="button" class="sx-badge sx-' + it.code.toLowerCase() + (it.star ? " is-star" : "") + '"'
           + ' data-sexy="' + it.code + '" data-sexy-star="' + (it.star ? "1" : "0") + '" data-sexy-tip="' + esc(tip) + '"'
-          + ' data-badge-tip="' + esc(tip + " — 눌러서 자세히 보기") + '"'
-          + ' aria-label="SEXY 프로파일 ' + esc(tip) + ' — 눌러서 자세히 보기">'
+          + ' data-badge-tip="' + esc(tip) + '"'
+          + ' aria-label="SEXY 프로파일 ' + esc(tip) + '">'
           + it.code + (it.star ? '<span class="sx-star" aria-hidden="true">★</span>' : '') + '</button>';
       }).join("");
     }
-    /* ---------- v1.6.5 — 리그·SEXY 프로파일 배지 가이드 시트 (호버/포커스 툴팁 + 클릭 상세) ---------- */
-    var LEAGUE_GUIDE = {
-      nat: { ico: "🇰🇷", label: "국대", name: "국가대표급 에이스", tier: "nat",
-             line: "AZC X 정제 종목 중 상위 10%만 모인 최상위 리그야. 점수·재무·성장·배당·모멘텀을 두루 갖춘 국가대표급 종목이 여기에 들어.",
-             rules: ["전체 정제 종목 상위 10% (60점 이상)", "배당·안정형(PS) 골키퍼는 최상위 2자리를 우선 보장", "새 분석·점수 변화가 반영되면 리그가 바뀔 수 있어"] },
-      d1: { ico: "🏆", label: "1부 리그", name: "섹터 대표 주전급", tier: "t1",
-            line: "국대 다음으로 강한 주전급 리그야. AZC X 상위 10~40% 구간으로, 보유·요청·관심 종목은 실시간 수시 업데이트돼.",
-            rules: ["국대(상위 10%) 다음 30% — 누적 상위 40%까지", "60점 이상", "새 분석·점수 변화가 반영되면 리그가 바뀔 수 있어"] },
-      d2: { ico: "🥈", label: "2부 리그", name: "유망 후보군", tier: "t2",
-            line: "아직 1부로 올라가기 전 유망 후보군 리그야. 60점 이상이면 여기에 속해.",
-            rules: ["60점 이상 나머지 (상위 40% 아래)", "60점 미만은 리그 밖(일반)으로 분류", "새 분석·점수 변화가 반영되면 리그가 바뀔 수 있어"] },
-      gen: { ico: "🌱", label: "일반", name: "아직 3단 리그 밖", tier: "",
-             line: "종합점수 60점 미만이라 3단 리그에는 아직 들어가지 않은 종목이야. 점수가 오르면 2부 → 1부 → 국대로 올라갈 수 있어.",
-             rules: ["60점 미만 — 3단 리그 제외", "점수·등급이 회복되면 다음 갱신 때 리그에 들어갈 수 있어", "종목을 다시 조회하면 최신 리그가 반영돼"] }
-    };
-    var LEAGUE_ORDER = ["nat", "d1", "d2", "gen"];
-    var LEAGUE_CUT_TEXT = { nat: "상위 10%", d1: "다음 30%", d2: "60점 이상", gen: "60점 미만" };
-    var badgeGuideLastFocus = null;
+    /* ---------- v1.6.6 — 배지 1줄 캐주얼 안내 (호버/포커스 툴팁 + 탭 1줄 토스트 · 무거운 가이드 시트 제거) ---------- */
     function hideBadgeTip() {
       var tipEl = document.getElementById("badgeTip");
       if (tipEl) tipEl.hidden = true;
@@ -3629,7 +3579,7 @@
       tipEl.textContent = txt;
       tipEl.hidden = false;
       var r = el.getBoundingClientRect();
-      var tw = tipEl.offsetWidth || 240, th = tipEl.offsetHeight || 36;
+      var tw = tipEl.offsetWidth || 200, th = tipEl.offsetHeight || 30;
       var vw = window.innerWidth || document.documentElement.clientWidth || 360;
       var vh = window.innerHeight || document.documentElement.clientHeight || 740;
       var left = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), Math.max(8, vw - tw - 8));
@@ -3638,109 +3588,12 @@
       tipEl.style.left = left + "px";
       tipEl.style.top = top + "px";
     }
-    function profileWeightRows(info) {
-      return String((info && info.weights) || "").split("·").map(function (seg) {
-        var m = String(seg).replace(/\(%\)/g, "").trim().match(/^([^\d]+?)\s*(\d+(?:\.\d+)?)$/);
-        if (!m) return null;
-        return { label: m[1].trim(), value: parseFloat(m[2]) };
-      }).filter(function (x) { return !!x; });
-    }
-    function leagueGuideBodyHtml(key) {
-      var g = LEAGUE_GUIDE[key] || LEAGUE_GUIDE.gen;
-      var rows = LEAGUE_ORDER.map(function (k) {
-        var x = LEAGUE_GUIDE[k];
-        return '<div class="bdg-tier-row' + (k === key ? " is-on" : "") + '"><span>' + x.ico + " " + esc(x.label) + " · " + esc(x.name) + '</span><span>' + esc(LEAGUE_CUT_TEXT[k]) + '</span></div>';
-      }).join("");
-      return ''
-        + '<div class="bdg-sec"><div class="bdg-sec-h">이 리그는?</div><p>' + esc(g.line) + '</p></div>'
-        + '<div class="bdg-sec"><div class="bdg-sec-h">선정 기준 — 하이브리드 상대 백분위</div><ul class="bdg-list">'
-        + g.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul></div>'
-        + '<div class="bdg-sec"><div class="bdg-sec-h">3단 리그 한눈에</div><div class="bdg-tier-table">' + rows + '</div></div>'
-        + '<div class="bdg-sec"><div class="bdg-sec-h">업데이트</div><p>리그는 실시간 수시 업데이트돼. 새 분석이나 점수 변화가 반영되면 순위가 오르내릴 수 있어.</p></div>';
-    }
-    function profileGuideBodyHtml(code, star, btn) {
-      var p = PROFILE_INFO[code];
-      if (!p) return "";
-      var html = "";
-      if (star) html += '<div class="bdg-star"><span aria-hidden="true">★</span><span><b>★ 대표(주) 프로파일</b> — 이 종목에 붙은 프로파일 중 점수가 가장 높은 주 프로파일이라는 표시야. 종목에 따라 2개 이상이 함께 붙을 수 있어.</span></div>';
-      html += '<div class="bdg-sec"><div class="bdg-sec-h">어떤 성향이야?</div><p>' + esc(p.line) + '</p></div>';
-      var subEl = (btn && btn.closest) ? btn.closest(".sc-sub") : null;
-      if (subEl) {
-        var btns = subEl.querySelectorAll(".sx-badge");
-        var chips = [];
-        for (var i = 0; i < btns.length; i++) {
-          var b = btns[i];
-          var c = b.getAttribute("data-sexy") || "";
-          var inf = PROFILE_INFO[c];
-          if (!inf) continue;
-          var st = b.getAttribute("data-sexy-star") === "1";
-          chips.push('<span class="bdg-chip' + (st ? " is-star" : "") + '">' + inf.ico + " " + esc(c) + (st ? " ★" : "") + '</span>');
-        }
-        if (chips.length > 1) html += '<div class="bdg-sec"><div class="bdg-sec-h">이 종목의 프로파일</div><div class="bdg-chiprow">' + chips.join("") + '</div><p>★가 붙은 쪽이 이 종목의 대표(주) 프로파일이야. 두 가지 성향을 함께 보여 주는 종목이야.</p></div>';
-      }
-      var ws = profileWeightRows(p);
-      if (ws.length) {
-        html += '<div class="bdg-sec"><div class="bdg-sec-h">7개 항목 가중치 — ' + esc(p.style || p.name) + '</div>';
-        for (var j = 0; j < ws.length; j++) {
-          var w = ws[j];
-          html += '<div class="bdg-wbar"><span>' + esc(w.label) + '</span><span class="bdg-wtrack"><span class="bdg-wfill" style="width:' + Math.max(0, Math.min(100, w.value)) + '%"></span></span><span class="bdg-wv">' + w.value + '%</span></div>';
-        }
-        html += '<p style="margin-top:4px">점수를 매길 때 이 프로파일은 위 가중치로 7개 항목을 합산해.</p></div>';
-      }
-      html += '<div class="bdg-sec"><div class="bdg-sec-h">활용 포인트</div><p>같은 종목이라도 내 투자 목적(배당·균형·성장·안전)에 맞는 프로파일로 보면 판단이 쉬워져. 이 프로파일 종목 TOP 3과 전체 리스트는 AZC X Pro에서 바로 볼 수 있어.</p></div>';
-      return html;
-    }
-    function openBadgeGuide(ico, title, sub, bodyHtml, actionsHtml) {
-      var back = document.getElementById("badgeGuideBackdrop");
-      if (!back) return;
-      badgeGuideLastFocus = document.activeElement;
-      var icoEl = document.getElementById("badgeGuideIco");
-      var titleEl = document.getElementById("badgeGuideTitle");
-      var subEl = document.getElementById("badgeGuideSub");
-      var bodyEl = document.getElementById("badgeGuideBody");
-      var actEl = document.getElementById("badgeGuideActions");
-      if (icoEl) icoEl.textContent = ico || "";
-      if (titleEl) titleEl.textContent = title || "";
-      if (subEl) subEl.textContent = sub || "";
-      if (bodyEl) bodyEl.innerHTML = bodyHtml || "";
-      if (actEl) actEl.innerHTML = actionsHtml || "";
-      back.classList.add("open");
-      back.setAttribute("aria-hidden", "false");
+    function badgeTap(el) {
+      var txt = (el && el.getAttribute) ? (el.getAttribute("data-badge-tip") || "") : "";
       hideBadgeTip();
-      var x = document.getElementById("badgeGuideX");
-      if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
+      if (txt) showToast(txt);
     }
-    function closeBadgeGuide() {
-      var back = document.getElementById("badgeGuideBackdrop");
-      if (!back || !back.classList.contains("open")) return;
-      back.classList.remove("open");
-      back.setAttribute("aria-hidden", "true");
-      if (badgeGuideLastFocus && badgeGuideLastFocus.focus) { try { badgeGuideLastFocus.focus({ preventScroll: true }); } catch (e) {} }
-      badgeGuideLastFocus = null;
-    }
-    function openLeagueGuide(key) {
-      var k = LEAGUE_GUIDE[key] ? key : "gen";
-      var g = LEAGUE_GUIDE[k];
-      var url = g.tier ? proLeagueUrl(g.tier) : PRO_LEAGUE_URL;
-      var actions = '<a class="bdg-cta" href="' + url + '" target="_blank" rel="noopener noreferrer">자세히 보기 · AZC X Pro 리그 전체 보기 ›</a>'
-        + '<button type="button" class="bdg-close2" id="badgeGuideClose2">닫기</button>';
-      openBadgeGuide(g.ico, g.label, "AZC X 3단 리그 · " + g.name, leagueGuideBodyHtml(k), actions);
-    }
-    function openProfileGuide(code, star, btn) {
-      var p = PROFILE_INFO[code];
-      if (!p) return;
-      var actions = '<a class="bdg-cta" href="' + PRO_LEAGUE_URL + '" target="_blank" rel="noopener noreferrer">자세히 보기 · AZC X Pro에서 보기 ›</a>'
-        + '<button type="button" class="bdg-close2" id="badgeGuideClose2">닫기</button>';
-      openBadgeGuide(p.ico, code + (star ? " ★" : ""), "SEXY Profiles · " + p.name, profileGuideBodyHtml(code, star, btn), actions);
-    }
-    function bindBadgeGuideUi() {
-      var back = document.getElementById("badgeGuideBackdrop");
-      if (back) back.addEventListener("click", function (ev) {
-        var t = ev.target;
-        if (!t) return;
-        if (t === back || (t.closest && (t.closest("#badgeGuideX") || t.closest("#badgeGuideClose2")))) closeBadgeGuide();
-      });
-      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeBadgeGuide(); });
+    function bindBadgeTipUi() {
       document.addEventListener("mouseover", function (ev) { var el = ev.target && ev.target.closest ? ev.target.closest("[data-badge-tip]") : null; if (el) showBadgeTip(el); });
       document.addEventListener("mouseout", function (ev) { var el = ev.target && ev.target.closest ? ev.target.closest("[data-badge-tip]") : null; if (el) hideBadgeTip(); });
       document.addEventListener("focusin", function (ev) { var el = ev.target && ev.target.closest ? ev.target.closest("[data-badge-tip]") : null; if (el) showBadgeTip(el); });
@@ -6335,7 +6188,7 @@
       document.addEventListener("keydown", function (ev) {
         if (ev.key === "Escape") closeSheet("menuBackdrop");
       });
-      bindBadgeGuideUi();
+      bindBadgeTipUi();
 
       // 데스크톱(720px+) 메뉴 창: 헤더를 잡고 화면 안 어디든 드래그 이동 (뒤 대화는 그대로 보이고 스크롤됨)
       var menuSheet = menuBackdrop ? menuBackdrop.querySelector(".sheet") : null;
@@ -6504,9 +6357,9 @@
         var profBtn = t.closest("[data-faq-profile]");
         if (profBtn) { addProfileTopCard(profBtn.getAttribute("data-faq-profile")); return; }
         var lgBtn = t.closest("[data-league]");
-        if (lgBtn) { openLeagueGuide(lgBtn.getAttribute("data-league") || "gen"); return; }
+        if (lgBtn) { badgeTap(lgBtn); return; }
         var sxBtn = t.closest("[data-sexy]");
-        if (sxBtn) { openProfileGuide(sxBtn.getAttribute("data-sexy") || "", sxBtn.getAttribute("data-sexy-star") === "1", sxBtn); return; }
+        if (sxBtn) { badgeTap(sxBtn); return; }
       });
     }
 
@@ -6569,7 +6422,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.6.5";
+  var APP_VERSION = "v1.6.6";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -6909,6 +6762,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.5" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.6" defer></script>
 </body>
 </html>
