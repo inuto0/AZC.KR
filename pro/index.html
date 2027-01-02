@@ -4875,6 +4875,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       .replace(/신규 IPO 참여 검토/g, "신규 IPO 상장 예정")
       .replace(/(ISA·연금|ISA\/연금|ISA·일반|ISA|일반계좌)\s*추천/g, "$1 적합");
   }
+  try { window.azcxDryText = azcxDryText; } catch (e) {}
   function cleanVal(v) {
     if (v === null || v === undefined) return "";
     var s = String(v).trim();
