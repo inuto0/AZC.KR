@@ -1422,7 +1422,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.7.3</span>
+            <span class="ver">v1.7.4</span>
           </div>
         </div>
       </div>
@@ -1774,7 +1774,7 @@
         </button>
         <div class="menu-divider" aria-hidden="true"></div>
         <div class="menu-section-label" id="menuSettingsLabel">설정</div>
-        <button class="menu-item" id="menuAiOptin" type="button" role="switch" aria-checked="false">
+        <button class="menu-item" id="menuAiOptin" type="button" role="switch" aria-checked="true">
           <span class="menu-item-main">
             <span class="menu-item-title" id="menuAiOptinTitle">🤖 AI 도우미 <span class="ai-beta-tag">Beta</span></span>
             <span class="menu-item-sub" id="menuAiOptinSub">내 사전에 없는 질문만 AI 참고 답변으로 답해요 (점수·적정가는 내장 데이터만 사용)</span>
@@ -1834,6 +1834,11 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.7.4 — 🤖 AI 도우미 (Beta) 기본 ON (PATCH)
+       · ≡ 메뉴 🤖 AI 도우미 (Beta) 토글 기본값 ON: localStorage haeba_ai_optin 이 "0" 일 때만 OFF, 미설정(null)·"1" 은 ON
+       · 토글 초기 표시 aria-checked="true" · 끄면 haeba_ai_optin="0" 저장 · 켜면 "1" 저장 · 로드 때 기본값을 저장하지 않는다(읽기만)
+       · AI_DAILY_CAP 300 · 8초 타임아웃 · 오류 시 조용한 로컬 폴백 · 미니앱 외부 통신 차단 시 폴백 · 점수·적정가는 내장 데이터만 — 그대로
+       · sw haeba-v1.7.4 · versions.json chat v1.7.4 · 루트 index.html chat 라벨 5곳 · 피클 미니앱 해바주식 (내꺼) 동일
        해바주식 · v1.7.3 — 💬 배지 툴팁을 배지 위쪽에 표시 (PATCH)
        · 리그·SEXY 배지(🇰🇷 국대 · 1부 · 2부 · 일반 · 안전 금고/든든한 기둥/배당 월세형/공격수 성장형) 툴팁 기본 위치를 배지 아래 → 배지 위(8px 여백)로 이동
          → 마우스 커서와 현재가·적정가 줄을 가리지 않는다 · 위쪽 공간이 부족하면(배지 top < 툴팁 높이+8) 아래로 자동 flip · 좌우 클램핑 유지
@@ -1981,7 +1986,7 @@
 
     /* ---------- v1.7.0 — 🤖 AI 도우미 (Beta · 하이브리드 AI Phase 2 · opt-in) ----------
        · 로컬 사전이 답하지 못한 질문(미등록 종목 · 최종 fallback)만 Apps Script 중계 → Gemini Flash-Lite 참고 답변
-       · 기본 OFF — localStorage haeba_ai_optin === "1" 일 때만 동작 · 꺼져 있으면 네트워크 0건 · 로드 때 기본값을 쓰지 않는다
+       · v1.7.4 기본 ON — localStorage haeba_ai_optin === "0" 일 때만 OFF · 꺼져 있으면 네트워크 0건 · 로드 때 기본값을 쓰지 않는다
        · 숫자(점수·적정가·등급·배당)는 AI가 만들지 않는다 — intent="stock_lookup" 이면 로컬 카드/미등록 안내로 재진입
        · 어떤 오류(ai_disabled · daily_cap · client_cap · minute_cap · rate_limit · 타임아웃 · 네트워크)에도 조용히 null → 기존 로컬 답변 그대로(오류 UI 0) */
     var AI_PROXY_URL = "https://script.google.com/macros/s/AKfycbw1zOhGKv9SFfHE3LshVPKCmBbNeRwY0YU8uL9qhaZw29goGbOSRX0yE4r7-2CbpFzbBg/exec";
@@ -2010,8 +2015,9 @@
     function aiTrack(name, params) {
       try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {}
     }
+    /* v1.7.4 — 🤖 AI 도우미 기본 ON: 명시적으로 "0"이 저장돼 있을 때만 OFF (미설정·"1" → ON) */
     function aiOptinOn() {
-      try { return localStorage.getItem(AI_OPTIN_KEY) === "1"; } catch (e) { return false; }
+      try { return localStorage.getItem(AI_OPTIN_KEY) !== "0"; } catch (e) { return true; }
     }
     function aiClientId() {
       var id = "";
@@ -2120,7 +2126,7 @@
     }
 
     window.AZCX_LLM_ADAPTER = {
-      /* 동적 확인 — ≡ 메뉴 토글(localStorage haeba_ai_optin="1") 즉시 반영 · 기본 OFF */
+      /* 동적 확인 — ≡ 메뉴 토글(localStorage haeba_ai_optin="0" 이면 OFF) 즉시 반영 · v1.7.4 기본 ON */
       get enabled() { return aiOptinOn(); },
       // msg: 사용자 메시지 원문 · ctx: { stock(매칭된 종목 | null), ... }
       // 성공하면 { kind:"ai", ... } 객체, 실패·비활성·캡·타임아웃이면 null → 기존 로컬 답변 그대로
@@ -2252,7 +2258,7 @@
       renderAIAnswer(ans);
       return true;
     }
-    /* ≡ 메뉴 🤖 AI 도우미 토글 표시 동기화 (읽기만 — 기본값을 저장하지 않는다) */
+    /* ≡ 메뉴 🤖 AI 도우미 토글 표시 동기화 (읽기만 — 기본값을 저장하지 않는다 · v1.7.4 기본 ON) */
     function syncAiOptinUi() {
       var btn = $("menuAiOptin");
       if (!btn) return;
@@ -6747,13 +6753,13 @@
         addHoldingsCard();
       });
 
-      /* v1.7.0 — 🤖 AI 도우미 (Beta) opt-in 토글: 켤 때만 localStorage haeba_ai_optin="1" 저장 (기본 OFF) */
+      /* v1.7.4 — 🤖 AI 도우미 (Beta) 기본 ON: 끌 때만 localStorage haeba_ai_optin="0" 저장 · 켜면 "1" */
       var menuAiOptin = $("menuAiOptin");
       if (menuAiOptin) menuAiOptin.addEventListener("click", function () {
         var on = !aiOptinOn();
         try {
           if (on) localStorage.setItem(AI_OPTIN_KEY, "1");
-          else localStorage.removeItem(AI_OPTIN_KEY);
+          else localStorage.setItem(AI_OPTIN_KEY, "0");
         } catch (e) {}
         syncAiOptinUi();
         aiTrack("haeba_ai_toggle", { state: on ? "on" : "off" });
@@ -7014,7 +7020,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.7.3";
+  var APP_VERSION = "v1.7.4";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -7354,6 +7360,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.7.3" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.7.4" defer></script>
 </body>
 </html>
