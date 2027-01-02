@@ -1419,7 +1419,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.7.0</span>
+            <span class="ver">v1.7.1</span>
           </div>
         </div>
       </div>
@@ -1831,6 +1831,10 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.7.1 — ✂️ 본문 문구 옛 표기 → '적정가' 통일 (PATCH · 용어 일관성 · 검색 트리거는 옛 표기와 적정가 둘 다 허용)
+       · 사용자 표시 문구 전부 적정가: SHARE_TEXT · 첫 인사 · 적정가 FAQ(제목·본문) · 사용법 FAQ · 무료 FAQ · 어제 종가 FAQ · 단타 FAQ · 코스피·코스닥 FAQ · 미매칭 fallback 안내
+       · 검색·매칭 정규식은 옛 표기와 적정가 둘 다 허용: GENERIC_TERM_RE · 저평가 발굴 대비 · ETF 상승여력(weak·kind) · faqIdFor · topicsFromText → 옛 표기 질문도 같은 적정가 FAQ로 안내
+       · chat/manifest.webmanifest description 적정가로 통일 (설치 안내 문구) · sw haeba-v1.7.1 · versions.json chat v1.7.1 · 루트 index.html chat 라벨 5곳 · 피클 미니앱 해바주식 (내꺼) 동일
        해바주식 · v1.7.0 — 🤖 AI 도우미 (Beta) 옵트인 하이브리드 AI Phase 2 (MINOR · 기본 OFF · 0원 로컬 우선)
        · ≡ 메뉴 '설정' 존에 🤖 AI 도우미 (Beta) 토글(role=switch · localStorage haeba_ai_optin="1" 일 때만 ON · 로드 때 기본값 저장 안 함 · 끄면 네트워크 0건)
        · window.AZCX_LLM_ADAPTER: enabled=getter(haeba_ai_optin==="1") · ask() → POST AI 중계 /exec {action:"ai_ask", v:"1.0.0", q(mask·120자), lang, clientId(localStorage haeba_client_id), ctx{lastStock,turns,catalogCount,catalogSample}}
@@ -1861,7 +1865,7 @@
        해바주식 · v1.5.2 — 🌻 상단 promo-bar에 꿀팁 슬라이드 '해바주식으로 10초 만에 저평가 종목 찾는 법' 추가 (data-key="haeba_tip" · data-badge="꿀팁" · https://www.azc.kr/board/?post=2026-12-30-tip-haeba-stock-10s 새 탭 · GA4 house_promo_click target haeba_tip · 7개 슬라이드 교대: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 꿀팁 → 광고 문의) · KO '해바주식으로 10초 만에 저평가 종목 찾는 법' / EN 'Find Undervalued Stocks in 10s' (Tip) / JA '10秒で割安銘柄を見つける方法' (ヒント) · sw haeba-v1.5.2 · versions.json/index APP 01 v1.5.2
        해바주식 · v1.5.0 — 🎡 10일 주기(KST 날짜 끝자리) 자동 교대 '오늘의 픽' TOP 5 (오늘 브리핑 카드의 국대 TOP 5 자리): 1일·11·21·31 🛡️ PS(안정·S) · 2 🚀 P3(성장·E) · 3 💰 PX(배당·X) · 4 📈 PY(수익·Y) · 5 ⚽ 국대 · 6 🏆 1부 리그 · 7 🥈 2부 리그 · 8 🔎 저평가(상승여력) · 9 📊 전월비 Δ 급상승(Δ 양수만·내림차순) · 0(10·20·30) 💰 고배당률 — KST 날짜로 자동 계산(URL 파라미터 없음) · 작은 배지 '오늘의 픽 · 10일 주기 N/10' · 10개 슬롯 모두 1위 자리는 '🔒 1위 · Pro' 블러 잠금 칩(가림용 더미 blur(5px) · 실제 1위 종목명·점수·등급 DOM 비노출 · 클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위는 기존 노란 칩 그대로 공개(누르면 종목 카드) · 최신 반영 종목 영역 불변 · KO/EN/JA 문구 · sw haeba-v1.5.0 · versions.json/index APP 01 v1.5.0
        해바주식 · v1.4.17 — 🔒 랭킹·맛보기 카드 1위 잠금 + 2~5위 공개: 고득점 TOP 5 · 배당률 TOP 5 · 저평가 종목 TOP 5 · 국대/1부/2부 리스트 맛보기 TOP 5의 1위 자리는 실제 종목명·티커·점수·등급을 DOM·텍스트에 넣지 않고(가림용 더미 블러 filter: blur(5px) · user-select: none) '🔒 1위 · AZC X Pro에서 확인' 잠금 행으로 표시(클릭 시 https://www.azc.kr/pro/ 새 탭 · GA4 haeba_pro_cta_click target rank1) · 2~5위 4종목은 기존 그대로 선명하게 공개 · 하단 CTA 'AZC X Pro에서 1위·전체 보기 →' (EN See #1 and all in AZC X Pro / JA AZC X Proで1位・全体を見る) · KO/EN/JA 문구 · AZC X Pro(/pro/) 통합 검색은 그대로(회원은 1위 포함 전체) · sw haeba-v1.4.17 · versions.json/index APP 01 v1.4.17
-       해바주식 · v1.4.16 — 🏆 상단 promo-bar 1순위(첫 슬라이드)에 '🏆 AZC BETA AWARDS 2027' 추가 (data-key="beta_awards" · data-badge="어워드" · 새 탭 이동 · GA4 house_promo_click target beta_awards · 슬라이드 순서: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 광고 문의) · 사용자 표시 문구 AZC X Pro 대소문자 표기 통일 · 🔎 저평가 종목 발굴 의도 추가("저평가 종목 30초 만에 발굴해 줘"·"저평가 종목 추천"·"저평가 발굴"·"안전마진 큰 종목" → Base 공정가 대비 상승여력 TOP 5) · ⚽ 국대/1부/2부 리스트 맛보기(상위 5종목 + AZC X Pro에서 전체 보기 CTA) · 음성 오타 "리프트"→"리스트" 정규화 · sw haeba-v1.4.16 · versions.json/index APP 01 v1.4.16
+       해바주식 · v1.4.16 — 🏆 상단 promo-bar 1순위(첫 슬라이드)에 '🏆 AZC BETA AWARDS 2027' 추가 (data-key="beta_awards" · data-badge="어워드" · 새 탭 이동 · GA4 house_promo_click target beta_awards · 슬라이드 순서: 어워드 → 코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 광고 문의) · 사용자 표시 문구 AZC X Pro 대소문자 표기 통일 · 🔎 저평가 종목 발굴 의도 추가("저평가 종목 30초 만에 발굴해 줘"·"저평가 종목 추천"·"저평가 발굴"·"안전마진 큰 종목" → Base 적정가 대비 상승여력 TOP 5) · ⚽ 국대/1부/2부 리스트 맛보기(상위 5종목 + AZC X Pro에서 전체 보기 CTA) · 음성 오타 "리프트"→"리스트" 정규화 · sw haeba-v1.4.16 · versions.json/index APP 01 v1.4.16
        해바주식 · v1.4.15 — 🏷️ 앱 표시 이름 '해바' → '해바주식' (EN Haeba Stock · JA ヘバ株式): 헤더 제목·히어로·<title>·OG/Twitter·apple-mobile-web-app-title·매니페스트(name·short_name)·입력창 placeholder·≡ 메뉴(공유 라벨·홈 화면 아이콘 안내)·설치/공유/서비스 FAQ·공유 제목·브리핑·뭐 살까? 카드 제목·인사말을 해바주식으로 통일 · URL /chat/ · manifest id/start_url/scope · GA4 유지 · 해바창고·해바 도우미·해바챗·해바라기 그대로 · sw haeba-v1.4.15 · versions.json/index APP 01 v1.4.15
        해바 · v1.4.14 — 📱 하단 빠른 칩 한 줄 배치: 모바일에서 🌻 오늘 브리핑 · 🏆 고득점 TOP 5 · ⚖️ 종목 비교 3개 중 마지막이 2줄로 내려가던 문제 수정 · ".quick-chips" flex-wrap wrap → nowrap · gap 6px · overflow-x auto · overflow-y hidden · -webkit-overflow-scrolling touch · scrollbar-width none · ::-webkit-scrollbar display none · ".chip" font-size 13px → 12px · padding 0 14px → 7px 11px · gap 5px → 6px · white-space nowrap · flex 0 0 auto 유지 · min-height 44px 유지 · 360px에서 3개 합계 300.6px + 간격 12px = 312.6px ≤ 332px(스크롤 없이 한 줄 · 여유 약 19px) · 클릭 동작·다크/라이트 테마·KO/EN/JA 문구·v1.4.13 리그 로직(국대 26·PS 2자리)·노란 안내 띠 유지 · sw haeba-v1.4.14 · versions.json/index APP 01 v1.4.14
        해바 · v1.4.13 — 🧹 내부 기준 화면 비노출(내부 지침) + 하이브리드 상대 백분위 리그: 랭킹·ETF·업종·프로파일·오늘 브리핑·뭐 살까? 부제의 "최근 35일(MM.DD~MM.DD) 기준"(EN Past 35 days · JA 直近35日) 제거 · 오늘 브리핑 요약 "정제 N종목 · MM.DD 최신 반영 M종목" · 리그 배지 "⚽ 국대 N개 · 🏆 1부 N개 · 🥈 2부 N개"(점수 컷 80+/70~79/60~69 제거) · 내부 리그 집계를 하이브리드 상대 백분위로 변경(leagueCutoffs: 60점 이상 대상 · 국대 26종목 고정[PS 골키퍼 60점 이상 상위 2종목 우선 보장 + 점수순(동점 최신 평가일→티커순)] · 1부 Math.round(N*0.30) · 2부 나머지 60점 이상 · 60점 미만 리그 제외) — 종목 배지·신규 종목 팝업 배지도 같은 룰 · 국대(80+) TOP 5 → 국대 TOP 5 · 뭐 살까? 고배당 카운트 70+ 제거 · 리그 안내·종목 리그 문구·점수 FAQ의 점수 컷 제거(필터 RECENT_RANK_DAYS=35 그대로) · 피클 미니앱 상단 노란 안내 띠 1줄화 "✨ 최신 업그레이드 · AZC.KR에서 바로 이용 ›"(부제·URL 경로 삭제 · href 유지) · sw haeba-v1.4.13 · versions.json/index APP 01 v1.4.13
@@ -1889,9 +1893,9 @@
        + v1.2.6 — 🎉 상단 바 5번째 슬라이드(광고 문의 ›) 링크를 공식 오픈 프로모션 페이지 https://www.azc.kr/ad.html 로 변경(단가·오픈 특가 확인 후 그 안에서 사전 신청 · GA4 house_promo_click target ad_inquiry 유지)
        + v1.2.5 — 📈 상단 1줄 바에 실제 코스피·코스닥 지수 슬라이드 추가: 5개 슬라이드 5.5초 교대(코스피 → 코스닥 → AZC X Pro → AZC 악보집 → 광고 문의 · 상승 빨강/하락 파랑 · 클릭 시 코스피=KODEX 200 즉시 조회·코스닥=코스닥 지수 안내 · GA4 house_promo_click target kospi/kosdaq/ad_inquiry) · chat/market.json(Yahoo Finance ^KS11·^KQ11 · GitHub Actions 평일 장중·마감 자동 갱신 · 빌드 시 인라인 폴백 window.__MARKET_FALLBACK__) + v1.2.4 — ✨ 상단 1줄 자체 홍보 배너 추가: 헤더 바로 아래 슬림 1줄(AZC X Pro ↔ AZC 악보집 5.5초 교대 · × 닫기는 sessionStorage 세션 숨김 · GA4 house_promo_click) + v1.2.3 브랜드 모토 문구 교체: “정보 3만 개보다 알짜 3백 개가 낫다.” (기존 모토의 부정 표현 제거·문구 교체) + v1.2.2 자동 QA 276/276 수정: 종목명+문장 접두어 중복 오매칭(삼성전자 어때?·KODEX 200 어때? → 대표 종목 카드/후속 카드/비교 정상) · 하닉 별칭 · 수고해/고생했어 감사·격려 인식 · 배당률 목록/순위 의도는 💰 배당률 TOP 5 우선(용어 질문은 FAQ 유지) · 사각지대 11건 즉답(유료·회원가입·영어 지원·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) + v1.2.1 PC 설치·작업표시줄 고정 안내 보강 + v1.2.0 🔔 최신 분석 도착 자동 감지(localStorage 대기열 haeba_pending_watches_v1 · 초기 로드·탭 복귀·대기열 있을 때만 주기 확인 · '🎉 {종목} 최신 분석이 도착했어! [📊 결과 보기 ›]' 말풍선 · 감지 즉시 대기열 제거 + haeba_notified_v1 중복 방지 · 대기열 0건이면 타이머 정지로 요청 0건) + v1.1.9 워터마크 20mm 상향(bottom 146px)·피드백 자연어 즉답 + v1.1.8 최신 분석 요청 접수 안내 2줄 가이드 + v1.1.7 AZC X 3단 리그 즉답·배지 + v1.1.6 마이크·음성 즉답·1탭 공유·🔄 최신 분석 요청·철학 즉답·PWA 설치 유지
        · 로그인 없이 증류 정제된 카탈로그: API latest 즉시 로드 + 내장 폴백
-       · lastStock 문맥 대화: 배당 · 최근 · 공정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
+       · lastStock 문맥 대화: 배당 · 최근 · 적정가 · 모멘텀 · 판정 · 리스크 · 성장 · 비교 · 최신(갱신·재분석)
        · 기준일이 노출 임계 일수(KST 2026-12-31까지 1일 이상 · 2027-01-01부터 3일 이상) 경과한 종목 카드 아래에만 '🔄 최신 분석 요청' 후속 칩 — 누르면 action=request 접수(일 5회 · 같은 종목 세션 중복 방지)
-       · AZC X 용어·FAQ 즉답 사전 (SLTI · SEXY · 공정가 · 모멘텀 · KIND · 자동 분석)
+       · AZC X 용어·FAQ 즉답 사전 (SLTI · SEXY · 적정가 · 모멘텀 · KIND · 자동 분석)
        · 나중에 LLM 연결: window.AZCX_LLM_ADAPTER.enabled = true 로 바꾸고
          ask(msg, ctx)가 답변 문자열(또는 null)을 돌려주게 구현하면 됩니다.
        ============================================================ */
@@ -2969,7 +2973,7 @@
       var cleaned = raw.replace(/[?？!.,~"'()\[\]{}]/g, " ").replace(/\s+/g, " ").trim();
       var stop = /^(어때|어때요|어떄|알려줘|알려|보여줘|보여|주가|점수|등급|분석|검색|찾아줘|찾아|뭐야|뭐|무슨|종목|주식|지금|최근|좀|해줘|볼래|볼까|확인|정보|관련|관련주|어떤|어느|거|것|요|은|는|이|가|을|를|의|에|로|와|과|하고|이랑|랑|비교|사도|돼)$/;
       // '배당'·'반도체' 같은 업종·순위·주제어는 종목명 부분 일치 칩으로 가로채지 않는다
-      var GENERIC_TERM_RE = /^(?:배당|배당주|고배당|인컴|수익률|반도체|보험|금융|은행|증권|리츠|화학|통신|에너지|조선|자동차|2차전지|배터리|로봇|인터넷|지주|음식료|건설|유통|철강|게임|엔터|우주|항공|해운|방산|바이오|제약|헬스케어|ai|etf|시총|환율|공정가|모멘텀|최신|업데이트|갱신|추천|브리핑|현황|분포|요약|통계|리그|데일리|일일|시장|동향|반영|신규|살까|살가|살지|살래|사지|사야|사면|사도|사요|사까|만한|살만한|유망|유망주|투자|what|which|should|to|buy|buying|stock|stocks|share|shares|pick|picks|idea|ideas|now|best|good|any|worth|briefing|daily|today|summary|league|recent)$/i;
+      var GENERIC_TERM_RE = /^(?:배당|배당주|고배당|인컴|수익률|반도체|보험|금융|은행|증권|리츠|화학|통신|에너지|조선|자동차|2차전지|배터리|로봇|인터넷|지주|음식료|건설|유통|철강|게임|엔터|우주|항공|해운|방산|바이오|제약|헬스케어|ai|etf|시총|환율|공정가|적정가|모멘텀|최신|업데이트|갱신|추천|브리핑|현황|분포|요약|통계|리그|데일리|일일|시장|동향|반영|신규|살까|살가|살지|살래|사지|사야|사면|사도|사요|사까|만한|살만한|유망|유망주|투자|what|which|should|to|buy|buying|stock|stocks|share|shares|pick|picks|idea|ideas|now|best|good|any|worth|briefing|daily|today|summary|league|recent)$/i;
       function stripParticle(w) {
         if (w.length > 2 && /(은|는|이|가|을|를|의|에|로|와|과|도|만|야|아)$/.test(w)) return w.replace(/(은|는|이|가|을|를|의|에|로|와|과|도|만|야|아)$/, "");
         return w;
@@ -3238,7 +3242,7 @@
         list = st.lc.sorted.filter(function (s) { return hasSexyProfile(s, key); });
         total = list.length;
       } else if (key === "undervalue") {
-        list = underValueRows(99);   /* v1.4.16 저평가 종목 발굴과 같은 룰: 상승여력 = (Base 공정가 − 종가) ÷ 종가 양수 내림차순 */
+        list = underValueRows(99);   /* v1.4.16 저평가 종목 발굴과 같은 룰: 상승여력 = (Base 적정가 − 종가) ÷ 종가 양수 내림차순 */
         total = list.length;
       } else if (key === "delta") {
         /* 전월비 Δ 급상승 — Δ 없는 종목 제외 · 양수(> 0)만 · Δ 내림차순(동률: 점수 → 최신일 → 티커) */
@@ -3617,7 +3621,7 @@
     /* ---------- 1탭 공유 ---------- */
     var SHARE_URL = "https://www.azc.kr/chat/";
     var SHARE_TITLE = "해바주식 — 로그인 없이 바로 묻는 주식 AI";
-    var SHARE_TEXT = "종목명만 치면 점수·등급·공정가·배당·업종 TOP 5까지 무료로 바로 알려 줘요.";
+    var SHARE_TEXT = "종목명만 치면 점수·등급·적정가·배당·업종 TOP 5까지 무료로 바로 알려 줘요.";
     function stockShareMsg(s) {
       var d = mmdd(s.date) || String(s.date || "-");
       return (s.name || "-") + " · " + fmtNum(s.score) + "점 " + (s.grade || "-") + " · " + d + " 종가 " + (s.price || "-") + " → 적정가 " + (s.fair || "-")
@@ -4108,7 +4112,7 @@
 
     /* ---------- greetings (2 short bubbles) ---------- */
     function renderGreetings() {
-      botText("안녕! 나는 해바주식이야. 🌻 종목명을 보내면 점수·등급·공정가를 바로 알려 줄게.");
+      botText("안녕! 나는 해바주식이야. 🌻 종목명을 보내면 점수·등급·적정가를 바로 알려 줄게.");
       botText("「삼성전자」처럼 보내 봐. 이어서 「최근 어때?」「배당은?」「SK하이닉스랑 비교해」도 바로 돼.");
     }
 
@@ -4453,12 +4457,12 @@
       addListCard(opts);
     }
 
-    /* ---------- v1.4.16 — 🔎 저평가 종목 발굴 (Base 공정가 대비 상승여력 TOP 5) ----------
+    /* ---------- v1.4.16 — 🔎 저평가 종목 발굴 (Base 적정가 대비 상승여력 TOP 5) ----------
        예: "저평가 종목 30초 만에 발굴해 줘" · "저평가 종목 추천" · "저평가 발굴" · "안전마진 큰 종목" */
     function underValueQueryFor(t) {
       var low = String(t || "").toLowerCase();
       if (!low) return null;
-      if (!/저\s*평가|안전\s*마진|상승\s*여력|업사이드|업 ?사이드|upside|undervalue|괴리율|공정가\s*대비/.test(low)) return null;
+      if (!/저\s*평가|안전\s*마진|상승\s*여력|업사이드|업 ?사이드|upside|undervalue|괴리율|(?:공정가|적정가)\s*대비/.test(low)) return null;
       var wantsList = /발굴|찾아|찾기|추천|골라|뽑아|순위|랭킹|\btop\b|탑|상위|목록|리스트|보여|알려|후보|종목|주식|\d+\s*(?:개|종목)|초\s*만에|초만에/.test(low);
       if (!wantsList) return null;
       var defQ = /(뭐|무엇|뜻|의미|이란|설명|정의|무슨|기준|어떻게|왜)/.test(low);
@@ -4518,7 +4522,7 @@
       var mention = /(^|[^a-z])(etfs?|이티에프)([^a-z]|$)/.test(low);
       if (!mention && low.indexOf("상장지수펀드") < 0) return null;
       var strong = /top|탑\s*\d*|순위|랭킹|상위|베스트|\bbest\b|추천|고득점|높은|높게|많은|많이|순으로|순서|골라|알려|보여|목록|리스트|배당률|뭐가\s*좋|좋은\s*(?:거|것|종목)|\d+\s*(?:개|종목)/.test(low);
-      var weak = /점수|배당|인컴|수익률|분배|월배당|고배당|여력|상승|저평가|공정가|목표가|업사이드|upside|yield|dividend/.test(low);
+      var weak = /점수|배당|인컴|수익률|분배|월배당|고배당|여력|상승|저평가|공정가|적정가|목표가|업사이드|upside|yield|dividend/.test(low);
       var def = /뭐|무엇|뜻|의미|이란|설명|정의|무슨|기준|어떻게|왜|종류/.test(low);
       var fid = faqIdFor(t);
       if (!mention && !strong) return null;            // "상장지수펀드" 단독은 용어 FAQ
@@ -4527,7 +4531,7 @@
       if (!mention && !strong && !weak) return null;
       var kind = "score";
       if (/배당|분배|인컴|월배당|고배당|\byield\b|\bdividend\b|수익률/.test(low)) kind = "dividend";
-      else if (/여력|상승\s*여력|저평가|업사이드|upside|안전\s*마진|공정가|목표가/.test(low)) kind = "upside";
+      else if (/여력|상승\s*여력|저평가|업사이드|upside|안전\s*마진|공정가|적정가|목표가/.test(low)) kind = "upside";
       var numM = low.match(/(?:top|탑|상위)\s*(\d+)/i) || low.match(/(\d+)\s*(?:개|종목)/);
       var limit = numM ? parseInt(numM[1], 10) : 5;
       if (!isFinite(limit) || limit < 1) limit = 5;
@@ -4797,7 +4801,7 @@
         return;
       }
       if (id === "fair") {
-        botRich('<b>공정가 · Bear / Base / Bull · 안전마진</b><br>공정가(Base)는 <b>DCF 40% + 상대가치 35% + 자산·배당가치 25%</b>로 계산한 적정가야. 시장이 나빠질 때를 가정한 <b>Bear</b>, 기본 시나리오 <b>Base</b>, 낙관적 시나리오 <b>Bull</b> 범위로 함께 보여 줘.<br>종가가 공정가보다 낮으면 그 차이가 <b>안전마진</b>(공정가까지의 여력 %)이야. 종가와 공정가는 같은 평가 기준일 기준이야.', "faq");
+        botRich('<b>적정가 · Bear / Base / Bull · 안전마진</b><br>적정가(Base)는 <b>DCF 40% + 상대가치 35% + 자산·배당가치 25%</b>로 계산한 기준 가격이야. 시장이 나빠질 때를 가정한 <b>Bear</b>, 기본 시나리오 <b>Base</b>, 낙관적 시나리오 <b>Bull</b> 범위로 함께 보여 줘.<br>종가가 적정가보다 낮으면 그 차이가 <b>안전마진</b>(적정가까지의 여력 %)이야. 종가와 적정가는 같은 평가 기준일 기준이야.', "faq");
         return;
       }
       if (id === "mom") {
@@ -4848,7 +4852,7 @@
         botRich('<b>' + GEN_FAQ[id][0] + '</b><br>' + GEN_FAQ[id][1], "faq");
         return;
       }
-      botRich('<b>해바주식 사용법</b><br>종목명·티커를 보내면 점수·등급·공정가를 바로 알려 줘.<br>「삼성전자」 → 이어서 「최근 어때?」「배당은?」「공정가 얼마야?」「SK하이닉스랑 비교해」처럼 이어서 물어봐.<br>「고득점 TOP 5」「배당률」「강력매수」「위험 종목」, 「SEXY가 뭐야?」 같은 용어 질문도 바로 답해.', "faq");
+      botRich('<b>해바주식 사용법</b><br>종목명·티커를 보내면 점수·등급·적정가를 바로 알려 줘.<br>「삼성전자」 → 이어서 「최근 어때?」「배당은?」「적정가 얼마야?」「SK하이닉스랑 비교해」처럼 이어서 물어봐.<br>「고득점 TOP 5」「배당률」「강력매수」「위험 종목」, 「SEXY가 뭐야?」 같은 용어 질문도 바로 답해.', "faq");
     }
 
     /* ===== v1.6.0 — 📚 주식 핵심 Q&A 100선 (KO 원문 내장 · 오프라인 동작) · 6개 카테고리 =====
@@ -5490,7 +5494,7 @@
       var eq = etfQueryFor(t);
       if (eq) { addEtfTopCard(eq, rawQuery); return; }
 
-      // 2-3a-3) v1.4.16 — 🔎 저평가 종목 발굴 (Base 공정가 대비 상승여력 TOP 5) — 예: "저평가 종목 30초 만에 발굴해 줘", "저평가 종목 추천", "저평가 발굴", "안전마진 큰 종목"
+      // 2-3a-3) v1.4.16 — 🔎 저평가 종목 발굴 (Base 적정가 대비 상승여력 TOP 5) — 예: "저평가 종목 30초 만에 발굴해 줘", "저평가 종목 추천", "저평가 발굴", "안전마진 큰 종목"
       var uvq = underValueQueryFor(t);
       if (uvq) { addUnderValueCard(uvq); return; }
 
@@ -5612,7 +5616,7 @@
         }
       }
       trackHaebaMiss("fallback", rawQuery);
-      botText("그건 내 사전에는 없어. 종목명·티커·업종이나「PER」「공정가」같은 용어를 물어봐 줘!");
+      botText("그건 내 사전에는 없어. 종목명·티커·업종이나「PER」「적정가」같은 용어를 물어봐 줘!");
       if (IS_MINI) {
         botQuiet('더 궁금하면 아래 <b>🤖 피클로 바로 리서치</b> 버튼을 눌러 피클에게 물어봐!');
       } else {
@@ -5864,7 +5868,7 @@
     }
     function serviceFaqHtml(id) {
       if (id === "pricing") {
-        return '<b>유료야?</b><br>해바주식은 <b>완전 무료</b>야! 로그인 없이 바로 쓸 수 있고 종목 점수·등급·공정가·배당률 순위까지 공짜야. 🌻 보유종목 관리나 최신 분석 요청처럼 더 깊은 기능은 <b>AZC X Pro</b>에서 쓸 수 있어.'
+        return '<b>유료야?</b><br>해바주식은 <b>완전 무료</b>야! 로그인 없이 바로 쓸 수 있고 종목 점수·등급·적정가·배당률 순위까지 공짜야. 🌻 보유종목 관리나 최신 분석 요청처럼 더 깊은 기능은 <b>AZC X Pro</b>에서 쓸 수 있어.'
           + '<div class="faq-actions"><a class="sc-link" href="' + PRO_URL + '" target="_blank" rel="noopener noreferrer">AZC X Pro 열기 <span class="chev" aria-hidden="true">›</span></a></div>';
       }
       if (id === "signup") {
@@ -5882,10 +5886,10 @@
         return '<b>글씨 크기</b><br>글씨가 작게 느껴지면 휴대폰 <b>설정 → 디스플레이 → 글꼴 크기</b>에서 키우거나, 브라우저 <b>설정 → 글꼴 크기</b>를 조절하면 돼! PC에서는 <b>Ctrl + / Ctrl -</b>로 확대·축소할 수 있어. 해바주식 화면도 그 설정을 따라가.';
       }
       if (id === "close") {
-        return '<b>어제 종가</b><br>해바주식 카드에는 <b>최신 기준일 종가</b>가 표시돼! 실시간 시세가 아니라 정제 데이터의 기준일 종가라서, 종목명을 보내 주면 그 기준일 종가와 Base 공정가를 바로 보여 줄게. 더 최신 숫자는 <b>AZC X Pro</b>에서 확인할 수 있어.';
+        return '<b>어제 종가</b><br>해바주식 카드에는 <b>최신 기준일 종가</b>가 표시돼! 실시간 시세가 아니라 정제 데이터의 기준일 종가라서, 종목명을 보내 주면 그 기준일 종가와 적정가(Base)를 바로 보여 줄게. 더 최신 숫자는 <b>AZC X Pro</b>에서 확인할 수 있어.';
       }
       if (id === "scalp") {
-        return '<b>단타</b><br>해바주식과 AZC X는 단타용이 아니라 <b>중장기 정제 데이터</b>로 밸류·모멘텀·주주환원을 분석하는 도구야. 점수·등급·공정가 여력으로 천천히 판단하는 쪽에 잘 맞아! 🌻';
+        return '<b>단타</b><br>해바주식과 AZC X는 단타용이 아니라 <b>중장기 정제 데이터</b>로 밸류·모멘텀·주주환원을 분석하는 도구야. 점수·등급·적정가 여력으로 천천히 판단하는 쪽에 잘 맞아! 🌻';
       }
       if (id === "fee") {
         return '<b>수수료</b><br>거래 수수료는 증권사마다 달라(국내 온라인 주식은 보통 0.015% 안팎, 해외는 증권사별로 다름). 국내 주식에는 거래세도 붙어. 정확한 요율은 쓰는 증권사 앱에서 확인해 줘! <span class="faq-dim">투자 참고용이야.</span>';
@@ -5894,7 +5898,7 @@
         return '<b>배당 세금</b><br>일반 계좌면 국내 배당은 <b>15.4%</b>(소득세 14% + 지방세 1.4%), 미국 배당은 <b>15%</b>가 원천징수돼. ISA·연금저축 같은 절세 계좌를 쓰면 세금을 줄일 수 있어! 세부 기준은 증권사·세법에 따라 다를 수 있어. <span class="faq-dim">투자 참고용이야.</span>';
       }
       if (id === "index") {
-        return '<b>코스피·코스닥 지수</b><br>해바주식은 개별 종목 정제 점수 전문이라 실시간 지수 시세는 안 다뤄! 대신 시장 대표 ETF인 <b>KODEX 200</b>·<b>TIGER 200</b>을 보내면 점수·등급·공정가를 바로 보여 줄게. 🌻';
+        return '<b>코스피·코스닥 지수</b><br>해바주식은 개별 종목 정제 점수 전문이라 실시간 지수 시세는 안 다뤄! 대신 시장 대표 ETF인 <b>KODEX 200</b>·<b>TIGER 200</b>을 보내면 점수·등급·적정가를 바로 보여 줄게. 🌻';
       }
       if (id === "dividend") {
         return '<b>배당금</b><br>배당이 궁금하면 「배당률」이라고 보내서 <b>💰 배당률 TOP 5</b>를 보거나, 「삼성전자 배당은?」처럼 종목명을 넣어 물어봐 줘! 그 종목의 배당수익률을 바로 알려 줄게.';
@@ -6773,7 +6777,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.7.0";
+  var APP_VERSION = "v1.7.1";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -7113,6 +7117,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.7.0" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.7.1" defer></script>
 </body>
 </html>
