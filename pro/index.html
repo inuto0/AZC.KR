@@ -436,10 +436,10 @@
       margin-left: 2px;
     }
 
-    /* v3.16.5: 상단 요약 카드 3종 — 전체 ↔ 보유 기준 전환(10초 자동 교대) */
+    /* v3.16.6: 상단 요약 카드 3종 — 전체 ↔ 보유 기준 전환(10초 자동 교대) */
     .stat-box .stat-label, .stat-box .stat-val { transition: opacity 170ms ease; }
     .stat-box.stat-swap .stat-label, .stat-box.stat-swap .stat-val { opacity: 0; }
-    /* v3.16.5: PS/P3/PX/PY 프로파일 탭 개수 — 상단 카드와 같은 페이드로 함께 전환 · 숫자 변화에도 높이/폭 고정 */
+    /* v3.16.6: PS/P3/PX/PY 프로파일 탭 개수 — 상단 카드와 같은 페이드로 함께 전환 · 숫자 변화에도 높이/폭 고정 */
     #profileChips .chip { transition: opacity 170ms ease, transform 120ms ease-out; font-variant-numeric: tabular-nums; height: 36px; min-height: 36px; overflow: hidden; }
     #profileChips.stat-swap .chip { opacity: 0; }
     .stat-scope-row {
@@ -487,7 +487,7 @@
       opacity: 1;
     }
 
-    /* v3.16.5: 상단 평균 카드 풍선 설명(팝오버) — 카드 바로 아래에 떠서 기준별 채점 종목 수·평균·최고·최저·기준일을 보여 준다 */
+    /* v3.16.6: 상단 평균 카드 풍선 설명(팝오버) — 카드 바로 아래에 떠서 기준별 채점 종목 수·평균·최고·최저·기준일을 보여 준다 */
     .kpi-pop {
       position: absolute;
       z-index: 120;
@@ -811,7 +811,7 @@
       color: var(--text);
       line-height: 1.45;
     }
-    /* ===== v3.16.5: [과열 주의] 배지 — 전월비 Δ >= +5점 AND RSI(14) >= 70 (표시 전용 · 점수는 깎지 않음) ===== */
+    /* ===== v3.16.6: [과열 주의] 배지 — 전월비 Δ >= +5점 AND RSI(14) >= 70 (표시 전용 · 점수는 깎지 않음) ===== */
     .azcx-overheat {
       display: inline-flex;
       align-items: center;
@@ -908,7 +908,7 @@
       background: var(--key);
     }
 
-    /* ===== v3.16.5: 위험요인 스냅샷 · PNG 이미지 저장 · 월별 이력/직전 달 비교 ===== */
+    /* ===== v3.16.6: 위험요인 스냅샷 · PNG 이미지 저장 · 월별 이력/직전 달 비교 ===== */
     .risk-card-head { flex-wrap: wrap; row-gap: 8px; }
     .risk-title-wrap { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
     .risk-autocalc { font-size: 12px; color: var(--quiet); white-space: nowrap; }
@@ -932,7 +932,7 @@
     .risk-ym-chip { appearance: none; border: 0; border-radius: 999px; background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 12.5px; font-weight: 700; min-height: 34px; padding: 0 12px; cursor: pointer; white-space: nowrap; transition: transform 120ms ease-out; }
     .risk-ym-chip:active { transform: scale(0.97); }
     .risk-ym-chip.active { background: var(--key); color: var(--on-key); }
-    /* ===== v3.16.5: 위험요인 💾 스냅샷 · 📷 이미지 저장 버튼 풍선 설명(PC hover/focus 말풍선 · 모바일 ? 팝오버) ===== */
+    /* ===== v3.16.6: 위험요인 💾 스냅샷 · 📷 이미지 저장 버튼 풍선 설명(PC hover/focus 말풍선 · 모바일 ? 팝오버) ===== */
     .risk-help-btn {
       appearance: none; border: 0; border-radius: 999px;
       width: 36px; height: 36px; min-height: 36px; padding: 0; flex: 0 0 auto;
@@ -1017,7 +1017,7 @@
       color: var(--quiet);
       text-decoration: line-through;
     }
-    /* ===== v3.16.5: 2027 플랜 하단 50:50 [기본 템플릿 불러오기 | 월1천수익플래너 ↗] ===== */
+    /* ===== v3.16.6: 2027 플랜 하단 50:50 [기본 템플릿 불러오기 | 월1천수익플래너 ↗] ===== */
     .plan-act-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1268,7 +1268,7 @@
       font-size: 18px;
       font-weight: 700;
     }
-    /* ===== v3.16.5: 일반 종목 상세 모달 상단 기준일 (YYYY-MM-DD 기준 / HH:MM 시각이 있으면 함께) ===== */
+    /* ===== v3.16.6: 일반 종목 상세 모달 상단 기준일 (YYYY-MM-DD 기준 / HH:MM 시각이 있으면 함께) ===== */
     .sheet-asof { font-size: 12px; font-weight: 600; color: #64748B; line-height: 1.35; margin-top: 1px; white-space: nowrap; }
     .sheet-asof[hidden] { display: none; }
     .sheet-title-btn {
@@ -1673,7 +1673,7 @@
       line-height: 1.45;
     }
 
-    /* v3.16.5: 종목 상세 3줄 판정 카드 (밸류·점수 / 차트·모멘텀 / 전략·유의) — 연회색 배경 · 얇은 테두리 · 다크모드 대응 */
+    /* v3.16.6: 종목 상세 3줄 판정 카드 (밸류·점수 / 차트·모멘텀 / 전략·유의) — 연회색 배경 · 얇은 테두리 · 다크모드 대응 */
     .verdict-card {
       display: flex;
       flex-direction: column;
@@ -2290,7 +2290,7 @@
       border: 1px solid #222732;
       min-width: 0;
     }
-    /* ===== v3.16.5: 🎯 배당금월급계산기 시너지 루프 — 목표 월배당 배지 + 🧮 월 배당 계산기 역링크 ===== */
+    /* ===== v3.16.6: 🎯 배당금월급계산기 시너지 루프 — 목표 월배당 배지 + 🧮 월 배당 계산기 역링크 ===== */
     .dv-goal-card {
       margin: 0 0 12px;
       padding: 12px 14px;
@@ -2707,7 +2707,7 @@
     }
     .menu-scroll-btn:active:not(:disabled) { transform: scale(0.95); }
     .menu-scroll-btn:disabled { opacity: 0.35; cursor: default; }
-    /* v1.7 PC↔폰 AES-256-GCM 암호화 동기화 */
+    /* v1.7 PC/폰/태블릿 AES-256-GCM 암호화 동기화 */
     .sync-sheet { max-height: 88vh; overflow: hidden; }
     .sync-sheet > .sheet-head { flex-shrink: 0; }
     .sync-body {
@@ -2778,7 +2778,7 @@
     }
     .sync-guide-warn { color: var(--red); font-weight: 700; }
     .sync-block { display: flex; flex-direction: column; gap: 8px; background: var(--fill); border-radius: 14px; padding: 12px; }
-    /* ===== v3.16.5: 동기화 암호 보기/숨기기 (눈 아이콘 토글) ===== */
+    /* ===== v3.16.6: 동기화 암호 보기/숨기기 (눈 아이콘 토글) ===== */
     .sync-pass-wrap { position: relative; display: flex; align-items: center; width: 100%; min-width: 0; }
     .sync-pass-wrap .input { padding-right: 50px; }
     .sync-eye-btn {
@@ -2817,6 +2817,14 @@
     .sync-check input { width: 18px; height: 18px; accent-color: var(--key); flex-shrink: 0; }
     .sync-btn-row { display: flex; gap: 8px; }
     .sync-btn-row .btn-primary, .sync-btn-row .btn-ghost { flex: 1 1 0; min-height: 46px; padding: 0 10px; justify-content: center; font-size: 13.5px; white-space: normal; text-align: center; }
+    /* ===== v3.16.6: 동기화 버튼 2줄 — 지금 올리기(PC/폰/태블릿 → 서버) · 지금 내려받기(서버 → PC/폰/태블릿) ===== */
+    .sync-btn-row .btn-primary, .sync-btn-row .btn-ghost { flex-direction: column; gap: 1px; line-height: 1.16; padding: 5px 6px; }
+    .sync-btn-main { display: block; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+    .sync-btn-sub { display: block; max-width: 100%; font-size: 11px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+    .sync-btn-row .btn-primary .sync-btn-sub, .sync-btn-row .btn-ghost .sync-btn-sub { opacity: 0.9; }
+    @media (max-width: 420px) {
+      .sync-btn-sub { font-size: 10px; letter-spacing: -0.02em; }
+    }
     .sync-msg { min-height: 18px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); word-break: break-word; }
     .sync-msg.err { color: var(--red); }
     .sync-msg.ok { color: var(--green); }
@@ -3925,7 +3933,7 @@
     @media (prefers-reduced-motion: reduce) {
       .azcx-fresh-btn.is-busy .azcx-fresh-ico { animation: none; }
     }
-    /* ===== v3.16.5: ⚡ 분석 요청 | 📈 차트 50:50 분할 + 인라인 RSI(14)·MACD(12, 26, 9) 차트 패널 ===== */
+    /* ===== v3.16.6: ⚡ 분석 요청 | 📈 차트 50:50 분할 + 인라인 RSI(14)·MACD(12, 26, 9) 차트 패널 ===== */
     .azcx-fresh-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
     .azcx-fresh-row .azcx-fresh-btn { min-width: 0; padding: 0 10px; gap: 6px; font-size: 13.5px; }
     html[lang="en"] .azcx-fresh-row .azcx-fresh-btn { font-size: 12.5px; gap: 5px; padding: 0 8px; }
@@ -4530,7 +4538,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             '</div>' +
             '<button type="button" class="nsp-x" id="azcxNewStockPreviewX" aria-label="' + esc(t().close) + '">×</button>' +
           '</div>' +
-          /* v3.16.5: 일반 종목 상세 모달과 같은 50:50 [⚡ 분석 요청 | 📈 차트] 줄 + 인라인 차트 패널 */
+          /* v3.16.6: 일반 종목 상세 모달과 같은 50:50 [⚡ 분석 요청 | 📈 차트] 줄 + 인라인 차트 패널 */
           '<div class="nsv-actions" id="nsvActions">' +
             '<div class="azcx-fresh-row" id="nsvFreshRow">' +
               '<button class="azcx-fresh-btn" id="nsvReRun" type="button" aria-label="분석 요청">' +
@@ -5232,7 +5240,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     getBatch: function () { return state.batch; },
     preview: function (ticker) { openPreview(ticker, null, "api"); },
     isPreviewOpen: function () { return !!state.preview; },
-    /* v3.16.5: 미리보기 모달 [⚡ 분석 요청] — 현재 미리보기 정보 조회 + 최신 quote 반영 */
+    /* v3.16.6: 미리보기 모달 [⚡ 분석 요청] — 현재 미리보기 정보 조회 + 최신 quote 반영 */
     getPreview: function () { return state.preview ? Object.assign({}, state.preview) : null; },
     applyLiveQuote: function (live) {
       if (!state.preview || !live) return false;
@@ -5333,8 +5341,8 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .hb-gmore { appearance: none; -webkit-appearance: none; border: 1.5px dashed rgba(128,128,128,0.35); background: transparent; color: var(--quiet); font-family: inherit; font-size: 11.5px; font-weight: 800; min-height: 36px; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
 .hb-gmore:active { transform: scale(0.97); }
 
-/* ===== v3.10.0: 중앙 통합 검색 — 리그 전체 리스트 · 해바 즉답 인라인 카드 · 플로팅 해바라기 버튼 정리 ===== */
-#btnPickleHelper { display: none !important; }
+/* ===== v3.10.0: 중앙 통합 검색 — 리그 전체 리스트 · 해바 즉답 인라인 카드 ===== */
+/* v3.16.6: 우측 하단 플로팅 해바 도우미 버튼 복원 — 로그아웃 알약(bottom 12px) 위 bottom 56px 에 떠서 겹침 0 */
 .azcx-ia { position: relative; margin: 2px 0 10px; padding: 12px 14px 13px; border-radius: 16px; border: 1.5px solid rgba(128,128,128,0.25); background: var(--card); color: var(--text); }
 .azcx-ia[hidden] { display: none !important; }
 .azcx-ia-head { display: flex; align-items: center; gap: 6px; min-height: 22px; padding-right: 42px; margin-bottom: 4px; }
@@ -5366,7 +5374,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
   #searchInput::placeholder { font-size: 11px; letter-spacing: -0.01em; }
 }
 
-/* ===== v3.16.5: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 카드 3장 + 3단 리그 전체 리스트 ===== */
+/* ===== v3.16.6: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 카드 3장 + 3단 리그 전체 리스트 ===== */
 .tab-btn .tab-ico { line-height: 1; }
 .lgp-wrap { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .lgp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; padding: 2px 4px 0; }
@@ -5399,7 +5407,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .lgp-champ-delta { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lgp-champ-delta .delta-line { font-size: 11px; }
 .lgp-champ-tie { font-size: 10.5px; font-weight: 700; color: var(--quiet); line-height: 1.2; white-space: nowrap; }
-/* ===== v3.16.5: 🏆 리그 탭 3개군 교차 필터 툴바 — 1군 리그(짙은 남색) | 2군 보유(파란색) | 3군 신호·토글(초록색) · 모바일 1줄 가로 스크롤 ===== */
+/* ===== v3.16.6: 🏆 리그 탭 3개군 교차 필터 툴바 — 1군 리그(짙은 남색) | 2군 보유(파란색) | 3군 신호·토글(초록색) · 모바일 1줄 가로 스크롤 ===== */
 .lgp-chips {
   display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
   min-width: 0; overflow-x: auto; overflow-y: hidden;
@@ -5752,7 +5760,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (!s || !s.ticker) return;
       var k = baseTk(s.ticker);
       if (idx[k] !== undefined) {
-        /* v3.16.5: 최신 평가일 우선 → 같으면 점수 높은 순 */
+        /* v3.16.6: 최신 평가일 우선 → 같으면 점수 높은 순 */
         var cur = out[idx[k]];
         var dn = liveDate(s), dc = liveDate(cur);
         if (dn !== dc) { if (dn > dc) out[idx[k]] = s; return; }
@@ -6451,11 +6459,11 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.16.5</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.16.6</p>
           </div>
         </div>
         <div class="hero-actions">
-          <button class="hero-icon-btn" id="btnSyncTop" type="button" aria-label="PC↔폰 암호화 동기화" title="PC↔폰 암호화 동기화">
+          <button class="hero-icon-btn" id="btnSyncTop" type="button" aria-label="PC/폰/태블릿 암호화 동기화" title="PC/폰/태블릿 암호화 동기화">
             <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
             </svg>
@@ -6502,7 +6510,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       </div>
     </section>
 
-  <!-- v3.16.5: 평균 카드 풍선 설명(팝오버) -->
+  <!-- v3.16.6: 평균 카드 풍선 설명(팝오버) -->
   <div class="kpi-pop" id="kpiAvgPop" role="tooltip" hidden></div>
 
     <!-- Nav -->
@@ -6565,7 +6573,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       </div>
     </section>
 
-    <!-- Panel: 🏆 리그 (v3.16.5) — 오늘의 리그별 1위 챔피언 3장 + 3단 리그 전체 리스트 -->
+    <!-- Panel: 🏆 리그 (v3.16.6) — 오늘의 리그별 1위 챔피언 3장 + 3단 리그 전체 리스트 -->
     <section class="panel" id="panel-league">
       <div class="lgp-wrap" id="leaguePanelWrap">
         <div class="lgp-head">
@@ -6594,7 +6602,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     </section>
 
     <section class="panel" id="panel-dividend">
-      <!-- v3.16.5: 계산기에서 넘어온 목표 월배당 배지 (?tab=dividend&goal=&yield= 없으면 hidden 그대로) -->
+      <!-- v3.16.6: 계산기에서 넘어온 목표 월배당 배지 (?tab=dividend&goal=&yield= 없으면 hidden 그대로) -->
       <div class="dv-goal-card" id="dvGoalCard" hidden></div>
       <div class="an-card" id="dividendCardWrap"></div>
     </section>
@@ -7057,7 +7065,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
   <div class="toast" id="toast"></div>
   <div class="sync-nudge" id="syncNudge" role="status" aria-live="polite">
-    <span class="sync-nudge-txt" id="syncNudgeTxt">폰에서도 보시려면 ☁️ 암호화 동기화를 켜세요</span>
+    <span class="sync-nudge-txt" id="syncNudgeTxt">PC·폰·태블릿에서 함께 보시려면 ☁️ 암호화 동기화를 켜세요</span>
     <button class="sync-nudge-cta" id="syncNudgeCta" type="button">동기화 열기 →</button>
     <button class="sync-nudge-x" id="syncNudgeClose" type="button" aria-label="닫기">×</button>
   </div>
@@ -7287,7 +7295,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
             <div>
               <div class="tr-menu-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</div>
-              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.16.5 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
+              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.16.6 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
             </div>
           </div>
           <span class="sheet-title-chev" aria-hidden="true">›</span>
@@ -7385,7 +7393,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.16.5 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.16.6 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -7402,8 +7410,8 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         </div>
 
         <div class="tr-sub-box open" id="menuDataBox" style="gap:8px;margin-top:4px;">
-          <div class="tr-menu-title" id="menuDataTitle">데이터 백업 · 기기 동기화</div>
-          <div class="card-cap" id="menuDataSub" style="line-height:1.45;">JSON 백업 파일로 보관하거나, AES-256 암호화로 PC↔폰 동기화합니다.</div>
+          <div class="tr-menu-title" id="menuDataTitle">데이터 백업 · PC/폰/태블릿 동기화</div>
+          <div class="card-cap" id="menuDataSub" style="line-height:1.45;">JSON 백업 파일로 보관하거나, AES-256 암호화로 PC/폰/태블릿을 함께 동기화합니다.</div>
           <div class="btn-row" style="flex-direction:column;">
             <button class="btn-ghost" id="btnDataExport" type="button" style="justify-content:center;">
               <span id="btnDataExportLabel">📦 데이터 내보내기 (JSON)</span>
@@ -7413,7 +7421,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             </button>
             <input id="syncImportFile" type="file" accept=".json,application/json" style="display:none;">
             <button class="btn-ghost" id="btnOpenSync" type="button" style="background:var(--key);color:var(--on-key);justify-content:center;">
-              <span id="btnOpenSyncLabel">☁️ PC↔폰 암호화 동기화</span>
+              <span id="btnOpenSyncLabel">☁️ PC/폰/태블릿 암호화 동기화</span>
             </button>
           </div>
         </div>
@@ -7471,11 +7479,11 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     </div>
   </div>
 
-  <!-- v1.7: PC↔폰 AES-256-GCM 암호화 동기화 -->
+  <!-- v1.7: PC/폰/태블릿 AES-256-GCM 암호화 동기화 -->
   <div class="backdrop" id="syncBackdrop" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
     <div class="sheet sync-sheet">
       <div class="sheet-head">
-        <h2 class="sheet-title" id="syncTitle">☁️ PC↔폰 암호화 동기화</h2>
+        <h2 class="sheet-title" id="syncTitle">☁️ PC/폰/태블릿 암호화 동기화</h2>
         <button class="icon-btn" id="btnSyncClose" type="button" aria-label="닫기">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
         </button>
@@ -7483,10 +7491,10 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       <div class="sync-body" id="syncBody">
         <div class="sync-status" id="syncStatusLine">상태: 아직 동기화 안 함 · 로컬 전용</div>
         <div class="sync-guide" id="syncGuide">
-          <div class="sync-guide-title" id="syncGuideTitle">처음 쓰는 법 (PC → 핸드폰)</div>
+          <div class="sync-guide-title" id="syncGuideTitle">처음 쓰는 법 (PC/폰/태블릿 공통)</div>
           <div class="sync-guide-step"><span class="sync-guide-num" aria-hidden="true">1</span><div id="syncGuideStep1"><strong>새 암호 정하기</strong> — 개인 코드(<code>AZC-XXXX</code>)와 <strong>별개</strong>로 직접 기억할 암호(4자 이상)를 정하세요. <strong>두 기기에 같은 암호</strong>를 입력해야 합니다.</div></div>
-          <div class="sync-guide-step"><span class="sync-guide-num" aria-hidden="true">2</span><div id="syncGuideStep2"><strong>자료 있는 기기(예: PC)</strong> — 암호 입력 후 <strong>지금 올리기</strong>를 눌러 주세요. (<code>자동 동기화 ON</code>을 켜면 이후 수정할 때마다 자동으로 올라갑니다.)</div></div>
-          <div class="sync-guide-step"><span class="sync-guide-num" aria-hidden="true">3</span><div id="syncGuideStep3"><strong>다른 기기(예: 핸드폰)</strong> — 같은 이메일·개인 코드로 로그인 → 상단 <strong>☁️</strong> → <strong>같은 암호</strong> 입력 → <strong>지금 내려받기</strong> <span class="sync-guide-warn">(주의: 현재 기기 데이터는 서버 데이터로 덮어씌워집니다)</span></div></div>
+          <div class="sync-guide-step"><span class="sync-guide-num" aria-hidden="true">2</span><div id="syncGuideStep2"><strong>자료가 있는 PC/폰/태블릿</strong> — 암호 입력 후 <strong>지금 올리기</strong>를 눌러 주세요. (<code>자동 동기화 ON</code>을 켜면 이후 수정할 때마다 자동으로 올라갑니다.)</div></div>
+          <div class="sync-guide-step"><span class="sync-guide-num" aria-hidden="true">3</span><div id="syncGuideStep3"><strong>다른 PC/폰/태블릿</strong> — 같은 이메일·개인 코드로 로그인 → 상단 <strong>☁️</strong> → <strong>같은 암호</strong> 입력 → <strong>지금 내려받기</strong> <span class="sync-guide-warn">(주의: 현재 기기 데이터는 서버 데이터로 덮어씌워집니다)</span></div></div>
           <div class="sync-guide-sec"><span class="sync-guide-sec-badge" id="syncGuideSecBadge">보안·백업</span><span id="syncPrivacyNote">브라우저에서 <strong>AES-256 암호화</strong> 후 저장되어 <strong>관리자도 내용을 볼 수 없습니다.</strong> 암호를 잊으면 복구할 수 없으니 <code>⋮ → 데이터 내보내기(JSON)</code> 백업도 함께 보관하세요. <strong>공용 PC</strong>에서는 <code>이 기기에 암호 기억</code>을 꺼 두세요.</span></div>
         </div>
         <div class="sync-block">
@@ -7505,8 +7513,8 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           <button class="tr-seg-btn" type="button" data-syncauto="on" id="syncAutoOn">자동 동기화 ON</button>
         </div>
         <div class="sync-btn-row">
-          <button class="btn-primary" id="btnSyncPush" type="button">지금 올리기 (PC→서버)</button>
-          <button class="btn-ghost" id="btnSyncPull" type="button">지금 내려받기 (서버→폰)</button>
+          <button class="btn-primary" id="btnSyncPush" type="button" aria-label="지금 올리기 (PC/폰/태블릿 → 서버)"><span class="sync-btn-main" id="btnSyncPushMain">지금 올리기</span><span class="sync-btn-sub" id="btnSyncPushSub">PC/폰/태블릿 → 서버</span></button>
+          <button class="btn-ghost" id="btnSyncPull" type="button" aria-label="지금 내려받기 (서버 → PC/폰/태블릿)"><span class="sync-btn-main" id="btnSyncPullMain">지금 내려받기</span><span class="sync-btn-sub" id="btnSyncPullSub">서버 → PC/폰/태블릿</span></button>
         </div>
         <div class="sync-msg" id="syncMsg" role="status" aria-live="polite"></div>
       </div>
@@ -7554,7 +7562,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.16.5 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.16.6 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -7645,7 +7653,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       s = s.replace(/[^A-Z0-9.]/g, "");
       s = s.replace(/^\.+|\.+$/g, "");
       s = s.replace(/\.(KS|KQ)$/, "");
-      if (/^\d{1,5}$/.test(s)) s = ("00000" + s).slice(-6); /* v3.16.5: 5자리 코드 zero-pad 통일 */
+      if (/^\d{1,5}$/.test(s)) s = ("00000" + s).slice(-6); /* v3.16.6: 5자리 코드 zero-pad 통일 */
       return s;
     }
     function azcxLeagueNormDate(d) {
@@ -7773,7 +7781,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     window.azcxLeagueOfStock = azcxLeagueOfStock;
     window.azcxLeaguePool = azcxLeaguePool;
 
-    /* ===== v3.16.5: 공통 티커 정규화 키 (매칭·중복제거 전용 — 화면 표시·링크용 원본 티커는 유지) =====
+    /* ===== v3.16.6: 공통 티커 정규화 키 (매칭·중복제거 전용 — 화면 표시·링크용 원본 티커는 유지) =====
        이모지(✅·⚠️ 등)·공백 제거 → 대문자 → 괄호 부기 제거('449450 (KDEF)'→'449450') → .KS/.KQ 접미사 제거
        → 숫자만 1~5자리면 6자리 zero-pad ('35420'→'035420')
        예: '035420.KS' · '35420' · '035420' → 모두 '035420' / '005930.KS' → '005930' / '7752.T' → '7752.T' / 'PBR.A' → 'PBR.A' */
@@ -7888,7 +7896,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return null;
     }
 
-    /* v3.16.5: 같은 종목이 '035420' · '035420.KS' · '35420' 처럼 여러 표기로 섞여 있어도
+    /* v3.16.6: 같은 종목이 '035420' · '035420.KS' · '35420' 처럼 여러 표기로 섞여 있어도
        azcxNormTickerKey 기준 1개만 남긴다 — 최신 평가일 우선 → 점수 높은 순 → 정규화 키와 같은 표기 우선 */
     function azcxPickNewerLive(a, b) {
       if (!a) return b;
@@ -7942,7 +7950,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     function applyLiveCatalogToStocks(payload) {
       if (!payload || !Array.isArray(payload.stocks) || !payload.stocks.length) return 0;
       try { if (typeof azcxMigrateSavedTickers === "function") azcxMigrateSavedTickers(true); } catch (e) {}
-      /* v3.16.5: 정규화 키(azcxNormTickerKey) 기준 병합 + 같은 키 중복은 최신 평가일 우선 (035420.KS ← 035420 2026-12-31) */
+      /* v3.16.6: 정규화 키(azcxNormTickerKey) 기준 병합 + 같은 키 중복은 최신 평가일 우선 (035420.KS ← 035420 2026-12-31) */
       const byTk = {};
       payload.stocks.forEach(s => {
         if (!s || !s.ticker) return;
@@ -7975,7 +7983,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.16.5 · ${cat.count || cat.stocks.length}종목` : "v3.16.5 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.16.6 · ${cat.count || cat.stocks.length}종목` : "v3.16.6 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -8176,7 +8184,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return "요청이 접수되었습니다. 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 드립니다.";
     }
 
-    /* ===== v3.16.5: ⚡ 분석 요청 — 스마트 통합 버튼 (재요청 기준일 7일 → 3일) =====
+    /* ===== v3.16.6: ⚡ 분석 요청 — 스마트 통합 버튼 (재요청 기준일 7일 → 3일) =====
        · 클릭 → 시트 최신 데이터(?action=quote) 확인
        · 최근 3일 이내 즉시 반영 · 3일 초과 시 자동 접수
        · 3일이 지났거나 미등록이면 자동 분석 요청 접수(Requested_Tickers)
@@ -8402,7 +8410,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return { empty: false, items, basis, basisEn, total: useValue ? Math.round(Number(hv.total || 0)) : 0, count: stocks.length, useValue };
     }
 
-    /* ===== v3.16.5: 💾 위험요인 스냅샷 · 📷 PNG 이미지 저장 · 월별 이력/직전 달 비교 =====
+    /* ===== v3.16.6: 💾 위험요인 스냅샷 · 📷 PNG 이미지 저장 · 월별 이력/직전 달 비교 =====
        · 저장소: localStorage "dash_risk_snapshots" — 이번 달(YYYY-MM) 키만 갱신하고 이전 월 키는 그대로 병합 보존
        · 저장 구조: { "YYYY-MM": { ym, savedAt, total, count, basis, basisEn, riskSub, risks:[{key,label,labelEn,pct,pctEn,w,cap,capEn,rx,rxEn,count}] } }
        · 기존(2026-12) 스냅샷의 risks[{label,pct,w,cap,rx}] + riskSub/riskFooter 형식도 그대로 읽어 표시
@@ -8459,7 +8467,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       };
     }
 
-    /* ===== v3.16.5: 💾 스냅샷 · 📷 이미지 저장 버튼 풍선 설명 =====
+    /* ===== v3.16.6: 💾 스냅샷 · 📷 이미지 저장 버튼 풍선 설명 =====
        · PC: 버튼에 마우스 올리면(hover) · 키보드 포커스(:focus-visible) → 어두운 말풍선을 버튼 아래·우측 정렬로 즉시 표시
          (hover 중에는 같은 문구의 title 네이티브 툴팁이 겹쳐 뜨지 않도록 title 을 잠시 data-risk-ttl 로 옮겨 두고, 벗어나면 되돌린다)
        · 모바일(≤640px): 버튼 옆 ? 아이콘을 탭하면 두 버튼의 차이를 한눈에 보여 주는 말풍선 팝오버 — 바깥 탭 · Esc 로 닫힘
@@ -8601,7 +8609,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }
     }
 
-    /* v3.16.5: 항목별 맞춤 임계치 — top(최대 단일 종목 집중도) 15% / 25% · low(D/F·저점수) 0% / 20% · fx·income·aiTech 는 기존 40% / 65% 유지 */
+    /* v3.16.6: 항목별 맞춤 임계치 — top(최대 단일 종목 집중도) 15% / 25% · low(D/F·저점수) 0% / 20% · fx·income·aiTech 는 기존 40% / 65% 유지 */
     function azcxRiskToneMeta(w, lang, key) {
       const en = (lang === "en");
       const wv = Number(w) || 0;
@@ -9133,7 +9141,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return isPendingProfile(profileStr) ? pendingAnalysisLabel() : profileStr;
     }
     let activeTicker = null;
-    /* ===== v3.16.5: 종목 상세 공용 열기 — 내 목록(localStorage)에 있으면 저장본, 없으면 AZCx_Master 라이브 최신값으로
+    /* ===== v3.16.6: 종목 상세 공용 열기 — 내 목록(localStorage)에 있으면 저장본, 없으면 AZCx_Master 라이브 최신값으로
        '미리보기 상세'(3줄 판정 카드 · 50:50 분석 요청/차트 버튼 포함)를 즉시 연다. 저장값은 건드리지 않는다. ===== */
     let _azcxDetailPreview = null;
     function azcxDetailIsPreview(ticker) {
@@ -9256,7 +9264,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return `${open("delta-flat")}${pfx}0</span>`;
     }
 
-    /* ===== v3.16.5: [과열 주의] 배지 — 모멘텀 과열 제어(v2.7.0 ③) · 표시 전용(점수는 절대 깎지 않음) =====
+    /* ===== v3.16.6: [과열 주의] 배지 — 모멘텀 과열 제어(v2.7.0 ③) · 표시 전용(점수는 절대 깎지 않음) =====
        · 조건: 전월비 Δ >= +5점 AND RSI(14) >= 70 → azcxIsOverheat(stock) === true
        · RSI 는 전용 필드(rsi · rsi14 · rsiValue) 우선, 없으면 momentum 문자열의 'RSI 00.0' 안전 파싱
        · 문구: KO '과열 주의' / EN 'Overheated' (JA 는 §16 대로 EN 폴백) */
@@ -9323,7 +9331,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     /* ===== v3.10.0: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (보유종목·설정·동기화 데이터 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    var AZCX_APP_VERSION = "v3.16.5";
+    var AZCX_APP_VERSION = "v3.16.6";
     var azcxRefreshBusy = false;
     function azcxRefreshSetStatus(text) {
       var st = document.getElementById("pkRefreshStatus");
@@ -9395,7 +9403,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const text = String(s.prevDate || s.date || s.memo || "");
       const m = text.match(/(\d{4}-\d{2}-\d{2})/);
       let latest = m ? m[1] : "";
-      /* v3.16.5: 정규화 티커 키로 시트 최신 평가일도 함께 확인 — 저장값이 옛 표기(035420.KS)여도 최신 평가가 있으면 경과 아님 */
+      /* v3.16.6: 정규화 티커 키로 시트 최신 평가일도 함께 확인 — 저장값이 옛 표기(035420.KS)여도 최신 평가가 있으면 경과 아님 */
       try {
         const live = (typeof azcxFindLiveByNorm === "function") ? azcxFindLiveByNorm(s.ticker) : null;
         const lm = live ? String(live.date || "").match(/(\d{4}-\d{2}-\d{2})/) : null;
@@ -9413,7 +9421,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return Number(s.score) > 80 || g.startsWith("S") || g.startsWith("A");
     }
 
-    /* ===== v3.16.5: PS/P3/PX/PY 프로파일 탭 개수 — 현재 필터 연동 =====
+    /* ===== v3.16.6: PS/P3/PX/PY 프로파일 탭 개수 — 현재 필터 연동 =====
        · 개수 기준 = 현재 선택된 필터(전체/보유/강력매수/±5점/A등급↑/미국/한국·ETF/관심체크)가 적용된 종목 집합
        · 프로파일 탭(PS/P3/PX/PY) 자체 선택은 개수에 영향 없음(선택 중에도 나머지 탭 개수 유지)
        · 0개인 탭도 'PS (0)'처럼 정확히 표시 · 10초 전체↔보유 자동 교대 때 상단 카드와 함께 전환 */
@@ -9461,12 +9469,12 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       document.getElementById("chipAll").textContent = `전체 (${allStocks.length})`;
       const chipHoldingEl = document.getElementById("chipHolding");
       if (chipHoldingEl) chipHoldingEl.textContent = `보유 (${holdingCount})`;
-      /* v3.16.5: PS/P3/PX/PY 개수 = 현재 필터(전체/보유/강력매수/±5점/A등급↑/미국/한국·ETF/관심체크) 기준 집합에서 집계 */
+      /* v3.16.6: PS/P3/PX/PY 개수 = 현재 필터(전체/보유/강력매수/±5점/A등급↑/미국/한국·ETF/관심체크) 기준 집합에서 집계 */
       azcxPaintProfileCounts(allStocks);
       const langNow = (typeof getLang === "function") ? getLang() : "ko";
       const tabHoldingsLabel = (I18N[langNow] && I18N[langNow].tabHoldings) ? I18N[langNow].tabHoldings : I18N.ko.tabHoldings;
       setTabLabel("holdings", tabHoldingsLabel);
-      // v3.16.5: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대
+      // v3.16.6: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대
       azcxApplyHeroStats(allStocks);
 
       // v3.10.0: 중앙 통합 검색 — 리그 전체 리스트 / 해바 즉답 인라인 카드
@@ -9658,7 +9666,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (!k) return;
         var cur = byKey[k];
         if (cur) {
-          /* v3.16.5: 같은 정규화 티커면 최신 평가일 우선 → 같으면 점수 높은 순 (예전엔 점수만 봐서 2026-04-18 78점이 2026-12-31 76점을 덮었다) */
+          /* v3.16.6: 같은 정규화 티커면 최신 평가일 우선 → 같으면 점수 높은 순 (예전엔 점수만 봐서 2026-04-18 78점이 2026-12-31 76점을 덮었다) */
           var pickNew = azcxPickNewerLive(s, cur) === s;
           if (pickNew && s !== cur) { pool[pool.indexOf(cur)] = s; byKey[k] = s; }
           return;
@@ -9806,7 +9814,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (v !== undefined && v !== null && v !== "" && v !== "-") st[k] = v;
       });
       if (ps.yieldNum !== undefined && Number(ps.yieldNum) > 0) st.yieldNum = Number(ps.yieldNum);
-      /* v3.16.5: 정규화 키가 같은 표기(035420.KS ↔ 035420)로는 티커를 갈아끼우지 않는다 — 표시용 원본 유지 */
+      /* v3.16.6: 정규화 키가 같은 표기(035420.KS ↔ 035420)로는 티커를 갈아끼우지 않는다 — 표시용 원본 유지 */
       if (!st.ticker || azcxNormTickerKey(ps.ticker) !== azcxNormTickerKey(st.ticker)) st.ticker = ps.ticker;
       return st;
     }
@@ -9850,7 +9858,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           if (st) selfFix[oldKey] = hit;
           return;
         }
-        /* v3.16.5: 정규화 키가 같으면 같은 종목(예: 035420.KS ↔ 035420 · 35420) →
+        /* v3.16.6: 정규화 키가 같으면 같은 종목(예: 035420.KS ↔ 035420 · 35420) →
            저장 키·표시 티커는 그대로 두고 최신 시트 데이터만 반영 (8개월 전 78점 → 최신 76점) */
         if (azcxNormTickerKey(newKey) === azcxNormTickerKey(oldKey)) {
           if (st && typeof st === "object") {
@@ -10442,7 +10450,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       azcxBindLeagueRows(container);
     }
 
-    /* ===== v3.16.5: 🏆 리그 탭 — 리그 행 클릭/Δ 공용 바인딩 · 종목 상세(내 목록) 또는 미리보기 모달 ===== */
+    /* ===== v3.16.6: 🏆 리그 탭 — 리그 행 클릭/Δ 공용 바인딩 · 종목 상세(내 목록) 또는 미리보기 모달 ===== */
     function azcxLeagueOpenStock(tk, ev) {
       if (ev && ev.target && ev.target.closest && ev.target.closest(".delta-trigger")) return;
       try {
@@ -10464,7 +10472,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         });
       });
     }
-    /* ===== v3.16.5: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 3장 + 리그 선택 칩 + 선택 리그 전체 리스트 (KO/EN/JA) ===== */
+    /* ===== v3.16.6: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 3장 + 리그 선택 칩 + 선택 리그 전체 리스트 (KO/EN/JA) ===== */
     var AZCX_LG_TAB_TXT = {
       ko: {
         tab: "리그",
@@ -10478,7 +10486,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         note: "상대 순위 기준 3단 리그 · 실시간 수시 업데이트",
         empty: "리그 목록을 불러올 수 없어요.",
         ariaChips: "리그 선택", openAria: "{name} 상세 보기",
-        /* v3.16.5: 🏆 리그 탭 3개군 교차 필터 — 2군 보유 · 3군 신호·토글 + 현재 보기 캡션 */
+        /* v3.16.6: 🏆 리그 탭 3개군 교차 필터 — 2군 보유 · 3군 신호·토글 + 현재 보기 캡션 */
         fltAll: "전체", fltHolding: "보유", fltStrong: "강력매수", fltDelta5: "±5점",
         filterAria: "보조 필터", holdAria: "보유 선택", signalAria: "신호 필터 · 다시 누르면 해제",
         view: "현재 보기: {cf} ({n}종목)",
@@ -10498,7 +10506,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         note: "Relative-rank 3-tier league · updated live",
         empty: "Could not load the league list.",
         ariaChips: "Choose league", openAria: "View {name} details",
-        /* v3.16.5: league tab quick filters + current view caption */
+        /* v3.16.6: league tab quick filters + current view caption */
         fltAll: "All", fltHolding: "Holding", fltStrong: "Strong Buy", fltDelta5: "±5pt",
         filterAria: "Quick filters", holdAria: "Holding filter", signalAria: "Signal filter (tap again to clear)",
         view: "Viewing: {cf} ({n} stocks)",
@@ -10518,7 +10526,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         note: "相対順位ベースの3段リーグ · リアルタイム随時更新",
         empty: "リーグ一覧を読み込めませんでした。",
         ariaChips: "リーグ選択", openAria: "{name} 詳細を見る",
-        /* v3.16.5 신규 키 — §16 JA 월 1회 묶음 규정에 따라 EN 폴백 */
+        /* v3.16.6 신규 키 — §16 JA 월 1회 묶음 규정에 따라 EN 폴백 */
         fltAll: "All", fltHolding: "Holding", fltStrong: "Strong Buy", fltDelta5: "±5pt",
         filterAria: "Quick filters", holdAria: "Holding filter", signalAria: "Signal filter (tap again to clear)",
         view: "Viewing: {cf} ({n} stocks)",
@@ -10528,7 +10536,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }
     };
     var azcxLeagueTier = "nat";
-    /* v3.16.5: 🏆 리그 탭 3개군 교차 필터 — 리그 선택과 독립(리그를 바꿔도 2군·3군 선택 유지)
+    /* v3.16.6: 🏆 리그 탭 3개군 교차 필터 — 리그 선택과 독립(리그를 바꿔도 2군·3군 선택 유지)
        · 1군 리그: 국대 | 1부 | 2부 (항상 하나)
        · 2군 보유: 전체 | 보유 (항상 하나)
        · 3군 신호·토글: 강력매수 | ±5점 (다시 누르면 해제 = 없음)
@@ -10574,7 +10582,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       try { if (typeof azcxProfileFilterMatch === "function") return !!azcxProfileFilterMatch(s, f); } catch (e2) {}
       return false;
     }
-    /* v3.16.5: 3개군 교차 연산 — 2군 보유(전체=항상 true | 보유) · 3군 신호(없음=항상 true | 강력매수 | ±5점) */
+    /* v3.16.6: 3개군 교차 연산 — 2군 보유(전체=항상 true | 보유) · 3군 신호(없음=항상 true | 강력매수 | ±5점) */
     function azcxLeagueHoldMatch(s, hold) {
       if (azcxLeagueHoldNorm(hold) === "holding") return azcxLeagueFilterMatch(s, "holding");
       return true;
@@ -10611,7 +10619,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (tier === "t2") return T.tier2 || "League 2";
       return T.tierNat || "National";
     }
-    /* v3.16.5: 툴바가 실제로 넘칠 때만 오른쪽 페이드 힌트(is-scroll) — 터치 스크롤 중에만 스크롤바(is-scrolling) 표시 */
+    /* v3.16.6: 툴바가 실제로 넘칠 때만 오른쪽 페이드 힌트(is-scroll) — 터치 스크롤 중에만 스크롤바(is-scrolling) 표시 */
     function azcxLeagueSyncScrollHint(box) {
       var b = (box && box.classList) ? box : document.getElementById("leagueTierChips");
       if (!b) return;
@@ -10721,7 +10729,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         { key: "t1", count: (lc.d1 || []).length, label: String(T.chip1).replace("{n}", String((lc.d1 || []).length)) },
         { key: "t2", count: (lc.d2 || []).length, label: String(T.chip2).replace("{n}", String((lc.d2 || []).length)) }
       ];
-      /* v3.16.5: 3개군 교차 필터 툴바 — 1군 리그 | 2군 보유 | 3군 신호·토글 (얇은 세로 구분선 2개 · 모바일 1줄 가로 스크롤) */
+      /* v3.16.6: 3개군 교차 필터 툴바 — 1군 리그 | 2군 보유 | 3군 신호·토글 (얇은 세로 구분선 2개 · 모바일 1줄 가로 스크롤) */
       var tierListAll = azcxLeagueTierList(lc, cur);
       var holdCur = azcxLeagueHoldNorm(azcxLeagueHold);
       var sigCur = azcxLeagueSignalNorm(azcxLeagueSignal);
@@ -10755,7 +10763,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         btn.addEventListener("click", function () { azcxLeagueSetSignal(btn.getAttribute("data-lg-signal") || "strong", true); });
       });
       azcxLeagueSyncScrollHint(chipsBox);
-      /* v3.16.5: 캡션 — 상대 순위 기준 … | 현재 보기: 1부 · 보유 · 강력매수 (N종목) (모바일은 '현재 보기'만) */
+      /* v3.16.6: 캡션 — 상대 순위 기준 … | 현재 보기: 1부 · 보유 · 강력매수 (N종목) (모바일은 '현재 보기'만) */
       if (nt) {
         var viewParts = [azcxLeagueTierShort(T, cur), azcxLeagueHoldLabel(T, holdCur)];
         if (sigCur !== "none") viewParts.push(azcxLeagueSignalLabel(T, sigCur));
@@ -10785,7 +10793,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       listBox.innerHTML = html;
       azcxBindLeagueRows(listBox);
     }
-    /* v3.16.5: 3개군 교차 필터 URL 동기화 — ?tab=league&tier=t1&hold=holding&signal=strong (옛 filter= 제거) */
+    /* v3.16.6: 3개군 교차 필터 URL 동기화 — ?tab=league&tier=t1&hold=holding&signal=strong (옛 filter= 제거) */
     function azcxLeagueSyncUrl() {
       try {
         var u = new URL(location.href);
@@ -10806,20 +10814,20 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         try { var box = document.getElementById("leagueTierChips"); if (box && box.scrollIntoView) box.scrollIntoView({ block: "nearest" }); } catch (e2) {}
       }
     }
-    /* v3.16.5: 2군 보유 선택(전체 | 보유) — 리그 선택과 독립(리그를 바꿔도 유지) */
+    /* v3.16.6: 2군 보유 선택(전체 | 보유) — 리그 선택과 독립(리그를 바꿔도 유지) */
     function azcxLeagueSetHold(hold, fromClick) {
       azcxLeagueHold = azcxLeagueHoldNorm(hold);
       renderLeaguePanel();
       if (fromClick) azcxLeagueSyncUrl();
     }
-    /* v3.16.5: 3군 신호·토글(강력매수 | ±5점) — 다시 누르면 해제(없음) · 리그·보유와 독립 */
+    /* v3.16.6: 3군 신호·토글(강력매수 | ±5점) — 다시 누르면 해제(없음) · 리그·보유와 독립 */
     function azcxLeagueSetSignal(sig, fromClick) {
       var g = azcxLeagueSignalNorm(sig);
       azcxLeagueSignal = (g !== "none" && azcxLeagueSignal === g) ? "none" : g;
       renderLeaguePanel();
       if (fromClick) azcxLeagueSyncUrl();
     }
-    /* v3.16.5: 빈 결과 [전체 보기] — 1군 리그 유지 · 2군=전체 · 3군=해제 */
+    /* v3.16.6: 빈 결과 [전체 보기] — 1군 리그 유지 · 2군=전체 · 3군=해제 */
     function azcxLeagueResetSubFilters(fromClick) {
       azcxLeagueHold = "all";
       azcxLeagueSignal = "none";
@@ -10836,7 +10844,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       renderLeaguePanel();
       azcxNavTabIntoView(btn);
     }
-    /* ===== v3.16.5: 🎯 배당 3종 시너지 루프 — /dividend/ 계산기에서 넘어온 목표 월배당 수신 + 🧮 월 배당 계산기 역링크 ===== */
+    /* ===== v3.16.6: 🎯 배당 3종 시너지 루프 — /dividend/ 계산기에서 넘어온 목표 월배당 수신 + 🧮 월 배당 계산기 역링크 ===== */
     var AZCX_DV_GOAL = null; /* { goal: number, yield: number|null, dismissed: bool } — goal·yield 파라미터가 없으면 null (기존 화면 100% 동일) */
     var AZCX_DV_TXT = {
       ko: {
@@ -10943,7 +10951,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (tab === "league") {
           var tn = azcxLeagueTierNorm(sp.get("tier") || "nat");
           if (tn) azcxLeagueTier = tn;
-          /* v3.16.5: 3개군 교차 필터 딥링크 (?tab=league&tier=t1&hold=holding&signal=strong) — 옛 ?filter= 도 호환 */
+          /* v3.16.6: 3개군 교차 필터 딥링크 (?tab=league&tier=t1&hold=holding&signal=strong) — 옛 ?filter= 도 호환 */
           if (sp.has("hold") || sp.has("signal")) {
             azcxLeagueHold = azcxLeagueHoldNorm(sp.get("hold") || "all");
             azcxLeagueSignal = azcxLeagueSignalNorm(sp.get("signal") || "none");
@@ -11063,7 +11071,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       try { syncHelperMenuLabel(); } catch (er) {}
     })();
 
-    /* ===== v3.16.5: 일반 종목 상세 모달 상단 기준일 — 'YYYY-MM-DD 기준' (원본 데이터에 HH:MM 시각이 있으면 'YYYY-MM-DD HH:MM 기준') ===== */
+    /* ===== v3.16.6: 일반 종목 상세 모달 상단 기준일 — 'YYYY-MM-DD 기준' (원본 데이터에 HH:MM 시각이 있으면 'YYYY-MM-DD HH:MM 기준') ===== */
     var _azcxDetailAsOf = "";
     function azcxAsOfParse(v) {
       var str = String(v == null ? "" : v).trim();
@@ -11115,7 +11123,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       document.getElementById("btnDeleteStock").textContent = "삭제";
       document.getElementById("sName").textContent = `${s.name} (${s.ticker})`;
       document.getElementById("sSector").textContent = `${s.sector || "직접 추가"} · ${s.market === "us" ? "미국" : "한국/ETF"}`;
-      /* v3.16.5: 종목 부제목 아래 기준일 — 날짜 데이터가 없으면 빈 줄 없이 숨김 */
+      /* v3.16.6: 종목 부제목 아래 기준일 — 날짜 데이터가 없으면 빈 줄 없이 숨김 */
       _azcxDetailAsOf = azcxDetailAsOfValue(s);
       azcxRenderDetailAsOf();
       const hasDelta = !(s.delta === null || s.delta === undefined || Number.isNaN(Number(s.delta)));
@@ -11143,7 +11151,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           openProfileBubble(el.dataset.pf);
         });
       });
-      /* v3.16.5: 상세 모달 3줄 판정 카드 (밸류·점수 / 차트·모멘텀 / 전략·유의) */
+      /* v3.16.6: 상세 모달 3줄 판정 카드 (밸류·점수 / 차트·모멘텀 / 전략·유의) */
       azcxRenderVerdictCard(s);
       document.getElementById("sMemo").value = getMemo(ticker);
       syncHoldingToggle(s.holding === true);
@@ -11161,7 +11169,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       try { azcxChartSetOpen(false); } catch (eCh) {}
     }
 
-    /* ===== v3.16.5: 종목 상세 3줄 판정 카드 — 기존 시트 필드만으로 전 종목 자동 생성 (별도 채점·API 토큰 없음) ===== */
+    /* ===== v3.16.6: 종목 상세 3줄 판정 카드 — 기존 시트 필드만으로 전 종목 자동 생성 (별도 채점·API 토큰 없음) ===== */
     function azcxVcTxt() {
       var lang = (typeof getLang === "function") ? getLang() : "ko";
       var d = (typeof I18N !== "undefined" && I18N[lang]) ? I18N[lang] : {};
@@ -11300,7 +11308,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (st) azcxRenderVerdictCard(st);
       } catch (e) {}
     }
-    /* ===== v3.16.5: 📈 차트 — 종목 상세 인라인 RSI(14) + MACD(12, 26, 9) 차트 =====
+    /* ===== v3.16.6: 📈 차트 — 종목 상세 인라인 RSI(14) + MACD(12, 26, 9) 차트 =====
        · 상세 최상단 [⚡ 분석 요청 | 📈 차트] 50:50 → 📈 차트 클릭 시 바로 아래 패널 펼침
        · 데이터: Apps Script ?action=chart&ticker=<정규화 티커>&interval=1d|1wk|1mo
          응답 { ok:true, candles:[[YYYYMMDD 또는 YYYY-MM-DD, 종가], ...] } → 종가 배열에서 지표를 직접 계산
@@ -11637,7 +11645,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       });
     })();
 
-    /* ===== v3.16.5: 신규 종목 상세 미리보기 모달(#azcxNewStockPreview) — 50:50 [⚡ 분석 요청 | 📈 차트] =====
+    /* ===== v3.16.6: 신규 종목 상세 미리보기 모달(#azcxNewStockPreview) — 50:50 [⚡ 분석 요청 | 📈 차트] =====
        · 차트: 상세 모달과 같은 렌더러(azcxChartApply/azcxChartShowFallback) + 캐시(_azcxChartCache)를 미리보기 전용 패널(#nsvChart*)에 그린다
        · 분석 요청: 상세 모달의 refreshActiveTickerQuote() 와 같은 ?action=quote 흐름(최근 3일 내 유효 점수 즉시 반영 · 아니면 요청 접수)
        · 미리보기 모달이 열리면 newstocks 모듈이 window.azcxNsvOnOpen(info) / window.azcxNsvOnClose() 로 알려 준다 */
@@ -12233,7 +12241,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (prevKeys.length) compareYm = prevKeys[prevKeys.length - 1];
       }
       const compareSnap = compareYm ? riskSnaps[compareYm] : null;
-      /* v3.16.5: 직전 스냅샷이 레거시 수동 스냅샷(basis 없음 · riskSub만 있음, 예: 2026-12)이면 %p 뺄셈 델타를 표시하지 않는다 */
+      /* v3.16.6: 직전 스냅샷이 레거시 수동 스냅샷(basis 없음 · riskSub만 있음, 예: 2026-12)이면 %p 뺄셈 델타를 표시하지 않는다 */
       const compareLegacy = !!(compareSnap && !compareSnap.basis);
 
       const historyHtml = riskSnapKeys.length ? `
@@ -12246,7 +12254,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         </div>` : "";
 
       const bindRiskHandlers = () => {
-        azcxRiskTipReset(); /* v3.16.5: 다시 그릴 때 이전 풍선·팝오버 정리 */
+        azcxRiskTipReset(); /* v3.16.6: 다시 그릴 때 이전 풍선·팝오버 정리 */
         const btnSnap = riskWrap.querySelector("#btnRiskSnap");
         if (btnSnap) { btnSnap.addEventListener("click", () => { azcxRiskSaveSnapshot(); }); azcxRiskTipBind(btnSnap, "snap"); }
         const btnImg = riskWrap.querySelector("#btnRiskImg");
@@ -12309,7 +12317,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             const prevW = azcxRiskFindPrevW(compareSnap, it.key);
             if (prevW !== null) {
               if (compareLegacy) {
-                /* v3.16.5: 기준이 다른 레거시 수동 스냅샷과는 뺄셈 %p 대신 회색 안내 1줄만 */
+                /* v3.16.6: 기준이 다른 레거시 수동 스냅샷과는 뺄셈 %p 대신 회색 안내 1줄만 */
                 deltaHtml = `<div class="risk-delta-row"><span class="risk-delta-diff">${escapeHtml(R.basisDiff(compareYm))}</span></div>`;
               } else {
                 const d = Math.round(((Number(it.w) || 0) - prevW) * 10) / 10;
@@ -12388,7 +12396,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <li><strong>절세 계좌 납입 순서</strong>: 연금저축(연 600만 원) → IRP(합산 연 900만 원) → 중개형 ISA → 일반 위탁계좌 순서로 채웁니다.</li>
           </ol>
         </details>`;
-      /* ===== v3.16.5: 하단 50:50 [기본 템플릿 불러오기 | 월1천수익플래너 ↗] — KO/EN 라벨 (좁은 화면은 축약 라벨) ===== */
+      /* ===== v3.16.6: 하단 50:50 [기본 템플릿 불러오기 | 월1천수익플래너 ↗] — KO/EN 라벨 (좁은 화면은 축약 라벨) ===== */
       const planActTxt = (RF_LANG === "en")
         ? { resetFull: "Load Template", resetShort: "Template", plannerFull: "10M Planner", plannerShort: "10M", note: "An action checklist you add to and check yourself. Use the ☁ Sync button at the top right to keep it across your devices." }
         : { resetFull: "기본 템플릿 불러오기", resetShort: "기본 템플릿", plannerFull: "월1천수익플래너", plannerShort: "월1천 플래너", note: "내가 직접 추가·체크하는 액션 체크리스트입니다. 우측 상단 ☁ 동기화로 기기 간 함께 저장할 수 있습니다." };
@@ -12413,7 +12421,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </div>
         </div>`;
 
-      /* v3.16.5: 월1천수익플래너 ↗ 클릭 GA4 (재렌더로 노드가 바뀌므로 매 렌더 새 노드에 연결) */
+      /* v3.16.6: 월1천수익플래너 ↗ 클릭 GA4 (재렌더로 노드가 바뀌므로 매 렌더 새 노드에 연결) */
       const plan10mLink = document.getElementById("btnPlan10m");
       if (plan10mLink) plan10mLink.addEventListener("click", () => {
         try { if (typeof gtag === "function") gtag("event", "house_promo_click", { target: "10m_planner", link_url: "https://www.azc.kr/10m/" }); } catch (e) {}
@@ -12466,7 +12474,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        azcxLockAutoScope(); /* v3.16.5: 메인 탭 9개 직접 클릭 → 자동 교대 정지 */
+        azcxLockAutoScope(); /* v3.16.6: 메인 탭 9개 직접 클릭 → 자동 교대 정지 */
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
@@ -12484,7 +12492,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
     document.querySelectorAll("#filterChips .chip").forEach(chip => {
       chip.addEventListener("click", () => {
-        azcxLockAutoScope(); /* v3.16.5: 전체/보유·세부 필터 칩 직접 클릭 → 자동 교대 정지 */
+        azcxLockAutoScope(); /* v3.16.6: 전체/보유·세부 필터 칩 직접 클릭 → 자동 교대 정지 */
         const flt = chip.dataset.filter;
         if (flt === "gradeA") {
           openGradePicker(chip);
@@ -12498,7 +12506,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         chip.classList.add("active");
         currentFilter = flt;
         renderStocks();
-        /* v3.16.5: 전체·보유 칩 → 상단 3개 카드 기준 즉시 동일 전환 + 10초 타이머 리셋 */
+        /* v3.16.6: 전체·보유 칩 → 상단 3개 카드 기준 즉시 동일 전환 + 10초 타이머 리셋 */
         if ((flt === "all" || flt === "holding") && typeof azcxSyncScopeToChip === "function") azcxSyncScopeToChip(flt);
       });
     });
@@ -12514,7 +12522,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       document.getElementById("stockList").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    /* ===== v3.16.5: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대 =====
+    /* ===== v3.16.6: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대 =====
        · 평균 점수(유효 1~100) · ±5점 변동 · 강력매수 3개 카드가 하나의 기준으로 함께 전환
        · 카드 또는 ● ○ 표시줄을 누르면 즉시 반대 기준 + 10초 타이머 리셋
        · document.hidden 이면 교대 생략 · setInterval 은 항상 1개만 유지 */
@@ -12523,7 +12531,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     var azcxStatScopeTimer = null;
     var azcxStatScopeFadeTimer = null;
     var azcxStatScopeLastStocks = null;
-    var azcxUserLockedScope = false;   /* v3.16.5: 사용자가 탭·칩·검색 등을 직접 선택하면 10초 자동 교대 영구 정지(잠금) */
+    var azcxUserLockedScope = false;   /* v3.16.6: 사용자가 탭·칩·검색 등을 직접 선택하면 10초 자동 교대 영구 정지(잠금) */
 
     function azcxStatDict() {
       var lang = (typeof getLang === "function") ? getLang() : "ko";
@@ -12545,7 +12553,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           if (isFinite(dv)) { if (dv >= 5) up5++; if (dv <= -5) down5++; }
         }
       });
-      /* v3.16.5: 평균 카드 풍선 설명용 — 최고·최저 1종목(이름+점수), 최신 기준일, 미채점 제외 수 */
+      /* v3.16.6: 평균 카드 풍선 설명용 — 최고·최저 1종목(이름+점수), 최신 기준일, 미채점 제외 수 */
       var high = null, low = null, latest = "";
       scored.forEach(function (s) {
         var n = Number(s.score);
@@ -12582,7 +12590,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       var row = document.getElementById("statScopeRow");
       if (row) {
         row.dataset.scope = isHold ? "holding" : "all";
-        /* v3.16.5: 잠금(수동 선택) 후에는 "10초마다 자동" 문구를 뺀 안내로 바꾼다 */
+        /* v3.16.6: 잠금(수동 선택) 후에는 "10초마다 자동" 문구를 뺀 안내로 바꾼다 */
         var aria = azcxUserLockedScope ? (d.statScopeAriaLocked || "전체·보유 기준 전환") : (d.statScopeAria || "전체·보유 기준 전환 (10초마다 자동)");
         row.setAttribute("aria-label", aria);
         row.title = aria;
@@ -12593,12 +12601,12 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (at) at.textContent = String(d.statScopeAll || "전체 기준 ({n})").replace("{n}", payload.all.scoredCount);
         if (ht) ht.textContent = String(d.statScopeHold || "보유 기준 ({n})").replace("{n}", payload.holding.scoredCount);
       }
-      /* v3.16.5: 상단 카드·전체/보유 칩과 같은 순간에 PS/P3/PX/PY 개수도 함께 갱신 */
+      /* v3.16.6: 상단 카드·전체/보유 칩과 같은 순간에 PS/P3/PX/PY 개수도 함께 갱신 */
       try { azcxPaintProfileCounts(null); } catch (ePF) {}
     }
     function azcxSyncStatScopeTimer(payload) {
       var p = payload || azcxStatScopePayload();
-      /* v3.16.5: 사용자가 직접 선택·조작한 뒤에는 10초 자동 교대 타이머를 절대 다시 시작하지 않는다 */
+      /* v3.16.6: 사용자가 직접 선택·조작한 뒤에는 10초 자동 교대 타이머를 절대 다시 시작하지 않는다 */
       if (azcxUserLockedScope) {
         if (azcxStatScopeTimer) { clearInterval(azcxStatScopeTimer); azcxStatScopeTimer = null; }
         return;
@@ -12610,17 +12618,17 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (!azcxStatScopeTimer) {
         azcxStatScopeTimer = setInterval(function () {
           if (document.hidden) return;
-          if (!azcxIsBaseFilter()) return; /* v3.16.5: 세부 필터(강력매수·±5점·A등급↑·미국·한국·ETF·관심체크) 보호 — 자동 교대 일시 정지 */
+          if (!azcxIsBaseFilter()) return; /* v3.16.6: 세부 필터(강력매수·±5점·A등급↑·미국·한국·ETF·관심체크) 보호 — 자동 교대 일시 정지 */
           azcxSetStatScope(azcxStatScope === "all" ? "holding" : "all", true, false);
         }, AZCX_STAT_SCOPE_MS);
       }
     }
     function azcxResetStatScopeTimer() {
       if (azcxStatScopeTimer) { clearInterval(azcxStatScopeTimer); azcxStatScopeTimer = null; }
-      if (azcxUserLockedScope) return; /* v3.16.5: 잠금 상태 = 자동 교대 재가동 금지 */
+      if (azcxUserLockedScope) return; /* v3.16.6: 잠금 상태 = 자동 교대 재가동 금지 */
       azcxSyncStatScopeTimer();
     }
-    /* v3.16.5: 사용자 직접 선택(메인 탭 9개 · 전체/보유 칩 · 세부 필터 칩 · PS/P3/PX/PY · 검색 입력/포커스 · 정렬 · 카드/표시줄 수동 전환) →
+    /* v3.16.6: 사용자 직접 선택(메인 탭 9개 · 전체/보유 칩 · 세부 필터 칩 · PS/P3/PX/PY · 검색 입력/포커스 · 정렬 · 카드/표시줄 수동 전환) →
        10초 자동 교대 즉시 정지(잠금). 잠금 후에는 사용자가 카드·표시줄로 직접 바꾼 기준을 그대로 고정한다. */
     function azcxLockAutoScope() {
       if (azcxUserLockedScope) return;
@@ -12636,7 +12644,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       azcxSyncStatScopeTimer(payload);
     }
     function azcxRepaintHeroStats() { azcxApplyHeroStats(null); }
-    /* v3.16.5: 상단 기준 ↔ 하단 전체/보유 필터 칩 완전 동기화
+    /* v3.16.6: 상단 기준 ↔ 하단 전체/보유 필터 칩 완전 동기화
        · 기본 필터(전체·보유)일 때: 상단 기준이 바뀌면 아래 칩(검정 active)·목록도 함께 전환
        · 강력매수·±5점·A등급↑·미국·한국·ETF·관심체크 등 세부 필터: 자동 교대가 목록을 덮어쓰지 않도록 일시 정지
        · 카드·표시줄 탭(사용자 조작)은 세부 필터여도 기준에 맞춰 칩·목록까지 동기화 */
@@ -12677,7 +12685,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }
       azcxStatScope = mode;
       if (animate === false) { azcxSyncListToScope(!!forceList); azcxPaintHeroStats(payload); return; }
-      /* v3.16.5: 상단 3카드 + PS/P3/PX/PY 개수를 같은 페이드(170ms)로 묶어 한꺼번에 전환 */
+      /* v3.16.6: 상단 3카드 + PS/P3/PX/PY 개수를 같은 페이드(170ms)로 묶어 한꺼번에 전환 */
       var boxes = document.querySelectorAll(".hero-stats .stat-box");
       for (var i = 0; i < boxes.length; i++) boxes[i].classList.add("stat-swap");
       var pfWrap = document.getElementById("profileChips");
@@ -12696,7 +12704,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }, 170);
     }
     function azcxUserToggleStatScope() {
-      azcxLockAutoScope(); /* v3.16.5: 수동 전환도 사용자가 원한 기준이므로 자동 교대 정지·고정 */
+      azcxLockAutoScope(); /* v3.16.6: 수동 전환도 사용자가 원한 기준이므로 자동 교대 정지·고정 */
       var payload = azcxStatScopePayload();
       if (!(payload.holdingCount > 0)) { azcxSetStatScope("all", false, true); return; }
       azcxSetStatScope(azcxStatScope === "all" ? "holding" : "all", true, true);
@@ -12706,7 +12714,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (!document.hidden && azcxStatScopeTimer) azcxResetStatScopeTimer();
     });
 
-    /* ===== v3.16.5: 상단 KPI 3카드 클릭 동작 =====
+    /* ===== v3.16.6: 상단 KPI 3카드 클릭 동작 =====
        · 평균 카드(보유 평균 / 전체 평균) → 현재 기준의 유효 채점 종목 수·미채점 제외 안내·평균·최고·최저·최신 기준일 풍선 설명
          (다시 탭 · 바깥 탭 · Escape 닫힘 · azcxLockAutoScope 로 자동 교대 정지 유지)
        · ±5점 변동 카드 → 어느 탭에 있든 종목 탭 + ±5점 필터 (현재 전체/보유 기준 그대로 · 자동 교대 정지)
@@ -12767,7 +12775,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (box) box.setAttribute("aria-expanded", "true");
       azcxPositionKpiPop();
     }
-    /* v3.16.5: ±5점 변동 · 강력매수 카드 → 어느 탭에 있든 종목 탭 + 해당 필터 활성 (현재 전체/보유 기준 유지 · 자동 교대 정지) */
+    /* v3.16.6: ±5점 변동 · 강력매수 카드 → 어느 탭에 있든 종목 탭 + 해당 필터 활성 (현재 전체/보유 기준 유지 · 자동 교대 정지) */
     function azcxGoStockFilter(flt) {
       azcxCloseKpiPop();
       azcxLockAutoScope();
@@ -12826,7 +12834,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       window.addEventListener("orientationchange", function () { setTimeout(azcxPositionKpiPop, 150); });
     })();
 
-    /* v3.16.5: 검색창 입력·포커스, 정렬 변경도 사용자 직접 조작 → 자동 교대 정지 */
+    /* v3.16.6: 검색창 입력·포커스, 정렬 변경도 사용자 직접 조작 → 자동 교대 정지 */
     document.getElementById("searchInput").addEventListener("input", function () { azcxLockAutoScope(); renderStocks(); });
     document.getElementById("searchInput").addEventListener("focus", function () { azcxLockAutoScope(); });
     document.getElementById("sortSelect").addEventListener("change", function () { azcxLockAutoScope(); renderStocks(); });
@@ -13234,7 +13242,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.16.5 Live API",
+        refreshSub: "v3.16.6 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -13262,7 +13270,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "계정 정보 복사",
         copyInfoSub: "버전·언어·통화·종목 수 정보 복사",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.16.5 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
+        forceRefreshSub: "현재 v3.16.6 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
         toastCopied: "앱 정보를 복사했어요",
         toastFeedbackSaved: "피드백을 저장했어요",
         guideBannerTitle: "한눈에 보는 AZC X Pro",
@@ -13330,7 +13338,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.16.5 Live API",
+        refreshSub: "v3.16.6 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -13357,7 +13365,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "Copy Account Info",
         copyInfoSub: "Copy version, language, currency & count",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.16.5 · Clear cache and reload (saved holdings and settings stay safe)",
+        forceRefreshSub: "Current v3.16.6 · Clear cache and reload (saved holdings and settings stay safe)",
         toastCopied: "Account info copied",
         toastFeedbackSaved: "Feedback draft saved",
         guideBannerTitle: "Explore AZC X Pro",
@@ -13425,7 +13433,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.16.5 Live API",
+        refreshSub: "v3.16.6 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -13452,7 +13460,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "アカウント情報をコピー",
         copyInfoSub: "バージョン・言語・通貨・銘柄数をコピー",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.16.5 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
+        forceRefreshSub: "現在 v3.16.6 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
         toastCopied: "情報をコピーしました",
         toastFeedbackSaved: "フィードバックを保存しました",
         guideBannerTitle: "ひと目でわかる AZC X Pro",
@@ -13476,10 +13484,15 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         faqPlaceholder: "질문 키워드 검색 (예: CSV, SEXY, 배당, 동기화, 추천)",
         faqNoMatch: "찾는 답이 없나요? 아래 피클에서 직접 물어보세요!",
         faq: [
-          { keys: ["csv", "업로드", "엑셀", "일괄"], q: "CSV · 엑셀 표 일괄 등록", a: "상단 + 버튼 → 보유 자산 일괄 등록 (표 · CSV)에서 잔고 표를 붙여넣거나 CSV 파일을 고릅니다.\n「미리보기」로 매칭된 종목을 확인한 뒤 「일괄 등록」을 누르면 보유·자산·배당·비중 탭에 한 번에 반영돼요." },
+          { keys: ["csv", "업로드", "엑셀", "일괄", "캡처", "사진"], q: "CSV · 엑셀 표 · 캡처 사진 일괄 등록", a: "상단 + 버튼 → 보유 자산 일괄 등록 (표 · CSV)에서 잔고 표를 붙여넣거나 CSV / TXT 파일을 고릅니다. 📷 캡처 사진으로 여러 종목 넣기(베타)는 사진을 기기 안에서만 인식해 표로 채워요.\n「미리보기」로 매칭된 종목을 확인한 뒤 「일괄 등록」을 누르면 보유·자산·배당·비중 탭에 한 번에 반영돼요." },
           { keys: ["sexy", "ps", "p3", "px", "py", "축구", "포지션"], q: "SEXY 프로파일 — 축구 포지션 비유", a: "축구 감독이 공격수만 11명 두지 않듯, 투자도 포지션 균형이 필요해요.\nPS 🧤 골키퍼=안전금고, P3 🛡️ 기둥=코어 지수, PX ⚽ 배당·인컴, PY 🚀 공격수=성장주예요.\nSEXY 카드의 출생연도 구간을 고르면 내 또래 목표 비중(PS·P3·PX·PY)으로 막대가 바로 바뀌어요." },
           { keys: ["배당", "2026", "2027", "배당금"], q: "배당 연도 드롭다운 · 계산 기준", a: "배당 탭에서 2026 / 2027 연도 드롭다운으로 지난 배당과 예상 배당을 바꿔 볼 수 있어요.\n금액은 공개 공시와 전년 지급일을 기준으로 자동 계산되고, 세전·세후(✓ 실수령액)와 외화 보기도 선택할 수 있어요." },
-          { keys: ["동기화", "pc", "폰", "백업", "암호", "비밀번호"], q: "☁️ PC↔폰 암호화 동기화 3단계", a: "① 상단 ☁️ → 동기화 암호(4자 이상) 설정 → ② 「지금 올리기」 → ③ 다른 기기에서 같은 암호로 「지금 내려받기」.\nPBKDF2-SHA256 + AES-256-GCM으로 암호화되며, 이 암호는 로그인 코드(AZC-XXXX)와 별개인 새 암호예요." },
+          { keys: ["동기화", "sync", "pc", "폰", "태블릿", "백업", "암호", "비밀번호", "자동 동기화", "보안"], q: "☁️ PC/폰/태블릿 암호화 동기화 3단계", a: "① 상단 ☁️ → 동기화 암호(4자 이상) 설정 → ② 「지금 올리기」(PC/폰/태블릿 → 서버) → ③ 다른 PC/폰/태블릿에서 같은 암호로 「지금 내려받기」(서버 → PC/폰/태블릿).\n양방향 모두 똑같이 오가고, 「자동 동기화 ON」이 기본값이라 수정하면 잠시 뒤 알아서 올라가요. 다른 기기에서 열었을 때 서버에 더 최신 데이터가 있으면 내려받기를 제안해요.\n입력칸 오른쪽 눈 아이콘(👁)으로 암호 보기/숨기기를 바꿀 수 있고, PBKDF2-SHA256 + AES-256-GCM으로 암호화되며 이 암호는 로그인 코드(AZC-XXXX)와 별개인 새 암호예요." },
+          { keys: ["리그", "국대", "1부", "2부", "league"], q: "🏆 리그 탭 — 오늘의 1위 · 3개군 필터", a: "🏆 리그 탭에서 상대 순위 기준 3단 리그(🇰🇷 국대 · 🏆 1부 · 🥈 2부)의 오늘 1위 챔피언 카드 3장을 먼저 보여 줘요. 카드를 누르면 그 종목 상세가 바로 열려요.\n아래 툴바는 3개군이에요 — ① 1군 리그(국대·1부·2부) ② 2군 보유(전체·보유) ③ 3군 신호(강력매수·±5점). 세 군을 겹쳐서 함께 좁힐 수 있고, 모바일에서는 1줄로 옆으로 밀어 골라요." },
+          { keys: ["과열", "과열 주의", "overheat", "rsi"], q: "🔥 과열 주의 배지", a: "전월비(Δ)가 +5점 이상 급등했으면서 RSI(14)가 70 이상이면 점수 옆에 「과열 주의」 배지가 붙어요.\n표시 전용이라 점수는 깎지 않고, 배지를 누르거나 마우스를 올리면 안내(분할매수 권장)가 떠요." },
+          { keys: ["스냅샷", "위험요인", "위험", "이미지 저장", "snapshot", "risk"], q: "💾 위험요인 스냅샷 · 📷 이미지 저장", a: "위험요인 탭 오른쪽 위 💾 스냅샷을 누르면 이번 달 숫자가 앱 안에 기록돼요. 다음 달에 직전 달과 %p 변화를 비교할 때 써요.\n📷 이미지 저장을 누르면 현재 리포트를 PNG 사진 파일로 내려받아 카톡 공유·별도 보관에 쓸 수 있어요." },
+          { keys: ["분석 요청", "최신 분석", "재분석", "다시 분석", "analysis request", "latest analysis"], q: "⚡ 최신 분석 요청 — 종목 상세 맨 위 버튼", a: "종목 상세 맨 위의 ⚡ 분석 요청 버튼을 누르면 최신 분석 결과를 확인해요. 최근 결과가 있으면 점수·공정가·AI 판정을 바로 최신값으로 반영하고, 오래됐거나 아직 없는 종목이면 새 분석을 자동으로 접수해요.\n접수되면 분석이 완료된 뒤 앱 내 팝업 또는 상단 알림으로 알려 드려요. 옆 📈 차트 버튼을 누르면 같은 자리에서 일·주·월 RSI(14)·MACD(12, 26, 9) 차트를 볼 수 있어요." },
+          { keys: ["2027 플랜", "플래너", "월1천", "10m", "플랜", "체크리스트", "2027 plan", "planner"], q: "📋 2027 플랜 — 기본 템플릿 · 월1천수익플래너", a: "2027 플랜 탭은 내가 직접 항목을 추가·체크하는 액션 체크리스트예요. 체크 상태와 항목은 ☁ 동기화로 PC/폰/태블릿에 함께 저장돼요.\n맨 아래 50:50 버튼으로 「기본 템플릿 불러오기」와 「월1천수익플래너 ↗」를 바로 쓸 수 있어요." },
           { keys: ["추천", "코드", "보너스", "초대"], q: "초대 링크 · 친구 추천 +1회", a: "Refresh 정책 창의 ‘친구를 초대하기’에서 내 공개 초대 링크(…?ref=R-XXXXXX)를 복사·공유하세요.\n친구가 그 링크로 가입하면 코드 입력 없이 자동으로 Refresh 추가 +1회가 적립돼요. (월 최대 5회)\n이 링크는 로그인 코드(AZC-XXXX)와 완전히 별도인 공개 전용이라 안심하고 공유할 수 있어요." },
           { keys: ["refresh", "갱신", "티켓", "가격", "새로고침", "요금"], q: "Refresh 등급 · 티켓 수요 조사", a: "Free는 가입 1회 + 매월 1회, Beta는 주 1회(7일마다), Pro는 매일 1회예요.\nRefresh 티켓은 결제 없이 1클릭 수요 조사만 받고 있어요. (정식 오픈 예정가 1장 1,900원 · 5장 7,500원 · 10장 12,900원)" },
           { keys: ["dca", "분할", "적립", "평단"], q: "DCA · 분할매수", a: "DCA(달러 비용 평균법)는 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 사는 방법이에요.\n평단가를 고르게 만들고 고점 몰빵 위험을 낮춰요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
@@ -13504,11 +13517,11 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutMotto: "단순 수천 개 나열이 아니라 저품질·F등급은 가급적 걸러 낸 증류 정제된 알짜 종목만 엄선해요. “정보 3만 개보다 알짜 3백 개가 낫다.”",
         aboutPlans: "💎 Free는 로그인 없이 바로(해바 · AZC X 무료 체험 읽기 전용), Beta는 로그인+가벼운 피드백 참여(Beta 100 · 정식 오픈 후 Pro 6개월 무료+50% 할인), Pro는 정식 오픈 후 유료 구독. 지금 Beta 회원은 Pro 기능을 무료로 이용해요.",
         aboutLeagueTitle: "⚽ AZC X 3단 리그",
-        aboutLeague: ["⚽ 국대 · 실시간 수시 업데이트", "🏆 1부 리그 · 실시간 수시 업데이트 (보유·요청·관심)", "🥈 2부 리그 · 실시간 수시 업데이트"],
+        aboutLeague: ["⚽ 국대 · 실시간 수시 업데이트", "🏆 1부 리그 · 실시간 수시 업데이트 (보유·요청·관심)", "🥈 2부 리그 · 실시간 수시 업데이트", "🏆 리그 탭 · 오늘의 1위 카드 3장 + 3개군 필터(리그 · 보유 · 강력매수/±5점) · 모바일 1줄 가로 스크롤"],
         aboutCards: [
           { t: "점수 (0~100) · 등급 (A+~F)", d: "점수가 높을수록 매수 매력이 커요. 90점대는 A+·A, 70~80점대는 B+·B, 60점 이하는 C~F로 표시되고, 점수 옆에 AI 판정(강력매수·분할매수·관망 등)이 붙어요." },
           { t: "SEXY 프로파일 — 축구 포지션으로 이해하기 (PS · P3 · PX · PY)", d: "축구 감독이 공격수만 11명 두지 않듯, 투자도 골키퍼·수비수·미드필더·공격수 균형이 필요해요. S = Safe(PS · 🧤 골키퍼 / 안전 금고): 폭락장에서 내 계좌를 지키는 최후의 수문장 — 현금·단기자금·안전채권(목표 비중: X세대 20% · Gen Z 15%). E = Everyone(P3 · 🛡️ 든든한 기둥): 모든 세대가 기본으로 꼭 가져야 하는 중심 기둥 — 지수·코어(목표 비중: X세대 30% · Gen Z 25%). X = X Generation(PX · ⚽ 배당·월세형): 60·70년생, 50대 이상·은퇴 준비 세대를 위한 꾸준한 월배당·인컴(목표 비중: X세대 40% · Gen Z 10%). Y = Young / Gen Z(PY · 🚀 공격수 / 성장형): 젊은 세대(Gen Z)를 위해 크게 오르는 공격적 종목(목표 비중: Gen Z 50% · X세대 10%). 목록의 PS·P3·PX·PY를 누르면 설명 풍선이 열려요. SEXY 카드 위의 출생연도 구간을 바꾸면 그 구간(8구간) 목표 비중으로 막대와 안내가 바로 시프트돼요. (기본 1970~1979년생 = X세대, 2000년생 이후 = Gen Z)" },
-          { t: "전월비 (Δ)", d: "약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승) · 파란 −(하락)이며, ±5점 필터로 크게 바뀐 종목만 모아볼 수 있어요." },
+          { t: "전월비 (Δ) · 과열 주의 배지", d: "약 20~30일 전 평균 점수와 비교한 점수 변화예요. 빨간 +(상승) · 파란 −(하락)이며, ±5점 필터로 크게 바뀐 종목만 모아볼 수 있어요. 전월비 +5점 이상 급등 & RSI 70 이상이면 점수 옆에 「과열 주의」 배지가 붙어요." },
           { t: "DCA", d: "달러 비용 평균법(분할매수). 목돈을 한 번에 넣지 않고 일정한 간격으로 나누어 투자하는 방법이에요. 파란 밑줄의 DCA를 누르면 설명 풍선이 열려요." },
           { t: "Refresh 정책 (Free · Beta · Pro)", d: "최신 점수 갱신 횟수는 회원 등급에 따라 달라요. Free는 가입 1회 + 매월 1회, Beta는 매주 1회, Pro는 매일 1회예요." }
         ],
@@ -13517,36 +13530,39 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         moreTitle: "다른 기능들 한눈에",
                 moreIntro: "AZC X 안에 있는 다른 기능들을 짧게 모았어요.",
                 moreCards: [
+                  { t: "🏆 리그 탭", d: "상대 순위 기준 3단 리그(국대 · 1부 · 2부)의 오늘 1위 카드 3장과 전체 리스트를 보여 줘요. 3개군 필터(리그 · 보유 · 강력매수/±5점)를 겹쳐 좁힐 수 있고, 모바일에서는 1줄로 옆으로 밀어요." },
                   { t: "계좌추천", d: "연금저축·IRP·ISA·일반계좌별로 점수 높은 순 추천 종목을 보여 줘요." },
                   { t: "자산 · 배당 · 추이 · 비중", d: "CSV 업로드 즉시 자동으로 집계되고, 2026 / 2027 배당 연도 드롭다운으로 바꿔 볼 수 있어요." },
-                  { t: "위험요인 & 2027 플랜", d: "내 포트폴리오의 위험요인과 2027 목표를 함께 관리해요." },
+                  { t: "위험요인 — 💾 스냅샷 · 📷 이미지 저장 · 2027 플랜", d: "위험요인 탭에서 이번 달 숫자를 💾 스냅샷으로 남겨 다음 달과 비교하고, 📷 이미지 저장으로 PNG 리포트를 받을 수 있어요. 2027 플랜 아래 50:50 버튼은 기본 템플릿 불러오기와 월1천수익플래너로 이어져요." },
+                  { t: "🔥 과열 주의 · ⚡ 최신 분석 요청 · 📈 차트", d: "전월비 +5점 이상 & RSI 70 이상이면 점수 옆에 「과열 주의」 배지가 붙어요. 종목 상세 맨 위 ⚡ 분석 요청은 최신 결과를 바로 반영하거나 새 분석을 접수하고, 옆 📈 차트는 RSI(14)·MACD(12, 26, 9) 차트를 펼쳐요." },
+                  { t: "☁️ PC/폰/태블릿 암호화 동기화", d: "우측 상단 ☁ → 같은 암호로 PC/폰/태블릿이 양방향 동기화돼요. 자동 동기화 ON이 기본값이고, 암호 입력칸 눈 아이콘(👁)으로 보기/숨기기를 바꿔요." },
                   { t: "Refresh 3단 정책 & 티켓", d: "Free · Beta 주 1회 · Pro 매일 1회 + 추가 Refresh 티켓 수요 조사(결제 없음)." }
                 ],
         uploadTitle: "파일(CSV) 업로드 사용법",
-        uploadIntro: "증권사·네이버 증권 잔고 표를 복사해 붙여넣거나 CSV 파일을 올리면 보유 자산이 한 번에 채워져요.",
+        uploadIntro: "증권사·네이버 증권 잔고 표를 복사해 붙여넣거나 CSV·TXT 파일, 📷 캡처 사진(여러 장)을 올리면 보유 자산이 한 번에 채워져요. 사진 인식은 기기 안에서만 처리돼요.",
         uploadSteps: [
           "상단 + 버튼 → 보유 자산 일괄 등록 (표 · CSV) 선택",
-          "잔고 표를 그대로 붙여넣거나 CSV / TXT 파일 선택 (권장 열: 종목명 · 티커 · 수량 · 평단가 · 평가금액 · 매입원금)",
+          "잔고 표를 그대로 붙여넣거나 CSV / TXT 파일 선택 · 📷 캡처 사진으로 여러 종목 넣기 (권장 열: 종목명 · 티커 · 수량 · 평단가 · 평가금액 · 매입원금)",
           "미리보기로 매칭된 종목을 확인한 뒤 일괄 등록 누르기",
           "자산 · 배당 · 추이 · 비중 · 유형별 탭에 즉시 반영 — 미분석 종목은 분석 대기 (업데이트 예정)으로 표시돼요"
         ],
         uploadNote: "수량·평단가는 종목 카드나 상세 화면에서 직접 입력·수정할 수도 있어요.",
-        secTitle: "보안 & PC↔폰 동기화",
+        secTitle: "보안 & PC/폰/태블릿 동기화",
         secIntro: "내 투자 데이터는 안전하게 보관돼요.",
         secWeb: [
-          { t: "내 데이터는 내 브라우저에만", d: "자산·수량·CSV로 올린 내용은 이 브라우저의 localStorage에만 저장되고 외부로 평문 전송되지 않아요." },
-          { t: "☁️ PC↔폰 암호화 동기화", d: "우측 상단 ☁️ → 같은 이메일·개인 코드로 로그인 → 두 기기에 같은 암호를 입력하면 PC와 폰이 암호화된 상태로 오가요. (AES-256-GCM, 암호는 서버로 전송되지 않음)" },
-          { t: "JSON 백업", d: "⋮ 메뉴 → 데이터 백업 · 기기 동기화에서 JSON 내보내기 / 가져오기로 안전하게 백업할 수 있어요." }
+          { t: "내 데이터 저장 + ☁ 동기화로 함께", d: "자산·수량·CSV로 올린 내용은 이 기기의 저장소(localStorage)에 먼저 저장되고 외부로 평문 전송되지 않아요. ☁ 동기화를 켜면 PC/폰/태블릿에서 함께 보고, 다른 사람은 내용을 볼 수 없어요." },
+          { t: "☁️ PC/폰/태블릿 암호화 동기화", d: "우측 상단 ☁️ → 같은 이메일·개인 코드로 로그인 → PC/폰/태블릿에 같은 암호를 입력하면 양방향으로 오가요. 「자동 동기화 ON」이 기본값이라 수정하면 잠시 뒤 알아서 올라가고, 다른 기기에서는 「지금 내려받기」를 한 번 확인해요. 암호 입력칸의 눈 아이콘(👁)으로 보기/숨기기를 바꿀 수 있어요. (AES-256-GCM, 암호는 서버로 전송되지 않음)" },
+          { t: "JSON 백업", d: "⋮ 메뉴 → 데이터 백업 · PC/폰/태블릿 동기화에서 JSON 내보내기 / 가져오기로 안전하게 백업할 수 있어요." }
         ],
         secMini: [
           { t: "내 데이터", d: "이 미니앱의 저장값은 Pickle 미니앱 저장소에 보관되어, 어느 기기에서 열어도 그대로 이어져요." },
-          { t: "PC↔폰 암호화 동기화", d: "☁️ PC↔폰 암호화 동기화와 JSON 백업은 azc.kr/pro 웹 버전에서 제공돼요." }
+          { t: "PC/폰/태블릿 암호화 동기화", d: "☁️ PC/폰/태블릿 암호화 동기화와 JSON 백업은 azc.kr/pro 웹 버전에서 제공돼요." }
         ],
         btnCsv: "CSV 업로드 열기",
         btnSync: "☁️ 동기화",
         btnGuide: "전체 가이드",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.16.5 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
+        forceRefreshSub: "현재 v3.16.6 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
         forceRefreshBusy: "최신 버전으로 새로고침 중...",
         inviteTip: "더 세부적인 설명은 피클을 활용하세요.",
         inviteBtn: "🎁 피클 무료 시작하기",
@@ -13561,10 +13577,15 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         faqPlaceholder: "Search keywords (e.g. CSV, SEXY, dividend, sync, referral)",
         faqNoMatch: "No answer found? Ask Pickle directly below!",
         faq: [
-          { keys: ["csv", "upload", "excel", "bulk", "table"], q: "CSV · Excel table bulk import", a: "Top + button → Holdings bulk import (Table · CSV): paste a balance table or pick a CSV file.\nCheck the matched stocks in Preview, then tap Bulk import — Holdings · Assets · Dividends · Weight update at once." },
+          { keys: ["csv", "upload", "excel", "bulk", "table", "screenshot", "photo"], q: "CSV · Excel table · screenshot bulk import", a: "Top + button → Holdings bulk import (Table · CSV): paste a balance table, pick a CSV / TXT file, or use 📷 Add several stocks from screenshots (beta) — photos are read on your device only.\nCheck the matched stocks in Preview, then tap Bulk import — Holdings · Assets · Dividends · Weight update at once." },
           { keys: ["sexy", "ps", "p3", "px", "py", "football", "position", "profile"], q: "SEXY profile — the football position idea", a: "A manager never fields 11 strikers; a portfolio also needs balance.\nPS 🧤 goalkeeper = safe vault, P3 🛡️ pillar = core index, PX ⚽ midfielder = dividend income, PY 🚀 striker = growth stocks.\nPick your birth-year range on the SEXY card and the bar shifts to your age band's targets (PS·P3·PX·PY)." },
           { keys: ["dividend", "2026", "2027", "dividends", "yield"], q: "Dividend year dropdown · how amounts are calculated", a: "Use the 2026 / 2027 dropdown on the Dividends tab to switch between past and estimated dividends.\nAmounts are calculated from public disclosures and last year's pay dates; pick before/after tax (✓ net) and foreign currency view too." },
-          { keys: ["sync", "pc", "phone", "backup", "passphrase", "password", "aes"], q: "☁️ PC↔phone encrypted sync — 3 steps", a: "① Top ☁️ → set a sync passphrase (4+ chars) → ② tap \"Upload (PC→server)\" → ③ on the other device enter the same passphrase and tap \"Download (server→phone)\".\nEncrypted with PBKDF2-SHA256 + AES-256-GCM; this passphrase is separate from your login code (AZC-XXXX)." },
+          { keys: ["sync", "pc", "phone", "tablet", "backup", "passphrase", "password", "aes", "security", "auto sync"], q: "☁️ PC/Phone/Tablet encrypted sync — 3 steps", a: "① Top ☁️ → set a sync passphrase (4+ chars) → ② tap \"Upload Now\" (PC/Phone/Tablet → Server) → ③ on your other PC / phone / tablet enter the same passphrase and tap \"Download Now\" (Server → PC/Phone/Tablet).\nBoth directions work the same, and \"Auto Sync ON\" is the default so changes upload by themselves. When another device opens with newer server data, it offers to download.\nTap the eye icon (👁) in the field to show or hide the passphrase. Encrypted with PBKDF2-SHA256 + AES-256-GCM; this passphrase is separate from your login code (AZC-XXXX)." },
+          { keys: ["league", "division", "champions"], q: "🏆 League tab — today's #1 · 3 filter groups", a: "The 🏆 League tab shows three champion cards for today — 🇰🇷 National · 🏆 League 1 · 🥈 League 2 (relative ranking) — and the full list for each tier. Tap a card to open that stock right away.\nThe toolbar has three groups — ① tier (National · League 1 · League 2) ② holdings (All · Holding) ③ signal (Strong Buy · ±5pt). They combine to narrow the list, and on mobile the bar scrolls sideways on one line." },
+          { keys: ["overheat", "overheated", "rsi"], q: "🔥 Overheated badge", a: "When MoM (Δ) jumps +5 pts or more and RSI(14) is 70 or higher, an \"Overheated\" badge appears beside the score.\nIt is a display-only hint and never lowers the score — hover or tap the badge for the note." },
+          { keys: ["snapshot", "risk factor", "risk factors", "save image", "png"], q: "💾 Risk snapshot · 📷 Save Image", a: "In the Risk tab, 💾 Snapshot records this month's figures in the app so next month can compare %p changes.\n📷 Save Image downloads the current report as a PNG photo file to share or archive." },
+          { keys: ["analysis request", "latest analysis", "re-analyze", "reanalyze", "analyze now"], q: "⚡ Latest analysis request — the button at the top of a stock", a: "Tap ⚡ Analyze at the top of a stock's detail sheet to check the latest analysis. If a recent result exists, the score, fair value and AI verdict update right away; if it is stale or missing, a new analysis is requested automatically.\nWhen it is ready, an in-app popup or top banner tells you. The 📈 Chart button next to it expands day · week · month RSI(14) · MACD(12, 26, 9) charts right there." },
+          { keys: ["2027 plan", "planner", "10m", "checklist"], q: "📋 2027 Plan — Load Template · 10M Planner", a: "The 2027 Plan tab is an editable action checklist you add to and tick yourself. Its items and ticks are kept across PC/phone/tablet with ☁ sync.\nThe 50:50 buttons at the bottom open 「Load Template」 and 「10M Planner ↗」." },
           { keys: ["referral", "refer", "code", "bonus", "invite"], q: "Invite link · friend referral +1", a: "Copy or share your public invite link (…?ref=R-XXXXXX) from ‘Invite a friend’ in the Refresh policy window.\nWhen a friend signs up through the link, the code is applied automatically and you get +1 extra Refresh. (Up to 5 per month)\nThis link is public-only and completely separate from your private login code (AZC-XXXX), so it is safe to share." },
           { keys: ["refresh", "ticket", "price", "plan", "tier", "update"], q: "Refresh tiers · ticket survey", a: "Free = once at sign-up + once a month, Beta = weekly (every 7 days), Pro = daily.\nRefresh tickets are a 1-click demand survey only (no payment). Planned prices: 1 ticket ₩1,900 · 5 ₩7,500 · 10 ₩12,900." },
           { keys: ["dca", "split", "average", "cost"], q: "DCA · split buying", a: "DCA (Dollar Cost Averaging) means investing a fixed amount at regular intervals instead of all at once.\nIt smooths your average cost and lowers the risk of buying only at a peak. Tap the blue-underlined DCA to open its bubble." },
@@ -13586,11 +13607,11 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         aboutMotto: "Not a dump of thousands of tickers — we filter out low-quality and F-grade names and keep only the distilled, prime picks. “300 gems beat 30,000 pieces of information.”",
         aboutPlans: "💎 Free: no sign-in needed (Haeba · AZC X Free Trial read-only) · Beta: sign in + light feedback (Beta 100 — Pro free 6 months after launch + 50% off) · Pro: paid subscription after launch. Beta members now use Pro features for free.",
         aboutLeagueTitle: "⚽ AZC X 3-tier league",
-        aboutLeague: ["⚽ National · real-time updates", "🏆 League 1 · real-time updates (holdings · requests · watchlist)", "🥈 League 2 · real-time updates"],
+        aboutLeague: ["⚽ National · real-time updates", "🏆 League 1 · real-time updates (holdings · requests · watchlist)", "🥈 League 2 · real-time updates", "🏆 League tab · today's 3 champion cards + 3 filter groups (tier · holding · Strong Buy/±5pt) · one-line sideways scroll on mobile"],
         aboutCards: [
           { t: "Score (0–100) · Grade (A+–F)", d: "A higher score means stronger buying appeal. 90s show A+·A, 70–80s B+·B, 60 or below C–F, with an AI verdict beside it (Strong Buy, Split Buy, Watch, etc.)." },
           { t: "SEXY Profile — think football positions (PS · P3 · PX · PY)", d: "A football manager never fields 11 strikers; investing also needs a balanced mix of goalkeeper, defenders, midfielders and strikers. S = Safe (PS · 🧤 Goalkeeper / safe vault): the last line of defence in a crash — cash, short-term money and safe bonds (target: Gen X 20% · Gen Z 15%). E = Everyone (P3 · 🛡️ Solid pillar): the core every generation should hold — index funds and core holdings (target: Gen X 30% · Gen Z 25%). X = X Generation (PX · ⚽ Dividend / monthly rent): steady monthly dividends and income for the 50s+ and retirement-prep generation (target: Gen X 40% · Gen Z 10%). Y = Young / Gen Z (PY · 🚀 Striker / growth): aggressive high-growth stocks for the younger generation (target: Gen Z 50% · Gen X 10%). Tap PS·P3·PX·PY in the list to open the explanation bubble. Change the birth-year range on the SEXY card to shift the bar and note to your band's targets (8 bands; default 1970–1979 = Gen X, 2000+ = Gen Z)." },
-          { t: "MoM (Δ)", d: "The score change against the average of roughly 20–30 days ago. Red + is up, blue − is down; the ±5pt filter shows only big movers." },
+          { t: "MoM (Δ) · Overheated badge", d: "The score change against the average of roughly 20–30 days ago. Red + is up, blue − is down; the ±5pt filter shows only big movers. When MoM is +5 pts or more and RSI is 70 or higher, an 「Overheated」 badge appears beside the score." },
           { t: "DCA", d: "Dollar Cost Averaging (split buying). Investing a set amount at regular intervals instead of all at once. Tap the blue-underlined DCA to see its explanation." },
           { t: "Refresh policy (Free · Beta · Pro)", d: "How often scores can be refreshed depends on your membership tier: Free once at sign-up + once a month, Beta once a week, Pro once a day." }
         ],
@@ -13599,36 +13620,39 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         moreTitle: "More features at a glance",
                 moreIntro: "A quick look at the other things inside AZC X.",
                 moreCards: [
+                  { t: "🏆 League tab", d: "Three champion cards for today across the relative-rank 3-tier league (National · League 1 · League 2) plus the full list. Three filter groups (tier · holding · Strong Buy/±5pt) combine, and the bar scrolls sideways on one line on mobile." },
                   { t: "Account recommendations", d: "Top-scoring picks for Pension Savings · IRP · ISA · General accounts." },
                   { t: "Assets · Dividends · Trend · Weight", d: "Calculated automatically right after a CSV upload, with a 2026 / 2027 dividend year dropdown." },
-                  { t: "Risk factors & 2027 Plan", d: "Manage your portfolio risks and 2027 goals in one place." },
+                  { t: "Risk — 💾 Snapshot · 📷 Save Image · 2027 Plan", d: "Record this month's figures with 💾 Snapshot to compare next month, and download the report as a PNG with 📷 Save Image. The 50:50 buttons under 2027 Plan open Load Template and the 10M Planner." },
+                  { t: "🔥 Overheated · ⚡ Analyze · 📈 Chart", d: "MoM +5 pts or more & RSI 70+ shows an 「Overheated」 badge beside the score. ⚡ Analyze at the top of the detail sheet applies the latest result or requests a fresh analysis, and 📈 Chart expands RSI(14) · MACD(12, 26, 9)." },
+                  { t: "☁️ PC/Phone/Tablet encrypted sync", d: "Top ☁ → the same passphrase syncs PC/phone/tablet both ways. Auto Sync ON is the default, and the eye icon (👁) in the passphrase field shows or hides it." },
                   { t: "3-tier Refresh policy & tickets", d: "Free · Beta weekly · Pro daily + extra Refresh ticket survey (no payment)." }
                 ],
         uploadTitle: "How to upload a CSV file",
-        uploadIntro: "Paste a brokerage or Naver Finance balance table, or upload a CSV file, and your holdings are filled in at once.",
+        uploadIntro: "Paste a brokerage or Naver Finance balance table, upload a CSV / TXT file, or add 📷 screenshots (up to several photos) — your holdings are filled in at once. Photo recognition runs on your device only.",
         uploadSteps: [
           "Tap + at the top → Holdings bulk import (Table · CSV)",
-          "Paste the balance table as is, or choose a CSV / TXT file (suggested columns: Name · Ticker · Quantity · Avg price · Market value · Cost basis)",
+          "Paste the balance table as is, choose a CSV / TXT file, or use 📷 Add several stocks from screenshots (suggested columns: Name · Ticker · Quantity · Avg price · Market value · Cost basis)",
           "Check the matched stocks in the Preview, then tap Bulk import",
           "Assets · Dividends · Trend · Weight · By-type tabs update right away — unanalyzed stocks show Pending Analysis (Scheduled)"
         ],
         uploadNote: "You can also enter or edit quantity and average price directly on a stock card or its detail sheet.",
-        secTitle: "Security & PC↔phone sync",
+        secTitle: "Security & PC/Phone/Tablet sync",
         secIntro: "Your investment data stays safe.",
         secWeb: [
-          { t: "Your data stays in your browser", d: "Holdings, quantities and CSV uploads are stored only in this browser's localStorage and are never sent outside in plain text." },
-          { t: "☁️ Encrypted PC↔phone sync", d: "Top-right ☁️ → sign in with the same email and personal code → enter the same passphrase on both devices to move data encrypted. (AES-256-GCM; the passphrase never leaves your device.)" },
-          { t: "JSON backup", d: "⋮ menu → Data backup · Device sync lets you export / import a JSON backup." }
+          { t: "Your data, kept together with ☁ sync", d: "Holdings, quantities and CSV uploads are first stored on this device (localStorage) and are never sent outside in plain text. Turn on ☁ sync to keep them across PC/phone/tablet — nobody else can read them." },
+          { t: "☁️ PC/Phone/Tablet encrypted sync", d: "Top-right ☁️ → sign in with the same email and personal code → enter the same passphrase on your PC, phone and tablet and data moves both ways. \"Auto Sync ON\" is the default so changes upload by themselves; on another device, just confirm \"Download Now\" once. Tap the eye icon (👁) in the field to show or hide the passphrase. (AES-256-GCM; the passphrase never leaves your device.)" },
+          { t: "JSON backup", d: "⋮ menu → Data backup · PC/Phone/Tablet sync lets you export / import a JSON backup." }
         ],
         secMini: [
           { t: "Your data", d: "This mini-app's saved values live in Pickle mini-app storage and follow you to any device." },
-          { t: "PC↔phone encrypted sync", d: "☁️ PC↔phone encrypted sync and JSON backup are available on the azc.kr/pro web version." }
+          { t: "PC/Phone/Tablet encrypted sync", d: "☁️ PC/Phone/Tablet encrypted sync and JSON backup are available on the azc.kr/pro web version." }
         ],
         btnCsv: "Open CSV upload",
         btnSync: "☁️ Sync",
         btnGuide: "Full guide",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.16.5 · Clear cache and reload — your holdings and settings stay safe",
+        forceRefreshSub: "Current v3.16.6 · Clear cache and reload — your holdings and settings stay safe",
         forceRefreshBusy: "Refreshing to the latest version...",
         inviteTip: "Use Pickle for more detailed explanations.",
         inviteBtn: "🎁 Try Pickle for Free",
@@ -13646,7 +13670,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
           { keys: ["csv", "アップロード", "エクセル", "一括"], q: "CSV・Excel 表の一括登録", a: "上部の + ボタン → 保有資産の一括登録（表 · CSV）で残高表を貼り付けるか CSV ファイルを選びます。\n「プレビュー」で照合銘柄を確認し「一括登録」を押すと、保有・資産・配当・比重タブに一括反映されます。" },
           { keys: ["sexy", "ps", "p3", "px", "py", "サッカー", "ポジション"], q: "SEXY プロファイル — サッカーポジションのたとえ", a: "監督が FW だけ 11 人並べないように、投資もバランスが大切です。\nPS 🧤 GK=安全金庫、P3 🛡️ 柱=コア指数、PX ⚽ MF=配当インカム、PY 🚀 FW=成長株。" },
           { keys: ["配当", "2026", "2027", "配当金"], q: "配当年度ドロップダウン・算出基準", a: "配当タブの 2026 / 2027 年度ドロップダウンで、実績配当と予想配当を切り替えられます。\n金額は公開開示と前年支払日から自動計算。税引前・税引後（✓ 受取額）と外貨表示も選べます。" },
-          { keys: ["同期", "pc", "スマホ", "バックアップ", "パスワード", "暗号"], q: "☁️ PC↔スマホ暗号化同期 3ステップ", a: "① 上部 ☁️ → 同期パスワード（4文字以上）設定 → ②「アップロード」→ ③ 別端末で同じパスワードを入れ「ダウンロード」。\nPBKDF2-SHA256 + AES-256-GCM で暗号化。ログインコード（AZC-XXXX）とは別の新しいパスワードです。" },
+          { keys: ["同期", "pc", "スマホ", "バックアップ", "パスワード", "暗号"], q: "☁️ PC/スマホ/タブレット暗号化同期 3ステップ", a: "① 上部 ☁️ → 同期パスワード（4文字以上）設定 → ②「アップロード」→ ③ 別端末で同じパスワードを入れ「ダウンロード」。\nPBKDF2-SHA256 + AES-256-GCM で暗号化。ログインコード（AZC-XXXX）とは別の新しいパスワードです。" },
           { keys: ["紹介", "コード", "ボーナス", "招待"], q: "招待リンク・友達紹介 +1回", a: "Refresh 方針画面の「友達を招待する」から公開招待リンク（…?ref=R-XXXXXX）をコピー・共有しましょう。\n友達がそのリンクから登録すると、コード入力なしで自動的に Refresh 追加 +1回が加算されます。（月最大5回）\nこのリンクはログインコード（AZC-XXXX）とは完全に別の公開専用リンクなので、安心して共有できます。" },
           { keys: ["refresh", "更新", "チケット", "価格", "料金"], q: "Refresh ランク・チケット需要調査", a: "Free は登録時1回+毎月1回、Beta は週1回（7日ごと）、Pro は毎日1回です。\nRefresh チケットは決済なしの1クリック需要調査のみ。正式オープン予定価格は 1枚 ₩1,900 · 5枚 ₩7,500 · 10枚 ₩12,900。" },
           { keys: ["dca", "分割", "積立", "平均"], q: "DCA・分割買い", a: "DCA（ドルコスト平均法）は、まとまった資金を一度に入れず一定の間隔で分けて買う方法です。\n平均単価をならし、高値での一括購入リスクを下げます。青い下線の DCA を押すと説明が開きます。" },
@@ -13695,22 +13719,22 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
           "資産 · 配当 · 推移 · 比重 · タイプ別タブに即時反映 — 未分析銘柄は分析待ち（更新予定）と表示されます"
         ],
         uploadNote: "数量・平均単価は銘柄カードや詳細画面から直接入力・修正することもできます。",
-        secTitle: "セキュリティ & PC↔スマホ同期",
+        secTitle: "セキュリティ & PC/スマホ/タブレット同期",
         secIntro: "投資データは安全に保管されます。",
         secWeb: [
           { t: "データはこのブラウザだけに", d: "資産・数量・CSV でアップした内容はこのブラウザの localStorage にのみ保存され、外部へ平文で送信されません。" },
-          { t: "☁️ PC↔スマホ暗号化同期", d: "右上の ☁️ → 同じメール・個人コードでログイン → 2 台に同じパスワードを入力すると、PC とスマホ間で暗号化された状態でやり取りされます。（AES-256-GCM、パスワードはサーバーへ送信されません）" },
+          { t: "☁️ PC/スマホ/タブレット暗号化同期", d: "右上の ☁️ → 同じメール・個人コードでログイン → 2 台に同じパスワードを入力すると、PC とスマホ間で暗号化された状態でやり取りされます。（AES-256-GCM、パスワードはサーバーへ送信されません）" },
           { t: "JSON バックアップ", d: "⋮ メニュー → データバックアップ · 端末同期 から JSON の書き出し / 読み込みでバックアップできます。" }
         ],
         secMini: [
           { t: "データについて", d: "このミニアプリの保存値は Pickle ミニアプリのストレージに保管され、どの端末で開いてもそのまま引き継がれます。" },
-          { t: "PC↔スマホ暗号化同期", d: "☁️ PC↔スマホ暗号化同期と JSON バックアップは azc.kr/pro のウェブ版で提供しています。" }
+          { t: "PC/スマホ/タブレット暗号化同期", d: "☁️ PC/スマホ/タブレット暗号化同期と JSON バックアップは azc.kr/pro のウェブ版で提供しています。" }
         ],
         btnCsv: "CSV アップロードを開く",
         btnSync: "☁️ 同期",
         btnGuide: "全体ガイド",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.16.5 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
+        forceRefreshSub: "現在 v3.16.6 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
         forceRefreshBusy: "最新版に更新中...",
         inviteTip: "より詳しい説明はPickleをご利用ください。",
         inviteBtn: "🎁 Pickleを無料で始める",
@@ -13724,9 +13748,20 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
     let pickleHelperQuery = "";
 
     function matchPickleHelperFaq(d, rawQuery) {
+      /* v3.16.6: 가장 구체적인(긴) 키워드로 걸린 항목이 먼저 오도록 정렬 — 예: 2027 플랜 질문은 2027(배당 연도)보다 2027 플랜 항목이 먼저 */
       const q = String(rawQuery || "").trim().toLowerCase();
       if (!q) return [];
-      return (d.faq || []).filter(item => (item.keys || []).some(k => q.includes(String(k).toLowerCase())));
+      const scored = [];
+      (d.faq || []).forEach((item, idx) => {
+        let best = 0;
+        (item.keys || []).forEach(k => {
+          const kk = String(k).toLowerCase();
+          if (kk && q.includes(kk) && kk.length > best) best = kk.length;
+        });
+        if (best > 0) scored.push({ item: item, idx: idx, best: best });
+      });
+      scored.sort((a, b) => (b.best - a.best) || (a.idx - b.idx));
+      return scored.map(x => x.item);
     }
     function renderPickleHelperFaqHtml(d, rawQuery) {
       const hits = matchPickleHelperFaq(d, rawQuery);
@@ -13736,7 +13771,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
 
     
     // ---- Haeba helper visuals: birth-year SEXY bands, mini pitch, slides ----
-    // v3.16.5: 출생연도 8구간별 SEXY 목표 비중 (합계 100% · PS 15~30% · PX 40% 이내) · 기본 1970 = 기존 X세대 20·30·40·10
+    // v3.16.6: 출생연도 8구간별 SEXY 목표 비중 (합계 100% · PS 15~30% · PX 40% 이내) · 기본 1970 = 기존 X세대 20·30·40·10
     const PK_BIRTH_BANDS = [
       { key: "2000p", alloc: { PS: 15, P3: 25, PX: 10, PY: 50 }, ko: "2000년생 이후 (20대)", en: "2000+ (20s)", funKo: "성장 공격수 PY 50%가 앞장서고, P3 기둥이 중심을 잡아요!", funEn: "Growth striker PY leads at 50%, while P3 anchors the middle!" },
       { key: "1995", alloc: { PS: 15, P3: 25, PX: 15, PY: 45 }, ko: "1995~1999년생", en: "1995–1999", funKo: "성장 공격수 PY 45%가 주력! P3 기둥과 PS 안전 금고가 뒤를 받쳐요.", funEn: "Growth striker PY leads at 45%, backed by the P3 core and PS safe vault." },
@@ -14280,7 +14315,7 @@ function pkBindSlides() {
       const ss = document.querySelector("#statBoxStrong .stat-label");
       if (ss) ss.textContent = d.statStrong;
       if (typeof azcxRepaintHeroStats === "function") { try { azcxRepaintHeroStats(); } catch (e) {} }
-      /* v3.16.5: 언어가 바뀌면 열려 있던 평균 풍선은 닫고, 열려 있는 3줄 판정 카드는 새 언어로 다시 그린다 */
+      /* v3.16.6: 언어가 바뀌면 열려 있던 평균 풍선은 닫고, 열려 있는 3줄 판정 카드는 새 언어로 다시 그린다 */
       try { if (typeof azcxCloseKpiPop === "function") azcxCloseKpiPop(); } catch (eKP) {}
       try { if (typeof azcxRefreshVerdictCard === "function") azcxRefreshVerdictCard(); } catch (eVK) {}
 
@@ -14288,7 +14323,7 @@ function pkBindSlides() {
       setTabLabel("risk", d.tabRisk);
       setTabLabel("plan", d.tabPlan);
 
-      /* v3.16.5: 언어가 실제로 바뀐 경우에만 위험요인 카드(버튼 · 월별 스냅샷 이력 · 비교 라벨)를 새 언어로 재렌더 */
+      /* v3.16.6: 언어가 실제로 바뀐 경우에만 위험요인 카드(버튼 · 월별 스냅샷 이력 · 비교 라벨)를 새 언어로 재렌더 */
       try {
         if (window.__azcxRiskUiLang && window.__azcxRiskUiLang !== lang) {
           var _rwL = document.getElementById("riskCardWrap");
@@ -14357,7 +14392,7 @@ function pkBindSlides() {
       setText("#guideBannerCta", d.guideBannerCta);
       setText("#guideTitle", d.guideTitle);
       document.querySelectorAll("[data-la-lbl]").forEach(el => { el.textContent = d.latestAnalysis || I18N.ko.latestAnalysis; });
-      /* v3.16.5: 📈 차트 토글·기간 세그먼트 라벨 KO/EN/JA */
+      /* v3.16.6: 📈 차트 토글·기간 세그먼트 라벨 KO/EN/JA */
       document.querySelectorAll("[data-chart-lbl]").forEach(el => { el.textContent = d.chartLbl || I18N.ko.chartLbl; });
       document.querySelectorAll("#azcxChartSeg [data-chart-iv], #nsvChartSeg [data-chart-iv]").forEach(b => {
         var ck = b.dataset.chartIv;
@@ -14598,7 +14633,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X Pro v3.16.5`,
+        `App: AZC X Pro v3.16.6`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -14619,8 +14654,8 @@ function pkBindSlides() {
           <div class="guide-card guide-start">
             <div class="guide-card-title">처음 시작 3단계</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>보유 종목 직접 추가</strong> 또는 <strong>CSV/표 일괄 등록</strong> (<code>자산·배당·추이</code> 자동 계산)</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div>상단 <strong>☁️</strong> 버튼 → 암호(4자 이상) 설정 → <strong>지금 올리기</strong> (AES-256 암호화 저장, 관리자도 내용 열람 불가)</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div>다른 기기(폰/PC)에서 같은 계정 로그인 → <strong>☁️</strong> → 같은 암호로 <strong>지금 내려받기</strong></div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div>상단 <strong>☁️</strong> 버튼 → 암호(4자 이상) 설정 → <strong>지금 올리기</strong>(PC/폰/태블릿 → 서버) (AES-256 암호화 저장, 관리자도 내용 열람 불가 · <code>자동 동기화 ON</code>이 기본값 · 눈 아이콘 👁으로 암호 보기/숨기기)</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div>다른 PC/폰/태블릿에서 같은 계정 로그인 → <strong>☁️</strong> → 같은 암호로 <strong>지금 내려받기</strong>(서버 → PC/폰/태블릿)</div></div>
           </div>
           <div class="guide-hero-box">
             <div class="guide-hero-sub">메인 화면 · 보유종목</div>
@@ -14646,6 +14681,8 @@ function pkBindSlides() {
             <div class="guide-step"><span class="guide-num">3</span><div><strong>원탭 설명 풍선 (DCA · SEXY · 전월비)</strong>: 목록 배지나 상세창에서 파란 밑줄의 <strong>DCA</strong> · <strong>PS · P3 · PX · PY</strong> · <strong>전월비(Δ)</strong>를 누르면 상세창을 열지 않고 바로 설명 풍선이 뜹니다. 풍선은 위 <strong>×</strong> 닫기와 아래 <strong>확인</strong> 버튼이 항상 고정돼 있고 내용은 세로로 스크롤됩니다.</div></div>
             <div class="guide-step"><span class="guide-num">4</span><div><strong>상세창 맨 위 종목명 탭</strong>: 어두운 테마의 <strong>보유 현황 · 거래 내역</strong> 화면이 열립니다. 평가금액, 원금, 총 수익(률), 연간 예상 배당금, 투자 배당률을 확인하고 매수·매도 내역을 추가·삭제할 수 있어요.</div></div>
             <div class="guide-step"><span class="guide-num">5</span><div><strong>종목 삭제</strong>: 상세창 맨 아래 삭제 버튼을 두 번 연속 누르면 목록에서 안전하게 빠집니다.</div></div>
+            <div class="guide-step"><span class="guide-num">6</span><div><strong>⚡ 분석 요청 · 📈 차트 (50:50)</strong>: 상세 맨 위 <strong>⚡ 분석 요청</strong>은 최신 분석 결과가 있으면 점수·공정가·AI 판정을 바로 반영하고, 오래됐거나 미등록이면 새 분석을 자동으로 접수합니다. <strong>📈 차트</strong>는 같은 자리에서 일·주·월 RSI(14)·MACD(12, 26, 9) 차트를 펼칩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">7</span><div><strong>🔥 과열 주의 배지</strong>: 전월비(Δ) +5점 이상 급등 &amp; RSI(14) 70 이상이면 점수 옆에 <strong>과열 주의</strong> 배지가 붙습니다. 표시 전용이라 점수는 깎지 않습니다.</div></div>
           </div>
           <div class="guide-tip"><strong>기준일 배지</strong> 자산 탭 총 자산 옆 <strong>기준일</strong> 배지에 CSV 등록·갱신 기준일이 표시됩니다.</div>
           <div class="guide-tip"><strong>안내</strong> 상단 파란 박스의 노란 안내 문구처럼, 모든 점수·공정가·AI 판정은 투자 참고 자료이며 최종 투자 판단과 책임은 사용자 본인에게 있습니다.</div>
@@ -14713,6 +14750,12 @@ function pkBindSlides() {
             </div>
             <div style="margin-top:8px;font-size:12px;color:var(--muted);">선택한 프로파일 칩을 한 번 더 누르면 필터가 해제됩니다.</div>
           </div>
+          <div class="guide-card">
+            <div class="guide-card-title">4. 🏆 리그 탭 — 3단 리그 · 3개군 필터</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>오늘의 1위</strong>: 🇰🇷 국대 · 🏆 1부 · 🥈 2부 3단 리그의 1위 챔피언 카드 3장을 먼저 보여 줍니다. 카드를 누르면 그 종목 상세가 바로 열립니다.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>3개군 교차 필터</strong>: ① 1군 리그(국대 · 1부 · 2부) ② 2군 보유(전체 · 보유) ③ 3군 신호(강력매수 · ±5점)를 겹쳐 써서 목록을 좁힙니다. 칩 옆 (N)은 현재 조건의 종목 수입니다.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>모바일 1줄</strong>: 좁은 화면에서는 3개군 툴바가 1줄로 옆으로 밀려서 보입니다. 아래 목록은 점수 높은순이고, 항목을 누르면 상세가 열립니다.</div></div>
+          </div>
           <div class="guide-tip"><strong>점수 변동(Δ)</strong> 전월비는 최신 AZC X 점수에서 직전 20~30일 전 평균 점수를 뺀 값입니다. 카드의 전월비 배지를 누르면 그 종목의 최신 점수·직전 평균·기준일이 담긴 <strong>점수 변동(Δ) 안내</strong> 풍선이 상세창을 열지 않고 바로 뜹니다.</div>
           <div class="guide-tip"><strong>29일 경과 배지</strong> 기준일이 조회일로부터 29일을 넘으면 <code>29일 경과 · 재산출 필요</code> 배지와 재계산 요청 버튼이 자동으로 표시됩니다.</div>
         `,
@@ -14726,6 +14769,8 @@ function pkBindSlides() {
             <div class="guide-card-title">1. 위험요인 · 2027 플랜 탭</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>위험요인</strong>: 내가 등록한 종목과 보유 금액(<code>dash_holding_*</code>)에서 해외(USD·JPY) 노출, 배당·커버드콜·BDC 비중, AI·기술주 집중도, D/F 등급 경고를 자동 계산해 막대로 보여줍니다. 막대는 40% 미만 <strong>초록 😊 안정</strong> · 40~65% <strong>주황 😐 주의</strong> · 65% 이상 <strong>빨강 😟 위험</strong> 3단계입니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>2027 플랜</strong>: 내가 직접 항목을 추가·체크하는 액션 체크리스트입니다. 체크 상태와 항목은 이 브라우저에 저장되며, 우측 상단 ☁ 동기화로 기기 간 함께 저장할 수 있습니다.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>2027 플랜 아래 50:50</strong>: <strong>기본 템플릿 불러오기</strong>로 기본 액션 3개를 채우고, <strong>월1천수익플래너 ↗</strong>로 월 1천만 원 수익 플래너(azc.kr/10m/)를 바로 엽니다.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div><strong>위험요인 💾 스냅샷 · 📷 이미지 저장</strong>: 오른쪽 위 <strong>💾 스냅샷</strong>은 이번 달 숫자를 앱 안에 기록해 다음 달에 직전 달과 %p 변화를 비교하게 하고, <strong>📷 이미지 저장</strong>은 현재 리포트를 PNG 사진으로 내려받아 공유·보관에 씁니다.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. 자산 탭</div>
@@ -14766,7 +14811,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.16.5), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.16.6), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -14811,10 +14856,10 @@ function pkBindSlides() {
           </div>
           <div class="guide-card">
             <div class="guide-card-title">5. 데이터 관리 및 기기 이전</div>
-            <div class="guide-step"><span class="guide-num">1</span><div><strong>저장 위치와 보안</strong>: 보유 종목·수량·평단가·평가금액·CSV 내용·메모는 기본적으로 <strong>사용 중인 브라우저의 저장소(localStorage)</strong>에만 저장됩니다. ⋮ 메뉴의 <strong>PC↔폰 AES-256 암호화 동기화</strong>를 직접 켜면 브라우저에서 암호화한 암호문만 서버(<code>UserSync</code> 시트)에 올라가며, 관리자·다른 회원은 내용을 볼 수 없습니다.</div></div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>저장 위치와 보안</strong>: 보유 종목·수량·평단가·평가금액·CSV 내용·메모는 기본적으로 <strong>사용 중인 브라우저의 저장소(localStorage)</strong>에 저장되고, ☁ 동기화를 켜면 PC/폰/태블릿 간 함께 보관됩니다. <strong>PC/폰/태블릿 AES-256 암호화 동기화</strong>는 브라우저에서 암호화한 암호문만 서버에 올라가며, 관리자·다른 회원은 내용을 볼 수 없습니다.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>서버로 오가는 정보</strong>: 로그인 확인(이메일 + 개인 코드), 시세·점수 조회용 <strong>티커명만</strong>(수량·금액 없음), 미등록 종목 추가 시 요청 티커명, 동기화를 켠 경우 <strong>AES-256-GCM 암호문</strong>뿐입니다.</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div><strong>기기 이전 방법</strong>: ⋮ 메뉴 → <strong>데이터 내보내기 (JSON)</strong>으로 백업 파일을 받아 새 기기에서 <strong>데이터 가져오기 (JSON)</strong>으로 불러오거나, <strong>PC↔폰 AES-256 암호화 동기화</strong>에서 같은 동기화 암호를 입력해 <strong>지금 올리기 → 지금 내려받기</strong>로 옮길 수 있습니다. <strong>+ 메뉴 → 보유 자산 일괄 등록 (표 · CSV)</strong>로 같은 CSV/표를 다시 올려도 <strong>자산·배당(공시/전년)·비중·추이</strong>가 복원됩니다.</div></div>
-            <div class="guide-step"><span class="guide-num">4</span><div><strong>PC↔폰 AES-256 암호화 동기화</strong>: ⋮ 메뉴에서 동기화 암호(4자 이상)를 정하면 <strong>PBKDF2-SHA256 100,000회 + AES-256-GCM</strong>으로 브라우저에서 암호화한 봉투만 서버에 저장됩니다. 서버·시트에는 암호문만 남아 관리자도 내용을 볼 수 없습니다. 암호를 잊으면 복호화할 수 없으니 <strong>JSON 백업</strong>도 함께 보관하세요. <strong>자동 동기화 ON</strong> + <strong>이 기기에 암호 기억</strong>을 켜면 변경 시 자동으로 올리고, 로그인 시 서버가 더 최신이면 내려받기를 제안합니다.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>기기 이전 방법</strong>: ⋮ 메뉴 → <strong>데이터 내보내기 (JSON)</strong>으로 백업 파일을 받아 새 기기에서 <strong>데이터 가져오기 (JSON)</strong>으로 불러오거나, <strong>PC/폰/태블릿 AES-256 암호화 동기화</strong>에서 같은 동기화 암호를 입력해 <strong>지금 올리기 → 지금 내려받기</strong>로 옮길 수 있습니다. <strong>+ 메뉴 → 보유 자산 일괄 등록 (표 · CSV)</strong>로 같은 CSV/표를 다시 올려도 <strong>자산·배당(공시/전년)·비중·추이</strong>가 복원됩니다.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div><strong>PC/폰/태블릿 AES-256 암호화 동기화</strong>: ⋮ 메뉴에서 동기화 암호(4자 이상)를 정하면 <strong>PBKDF2-SHA256 100,000회 + AES-256-GCM</strong>으로 브라우저에서 암호화한 봉투만 서버에 저장됩니다. 서버·시트에는 암호문만 남아 관리자도 내용을 볼 수 없습니다. 암호를 잊으면 복호화할 수 없으니 <strong>JSON 백업</strong>도 함께 보관하세요. <strong>자동 동기화 ON</strong>이 기본값이라 <strong>이 기기에 암호 기억</strong>을 켜면 변경 시 자동으로 올리고, 로그인 시 서버가 더 최신이면 내려받기를 제안합니다. <strong>지금 올리기</strong>(PC/폰/태블릿 → 서버) · <strong>지금 내려받기</strong>(서버 → PC/폰/태블릿)는 양방향이고, 암호 입력칸의 눈 아이콘(👁)으로 암호를 보거나 숨길 수 있습니다.</div></div>
             <div class="guide-tip"><strong>주의</strong> 공용 PC·같은 브라우저 프로필에서는 보일 수 있으며, 브라우저의 사이트 데이터·캐시를 삭제하면 등록한 자산이 초기화됩니다. 등록한 CSV 원본을 구글 드라이브나 본인 메모장에 보관해 두면 기기 변경·초기화 시 10초 만에 복구할 수 있습니다.</div>
           </div>
           <div class="guide-card">
@@ -14833,8 +14878,8 @@ function pkBindSlides() {
           <div class="guide-card guide-start">
             <div class="guide-card-title">3 Steps to Get Started</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>Add a holding manually</strong> or use <strong>CSV/table bulk upload</strong> (auto-calculates <code>Assets · Dividends · Trend</code>)</div></div>
-            <div class="guide-step"><span class="guide-num">2</span><div>Top <strong>☁️</strong> button → set a passphrase (4+ characters) → <strong>Upload Now</strong> (AES-256 encrypted; even the operator cannot read it)</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div>On another device (phone/PC), sign in to the same account → <strong>☁️</strong> → <strong>Download Now</strong> with the same passphrase</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div>Top <strong>☁️</strong> button → set a passphrase (4+ characters) → <strong>Upload Now</strong> (PC/Phone/Tablet → Server · AES-256 encrypted; even the operator cannot read it · <code>Auto Sync ON</code> is the default · eye icon 👁 shows/hides the passphrase)</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div>On another PC / phone / tablet, sign in to the same account → <strong>☁️</strong> → <strong>Download Now</strong> (Server → PC/Phone/Tablet) with the same passphrase</div></div>
           </div>
           <div class="guide-hero-box">
             <div class="guide-hero-sub">Main Screen · Holdings</div>
@@ -14859,6 +14904,8 @@ function pkBindSlides() {
             <div class="guide-step"><span class="guide-num">2</span><div><strong>Holdings toggle</strong>: use <strong>[ 보유 종목 ] / [ 관심 종목 ]</strong> above My Trade Note in the detail sheet to switch anytime; the blue <strong>보유</strong> badge and counts update right away.</div></div>
             <div class="guide-step"><span class="guide-num">3</span><div><strong>One-tap explanation bubbles (DCA · SEXY · MoM)</strong>: tap the blue-underlined <strong>DCA</strong> · <strong>PS · P3 · PX · PY</strong> · <strong>MoM (Δ)</strong> in the list or detail sheet to open its bubble without opening the stock detail sheet. Every bubble keeps a pinned <strong>×</strong> close button at top, a pinned <strong>OK (확인)</strong> button at bottom, and scrolls vertically.</div></div>
             <div class="guide-step"><span class="guide-num">4</span><div>Tap the stock title inside the detail sheet to open the dark <strong>Holdings & Trade History</strong> view with valuation, P/L, annual dividend, yield on cost, and buy/sell entry.</div></div>
+            <div class="guide-step"><span class="guide-num">5</span><div><strong>⚡ Analyze · 📈 Chart (50:50)</strong>: <strong>⚡ Analyze</strong> at the top of the detail sheet applies the latest result right away when a recent one exists, or requests a fresh analysis automatically when it is stale or unregistered. <strong>📈 Chart</strong> expands day · week · month RSI(14) · MACD(12, 26, 9) charts in place.</div></div>
+            <div class="guide-step"><span class="guide-num">6</span><div><strong>🔥 Overheated badge</strong>: when MoM (Δ) is +5 pts or more and RSI(14) is 70 or higher, an <strong>Overheated</strong> badge appears beside the score. Display only — the score is not reduced.</div></div>
           </div>
           <div class="guide-tip"><strong>As-of date</strong> The 기준일 badge beside Total Assets in the Assets tab shows when the valuation was saved.</div>
           <div class="guide-tip"><strong>Note:</strong> All scores and AI verdicts are for reference only. Investment decisions and risks remain your own responsibility.</div>
@@ -14902,6 +14949,12 @@ function pkBindSlides() {
               <div class="guide-kv-row"><span class="guide-kv-k">29-day Badge</span><span class="guide-kv-v">Flags scores older than 29 days for refresh</span></div>
             </div>
           </div>
+          <div class="guide-card">
+            <div class="guide-card-title">4. 🏆 League Tab — 3-tier league · 3 filter groups</div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>Today's champions</strong>: three cards for 🇰🇷 National · 🏆 League 1 · 🥈 League 2 (relative ranking). Tap a card to open that stock's detail sheet right away.</div></div>
+            <div class="guide-step"><span class="guide-num">2</span><div><strong>Three filter groups</strong>: ① tier (National · League 1 · League 2) ② holdings (All · Holding) ③ signal (Strong Buy · ±5pt) combine to narrow the list. The (N) on each chip is the current count.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>One line on mobile</strong>: on narrow screens the toolbar scrolls sideways on one line. The list below is sorted by highest score and opens the detail sheet on tap.</div></div>
+          </div>
           <div class="guide-tip"><strong>Score change (Δ)</strong> The card badge (MoM + / - / 0) opens a bubble showing the stock's latest score, prior-period average and as-of date, without opening the stock detail sheet.</div>
         `,
         plan: `
@@ -14914,6 +14967,8 @@ function pkBindSlides() {
             <div class="guide-card-title">1. Risk & 2027 Plan Tabs</div>
             <div class="guide-step"><span class="guide-num">1</span><div><strong>Risk tab</strong> auto-computes USD/JPY exposure, dividend/covered-call/BDC share, AI/tech concentration and D/F grade warnings from your own stocks and holdings.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>2027 Plan tab</strong> is an editable checklist you add to and tick yourself. Use the ☁ Sync button at the top right to keep it across your devices.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>2027 Plan bottom 50:50</strong>: <strong>Load Template</strong> fills the 3 default actions, and <strong>10M Planner ↗</strong> opens the 10M KRW monthly income planner (azc.kr/10m/) right away.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div><strong>Risk 💾 Snapshot · 📷 Save Image</strong>: <strong>💾 Save Snapshot</strong> records this month's figures inside the app so next month can compare %p changes; <strong>📷 Save Image</strong> downloads the current report as a PNG photo to share or archive.</div></div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">2. Assets & Dividend Tabs (2026 · 2027)</div>
@@ -14981,10 +15036,10 @@ function pkBindSlides() {
           </div>
           <div class="guide-card">
             <div class="guide-card-title">3. Data Storage & Moving Devices</div>
-            <div class="guide-step"><span class="guide-num">1</span><div><strong>Stored only in this browser</strong>: by default, holdings, quantities, average cost, valuation, CSV contents and notes stay in this browser's <code>localStorage</code>. If you turn on <strong>PC↔Phone AES-256 Encrypted Sync</strong> in the ⋮ menu, only ciphertext encrypted in your browser is uploaded to the server (<code>UserSync</code> sheet); other members and the operator cannot read it.</div></div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>Where your data lives</strong>: holdings, quantities, average cost, valuation, CSV contents and notes stay in this browser's <code>localStorage</code> by default, and with ☁ sync they are kept across PC/phone/tablet. <strong>PC/Phone/Tablet AES-256 Encrypted Sync</strong> uploads only ciphertext encrypted in your browser to the server; other members and the operator cannot read it.</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>What the server sees</strong>: login verification (email + personal code), ticker names only for quotes and scores (no quantities or amounts), the requested ticker when adding an unlisted stock, and — when sync is on — only an <strong>AES-256-GCM ciphertext</strong>.</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div><strong>Moving devices</strong>: in the ⋮ menu use <strong>Export Data (JSON)</strong> and <strong>Import Data (JSON)</strong> on the new device, or enter the same sync passphrase in <strong>PC↔Phone AES-256 Encrypted Sync</strong> and use <strong>Upload Now → Download Now</strong>. You can also upload the same CSV/table again via <strong>+ → Bulk Import Holdings (Table · CSV)</strong> to restore assets, dividends (filed/prior year), weights and trend.</div></div>
-            <div class="guide-step"><span class="guide-num">4</span><div><strong>PC↔Phone AES-256 Encrypted Sync</strong>: choose a sync passphrase (4+ characters) in the ⋮ menu. Data is encrypted in your browser with <strong>PBKDF2-SHA256 100,000 iterations + AES-256-GCM</strong> and only the envelope is stored on the server; even the operator cannot read it. If you forget the passphrase it cannot be decrypted — keep a <strong>JSON backup</strong> too. With <strong>Auto Sync ON</strong> + <strong>Remember passphrase on this device</strong>, changes are uploaded automatically and a newer server copy is offered on login.</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>Moving devices</strong>: in the ⋮ menu use <strong>Export Data (JSON)</strong> and <strong>Import Data (JSON)</strong> on the new device, or enter the same sync passphrase in <strong>PC/Phone/Tablet AES-256 Encrypted Sync</strong> and use <strong>Upload Now → Download Now</strong>. You can also upload the same CSV/table again via <strong>+ → Bulk Import Holdings (Table · CSV)</strong> to restore assets, dividends (filed/prior year), weights and trend.</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div><strong>PC/Phone/Tablet AES-256 Encrypted Sync</strong>: choose a sync passphrase (4+ characters) in the ⋮ menu. Data is encrypted in your browser with <strong>PBKDF2-SHA256 100,000 iterations + AES-256-GCM</strong> and only the envelope is stored on the server; even the operator cannot read it. If you forget the passphrase it cannot be decrypted — keep a <strong>JSON backup</strong> too. <strong>Auto Sync ON</strong> is the default — with <strong>Remember passphrase on this device</strong>, changes are uploaded automatically and a newer server copy is offered on login. <strong>Upload Now</strong> (PC/Phone/Tablet → Server) and <strong>Download Now</strong> (Server → PC/Phone/Tablet) work both ways, and the eye icon (👁) in the passphrase field shows or hides it.</div></div>
             <div class="guide-tip"><strong>Note</strong> A shared PC or browser profile may show your data. Clearing site data or cache resets your holdings. Keep the original CSV in Drive or a note to restore in 10 seconds.</div>
           </div>
         `
@@ -15136,10 +15191,10 @@ function pkBindSlides() {
           </div>
           <div class="guide-card">
             <div class="guide-card-title">3. データ管理と端末の移行</div>
-            <div class="guide-step"><span class="guide-num">1</span><div><strong>保存場所と保護</strong>: 保有銘柄・数量・平均単価・評価額・CSV内容・メモは基本的に<strong>お使いのブラウザの保存領域(localStorage)</strong>にのみ保存されます。⋮ メニューの <strong>PC↔スマホ暗号化同期</strong>を自分でオンにすると、ブラウザで暗号化した暗号文だけがサーバー（<code>UserSync</code> シート）に保存され、運営者・他の会員は内容を見られません。</div></div>
+            <div class="guide-step"><span class="guide-num">1</span><div><strong>保存場所と保護</strong>: 保有銘柄・数量・平均単価・評価額・CSV内容・メモは基本的に<strong>お使いのブラウザの保存領域(localStorage)</strong>にのみ保存されます。⋮ メニューの <strong>PC/スマホ/タブレット暗号化同期</strong>を自分でオンにすると、ブラウザで暗号化した暗号文だけがサーバー（<code>UserSync</code> シート）に保存され、運営者・他の会員は内容を見られません。</div></div>
             <div class="guide-step"><span class="guide-num">2</span><div><strong>サーバーとの通信</strong>: ログイン確認(メール + 個人コード)、相場・スコア取得用の<strong>ティッカー名のみ</strong>(数量・金額なし)、未登録銘柄追加時のリクエスト銘柄名、同期をオンにした場合は<strong>AES-256-GCMの暗号文</strong>のみです。</div></div>
-            <div class="guide-step"><span class="guide-num">3</span><div><strong>端末の移行</strong>: ⋮ メニューの <strong>データ書き出し (JSON)</strong> でバックアップを取り、新しい端末で <strong>データ読み込み (JSON)</strong> から読み込むか、<strong>PC↔スマホ暗号化同期</strong>で同じ同期パスワードを入力して <strong>今すぐアップロード → 今すぐダウンロード</strong> で移行できます。または <strong>+ メニュー → 保有資産一括登録（表・CSV）</strong>から同じCSV/表を再度アップロードしても<strong>資産・配当(公表/前年)・比重・推移</strong>が復元されます。</div></div>
-            <div class="guide-step"><span class="guide-num">4</span><div><strong>PC↔スマホ暗号化同期</strong>: ⋮ メニューで同期パスワード(4文字以上)を決めると、<strong>PBKDF2-SHA256 100,000回 + AES-256-GCM</strong> でブラウザ内で暗号化した封筒だけがサーバーに保存されます。サーバー・シートには暗号文しか残らず運営者も内容を見られません。パスワードを忘れると復号できないため <strong>JSON バックアップ</strong>も保管してください。<strong>自動同期 ON</strong> と <strong>この端末にパスワードを記憶</strong>を有効にすると、変更時に自動アップロードし、ログイン時にサーバーが新しい場合はダウンロードを提案します。</div></div>
+            <div class="guide-step"><span class="guide-num">3</span><div><strong>端末の移行</strong>: ⋮ メニューの <strong>データ書き出し (JSON)</strong> でバックアップを取り、新しい端末で <strong>データ読み込み (JSON)</strong> から読み込むか、<strong>PC/スマホ/タブレット暗号化同期</strong>で同じ同期パスワードを入力して <strong>今すぐアップロード → 今すぐダウンロード</strong> で移行できます。または <strong>+ メニュー → 保有資産一括登録（表・CSV）</strong>から同じCSV/表を再度アップロードしても<strong>資産・配当(公表/前年)・比重・推移</strong>が復元されます。</div></div>
+            <div class="guide-step"><span class="guide-num">4</span><div><strong>PC/スマホ/タブレット暗号化同期</strong>: ⋮ メニューで同期パスワード(4文字以上)を決めると、<strong>PBKDF2-SHA256 100,000回 + AES-256-GCM</strong> でブラウザ内で暗号化した封筒だけがサーバーに保存されます。サーバー・シートには暗号文しか残らず運営者も内容を見られません。パスワードを忘れると復号できないため <strong>JSON バックアップ</strong>も保管してください。<strong>自動同期 ON</strong> と <strong>この端末にパスワードを記憶</strong>を有効にすると、変更時に自動アップロードし、ログイン時にサーバーが新しい場合はダウンロードを提案します。</div></div>
             <div class="guide-tip"><strong>ご注意</strong> 共有PCや同じブラウザプロフィールでは見える場合があり、サイトデータ・キャッシュを削除すると登録資産は初期化されます。CSV原本をGoogleドライブ等に保管しておくと安心です。</div>
           </div>
         `
@@ -15209,7 +15264,7 @@ function pkBindSlides() {
     function initDisclaimerBanner() {
       const banner = document.getElementById("disclaimerBanner");
       if (!banner) return;
-      /* v3.16.5: 슬라이드 0~5 (6개) — 오픈채팅 슬라이드 삭제 · 개수 하드코딩 없이 slides.length 로 순환 */
+      /* v3.16.6: 슬라이드 0~5 (6개) — 오픈채팅 슬라이드 삭제 · 개수 하드코딩 없이 slides.length 로 순환 */
       const slides = Array.from(banner.querySelectorAll(".db-slide"));
       if (slides.length < 2) return;
       const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -16260,7 +16315,7 @@ function pkBindSlides() {
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (typeof azcxCloseKpiPop === "function") azcxCloseKpiPop(); /* v3.16.5: 평균 카드 풍선 설명 닫기 */
+        if (typeof azcxCloseKpiPop === "function") azcxCloseKpiPop(); /* v3.16.6: 평균 카드 풍선 설명 닫기 */
         closeDcaBubble();
         closeProfileBubble();
         closeDeltaBubble();
@@ -16270,7 +16325,7 @@ function pkBindSlides() {
 
     document.querySelectorAll("#profileChips [data-pfilter]").forEach(btn => {
       btn.addEventListener("click", () => {
-        azcxLockAutoScope(); /* v3.16.5: PS·P3·PX·PY 프로파일 칩 직접 클릭 → 자동 교대 정지 */
+        azcxLockAutoScope(); /* v3.16.6: PS·P3·PX·PY 프로파일 칩 직접 클릭 → 자동 교대 정지 */
         const pf = btn.dataset.pfilter;
         currentProfileFilter = currentProfileFilter === pf ? "" : pf;
         renderStocks();
@@ -16311,7 +16366,7 @@ function pkBindSlides() {
     let anDivUsd = false;
     let anTrendPeriod = "1m";
     let anTrendHoverIdx = null;
-    /* v3.16.5: 추이 탭 기간 5개 — 이달 · 1달 · 3달(90일) · 6달 · 1년 (올해·5년 제거) · EN MTD·1M·3M·6M·1Y (JA는 EN 폴백, §16) */
+    /* v3.16.6: 추이 탭 기간 5개 — 이달 · 1달 · 3달(90일) · 6달 · 1년 (올해·5년 제거) · EN MTD·1M·3M·6M·1Y (JA는 EN 폴백, §16) */
     const AZCX_TREND_PERIOD_KEYS = ["mtd", "1m", "3m", "6m", "1y"];
     function azcxTrendPeriodNorm(p) {
       const key = String(p || "");
@@ -16923,7 +16978,7 @@ function pkBindSlides() {
           const lbl = String((p && p.label) || "").trim();
           let m = /^(\d{1,2})\.(\d{1,2})\.?$/.exec(lbl);
           if (m) {
-            /* v3.16.5: 연도 없는 라벨이 오늘보다 미래 날짜면 전년도로 보정 (연말→연초 정렬 유지) */
+            /* v3.16.6: 연도 없는 라벨이 오늘보다 미래 날짜면 전년도로 보정 (연말→연초 정렬 유지) */
             let dd = y + "-" + p2(Number(m[1])) + "-" + p2(Number(m[2]));
             if (dd > today) dd = (y - 1) + "-" + p2(Number(m[1])) + "-" + p2(Number(m[2]));
             return dd;
@@ -18269,8 +18324,8 @@ anBindDivPlanEvents(wrap, plannedTxList);
       if (!wrap) return;
       const data = loadAnalyticsData();
       const allStocks = typeof loadActiveStocks === "function" ? loadActiveStocks() : [];
-      anTrendPeriod = azcxTrendPeriodNorm(anTrendPeriod); /* v3.16.5: ytd·5y 등 제거된 기간 값 → 1m 폴백 */
-      const periods = azcxTrendPeriodLabels(); /* v3.16.5: 이달·1달·3달·6달·1년 (EN MTD·1M·3M·6M·1Y) */
+      anTrendPeriod = azcxTrendPeriodNorm(anTrendPeriod); /* v3.16.6: ytd·5y 등 제거된 기간 값 → 1m 폴백 */
+      const periods = azcxTrendPeriodLabels(); /* v3.16.6: 이달·1달·3달·6달·1년 (EN MTD·1M·3M·6M·1Y) */
       let histMap = {};
       try { histMap = JSON.parse(localStorage.getItem("dash_score_history") || "{}"); } catch (_) {}
 
@@ -18378,7 +18433,7 @@ anBindDivPlanEvents(wrap, plannedTxList);
 
       // --- MODE B: Up to 3 Selected Stocks AZC X Score Overlay Comparison ---
       if (anTrendTickers.length > 0) {
-        const refMs = Date.now();   /* v3.16.5: 고정 기준일(2026-12-22) 제거 → 오늘 기준 기간 창 */
+        const refMs = Date.now();   /* v3.16.6: 고정 기준일(2026-12-22) 제거 → 오늘 기준 기간 창 */
         const dayMs = 86400000;
         const cutMap = { mtd: 22, "1m": 31, "3m": 90, "6m": 183, "1y": 366 };
         const days = cutMap[azcxTrendPeriodNorm(anTrendPeriod)] || 366;
@@ -19771,7 +19826,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     })();
 
     let arActiveKey = "pension";
-    /* ===== v3.16.5: 계좌추천 — 후보는 '티커·추천 사유'만 두고, 종목명·점수·등급·프로필·배당·평가일·전월비(Δ)는
+    /* ===== v3.16.6: 계좌추천 — 후보는 '티커·추천 사유'만 두고, 종목명·점수·등급·프로필·배당·평가일·전월비(Δ)는
        모두 AZCx_Master 라이브 최신값(getLiveStocks / azcxFindLiveByNorm)에서 실시간 조회해 표시한다.
        (하드코딩된 옛 점수·날짜·배당·Δ 전부 제거. 라이브 카탈로그가 없으면 '채점 대기'로 표시) ===== */
     const ACCT_REC_DATA = {
@@ -21530,7 +21585,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 </script>
 
 <script id="azcx-sync-js">
-/* v1.7 PC↔폰 AES-256-GCM 암호화 동기화 (azc.kr/pro/)
+/* v1.7 PC/폰/태블릿 AES-256-GCM 암호화 동기화 (azc.kr/pro/)
  * - 스냅샷(JSON) → (가능하면 gzip) → PBKDF2-SHA256 100,000회 → AES-256-GCM → 봉투 {v, z, s, i, c}
  * - 서버(Apps Script v1.7 /exec, action sync_put·sync_get)에는 암호문 봉투만 저장한다.
  * - 동기화 암호는 서버로 보내지 않으며, '이 기기에 암호 기억'을 켰을 때만 이 브라우저 localStorage에 남는다.
@@ -21552,27 +21607,29 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 
   var SYNC_T = {
     ko: {
-      menuTitle: "데이터 백업 · 기기 동기화",
-      menuSub: "JSON 백업 파일로 보관하거나, AES-256 암호화로 PC↔폰 동기화합니다.",
+      menuTitle: "데이터 백업 · PC/폰/태블릿 동기화",
+      menuSub: "JSON 백업 파일로 보관하거나, AES-256 암호화로 PC/폰/태블릿을 함께 동기화합니다.",
       exportBtn: "📦 데이터 내보내기 (JSON)",
       importBtn: "📥 데이터 가져오기 (JSON)",
-      openSyncBtn: "☁️ PC↔폰 암호화 동기화",
-      modalTitle: "☁️ PC↔폰 암호화 동기화",
+      openSyncBtn: "☁️ PC/폰/태블릿 암호화 동기화",
+      modalTitle: "☁️ PC/폰/태블릿 암호화 동기화",
       passLabel: "동기화 암호 (4자 이상)",
       passPh: "개인 코드와 다른 새 암호 (4자 이상)",
       remember: "이 기기에 암호 기억",
       passShow: "암호 보기",
       passHide: "암호 숨기기",
-      guideTitle: "처음 쓰는 법 (PC → 핸드폰)",
+      guideTitle: "처음 쓰는 법 (PC/폰/태블릿 공통)",
       guideStep1: "<strong>새 암호 정하기</strong> — 개인 코드(<code>AZC-XXXX</code>)와 <strong>별개</strong>로 직접 기억할 암호(4자 이상)를 정하세요. <strong>두 기기에 같은 암호</strong>를 입력해야 합니다.",
-      guideStep2: "<strong>자료 있는 기기(예: PC)</strong> — 암호 입력 후 <strong>지금 올리기</strong>를 눌러 주세요. (<code>자동 동기화 ON</code>이 기본값 — <code>이 기기에 암호 기억</code>을 켜면 이후 수정할 때마다 자동으로 올라갑니다.)",
-      guideStep3: "<strong>다른 기기(예: 핸드폰)</strong> — 같은 이메일·개인 코드로 로그인 → 상단 <strong>☁️</strong> → <strong>같은 암호</strong> 입력 → <strong>지금 내려받기</strong> <span class=\"sync-guide-warn\">(주의: 현재 기기 데이터는 서버 데이터로 덮어씌워집니다)</span>",
+      guideStep2: "<strong>자료가 있는 PC/폰/태블릿</strong> — 암호 입력 후 <strong>지금 올리기</strong>(PC/폰/태블릿 → 서버)를 눌러 주세요. (<code>자동 동기화 ON</code>이 기본값 — <code>이 기기에 암호 기억</code>을 켜면 이후 수정할 때마다 자동으로 올라갑니다.)",
+      guideStep3: "<strong>다른 PC/폰/태블릿</strong> — 같은 이메일·개인 코드로 로그인 → 상단 <strong>☁️</strong> → <strong>같은 암호</strong> 입력 → <strong>지금 내려받기</strong>(서버 → PC/폰/태블릿) <span class=\"sync-guide-warn\">(주의: 현재 기기 데이터는 서버 데이터로 덮어씌워집니다)</span>",
       guideSecBadge: "보안·백업",
       privacyNote: "브라우저에서 <strong>AES-256 암호화</strong> 후 저장되어 <strong>관리자도 내용을 볼 수 없습니다.</strong> 암호를 잊으면 복구할 수 없으니 <code>⋮ → 데이터 내보내기(JSON)</code> 백업도 함께 보관하세요. <strong>공용 PC</strong>에서는 <code>이 기기에 암호 기억</code>을 꺼 두세요.",
       autoOff: "자동 동기화 OFF",
       autoOn: "자동 동기화 ON",
-      pushBtn: "지금 올리기 (PC→서버)",
-      pullBtn: "지금 내려받기 (서버→폰)",
+      pushBtn: "지금 올리기",
+      pushSub: "PC/폰/태블릿 → 서버",
+      pullBtn: "지금 내려받기",
+      pullSub: "서버 → PC/폰/태블릿",
       statusNever: "상태: 아직 동기화 안 함 · 로컬 전용",
       statusPushPrefix: "마지막 올리기 ",
       statusPullPrefix: "마지막 내려받기 ",
@@ -21606,33 +21663,35 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       importConfirm: "이 JSON 백업으로 이 기기의 데이터를 덮어씁니다. 계속할까요?",
       importInvalid: "올바른 AZC X Pro JSON 백업 파일이 아닙니다.",
       importReadErr: "JSON 파일을 읽지 못했습니다.",
-      topSyncLabel: "PC↔폰 암호화 동기화",
-      nudge: "폰에서도 보시려면 ☁️ 암호화 동기화를 켜세요",
+      topSyncLabel: "PC/폰/태블릿 암호화 동기화",
+      nudge: "PC·폰·태블릿에서 함께 보시려면 ☁️ 암호화 동기화를 켜세요",
       nudgeCta: "동기화 열기 →",
       nudgeClose: "닫기"
     },
     en: {
-      menuTitle: "Data Backup · Device Sync",
-      menuSub: "Keep a JSON backup file or sync PC↔phone with AES-256 encryption.",
+      menuTitle: "Data Backup · PC/Phone/Tablet Sync",
+      menuSub: "Keep a JSON backup file or sync across PC/phone/tablet with AES-256 encryption.",
       exportBtn: "📦 Export Data (JSON)",
       importBtn: "📥 Import Data (JSON)",
-      openSyncBtn: "☁️ PC↔Phone Encrypted Sync",
-      modalTitle: "☁️ PC↔Phone Encrypted Sync",
+      openSyncBtn: "☁️ PC/Phone/Tablet Encrypted Sync",
+      modalTitle: "☁️ PC/Phone/Tablet Encrypted Sync",
       passLabel: "Sync Passphrase (4+ characters)",
       passPh: "New passphrase, 4+ chars (not AZC-XXXX)",
       remember: "Remember passphrase on this device",
       passShow: "Show passphrase",
       passHide: "Hide passphrase",
-      guideTitle: "Getting started (PC → phone)",
+      guideTitle: "Getting started (PC / phone / tablet)",
       guideStep1: "<strong>Choose a new passphrase</strong> — pick one you can remember (4+ characters), <strong>separate</strong> from your personal code (<code>AZC-XXXX</code>). Enter the <strong>same passphrase on both devices</strong>.",
-      guideStep2: "<strong>Device with your data (e.g. PC)</strong> — enter the passphrase and press <strong>Upload Now</strong>. (<code>Auto Sync ON</code> is the default — with <code>Remember passphrase on this device</code> checked, each change uploads automatically.)",
-      guideStep3: "<strong>Other device (e.g. phone)</strong> — sign in with the same email & personal code → <strong>☁️</strong> at the top → enter the <strong>same passphrase</strong> → <strong>Download Now</strong> <span class=\"sync-guide-warn\">(Caution: this device's data will be overwritten with the server data.)</span>",
+      guideStep2: "<strong>Your PC / phone / tablet with your data</strong> — enter the passphrase and press <strong>Upload Now</strong> (PC/Phone/Tablet → Server). (<code>Auto Sync ON</code> is the default — with <code>Remember passphrase on this device</code> checked, each change uploads automatically.)",
+      guideStep3: "<strong>Another PC / phone / tablet</strong> — sign in with the same email & personal code → <strong>☁️</strong> at the top → enter the <strong>same passphrase</strong> → <strong>Download Now</strong> (Server → PC/Phone/Tablet) <span class=\"sync-guide-warn\">(Caution: this device's data will be overwritten with the server data.)</span>",
       guideSecBadge: "Security · Backup",
       privacyNote: "Encrypted in your browser with <strong>AES-256</strong> before saving, so <strong>even the operator cannot read it.</strong> If you forget the passphrase it cannot be recovered — also keep a backup via <code>⋮ → Export Data (JSON)</code>. On a <strong>shared PC</strong>, leave <code>Remember passphrase on this device</code> unchecked.",
       autoOff: "Auto Sync OFF",
       autoOn: "Auto Sync ON",
-      pushBtn: "Upload Now (PC→Cloud)",
-      pullBtn: "Download Now (Cloud→Phone)",
+      pushBtn: "Upload Now",
+      pushSub: "PC/Phone/Tablet → Server",
+      pullBtn: "Download Now",
+      pullSub: "Server → PC/Phone/Tablet",
       statusNever: "Status: not synced yet · local only",
       statusPushPrefix: "Last upload ",
       statusPullPrefix: "Last download ",
@@ -21666,33 +21725,35 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       importConfirm: "This will overwrite this device's data with the JSON backup. Continue?",
       importInvalid: "Not a valid AZC X Pro JSON backup file.",
       importReadErr: "Could not read the JSON file.",
-      topSyncLabel: "PC↔Phone Encrypted Sync",
-      nudge: "Want this on your phone too? Enable ☁️ Encrypted Sync",
+      topSyncLabel: "PC/Phone/Tablet Encrypted Sync",
+      nudge: "To use it on your PC, phone and tablet, enable ☁️ Encrypted Sync",
       nudgeCta: "Open Sync →",
       nudgeClose: "Close"
     },
     ja: {
-      menuTitle: "データバックアップ・端末同期",
-      menuSub: "JSONバックアップで保管するか、AES-256暗号化でPC↔スマホ同期します。",
+      menuTitle: "データバックアップ・PC/スマホ/タブレット同期",
+      menuSub: "JSONバックアップで保管するか、AES-256暗号化でPC/スマホ/タブレット同期します。",
       exportBtn: "📦 データ書き出し (JSON)",
       importBtn: "📥 データ読み込み (JSON)",
-      openSyncBtn: "☁️ PC↔スマホ暗号化同期",
-      modalTitle: "☁️ PC↔スマホ暗号化同期",
+      openSyncBtn: "☁️ PC/スマホ/タブレット暗号化同期",
+      modalTitle: "☁️ PC/スマホ/タブレット暗号化同期",
       passLabel: "同期パスワード (4文字以上)",
       passPh: "個人コードとは別の新しい暗号（4文字以上）",
       remember: "この端末にパスワードを記憶",
       passShow: "パスワードを表示",
       passHide: "パスワードを隠す",
-      guideTitle: "はじめての使い方（PC → スマホ）",
+      guideTitle: "はじめての使い方（PC・スマホ・タブレット共通）",
       guideStep1: "<strong>新しい暗号を決める</strong> — 個人コード（<code>AZC-XXXX</code>）とは<strong>別に</strong>、自分で覚えられる暗号（4文字以上）を決めてください。<strong>2台の端末で同じ暗号</strong>を入力します。",
-      guideStep2: "<strong>データがある端末（例：PC）</strong> — 暗号を入力して<strong>今すぐアップロード</strong>を押してください。（<code>自動同期 ON</code>をオンにすると、以後変更のたびに自動でアップロードされます。）",
-      guideStep3: "<strong>もう一方の端末（例：スマホ）</strong> — 同じメール・個人コードでログイン → 上部の<strong>☁️</strong> → <strong>同じ暗号</strong>を入力 → <strong>今すぐダウンロード</strong> <span class=\"sync-guide-warn\">（注意：現在の端末のデータはサーバーのデータで上書きされます）</span>",
+      guideStep2: "<strong>データがある PC・スマホ・タブレット</strong> — 暗号を入力して<strong>今すぐアップロード</strong>（PC/スマホ/タブレット → サーバー）を押してください。（<code>自動同期 ON</code>が初期値 — <code>この端末にパスワードを記憶</code>をオンにすると、以後変更のたびに自動でアップロードされます。）",
+      guideStep3: "<strong>別の PC・スマホ・タブレット</strong> — 同じメール・個人コードでログイン → 上部の<strong>☁️</strong> → <strong>同じ暗号</strong>を入力 → <strong>今すぐダウンロード</strong>（サーバー → PC/スマホ/タブレット） <span class=\"sync-guide-warn\">（注意：現在の端末のデータはサーバーのデータで上書きされます）</span>",
       guideSecBadge: "セキュリティ・バックアップ",
       privacyNote: "ブラウザで<strong>AES-256暗号化</strong>してから保存され、<strong>管理者も内容を見られません。</strong>暗号を忘れると復元できないので、<code>⋮ → データ書き出し(JSON)</code>のバックアップも一緒に保管してください。<strong>共用PC</strong>では<code>この端末にパスワードを記憶</code>をオフにしてください。",
       autoOff: "自動同期 OFF",
       autoOn: "自動同期 ON",
-      pushBtn: "今すぐアップロード (PC→サーバー)",
-      pullBtn: "今すぐダウンロード (サーバー→スマホ)",
+      pushBtn: "今すぐアップロード",
+      pushSub: "PC/スマホ/タブレット → サーバー",
+      pullBtn: "今すぐダウンロード",
+      pullSub: "サーバー → PC/スマホ/タブレット",
       statusNever: "状態: まだ同期なし・ローカル専用",
       statusPushPrefix: "最終アップロード ",
       statusPullPrefix: "最終ダウンロード ",
@@ -21726,8 +21787,8 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       importConfirm: "このJSONバックアップでこの端末のデータを上書きします。続けますか？",
       importInvalid: "正しい AZC X Pro のJSONバックアップではありません。",
       importReadErr: "JSONファイルを読み込めませんでした。",
-      topSyncLabel: "PC↔スマホ暗号化同期",
-      nudge: "スマホでも見るには ☁️ 暗号化同期をオンにしてください",
+      topSyncLabel: "PC/スマホ/タブレット暗号化同期",
+      nudge: "PC・スマホ・タブレットで見るには ☁️ 暗号化同期をオンにしてください",
       nudgeCta: "同期を開く →",
       nudgeClose: "閉じる"
     }
@@ -21836,7 +21897,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     try {
       var m = JSON.parse(localStorage.getItem(META_KEY) || "{}");
       if (!m || typeof m !== "object") m = {};
-      /* v3.16.5: 자동 동기화 기본값 ON — 저장값이 없거나 미설정(meta.auto === undefined)이면 ON,
+      /* v3.16.6: 자동 동기화 기본값 ON — 저장값이 없거나 미설정(meta.auto === undefined)이면 ON,
          사용자가 OFF를 눌러 meta.auto === false로 저장했을 때만 OFF로 유지한다. */
       if (m.auto === undefined) m.auto = true;
       return m;
@@ -22162,7 +22223,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var tx = t();
     var topBtn = el("btnSyncTop");
     if (topBtn) {
-      /* v3.16.5: 자동 동기화 기본값 ON — 초록 점은 실제 설정(자동 ON + 암호 기억 + 암호)이나 동기화 이력이 있을 때만 */
+      /* v3.16.6: 자동 동기화 기본값 ON — 초록 점은 실제 설정(자동 ON + 암호 기억 + 암호)이나 동기화 이력이 있을 때만 */
       var dotOn = ((meta.auto !== false) && !!meta.remember && !!meta.pass) || !!(meta.lastPushAt || meta.lastPullAt || meta.serverUpdatedAt);
       topBtn.classList.toggle("has-sync", dotOn);
     }
@@ -22217,14 +22278,22 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       eyeBtn.setAttribute("aria-label", eyeLbl);
       eyeBtn.setAttribute("title", eyeLbl);
     }
-    set("btnSyncPush", tx.pushBtn);
-    set("btnSyncPull", tx.pullBtn);
+    /* v3.16.6: 동기화 버튼 2줄 — 윗줄 동작 이름 · 아랫줄 PC/폰/태블릿 ↔ 서버 방향 */
+    set("btnSyncPushMain", tx.pushBtn);
+    set("btnSyncPushSub", tx.pushSub);
+    set("btnSyncPullMain", tx.pullBtn);
+    set("btnSyncPullSub", tx.pullSub);
+    (function () {
+      var pb = el("btnSyncPush"), lb = el("btnSyncPull");
+      if (pb) pb.setAttribute("aria-label", tx.pushBtn + " (" + tx.pushSub + ")");
+      if (lb) lb.setAttribute("aria-label", tx.pullBtn + " (" + tx.pullSub + ")");
+    })();
     var pe = el("syncPass");
     if (pe) pe.placeholder = tx.passPh;
     renderSyncStatus();
   }
 
-  /* v3.16.5: 동기화 암호 보기/숨기기 토글 — 모달을 열거나 닫을 때는 보안상 항상 가림(password) 상태로 초기화 */
+  /* v3.16.6: 동기화 암호 보기/숨기기 토글 — 모달을 열거나 닫을 때는 보안상 항상 가림(password) 상태로 초기화 */
   function resetSyncPassVisibility() {
     var pe = el("syncPass");
     if (pe) pe.type = "password";
@@ -22303,7 +22372,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
         var p = currentPass();
         if (p) meta.pass = p;
       } else {
-        /* v3.16.5: '이 기기에 암호 기억'을 꺼도 자동 동기화 기본값(ON)은 유지 — OFF는 사용자가 OFF를 누를 때만 */
+        /* v3.16.6: '이 기기에 암호 기억'을 꺼도 자동 동기화 기본값(ON)은 유지 — OFF는 사용자가 OFF를 누를 때만 */
         meta.pass = "";
       }
       saveSyncMeta(meta);
@@ -22315,7 +22384,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       if (meta.remember) { meta.pass = String(passEl.value || "").trim(); saveSyncMeta(meta); }
     });
 
-    /* v3.16.5: 눈 아이콘 — password ↔ text 전환, 아이콘·aria-label도 함께 전환 */
+    /* v3.16.6: 눈 아이콘 — password ↔ text 전환, 아이콘·aria-label도 함께 전환 */
     var passEye = el("btnSyncPassToggle");
     if (passEye) passEye.addEventListener("click", function () {
       var pe = el("syncPass");
@@ -22576,6 +22645,6 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END (mic) -->
 
-<script src="/azc-updater.js" data-azc-app="pro" data-azc-version="v3.16.5" defer></script>
+<script src="/azc-updater.js" data-azc-app="pro" data-azc-version="v3.16.6" defer></script>
 </body>
 </html>
