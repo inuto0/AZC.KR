@@ -1397,7 +1397,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.6.3</span>
+            <span class="ver">v1.6.4</span>
           </div>
         </div>
       </div>
@@ -1797,6 +1797,7 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.6.4 — 💰 수익 목표 정규식 일반 패턴 확장 (나열형 월 100·200·300·500·1000·3백·5백·1천·천만·천 → 일반 패턴 ① 월+숫자(콤마)+단위(백만·백·천만·천·만·억)+(원)+(쯤·정도·가량)+목표 동사(벌·버·만들·수익·모으·받·획득·목표·달성·채우·내) · ② 월+숫자+단위(동사 생략: 월1천·월 1500만·월50만·월 1억·월 7백) · 종목·월배당 비가로채기 가드(MONEY_GOAL_DIV_RE: 배당·dividend·配当·ETF·종목·주가·티커 있으면 월 금액 패턴 무시) · qa/cases.json goal-09~ 신규 긍정·부정 케이스 · haeba-question-patterns.md 5-1 갱신 · sw haeba-v1.6.4 · versions.json chat v1.6.4 · 루트 index.html chat 라벨 5곳
        해바주식 · v1.6.3 — 💰 수익 목표 질문 → 3단계 도구 연결 답변 (KO/EN/JA · ① 목표 설정 → ② 현금흐름 계획 → ③ 주식 실행·점검) · 3개 버튼(🎯 목표·계획 세우기 → https://www.azc.kr/10m/ · 💰 배당 원금 역산 → https://www.azc.kr/dividend/ · 📊 실행·점검 (AZC X Pro) → https://www.azc.kr/pro/) · target="_blank" rel="noopener noreferrer" · GA4 house_promo_click(target goal_10m·goal_dividend·goal_pro) · MONEY_GOAL_RE 우선순위(종목 이름·문자 티커 매칭 우선 · 숫자 종목코드 100/200/500 무시) · 수익 보장 표현 금지·투자 판단 책임 안내 포함 · sw haeba-v1.6.3 · versions.json chat v1.6.3 · 루트 index.html chat 라벨 5곳
        해바주식 · v1.6.2 — 🌻 해바라기 이모지 아이콘 자리 → 실제 해바 아이콘 이미지(/chat/icon-192.png): 컨텍스트 칩(ctx-ico 18px) · 하단 빠른 칩 '오늘 브리핑'(15px) · 추천 칩 '오늘 브리핑'(15px) · sw haeba-v1.6.2 · versions.json chat v1.6.2
        해바주식 · v1.6.1 — 💬 카톡형 하단 밀착 레이아웃: ".chat" 스크롤 영역 display:flex · flex-direction:column · ".chat-inner" margin-top:auto(가로 margin:0 auto 유지) · flex:0 0 auto → 첫 화면(캐릭터·인사말)이 빠른 칩·입력창 바로 위에 밀착(위쪽 빈 여백 제거) · 대화가 쌓이면 auto 여백이 0이 되어 최상단 첫 메시지까지 잘림 없이 스크롤 (justify-content:flex-end 미사용) · 오늘 브리핑·고득점 TOP 5·종목 비교 3개 칩 그대로 · sw haeba-v1.6.1 · versions.json chat v1.6.1 · 루트 index.html chat 라벨 5곳
@@ -4494,8 +4495,21 @@
 
     /* v1.6.3 — 💰 수익 목표 · 경제적 자유 · 부업 → 3단계 도구 연결 (① 목표 설정 → ② 현금흐름 계획 → ③ 주식 실행·점검)
        · KO/EN/JA 패턴. 기존 종목·배당·ETF 질문("삼성전자 배당금", "월배당 ETF", "배당주 추천")은 잡지 않는다. */
-    var MONEY_GOAL_RE = /돈\s*많이|돈\s*(?:을\s*)?(?:벌|버|모으|굴리|불리)|돈\s*버는|부자(?!연|재|동|식|산)|경제적\s*자유|월\s*(?:1000|100|200|300|500|3백|5백|1천|천만|천)|파이프\s*라인|수익\s*목표|목표\s*수익|부업|수익\s*(?:을\s*)?(?:내|만들|창출|얻)|자산\s*(?:을\s*)?불리|make\s+(?:\w+\s+){0,2}money|get\s+rich|financial\s+freedom|monthly\s+income|passive\s+income|10\s*m\s*(?:planner|plan|goal)|income\s+goal|income\s+pipeline|お金を稼|お金持ち|経済的自由|月\s*1000\s*万|月\s*300|不労所得|収益\s*目標/i;
-    function moneyGoalRouteFor(low) { return MONEY_GOAL_RE.test(String(low || "")); }
+    var MONEY_GOAL_RE = /돈\s*많이|돈\s*(?:을\s*)?(?:벌|버|모으|굴리|불리)|돈\s*버는|부자(?!연|재|동|식|산)|경제적\s*자유|파이프\s*라인|수익\s*목표|목표\s*수익|부업|수익\s*(?:을\s*)?(?:내|만들|창출|얻)|자산\s*(?:을\s*)?불리|make\s+(?:\w+\s+){0,2}money|get\s+rich|financial\s+freedom|monthly\s+income|passive\s+income|10\s*m\s*(?:planner|plan|goal)|income\s+goal|income\s+pipeline|お金を稼|お金持ち|経済的自由|不労所得|収益\s*目標/i;
+    /* v1.6.4 — 월 금액 목표는 나열형 대신 일반 패턴으로 잡는다 (KO · EN · JA 유지).
+       · 일반 패턴 ①: 월 + 숫자(콤마 허용) + 단위(백만·백·천만·천·만·억) + (원) + (쯤·정도·가량) + 목표 동사(벌·버·만들·수익·모으·받·획득·목표·달성·채우·내)
+         → "월1백 버는법?" · "월 2백 벌기" · "월 700만원 수익" · "월 3,000,000원 벌기"
+       · 일반 패턴 ②: 월 + 숫자 + 단위 (동사 생략) → "월1천" · "월 1500만" · "월50만" · "월 1억" · "월 7백" · "월 2,000만"
+       · 기존 나열형 월 금액(100·200·300·500·1000·3백·5백·1천·천만·천 / 月1000万·月300)도 그대로 유지 */
+    var MONEY_GOAL_AMOUNT_RE = /월\s*(?:1000|100|200|300|500|3백|5백|1천|천만|천)|월\s*\d+(?:\s*,\d{3})*\s*(?:백만|백|천만|천|만|억)?\s*(?:원)?\s*(?:쯤|정도|가량)?\s*(?:벌|버|만들|수익|모으|받|획득|목표|달성|채우|내)|월\s*\d+(?:\s*,\d{3})*\s*(?:백만|백|천만|천|만|억)(?:\s*원)?\s*(?:$|[?!.,~]|쯤|정도|가량|목표|달성|벌|버|만들|수익|모으|받|획득|채우|내|부업)|月\s*(?:1000|300)\s*万?/i;
+    /* 종목·월배당 질문은 절대 가로채지 않는다 — 배당·ETF·종목 맥락이 있으면 월 금액 패턴을 무시 ("월 10만원 배당" · "월배당 50만원 만들기" · "월배당 ETF") */
+    var MONEY_GOAL_DIV_RE = /배당|dividend|配当|\betf\b|종목|주가|티커/i;
+    function moneyGoalRouteFor(low) {
+      var s = String(low || "");
+      if (MONEY_GOAL_RE.test(s)) return true;
+      if (!MONEY_GOAL_AMOUNT_RE.test(s)) return false;
+      return !MONEY_GOAL_DIV_RE.test(s);
+    }
     /* 종목 이름·문자 티커가 직접 잡힌 질문인지 — 숫자만 된 종목코드 매칭("100"·"200"·"500")은 금액과 겹친 것으로 보고 무시 */
     function stockNameMatched(m) {
       if (!m || !m.spans || !m.spans.length) return false;
@@ -6211,7 +6225,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.6.3";
+  var APP_VERSION = "v1.6.4";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -6551,6 +6565,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.3" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.4" defer></script>
 </body>
 </html>
