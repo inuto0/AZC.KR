@@ -704,6 +704,44 @@
       .sx-badge.sx-px { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.30); }
       .sx-badge.sx-py { color: #FDA4AF; background: rgba(251, 113, 133, 0.14); box-shadow: inset 0 0 0 1px rgba(253, 164, 175, 0.30); }
     }
+    /* v1.6.5 — 리그·SEXY 프로파일 배지 공통 안내 (호버 툴팁 + 클릭 가이드 시트) */
+    button.lg-badge { appearance: none; -webkit-appearance: none; border: none; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    button.lg-badge:active { transform: scale(0.95); }
+    .lg-badge.lg-gen { color: var(--quiet); background: var(--bubble); box-shadow: inset 0 0 0 1px var(--line); }
+    .bdg-tip { position: fixed; z-index: 520; max-width: min(300px, calc(100vw - 24px)); padding: 8px 10px; border-radius: 10px; background: rgba(24, 24, 27, 0.94); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; box-shadow: 0 8px 22px rgba(0,0,0,.28); pointer-events: none; word-break: keep-all; overflow-wrap: anywhere; }
+    .bdg-backdrop { position: fixed; inset: 0; z-index: 430; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(20, 14, 4, 0.48); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .bdg-backdrop.open { display: flex; }
+    .bdg-sheet { width: 100%; max-width: 430px; max-height: 86dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.28); display: flex; flex-direction: column; gap: 10px; }
+    .bdg-hero { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .bdg-ico { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; background: var(--bubble); }
+    .bdg-title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+    .bdg-sub { font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.4; word-break: keep-all; }
+    .bdg-body { display: flex; flex-direction: column; gap: 11px; }
+    .bdg-sec { display: flex; flex-direction: column; gap: 4px; }
+    .bdg-sec-h { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.01em; }
+    .bdg-sec p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+    .bdg-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .bdg-list li { position: relative; padding-left: 15px; font-size: 13px; line-height: 1.5; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+    .bdg-list li::before { content: "•"; position: absolute; left: 2px; top: 0; color: var(--accent); font-weight: 800; }
+    .bdg-star { display: flex; gap: 6px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+    .bdg-tier-table { display: flex; flex-direction: column; gap: 4px; }
+    .bdg-tier-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 10px; background: var(--bubble); font-size: 12px; font-weight: 700; }
+    .bdg-tier-row span:first-child { min-width: 0; }
+    .bdg-tier-row span:last-child { flex-shrink: 0; color: var(--quiet); font-weight: 700; text-align: right; }
+    .bdg-tier-row.is-on { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent); }
+    .bdg-tier-row.is-on span:last-child { color: var(--ink); }
+    .bdg-chiprow { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bdg-chip { display: inline-flex; align-items: center; gap: 2px; padding: 3px 8px; border-radius: 999px; background: var(--bubble); font-size: 11.5px; font-weight: 800; color: var(--ink); }
+    .bdg-chip.is-star { background: var(--accent-soft); color: var(--accent); }
+    .bdg-wbar { display: grid; grid-template-columns: 62px 1fr 38px; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; }
+    .bdg-wbar .bdg-wtrack { height: 8px; border-radius: 999px; background: var(--bubble); overflow: hidden; }
+    .bdg-wbar .bdg-wfill { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+    .bdg-wbar .bdg-wv { text-align: right; color: var(--quiet); }
+    .bdg-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+    .bdg-cta { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 46px; padding: 0 12px; border-radius: 13px; background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); font-size: 14px; font-weight: 800; text-decoration: none; text-align: center; }
+    .bdg-cta:active { transform: scale(0.98); }
+    .bdg-close2 { appearance: none; min-height: 44px; border-radius: 13px; border: 1px solid var(--line); background: var(--bubble); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+
     .sc-scorebox { display: flex; align-items: baseline; gap: 5px; flex-shrink: 0; white-space: nowrap; }
     .sc-score { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
     .sc-score .unit { font-size: 13px; font-weight: 800; letter-spacing: 0; margin-left: 1px; }
@@ -1397,7 +1435,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.6.4</span>
+            <span class="ver">v1.6.5</span>
           </div>
         </div>
       </div>
@@ -1683,6 +1721,27 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- v1.6.5 — 리그·SEXY 프로파일 배지 공통 안내 (호버 툴팁 + 클릭 상세 가이드 시트) -->
+  <div class="bdg-tip" id="badgeTip" role="tooltip" hidden></div>
+  <div class="bdg-backdrop" id="badgeGuideBackdrop" role="dialog" aria-modal="true" aria-labelledby="badgeGuideTitle" aria-hidden="true">
+    <div class="bdg-sheet" id="badgeGuideSheet">
+      <div class="sheet-head">
+        <div class="bdg-hero">
+          <span class="bdg-ico" id="badgeGuideIco" aria-hidden="true"></span>
+          <div>
+            <h2 class="bdg-title" id="badgeGuideTitle"></h2>
+            <div class="bdg-sub" id="badgeGuideSub"></div>
+          </div>
+        </div>
+        <button class="icon-btn" id="badgeGuideX" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <div class="bdg-body" id="badgeGuideBody"></div>
+      <div class="bdg-actions" id="badgeGuideActions"></div>
+    </div>
+  </div>
+
   <!-- v1.3.0 신규·업데이트 종목 알림 — 3.8초 토스트(>5건) · 중앙 팝업 모달(≤5건 · 오늘은 다시 보지 않기 / 확인) -->
   <button type="button" id="haebaNewStocksToast" aria-live="polite">
     <span class="nstx-ico" aria-hidden="true">🆕</span>
@@ -1797,6 +1856,13 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.6.5 — 3줄 평문 요약 · Base→적정가 · 단기 과열 오표기(⚠️ 아이콘) 수정
+       · 종목 카드: Base → 적정가 (KO/EN/JA) · 판정은 짧은 대표 행동만 (DCA·PER·괄호 제거 → 상세 근거는 AZC X Pro)
+       · 말풍선 3줄: ① 판정·전월비 ② 적정가 여력·배당·단기 흐름 ③ 강점·주의점 + AZC X Pro 안내
+       · 과열 표시는 실제 과열(RSI ≥ 70 또는 과열 문구)일 때만 — ⚠️ 아이콘만으로 단기 과열 주의를 띄우던 버그 수정
+       · 모멘텀 원문 중복 제거 · R²·RSI·MACD·TTM·KIND·DCA·PER 등 기술 문자열 제거 · 이상 없는 종목은 과열 문구 0
+       · sw haeba-v1.6.5 · versions.json chat v1.6.5 · 루트 index.html chat 라벨 5곳 · 피클 미니앱 해바주식 (내꺼) 동일
+       · 리그(국대·1부·2부·일반)·SEXY(P3 ★·PX…) 배지 모두 호버 툴팁 + 클릭 가이드 시트(상대 백분위 기준·★ 대표 프로파일·7개 항목 가중치·AZC X Pro 자세히 보기)
        해바주식 · v1.6.4 — 💰 수익 목표 정규식 일반 패턴 확장 (나열형 월 100·200·300·500·1000·3백·5백·1천·천만·천 → 일반 패턴 ① 월+숫자(콤마)+단위(백만·백·천만·천·만·억)+(원)+(쯤·정도·가량)+목표 동사(벌·버·만들·수익·모으·받·획득·목표·달성·채우·내) · ② 월+숫자+단위(동사 생략: 월1천·월 1500만·월50만·월 1억·월 7백) · 종목·월배당 비가로채기 가드(MONEY_GOAL_DIV_RE: 배당·dividend·配当·ETF·종목·주가·티커 있으면 월 금액 패턴 무시) · qa/cases.json goal-09~ 신규 긍정·부정 케이스 · haeba-question-patterns.md 5-1 갱신 · sw haeba-v1.6.4 · versions.json chat v1.6.4 · 루트 index.html chat 라벨 5곳
        해바주식 · v1.6.3 — 💰 수익 목표 질문 → 3단계 도구 연결 답변 (KO/EN/JA · ① 목표 설정 → ② 현금흐름 계획 → ③ 주식 실행·점검) · 3개 버튼(🎯 목표·계획 세우기 → https://www.azc.kr/10m/ · 💰 배당 원금 역산 → https://www.azc.kr/dividend/ · 📊 실행·점검 (AZC X Pro) → https://www.azc.kr/pro/) · target="_blank" rel="noopener noreferrer" · GA4 house_promo_click(target goal_10m·goal_dividend·goal_pro) · MONEY_GOAL_RE 우선순위(종목 이름·문자 티커 매칭 우선 · 숫자 종목코드 100/200/500 무시) · 수익 보장 표현 금지·투자 판단 책임 안내 포함 · sw haeba-v1.6.3 · versions.json chat v1.6.3 · 루트 index.html chat 라벨 5곳
        해바주식 · v1.6.2 — 🌻 해바라기 이모지 아이콘 자리 → 실제 해바 아이콘 이미지(/chat/icon-192.png): 컨텍스트 칩(ctx-ico 18px) · 하단 빠른 칩 '오늘 브리핑'(15px) · 추천 칩 '오늘 브리핑'(15px) · sw haeba-v1.6.2 · versions.json chat v1.6.2
@@ -3220,15 +3286,57 @@
       if (p == null || f == null || p <= 0 || f <= 0) return null;
       return Math.round(((f - p) / p) * 100);
     }
+    /* v1.6.5 — 판정은 짧은 대표 행동만 (DCA·PER·DPS 같은 기술 괄호 제거 · 상세 근거는 AZC X Pro) */
+    function verdictShortFromRaw(raw) {
+      var t = String(raw == null ? "" : raw).trim();
+      t = t.replace(/^[^0-9A-Za-z가-힣]+\s*/, "").trim();
+      t = t.replace(/\s*[\u26A0\uFE0F\u2B50\u2B06\u2B07]+\s*$/g, "").trim();
+      for (var i = 0; i < 3; i++) {
+        var nx = t.replace(/\s*\([^()]*\)\s*$/g, "").trim();
+        if (nx === t) break;
+        t = nx;
+      }
+      if (!t) return "";
+      if (/^보유/.test(t)) return "보유";
+      if (/^관망/.test(t)) return "관망";
+      if (/위험|투기/.test(t)) return "위험";
+      if (/매수\s*금지|신규\s*금지/.test(t)) return /매도/.test(t) ? "매도 검토" : "매수 금지";
+      if (/익절/.test(t)) return "익절";
+      if (/매도/.test(t)) return "매도";
+      if (/강력\s*매수/.test(t)) return "강력매수";
+      if (/분할\s*매수|분할\s*접근/.test(t)) return "분할매수";
+      if (/적립/.test(t)) return "적립";
+      if (/파킹/.test(t)) return "대기";
+      if (/매수/.test(t)) return "매수";
+      if (/관찰/.test(t)) return "관찰";
+      if (/관망/.test(t)) return "관망";
+      if (/보유/.test(t)) return "보유";
+      if (/대기/.test(t)) return "대기";
+      if (/\bDCA\b/i.test(t)) return "분할매수";
+      if (t.length <= 8 && /^[가-힣A-Za-z0-9]+$/.test(t)) return t;
+      return "";
+    }
     function verdictText(s) {
-      var v = String(s.verdict || "").trim();
+      var v = verdictShortFromRaw(s && s.verdict);
       if (v) return v;
-      var g = String(s.grade || "").toUpperCase();
+      var g = String((s && s.grade) || "").toUpperCase();
       if (/^A/.test(g)) return "매수 검토";
       if (/^B/.test(g)) return "관망";
       if (/^C/.test(g)) return "중립";
       if (/^[DF]/.test(g)) return "주의";
       return "판정 대기";
+    }
+    /* v1.6.5 — 실제 과열 판정: RSI 70 이상 또는 모멘텀에 '과열' 문구가 있을 때만. ⚠️ 아이콘만으로 과열이 아니다. */
+    function momentumRsiVal(m) {
+      var mm = String(m || "").match(/RSI\s*(\d+(?:\.\d+)?)/i);
+      return mm ? parseFloat(mm[1]) : null;
+    }
+    function momentumOverheated(m) {
+      var x = String(m || "");
+      if (!x || isNA(x)) return false;
+      if (/과열/.test(x)) return true;
+      var rsi = momentumRsiVal(x);
+      return rsi != null && rsi >= 70;
     }
     function scoreBadgeHtml(s) {
       return '<span class="sc-score ' + scoreClass(s.score) + '">' + fmtNum(s.score) + '<span class="unit">점</span></span>'
@@ -3244,7 +3352,7 @@
     var SHARE_TEXT = "종목명만 치면 점수·등급·공정가·배당·업종 TOP 5까지 무료로 바로 알려 줘요.";
     function stockShareMsg(s) {
       var d = mmdd(s.date) || String(s.date || "-");
-      return (s.name || "-") + " · " + fmtNum(s.score) + "점 " + (s.grade || "-") + " · " + d + " 종가 " + (s.price || "-") + " → Base " + (s.fair || "-")
+      return (s.name || "-") + " · " + fmtNum(s.score) + "점 " + (s.grade || "-") + " · " + d + " 종가 " + (s.price || "-") + " → 적정가 " + (s.fair || "-")
         + "\n해바주식에서 바로 보기: " + SHARE_URL;
     }
     function shareBtnHtml(s) {
@@ -3265,41 +3373,101 @@
       if (d < 0) return "▼ " + fmtNum(d) + "점" + prev;
       return "전월과 동일" + prev;
     }
-    function strengthsText(s) {
-      var out = [];
-      if (!isNA(s.growth)) out.push("성장성 " + s.growth);
-      if (!isNA(s.tenbagger)) out.push("텐배거 " + s.tenbagger);
-      if (!isNA(s.kind)) out.push("KIND " + s.kind);
-      if (out.length < 2 && s.yieldNum >= 3) out.push("배당수익률 " + s.yieldStr);
-      if (!out.length) {
-        if (s.score >= 85) out.push("AZC X 종합점수 상위권");
-        else out.push("AI 판정 " + verdictText(s));
+    /* v1.6.5 — 강점은 친숙한 한 가지 개념만 (성장성 · 재무 안정성 · 배당 매력 · 장기 성장 잠재력) */
+    function dimScoreNum(str) {
+      var t = String(str == null ? "" : str).trim();
+      var m = t.match(/(\d+(?:\.\d+)?)\s*점/);
+      if (m) return parseFloat(m[1]);
+      var u = t.toUpperCase();
+      if (/^A\+/.test(u)) return 8.5;
+      if (/^A/.test(u)) return 8;
+      if (/^B\+/.test(u)) return 6.5;
+      if (/^B/.test(u)) return 5.5;
+      if (/^C/.test(u)) return 3.5;
+      if (/^D/.test(u)) return 2;
+      if (/매우\s*양호|매우양호|우수/.test(t)) return 8.5;
+      if (/양호|성장\s*유망/.test(t)) return 7;
+      if (/보통/.test(t)) return 5.5;
+      return null;
+    }
+    function strengthsPlain(s) {
+      var cands = [];
+      if (s && !isNA(s.growth)) {
+        var gs = dimScoreNum(s.growth);
+        if (gs == null || gs >= 5) cands.push({ label: "성장성", score: gs == null ? 6 : gs, order: 1 });
       }
-      return out.join(" · ");
+      if (s && !isNA(s.tenbagger)) {
+        var ts = dimScoreNum(s.tenbagger);
+        if (ts != null && ts >= 5) cands.push({ label: "장기 성장 잠재력", score: ts - 0.2, order: 4 });
+      }
+      if (s && !isNA(s.kind) && /positive|strong/i.test(String(s.kind))) {
+        var ks = dimScoreNum(s.kind);
+        if (ks == null || ks >= 5) cands.push({ label: "재무 안정성", score: ks == null ? 6.5 : ks, order: 2 });
+      }
+      if (s && s.yieldNum >= 3) {
+        var ys = s.yieldNum >= 5 ? 8.5 : (s.yieldNum >= 4 ? 7.5 : 7);
+        cands.push({ label: "배당 매력", score: ys, order: 3 });
+      }
+      cands.sort(function (a, b) { if (b.score !== a.score) return b.score - a.score; return a.order - b.order; });
+      if (cands.length) return cands[0].label;
+      if (s && s.score >= 85) return "종합점수 상위권";
+      return "안정적인 종합점수";
+    }
+    function strengthsText(s) { return strengthsPlain(s); }
+    /* v1.6.5 — 주의 문구도 친숙한 개념만 · ⚠️ 아이콘만으로 과열을 표시하지 않는다 */
+    function risksListPlain(s) {
+      var out = [];
+      var m = String((s && s.momentum) || "");
+      if (m && !isNA(m)) {
+        if (momentumOverheated(m)) out.push("단기 과열 주의");
+        else if (/횡보|역배열|전 이평선 하회|하락|약세|데드|조정/.test(m)) out.push("단기 추세 둔화");
+        if (/과매도|52주 저점|저점/.test(m) && out.indexOf("저점 변동성") < 0) out.push("저점 변동성");
+      }
+      var up = upsidePct(s);
+      if (up != null && up < 0) out.push("고평가 부담");
+      if (String((s && s.grade) || "").indexOf("⚠") >= 0) out.push("등급 경고");
+      if ((Number(s && s.score) || 0) < 60) out.push("종합점수 낮음");
+      return out;
     }
     function risksText(s) {
-      var out = [];
-      var m = String(s.momentum || "");
-      if (m.indexOf("⚠") >= 0) {
-        var cleaned = m.replace(/^.*?⚠\uFE0F?\s*/, "").replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
-        if (cleaned) out.push(cleaned);
-      }
-      if (/과열/.test(m)) out.push("단기 과열 주의");
-      if (/저점/.test(m)) out.push("52주 저점 부근");
-      if (s.delta != null && Number(s.delta) < 0) out.push("전월비 " + fmtNum(s.delta) + "점 하락");
-      if (String(s.grade || "").indexOf("⚠") >= 0) out.push("등급 경고 표시");
-      if (s.score < 60) out.push("점수 60 미만 · 추가매수 검토");
+      var out = risksListPlain(s);
       if (!out.length) return "뚜렷한 경고 신호는 없어. 변동성·환율 변동만 유의하면 돼.";
       return out.join(" · ");
+    }
+    function risksPlain(s) { return risksListPlain(s).slice(0, 2).join(", "); }
+    /* v1.6.5 — 단기 흐름을 친숙한 말로 (기술 지표 문자열은 노출하지 않음) */
+    function momentumPlainLine(m) {
+      var x = String(m || "").trim();
+      if (!x || isNA(x)) return "";
+      var rsi = momentumRsiVal(x);
+      if (momentumOverheated(x)) {
+        if (/하락|약세|데드|조정|후조정/.test(x)) return "단기 흐름은 조정 중이야";
+        return "단기 흐름은 뜨거운 편이야";
+      }
+      if (/거래정지/.test(x)) return "거래가 멈춘 상태야";
+      if (/횡보|바닥다지기|숨고르기|보합|정체/.test(x)) return "단기 흐름은 쉬어가는 중이야";
+      if (/과매도/.test(x)) return "단기 흐름은 과매도 부근이야";
+      if (/급락|강한하락|하락|약세/.test(x)) return "단기 흐름은 약세야";
+      if (/강한상승|강세|급등|V자|S급|강한\s*추세/.test(x)) return "단기 흐름은 강한 상승세야";
+      if (/상승|반등|매수|골든|정배열/.test(x)) return "단기 흐름은 완만한 상승세야";
+      if (/관망|보유|중립|보류/.test(x)) return "단기 흐름은 방향을 지켜보는 중이야";
+      if (/매도|위험/.test(x)) return "단기 흐름은 약세야";
+      if (rsi != null) {
+        if (rsi >= 60) return "단기 흐름은 완만한 상승세야";
+        if (rsi <= 40) return "단기 흐름은 약세야";
+        return "단기 흐름은 쉬어가는 중이야";
+      }
+      return "단기 흐름은 뚜렷한 방향이 없어";
     }
     function momentumLine(m) {
       var x = String(m || "").trim();
       if (!x || isNA(x)) return "";
-      if (x.indexOf("⚠") >= 0 || /과열/.test(x)) return "단기 과열 주의";
+      if (momentumOverheated(x)) return "단기 과열 주의";
+      if (/횡보|역배열|전 이평선 하회|하락|약세|데드|조정/.test(x)) return "단기 추세 둔화";
       if (/^매수|매수 /.test(x)) return "매수 우위 신호";
       if (/^보유/.test(x)) return "보유 구간 · 방향 확인";
       if (/^분할|^적립/.test(x)) return "분할 접근 구간";
-      if (/^S급/.test(x)) return "강한 추세 (R² 높음)";
+      if (/^S급/.test(x)) return "강한 상승 추세";
       if (/^A\+?급/.test(x)) return "상승 추세";
       if (/^B/.test(x)) return "매수 신호";
       if (/^C/.test(x)) return "중립 · 방향 확인";
@@ -3308,8 +3476,8 @@
       return "";
     }
     function risksNote(s) {
-      var r = risksText(s);
-      if (/^뚜렷한 경고 신호는 없어/.test(r)) return "뚜렷한 경고 신호는 없어. 변동성·환율 변동만 유의하면 돼.";
+      var r = risksPlain(s);
+      if (!r) return "뚜렷한 경고 신호는 없어. 변동성·환율 변동만 유의하면 돼.";
       return r + " — 이 부분만 한 번 더 챙겨 봐.";
     }
     /* ---------- AZC X 3단 리그 (🇰🇷 국대 · 🏆 1부 리그 · 🥈 2부 리그) · v1.4.13 하이브리드 상대 백분위 ----------
@@ -3384,12 +3552,18 @@
       if (sc >= lc.cumMin) return "d1";
       return "d2";
     }
+    /* v1.6.5 — 리그 배지(국대·1부·2부·일반) 모두 툴팁 + 클릭 가이드 */
     function leagueBadgeHtml(s) {
-      var lg = leagueOf(s);
-      if (lg === "nat") return '<span class="lg-badge lg-nat">🇰🇷 국대</span>';
-      if (lg === "d1") return '<span class="lg-badge lg-1">🏆 1부 리그</span>';
-      if (lg === "d2") return '<span class="lg-badge lg-2">🥈 2부 리그</span>';
-      return "";
+      var lg = leagueOf(s) || "gen";
+      var map = {
+        nat: { cls: "lg-nat", text: "🇰🇷 국대", tip: "🇰🇷 국대 · 상위 10% 국가대표급 — 눌러서 기준 보기" },
+        d1: { cls: "lg-1", text: "🏆 1부 리그", tip: "🏆 1부 리그 · 상위 10~40% 주전급 — 눌러서 기준 보기" },
+        d2: { cls: "lg-2", text: "🥈 2부 리그", tip: "🥈 2부 리그 · 60점 이상 유망 후보군 — 눌러서 기준 보기" },
+        gen: { cls: "lg-gen", text: "일반", tip: "🌱 일반 · 60점 미만, 아직 3단 리그 밖 — 눌러서 기준 보기" }
+      };
+      var o = map[lg] || map.gen;
+      return '<button type="button" class="lg-badge lg-btn ' + o.cls + '" data-league="' + lg + '"'
+        + ' data-badge-tip="' + esc(o.tip) + '" aria-label="' + esc(o.text + " 리그 — 눌러서 자세히 보기") + '">' + o.text + '</button>';
     }
     function leagueLine(s) {
       var lg = leagueOf(s);
@@ -3417,12 +3591,161 @@
       return list.map(function (it) {
         var info = PROFILE_INFO[it.code];
         if (!info) return "";
-        var tip = info.ico + " " + it.code + " · " + info.name;
+        var tip = info.ico + " " + it.code + (it.star ? " ★" : "") + " · " + info.name;
         return '<button type="button" class="sx-badge sx-' + it.code.toLowerCase() + (it.star ? " is-star" : "") + '"'
-          + ' data-sexy="' + it.code + '" data-sexy-tip="' + esc(tip) + '"'
-          + ' aria-label="SEXY 프로파일 ' + esc(tip) + ' — 눌러서 설명 보기">'
+          + ' data-sexy="' + it.code + '" data-sexy-star="' + (it.star ? "1" : "0") + '" data-sexy-tip="' + esc(tip) + '"'
+          + ' data-badge-tip="' + esc(tip + " — 눌러서 자세히 보기") + '"'
+          + ' aria-label="SEXY 프로파일 ' + esc(tip) + ' — 눌러서 자세히 보기">'
           + it.code + (it.star ? '<span class="sx-star" aria-hidden="true">★</span>' : '') + '</button>';
       }).join("");
+    }
+    /* ---------- v1.6.5 — 리그·SEXY 프로파일 배지 가이드 시트 (호버/포커스 툴팁 + 클릭 상세) ---------- */
+    var LEAGUE_GUIDE = {
+      nat: { ico: "🇰🇷", label: "국대", name: "국가대표급 에이스", tier: "nat",
+             line: "AZC X 정제 종목 중 상위 10%만 모인 최상위 리그야. 점수·재무·성장·배당·모멘텀을 두루 갖춘 국가대표급 종목이 여기에 들어.",
+             rules: ["전체 정제 종목 상위 10% (60점 이상)", "배당·안정형(PS) 골키퍼는 최상위 2자리를 우선 보장", "새 분석·점수 변화가 반영되면 리그가 바뀔 수 있어"] },
+      d1: { ico: "🏆", label: "1부 리그", name: "섹터 대표 주전급", tier: "t1",
+            line: "국대 다음으로 강한 주전급 리그야. AZC X 상위 10~40% 구간으로, 보유·요청·관심 종목은 실시간 수시 업데이트돼.",
+            rules: ["국대(상위 10%) 다음 30% — 누적 상위 40%까지", "60점 이상", "새 분석·점수 변화가 반영되면 리그가 바뀔 수 있어"] },
+      d2: { ico: "🥈", label: "2부 리그", name: "유망 후보군", tier: "t2",
+            line: "아직 1부로 올라가기 전 유망 후보군 리그야. 60점 이상이면 여기에 속해.",
+            rules: ["60점 이상 나머지 (상위 40% 아래)", "60점 미만은 리그 밖(일반)으로 분류", "새 분석·점수 변화가 반영되면 리그가 바뀔 수 있어"] },
+      gen: { ico: "🌱", label: "일반", name: "아직 3단 리그 밖", tier: "",
+             line: "종합점수 60점 미만이라 3단 리그에는 아직 들어가지 않은 종목이야. 점수가 오르면 2부 → 1부 → 국대로 올라갈 수 있어.",
+             rules: ["60점 미만 — 3단 리그 제외", "점수·등급이 회복되면 다음 갱신 때 리그에 들어갈 수 있어", "종목을 다시 조회하면 최신 리그가 반영돼"] }
+    };
+    var LEAGUE_ORDER = ["nat", "d1", "d2", "gen"];
+    var LEAGUE_CUT_TEXT = { nat: "상위 10%", d1: "다음 30%", d2: "60점 이상", gen: "60점 미만" };
+    var badgeGuideLastFocus = null;
+    function hideBadgeTip() {
+      var tipEl = document.getElementById("badgeTip");
+      if (tipEl) tipEl.hidden = true;
+    }
+    function showBadgeTip(el) {
+      var tipEl = document.getElementById("badgeTip");
+      if (!tipEl || !el || !el.getAttribute) return;
+      var txt = el.getAttribute("data-badge-tip") || "";
+      if (!txt) { tipEl.hidden = true; return; }
+      tipEl.textContent = txt;
+      tipEl.hidden = false;
+      var r = el.getBoundingClientRect();
+      var tw = tipEl.offsetWidth || 240, th = tipEl.offsetHeight || 36;
+      var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 740;
+      var left = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), Math.max(8, vw - tw - 8));
+      var top = r.bottom + 8;
+      if (top + th > vh - 8) top = Math.max(8, r.top - th - 8);
+      tipEl.style.left = left + "px";
+      tipEl.style.top = top + "px";
+    }
+    function profileWeightRows(info) {
+      return String((info && info.weights) || "").split("·").map(function (seg) {
+        var m = String(seg).replace(/\(%\)/g, "").trim().match(/^([^\d]+?)\s*(\d+(?:\.\d+)?)$/);
+        if (!m) return null;
+        return { label: m[1].trim(), value: parseFloat(m[2]) };
+      }).filter(function (x) { return !!x; });
+    }
+    function leagueGuideBodyHtml(key) {
+      var g = LEAGUE_GUIDE[key] || LEAGUE_GUIDE.gen;
+      var rows = LEAGUE_ORDER.map(function (k) {
+        var x = LEAGUE_GUIDE[k];
+        return '<div class="bdg-tier-row' + (k === key ? " is-on" : "") + '"><span>' + x.ico + " " + esc(x.label) + " · " + esc(x.name) + '</span><span>' + esc(LEAGUE_CUT_TEXT[k]) + '</span></div>';
+      }).join("");
+      return ''
+        + '<div class="bdg-sec"><div class="bdg-sec-h">이 리그는?</div><p>' + esc(g.line) + '</p></div>'
+        + '<div class="bdg-sec"><div class="bdg-sec-h">선정 기준 — 하이브리드 상대 백분위</div><ul class="bdg-list">'
+        + g.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul></div>'
+        + '<div class="bdg-sec"><div class="bdg-sec-h">3단 리그 한눈에</div><div class="bdg-tier-table">' + rows + '</div></div>'
+        + '<div class="bdg-sec"><div class="bdg-sec-h">업데이트</div><p>리그는 실시간 수시 업데이트돼. 새 분석이나 점수 변화가 반영되면 순위가 오르내릴 수 있어.</p></div>';
+    }
+    function profileGuideBodyHtml(code, star, btn) {
+      var p = PROFILE_INFO[code];
+      if (!p) return "";
+      var html = "";
+      if (star) html += '<div class="bdg-star"><span aria-hidden="true">★</span><span><b>★ 대표(주) 프로파일</b> — 이 종목에 붙은 프로파일 중 점수가 가장 높은 주 프로파일이라는 표시야. 종목에 따라 2개 이상이 함께 붙을 수 있어.</span></div>';
+      html += '<div class="bdg-sec"><div class="bdg-sec-h">어떤 성향이야?</div><p>' + esc(p.line) + '</p></div>';
+      var subEl = (btn && btn.closest) ? btn.closest(".sc-sub") : null;
+      if (subEl) {
+        var btns = subEl.querySelectorAll(".sx-badge");
+        var chips = [];
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          var c = b.getAttribute("data-sexy") || "";
+          var inf = PROFILE_INFO[c];
+          if (!inf) continue;
+          var st = b.getAttribute("data-sexy-star") === "1";
+          chips.push('<span class="bdg-chip' + (st ? " is-star" : "") + '">' + inf.ico + " " + esc(c) + (st ? " ★" : "") + '</span>');
+        }
+        if (chips.length > 1) html += '<div class="bdg-sec"><div class="bdg-sec-h">이 종목의 프로파일</div><div class="bdg-chiprow">' + chips.join("") + '</div><p>★가 붙은 쪽이 이 종목의 대표(주) 프로파일이야. 두 가지 성향을 함께 보여 주는 종목이야.</p></div>';
+      }
+      var ws = profileWeightRows(p);
+      if (ws.length) {
+        html += '<div class="bdg-sec"><div class="bdg-sec-h">7개 항목 가중치 — ' + esc(p.style || p.name) + '</div>';
+        for (var j = 0; j < ws.length; j++) {
+          var w = ws[j];
+          html += '<div class="bdg-wbar"><span>' + esc(w.label) + '</span><span class="bdg-wtrack"><span class="bdg-wfill" style="width:' + Math.max(0, Math.min(100, w.value)) + '%"></span></span><span class="bdg-wv">' + w.value + '%</span></div>';
+        }
+        html += '<p style="margin-top:4px">점수를 매길 때 이 프로파일은 위 가중치로 7개 항목을 합산해.</p></div>';
+      }
+      html += '<div class="bdg-sec"><div class="bdg-sec-h">활용 포인트</div><p>같은 종목이라도 내 투자 목적(배당·균형·성장·안전)에 맞는 프로파일로 보면 판단이 쉬워져. 이 프로파일 종목 TOP 3과 전체 리스트는 AZC X Pro에서 바로 볼 수 있어.</p></div>';
+      return html;
+    }
+    function openBadgeGuide(ico, title, sub, bodyHtml, actionsHtml) {
+      var back = document.getElementById("badgeGuideBackdrop");
+      if (!back) return;
+      badgeGuideLastFocus = document.activeElement;
+      var icoEl = document.getElementById("badgeGuideIco");
+      var titleEl = document.getElementById("badgeGuideTitle");
+      var subEl = document.getElementById("badgeGuideSub");
+      var bodyEl = document.getElementById("badgeGuideBody");
+      var actEl = document.getElementById("badgeGuideActions");
+      if (icoEl) icoEl.textContent = ico || "";
+      if (titleEl) titleEl.textContent = title || "";
+      if (subEl) subEl.textContent = sub || "";
+      if (bodyEl) bodyEl.innerHTML = bodyHtml || "";
+      if (actEl) actEl.innerHTML = actionsHtml || "";
+      back.classList.add("open");
+      back.setAttribute("aria-hidden", "false");
+      hideBadgeTip();
+      var x = document.getElementById("badgeGuideX");
+      if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function closeBadgeGuide() {
+      var back = document.getElementById("badgeGuideBackdrop");
+      if (!back || !back.classList.contains("open")) return;
+      back.classList.remove("open");
+      back.setAttribute("aria-hidden", "true");
+      if (badgeGuideLastFocus && badgeGuideLastFocus.focus) { try { badgeGuideLastFocus.focus({ preventScroll: true }); } catch (e) {} }
+      badgeGuideLastFocus = null;
+    }
+    function openLeagueGuide(key) {
+      var k = LEAGUE_GUIDE[key] ? key : "gen";
+      var g = LEAGUE_GUIDE[k];
+      var url = g.tier ? proLeagueUrl(g.tier) : PRO_LEAGUE_URL;
+      var actions = '<a class="bdg-cta" href="' + url + '" target="_blank" rel="noopener noreferrer">자세히 보기 · AZC X Pro 리그 전체 보기 ›</a>'
+        + '<button type="button" class="bdg-close2" id="badgeGuideClose2">닫기</button>';
+      openBadgeGuide(g.ico, g.label, "AZC X 3단 리그 · " + g.name, leagueGuideBodyHtml(k), actions);
+    }
+    function openProfileGuide(code, star, btn) {
+      var p = PROFILE_INFO[code];
+      if (!p) return;
+      var actions = '<a class="bdg-cta" href="' + PRO_LEAGUE_URL + '" target="_blank" rel="noopener noreferrer">자세히 보기 · AZC X Pro에서 보기 ›</a>'
+        + '<button type="button" class="bdg-close2" id="badgeGuideClose2">닫기</button>';
+      openBadgeGuide(p.ico, code + (star ? " ★" : ""), "SEXY Profiles · " + p.name, profileGuideBodyHtml(code, star, btn), actions);
+    }
+    function bindBadgeGuideUi() {
+      var back = document.getElementById("badgeGuideBackdrop");
+      if (back) back.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t) return;
+        if (t === back || (t.closest && (t.closest("#badgeGuideX") || t.closest("#badgeGuideClose2")))) closeBadgeGuide();
+      });
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeBadgeGuide(); });
+      document.addEventListener("mouseover", function (ev) { var el = ev.target && ev.target.closest ? ev.target.closest("[data-badge-tip]") : null; if (el) showBadgeTip(el); });
+      document.addEventListener("mouseout", function (ev) { var el = ev.target && ev.target.closest ? ev.target.closest("[data-badge-tip]") : null; if (el) hideBadgeTip(); });
+      document.addEventListener("focusin", function (ev) { var el = ev.target && ev.target.closest ? ev.target.closest("[data-badge-tip]") : null; if (el) showBadgeTip(el); });
+      document.addEventListener("focusout", function (ev) { var el = ev.target && ev.target.closest ? ev.target.closest("[data-badge-tip]") : null; if (el) hideBadgeTip(); });
+      window.addEventListener("scroll", hideBadgeTip, true);
     }
     function stockSubHtml(s) {
       var bits = "";
@@ -3431,36 +3754,54 @@
       bits += sexyBadgeHtml(s);
       return bits ? ('<div class="sc-sub">' + bits + '</div>') : "";
     }
+    function josaIYa(word) {
+      var s = String(word || "").trim();
+      if (!s) return "야";
+      var c = s.charCodeAt(s.length - 1);
+      if (c < 0xAC00 || c > 0xD7A3) return "야";
+      return ((c - 0xAC00) % 28) > 0 ? "이야" : "야";
+    }
+    function cleanYieldPlain(s) {
+      if (!s || !(Number(s.yieldNum) > 0)) return "";
+      var raw = String(s.yieldStr || "").trim();
+      if (!raw || raw === "-" || /^N\/?A/i.test(raw)) return "";
+      var t = raw.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+      var m = t.match(/\d+(?:\.\d+)?%(?:\s*[~∼\-]\s*\d+(?:\.\d+)?%)?/);
+      return m ? m[0] : "";
+    }
+    /* v1.6.5 — 3줄 평문 요약: ① 판정·전월비 ② 적정가 여력·배당·단기 흐름 ③ 강점·주의점 + AZC X Pro 안내 */
     function haebaNoteHtml(s) {
       var lines = [];
       var verdict = verdictText(s);
       var dnum = (s.delta == null || !isFinite(Number(s.delta))) ? null : Number(s.delta);
-      var prev = (s.prevScore != null) ? fmtNum(s.prevScore) : null;
-      var first = s.name + josaEunNeun(s.name) + " 지금 '" + verdict + "' 판정이야.";
-      if (dnum == null) first += " " + haebaL("최근 1개월 내 비교 기록은 없어.", "No comparison record within the past month.", "直近1か月以内の比較記録はありません。");
-      else if (dnum > 0) first += " 전월(" + prev + "점)보다 +" + fmtNum(dnum) + "점 올라 흐름이 좋아졌어.";
-      else if (dnum < 0) first += " 다만 전월(" + prev + "점)보다 " + fmtNum(dnum) + "점 내려서 조금 주춤한 상태야.";
-      else first += " 전월과 같은 흐름을 유지하고 있어.";
+      var first = s.name + josaEunNeun(s.name) + " 지금 " + verdict + " 판정이야.";
+      if (dnum != null) {
+        if (dnum > 0) first += " (지난달보다 +" + fmtNum(dnum) + "점)";
+        else if (dnum < 0) first += " (지난달보다 −" + fmtNum(Math.abs(dnum)) + "점)";
+        else first += " (지난달과 동일)";
+      }
       lines.push(first);
 
       var second = [];
       var up = upsidePct(s);
-      var dstr = dateLabelFor(s);
       if (up != null) {
-        if (up >= 0) second.push((dstr ? dstr + " 기준 " : "") + "종가 대비 Base 공정가까지 약 +" + up + "% 여력이 있어.");
-        else second.push((dstr ? dstr + " 기준 " : "") + "종가는 Base 공정가보다 약 " + Math.abs(up) + "% 높아서 가격 부담이 있어.");
+        if (up > 0) second.push("적정가까지 +" + up + "% 여력");
+        else if (up === 0) second.push("적정가와 비슷한 가격");
+        else second.push("적정가보다 " + Math.abs(up) + "% 높은 가격");
       }
-      var mom = isNA(s.momentum) ? null : String(s.momentum).trim();
-      if (mom) {
-        var ml = momentumLine(mom);
-        second.push("모멘텀은 \"" + mom + "\"" + (ml ? (" — " + ml + "야.") : "이야."));
-      }
-      if (s.yieldNum > 0 && s.yieldStr && s.yieldStr !== "-") second.push("배당은 " + s.yieldStr + " 수준이야.");
-      if (second.length) lines.push(second.join(" "));
+      var ytxt = cleanYieldPlain(s);
+      if (ytxt) second.push("배당 " + ytxt + " 수준");
+      var momTxt = momentumPlainLine(s.momentum);
+      var line2 = second.join(", ");
+      if (momTxt) line2 += (line2 ? "이고 " : "") + momTxt;
+      else if (line2) line2 += "이야";
+      if (line2) lines.push(line2 + ".");
 
-      lines.push("강점은 " + strengthsText(s) + " 쪽이야. 주의할 점은 " + risksNote(s));
-      var lgl = leagueLine(s);
-      if (lgl) lines.push(lgl);
+      var sp = strengthsPlain(s);
+      var rp = risksPlain(s);
+      var third = "강점은 " + sp + (rp ? ", 주의점은 " + rp + josaIYa(rp) + "." : ", 특별한 주의점은 없어.");
+      third += " 상세 지표·전망은 위 AZC X Pro에서 자세히 볼 수 있어.";
+      lines.push(third);
       return lines.map(esc).join("<br>");
     }
     function addHaebaNote(s, related) {
@@ -3622,7 +3963,7 @@
         +   basisBit
         +   '<span class="now">종가 ' + esc(s.price || "-") + '</span>'
         +   '<span class="arr" aria-hidden="true">→</span>'
-        +   '<span class="fair">Base ' + esc(s.fair || "-") + '</span>'
+        +   '<span class="fair">' + haebaL("적정가 ", "Fair value ", "適正価格 ") + esc(s.fair || "-") + '</span>'
         +   upHtml
         + '</div>'
         + '<div class="sc-verdict">' + esc(verdictText(s)) + '</div>'
@@ -3652,7 +3993,7 @@
 
       var dstr = dateLabelFor(s);
       var closeKey = dstr ? ("종가 (" + dstr + " 기준)") : "종가";
-      var fairKey = dstr ? ("Base 공정가 (" + dstr + " 기준)") : "Base 공정가";
+      var fairKey = dstr ? ("적정가 (" + dstr + " 기준)") : "적정가";
 
       if (has.div) {
         leads.push(div ? (s.name + "의 배당수익률은 " + div + "야.") : (s.name + "의 배당 데이터가 아직 없어."));
@@ -3666,9 +4007,9 @@
       }
       if (has.price) {
         if (isNA(s.fair)) {
-          leads.push(s.name + "의 Base 공정가 데이터가 아직 없어.");
+          leads.push(s.name + "의 적정가 데이터가 아직 없어.");
         } else {
-          leads.push(s.name + " " + (dstr ? (dstr + " 기준 ") : "") + "종가 " + (s.price || "-") + " → Base 공정가 " + s.fair + " (같은 기준일)" + (upTxt != null ? (", 여력 " + upTxt + "야.") : "야."));
+          leads.push(s.name + " " + (dstr ? (dstr + " 기준 ") : "") + "종가 " + (s.price || "-") + " → 적정가 " + s.fair + " (같은 기준일)" + (upTxt != null ? (", 여력 " + upTxt + "야.") : "야."));
         }
         rowsMap[closeKey] = s.price || "-";
         rowsMap[fairKey] = s.fair || "-";
@@ -3740,7 +4081,7 @@
       push("점수", '<b>' + fmtNum(a.score) + '점</b> <span class="grade-mini ' + gradeClass(a.grade) + '">' + esc(a.grade || "—") + '</span>', '<b>' + fmtNum(b.score) + '점</b> <span class="grade-mini ' + gradeClass(b.grade) + '">' + esc(b.grade || "—") + '</span>', sc[0], sc[1]);
       push("AI 판정", esc(verdictText(a)), esc(verdictText(b)), false, false);
       push("종가", esc(a.price || "-"), esc(b.price || "-"), false, false);
-      push("Base 공정가", esc(a.fair || "-"), esc(b.fair || "-"), false, false);
+      push("적정가", esc(a.fair || "-"), esc(b.fair || "-"), false, false);
       var uc = best(upA, upB);
       push("여력", upA == null ? "-" : ((upA > 0 ? "+" : "") + upA + "%"), upB == null ? "-" : ((upB > 0 ? "+" : "") + upB + "%"), uc[0], uc[1]);
 
@@ -3982,19 +4323,19 @@
         if (!rows.length) return null;
         return {
           title: "🔎 저평가 종목 TOP " + rows.length,
-          sub: "종가 대비 Base 공정가가 높은 순 · 상승여력(괴리율) 기준이야. 투자 참고용이며 최종 판단·책임은 본인에게 있어.",
+          sub: "종가 대비 적정가가 높은 순 · 상승여력(괴리율) 기준이야. 투자 참고용이며 최종 판단·책임은 본인에게 있어.",
           asof: asOfLabel(),
           rows: rows,
           lockFirst: true,
-          foot: lockFootText() + haebaL(" 상승여력 = (Base 공정가 − 종가) ÷ 종가", " Upside = (Base fair − close) ÷ close", " 上昇余地 = (Base適正価格 − 終値) ÷ 終値"),
+          foot: lockFootText() + haebaL(" 상승여력 = (적정가 − 종가) ÷ 종가", " Upside = (fair value − close) ÷ close", " 上昇余地 = (適正価格 − 終値) ÷ 終値"),
           rebuild: build
         };
       }
       var opts = build();
       if (!opts) {
-        botText(haebaL("지금 데이터에는 Base 공정가가 종가보다 높은 저평가 종목이 없어. 종목명을 보내면 바로 조회해 줄게!",
-          "No undervalued stocks (base fair value above close) in the current data. Send a stock name and I'll look it up right away!",
-          "現在のデータには、終値よりBase適正価格が高い割安銘柄がありません。銘柄名を送ってください。"));
+        botText(haebaL("지금 데이터에는 적정가가 종가보다 높은 저평가 종목이 없어. 종목명을 보내면 바로 조회해 줄게!",
+          "No undervalued stocks (fair value above close) in the current data. Send a stock name and I'll look it up right away!",
+          "現在のデータには、終値より適正価格が高い割安銘柄がありません。銘柄名を送ってください。"));
         return;
       }
       addListCard(opts);
@@ -4046,7 +4387,7 @@
         list = list.filter(function (s) { return upsidePct(s) != null; });
         list.sort(function (a, b) { return (upsidePct(b) - upsidePct(a)) || (b.score - a.score); });
         title = "📈 ETF 상승여력 TOP " + Math.min(q.limit, list.length);
-        sub = "공정가(Base) 대비 여력 높은 순 · ETF " + pool.length + "종목";
+        sub = "적정가 대비 여력 높은 순 · ETF " + pool.length + "종목";
         rightFn = function (s) { var u = upsidePct(s); return '<span>' + ((u > 0 ? "+" : "") + u + "%") + '</span>'; };
       } else {
         list.sort(function (a, b) { return (b.score - a.score) || (b.yieldNum - a.yieldNum); });
@@ -5994,6 +6335,7 @@
       document.addEventListener("keydown", function (ev) {
         if (ev.key === "Escape") closeSheet("menuBackdrop");
       });
+      bindBadgeGuideUi();
 
       // 데스크톱(720px+) 메뉴 창: 헤더를 잡고 화면 안 어디든 드래그 이동 (뒤 대화는 그대로 보이고 스크롤됨)
       var menuSheet = menuBackdrop ? menuBackdrop.querySelector(".sheet") : null;
@@ -6161,8 +6503,10 @@
         if (sugBtn) { submitUserText(sugBtn.getAttribute("data-suggest")); return; }
         var profBtn = t.closest("[data-faq-profile]");
         if (profBtn) { addProfileTopCard(profBtn.getAttribute("data-faq-profile")); return; }
+        var lgBtn = t.closest("[data-league]");
+        if (lgBtn) { openLeagueGuide(lgBtn.getAttribute("data-league") || "gen"); return; }
         var sxBtn = t.closest("[data-sexy]");
-        if (sxBtn) { var sxTip = sxBtn.getAttribute("data-sexy-tip") || ""; if (sxTip) showToast(sxTip); return; }
+        if (sxBtn) { openProfileGuide(sxBtn.getAttribute("data-sexy") || "", sxBtn.getAttribute("data-sexy-star") === "1", sxBtn); return; }
       });
     }
 
@@ -6225,7 +6569,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.6.4";
+  var APP_VERSION = "v1.6.5";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -6565,6 +6909,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.4" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.5" defer></script>
 </body>
 </html>
