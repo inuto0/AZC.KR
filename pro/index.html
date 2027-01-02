@@ -441,10 +441,10 @@
       margin-left: 2px;
     }
 
-    /* v3.18.4: 상단 요약 카드 3종 — 전체 ↔ 보유 기준 전환(10초 자동 교대) */
+    /* v3.18.5: 상단 요약 카드 3종 — 전체 ↔ 보유 기준 전환(10초 자동 교대) */
     .stat-box .stat-label, .stat-box .stat-val { transition: opacity 170ms ease; }
     .stat-box.stat-swap .stat-label, .stat-box.stat-swap .stat-val { opacity: 0; }
-    /* v3.18.4: PS/P3/PX/PY 프로파일 탭 개수 — 상단 카드와 같은 페이드로 함께 전환 · 숫자 변화에도 높이/폭 고정 */
+    /* v3.18.5: PS/P3/PX/PY 프로파일 탭 개수 — 상단 카드와 같은 페이드로 함께 전환 · 숫자 변화에도 높이/폭 고정 */
     #profileChips .chip { transition: opacity 170ms ease, transform 120ms ease-out; font-variant-numeric: tabular-nums; height: 36px; min-height: 36px; overflow: hidden; }
     #profileChips.stat-swap .chip { opacity: 0; }
     .stat-scope-row {
@@ -492,7 +492,7 @@
       opacity: 1;
     }
 
-    /* v3.18.4: 상단 평균 카드 풍선 설명(팝오버) — 카드 바로 아래에 떠서 기준별 채점 종목 수·평균·최고·최저·기준일을 보여 준다 */
+    /* v3.18.5: 상단 평균 카드 풍선 설명(팝오버) — 카드 바로 아래에 떠서 기준별 채점 종목 수·평균·최고·최저·기준일을 보여 준다 */
     .kpi-pop {
       position: absolute;
       z-index: 120;
@@ -816,7 +816,7 @@
       color: var(--text);
       line-height: 1.45;
     }
-    /* ===== v3.18.4: [과열 주의] 배지 — 전월비 Δ >= +5점 AND RSI(14) >= 70 (표시 전용 · 점수는 깎지 않음) ===== */
+    /* ===== v3.18.5: [과열 주의] 배지 — 전월비 Δ >= +5점 AND RSI(14) >= 70 (표시 전용 · 점수는 깎지 않음) ===== */
     .azcx-overheat {
       display: inline-flex;
       align-items: center;
@@ -913,7 +913,7 @@
       background: var(--key);
     }
 
-    /* ===== v3.18.4: 위험요인 스냅샷 · PNG 이미지 저장 · 월별 이력/직전 달 비교 ===== */
+    /* ===== v3.18.5: 위험요인 스냅샷 · PNG 이미지 저장 · 월별 이력/직전 달 비교 ===== */
     .risk-card-head { flex-wrap: wrap; row-gap: 8px; }
     .risk-title-wrap { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
     .risk-autocalc { font-size: 12px; color: var(--quiet); white-space: nowrap; }
@@ -937,7 +937,7 @@
     .risk-ym-chip { appearance: none; border: 0; border-radius: 999px; background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 12.5px; font-weight: 700; min-height: 34px; padding: 0 12px; cursor: pointer; white-space: nowrap; transition: transform 120ms ease-out; }
     .risk-ym-chip:active { transform: scale(0.97); }
     .risk-ym-chip.active { background: var(--key); color: var(--on-key); }
-    /* ===== v3.18.4: 위험요인 💾 스냅샷 · 📷 이미지 저장 버튼 풍선 설명(PC hover/focus 말풍선 · 모바일 ? 팝오버) ===== */
+    /* ===== v3.18.5: 위험요인 💾 스냅샷 · 📷 이미지 저장 버튼 풍선 설명(PC hover/focus 말풍선 · 모바일 ? 팝오버) ===== */
     .risk-help-btn {
       appearance: none; border: 0; border-radius: 999px;
       width: 36px; height: 36px; min-height: 36px; padding: 0; flex: 0 0 auto;
@@ -1022,7 +1022,7 @@
       color: var(--quiet);
       text-decoration: line-through;
     }
-    /* ===== v3.18.4: 2027 플랜 하단 50:50 [기본 템플릿 불러오기 | 월1천수익플래너 ↗] ===== */
+    /* ===== v3.18.5: 2027 플랜 하단 50:50 [기본 템플릿 불러오기 | 월1천수익플래너 ↗] ===== */
     .plan-act-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1273,7 +1273,7 @@
       font-size: 18px;
       font-weight: 700;
     }
-    /* ===== v3.18.4: 일반 종목 상세 모달 상단 기준일 (YYYY-MM-DD 기준 / HH:MM 시각이 있으면 함께) ===== */
+    /* ===== v3.18.5: 일반 종목 상세 모달 상단 기준일 (YYYY-MM-DD 기준 / HH:MM 시각이 있으면 함께) ===== */
     .sheet-asof { font-size: 12px; font-weight: 600; color: #64748B; line-height: 1.35; margin-top: 1px; white-space: nowrap; }
     .sheet-asof[hidden] { display: none; }
     .sheet-title-btn {
@@ -1678,7 +1678,7 @@
       line-height: 1.45;
     }
 
-    /* v3.18.4: 종목 상세 3줄 판정 카드 (밸류·점수 / 차트·모멘텀 / 전략·유의) — 연회색 배경 · 얇은 테두리 · 다크모드 대응 */
+    /* v3.18.5: 종목 상세 3줄 판정 카드 (밸류·점수 / 차트·모멘텀 / 전략·유의) — 연회색 배경 · 얇은 테두리 · 다크모드 대응 */
     .verdict-card {
       display: flex;
       flex-direction: column;
@@ -1714,7 +1714,7 @@
     .vc-dim { color: var(--quiet); font-weight: 600; }
     .vc-note { margin-top: 3px; font-size: 12px; line-height: 1.45; font-weight: 500; color: var(--quiet); }
     .vc-warn { margin-top: 3px; font-size: 12px; font-weight: 700; color: var(--amber); }
-    /* ===== v3.18.4: 종목 상세 [쉬운 말 | 원문 숫자] 토글 — 44px 터치 · 다크모드 대응 ===== */
+    /* ===== v3.18.5: 종목 상세 [쉬운 말 | 원문 숫자] 토글 — 44px 터치 · 다크모드 대응 ===== */
     .vc-mode-seg {
       display: flex;
       gap: 4px;
@@ -2326,7 +2326,7 @@
       border: 1px solid #222732;
       min-width: 0;
     }
-    /* ===== v3.18.4: 🎯 배당금월급계산기 시너지 루프 — 목표 월배당 배지 + 🧮 월 배당 계산기 역링크 ===== */
+    /* ===== v3.18.5: 🎯 배당금월급계산기 시너지 루프 — 목표 월배당 배지 + 🧮 월 배당 계산기 역링크 ===== */
     .dv-goal-card {
       margin: 0 0 12px;
       padding: 12px 14px;
@@ -2814,7 +2814,7 @@
     }
     .sync-guide-warn { color: var(--red); font-weight: 700; }
     .sync-block { display: flex; flex-direction: column; gap: 8px; background: var(--fill); border-radius: 14px; padding: 12px; }
-    /* ===== v3.18.4: 동기화 암호 보기/숨기기 (눈 아이콘 토글) ===== */
+    /* ===== v3.18.5: 동기화 암호 보기/숨기기 (눈 아이콘 토글) ===== */
     .sync-pass-wrap { position: relative; display: flex; align-items: center; width: 100%; min-width: 0; }
     .sync-pass-wrap .input { padding-right: 50px; }
     .sync-eye-btn {
@@ -2853,7 +2853,7 @@
     .sync-check input { width: 18px; height: 18px; accent-color: var(--key); flex-shrink: 0; }
     .sync-btn-row { display: flex; gap: 8px; }
     .sync-btn-row .btn-primary, .sync-btn-row .btn-ghost { flex: 1 1 0; min-height: 46px; padding: 0 10px; justify-content: center; font-size: 13.5px; white-space: normal; text-align: center; }
-    /* ===== v3.18.4: 동기화 버튼 2줄 — 지금 올리기(PC/폰/태블릿 → 서버) · 지금 내려받기(서버 → PC/폰/태블릿) ===== */
+    /* ===== v3.18.5: 동기화 버튼 2줄 — 지금 올리기(PC/폰/태블릿 → 서버) · 지금 내려받기(서버 → PC/폰/태블릿) ===== */
     .sync-btn-row .btn-primary, .sync-btn-row .btn-ghost { flex-direction: column; gap: 1px; line-height: 1.16; padding: 5px 6px; }
     .sync-btn-main { display: block; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
     .sync-btn-sub { display: block; max-width: 100%; font-size: 11px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
@@ -3969,7 +3969,7 @@
     @media (prefers-reduced-motion: reduce) {
       .azcx-fresh-btn.is-busy .azcx-fresh-ico { animation: none; }
     }
-    /* ===== v3.18.4: ⚡ 분석 요청 | 📈 차트 50:50 분할 + 인라인 RSI(14)·MACD(12, 26, 9) 차트 패널 ===== */
+    /* ===== v3.18.5: ⚡ 분석 요청 | 📈 차트 50:50 분할 + 인라인 RSI(14)·MACD(12, 26, 9) 차트 패널 ===== */
     .azcx-fresh-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
     .azcx-fresh-row .azcx-fresh-btn { min-width: 0; padding: 0 10px; gap: 6px; font-size: 13.5px; }
     html[lang="en"] .azcx-fresh-row .azcx-fresh-btn { font-size: 12.5px; gap: 5px; padding: 0 8px; }
@@ -4033,7 +4033,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 .azcx-auth-purpose .np{white-space:nowrap;}
 .azcx-auth-lead{margin:11px 0 0;font-size:12.6px;font-weight:500;line-height:1.45;color:#93a8c4;}
 .azcx-auth-lead .sub{display:block;margin-top:2px;font-size:11.6px;color:#7890ad;font-weight:500;}
-/* 소셜 원형 버튼 — v3.18.4 Phase 1: 기본 숨김 (window.AZCX_SOCIAL_LOGIN_ENABLED=true 시 노출) */
+/* 소셜 원형 버튼 — v3.18.5 Phase 1: 기본 숨김 (window.AZCX_SOCIAL_LOGIN_ENABLED=true 시 노출) */
 .azcx-auth-social{display:flex;justify-content:center;gap:28px;margin-top:22px;}
 .azcx-sbtn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;}
 .azcx-sbtn .circle{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .12s ease, box-shadow .12s ease;}
@@ -4048,7 +4048,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 .azcx-sbtn:active .circle{transform:scale(.96);}
 .azcx-sbtn:focus-visible{outline:none;}
 .azcx-sbtn:focus-visible .circle{box-shadow:0 0 0 3px rgba(52,211,153,.45), 0 10px 24px rgba(0,0,0,.3);}
-/* v3.18.4: 소셜 로그인 상태·오류 메시지 */
+/* v3.18.5: 소셜 로그인 상태·오류 메시지 */
 .azcx-auth-smsg{margin:14px 0 0;padding:10px 12px;border-radius:11px;font-size:12.6px;line-height:1.5;color:#cfe0f5;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.24);text-align:left;}
 .azcx-auth-smsg.is-err{color:#fecaca;background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.30);}
 .azcx-sbtn[disabled]{opacity:.55;cursor:wait;}
@@ -4130,7 +4130,7 @@ body:has(#azcxAuthGate:not(.hidden)){overflow:hidden;}
 #azcxInstallPill{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9000;display:none;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.28);color:#e2e8f0;font-size:11.5px;font-weight:600;backdrop-filter:blur(8px);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.3);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;}
 #azcxInstallPill.show{display:inline-flex;}
 #azcxInstallPill:active,#azcxAuthInstallBtn:active,#azcxInstallGuideClose:active{transform:scale(0.97);}
-/* v3.18.4 Phase 1: 로그인 게이트의 앱 설치 버튼은 숨김(≡ 메뉴 '앱으로 설치하기'만 노출) — #azcxAuthInstallBtn DOM은 설치 스크립트 호환용으로 유지 */
+/* v3.18.5 Phase 1: 로그인 게이트의 앱 설치 버튼은 숨김(≡ 메뉴 '앱으로 설치하기'만 노출) — #azcxAuthInstallBtn DOM은 설치 스크립트 호환용으로 유지 */
 #azcxAuthInstallBtn{display:none!important;}
 #azcxInstallGuide{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:12px;width:100%;max-width:100vw;box-sizing:border-box;background:rgba(3,7,18,0.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;}
 #azcxInstallGuide.open{display:flex;}
@@ -4296,7 +4296,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
   border-radius: 20px; border: 1px solid rgba(128, 128, 128, 0.22);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
 }
-.nsv-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: rgba(128, 128, 128, 0.45) transparent; }
+.nsv-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 10px; scroll-padding-top: 14px; scrollbar-width: thin; scrollbar-color: rgba(128, 128, 128, 0.45) transparent; }
 .nsv-body::-webkit-scrollbar { width: 5px; }
 .nsv-body::-webkit-scrollbar-track { background: transparent; }
 .nsv-body::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.45); border-radius: 999px; }
@@ -4317,9 +4317,11 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .nsv-v { margin: 0; min-width: 0; text-align: right; font-size: 13px; font-weight: 800; color: var(--text, #111214); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
 .nsv-v.up { color: var(--red, #D9383A); }
 .nsv-v.down { color: var(--blue, #1D63D8); }
-.nsv-actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 0; min-width: 0; }
+/* v3.18.5: [⚡ 분석 요청 | 📈 차트] · [쉬운 말 | 원문 숫자] 줄 아래 스크롤 영역 — 구분선과 아래 여백으로 스크롤 중 판정 줄이 버튼에 붙어 잘려 보이지 않게 */
+.nsv-actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 10px; min-width: 0; border-bottom: 1px solid rgba(128, 128, 128, 0.14); background: var(--card, #FFFFFF); }
 .nsv-actions .azcx-fresh-row { min-width: 0; }
 .nsv-actions .azcx-chart-panel { min-width: 0; }
+.nsv-actions .vc-mode-seg { flex: 0 0 auto; }
 .nsv-foot { justify-content: space-between; }
 .nsv-foot .nsp-btn.primary { flex: 1 1 auto; min-width: 0; font-size: 13px; padding: 0 12px; }
 .nsv-foot .nsp-btn.ghost { flex: 0 0 auto; min-width: 84px; }
@@ -4636,7 +4638,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             '</div>' +
             '<button type="button" class="nsp-x" id="azcxNewStockPreviewX" aria-label="' + esc(t().close) + '">×</button>' +
           '</div>' +
-          /* v3.18.4: 일반 종목 상세 모달과 같은 50:50 [⚡ 분석 요청 | 📈 차트] 줄 + 인라인 차트 패널 */
+          /* v3.18.5: 일반 종목 상세 모달과 같은 50:50 [⚡ 분석 요청 | 📈 차트] 줄 + 인라인 차트 패널 */
           '<div class="nsv-actions" id="nsvActions">' +
             '<div class="azcx-fresh-row" id="nsvFreshRow">' +
               '<button class="azcx-fresh-btn" id="nsvReRun" type="button" aria-label="분석 요청">' +
@@ -4659,6 +4661,11 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
               '</div>' +
               '<div class="azcx-chart-body" id="nsvChartBody"></div>' +
               '<div class="azcx-chart-foot" id="nsvChartFoot"></div>' +
+            '</div>' +
+            /* v3.18.5: 상세 모달과 같은 [쉬운 말 | 원문 숫자] 토글 — 같은 localStorage(azcx_detail_mode) 공유 · KO 에서만 표시 */
+            '<div class="vc-mode-seg nsv-mode-seg" id="nsvModeSeg" role="group" aria-label="상세 표시 방식">' +
+              '<button class="vc-mode-btn is-on" type="button" data-vc-mode="plain" aria-pressed="true">쉬운 말</button>' +
+              '<button class="vc-mode-btn" type="button" data-vc-mode="raw" aria-pressed="false">원문 숫자</button>' +
             '</div>' +
           '</div>' +
           '<div class="nsv-body" id="azcxNewStockPreviewBody"></div>' +
@@ -4901,7 +4908,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     return s;
   }
   function sameTicker(a, b) { return !!a && !!b && baseTk(a) === baseTk(b); }
-  /* v3.18.4 — 데이터 문구의 투자권유 표현을 건조한 사실 표현으로 정리 (표시·저장 정규화 · 원본 필드명은 그대로) */
+  /* v3.18.5 — 데이터 문구의 투자권유 표현을 건조한 사실 표현으로 정리 (표시·저장 정규화 · 원본 필드명은 그대로) */
   function azcxDryText(v) {
     var t = (v === null || v === undefined) ? "" : String(v);
     if (!t) return t;
@@ -5016,6 +5023,57 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     if (!value) return "";
     return '<div class="nsv-row"><dt class="nsv-k">' + esc(label) + '</dt><dd class="nsv-v' + (cls ? " " + cls : "") + '">' + esc(value) + '</dd></div>';
   }
+  /* v3.18.5: 신규 종목 상세 미리보기 [쉬운 말 | 원문 숫자] — 상세 모달(azcxRenderVerdictCard)과 같은 헬퍼(window.azcxDetailPlain)를 그대로 쓴다
+     · KO `쉬운 말` 에서만 변환 · `원문 숫자`(raw) · EN · JA 는 기존 표시 그대로
+     · 모드 저장은 상세 모달과 같은 localStorage(azcx_detail_mode) 하나만 사용 */
+  function pvPlainApi() {
+    return (typeof window.azcxDetailPlain === "object" && window.azcxDetailPlain) ? window.azcxDetailPlain : null;
+  }
+  function pvModeNow() {
+    var API = pvPlainApi();
+    try { if (API && typeof API.mode === "function") return API.mode() === "raw" ? "raw" : "plain"; } catch (e) {}
+    return "plain";
+  }
+  function pvPaintModeSeg(mode) {
+    var seg = document.getElementById("nsvModeSeg");
+    if (!seg) return;
+    var API = pvPlainApi();
+    var show = (curLang() === "ko") && !!API;
+    seg.style.display = show ? "" : "none";
+    if (!show || typeof API.txt !== "function") return;
+    var PL = API.txt();
+    seg.setAttribute("aria-label", PL.aria);
+    var btns = seg.querySelectorAll("[data-vc-mode]");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var m = b.getAttribute("data-vc-mode") === "raw" ? "raw" : "plain";
+      b.textContent = m === "raw" ? PL.raw : PL.plain;
+      var on = (m === (mode === "raw" ? "raw" : "plain"));
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (!b.__azcxNsvModeBound) {
+        b.__azcxNsvModeBound = true;
+        b.addEventListener("click", function () {
+          var next = this.getAttribute("data-vc-mode") === "raw" ? "raw" : "plain";
+          if (typeof window.azcxDetailSetMode === "function") window.azcxDetailSetMode(next);
+          else { try { localStorage.setItem("azcx_detail_mode", next); } catch (e) {} renderPreview(); }
+        });
+      }
+    }
+  }
+  function pvPlainMomentum(raw) {
+    var API = pvPlainApi();
+    if (!API) return raw;
+    var PL = API.txt();
+    var mo = API.parseMomentum(raw);
+    var seg = [];
+    if (mo.grade) { var gWord = API.timingWord(mo.grade, PL); seg.push(gWord || mo.grade); }
+    if (mo.trend) { var tr = API.trend(mo.trend, PL); if (tr) seg.push(tr); }
+    if (mo.rsi) { var rsiW = API.rsi(mo.rsi, PL); if (rsiW) seg.push(PL.rsiLbl + PL.colon + rsiW); }
+    if (mo.macd) { var macdW = API.macd(mo.macd, PL); seg.push(macdW ? (PL.macdLbl + PL.colon + macdW) : ("MACD " + mo.macd)); }
+    if (mo.r2) seg.push(PL.r2Lbl + PL.colon + API.r2(mo.r2, PL));
+    return seg.length ? seg.join(" · ") : API.abbr(raw);
+  }
   function renderPreview() {
     var p = state.preview;
     if (!p || !ensureDom()) return;
@@ -5037,27 +5095,41 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     if (xBtn) xBtn.setAttribute("aria-label", d.close);
     if (!body) return;
     var lg = leagueOf(p);
+    var API = pvPlainApi();
+    var mode = pvModeNow();
+    try { pvPaintModeSeg(mode); } catch (eMode) {}
+    /* v3.18.5: KO `쉬운 말` 에서만 변환 · 원문 숫자(raw) · EN · JA 는 기존 표시 그대로 */
+    var koPlain = !!(API && curLang() === "ko" && mode !== "raw");
+    var PL = koPlain ? API.txt() : null;
+    var verdictHtml = esc(p.verdict);
+    if (p.verdict && koPlain) verdictHtml = API.dcaHtml(API.abbr(API.verdict(p.verdict, PL)));
     var html = '<div class="nsv-hero"><div class="nsv-hero-top">' +
       (p.score ? '<span class="nsv-score-wrap"><span class="nsv-score-lbl">' + esc(d.pvScoreLbl) + '</span><span class="score-pill ' + gradeClass(p.grade) + ' nsv-score">' + esc(String(p.score)) + (p.grade ? ' ' + esc(p.grade) : '') + '</span></span>' : '') +
       ((typeof window.azcxOverheatBadgeHtml === "function") ? window.azcxOverheatBadgeHtml(p) : "") +
       (lg ? '<span class="nsp-league nsp-lg-' + lg + '">' + esc(leagueText(lg)) + '</span>' : '') +
       '</div>' +
-      (p.verdict ? '<div class="nsv-verdict"><span class="nsv-verdict-label">' + esc(d.pvVerdict) + '</span><div class="nsv-verdict-txt">' + esc(p.verdict) + '</div></div>' : '') +
+      (p.verdict ? '<div class="nsv-verdict"><span class="nsv-verdict-label">' + esc(d.pvVerdict) + '</span><div class="nsv-verdict-txt">' + verdictHtml + '</div></div>' : '') +
       '</div>';
     var rows = "";
     rows += previewRowHtml(d.pvPrice, p.price);
     rows += previewRowHtml(d.pvFair, p.fair);
     if (p.upside !== null && isFinite(p.upside)) rows += previewRowHtml(d.pvUpside, (p.upside > 0 ? "+" : "") + p.upside.toFixed(1) + "%", p.upside > 0 ? "up" : (p.upside < 0 ? "down" : ""));
-    rows += previewRowHtml(d.pvYield, p.yieldStr);
+    rows += previewRowHtml(d.pvYield, koPlain ? API.abbr(p.yieldStr) : p.yieldStr);
     rows += previewRowHtml(d.pvProfile, p.profile);
-    rows += previewRowHtml(d.pvGrowth, p.growth);
-    rows += previewRowHtml(d.pvTenbagger, p.tenbagger);
-    rows += previewRowHtml(d.pvKind, p.kind);
-    rows += previewRowHtml(d.pvMomentum, p.momentum);
+    rows += previewRowHtml(d.pvGrowth, koPlain ? API.abbr(p.growth) : p.growth);
+    rows += previewRowHtml(koPlain ? (PL.tenbagger || d.pvTenbagger) : d.pvTenbagger, koPlain ? API.abbr(p.tenbagger) : p.tenbagger);
+    rows += previewRowHtml(koPlain ? PL.kindLbl : d.pvKind, koPlain ? (API.kindWord(p.kind, PL) || API.abbr(p.kind)) : p.kind);
+    rows += previewRowHtml(koPlain ? PL.timingLbl : d.pvMomentum, koPlain ? pvPlainMomentum(p.momentum) : p.momentum);
     rows += previewRowHtml(d.pvSector, p.category);
-    rows += previewRowHtml(d.pvTax, p.taxNote);
+    rows += previewRowHtml(d.pvTax, koPlain ? API.abbr(p.taxNote) : p.taxNote);
     if (rows) html += '<dl class="nsv-list">' + rows + '</dl>';
     body.innerHTML = html;
+    body.querySelectorAll(".dca-trigger").forEach(function (el) {
+      el.addEventListener("click", function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        try { if (API && typeof API.openDca === "function") API.openDca(); } catch (eD) {}
+      });
+    });
   }
   function openPreview(tk, row, source) {
     var info = buildPrevInfo(tk, row);
@@ -5069,6 +5141,8 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     state.previewLastFocus = document.activeElement;
     pv.classList.add("open");
     pv.setAttribute("aria-hidden", "false");
+    /* v3.18.5: 이전에 스크롤한 위치가 남아 맨 위 판정 줄이 버튼 아래에 걸려 보이던 문제 — 열 때 항상 맨 위에서 시작 */
+    try { var pvBody = document.getElementById("azcxNewStockPreviewBody"); if (pvBody) pvBody.scrollTop = 0; } catch (eS) {}
     try { document.documentElement.classList.add("azcx-nsv-modal-open"); } catch (e) {}
     try { if (typeof window.azcxNsvOnOpen === "function") window.azcxNsvOnOpen(info); } catch (e0) {}
     track("new_stocks_preview_view", { ticker: info.ticker, source: source || "", score: info.score });
@@ -5349,7 +5423,9 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     getBatch: function () { return state.batch; },
     preview: function (ticker) { openPreview(ticker, null, "api"); },
     isPreviewOpen: function () { return !!state.preview; },
-    /* v3.18.4: 미리보기 모달 [⚡ 분석 요청] — 현재 미리보기 정보 조회 + 최신 quote 반영 */
+    /* v3.18.5: 상세 모달의 [쉬운 말 | 원문 숫자] 토글이 바뀌면 미리보기도 같은 모드로 다시 그림 */
+    repaintPreview: function () { if (state.preview) { try { renderPreview(); } catch (e) {} } },
+    /* v3.18.5: 미리보기 모달 [⚡ 분석 요청] — 현재 미리보기 정보 조회 + 최신 quote 반영 */
     getPreview: function () { return state.preview ? Object.assign({}, state.preview) : null; },
     applyLiveQuote: function (live) {
       if (!state.preview || !live) return false;
@@ -5451,7 +5527,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .hb-gmore:active { transform: scale(0.97); }
 
 /* ===== v3.10.0: 중앙 통합 검색 — 리그 전체 리스트 · 해바 즉답 인라인 카드 ===== */
-/* v3.18.4: 우측 하단 플로팅 해바 도우미 버튼 복원 — 로그아웃 알약(bottom 12px) 위 bottom 56px 에 떠서 겹침 0 */
+/* v3.18.5: 우측 하단 플로팅 해바 도우미 버튼 복원 — 로그아웃 알약(bottom 12px) 위 bottom 56px 에 떠서 겹침 0 */
 .azcx-ia { position: relative; margin: 2px 0 10px; padding: 12px 14px 13px; border-radius: 16px; border: 1.5px solid rgba(128,128,128,0.25); background: var(--card); color: var(--text); }
 .azcx-ia[hidden] { display: none !important; }
 .azcx-ia-head { display: flex; align-items: center; gap: 6px; min-height: 22px; padding-right: 42px; margin-bottom: 4px; }
@@ -5483,7 +5559,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
   #searchInput::placeholder { font-size: 11px; letter-spacing: -0.01em; }
 }
 
-/* ===== v3.18.4: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 카드 3장 + 3단 리그 전체 리스트 ===== */
+/* ===== v3.18.5: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 카드 3장 + 3단 리그 전체 리스트 ===== */
 .tab-btn .tab-ico { line-height: 1; }
 .lgp-wrap { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .lgp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; padding: 2px 4px 0; }
@@ -5516,7 +5592,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .lgp-champ-delta { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lgp-champ-delta .delta-line { font-size: 11px; }
 .lgp-champ-tie { font-size: 10.5px; font-weight: 700; color: var(--quiet); line-height: 1.2; white-space: nowrap; }
-/* ===== v3.18.4: 🏆 리그 탭 3개군 교차 필터 툴바 — v3.18.4 순서: 1군 범위(파란색) | 2군 리그(짙은 남색) | 3군 신호·토글(초록색) · 모바일 1줄 가로 스크롤 ===== */
+/* ===== v3.18.5: 🏆 리그 탭 3개군 교차 필터 툴바 — v3.18.5 순서: 1군 범위(파란색) | 2군 리그(짙은 남색) | 3군 신호·토글(초록색) · 모바일 1줄 가로 스크롤 ===== */
 .lgp-chips {
   display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
   min-width: 0; overflow-x: auto; overflow-y: hidden;
@@ -5578,7 +5654,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
   .lgp-champ-rank { font-size: 10px; }
 }
 
-/* ===== v3.18.4: 📊 종목 탭 3개군 교차 필터 툴바 — 1군 범위(짙은 남색) | 2군 조건·토글(에메랄드) | 3군 시장(회색→진함) · 모바일 1줄 가로 스크롤 ===== */
+/* ===== v3.18.5: 📊 종목 탭 3개군 교차 필터 툴바 — 1군 범위(짙은 남색) | 2군 조건·토글(에메랄드) | 3군 시장(회색→진함) · 모바일 1줄 가로 스크롤 ===== */
 .stf-chips {
   display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
   min-width: 0; overflow-x: auto; overflow-y: hidden;
@@ -5595,7 +5671,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .stf-chips:hover::-webkit-scrollbar-thumb, .stf-chips:focus-within::-webkit-scrollbar-thumb { background: rgba(100,116,139,.65); }
 .stf-chips.is-scrolling::-webkit-scrollbar-thumb { background: rgba(148,163,184,.75); }
 .stf-chips.is-scroll { -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 24px), transparent 100%); }
-/* v3.18.4: 넓은 화면(641px↑)에서는 필터 칩이 2줄로 접혀도 전부 보이게 — 640px 이하 모바일은 §17 1줄 가로 스크롤 그대로 */
+/* v3.18.5: 넓은 화면(641px↑)에서는 필터 칩이 2줄로 접혀도 전부 보이게 — 640px 이하 모바일은 §17 1줄 가로 스크롤 그대로 */
 @media (min-width: 641px) {
   .stf-chips, .lgp-chips { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
 }
@@ -5616,7 +5692,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .chip.stf-chip.active { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
 .stf-subchip, .stf-ligchip, .stf-mktchip { font-size: 12.5px; padding: 0 11px; }
 .stf-subchip.active { background: #059669; border-color: #059669; color: #FFFFFF; font-weight: 700; }
-/* v3.18.4: 📊 종목 탭 리그 필터(국대·1부·2부) — 🏆 리그 탭의 리그 선택과 같은 파란색 */
+/* v3.18.5: 📊 종목 탭 리그 필터(국대·1부·2부) — 🏆 리그 탭의 리그 선택과 같은 파란색 */
 .stf-ligchip.active { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; font-weight: 700; }
 .stf-mktchip.active { background: #334155; border-color: #334155; color: #FFFFFF; font-weight: 700; }
 .stf-chip .stf-cnt, .stf-subchip .stf-cnt, .stf-ligchip .stf-cnt, .stf-mktchip .stf-cnt { margin-left: 4px; font-variant-numeric: tabular-nums; font-weight: 700; }
@@ -5630,7 +5706,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 .stf-reset-btn:active { transform: scale(0.97); }
 .stf-reset-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 1px; }
 
-/* ===== v3.18.4: 2027 자산 액션 플랜 — 항목 수정(✏️) 버튼 · 인라인 편집 폼 ===== */
+/* ===== v3.18.5: 2027 자산 액션 플랜 — 항목 수정(✏️) 버튼 · 인라인 편집 폼 ===== */
 .plan-row-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 .plan-row-actions .plan-edit,
 .plan-row-actions .plan-del {
@@ -5978,7 +6054,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (!s || !s.ticker) return;
       var k = baseTk(s.ticker);
       if (idx[k] !== undefined) {
-        /* v3.18.4: 최신 평가일 우선 → 같으면 점수 높은 순 */
+        /* v3.18.5: 최신 평가일 우선 → 같으면 점수 높은 순 */
         var cur = out[idx[k]];
         var dn = liveDate(s), dc = liveDate(cur);
         if (dn !== dc) { if (dn > dc) out[idx[k]] = s; return; }
@@ -6677,7 +6753,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </a>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:nowrap;min-width:0;">
             <h1 class="hero-title" id="heroTitleText" style="line-height:1.15;">AZC X Pro</h1>
-            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.18.4</p>
+            <p class="hero-sub" style="margin:0;white-space:nowrap;line-height:1.15;">v3.18.5</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -6728,7 +6804,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       </div>
     </section>
 
-  <!-- v3.18.4: 평균 카드 풍선 설명(팝오버) -->
+  <!-- v3.18.5: 평균 카드 풍선 설명(팝오버) -->
   <div class="kpi-pop" id="kpiAvgPop" role="tooltip" hidden></div>
 
     <!-- Nav -->
@@ -6774,7 +6850,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
               <button class="chip stf-chip" data-filter="holding" type="button" id="chipHolding" aria-pressed="false"><span class="stf-lbl">보유</span><span class="stf-cnt"> (0)</span></button>
             </div>
             <span class="stf-sep" aria-hidden="true"></span>
-            <!-- v3.18.4: 2군 리그 필터 — 🏆 리그 탭과 같은 3단 리그 판별(국대 · 1부 · 2부) · 하나만 선택 · 다시 누르면 해제 -->
+            <!-- v3.18.5: 2군 리그 필터 — 🏆 리그 탭과 같은 3단 리그 판별(국대 · 1부 · 2부) · 하나만 선택 · 다시 누르면 해제 -->
             <div class="stf-grp stf-grp-league" role="group" aria-label="리그 선택 (다시 누르면 해제)">
               <button class="chip stf-ligchip" data-filter="lg-top" type="button" id="chipLgNat" aria-pressed="false"><span class="stf-lbl">국대</span><span class="stf-cnt"> (0)</span></button>
               <button class="chip stf-ligchip" data-filter="lg-l1" type="button" id="chipLg1" aria-pressed="false"><span class="stf-lbl">1부</span><span class="stf-cnt"> (0)</span></button>
@@ -6806,7 +6882,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       </div>
     </section>
 
-    <!-- Panel: 🏆 리그 (v3.18.4) — 오늘의 리그별 1위 챔피언 3장 + 3단 리그 전체 리스트 -->
+    <!-- Panel: 🏆 리그 (v3.18.5) — 오늘의 리그별 1위 챔피언 3장 + 3단 리그 전체 리스트 -->
     <section class="panel" id="panel-league">
       <div class="lgp-wrap" id="leaguePanelWrap">
         <div class="lgp-head">
@@ -6835,7 +6911,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     </section>
 
     <section class="panel" id="panel-dividend">
-      <!-- v3.18.4: 계산기에서 넘어온 목표 월배당 배지 (?tab=dividend&goal=&yield= 없으면 hidden 그대로) -->
+      <!-- v3.18.5: 계산기에서 넘어온 목표 월배당 배지 (?tab=dividend&goal=&yield= 없으면 hidden 그대로) -->
       <div class="dv-goal-card" id="dvGoalCard" hidden></div>
       <div class="an-card" id="dividendCardWrap"></div>
     </section>
@@ -7533,7 +7609,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
             <div>
               <div class="tr-menu-title" id="menuRefreshTitle">🔄 최신 버전 새로고침</div>
-              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.18.4 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
+              <div class="tr-menu-sub" id="menuRefreshSub">현재 v3.18.5 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)</div>
             </div>
           </div>
           <span class="sheet-title-chev" aria-hidden="true">›</span>
@@ -7631,7 +7707,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         <div class="tr-sub-box open" style="gap:8px;margin-top:4px;">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
             <div class="tr-menu-title">실시간 AZC X 연동</div>
-            <span class="card-cap" id="liveSyncCount">v3.18.4 · 연결 확인 중</span>
+            <span class="card-cap" id="liveSyncCount">v3.18.5 · 연결 확인 중</span>
           </div>
           <div class="card-cap" style="line-height:1.45;">AZC X 최신 점수·등급·프로파일을 실시간으로 불러옵니다. 목록에 없는 종목은 분석 요청이 자동 접수됩니다.</div>
           <div class="card-cap" id="liveSyncStatus" style="line-height:1.45;">마지막 동기화: 기록 없음</div>
@@ -7800,7 +7876,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       <div class="pk-refresh-card" id="pkRefreshCard">
         <button class="pk-refresh-btn" id="btnHelperRefresh" type="button">
           <span class="pk-refresh-title" id="pkRefreshTitle">🔄 최신 버전 새로고침</span>
-          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.18.4 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
+          <span class="pk-refresh-sub" id="pkRefreshSub">현재 v3.18.5 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지</span>
         </button>
         <div class="pk-refresh-status" id="pkRefreshStatus" role="status" aria-live="polite" hidden></div>
       </div>
@@ -7870,8 +7946,8 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     const AZCX_QUOTES_KEY = "azcx_live_quotes";
     const AZCX_HISTORY_KEY = "dash_score_history";
     const AZCX_PLAN_KEY = "azcx_plan_v3";
-    var azcxPlanEditIdx = -1; /* v3.18.4: 2027 플랜 인라인 편집 중인 항목 인덱스 (-1 = 없음) */
-    var azcxPlanEditDraft = null; /* v3.18.4: 편집 중 다른 항목 삭제(재렌더) 시 입력 중인 제목·메모 임시 보존 */
+    var azcxPlanEditIdx = -1; /* v3.18.5: 2027 플랜 인라인 편집 중인 항목 인덱스 (-1 = 없음) */
+    var azcxPlanEditDraft = null; /* v3.18.5: 편집 중 다른 항목 삭제(재렌더) 시 입력 중인 제목·메모 임시 보존 */
     const AZCX_DEFAULT_PLAN = [
       { id: "p1", text: "분기 1회 리밸런싱 — 목표 비중과 5%p 이상 어긋난 종목 점검", memo: "매 분기 첫 주 · AI·기술주 비중 40% 이내 유지", done: false },
       { id: "p2", text: "배당·분배금 재투자 — 받은 배당으로 DCA 분할매수", memo: "분배금은 코어 지수 ETF·우량주에 정기 매수", done: false },
@@ -7893,7 +7969,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       s = s.replace(/[^A-Z0-9.]/g, "");
       s = s.replace(/^\.+|\.+$/g, "");
       s = s.replace(/\.(KS|KQ)$/, "");
-      if (/^\d{1,5}$/.test(s)) s = ("00000" + s).slice(-6); /* v3.18.4: 5자리 코드 zero-pad 통일 */
+      if (/^\d{1,5}$/.test(s)) s = ("00000" + s).slice(-6); /* v3.18.5: 5자리 코드 zero-pad 통일 */
       return s;
     }
     function azcxLeagueNormDate(d) {
@@ -8021,7 +8097,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     window.azcxLeagueOfStock = azcxLeagueOfStock;
     window.azcxLeaguePool = azcxLeaguePool;
 
-    /* ===== v3.18.4: 공통 티커 정규화 키 (매칭·중복제거 전용 — 화면 표시·링크용 원본 티커는 유지) =====
+    /* ===== v3.18.5: 공통 티커 정규화 키 (매칭·중복제거 전용 — 화면 표시·링크용 원본 티커는 유지) =====
        이모지(✅·⚠️ 등)·공백 제거 → 대문자 → 괄호 부기 제거('449450 (KDEF)'→'449450') → .KS/.KQ 접미사 제거
        → 숫자만 1~5자리면 6자리 zero-pad ('35420'→'035420')
        예: '035420.KS' · '35420' · '035420' → 모두 '035420' / '005930.KS' → '005930' / '7752.T' → '7752.T' / 'PBR.A' → 'PBR.A' */
@@ -8136,7 +8212,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return null;
     }
 
-    /* v3.18.4: 같은 종목이 '035420' · '035420.KS' · '35420' 처럼 여러 표기로 섞여 있어도
+    /* v3.18.5: 같은 종목이 '035420' · '035420.KS' · '35420' 처럼 여러 표기로 섞여 있어도
        azcxNormTickerKey 기준 1개만 남긴다 — 최신 평가일 우선 → 점수 높은 순 → 정규화 키와 같은 표기 우선 */
     function azcxPickNewerLive(a, b) {
       if (!a) return b;
@@ -8190,7 +8266,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     function applyLiveCatalogToStocks(payload) {
       if (!payload || !Array.isArray(payload.stocks) || !payload.stocks.length) return 0;
       try { if (typeof azcxMigrateSavedTickers === "function") azcxMigrateSavedTickers(true); } catch (e) {}
-      /* v3.18.4: 정규화 키(azcxNormTickerKey) 기준 병합 + 같은 키 중복은 최신 평가일 우선 (035420.KS ← 035420 2026-12-31) */
+      /* v3.18.5: 정규화 키(azcxNormTickerKey) 기준 병합 + 같은 키 중복은 최신 평가일 우선 (035420.KS ← 035420 2026-12-31) */
       const byTk = {};
       payload.stocks.forEach(s => {
         if (!s || !s.ticker) return;
@@ -8223,7 +8299,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const cat = loadLiveCatalog();
       const cntEl = document.getElementById("liveSyncCount");
       const stEl = document.getElementById("liveSyncStatus");
-      if (cntEl) cntEl.textContent = cat ? `v3.18.4 · ${cat.count || cat.stocks.length}종목` : "v3.18.4 · 오프라인";
+      if (cntEl) cntEl.textContent = cat ? `v3.18.5 · ${cat.count || cat.stocks.length}종목` : "v3.18.5 · 오프라인";
       if (stEl) {
         if (extra) stEl.textContent = extra;
         else if (cat) stEl.textContent = `마지막 동기화: ${cat.updatedAt || cat.fetchedAt || "-"} · ${cat.count || cat.stocks.length}종목${cat.totalRows ? " · 누적 " + cat.totalRows + "행" : ""}`;
@@ -8424,7 +8500,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return "요청이 접수되었습니다. 분석이 완료되면 앱 내 팝업 또는 상단 알림으로 알려 드립니다.";
     }
 
-    /* ===== v3.18.4: ⚡ 분석 요청 — 스마트 통합 버튼 (재요청 기준일 7일 → 3일) =====
+    /* ===== v3.18.5: ⚡ 분석 요청 — 스마트 통합 버튼 (재요청 기준일 7일 → 3일) =====
        · 클릭 → 시트 최신 데이터(?action=quote) 확인
        · 최근 3일 이내 즉시 반영 · 3일 초과 시 자동 접수
        · 3일이 지났거나 미등록이면 자동 분석 요청 접수(Requested_Tickers)
@@ -8650,7 +8726,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return { empty: false, items, basis, basisEn, total: useValue ? Math.round(Number(hv.total || 0)) : 0, count: stocks.length, useValue };
     }
 
-    /* ===== v3.18.4: 💾 위험요인 스냅샷 · 📷 PNG 이미지 저장 · 월별 이력/직전 달 비교 =====
+    /* ===== v3.18.5: 💾 위험요인 스냅샷 · 📷 PNG 이미지 저장 · 월별 이력/직전 달 비교 =====
        · 저장소: localStorage "dash_risk_snapshots" — 이번 달(YYYY-MM) 키만 갱신하고 이전 월 키는 그대로 병합 보존
        · 저장 구조: { "YYYY-MM": { ym, savedAt, total, count, basis, basisEn, riskSub, risks:[{key,label,labelEn,pct,pctEn,w,cap,capEn,rx,rxEn,count}] } }
        · 기존(2026-12) 스냅샷의 risks[{label,pct,w,cap,rx}] + riskSub/riskFooter 형식도 그대로 읽어 표시
@@ -8707,7 +8783,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       };
     }
 
-    /* ===== v3.18.4: 💾 스냅샷 · 📷 이미지 저장 버튼 풍선 설명 =====
+    /* ===== v3.18.5: 💾 스냅샷 · 📷 이미지 저장 버튼 풍선 설명 =====
        · PC: 버튼에 마우스 올리면(hover) · 키보드 포커스(:focus-visible) → 어두운 말풍선을 버튼 아래·우측 정렬로 즉시 표시
          (hover 중에는 같은 문구의 title 네이티브 툴팁이 겹쳐 뜨지 않도록 title 을 잠시 data-risk-ttl 로 옮겨 두고, 벗어나면 되돌린다)
        · 모바일(≤640px): 버튼 옆 ? 아이콘을 탭하면 두 버튼의 차이를 한눈에 보여 주는 말풍선 팝오버 — 바깥 탭 · Esc 로 닫힘
@@ -8849,7 +8925,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }
     }
 
-    /* v3.18.4: 항목별 맞춤 임계치 — top(최대 단일 종목 집중도) 15% / 25% · low(D/F·저점수) 0% / 20% · fx·income·aiTech 는 기존 40% / 65% 유지 */
+    /* v3.18.5: 항목별 맞춤 임계치 — top(최대 단일 종목 집중도) 15% / 25% · low(D/F·저점수) 0% / 20% · fx·income·aiTech 는 기존 40% / 65% 유지 */
     function azcxRiskToneMeta(w, lang, key) {
       const en = (lang === "en");
       const wv = Number(w) || 0;
@@ -9259,11 +9335,11 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     const SEED_STOCKS = [];
 
 
-    let currentFilter = "all"; /* v3.18.4: 1군 범위 "all" | "holding" (이름 유지 — 상단 KPI·자동 교대 동기화 호환) */
+    let currentFilter = "all"; /* v3.18.5: 1군 범위 "all" | "holding" (이름 유지 — 상단 KPI·자동 교대 동기화 호환) */
     let currentProfileFilter = "";
     let currentGradeCycle = 0; // 0: A등급↑, 1: B등급, 2: C등급, 3: D/F등급
     const GRADE_CYCLE_LABELS = ["A등급↑", "B등급", "C등급", "D/F등급"];
-    /* ===== v3.18.4: 📊 종목 탭 3개군 교차 필터 =====
+    /* ===== v3.18.5: 📊 종목 탭 3개군 교차 필터 =====
        · 1군 범위(단일): 전체 | 보유 → currentFilter "all" | "holding"
        · 2군 리그(하나만 또는 해제): 국대 | 1부 | 2부 → azcxStockLeague "" | "top" | "l1" | "l2" (azcxLeagueOfStock — 🏆 리그 탭과 같은 판별)
        · 3군 조건(다중·개별 ON/OFF): 강력매수 · ±5점 · 등급(▾ 드롭다운) · 관심체크 → azcxStockConds
@@ -9271,9 +9347,9 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
        · 교차 연산: 범위 AND (리그를 골랐으면 그 리그만) AND (켜진 조건 전부) AND (시장을 골랐으면 그 시장만) → azcxStockMatch */
     var azcxStockConds = { strong: false, delta5: false, grade: false, starred: false };
     var azcxStockMarket = "";
-    /* v3.18.4: 2군 리그 필터 — ""(전체) | "top"(국대) | "l1"(1부) | "l2"(2부) · 하나만 선택 · 다시 누르면 해제 */
+    /* v3.18.5: 2군 리그 필터 — ""(전체) | "top"(국대) | "l1"(1부) | "l2"(2부) · 하나만 선택 · 다시 누르면 해제 */
     var azcxStockLeague = "";
-    var azcxStockLeagueLc = null; /* v3.18.4: 종목 탭 렌더 1회당 리그 컷오프 1회 계산 캐시 (renderStocks 시작에서 초기화) */
+    var azcxStockLeagueLc = null; /* v3.18.5: 종목 탭 렌더 1회당 리그 컷오프 1회 계산 캐시 (renderStocks 시작에서 초기화) */
     var AZCX_STK_TXT = {
       ko: { all: "전체", holding: "보유", strong: "강력매수", delta5: "±5점", grade: ["A등급↑", "B등급", "C등급", "D/F등급"], starred: "관심체크", us: "미국", kr: "한국·ETF", empty: "조건에 맞는 종목이 없어요", reset: "필터 초기화", scopeAria: "범위 선택", leagueAria: "리그 선택 (다시 누르면 해제)", condAria: "조건 선택 (여러 개 가능)", mktAria: "시장 선택", lgNat: "국대", lg1: "1부", lg2: "2부" },
       en: { all: "All", holding: "Holding", strong: "Strong Buy", delta5: "±5pt", grade: ["Grade A↑", "Grade B", "Grade C", "Grade D/F"], starred: "Watchlist", us: "US", kr: "KR·ETF", empty: "No stocks match these filters", reset: "Reset filters", scopeAria: "Scope", leagueAria: "League (tap again to clear)", condAria: "Filters (multiple)", mktAria: "Market", lgNat: "National", lg1: "League 1", lg2: "League 2" },
@@ -9291,7 +9367,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     function azcxStockCondsActive() {
       return !!(azcxStockConds.strong || azcxStockConds.delta5 || azcxStockConds.grade || azcxStockConds.starred || azcxStockMarket || azcxStockLeague);
     }
-    /* v3.18.4: 📊 종목 탭 리그 필터 판별 — 🏆 리그 탭이 쓰는 azcxLeagueOfStock(국대 "top" · 1부 "l1" · 2부 "l2" · 60점 미만 "")을 그대로 사용
+    /* v3.18.5: 📊 종목 탭 리그 필터 판별 — 🏆 리그 탭이 쓰는 azcxLeagueOfStock(국대 "top" · 1부 "l1" · 2부 "l2" · 60점 미만 "")을 그대로 사용
        → 두 탭의 리그 분류·숫자가 100% 같은 기준 · 컷오프는 렌더 1회만 계산해 재사용 */
     function azcxStockLeagueCutoffs() {
       if (!azcxStockLeagueLc) {
@@ -9466,7 +9542,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       pop.querySelectorAll("button[data-gidx]").forEach(btn => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.gidx);
-          /* v3.18.4: 등급 조건 토글 — 이미 켜진 등급을 한 번 더 누르면 해제 */
+          /* v3.18.5: 등급 조건 토글 — 이미 켜진 등급을 한 번 더 누르면 해제 */
           if (azcxStockConds.grade && currentGradeCycle === idx) {
             azcxStockConds.grade = false;
           } else {
@@ -9556,7 +9632,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return isPendingProfile(profileStr) ? pendingAnalysisLabel() : profileStr;
     }
     let activeTicker = null;
-    /* ===== v3.18.4: 종목 상세 공용 열기 — 내 목록(localStorage)에 있으면 저장본, 없으면 AZCx_Master 라이브 최신값으로
+    /* ===== v3.18.5: 종목 상세 공용 열기 — 내 목록(localStorage)에 있으면 저장본, 없으면 AZCx_Master 라이브 최신값으로
        '미리보기 상세'(3줄 판정 카드 · 50:50 분석 요청/차트 버튼 포함)를 즉시 연다. 저장값은 건드리지 않는다. ===== */
     let _azcxDetailPreview = null;
     function azcxDetailIsPreview(ticker) {
@@ -9679,7 +9755,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return `${open("delta-flat")}${pfx}0</span>`;
     }
 
-    /* ===== v3.18.4: [과열 주의] 배지 — 모멘텀 과열 제어(v2.7.0 ③) · 표시 전용(점수는 절대 깎지 않음) =====
+    /* ===== v3.18.5: [과열 주의] 배지 — 모멘텀 과열 제어(v2.7.0 ③) · 표시 전용(점수는 절대 깎지 않음) =====
        · 조건: 전월비 Δ >= +5점 AND RSI(14) >= 70 → azcxIsOverheat(stock) === true
        · RSI 는 전용 필드(rsi · rsi14 · rsiValue) 우선, 없으면 momentum 문자열의 'RSI 00.0' 안전 파싱
        · 문구: KO '과열 주의' / EN 'Overheated' (JA 는 §16 대로 EN 폴백) */
@@ -9746,7 +9822,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     /* ===== v3.10.0: 🔄 최신 버전 새로고침 (Force Refresh) — SW 캐시만 비우고 새 버전으로 다시 열기
        · localStorage · IndexedDB 는 절대 건드리지 않음 (보유종목·설정·동기화 데이터 100% 유지)
        · alert/confirm/prompt 없이 인앱 상태 문구 + 토스트만 사용 ===== */
-    var AZCX_APP_VERSION = "v3.18.4";
+    var AZCX_APP_VERSION = "v3.18.5";
     var azcxRefreshBusy = false;
     function azcxRefreshSetStatus(text) {
       var st = document.getElementById("pkRefreshStatus");
@@ -9818,7 +9894,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const text = String(s.prevDate || s.date || s.memo || "");
       const m = text.match(/(\d{4}-\d{2}-\d{2})/);
       let latest = m ? m[1] : "";
-      /* v3.18.4: 정규화 티커 키로 시트 최신 평가일도 함께 확인 — 저장값이 옛 표기(035420.KS)여도 최신 평가가 있으면 경과 아님 */
+      /* v3.18.5: 정규화 티커 키로 시트 최신 평가일도 함께 확인 — 저장값이 옛 표기(035420.KS)여도 최신 평가가 있으면 경과 아님 */
       try {
         const live = (typeof azcxFindLiveByNorm === "function") ? azcxFindLiveByNorm(s.ticker) : null;
         const lm = live ? String(live.date || "").match(/(\d{4}-\d{2}-\d{2})/) : null;
@@ -9836,7 +9912,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       return Number(s.score) > 80 || g.startsWith("S") || g.startsWith("A");
     }
 
-    /* ===== v3.18.4: PS/P3/PX/PY 프로파일 탭 개수 — 현재 필터 연동 =====
+    /* ===== v3.18.5: PS/P3/PX/PY 프로파일 탭 개수 — 현재 필터 연동 =====
        · 개수 기준 = 현재 선택된 필터(전체/보유/강력매수/±5점/A등급↑/미국/한국·ETF/관심체크)가 적용된 종목 집합
        · 프로파일 탭(PS/P3/PX/PY) 자체 선택은 개수에 영향 없음(선택 중에도 나머지 탭 개수 유지)
        · 0개인 탭도 'PS (0)'처럼 정확히 표시 · 10초 전체↔보유 자동 교대 때 상단 카드와 함께 전환 */
@@ -9856,7 +9932,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       var counts = { PS: 0, P3: 0, PX: 0, PY: 0 };
       for (var i = 0; i < src.length; i++) {
         var s = src[i];
-        if (!s || !azcxStockMatch(s)) continue; /* v3.18.4: 범위 × 조건 × 시장 교차 집합 기준 */
+        if (!s || !azcxStockMatch(s)) continue; /* v3.18.5: 범위 × 조건 × 시장 교차 집합 기준 */
         var pc = getPrimaryProfile(s.profile);
         if (pc && counts[pc] !== undefined) counts[pc]++;
       }
@@ -9872,7 +9948,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       });
     }
     function renderStocks() {
-      azcxStockLeagueLc = null; /* v3.18.4: 렌더마다 라이브 최신 기준 리그 컷오프 1회 재계산 */
+      azcxStockLeagueLc = null; /* v3.18.5: 렌더마다 라이브 최신 기준 리그 컷오프 1회 재계산 */
       const allStocks = loadActiveStocks();
       const rawQ = document.getElementById("searchInput").value.trim();
       const q = rawQ.toLowerCase();
@@ -9882,13 +9958,13 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
       // Update Hero stats & All chip
       const holdingCount = allStocks.filter(s => s.holding === true).length;
-      azcxPaintStockFilterChips(allStocks); /* v3.18.4: 3개군 교차 필터 칩 — 라벨·실시간 건수·활성 상태 */
-      /* v3.18.4: PS/P3/PX/PY 개수 = 현재 필터(전체/보유/강력매수/±5점/A등급↑/미국/한국·ETF/관심체크) 기준 집합에서 집계 */
+      azcxPaintStockFilterChips(allStocks); /* v3.18.5: 3개군 교차 필터 칩 — 라벨·실시간 건수·활성 상태 */
+      /* v3.18.5: PS/P3/PX/PY 개수 = 현재 필터(전체/보유/강력매수/±5점/A등급↑/미국/한국·ETF/관심체크) 기준 집합에서 집계 */
       azcxPaintProfileCounts(allStocks);
       const langNow = (typeof getLang === "function") ? getLang() : "ko";
       const tabHoldingsLabel = (I18N[langNow] && I18N[langNow].tabHoldings) ? I18N[langNow].tabHoldings : I18N.ko.tabHoldings;
       setTabLabel("holdings", tabHoldingsLabel);
-      // v3.18.4: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대
+      // v3.18.5: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대
       azcxApplyHeroStats(allStocks);
 
       // v3.10.0: 중앙 통합 검색 — 리그 전체 리스트 / 해바 즉답 인라인 카드
@@ -9909,7 +9985,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       } catch (e) {}
 
       let list = allStocks.filter(s => {
-        if (!azcxStockMatch(s)) return false; /* v3.18.4: 1군 범위 × 2군 조건(다중) × 3군 시장 교차 */
+        if (!azcxStockMatch(s)) return false; /* v3.18.5: 1군 범위 × 2군 조건(다중) × 3군 시장 교차 */
         if (currentProfileFilter && getPrimaryProfile(s.profile) !== currentProfileFilter) return false;
         if (usxAnswer) return true;
         if (!q) return true;
@@ -9965,7 +10041,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             }
           });
         } else {
-          /* v3.18.4: 필터 조합 결과 0건 → 안내 + [필터 초기화] */
+          /* v3.18.5: 필터 조합 결과 0건 → 안내 + [필터 초기화] */
           const _st = azcxStkTxt();
           container.innerHTML = `<div class="stf-empty"><span id="stockFilterEmptyMsg">${escapeHtml(_st.empty)}</span><span class="stf-empty-sep"> · </span><button class="stf-reset-btn" id="btnStockFilterReset" type="button">${escapeHtml(_st.reset)}</button></div>`;
           const _rb = document.getElementById("btnStockFilterReset");
@@ -10084,7 +10160,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (!k) return;
         var cur = byKey[k];
         if (cur) {
-          /* v3.18.4: 같은 정규화 티커면 최신 평가일 우선 → 같으면 점수 높은 순 (예전엔 점수만 봐서 2026-04-18 78점이 2026-12-31 76점을 덮었다) */
+          /* v3.18.5: 같은 정규화 티커면 최신 평가일 우선 → 같으면 점수 높은 순 (예전엔 점수만 봐서 2026-04-18 78점이 2026-12-31 76점을 덮었다) */
           var pickNew = azcxPickNewerLive(s, cur) === s;
           if (pickNew && s !== cur) { pool[pool.indexOf(cur)] = s; byKey[k] = s; }
           return;
@@ -10232,7 +10308,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (v !== undefined && v !== null && v !== "" && v !== "-") st[k] = v;
       });
       if (ps.yieldNum !== undefined && Number(ps.yieldNum) > 0) st.yieldNum = Number(ps.yieldNum);
-      /* v3.18.4: 정규화 키가 같은 표기(035420.KS ↔ 035420)로는 티커를 갈아끼우지 않는다 — 표시용 원본 유지 */
+      /* v3.18.5: 정규화 키가 같은 표기(035420.KS ↔ 035420)로는 티커를 갈아끼우지 않는다 — 표시용 원본 유지 */
       if (!st.ticker || azcxNormTickerKey(ps.ticker) !== azcxNormTickerKey(st.ticker)) st.ticker = ps.ticker;
       return st;
     }
@@ -10276,7 +10352,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           if (st) selfFix[oldKey] = hit;
           return;
         }
-        /* v3.18.4: 정규화 키가 같으면 같은 종목(예: 035420.KS ↔ 035420 · 35420) →
+        /* v3.18.5: 정규화 키가 같으면 같은 종목(예: 035420.KS ↔ 035420 · 35420) →
            저장 키·표시 티커는 그대로 두고 최신 시트 데이터만 반영 (8개월 전 78점 → 최신 76점) */
         if (azcxNormTickerKey(newKey) === azcxNormTickerKey(oldKey)) {
           if (st && typeof st === "object") {
@@ -10868,7 +10944,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       azcxBindLeagueRows(container);
     }
 
-    /* ===== v3.18.4: 🏆 리그 탭 — 리그 행 클릭/Δ 공용 바인딩 · 종목 상세(내 목록) 또는 미리보기 모달 ===== */
+    /* ===== v3.18.5: 🏆 리그 탭 — 리그 행 클릭/Δ 공용 바인딩 · 종목 상세(내 목록) 또는 미리보기 모달 ===== */
     function azcxLeagueOpenStock(tk, ev) {
       if (ev && ev.target && ev.target.closest && ev.target.closest(".delta-trigger")) return;
       try {
@@ -10890,7 +10966,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         });
       });
     }
-    /* ===== v3.18.4: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 3장 + 리그 선택 칩 + 선택 리그 전체 리스트 (KO/EN/JA) ===== */
+    /* ===== v3.18.5: 🏆 리그 탭 — 오늘의 리그별 1위 챔피언 3장 + 리그 선택 칩 + 선택 리그 전체 리스트 (KO/EN/JA) ===== */
     var AZCX_LG_TAB_TXT = {
       ko: {
         tab: "리그",
@@ -10904,7 +10980,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         note: "상대 순위 기준 3단 리그 · 실시간 수시 업데이트",
         empty: "리그 목록을 불러올 수 없어요.",
         ariaChips: "리그 선택", openAria: "{name} 상세 보기",
-        /* v3.18.4: 🏆 리그 탭 3개군 교차 필터 — 2군 보유 · 3군 신호·토글 + 현재 보기 캡션 */
+        /* v3.18.5: 🏆 리그 탭 3개군 교차 필터 — 2군 보유 · 3군 신호·토글 + 현재 보기 캡션 */
         fltAll: "전체", fltHolding: "보유", fltStrong: "강력매수", fltDelta5: "±5점",
         filterAria: "보조 필터", holdAria: "보유 선택", tierAria: "리그 선택", signalAria: "신호 필터 · 다시 누르면 해제",
         view: "현재 보기: {cf} ({n}종목)",
@@ -10924,7 +11000,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         note: "Relative-rank 3-tier league · updated live",
         empty: "Could not load the league list.",
         ariaChips: "Choose league", openAria: "View {name} details",
-        /* v3.18.4: league tab quick filters + current view caption */
+        /* v3.18.5: league tab quick filters + current view caption */
         fltAll: "All", fltHolding: "Holding", fltStrong: "Strong Buy", fltDelta5: "±5pt",
         filterAria: "Quick filters", holdAria: "Holding filter", tierAria: "League filter", signalAria: "Signal filter (tap again to clear)",
         view: "Viewing: {cf} ({n} stocks)",
@@ -10944,7 +11020,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         note: "相対順位ベースの3段リーグ · リアルタイム随時更新",
         empty: "リーグ一覧を読み込めませんでした。",
         ariaChips: "リーグ選択", openAria: "{name} 詳細を見る",
-        /* v3.18.4 신규 키 — §16 JA 월 1회 묶음 규정에 따라 EN 폴백 */
+        /* v3.18.5 신규 키 — §16 JA 월 1회 묶음 규정에 따라 EN 폴백 */
         fltAll: "All", fltHolding: "Holding", fltStrong: "Strong Buy", fltDelta5: "±5pt",
         filterAria: "Quick filters", holdAria: "Holding filter", tierAria: "League filter", signalAria: "Signal filter (tap again to clear)",
         view: "Viewing: {cf} ({n} stocks)",
@@ -10954,7 +11030,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }
     };
     var azcxLeagueTier = "nat";
-    /* v3.18.4: 🏆 리그 탭 3개군 교차 필터 — 리그 선택과 독립(리그를 바꿔도 2군·3군 선택 유지)
+    /* v3.18.5: 🏆 리그 탭 3개군 교차 필터 — 리그 선택과 독립(리그를 바꿔도 2군·3군 선택 유지)
        · 1군 리그: 국대 | 1부 | 2부 (항상 하나)
        · 2군 보유: 전체 | 보유 (항상 하나)
        · 3군 신호·토글: 강력매수 | ±5점 (다시 누르면 해제 = 없음)
@@ -11000,7 +11076,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       try { if (typeof azcxProfileFilterMatch === "function") return !!azcxProfileFilterMatch(s, f); } catch (e2) {}
       return false;
     }
-    /* v3.18.4: 보유 티커 키 집합 1회 계산 — azcxLeagueFilterMatch(s, "holding") 과 같은 규칙(내 목록 holding === true · azcxBaseTicker 키) */
+    /* v3.18.5: 보유 티커 키 집합 1회 계산 — azcxLeagueFilterMatch(s, "holding") 과 같은 규칙(내 목록 holding === true · azcxBaseTicker 키) */
     function azcxLeagueHoldKeySet() {
       var set = {};
       try { loadActiveStocks().forEach(function (s0) { if (s0 && s0.holding === true) { var k0 = azcxBaseTicker(s0.ticker); if (k0) set[k0] = 1; } }); } catch (e0) {}
@@ -11010,7 +11086,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       var k = azcxBaseTicker(s && s.ticker);
       return !!(k && set && set[k]);
     }
-    /* v3.18.4: 3개군 교차 연산 — 2군 보유(전체=항상 true | 보유) · 3군 신호(없음=항상 true | 강력매수 | ±5점) */
+    /* v3.18.5: 3개군 교차 연산 — 2군 보유(전체=항상 true | 보유) · 3군 신호(없음=항상 true | 강력매수 | ±5점) */
     function azcxLeagueHoldMatch(s, hold) {
       if (azcxLeagueHoldNorm(hold) === "holding") return azcxLeagueFilterMatch(s, "holding");
       return true;
@@ -11047,7 +11123,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (tier === "t2") return T.tier2 || "League 2";
       return T.tierNat || "National";
     }
-    /* v3.18.4: 툴바가 실제로 넘칠 때만 오른쪽 페이드 힌트(is-scroll) — 터치 스크롤 중에만 스크롤바(is-scrolling) 표시 */
+    /* v3.18.5: 툴바가 실제로 넘칠 때만 오른쪽 페이드 힌트(is-scroll) — 터치 스크롤 중에만 스크롤바(is-scrolling) 표시 */
     function azcxLeagueSyncScrollHint(box) {
       var b = (box && box.classList) ? box : document.getElementById("leagueTierChips");
       if (!b) return;
@@ -11152,7 +11228,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           openDeltaBubble(el.getAttribute("data-delta-ticker") || "");
         });
       });
-      /* v3.18.4: 3개군 교차 필터 툴바 — 1군 범위(전체 | 보유) | 2군 리그(국대 | 1부 | 2부) | 3군 신호·토글(강력매수 | ±5점) · 얇은 세로 구분선 2개 · 모바일 1줄 가로 스크롤 */
+      /* v3.18.5: 3개군 교차 필터 툴바 — 1군 범위(전체 | 보유) | 2군 리그(국대 | 1부 | 2부) | 3군 신호·토글(강력매수 | ±5점) · 얇은 세로 구분선 2개 · 모바일 1줄 가로 스크롤 */
       var holdCur = azcxLeagueHoldNorm(azcxLeagueHold);
       var sigCur = azcxLeagueSignalNorm(azcxLeagueSignal);
       azcxLeagueHold = holdCur;
@@ -11199,7 +11275,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         btn.addEventListener("click", function () { azcxLeagueSetSignal(btn.getAttribute("data-lg-signal") || "strong", true); });
       });
       azcxLeagueSyncScrollHint(chipsBox);
-      /* v3.18.4: 캡션 — 상대 순위 기준 … | 현재 보기: 1부 · 보유 · 강력매수 (N종목) (모바일은 '현재 보기'만) */
+      /* v3.18.5: 캡션 — 상대 순위 기준 … | 현재 보기: 1부 · 보유 · 강력매수 (N종목) (모바일은 '현재 보기'만) */
       if (nt) {
         var viewParts = [azcxLeagueTierShort(T, cur), azcxLeagueHoldLabel(T, holdCur)];
         if (sigCur !== "none") viewParts.push(azcxLeagueSignalLabel(T, sigCur));
@@ -11229,7 +11305,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       listBox.innerHTML = html;
       azcxBindLeagueRows(listBox);
     }
-    /* v3.18.4: 3개군 교차 필터 URL 동기화 — ?tab=league&tier=t1&hold=holding&signal=strong (옛 filter= 제거) */
+    /* v3.18.5: 3개군 교차 필터 URL 동기화 — ?tab=league&tier=t1&hold=holding&signal=strong (옛 filter= 제거) */
     function azcxLeagueSyncUrl() {
       try {
         var u = new URL(location.href);
@@ -11250,20 +11326,20 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         try { var box = document.getElementById("leagueTierChips"); if (box && box.scrollIntoView) box.scrollIntoView({ block: "nearest" }); } catch (e2) {}
       }
     }
-    /* v3.18.4: 2군 보유 선택(전체 | 보유) — 리그 선택과 독립(리그를 바꿔도 유지) */
+    /* v3.18.5: 2군 보유 선택(전체 | 보유) — 리그 선택과 독립(리그를 바꿔도 유지) */
     function azcxLeagueSetHold(hold, fromClick) {
       azcxLeagueHold = azcxLeagueHoldNorm(hold);
       renderLeaguePanel();
       if (fromClick) azcxLeagueSyncUrl();
     }
-    /* v3.18.4: 3군 신호·토글(강력매수 | ±5점) — 다시 누르면 해제(없음) · 리그·보유와 독립 */
+    /* v3.18.5: 3군 신호·토글(강력매수 | ±5점) — 다시 누르면 해제(없음) · 리그·보유와 독립 */
     function azcxLeagueSetSignal(sig, fromClick) {
       var g = azcxLeagueSignalNorm(sig);
       azcxLeagueSignal = (g !== "none" && azcxLeagueSignal === g) ? "none" : g;
       renderLeaguePanel();
       if (fromClick) azcxLeagueSyncUrl();
     }
-    /* v3.18.4: 빈 결과 [전체 보기] — 1군 리그 유지 · 2군=전체 · 3군=해제 */
+    /* v3.18.5: 빈 결과 [전체 보기] — 1군 리그 유지 · 2군=전체 · 3군=해제 */
     function azcxLeagueResetSubFilters(fromClick) {
       azcxLeagueHold = "all";
       azcxLeagueSignal = "none";
@@ -11280,7 +11356,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       renderLeaguePanel();
       azcxNavTabIntoView(btn);
     }
-    /* ===== v3.18.4: 🎯 배당 3종 시너지 루프 — /dividend/ 계산기에서 넘어온 목표 월배당 수신 + 🧮 월 배당 계산기 역링크 ===== */
+    /* ===== v3.18.5: 🎯 배당 3종 시너지 루프 — /dividend/ 계산기에서 넘어온 목표 월배당 수신 + 🧮 월 배당 계산기 역링크 ===== */
     var AZCX_DV_GOAL = null; /* { goal: number, yield: number|null, dismissed: bool } — goal·yield 파라미터가 없으면 null (기존 화면 100% 동일) */
     var AZCX_DV_TXT = {
       ko: {
@@ -11387,7 +11463,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (tab === "league") {
           var tn = azcxLeagueTierNorm(sp.get("tier") || "nat");
           if (tn) azcxLeagueTier = tn;
-          /* v3.18.4: 3개군 교차 필터 딥링크 (?tab=league&tier=t1&hold=holding&signal=strong) — 옛 ?filter= 도 호환 */
+          /* v3.18.5: 3개군 교차 필터 딥링크 (?tab=league&tier=t1&hold=holding&signal=strong) — 옛 ?filter= 도 호환 */
           if (sp.has("hold") || sp.has("signal")) {
             azcxLeagueHold = azcxLeagueHoldNorm(sp.get("hold") || "all");
             azcxLeagueSignal = azcxLeagueSignalNorm(sp.get("signal") || "none");
@@ -11507,7 +11583,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       try { syncHelperMenuLabel(); } catch (er) {}
     })();
 
-    /* ===== v3.18.4: 일반 종목 상세 모달 상단 기준일 — 'YYYY-MM-DD 기준' (원본 데이터에 HH:MM 시각이 있으면 'YYYY-MM-DD HH:MM 기준') ===== */
+    /* ===== v3.18.5: 일반 종목 상세 모달 상단 기준일 — 'YYYY-MM-DD 기준' (원본 데이터에 HH:MM 시각이 있으면 'YYYY-MM-DD HH:MM 기준') ===== */
     var _azcxDetailAsOf = "";
     function azcxAsOfParse(v) {
       var str = String(v == null ? "" : v).trim();
@@ -11559,7 +11635,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       document.getElementById("btnDeleteStock").textContent = "삭제";
       document.getElementById("sName").textContent = `${s.name} (${s.ticker})`;
       document.getElementById("sSector").textContent = `${s.sector || "직접 추가"} · ${s.market === "us" ? "미국" : "한국/ETF"}`;
-      /* v3.18.4: 종목 부제목 아래 기준일 — 날짜 데이터가 없으면 빈 줄 없이 숨김 */
+      /* v3.18.5: 종목 부제목 아래 기준일 — 날짜 데이터가 없으면 빈 줄 없이 숨김 */
       _azcxDetailAsOf = azcxDetailAsOfValue(s);
       azcxRenderDetailAsOf();
       const hasDelta = !(s.delta === null || s.delta === undefined || Number.isNaN(Number(s.delta)));
@@ -11567,7 +11643,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       const dCls = !hasDelta ? "delta-flat" : (dNum > 0 ? "delta-up" : (dNum < 0 ? "delta-down" : "delta-flat"));
       const dPfx = deltaLabelPrefix();
       const dTxt = !hasDelta ? `${dPfx}—` : `${dPfx}${dNum > 0 ? "+" : ""}${Number.isInteger(dNum) ? dNum : dNum.toFixed(1)}`;
-      /* v3.18.4: 점수 줄 이중 괄호 제거 — `86점 A (전월비 —)` / `86점 A (전월비 +3)` 한 줄 · 날짜·안내는 툴팁으로 */
+      /* v3.18.5: 점수 줄 이중 괄호 제거 — `86점 A (전월비 —)` / `86점 A (전월비 +3)` 한 줄 · 날짜·안내는 툴팁으로 */
       const dTip = !hasDelta ? "과거 비교 데이터 누적 중 · 점수 변동(Δ) 설명 보기"
         : (s.prevDate ? `20~30일 평균 대비 (${escapeHtml(s.prevDate)}) · 점수 변동(Δ) 설명 보기` : "점수 변동(Δ) 설명 보기");
       const dTrigger = `<span class="delta-line ${dCls} delta-trigger" role="button" tabindex="0" data-delta-ticker="${escapeHtml(s.ticker || "")}" title="${dTip}">${dTxt}</span>`;
@@ -11590,7 +11666,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           openProfileBubble(el.dataset.pf);
         });
       });
-      /* v3.18.4: 상세 모달 3줄 판정 카드 (밸류·점수 / 차트·모멘텀 / 전략·유의) */
+      /* v3.18.5: 상세 모달 3줄 판정 카드 (밸류·점수 / 차트·모멘텀 / 전략·유의) */
       azcxRenderVerdictCard(s);
       document.getElementById("sMemo").value = getMemo(ticker);
       syncHoldingToggle(s.holding === true);
@@ -11608,7 +11684,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       try { azcxChartSetOpen(false); } catch (eCh) {}
     }
 
-    /* ===== v3.18.4: 종목 상세 3줄 판정 카드 — 기존 시트 필드만으로 전 종목 자동 생성 (별도 채점·API 토큰 없음) ===== */
+    /* ===== v3.18.5: 종목 상세 3줄 판정 카드 — 기존 시트 필드만으로 전 종목 자동 생성 (별도 채점·API 토큰 없음) ===== */
     function azcxVcTxt() {
       var lang = (typeof getLang === "function") ? getLang() : "ko";
       var d = (typeof I18N !== "undefined" && I18N[lang]) ? I18N[lang] : {};
@@ -11670,7 +11746,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         .trim();
       return out;
     }
-    /* ===== v3.18.4: 종목 상세 [쉬운 말 | 원문 숫자] — 기본 쉬운 말 · 선택 localStorage(azcx_detail_mode) 기억 =====
+    /* ===== v3.18.5: 종목 상세 [쉬운 말 | 원문 숫자] — 기본 쉬운 말 · 선택 localStorage(azcx_detail_mode) 기억 =====
        · 승인 문구만 사용(공시 분위기 · 지금 타이밍 · 제자리 흐름 · 과열 여부 · 단기 신호 · 추세 강도)
        · KO 쉬운 말: 영문 약어 → 한글(주당 배당 · 나눠서 사기 · 이익 대비 주가 · 10배 가능성 …) · 원문 숫자는 그대로
        · 내부 수치·공식은 표시하지 않음 */
@@ -11780,7 +11856,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
                  .replace(/매도/g, L.tTrim);
       return head + tail;
     }
-    /* v3.18.4: 쉬운 말(KO 전용) 영문 금융 약어 → 한글 · 단어 경계(\b)로 한글·티커 훼손 방지
+    /* v3.18.5: 쉬운 말(KO 전용) 영문 금융 약어 → 한글 · 단어 경계(\b)로 한글·티커 훼손 방지
        · DCA 는 azcxRenderVerdictCard 에서 `나눠서 사기`로 표시(DCA 설명 풍선 트리거 .dca-trigger 유지)
        · 텐배거(판정·라벨) → 10배 가능성
        · ISA·IRP·ETF·S&P500·AI·HBM·ADR·PBR.A 같은 계좌명·티커·지수명은 건드리지 않는다 */
@@ -11805,6 +11881,34 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         .replace(/추정\s*이익 대비 주가/g, "추정 이익 대비 주가")
         .replace(/선행\s*이익 대비 주가/g, "선행 이익 대비 주가");
     }
+    /* v3.18.5: 신규 종목 상세 미리보기(별도 IIFE)도 같은 [쉬운 말 | 원문 숫자] 헬퍼를 쓰도록 노출 · 모드 변경은 두 모달에 한 번에 반영 */
+    window.azcxDetailPlain = {
+      mode: azcxVcMode,
+      txt: azcxVcPlainTxt,
+      abbr: azcxVcPlainAbbr,
+      kindWord: function (raw, L) {
+        var s = azcxVcPlainKind(raw, L) || "";
+        var i = s.indexOf(L.colon);
+        return (i >= 0) ? s.slice(i + L.colon.length) : "";
+      },
+      timingWord: azcxVcPlainTimingWord,
+      trend: azcxVcPlainTrend,
+      rsi: azcxVcPlainRsi,
+      macd: azcxVcPlainMacd,
+      r2: azcxVcPlainR2,
+      verdict: azcxVcPlainVerdict,
+      parseMomentum: azcxParseMomentum,
+      dcaHtml: function (text) { return highlightDcaPlain(text); },
+      openDca: function () { try { openDcaBubble(); } catch (e) {} }
+    };
+    function azcxDetailSetMode(next) {
+      var m = (next === "raw") ? "raw" : "plain";
+      try { localStorage.setItem(AZCX_DETAIL_MODE_KEY, m); } catch (e) {}
+      try { azcxVcModePaint(); } catch (e1) {}
+      try { azcxRefreshVerdictCard(); } catch (e2) {}
+      try { if (window.azcxNewStocks && typeof window.azcxNewStocks.repaintPreview === "function") window.azcxNewStocks.repaintPreview(); } catch (e3) {}
+    }
+    window.azcxDetailSetMode = azcxDetailSetMode;
     function azcxVcModePaint() {
       var seg = document.getElementById("vcModeSeg");
       if (!seg) return;
@@ -11823,9 +11927,8 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           b.__azcxVcBound = true;
           b.addEventListener("click", function () {
             var next = this.getAttribute("data-vc-mode") === "raw" ? "raw" : "plain";
-            try { localStorage.setItem(AZCX_DETAIL_MODE_KEY, next); } catch (e) {}
-            azcxVcModePaint();
-            azcxRefreshVerdictCard();
+            /* v3.18.5: 미리보기 모달 토글과 같은 저장값(azcx_detail_mode) — 상세·미리보기 양쪽을 함께 다시 그림 */
+            azcxDetailSetMode(next);
           });
         }
       }
@@ -11839,7 +11942,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       var T = azcxVcTxt();
       var E = escapeHtml;
       var langNow = (typeof getLang === "function") ? getLang() : "ko";
-      /* v3.18.4: KO `쉬운 말` 에서만 영문 약어를 한글로 (원문 숫자·EN·JA 는 그대로) */
+      /* v3.18.5: KO `쉬운 말` 에서만 영문 약어를 한글로 (원문 숫자·EN·JA 는 그대로) */
       var koPlain = (vcMode !== "raw" && langNow === "ko");
       /* ---- 1. 밸류·점수: AZC X 점수/등급(전월비 Δ) · 현재가 → 적정가(상승여력 %) · 배당수익률 · KIND(해당 시) ---- */
       var seg1 = [];
@@ -11903,7 +12006,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       var vRaw = String(s.verdict || "").trim();
       if (vRaw && vRaw !== "-") {
         var vShow = vcMode === "raw" ? vRaw : azcxVcPlainVerdict(vRaw, PL);
-        /* v3.18.4: KO 쉬운 말 — DCA → 나눠서 사기(기존 DCA 설명 풍선 트리거 유지) + 영문 약어 한글화 */
+        /* v3.18.5: KO 쉬운 말 — DCA → 나눠서 사기(기존 DCA 설명 풍선 트리거 유지) + 영문 약어 한글화 */
         var vHtml = koPlain ? highlightDcaPlain(azcxVcPlainAbbr(vShow)) : highlightDca(vShow);
         seg3.push('<span class="vc-strong">' + vHtml + '</span>');
       } else if (!hasScore) seg3.push('<span class="vc-dim">' + E(T.pending) + '</span>');
@@ -11935,7 +12038,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (st) azcxRenderVerdictCard(st);
       } catch (e) {}
     }
-    /* ===== v3.18.4: 📈 차트 — 종목 상세 인라인 RSI(14) + MACD(12, 26, 9) 차트 =====
+    /* ===== v3.18.5: 📈 차트 — 종목 상세 인라인 RSI(14) + MACD(12, 26, 9) 차트 =====
        · 상세 최상단 [⚡ 분석 요청 | 📈 차트] 50:50 → 📈 차트 클릭 시 바로 아래 패널 펼침
        · 데이터: Apps Script ?action=chart&ticker=<정규화 티커>&interval=1d|1wk|1mo
          응답 { ok:true, candles:[[YYYYMMDD 또는 YYYY-MM-DD, 종가], ...] } → 종가 배열에서 지표를 직접 계산
@@ -12272,7 +12375,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       });
     })();
 
-    /* ===== v3.18.4: 신규 종목 상세 미리보기 모달(#azcxNewStockPreview) — 50:50 [⚡ 분석 요청 | 📈 차트] =====
+    /* ===== v3.18.5: 신규 종목 상세 미리보기 모달(#azcxNewStockPreview) — 50:50 [⚡ 분석 요청 | 📈 차트] =====
        · 차트: 상세 모달과 같은 렌더러(azcxChartApply/azcxChartShowFallback) + 캐시(_azcxChartCache)를 미리보기 전용 패널(#nsvChart*)에 그린다
        · 분석 요청: 상세 모달의 refreshActiveTickerQuote() 와 같은 ?action=quote 흐름(최근 3일 내 유효 점수 즉시 반영 · 아니면 요청 접수)
        · 미리보기 모달이 열리면 newstocks 모듈이 window.azcxNsvOnOpen(info) / window.azcxNsvOnClose() 로 알려 준다 */
@@ -12868,7 +12971,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (prevKeys.length) compareYm = prevKeys[prevKeys.length - 1];
       }
       const compareSnap = compareYm ? riskSnaps[compareYm] : null;
-      /* v3.18.4: 직전 스냅샷이 레거시 수동 스냅샷(basis 없음 · riskSub만 있음, 예: 2026-12)이면 %p 뺄셈 델타를 표시하지 않는다 */
+      /* v3.18.5: 직전 스냅샷이 레거시 수동 스냅샷(basis 없음 · riskSub만 있음, 예: 2026-12)이면 %p 뺄셈 델타를 표시하지 않는다 */
       const compareLegacy = !!(compareSnap && !compareSnap.basis);
 
       const historyHtml = riskSnapKeys.length ? `
@@ -12881,7 +12984,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         </div>` : "";
 
       const bindRiskHandlers = () => {
-        azcxRiskTipReset(); /* v3.18.4: 다시 그릴 때 이전 풍선·팝오버 정리 */
+        azcxRiskTipReset(); /* v3.18.5: 다시 그릴 때 이전 풍선·팝오버 정리 */
         const btnSnap = riskWrap.querySelector("#btnRiskSnap");
         if (btnSnap) { btnSnap.addEventListener("click", () => { azcxRiskSaveSnapshot(); }); azcxRiskTipBind(btnSnap, "snap"); }
         const btnImg = riskWrap.querySelector("#btnRiskImg");
@@ -12944,7 +13047,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             const prevW = azcxRiskFindPrevW(compareSnap, it.key);
             if (prevW !== null) {
               if (compareLegacy) {
-                /* v3.18.4: 기준이 다른 레거시 수동 스냅샷과는 뺄셈 %p 대신 회색 안내 1줄만 */
+                /* v3.18.5: 기준이 다른 레거시 수동 스냅샷과는 뺄셈 %p 대신 회색 안내 1줄만 */
                 deltaHtml = `<div class="risk-delta-row"><span class="risk-delta-diff">${escapeHtml(R.basisDiff(compareYm))}</span></div>`;
               } else {
                 const d = Math.round(((Number(it.w) || 0) - prevW) * 10) / 10;
@@ -13004,7 +13107,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }));
       if (azcxPlanEditIdx >= items.length || azcxPlanEditIdx < -1) azcxPlanEditIdx = -1;
       const doneCount = items.filter(x => x.done).length;
-      /* ===== v3.18.4: 2027 플랜 항목 인라인 수정(✏️) — 문구 KO/EN/JA ===== */
+      /* ===== v3.18.5: 2027 플랜 항목 인라인 수정(✏️) — 문구 KO/EN/JA ===== */
       const planEditTxt = (function () {
         const l = (typeof getLang === "function") ? getLang() : "ko";
         if (l === "en") return { edit: "Edit", save: "Save", cancel: "Cancel", title: "Title", memo: "Note", titlePh: "Title (e.g. Quarterly rebalance check)", memoPh: "Note / goal (optional)", errTitle: "Please enter a title.", saved: "Plan item updated", editAria: "Edit plan item" };
@@ -13050,7 +13153,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
             <li><strong>절세 계좌 납입 순서</strong>: 연금저축(연 600만 원) → IRP(합산 연 900만 원) → 중개형 ISA → 일반 위탁계좌 순서로 채웁니다.</li>
           </ol>
         </details>`;
-      /* ===== v3.18.4: 하단 50:50 [기본 템플릿 불러오기 | 월1천수익플래너 ↗] — KO/EN 라벨 (좁은 화면은 축약 라벨) ===== */
+      /* ===== v3.18.5: 하단 50:50 [기본 템플릿 불러오기 | 월1천수익플래너 ↗] — KO/EN 라벨 (좁은 화면은 축약 라벨) ===== */
       const planActTxt = (RF_LANG === "en")
         ? { resetFull: "Load Template", resetShort: "Template", plannerFull: "10M Planner", plannerShort: "10M", note: "An action checklist you add to and check yourself. Use the ☁ Sync button at the top right to keep it across your devices." }
         : { resetFull: "기본 템플릿 불러오기", resetShort: "기본 템플릿", plannerFull: "월1천수익플래너", plannerShort: "월1천 플래너", note: "내가 직접 추가·체크하는 액션 체크리스트입니다. 우측 상단 ☁ 동기화로 기기 간 함께 저장할 수 있습니다." };
@@ -13075,7 +13178,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           </div>
         </div>`;
 
-      /* v3.18.4: 월1천수익플래너 ↗ 클릭 GA4 (재렌더로 노드가 바뀌므로 매 렌더 새 노드에 연결) */
+      /* v3.18.5: 월1천수익플래너 ↗ 클릭 GA4 (재렌더로 노드가 바뀌므로 매 렌더 새 노드에 연결) */
       const plan10mLink = document.getElementById("btnPlan10m");
       if (plan10mLink) plan10mLink.addEventListener("click", () => {
         try { if (typeof gtag === "function") gtag("event", "house_promo_click", { target: "10m_planner", link_url: "https://www.azc.kr/10m/" }); } catch (e) {}
@@ -13110,7 +13213,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           renderPlanPanel();
         });
       });
-      /* ===== v3.18.4: 2027 플랜 항목 ✏️ 인라인 수정 — 편집 열기 · 저장/취소 · Enter 저장 · Esc 취소 ===== */
+      /* ===== v3.18.5: 2027 플랜 항목 ✏️ 인라인 수정 — 편집 열기 · 저장/취소 · Enter 저장 · Esc 취소 ===== */
       planWrap.querySelectorAll(".plan-edit").forEach(btn => {
         btn.addEventListener("click", (ev) => {
           ev.preventDefault();
@@ -13194,7 +13297,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        azcxLockAutoScope(); /* v3.18.4: 메인 탭 9개 직접 클릭 → 자동 교대 정지 */
+        azcxLockAutoScope(); /* v3.18.5: 메인 탭 9개 직접 클릭 → 자동 교대 정지 */
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
@@ -13212,7 +13315,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
 
     document.querySelectorAll("#filterChips .chip").forEach(chip => {
       chip.addEventListener("click", () => {
-        azcxLockAutoScope(); /* v3.18.4: 필터 칩 직접 클릭 → 상단 기준 10초 자동 교대 정지 */
+        azcxLockAutoScope(); /* v3.18.5: 필터 칩 직접 클릭 → 상단 기준 10초 자동 교대 정지 */
         const flt = chip.dataset.filter;
         if (flt === "gradeA") {
           openGradePicker(chip);
@@ -13226,7 +13329,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (flt === "all" || flt === "holding") {
           currentFilter = flt;
           renderStocks();
-          /* v3.18.4: 전체·보유 칩 → 상단 3개 카드 기준 즉시 동일 전환 + 10초 타이머 리셋 */
+          /* v3.18.5: 전체·보유 칩 → 상단 3개 카드 기준 즉시 동일 전환 + 10초 타이머 리셋 */
           if (typeof azcxSyncScopeToChip === "function") azcxSyncScopeToChip(flt);
           return;
         }
@@ -13242,7 +13345,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           renderStocks();
           return;
         }
-        /* v3.18.4: 2군 리그 (하나만 선택 · 다시 누르면 해제 = 전체 리그) */
+        /* v3.18.5: 2군 리그 (하나만 선택 · 다시 누르면 해제 = 전체 리그) */
         if (flt === "lg-top" || flt === "lg-l1" || flt === "lg-l2") {
           var lgv = flt.slice(3);
           azcxStockLeague = (azcxStockLeague === lgv) ? "" : lgv;
@@ -13267,7 +13370,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       document.getElementById("stockList").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    /* ===== v3.18.4: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대 =====
+    /* ===== v3.18.5: 상단 요약 카드 3종 — 전체 기준 ↔ 보유 기준 10초 자동 교대 =====
        · 평균 점수(유효 1~100) · ±5점 변동 · 강력매수 3개 카드가 하나의 기준으로 함께 전환
        · 카드 또는 ● ○ 표시줄을 누르면 즉시 반대 기준 + 10초 타이머 리셋
        · document.hidden 이면 교대 생략 · setInterval 은 항상 1개만 유지 */
@@ -13276,7 +13379,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
     var azcxStatScopeTimer = null;
     var azcxStatScopeFadeTimer = null;
     var azcxStatScopeLastStocks = null;
-    var azcxUserLockedScope = false;   /* v3.18.4: 사용자가 탭·칩·검색 등을 직접 선택하면 10초 자동 교대 영구 정지(잠금) */
+    var azcxUserLockedScope = false;   /* v3.18.5: 사용자가 탭·칩·검색 등을 직접 선택하면 10초 자동 교대 영구 정지(잠금) */
 
     function azcxStatDict() {
       var lang = (typeof getLang === "function") ? getLang() : "ko";
@@ -13298,7 +13401,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
           if (isFinite(dv)) { if (dv >= 5) up5++; if (dv <= -5) down5++; }
         }
       });
-      /* v3.18.4: 평균 카드 풍선 설명용 — 최고·최저 1종목(이름+점수), 최신 기준일, 미채점 제외 수 */
+      /* v3.18.5: 평균 카드 풍선 설명용 — 최고·최저 1종목(이름+점수), 최신 기준일, 미채점 제외 수 */
       var high = null, low = null, latest = "";
       scored.forEach(function (s) {
         var n = Number(s.score);
@@ -13335,7 +13438,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       var row = document.getElementById("statScopeRow");
       if (row) {
         row.dataset.scope = isHold ? "holding" : "all";
-        /* v3.18.4: 잠금(수동 선택) 후에는 "10초마다 자동" 문구를 뺀 안내로 바꾼다 */
+        /* v3.18.5: 잠금(수동 선택) 후에는 "10초마다 자동" 문구를 뺀 안내로 바꾼다 */
         var aria = azcxUserLockedScope ? (d.statScopeAriaLocked || "전체·보유 기준 전환") : (d.statScopeAria || "전체·보유 기준 전환 (10초마다 자동)");
         row.setAttribute("aria-label", aria);
         row.title = aria;
@@ -13343,16 +13446,16 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
         if (a) a.classList.toggle("is-on", !isHold);
         if (h) { h.classList.toggle("is-on", isHold); h.style.display = payload.holdingCount > 0 ? "" : "none"; }
         var at = document.getElementById("statScopeAllTxt"), ht = document.getElementById("statScopeHoldTxt");
-        /* v3.18.4: pill 숫자 = 범위 전체 종목 수(미채점 포함) → 📊 종목 탭 [전체 (N)] [보유 (M)] 칩과 100% 일치 · 평균 점수는 종전처럼 유효 채점(1~100)만으로 계산 */
+        /* v3.18.5: pill 숫자 = 범위 전체 종목 수(미채점 포함) → 📊 종목 탭 [전체 (N)] [보유 (M)] 칩과 100% 일치 · 평균 점수는 종전처럼 유효 채점(1~100)만으로 계산 */
         if (at) at.textContent = String(d.statScopeAll || "전체 기준 ({n})").replace("{n}", payload.all.count);
         if (ht) ht.textContent = String(d.statScopeHold || "보유 기준 ({n})").replace("{n}", payload.holding.count);
       }
-      /* v3.18.4: 상단 카드·전체/보유 칩과 같은 순간에 PS/P3/PX/PY 개수도 함께 갱신 */
+      /* v3.18.5: 상단 카드·전체/보유 칩과 같은 순간에 PS/P3/PX/PY 개수도 함께 갱신 */
       try { azcxPaintProfileCounts(null); } catch (ePF) {}
     }
     function azcxSyncStatScopeTimer(payload) {
       var p = payload || azcxStatScopePayload();
-      /* v3.18.4: 사용자가 직접 선택·조작한 뒤에는 10초 자동 교대 타이머를 절대 다시 시작하지 않는다 */
+      /* v3.18.5: 사용자가 직접 선택·조작한 뒤에는 10초 자동 교대 타이머를 절대 다시 시작하지 않는다 */
       if (azcxUserLockedScope) {
         if (azcxStatScopeTimer) { clearInterval(azcxStatScopeTimer); azcxStatScopeTimer = null; }
         return;
@@ -13364,17 +13467,17 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (!azcxStatScopeTimer) {
         azcxStatScopeTimer = setInterval(function () {
           if (document.hidden) return;
-          if (!azcxIsBaseFilter()) return; /* v3.18.4: 세부 필터(강력매수·±5점·A등급↑·미국·한국·ETF·관심체크) 보호 — 자동 교대 일시 정지 */
+          if (!azcxIsBaseFilter()) return; /* v3.18.5: 세부 필터(강력매수·±5점·A등급↑·미국·한국·ETF·관심체크) 보호 — 자동 교대 일시 정지 */
           azcxSetStatScope(azcxStatScope === "all" ? "holding" : "all", true, false);
         }, AZCX_STAT_SCOPE_MS);
       }
     }
     function azcxResetStatScopeTimer() {
       if (azcxStatScopeTimer) { clearInterval(azcxStatScopeTimer); azcxStatScopeTimer = null; }
-      if (azcxUserLockedScope) return; /* v3.18.4: 잠금 상태 = 자동 교대 재가동 금지 */
+      if (azcxUserLockedScope) return; /* v3.18.5: 잠금 상태 = 자동 교대 재가동 금지 */
       azcxSyncStatScopeTimer();
     }
-    /* v3.18.4: 사용자 직접 선택(메인 탭 9개 · 전체/보유 칩 · 세부 필터 칩 · PS/P3/PX/PY · 검색 입력/포커스 · 정렬 · 카드/표시줄 수동 전환) →
+    /* v3.18.5: 사용자 직접 선택(메인 탭 9개 · 전체/보유 칩 · 세부 필터 칩 · PS/P3/PX/PY · 검색 입력/포커스 · 정렬 · 카드/표시줄 수동 전환) →
        10초 자동 교대 즉시 정지(잠금). 잠금 후에는 사용자가 카드·표시줄로 직접 바꾼 기준을 그대로 고정한다. */
     function azcxLockAutoScope() {
       if (azcxUserLockedScope) return;
@@ -13390,12 +13493,12 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       azcxSyncStatScopeTimer(payload);
     }
     function azcxRepaintHeroStats() { azcxApplyHeroStats(null); }
-    /* v3.18.4: 상단 기준 ↔ 하단 전체/보유 필터 칩 완전 동기화
+    /* v3.18.5: 상단 기준 ↔ 하단 전체/보유 필터 칩 완전 동기화
        · 기본 필터(전체·보유)일 때: 상단 기준이 바뀌면 아래 칩(검정 active)·목록도 함께 전환
        · 강력매수·±5점·A등급↑·미국·한국·ETF·관심체크 등 세부 필터: 자동 교대가 목록을 덮어쓰지 않도록 일시 정지
        · 카드·표시줄 탭(사용자 조작)은 세부 필터여도 기준에 맞춰 칩·목록까지 동기화 */
     function azcxIsBaseFilter() {
-      /* v3.18.4: 조건·시장이 하나도 안 켜진 '범위'만 기본 필터 (교차 필터 중엔 자동 교대 정지) */
+      /* v3.18.5: 조건·시장이 하나도 안 켜진 '범위'만 기본 필터 (교차 필터 중엔 자동 교대 정지) */
       return !azcxStockCondsActive();
     }
     function azcxPaintFilterChips(flt) {
@@ -13431,7 +13534,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }
       azcxStatScope = mode;
       if (animate === false) { azcxSyncListToScope(!!forceList); azcxPaintHeroStats(payload); return; }
-      /* v3.18.4: 상단 3카드 + PS/P3/PX/PY 개수를 같은 페이드(170ms)로 묶어 한꺼번에 전환 */
+      /* v3.18.5: 상단 3카드 + PS/P3/PX/PY 개수를 같은 페이드(170ms)로 묶어 한꺼번에 전환 */
       var boxes = document.querySelectorAll(".hero-stats .stat-box");
       for (var i = 0; i < boxes.length; i++) boxes[i].classList.add("stat-swap");
       var pfWrap = document.getElementById("profileChips");
@@ -13450,7 +13553,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       }, 170);
     }
     function azcxUserToggleStatScope() {
-      azcxLockAutoScope(); /* v3.18.4: 수동 전환도 사용자가 원한 기준이므로 자동 교대 정지·고정 */
+      azcxLockAutoScope(); /* v3.18.5: 수동 전환도 사용자가 원한 기준이므로 자동 교대 정지·고정 */
       var payload = azcxStatScopePayload();
       if (!(payload.holdingCount > 0)) { azcxSetStatScope("all", false, true); return; }
       azcxSetStatScope(azcxStatScope === "all" ? "holding" : "all", true, true);
@@ -13460,7 +13563,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (!document.hidden && azcxStatScopeTimer) azcxResetStatScopeTimer();
     });
 
-    /* ===== v3.18.4: 상단 KPI 3카드 클릭 동작 =====
+    /* ===== v3.18.5: 상단 KPI 3카드 클릭 동작 =====
        · 평균 카드(보유 평균 / 전체 평균) → 현재 기준의 유효 채점 종목 수·미채점 제외 안내·평균·최고·최저·최신 기준일 풍선 설명
          (다시 탭 · 바깥 탭 · Escape 닫힘 · azcxLockAutoScope 로 자동 교대 정지 유지)
        · ±5점 변동 카드 → 어느 탭에 있든 종목 탭 + ±5점 필터 (현재 전체/보유 기준 그대로 · 자동 교대 정지)
@@ -13521,7 +13624,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       if (box) box.setAttribute("aria-expanded", "true");
       azcxPositionKpiPop();
     }
-    /* v3.18.4: ±5점 변동 · 강력매수 카드 → 어느 탭에 있든 종목 탭 + 해당 필터 활성 (현재 전체/보유 기준 유지 · 자동 교대 정지) */
+    /* v3.18.5: ±5점 변동 · 강력매수 카드 → 어느 탭에 있든 종목 탭 + 해당 필터 활성 (현재 전체/보유 기준 유지 · 자동 교대 정지) */
     function azcxGoStockFilter(flt) {
       azcxCloseKpiPop();
       azcxLockAutoScope();
@@ -13538,7 +13641,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       var gChip = document.getElementById("chipGradeA");
       if (gChip) gChip.dataset.popOpen = "";
       currentProfileFilter = "";
-      /* v3.18.4: 카드 클릭 = 현재 범위(전체/보유) 유지 + 그 조건만 켜기 (다른 조건·시장 해제 → 카드 숫자와 목록 일치) */
+      /* v3.18.5: 카드 클릭 = 현재 범위(전체/보유) 유지 + 그 조건만 켜기 (다른 조건·시장 해제 → 카드 숫자와 목록 일치) */
       azcxStockConds.strong = (flt === "strong");
       azcxStockConds.delta5 = (flt === "delta5");
       azcxStockConds.grade = (flt === "gradeA");
@@ -13583,7 +13686,7 @@ html.azcx-nsv-modal-open, html.azcx-nsv-modal-open body { overflow: hidden; }
       window.addEventListener("orientationchange", function () { setTimeout(azcxPositionKpiPop, 150); });
     })();
 
-    /* v3.18.4: 검색창 입력·포커스, 정렬 변경도 사용자 직접 조작 → 자동 교대 정지 */
+    /* v3.18.5: 검색창 입력·포커스, 정렬 변경도 사용자 직접 조작 → 자동 교대 정지 */
     document.getElementById("searchInput").addEventListener("input", function () { azcxLockAutoScope(); renderStocks(); });
     document.getElementById("searchInput").addEventListener("focus", function () { azcxLockAutoScope(); });
     document.getElementById("sortSelect").addEventListener("change", function () { azcxLockAutoScope(); renderStocks(); });
@@ -13991,7 +14094,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "포트폴리오 이름 수정",
         nameSub: "상단 대시보드 제목 변경",
         refreshTitle: "실시간 AZC X 연동",
-        refreshSub: "v3.18.4 Live API",
+        refreshSub: "v3.18.5 Live API",
         refreshDesc: "AZC X 최신 점수·등급·프로파일을 실시간으로 불러오고 ±5점 이상 변동을 표시합니다.",
         refreshBtn: "실시간 데이터 새로고침",
         sheetBtn: "www.azc.kr 바로가기",
@@ -14019,7 +14122,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "계정 정보 복사",
         copyInfoSub: "버전·언어·통화·종목 수 정보 복사",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.18.4 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
+        forceRefreshSub: "현재 v3.18.5 · 캐시만 비우고 다시 열기 (저장된 보유종목·설정은 그대로 유지)",
         toastCopied: "앱 정보를 복사했어요",
         toastFeedbackSaved: "피드백을 저장했어요",
         guideBannerTitle: "한눈에 보는 AZC X Pro",
@@ -14087,7 +14190,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "Edit Portfolio Title",
         nameSub: "Change the header title",
         refreshTitle: "Live AZC X Sync",
-        refreshSub: "v3.18.4 Live API",
+        refreshSub: "v3.18.5 Live API",
         refreshDesc: "Pulls the latest AZC X scores, grades and profiles in real time and flags ±5pt movers.",
         refreshBtn: "Refresh Live Data",
         sheetBtn: "Open www.azc.kr",
@@ -14114,7 +14217,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "Copy Account Info",
         copyInfoSub: "Copy version, language, currency & count",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.18.4 · Clear cache and reload (saved holdings and settings stay safe)",
+        forceRefreshSub: "Current v3.18.5 · Clear cache and reload (saved holdings and settings stay safe)",
         toastCopied: "Account info copied",
         toastFeedbackSaved: "Feedback draft saved",
         guideBannerTitle: "Explore AZC X Pro",
@@ -14182,7 +14285,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         nameTitle: "ポートフォリオ名編集",
         nameSub: "上部タイトルを変更",
         refreshTitle: "AZC X リアルタイム連携",
-        refreshSub: "v3.18.4 Live API",
+        refreshSub: "v3.18.5 Live API",
         refreshDesc: "最新のスコア・評価・プロファイルをリアルタイムで取得し、±5点以上の変動を表示します。",
         refreshBtn: "リアルタイム更新",
         sheetBtn: "www.azc.kr を開く",
@@ -14209,7 +14312,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         copyInfoTitle: "アカウント情報をコピー",
         copyInfoSub: "バージョン・言語・通貨・銘柄数をコピー",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.18.4 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
+        forceRefreshSub: "現在 v3.18.5 · キャッシュだけ消して再読み込み（保存した保有銘柄・設定はそのまま）",
         toastCopied: "情報をコピーしました",
         toastFeedbackSaved: "フィードバックを保存しました",
         guideBannerTitle: "ひと目でわかる AZC X Pro",
@@ -14312,7 +14415,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 동기화",
         btnGuide: "전체 가이드",
         forceRefreshTitle: "🔄 최신 버전 새로고침",
-        forceRefreshSub: "현재 v3.18.4 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
+        forceRefreshSub: "현재 v3.18.5 · 캐시만 비우고 다시 열기 — 저장된 보유종목·설정은 안전하게 유지",
         forceRefreshBusy: "최신 버전으로 새로고침 중...",
         inviteTip: "더 세부적인 설명은 피클을 활용하세요.",
         inviteBtn: "🎁 피클 무료 시작하기",
@@ -14403,7 +14506,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ Sync",
         btnGuide: "Full guide",
         forceRefreshTitle: "🔄 Force refresh (latest)",
-        forceRefreshSub: "Current v3.18.4 · Clear cache and reload — your holdings and settings stay safe",
+        forceRefreshSub: "Current v3.18.5 · Clear cache and reload — your holdings and settings stay safe",
         forceRefreshBusy: "Refreshing to the latest version...",
         inviteTip: "Use Pickle for more detailed explanations.",
         inviteBtn: "🎁 Try Pickle for Free",
@@ -14485,7 +14588,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
         btnSync: "☁️ 同期",
         btnGuide: "全体ガイド",
         forceRefreshTitle: "🔄 最新版に更新",
-        forceRefreshSub: "現在 v3.18.4 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
+        forceRefreshSub: "現在 v3.18.5 · キャッシュだけ消して再読み込み — 保存した保有銘柄・設定はそのまま",
         forceRefreshBusy: "最新版に更新中...",
         inviteTip: "より詳しい説明はPickleをご利用ください。",
         inviteBtn: "🎁 Pickleを無料で始める",
@@ -14499,7 +14602,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
     let pickleHelperQuery = "";
 
     function matchPickleHelperFaq(d, rawQuery) {
-      /* v3.18.4: 가장 구체적인(긴) 키워드로 걸린 항목이 먼저 오도록 정렬 — 예: 2027 플랜 질문은 2027(배당 연도)보다 2027 플랜 항목이 먼저 */
+      /* v3.18.5: 가장 구체적인(긴) 키워드로 걸린 항목이 먼저 오도록 정렬 — 예: 2027 플랜 질문은 2027(배당 연도)보다 2027 플랜 항목이 먼저 */
       const q = String(rawQuery || "").trim().toLowerCase();
       if (!q) return [];
       const scored = [];
@@ -14522,7 +14625,7 @@ if ((txs.length === 0 || !(qty > 0)) && snap && (Number(snap.valKrw) > 0 || pars
 
     
     // ---- Haeba helper visuals: birth-year SEXY bands, mini pitch, slides ----
-    // v3.18.4: 출생연도 8구간별 SEXY 목표 비중 (합계 100% · PS 15~30% · PX 40% 이내) · 기본 1970 = 기존 X세대 20·30·40·10
+    // v3.18.5: 출생연도 8구간별 SEXY 목표 비중 (합계 100% · PS 15~30% · PX 40% 이내) · 기본 1970 = 기존 X세대 20·30·40·10
     const PK_BIRTH_BANDS = [
       { key: "2000p", alloc: { PS: 15, P3: 25, PX: 10, PY: 50 }, ko: "2000년생 이후 (20대)", en: "2000+ (20s)", funKo: "성장 공격수 PY 50%가 앞장서고, P3 기둥이 중심을 잡아요!", funEn: "Growth striker PY leads at 50%, while P3 anchors the middle!" },
       { key: "1995", alloc: { PS: 15, P3: 25, PX: 15, PY: 45 }, ko: "1995~1999년생", en: "1995–1999", funKo: "성장 공격수 PY 45%가 주력! P3 기둥과 PS 안전 금고가 뒤를 받쳐요.", funEn: "Growth striker PY leads at 45%, backed by the P3 core and PS safe vault." },
@@ -15066,7 +15169,7 @@ function pkBindSlides() {
       const ss = document.querySelector("#statBoxStrong .stat-label");
       if (ss) ss.textContent = d.statStrong;
       if (typeof azcxRepaintHeroStats === "function") { try { azcxRepaintHeroStats(); } catch (e) {} }
-      /* v3.18.4: 언어가 바뀌면 열려 있던 평균 풍선은 닫고, 열려 있는 3줄 판정 카드는 새 언어로 다시 그린다 */
+      /* v3.18.5: 언어가 바뀌면 열려 있던 평균 풍선은 닫고, 열려 있는 3줄 판정 카드는 새 언어로 다시 그린다 */
       try { if (typeof azcxCloseKpiPop === "function") azcxCloseKpiPop(); } catch (eKP) {}
       try { if (typeof azcxRefreshVerdictCard === "function") azcxRefreshVerdictCard(); } catch (eVK) {}
 
@@ -15074,7 +15177,7 @@ function pkBindSlides() {
       setTabLabel("risk", d.tabRisk);
       setTabLabel("plan", d.tabPlan);
 
-      /* v3.18.4: 언어가 실제로 바뀐 경우에만 위험요인 카드(버튼 · 월별 스냅샷 이력 · 비교 라벨)를 새 언어로 재렌더 */
+      /* v3.18.5: 언어가 실제로 바뀐 경우에만 위험요인 카드(버튼 · 월별 스냅샷 이력 · 비교 라벨)를 새 언어로 재렌더 */
       try {
         if (window.__azcxRiskUiLang && window.__azcxRiskUiLang !== lang) {
           var _rwL = document.getElementById("riskCardWrap");
@@ -15097,7 +15200,7 @@ function pkBindSlides() {
       sOpt("delta", d.sortDelta);
       sOpt("yield", d.sortYield);
 
-      /* v3.18.4: 종목 탭 3개군 교차 필터 칩 라벨 · 건수 · 빈 상태 문구 언어 반영 */
+      /* v3.18.5: 종목 탭 3개군 교차 필터 칩 라벨 · 건수 · 빈 상태 문구 언어 반영 */
       if (typeof azcxRefreshStockFilterChips === "function") azcxRefreshStockFilterChips();
 
       const setText = (sel, txt) => {
@@ -15135,7 +15238,7 @@ function pkBindSlides() {
       setText("#guideBannerCta", d.guideBannerCta);
       setText("#guideTitle", d.guideTitle);
       document.querySelectorAll("[data-la-lbl]").forEach(el => { el.textContent = d.latestAnalysis || I18N.ko.latestAnalysis; });
-      /* v3.18.4: 📈 차트 토글·기간 세그먼트 라벨 KO/EN/JA */
+      /* v3.18.5: 📈 차트 토글·기간 세그먼트 라벨 KO/EN/JA */
       document.querySelectorAll("[data-chart-lbl]").forEach(el => { el.textContent = d.chartLbl || I18N.ko.chartLbl; });
       document.querySelectorAll("#azcxChartSeg [data-chart-iv], #nsvChartSeg [data-chart-iv]").forEach(b => {
         var ck = b.dataset.chartIv;
@@ -15377,7 +15480,7 @@ function pkBindSlides() {
     document.getElementById("btnMenuCopyInfo").addEventListener("click", () => {
       const active = loadActiveStocks();
       const info = [
-        `App: AZC X Pro v3.18.4`,
+        `App: AZC X Pro v3.18.5`,
         `Language: ${getLang().toUpperCase()}`,
         `Currency: ${getDisplayCcy()}`,
         `Dividend Tax: ${getTaxRate()}%`,
@@ -15553,7 +15656,7 @@ function pkBindSlides() {
           <div class="guide-hero-box">
             <div class="guide-hero-sub">우측 상단 ⋮ 메뉴 · ↻ Refresh</div>
             <div class="guide-hero-title">언어 · 배당세 · 업데이트 · 문의</div>
-            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.18.4), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
+            <div class="guide-hero-desc">앱 설정과 Refresh 정책(v3.18.5), 회원 가입·앱 설치·문의까지 상단 메뉴에 모았습니다.</div>
           </div>
           <div class="guide-card">
             <div class="guide-card-title">1. Refresh 정책 (↻ 버튼)</div>
@@ -16006,7 +16109,7 @@ function pkBindSlides() {
     function initDisclaimerBanner() {
       const banner = document.getElementById("disclaimerBanner");
       if (!banner) return;
-      /* v3.18.4: 슬라이드 0~5 (6개) — 오픈채팅 슬라이드 삭제 · 개수 하드코딩 없이 slides.length 로 순환 */
+      /* v3.18.5: 슬라이드 0~5 (6개) — 오픈채팅 슬라이드 삭제 · 개수 하드코딩 없이 slides.length 로 순환 */
       const slides = Array.from(banner.querySelectorAll(".db-slide"));
       if (slides.length < 2) return;
       const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -16995,7 +17098,7 @@ function pkBindSlides() {
     function highlightDca(text) {
       return escapeHtml(text || "").replace(/\bDCA\b/g, '<span class="dca-trigger" role="button" tabindex="0" style="text-decoration:underline;text-underline-offset:2px;font-weight:800;cursor:pointer;color:#1D4ED8;">DCA</span>');
     }
-    /* v3.18.4: 쉬운 말(KO) — DCA 를 `나눠서 사기` 로 표시하되 기존 DCA 설명 풍선 트리거(.dca-trigger) 그대로 유지 */
+    /* v3.18.5: 쉬운 말(KO) — DCA 를 `나눠서 사기` 로 표시하되 기존 DCA 설명 풍선 트리거(.dca-trigger) 그대로 유지 */
     function highlightDcaPlain(text) {
       return escapeHtml(text || "").replace(/\bDCA\b/g, '<span class="dca-trigger" role="button" tabindex="0" style="text-decoration:underline;text-underline-offset:2px;font-weight:800;cursor:pointer;color:#1D4ED8;">나눠서 사기</span>');
     }
@@ -17061,7 +17164,7 @@ function pkBindSlides() {
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (typeof azcxCloseKpiPop === "function") azcxCloseKpiPop(); /* v3.18.4: 평균 카드 풍선 설명 닫기 */
+        if (typeof azcxCloseKpiPop === "function") azcxCloseKpiPop(); /* v3.18.5: 평균 카드 풍선 설명 닫기 */
         closeDcaBubble();
         closeProfileBubble();
         closeDeltaBubble();
@@ -17071,7 +17174,7 @@ function pkBindSlides() {
 
     document.querySelectorAll("#profileChips [data-pfilter]").forEach(btn => {
       btn.addEventListener("click", () => {
-        azcxLockAutoScope(); /* v3.18.4: PS·P3·PX·PY 프로파일 칩 직접 클릭 → 자동 교대 정지 */
+        azcxLockAutoScope(); /* v3.18.5: PS·P3·PX·PY 프로파일 칩 직접 클릭 → 자동 교대 정지 */
         const pf = btn.dataset.pfilter;
         currentProfileFilter = currentProfileFilter === pf ? "" : pf;
         renderStocks();
@@ -17112,7 +17215,7 @@ function pkBindSlides() {
     let anDivUsd = false;
     let anTrendPeriod = "1m";
     let anTrendHoverIdx = null;
-    /* v3.18.4: 추이 탭 기간 5개 — 이달 · 1달 · 3달(90일) · 6달 · 1년 (올해·5년 제거) · EN MTD·1M·3M·6M·1Y (JA는 EN 폴백, §16) */
+    /* v3.18.5: 추이 탭 기간 5개 — 이달 · 1달 · 3달(90일) · 6달 · 1년 (올해·5년 제거) · EN MTD·1M·3M·6M·1Y (JA는 EN 폴백, §16) */
     const AZCX_TREND_PERIOD_KEYS = ["mtd", "1m", "3m", "6m", "1y"];
     function azcxTrendPeriodNorm(p) {
       const key = String(p || "");
@@ -17724,7 +17827,7 @@ function pkBindSlides() {
           const lbl = String((p && p.label) || "").trim();
           let m = /^(\d{1,2})\.(\d{1,2})\.?$/.exec(lbl);
           if (m) {
-            /* v3.18.4: 연도 없는 라벨이 오늘보다 미래 날짜면 전년도로 보정 (연말→연초 정렬 유지) */
+            /* v3.18.5: 연도 없는 라벨이 오늘보다 미래 날짜면 전년도로 보정 (연말→연초 정렬 유지) */
             let dd = y + "-" + p2(Number(m[1])) + "-" + p2(Number(m[2]));
             if (dd > today) dd = (y - 1) + "-" + p2(Number(m[1])) + "-" + p2(Number(m[2]));
             return dd;
@@ -19070,8 +19173,8 @@ anBindDivPlanEvents(wrap, plannedTxList);
       if (!wrap) return;
       const data = loadAnalyticsData();
       const allStocks = typeof loadActiveStocks === "function" ? loadActiveStocks() : [];
-      anTrendPeriod = azcxTrendPeriodNorm(anTrendPeriod); /* v3.18.4: ytd·5y 등 제거된 기간 값 → 1m 폴백 */
-      const periods = azcxTrendPeriodLabels(); /* v3.18.4: 이달·1달·3달·6달·1년 (EN MTD·1M·3M·6M·1Y) */
+      anTrendPeriod = azcxTrendPeriodNorm(anTrendPeriod); /* v3.18.5: ytd·5y 등 제거된 기간 값 → 1m 폴백 */
+      const periods = azcxTrendPeriodLabels(); /* v3.18.5: 이달·1달·3달·6달·1년 (EN MTD·1M·3M·6M·1Y) */
       let histMap = {};
       try { histMap = JSON.parse(localStorage.getItem("dash_score_history") || "{}"); } catch (_) {}
 
@@ -19179,7 +19282,7 @@ anBindDivPlanEvents(wrap, plannedTxList);
 
       // --- MODE B: Up to 3 Selected Stocks AZC X Score Overlay Comparison ---
       if (anTrendTickers.length > 0) {
-        const refMs = Date.now();   /* v3.18.4: 고정 기준일(2026-12-22) 제거 → 오늘 기준 기간 창 */
+        const refMs = Date.now();   /* v3.18.5: 고정 기준일(2026-12-22) 제거 → 오늘 기준 기간 창 */
         const dayMs = 86400000;
         const cutMap = { mtd: 22, "1m": 31, "3m": 90, "6m": 183, "1y": 366 };
         const days = cutMap[azcxTrendPeriodNorm(anTrendPeriod)] || 366;
@@ -20572,7 +20675,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     })();
 
     let arActiveKey = "pension";
-    /* ===== v3.18.4: 계좌별 — 후보는 '티커·선정 기준'만 두고, 종목명·점수·등급·프로필·배당·평가일·전월비(Δ)는
+    /* ===== v3.18.5: 계좌별 — 후보는 '티커·선정 기준'만 두고, 종목명·점수·등급·프로필·배당·평가일·전월비(Δ)는
        모두 AZCx_Master 라이브 최신값(getLiveStocks / azcxFindLiveByNorm)에서 실시간 조회해 표시한다.
        (하드코딩된 옛 점수·날짜·배당·Δ 전부 제거. 라이브 카탈로그가 없으면 '채점 대기'로 표시) ===== */
     const ACCT_REC_DATA = {
@@ -22024,7 +22127,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 })();
 </script>
 <script id="azcx-social-login-js">
-/* ===== v3.18.4 AZC X Pro 소셜 로그인 OAuth 브리지 (Supabase Auth · 설계 azc-social-login-design v1.0.0 §3.2) =====
+/* ===== v3.18.5 AZC X Pro 소셜 로그인 OAuth 브리지 (Supabase Auth · 설계 azc-social-login-design v1.0.0 §3.2) =====
  * - 키 발급 후 아래 CFG.enabled=true · supabaseUrl · supabaseAnonKey 만 채우면 동작한다.
  * - 리다이렉트: GET {supabaseUrl}/auth/v1/authorize?provider=...&redirect_to=https://www.azc.kr/pro/
  *   · 네이버는 Supabase 커스텀 OAuth 공급자라 provider=custom:naver 로 호출한다(버튼·pending·서버 교환은 'naver').
@@ -22044,7 +22147,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     enabled: true,                             /* ← Supabase 프로젝트 만든 뒤 true */
     supabaseUrl: "https://ekipdhzacrutfpukqmsc.supabase.co",
     supabaseAnonKey: "sb_publishable_0cKImo-etjtmX4QAiKw8gg_79TbQ-pf",
-    providers: ["naver", "kakao", "google"],                      /* v3.18.4: ["naver", "kakao", "google"] · 네이버는 authorize URL 에서 custom:naver 로 매핑 */
+    providers: ["naver", "kakao", "google"],                      /* v3.18.5: ["naver", "kakao", "google"] · 네이버는 authorize URL 에서 custom:naver 로 매핑 */
     redirectTo: "https://www.azc.kr/pro/",
     pendingKey: "azc_social_pending",
     pendingTtlMs: 5 * 60 * 1000
@@ -22354,7 +22457,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 (function() {
   var AUTH_URL = "https://script.google.com/macros/s/AKfycbx1hGatPrcolXkkwiLDOfkKMm8hDxxBlQRGec_CsxLTQR-pio5yHKYUYQqHjJoSq15qTQ/exec";
   var KEY = "azcx_member_session_v1";
-  /* ===== v3.18.4 Phase 1: 로그인 게이트 UI 리디자인 (azc-social-login-design v1.0.0 · 시안 v3) =====
+  /* ===== v3.18.5 Phase 1: 로그인 게이트 UI 리디자인 (azc-social-login-design v1.0.0 · 시안 v3) =====
    * - 배경 그라데이션(#0b3d2e → #0B2149) · 로고 락업 · 회원 전용 배지 · AZC X Pro 로그인 · 목적 박스
    * - 소셜 3종(네이버·카카오·구글) 원형 인라인 SVG — 키 연동 전까지 기본 숨김: window.AZCX_SOCIAL_LOGIN_ENABLED = false
    *   · false(기본): 소셜 행·안내문·'또는'·토글 숨김, 기존 #azcxAuthForm 바로 펼침 (클릭 0번 더)
@@ -22516,7 +22619,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
   applyAuthLang();
   applyAuthLayout();
 
-  /* v3.18.4: 소셜 로그인 브리지 — azcx-social-login-js 가 세션 저장·게이트 닫기·이메일 로그인 펼침을 호출
+  /* v3.18.5: 소셜 로그인 브리지 — azcx-social-login-js 가 세션 저장·게이트 닫기·이메일 로그인 펼침을 호출
      (게이트 함수 선언은 호이스팅되므로 여기서 바로 노출한다 · 콜백 조기 return 보다 먼저 정의돼야 함) */
   window.azcxAuthBridge = {
     saveSession: saveSession,
@@ -22588,7 +22691,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     if (window.azcxPinLock && typeof window.azcxPinLock.hide === "function") { try { window.azcxPinLock.hide(); } catch (e) {} }
     return;
   }
-  /* v3.18.4: 소셜 로그인 콜백(해시 access_token + 5분 pending)이면 기존 세션 재검증을 건너뛴다 — 결과는 azcx-social-login-js 가 처리. */
+  /* v3.18.5: 소셜 로그인 콜백(해시 access_token + 5분 pending)이면 기존 세션 재검증을 건너뛴다 — 결과는 azcx-social-login-js 가 처리. */
   /* (조기 return 을 쓰지 않는다 — 아래 form submit 리스너까지 반드시 실행돼야 소셜 실패 뒤 이메일 로그인이 계속 동작한다) */
   if (existing && window.__AZCX_SOCIAL_CALLBACK_ACTIVE__ !== true) {
     hideGate(existing);
@@ -23162,7 +23265,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     try {
       var m = JSON.parse(localStorage.getItem(META_KEY) || "{}");
       if (!m || typeof m !== "object") m = {};
-      /* v3.18.4: 자동 동기화 기본값 ON — 저장값이 없거나 미설정(meta.auto === undefined)이면 ON,
+      /* v3.18.5: 자동 동기화 기본값 ON — 저장값이 없거나 미설정(meta.auto === undefined)이면 ON,
          사용자가 OFF를 눌러 meta.auto === false로 저장했을 때만 OFF로 유지한다. */
       if (m.auto === undefined) m.auto = true;
       return m;
@@ -23488,7 +23591,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     var tx = t();
     var topBtn = el("btnSyncTop");
     if (topBtn) {
-      /* v3.18.4: 자동 동기화 기본값 ON — 초록 점은 실제 설정(자동 ON + 암호 기억 + 암호)이나 동기화 이력이 있을 때만 */
+      /* v3.18.5: 자동 동기화 기본값 ON — 초록 점은 실제 설정(자동 ON + 암호 기억 + 암호)이나 동기화 이력이 있을 때만 */
       var dotOn = ((meta.auto !== false) && !!meta.remember && !!meta.pass) || !!(meta.lastPushAt || meta.lastPullAt || meta.serverUpdatedAt);
       topBtn.classList.toggle("has-sync", dotOn);
     }
@@ -23543,7 +23646,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       eyeBtn.setAttribute("aria-label", eyeLbl);
       eyeBtn.setAttribute("title", eyeLbl);
     }
-    /* v3.18.4: 동기화 버튼 2줄 — 윗줄 동작 이름 · 아랫줄 PC/폰/태블릿 ↔ 서버 방향 */
+    /* v3.18.5: 동기화 버튼 2줄 — 윗줄 동작 이름 · 아랫줄 PC/폰/태블릿 ↔ 서버 방향 */
     set("btnSyncPushMain", tx.pushBtn);
     set("btnSyncPushSub", tx.pushSub);
     set("btnSyncPullMain", tx.pullBtn);
@@ -23558,7 +23661,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
     renderSyncStatus();
   }
 
-  /* v3.18.4: 동기화 암호 보기/숨기기 토글 — 모달을 열거나 닫을 때는 보안상 항상 가림(password) 상태로 초기화 */
+  /* v3.18.5: 동기화 암호 보기/숨기기 토글 — 모달을 열거나 닫을 때는 보안상 항상 가림(password) 상태로 초기화 */
   function resetSyncPassVisibility() {
     var pe = el("syncPass");
     if (pe) pe.type = "password";
@@ -23637,7 +23740,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
         var p = currentPass();
         if (p) meta.pass = p;
       } else {
-        /* v3.18.4: '이 기기에 암호 기억'을 꺼도 자동 동기화 기본값(ON)은 유지 — OFF는 사용자가 OFF를 누를 때만 */
+        /* v3.18.5: '이 기기에 암호 기억'을 꺼도 자동 동기화 기본값(ON)은 유지 — OFF는 사용자가 OFF를 누를 때만 */
         meta.pass = "";
       }
       saveSyncMeta(meta);
@@ -23649,7 +23752,7 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
       if (meta.remember) { meta.pass = String(passEl.value || "").trim(); saveSyncMeta(meta); }
     });
 
-    /* v3.18.4: 눈 아이콘 — password ↔ text 전환, 아이콘·aria-label도 함께 전환 */
+    /* v3.18.5: 눈 아이콘 — password ↔ text 전환, 아이콘·aria-label도 함께 전환 */
     var passEye = el("btnSyncPassToggle");
     if (passEye) passEye.addEventListener("click", function () {
       var pe = el("syncPass");
@@ -23910,6 +24013,6 @@ if (trendPlanAddBtn) trendPlanAddBtn.addEventListener("click", anGoPlanForm);
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END (mic) -->
 
-<script src="/azc-updater.js" data-azc-app="pro" data-azc-version="v3.18.4" defer></script>
+<script src="/azc-updater.js" data-azc-app="pro" data-azc-version="v3.18.5" defer></script>
 </body>
 </html>
