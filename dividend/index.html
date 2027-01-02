@@ -1337,7 +1337,57 @@
     .hc-send:active { transform: scale(0.95); }
     .hc-links { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; min-width: 0; }
     .hc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 11px; border-radius: 10px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 800; text-decoration: none; border: 1px solid rgba(128, 128, 128, .2); }
-    .hc-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); text-align: center; flex-shrink: 0; }
+    /* ===== v1.5.0: 📤 배당 계획 공유 — 50:50 버튼 · 적용 배너 · 공유 모달 ===== */
+    .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+    .hero-actions .btn-hero-primary,
+    .hero-actions .btn-hero-ghost { flex: none; min-width: 0; width: 100%; min-height: 48px; padding: 6px 8px; font-size: 13px; line-height: 1.25; text-align: center; }
+    .hero-actions .btn-hero-primary > span,
+    .hero-actions .btn-hero-ghost > span { min-width: 0; overflow-wrap: anywhere; }
+    @media (min-width: 520px) {
+      .hero-actions .btn-hero-primary,
+      .hero-actions .btn-hero-ghost { padding: 6px 14px; font-size: 14.5px; }
+    }
+    .share-apply-banner { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid rgb(27 122 80 / .35); background: linear-gradient(150deg, rgb(20 82 58 / .10), rgb(27 122 80 / .04)); min-width: 0; }
+    .share-apply-banner[hidden] { display: none !important; }
+    .share-apply-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .share-apply-title { margin: 0; font-size: 13.5px; font-weight: 800; line-height: 1.35; color: var(--text); }
+    .share-apply-sub { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--quiet); word-break: keep-all; overflow-wrap: anywhere; }
+    .share-apply-actions { display: flex; gap: 8px; min-width: 0; }
+    .share-apply-btn { appearance: none; flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 12px; border: 1.5px solid rgba(128, 128, 128, .28); background: var(--card); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out; }
+    .share-apply-btn.apply { background: var(--key); color: var(--on-key); border-color: transparent; }
+    .share-apply-btn:active { transform: scale(0.98); }
+    .share-apply-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+    @media (prefers-color-scheme: dark) {
+      .share-apply-banner { border-color: rgb(53 179 119 / .45); background: linear-gradient(150deg, rgb(53 179 119 / .16), rgb(53 179 119 / .04)); }
+    }
+    .share-sheet { gap: 10px; }
+    .share-toggle-row { appearance: none; width: 100%; box-sizing: border-box; border: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; padding: 10px 13px; border-radius: 14px; background: var(--fill); color: var(--text); font-family: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .share-toggle-row:active { transform: scale(0.99); }
+    .share-toggle-row:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+    .share-toggle-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .share-toggle-lbl { font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; color: var(--text); }
+    .share-toggle-sub { font-size: 11.5px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
+    .share-switch { position: relative; flex: 0 0 46px; width: 46px; height: 28px; border-radius: 999px; background: rgba(128, 128, 128, .42); transition: background 140ms ease-out; }
+    .share-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, .28); transition: transform 140ms ease-out; }
+    .share-toggle-row[aria-checked="true"] .share-switch { background: var(--brand-2); }
+    .share-toggle-row[aria-checked="true"] .share-switch::after { transform: translateX(18px); }
+    .share-memo-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .share-memo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .share-memo-lbl { font-size: 12.5px; font-weight: 800; color: var(--text); }
+    .share-memo-count { font-size: 11.5px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+    .share-memo-input { width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(128, 128, 128, .28); background: var(--card); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 600; outline: none; }
+    .share-memo-input::placeholder { color: var(--faint); opacity: .95; }
+    .share-memo-input:focus { border-color: var(--brand-2); box-shadow: 0 0 0 2px rgb(27 122 80 / .18); }
+    .share-preview-wrap { border-radius: 16px; overflow: hidden; background: var(--fill); border: 1px solid rgba(128, 128, 128, .18); min-width: 0; }
+    .share-preview-img { display: block; width: auto; max-width: 100%; max-height: 40vh; height: auto; aspect-ratio: 4 / 5; object-fit: contain; background: #0E1B16; margin: 0 auto; }
+    .share-preview-img[data-ready="0"] { opacity: .4; }
+    .share-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .share-act-btn { appearance: none; min-width: 0; min-height: 46px; padding: 6px 8px; border-radius: 12px; border: 1.5px solid rgba(128, 128, 128, .28); background: var(--card); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.25; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 120ms ease-out; overflow-wrap: anywhere; }
+    .share-act-btn.primary { grid-column: 1 / -1; background: var(--key); color: var(--on-key); border-color: transparent; }
+    .share-act-btn.wide { grid-column: 1 / -1; }
+    .share-act-btn[hidden] { display: none !important; }
+    .share-act-btn:active { transform: scale(0.98); }
+    .share-act-btn:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -1350,6 +1400,18 @@
   <div class="wm-layer" aria-hidden="true"><div class="watermark">azc.kr/dividend</div></div>
 
   <div class="wrap">
+
+    <!-- v1.5.0: 공유 링크로 들어왔을 때 — '적용'을 눌렀을 때만 현재 값 덮어쓰기 -->
+    <div class="share-apply-banner" id="shareApplyBanner" role="region" aria-labelledby="shareApplyTitle" hidden>
+      <div class="share-apply-text">
+        <p class="share-apply-title" id="shareApplyTitle" data-i18n="apply.title">공유받은 배당 계획 적용하기</p>
+        <p class="share-apply-sub" id="shareApplySub"></p>
+      </div>
+      <div class="share-apply-actions">
+        <button class="share-apply-btn apply" id="btnShareApply" type="button" data-i18n="apply.apply">적용</button>
+        <button class="share-apply-btn" id="btnShareApplyDismiss" type="button" data-i18n="apply.dismiss">닫기</button>
+      </div>
+    </div>
 
     <!-- ===== 히어로 = 결과 카드 ===== -->
     <section class="card hero result-card" id="resultCard" aria-label="계산 결과">
@@ -1372,7 +1434,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title" data-i18n="docTitle">배당금월급계산기</h1>
-          <span class="ver-badge">v1.4.2</span>
+          <span class="ver-badge">v1.5.0</span>
         </div>
         <p class="hero-sub" data-i18n="hero.sub">목표 월 배당금까지 필요한 투자 원금과 잠자는 동안 버는 배당월급을 1초에 계산해요.</p>
       </div>
@@ -1410,8 +1472,8 @@
       </div>
 
       <div class="hero-actions">
-        <button class="btn-hero-primary" id="btnCopy" type="button">
-          <span data-i18n="result.copy">📋 결과 복사하기</span>
+        <button class="btn-hero-primary" id="btnShareOpen" type="button">
+          <span data-i18n="result.share">📤 배당 계획 공유</span>
         </button>
         <a class="btn-hero-ghost" href="#dripCard" id="btnGoDrip">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-trending-up"></use></svg>
@@ -1705,7 +1767,7 @@
         <li><b data-i18n="guide.s2h">2. 통화 · 세전 / 세후(국가별 세율) 토글</b><p data-i18n="guide.s2p">통화(KRW·USD·JPY)를 고르면 프리셋·단위와 기본 세율(KR 15.4% · US 15% · JP 20.315%)이 자동으로 바뀌고, 세율 옆 입력칸이나 국가별 세율 칩으로 직접 바꿀 수도 있어요. 세후를 고르면 그 세율을 차감한 실수령 기준으로 필요한 투자 원금을 계산해요.</p></li>
         <li><b data-i18n="guide.s3h">3. 필요 투자 원금 · 잠자는 동안 배당</b><p data-i18n="guide.s3p">필요한 투자 원금을 억/만 단위로 보여 주고, 연·월·일·시급(24시간 기준)으로 환산해 보여 줘요.</p></li>
         <li><b data-i18n="guide.s4h">4. 복리(DRIP) 도달 시뮬레이터</b><p data-i18n="guide.s4p">현재 투자금·매월 추가 투자금·배당 재투자 ON/OFF를 넣으면 목표 월 배당금까지 걸리는 년/개월 수와 성장 차트를 보여 줘요.</p></li>
-        <li><b data-i18n="guide.s5h">5. 공유하기</b><p data-i18n="guide.s5p">결과 복사하기를 누르면 azc.kr/dividend 주소가 포함된 결과 텍스트가 복사돼요.</p></li>
+        <li><b data-i18n="guide.s5h">5. 공유하기</b><p data-i18n="guide.s5p">📤 배당 계획 공유를 누르면 원금 숨김·한 줄 메모를 골라 카드 이미지 저장·링크 복사·텍스트 복사로 공유할 수 있어요. 공유 링크로 들어오면 '적용'을 눌렀을 때만 계산 값이 바뀌어요.</p></li>
         <li>
           <b data-i18n="guide.s6h">6. 앱으로 설치하기</b>
           <p data-i18n="guide.s6p">아래 앱 카드를 누르거나 ≡ 메뉴의 앱으로 설치하기에서 홈 화면·바탕화면에 추가해 보세요.</p>
@@ -1751,6 +1813,46 @@
       <p class="ig-note" data-i18n="install.note">한 번만 설치해 두면 다음부터 아이콘으로 바로 열려요.</p>
     </div>
   </div>
+  <!-- v1.5.0: 📤 배당 계획 공유 모달 — 원금 숨김(기본 ON) · 한 줄 메모 · 카드 PNG/Web Share · 링크 복사 · 텍스트 복사 -->
+  <div class="backdrop" id="sharePlanBackdrop" role="dialog" aria-modal="true" aria-labelledby="sharePlanTitle">
+    <div class="sheet share-sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="sharePlanTitle" data-i18n="sharePlan.title">📤 배당 계획 공유</h2>
+        <button class="icon-btn" id="btnCloseSharePlan" type="button" aria-label="닫기" data-i18n-aria="aria.close">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+
+      <button class="share-toggle-row" id="shareHideToggle" type="button" role="switch" aria-checked="true" aria-labelledby="shareHideLbl">
+        <span class="share-toggle-text">
+          <span class="share-toggle-lbl" id="shareHideLbl" data-i18n="sharePlan.hideLbl">원금 숨기고 시급·수익률만 공유</span>
+          <span class="share-toggle-sub" id="shareHideSub" data-i18n="sharePlan.hideSubOn">필요 원금은 비공개로 표시돼요</span>
+        </span>
+        <span class="share-switch" aria-hidden="true"></span>
+      </button>
+
+      <div class="share-memo-wrap">
+        <div class="share-memo-head">
+          <label class="share-memo-lbl" for="shareMemoInput" data-i18n="sharePlan.memoLbl">한 줄 방법 메모 (선택)</label>
+          <span class="share-memo-count" id="shareMemoCount">0/80</span>
+        </div>
+        <input class="share-memo-input" id="shareMemoInput" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="예: SCHD 50% + 국내 은행주 50%" data-i18n-placeholder="sharePlan.memoPh" aria-describedby="shareMemoCount">
+      </div>
+
+      <div class="share-preview-wrap">
+        <img class="share-preview-img" id="shareCardImg" alt="배당 계획 카드 미리보기" data-i18n-alt="sharePlan.cardAlt" data-ready="0">
+      </div>
+
+      <div class="share-actions">
+        <button class="share-act-btn primary" id="btnShareCopyLink" type="button" data-i18n="sharePlan.copyLink">🔗 링크 복사</button>
+        <button class="share-act-btn" id="btnShareCopyText" type="button" data-i18n="sharePlan.copyText">📋 텍스트 복사</button>
+        <button class="share-act-btn" id="btnShareSaveImg" type="button" data-i18n="sharePlan.saveImg">💾 이미지 저장</button>
+        <button class="share-act-btn wide" id="btnShareWeb" type="button" data-i18n="sharePlan.webShare" hidden>📲 공유하기</button>
+      </div>
+      <p class="ig-note" data-i18n="sharePlan.note">※ 투자·수익을 보장하지 않아요. 링크에는 입력한 값만 담겨요.</p>
+    </div>
+  </div>
+
   <!-- 공유용 텍스트 (클립보드 실패 시 폴백) -->
   <div class="backdrop" id="shareBackdrop" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
     <div class="sheet">
@@ -1893,6 +1995,49 @@
         "share.modalTitle": "공유용 텍스트",
         "share.hint": "길게 눌러 전체 선택 → 복사해 주세요.",
         "share.selectAll": "전체 선택",
+        "result.share": "📤 배당 계획 공유",
+        "sharePlan.title": "📤 배당 계획 공유",
+        "sharePlan.hideLbl": "원금 숨기고 시급·수익률만 공유",
+        "sharePlan.hideSubOn": "필요 원금은 비공개로 표시돼요",
+        "sharePlan.hideSubOff": "필요 원금까지 카드에 표시돼요",
+        "sharePlan.memoLbl": "한 줄 방법 메모 (선택)",
+        "sharePlan.memoPh": "예: SCHD 50% + 국내 은행주 50%",
+        "sharePlan.cardAlt": "배당 계획 카드 미리보기",
+        "sharePlan.copyLink": "🔗 링크 복사",
+        "sharePlan.copyText": "📋 텍스트 복사",
+        "sharePlan.saveImg": "💾 이미지 저장",
+        "sharePlan.webShare": "📲 공유하기",
+        "sharePlan.note": "※ 투자·수익을 보장하지 않아요. 링크에는 입력한 값만 담겨요.",
+        "sharePlan.linkCopied": "링크를 복사했어요",
+        "sharePlan.imgSaved": "카드 이미지를 저장했어요!",
+        "sharePlan.imgFail": "이미지 저장에 실패했어요. 길게 눌러 저장해 주세요.",
+        "sharePlan.shared": "공유 창을 열었어요.",
+        "sharePlan.shareFallback": "이 브라우저에서는 공유 창 대신 링크를 복사했어요.",
+        "sharePlan.copyFail": "복사가 안 되면 길게 눌러 직접 복사해 주세요.",
+        "text.principalHidden": "필요 투자 원금: 비공개",
+        "apply.title": "공유받은 배당 계획 적용하기",
+        "apply.goalPart": "목표 월 {m}",
+        "apply.yieldPart": "연 {y}%",
+        "apply.taxGross": "세전 기준",
+        "apply.taxNet": "세후 기준 · 세율 {r}%",
+        "apply.hidePart": "원금 비공개",
+        "apply.showPart": "필요 원금 {p}",
+        "apply.memoPart": "메모: {m}",
+        "apply.apply": "적용",
+        "apply.dismiss": "닫기",
+        "apply.applied": "공유받은 배당 계획을 적용했어요!",
+        "card.hook": "잠자는 동안 시급 {h} · 월 {m} 배당 계획",
+        "card.principalHidden": "🔒 필요 원금 비공개",
+        "card.principalShown": "필요 원금 {p}",
+        "card.annual": "연",
+        "card.monthly": "월",
+        "card.daily": "일",
+        "card.hourly": "시급",
+        "card.yield": "연 배당수익률 {y}%",
+        "card.taxGross": "세전 기준",
+        "card.taxNet": "세후 기준 · 세율 {r}%",
+        "card.memoLbl": "한 줄 방법 메모",
+        "card.disclaimer": "투자·수익 보장 아님",
         "calc.title": "1초 역산 계산기",
         "calc.sub": "목표와 수익률만 고르면 끝",
         "calc.targetLabel": "목표 월 배당금",
@@ -2004,7 +2149,7 @@
         "guide.s4h": "4. 복리(DRIP) 도달 시뮬레이터",
         "guide.s4p": "현재 투자금·매월 추가 투자금·배당 재투자 ON/OFF를 넣으면 목표 월 배당금까지 걸리는 년/개월 수와 성장 차트를 보여 줘요.",
         "guide.s5h": "5. 공유하기",
-        "guide.s5p": "결과 복사하기를 누르면 azc.kr/dividend 주소가 포함된 결과 텍스트가 복사돼요.",
+        "guide.s5p": "📤 배당 계획 공유를 누르면 원금 숨김·한 줄 메모를 골라 카드 이미지 저장·링크 복사·텍스트 복사로 공유할 수 있어요. 공유 링크로 들어오면 '적용'을 눌렀을 때만 계산 값이 바뀌어요.",
         "guide.s6h": "6. 앱으로 설치하기",
         "guide.s6p": "아래 앱 카드를 누르거나 ≡ 메뉴의 앱으로 설치하기에서 홈 화면·바탕화면에 추가해 보세요.",
         "guide.tip": "※ 계산 결과는 투자 참고용이며 수익을 보장하지 않아요.",
@@ -2052,7 +2197,7 @@
         "helper.faq4.a": "아니요, 참고용 수익률 예시일 뿐 수익을 보장하지 않아요. 예금·채권 3.5%, 배당성장(예: SCHD) 3.8%, 금융·리츠 평균 6.0%, 고배당(예: ARCC/증권) 8.5%, 성장/코어(예: 삼성/엔비디아) 1.5%는 시장 상황에 따라 언제든 달라져요. 옆의 PS·P3·PX·PY 배지는 AZC X SEXY 프로파일이고, 배지를 누르면 뜻을 볼 수 있어요. 종목의 실제 배당률은 직접 확인해 주세요.",
         "helper.faq4.k": "예시 수익률 3.5 3.8 6 8.5 1.5 배당 보장 SCHD ARCC 예금 채권 금융 리츠 성장 코어 삼성 엔비디아 NVDA",
         "helper.faq5.q": "결과를 카톡이나 문자로 공유하려면?",
-        "helper.faq5.a": "결과 카드의 '📋 결과 복사하기'를 누르면 azc.kr/dividend 주소가 들어간 결과 텍스트가 복사돼요. 그걸 카톡·문자에 그대로 붙여 넣으면 돼요. 클립보드 복사가 막힌 환경에서는 공유용 텍스트 창이 열려요.",
+        "helper.faq5.a": "결과 카드의 '📤 배당 계획 공유'를 누르면 카드 이미지 저장·링크 복사·텍스트 복사로 공유할 수 있어요. 원금 숨김은 기본 켜짐이고 한 줄 방법 메모도 넣을 수 있어요. 링크를 받은 사람은 '적용'을 눌렀을 때만 계산 값이 바뀌어요.",
         "helper.faq5.k": "카톡 문자 공유 복사 복사하기 share copy clipboard",
         "helper.faq6.q": "앱처럼 홈 화면에 설치할 수 있나요?",
         "helper.faq6.a": "네! Android·PC Chrome은 주소창 오른쪽 ⊕(설치) 또는 ≡ 메뉴의 '📲 앱으로 설치하기'로 홈 화면·바탕화면에 추가해요. iPhone Safari는 공유 □↑ → 홈 화면에 추가를 누르면 돼요. 한 번 설치하면 아이콘으로 전체 화면에서 바로 열려요.",
@@ -2090,6 +2235,49 @@
         "share.modalTitle": "Text to share",
         "share.hint": "Press and hold to select all, then copy.",
         "share.selectAll": "Select all",
+        "result.share": "📤 Share dividend plan",
+        "sharePlan.title": "📤 Share dividend plan",
+        "sharePlan.hideLbl": "Hide principal — share only hourly rate & yield",
+        "sharePlan.hideSubOn": "Required capital is hidden on the card",
+        "sharePlan.hideSubOff": "Required capital is shown on the card",
+        "sharePlan.memoLbl": "One-line strategy memo (optional)",
+        "sharePlan.memoPh": "e.g. SCHD 50% + Korean bank stocks 50%",
+        "sharePlan.cardAlt": "Dividend plan card preview",
+        "sharePlan.copyLink": "🔗 Copy link",
+        "sharePlan.copyText": "📋 Copy text",
+        "sharePlan.saveImg": "💾 Save image",
+        "sharePlan.webShare": "📲 Share",
+        "sharePlan.note": "※ Returns are not guaranteed. The link contains only the values you entered.",
+        "sharePlan.linkCopied": "Link copied!",
+        "sharePlan.imgSaved": "Card image saved!",
+        "sharePlan.imgFail": "Couldn't save the image. Press and hold to save it.",
+        "sharePlan.shared": "Share sheet opened.",
+        "sharePlan.shareFallback": "This browser has no share sheet, so the link was copied instead.",
+        "sharePlan.copyFail": "If copying fails, press and hold to copy it.",
+        "text.principalHidden": "Required capital: private",
+        "apply.title": "Apply the shared dividend plan",
+        "apply.goalPart": "Goal {m}/mo",
+        "apply.yieldPart": "{y}% yield",
+        "apply.taxGross": "pre-tax basis",
+        "apply.taxNet": "after tax · {r}%",
+        "apply.hidePart": "principal hidden",
+        "apply.showPart": "capital {p}",
+        "apply.memoPart": "Memo: {m}",
+        "apply.apply": "Apply",
+        "apply.dismiss": "Dismiss",
+        "apply.applied": "Shared dividend plan applied!",
+        "card.hook": "While you sleep — hourly {h} · {m}/mo dividend plan",
+        "card.principalHidden": "🔒 Required capital: private",
+        "card.principalShown": "Required capital {p}",
+        "card.annual": "Year",
+        "card.monthly": "Month",
+        "card.daily": "Day",
+        "card.hourly": "Hour",
+        "card.yield": "Annual yield {y}%",
+        "card.taxGross": "Pre-tax basis",
+        "card.taxNet": "After tax · {r}%",
+        "card.memoLbl": "Strategy memo",
+        "card.disclaimer": "Not a guarantee of investment returns",
         "calc.title": "Instant reverse calculator",
         "calc.sub": "Pick a target and a yield — done",
         "calc.targetLabel": "Target monthly dividend",
@@ -2201,7 +2389,7 @@
         "guide.s4h": "4. Compound (DRIP) simulator",
         "guide.s4p": "Enter current capital, monthly contribution and reinvest ON/OFF to see the years/months to your goal and a growth chart.",
         "guide.s5h": "5. Share",
-        "guide.s5p": "Tap Copy result to copy a summary text that includes azc.kr/dividend.",
+        "guide.s5p": "Tap Share dividend plan to save a card image, copy a plan link or copy plain text — with the principal hidden by default and an optional one-line memo. A shared link only replaces your values after you tap Apply.",
         "guide.s6h": "6. Install as app",
         "guide.s6p": "Tap the app card below or use Install as app in the ≡ menu to add it to your home screen or desktop.",
         "guide.tip": "※ Results are for reference only and returns are not guaranteed.",
@@ -2249,7 +2437,7 @@
         "helper.faq4.a": "No — they are reference examples only and returns are not guaranteed. Deposits/bonds 3.5%, dividend growth (e.g. SCHD) 3.8%, finance/REITs average 6.0%, high yield (e.g. ARCC) 8.5% and growth/core (e.g. NVDA/Samsung) 1.5% can change with market conditions. The PS·P3·PX·PY badges are AZC X SEXY profiles — tap one to see what it means. Check each stock's actual yield yourself.",
         "helper.faq4.k": "example yield 3.5 3.8 6 8.5 1.5 guarantee SCHD ARCC growth core NVDA Samsung",
         "helper.faq5.q": "How do I share the result on KakaoTalk or SMS?",
-        "helper.faq5.a": "Tap '📋 Copy result' on the result card: a summary text including azc.kr/dividend is copied. Paste it straight into KakaoTalk or SMS. If clipboard copy is blocked, a share-text window opens instead.",
+        "helper.faq5.a": "Tap '📤 Share dividend plan' on the result card to save a card image, copy a plan link or copy plain text. Principal is hidden by default, and you can add a one-line memo. A shared link only changes values after you tap Apply.",
         "helper.faq5.k": "share copy kakao sms text clipboard",
         "helper.faq6.q": "Can I install it on my home screen like an app?",
         "helper.faq6.a": "Yes. On Android or PC Chrome, use ⊕ (Install) in the address bar or '📲 Install as app' in the ≡ menu. On iPhone Safari, tap Share □↑ → Add to Home Screen. Install once and it opens full screen from the icon.",
@@ -2287,6 +2475,49 @@
         "share.modalTitle": "共有用テキスト",
         "share.hint": "長押しで全選択してコピーしてください。",
         "share.selectAll": "すべて選択",
+        "result.share": "📤 配当プランを共有",
+        "sharePlan.title": "📤 配当プランを共有",
+        "sharePlan.hideLbl": "元本を隠して時給・利回りだけ共有",
+        "sharePlan.hideSubOn": "必要元本は非公開で表示されます",
+        "sharePlan.hideSubOff": "必要元本もカードに表示されます",
+        "sharePlan.memoLbl": "ひとことメモ（任意）",
+        "sharePlan.memoPh": "例: SCHD 50% + 国内銀行株 50%",
+        "sharePlan.cardAlt": "配当プランカードのプレビュー",
+        "sharePlan.copyLink": "🔗 リンクをコピー",
+        "sharePlan.copyText": "📋 テキストをコピー",
+        "sharePlan.saveImg": "💾 画像保存",
+        "sharePlan.webShare": "📲 共有",
+        "sharePlan.note": "※ 投資・収益を保証しません。リンクには入力した値だけが入ります。",
+        "sharePlan.linkCopied": "リンクをコピーしました！",
+        "sharePlan.imgSaved": "カード画像を保存しました！",
+        "sharePlan.imgFail": "画像を保存できませんでした。長押しで保存してください。",
+        "sharePlan.shared": "共有画面を開きました。",
+        "sharePlan.shareFallback": "このブラウザは共有に対応していないため、リンクをコピーしました。",
+        "sharePlan.copyFail": "コピーできない場合は長押しでコピーしてください。",
+        "text.principalHidden": "必要投資元本: 非公開",
+        "apply.title": "共有された配当プランを適用",
+        "apply.goalPart": "目標 月 {m}",
+        "apply.yieldPart": "年 {y}%",
+        "apply.taxGross": "税引前",
+        "apply.taxNet": "税引後 · 税率{r}%",
+        "apply.hidePart": "元本非公開",
+        "apply.showPart": "必要元本 {p}",
+        "apply.memoPart": "メモ: {m}",
+        "apply.apply": "適用",
+        "apply.dismiss": "閉じる",
+        "apply.applied": "共有された配当プランを適用しました！",
+        "card.hook": "眠っている間 時給 {h} · 月 {m} 配当プラン",
+        "card.principalHidden": "🔒 必要元本 非公開",
+        "card.principalShown": "必要元本 {p}",
+        "card.annual": "年",
+        "card.monthly": "月",
+        "card.daily": "日",
+        "card.hourly": "時給",
+        "card.yield": "年間配当利回り {y}%",
+        "card.taxGross": "税引前基準",
+        "card.taxNet": "税引後・税率{r}%",
+        "card.memoLbl": "ひとことメモ",
+        "card.disclaimer": "投資・収益の保証ではありません",
         "calc.title": "1秒逆算計算機",
         "calc.sub": "目標と利回りを選ぶだけ",
         "calc.targetLabel": "目標の月額配当",
@@ -2398,7 +2629,7 @@
         "guide.s4h": "4. 複利(DRIP)到達シミュレーター",
         "guide.s4p": "現在の投資額・毎月の追加投資・配当再投資ON/OFFから、目標までの年数・月数と成長チャートを表示します。",
         "guide.s5h": "5. 共有",
-        "guide.s5p": "結果をコピーを押すと、azc.kr/dividend のアドレス入りの結果テキストがコピーされます。",
+        "guide.s5p": "「配当プランを共有」を押すと、元本非公開・ひとことメモを選んでカード画像の保存・リンクコピー・テキストコピーで共有できます。共有リンクは「適用」を押したときだけ計算値が変わります。",
         "guide.s6h": "6. アプリとしてインストール",
         "guide.s6p": "下のアプリカードをタップするか、≡メニューのアプリとしてインストールからホーム画面・デスクトップに追加できます。",
         "guide.tip": "※ 計算結果は投資参考用であり、収益を保証しません。",
@@ -2446,7 +2677,7 @@
         "helper.faq4.a": "いいえ、参考例であり収益を保証しません。預金・債券3.5%、配当成長(例: SCHD)3.8%、金融・REITs平均6.0%、高配当(例: ARCC)8.5%、成長・コア（例：NVDA/サムスン）1.5%は市場次第で変わります。横の PS・P3・PX・PY バッジは AZC X の SEXY プロファイルで、押すと意味が見られます。実際の利回りはご自身でご確認ください。",
         "helper.faq4.k": "例 利回り 3.5 3.8 6 8.5 1.5 保証 SCHD ARCC 成長 コア NVDA サムスン",
         "helper.faq5.q": "結果をカカオトークやSMSで共有するには？",
-        "helper.faq5.a": "結果カードの「📋 結果をコピー」を押すと、azc.kr/dividend のアドレス入りの結果テキストがコピーされます。カカオトークやSMSにそのまま貼り付けてください。クリップボードが使えない環境では共有用テキスト画面が開きます。",
+        "helper.faq5.a": "結果カードの「📤 配当プランを共有」を押すと、カード画像の保存・リンクコピー・テキストコピーで共有できます。元本非公開が既定で、ひとことメモも入れられます。リンクを受け取った人は「適用」を押したときだけ値が変わります。",
         "helper.faq5.k": "共有 コピー カカオ SMS 貼り付け share copy",
         "helper.faq6.q": "アプリのようにホーム画面にインストールできますか？",
         "helper.faq6.a": "はい。Android・PC Chromeはアドレスバー右の⊕（インストール）または≡メニューの「📲 アプリとしてインストール」から。iPhone Safariは共有 □↑ → ホーム画面に追加 を押してください。一度入れればアイコンから全画面ですぐ開けます。",
@@ -2854,6 +3085,18 @@
         var av = t(ak);
         if (av != null) ariaNodes[j].setAttribute("aria-label", av);
       }
+      var phNodes = document.querySelectorAll("[data-i18n-placeholder]");
+      for (var pi = 0; pi < phNodes.length; pi++) {
+        var pk = phNodes[pi].getAttribute("data-i18n-placeholder");
+        var pvl = t(pk);
+        if (pvl != null) phNodes[pi].setAttribute("placeholder", pvl);
+      }
+      var altNodes = document.querySelectorAll("[data-i18n-alt]");
+      for (var ai = 0; ai < altNodes.length; ai++) {
+        var alk = altNodes[ai].getAttribute("data-i18n-alt");
+        var alv = t(alk);
+        if (alv != null) altNodes[ai].setAttribute("alt", alv);
+      }
       var lb = document.querySelectorAll("#langSwitch .lang-btn");
       for (var k = 0; k < lb.length; k++) {
         lb[k].setAttribute("aria-pressed", lb[k].getAttribute("data-lang") === lang ? "true" : "false");
@@ -2861,11 +3104,18 @@
       syncInstallUi();
       syncCurrencyUi();
       syncHelperUi();
+      syncShareHideUi();
+      renderShareApplyBanner();
+      if (el("sharePlanBackdrop") && el("sharePlanBackdrop").classList.contains("open")) renderShareCard();
       render();
     }
 
     // ===== 공유 텍스트 =====
-    function buildShareText() {
+    function buildShareText(opt) {
+      opt = opt || {};
+      var hide = !!opt.hide;
+      var memo = opt.memo ? cleanMemo(opt.memo) : "";
+      var linkLine = opt.link ? ("▶ " + opt.link) : "▶ azc.kr/dividend";
       var r = compute();
       var d = runDrip();
       var lang = state.lang;
@@ -2879,34 +3129,35 @@
       } else {
         dripTxt = t("drip.failTitle");
       }
+      var lines;
       if (lang === "en") {
-        return [
+        lines = [
           "💰 " + t("docTitle"),
           "Target monthly dividend: " + fmtBig(state.target, "en") + " (" + modeTxt + ") · " + state.yieldPct.toFixed(1) + "% yield",
-          "Required capital: " + fmtBig(r.principal, "en"),
+          hide ? t("text.principalHidden") : "Required capital: " + fmtBig(r.principal, "en"),
           "While you sleep: " + fmtBig(r.basisAnnual, "en") + "/yr · " + fmtBig(r.basisMonthly, "en") + "/mo · " + fmtUnit(r.daily, "en") + "/day · " + fmtUnit(r.hourly, "en") + "/hr",
-          "DRIP to goal: " + dripTxt,
-          "▶ azc.kr/dividend"
-        ].join("\n");
-      }
-      if (lang === "ja") {
-        return [
+          "DRIP to goal: " + dripTxt
+        ];
+      } else if (lang === "ja") {
+        lines = [
           "💰 " + t("docTitle"),
           "目標月額配当 " + fmtBig(state.target, "ja") + " (" + modeTxt + ")・年" + state.yieldPct.toFixed(1) + "%",
-          "必要投資元本: " + fmtBig(r.principal, "ja"),
+          hide ? t("text.principalHidden") : "必要投資元本: " + fmtBig(r.principal, "ja"),
           "眠っている間: 年 " + fmtBig(r.basisAnnual, "ja") + "・月 " + fmtBig(r.basisMonthly, "ja") + "・日 " + fmtUnit(r.daily, "ja") + "・時給 " + fmtUnit(r.hourly, "ja"),
-          "複利で目標まで: " + dripTxt,
-          "▶ azc.kr/dividend"
-        ].join("\n");
+          "複利で目標まで: " + dripTxt
+        ];
+      } else {
+        lines = [
+          "💰 " + t("docTitle"),
+          "목표 월 배당금 " + fmtBig(state.target) + " (" + modeTxt + ") · 연 " + state.yieldPct.toFixed(1) + "%",
+          hide ? t("text.principalHidden") : "필요 투자 원금: " + fmtBig(r.principal),
+          "잠자는 동안: 연 " + fmtBig(r.basisAnnual) + " · 월 " + fmtBig(r.basisMonthly) + " · 일 " + fmtUnit(r.daily) + " · 시급 " + fmtUnit(r.hourly),
+          "복리 재투자로 목표까지: " + dripTxt
+        ];
       }
-      return [
-        "💰 " + t("docTitle"),
-        "목표 월 배당금 " + fmtBig(state.target) + " (" + modeTxt + ") · 연 " + state.yieldPct.toFixed(1) + "%",
-        "필요 투자 원금: " + fmtBig(r.principal),
-        "잠자는 동안: 연 " + fmtBig(r.basisAnnual) + " · 월 " + fmtBig(r.basisMonthly) + " · 일 " + fmtUnit(r.daily) + " · 시급 " + fmtUnit(r.hourly),
-        "복리 재투자로 목표까지: " + dripTxt,
-        "▶ azc.kr/dividend"
-      ].join("\n");
+      if (memo) lines.push(tpl("apply.memoPart", { m: memo }));
+      lines.push(linkLine);
+      return lines.join("\n");
     }
 
     function openShareModal(text) {
@@ -2935,16 +3186,8 @@
       } catch (e) { ok = false; }
       return ok;
     }
-    function copyResult() {
-      var text = buildShareText();
-      var done = function (ok) {
-        if (ok) {
-          showToast(t("toast.copied"));
-          gaEvent("share_copy", { lang: state.lang });
-        } else {
-          openShareModal(text);
-        }
-      };
+    function copyText(text, cb) {
+      var done = function (ok) { try { cb(!!ok); } catch (e) {} };
       try {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
           navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
@@ -2952,6 +3195,470 @@
         }
       } catch (e) {}
       done(fallbackCopy(text));
+    }
+    function copyResult(fromModal) {
+      var text = fromModal
+        ? buildShareText({ hide: shareHide, memo: cleanMemo(shareMemo), link: buildShareLink() })
+        : buildShareText();
+      copyText(text, function (ok) {
+        if (ok) {
+          showToast(t("toast.copied"));
+          gaEvent("share_copy", { lang: state.lang });
+          if (fromModal) gaEvent("dividend_share_copy_text", { lang: state.lang, hide: shareHide ? 1 : 0 });
+        } else {
+          if (fromModal) closeBd("sharePlanBackdrop");
+          openShareModal(text);
+          if (fromModal) gaEvent("dividend_share_copy_text", { lang: state.lang, fallback: 1 });
+        }
+      });
+    }
+
+    // ===== v1.5.0: 📤 배당 계획 공유 (서버 0원) — 카드 PNG · 링크 복사 · 적용 배너 =====
+    var SHARE_MEMO_MAX = 80;
+    var SHARE_CARD_W = 1080;
+    var SHARE_CARD_H = 1350;
+    var SHARE_FONT = '"Noto Sans CJK KR", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif';
+    var shareHide = true; // 원금 숨기고 시급·수익률만 공유 — 기본 ON
+    var shareMemo = "";
+    var shareCardCanvas = null;
+    var shareCardDataUrl = "";
+    var pendingPlan = null;
+
+    function cleanMemo(v) {
+      v = String(v == null ? "" : v).replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim();
+      if (Array.from) {
+        var arr = Array.from(v);
+        if (arr.length > SHARE_MEMO_MAX) v = arr.slice(0, SHARE_MEMO_MAX).join("");
+      } else if (v.length > SHARE_MEMO_MAX) {
+        v = v.slice(0, SHARE_MEMO_MAX);
+      }
+      return v;
+    }
+
+    function buildShareLink() {
+      var hp = new URLSearchParams();
+      hp.set("cur", state.currency);
+      hp.set("goal", String(Math.round(Number(state.target) || 0)));
+      hp.set("yield", (Math.round((Number(state.yieldPct) || 0) * 10) / 10).toFixed(1));
+      hp.set("tax", state.tax === "net" ? "1" : "0");
+      hp.set("hide", shareHide ? "1" : "0");
+      hp.set("m", cleanMemo(shareMemo));
+      if (state.tax === "net" && Math.abs((Number(state.taxPct) || 0) - curCfg().tax) > 1e-9) {
+        hp.set("tr", taxPctStr());
+      }
+      return APP_URL + "?" + hp.toString().replace(/\+/g, "%20");
+    }
+
+    function sharedNumParam(v) {
+      v = String(v == null ? "" : v).trim();
+      if (!/^\d{1,15}(\.\d{1,6})?$/.test(v)) return NaN;
+      return parseFloat(v);
+    }
+
+    function parseSharedPlan() {
+      var sp;
+      try { sp = new URLSearchParams(window.location.search || ""); } catch (e) { return null; }
+      var keys = ["cur", "goal", "yield", "tax", "hide"];
+      var any = false;
+      for (var i = 0; i < keys.length; i++) { if (sp.has(keys[i])) { any = true; break; } }
+      if (!any) return null;
+      var plan = { valid: false };
+      var cur = String(sp.get("cur") || "").toUpperCase();
+      if (CURRENCIES[cur]) { plan.currency = cur; plan.valid = true; }
+      var g = sharedNumParam(sp.get("goal"));
+      if (isFinite(g) && g >= 0) { plan.target = Math.min(1e12, Math.round(g)); plan.valid = true; }
+      var y = sharedNumParam(sp.get("yield"));
+      if (isFinite(y) && y >= 0 && y <= 100) { plan.yieldPct = Math.round(y * 10) / 10; plan.valid = true; }
+      var tx = sp.get("tax");
+      if (tx === "1" || tx === "0") { plan.tax = tx === "1" ? "net" : "gross"; plan.valid = true; }
+      var hd = sp.get("hide");
+      if (hd === "1" || hd === "0") { plan.hide = hd === "1"; plan.valid = true; }
+      if (sp.has("m")) plan.memo = cleanMemo(sp.get("m"));
+      var tr = sharedNumParam(sp.get("tr"));
+      if (isFinite(tr) && tr >= 0 && tr <= 99.9) plan.taxPct = Math.round(tr * 1000) / 1000;
+      return plan.valid ? plan : null;
+    }
+
+    function clearSharedQuery() {
+      try {
+        var u = new URL(location.href);
+        ["cur", "goal", "yield", "tax", "hide", "m", "tr"].forEach(function (k) { u.searchParams.delete(k); });
+        var qs = u.searchParams.toString();
+        history.replaceState(null, "", u.pathname + (qs ? "?" + qs : "") + (u.hash || ""));
+      } catch (e) {}
+    }
+
+    function sharedPlanSummary(plan) {
+      if (!plan) return "";
+      var prevCur = state.currency;
+      var cur = plan.currency || state.currency;
+      var cfg = CURRENCIES[cur] || CURRENCIES.KRW;
+      state.currency = cur;
+      var out = [];
+      try {
+        var target = plan.target != null ? plan.target : state.target;
+        var y = plan.yieldPct != null ? plan.yieldPct : state.yieldPct;
+        var isNet = plan.tax ? plan.tax === "net" : state.tax === "net";
+        var r = plan.taxPct != null ? plan.taxPct : cfg.tax;
+        out.push(tpl("apply.goalPart", { m: fmtBig(target) }));
+        out.push(tpl("apply.yieldPart", { y: y.toFixed(1) }));
+        out.push(isNet ? tpl("apply.taxNet", { r: String(Math.round(r * 1000) / 1000) }) : t("apply.taxGross"));
+        var principal = 0;
+        if (y > 0) {
+          var gross = isNet ? target / (1 - r / 100) : target;
+          principal = gross * 12 / (y / 100);
+        }
+        var hide = plan.hide != null ? plan.hide : true;
+        out.push(hide ? t("apply.hidePart") : tpl("apply.showPart", { p: fmtBig(principal) }));
+        if (plan.memo) out.push(tpl("apply.memoPart", { m: plan.memo }));
+      } finally {
+        state.currency = prevCur;
+      }
+      return out.join(" · ");
+    }
+
+    function renderShareApplyBanner() {
+      var b = el("shareApplyBanner");
+      if (!b) return;
+      if (!pendingPlan) { b.hidden = true; return; }
+      var ttl = el("shareApplyTitle"); if (ttl) ttl.textContent = t("apply.title");
+      var sub = el("shareApplySub"); if (sub) sub.textContent = sharedPlanSummary(pendingPlan);
+      var ap = el("btnShareApply"); if (ap) ap.textContent = t("apply.apply");
+      var ds = el("btnShareApplyDismiss"); if (ds) ds.textContent = t("apply.dismiss");
+      b.hidden = false;
+    }
+
+    function applySharedPlan(plan) {
+      if (!plan) return;
+      if (plan.currency && CURRENCIES[plan.currency]) {
+        lsSet(LS.currency, plan.currency); // 사용자가 직접 고른 통화 — 언어를 바꿔도 유지
+        if (plan.currency !== state.currency) {
+          var cfg = CURRENCIES[plan.currency];
+          state.currency = plan.currency;
+          state.cur = cfg.defaults.cur;
+          state.add = cfg.defaults.add;
+          lsSet(LS.cur, String(state.cur));
+          lsSet(LS.add, String(state.add));
+          state.taxPct = cfg.tax;
+          lsRemove(LS.taxPct);
+        }
+      }
+      if (plan.target != null) { state.target = plan.target; lsSet(LS.target, String(state.target)); }
+      if (plan.yieldPct != null) { state.yieldPct = plan.yieldPct; lsSet(LS.yieldPct, String(state.yieldPct)); }
+      if (plan.tax) { state.tax = plan.tax; lsSet(LS.tax, state.tax); }
+      if (plan.taxPct != null) { state.taxPct = plan.taxPct; lsSet(LS.taxPct, String(plan.taxPct)); }
+      if (plan.hide != null) shareHide = !!plan.hide;
+      if (plan.memo != null) shareMemo = plan.memo;
+      syncCurrencyUi();
+      syncTaxUi();
+      render();
+      gaEvent("dividend_share_apply", { lang: state.lang, currency: state.currency, tax: state.tax, hide: shareHide ? 1 : 0 });
+    }
+
+    // ----- 공유 모달 -----
+    function syncShareHideUi() {
+      var tg = el("shareHideToggle");
+      if (tg) tg.setAttribute("aria-checked", shareHide ? "true" : "false");
+      var sub = el("shareHideSub");
+      if (sub) sub.textContent = t(shareHide ? "sharePlan.hideSubOn" : "sharePlan.hideSubOff");
+    }
+    function updateShareMemoCount() {
+      var inp = el("shareMemoInput");
+      var c = el("shareMemoCount");
+      if (!inp || !c) return;
+      var len = Array.from ? Array.from(String(inp.value || "")).length : String(inp.value || "").length;
+      c.textContent = Math.min(len, SHARE_MEMO_MAX) + "/" + SHARE_MEMO_MAX;
+    }
+    function openSharePlan() {
+      shareHide = true; // 기본 ON
+      var inp = el("shareMemoInput");
+      if (inp) inp.value = shareMemo;
+      var wsBtn = el("btnShareWeb");
+      if (wsBtn) wsBtn.hidden = !(typeof navigator.share === "function");
+      syncShareHideUi();
+      updateShareMemoCount();
+      renderShareCard();
+      openBd("sharePlanBackdrop");
+      gaEvent("dividend_share_open", { lang: state.lang, currency: state.currency, tax: state.tax, hide: shareHide ? 1 : 0 });
+    }
+
+    function copyShareLink() {
+      var link = buildShareLink();
+      copyText(link, function (ok) {
+        if (ok) {
+          showToast(t("sharePlan.linkCopied"));
+          gaEvent("dividend_share_copy_link", { lang: state.lang, hide: shareHide ? 1 : 0, tax: state.tax, currency: state.currency });
+        } else {
+          closeBd("sharePlanBackdrop");
+          openShareModal(link);
+          gaEvent("dividend_share_copy_link", { lang: state.lang, fallback: 1 });
+        }
+      });
+    }
+
+    function dataUrlToBlob(d) {
+      try {
+        var parts = String(d || "").split(",");
+        var bin = atob(parts[1] || "");
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: "image/png" });
+      } catch (e) { return null; }
+    }
+    function shareCardBlobAsync(cb) {
+      try {
+        if (shareCardCanvas && typeof shareCardCanvas.toBlob === "function") {
+          shareCardCanvas.toBlob(function (b) { cb(b || dataUrlToBlob(shareCardDataUrl)); }, "image/png");
+          return;
+        }
+      } catch (e) {}
+      cb(dataUrlToBlob(shareCardDataUrl));
+    }
+    function saveShareImage() {
+      renderShareCard();
+      shareCardBlobAsync(function (blob) {
+        if (!blob) { showToast(t("sharePlan.imgFail")); return; }
+        try {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "azc-dividend-plan.png";
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+          showToast(t("sharePlan.imgSaved"));
+          gaEvent("dividend_share_image", { lang: state.lang, action: "save", hide: shareHide ? 1 : 0, currency: state.currency });
+        } catch (e) { showToast(t("sharePlan.imgFail")); }
+      });
+    }
+    function webShareCard() {
+      renderShareCard();
+      var link = buildShareLink();
+      var memo = cleanMemo(shareMemo);
+      var text = buildShareText({ hide: shareHide, memo: memo, link: link });
+      var fallback = function () {
+        copyText(link, function (ok) { showToast(t(ok ? "sharePlan.shareFallback" : "sharePlan.copyFail")); });
+        gaEvent("dividend_share_copy_link", { lang: state.lang, source: "web_share_fallback" });
+      };
+      if (navigator.share) {
+        shareCardBlobAsync(function (blob) {
+          var file = null;
+          try { if (blob && typeof File === "function") file = new File([blob], "azc-dividend-plan.png", { type: "image/png" }); } catch (e) {}
+          var data = { title: t("docTitle"), text: text + "\n" + link, url: link };
+          try {
+            if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+              data.files = [file];
+              data.text = text + "\n" + link;
+              delete data.url;
+            }
+            navigator.share(data).then(function () {
+              showToast(t("sharePlan.shared"));
+              gaEvent("dividend_share_image", { lang: state.lang, action: "web_share", hide: shareHide ? 1 : 0, currency: state.currency });
+            }, function (err) {
+              if (err && err.name === "AbortError") return;
+              fallback();
+            });
+          } catch (e) { fallback(); }
+        });
+      } else {
+        fallback();
+      }
+    }
+
+    // ----- 카드 PNG 그리기 (1080 × 1350) -----
+    function shareRrect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function shareFitFont(ctx, text, maxW, startPx, weight, minPx) {
+      var px = startPx;
+      minPx = minPx || 22;
+      while (px > minPx) {
+        ctx.font = weight + " " + px + "px " + SHARE_FONT;
+        if (ctx.measureText(String(text)).width <= maxW) break;
+        px -= 2;
+      }
+      ctx.font = weight + " " + px + "px " + SHARE_FONT;
+      return px;
+    }
+    function shareWrapText(ctx, text, maxW, maxLines) {
+      var chars = Array.from ? Array.from(String(text)) : String(text).split("");
+      var lines = [], cur = "", used = 0, total = chars.length;
+      for (var i = 0; i < chars.length; i++) {
+        var next = cur + chars[i];
+        if (cur && ctx.measureText(next).width > maxW) {
+          lines.push(cur);
+          cur = chars[i];
+          if (lines.length >= maxLines) { used = i + 1; break; }
+        } else {
+          cur = next;
+        }
+      }
+      if (lines.length < maxLines && cur) { lines.push(cur); used = total; }
+      if (lines.length >= maxLines && used < total) {
+        var last = lines[maxLines - 1];
+        var arr = Array.from ? Array.from(last) : last.split("");
+        while (arr.length > 1 && ctx.measureText(arr.join("") + "…").width > maxW) arr.pop();
+        lines[maxLines - 1] = arr.join("") + "…";
+      }
+      return lines;
+    }
+
+    function drawShareCard(ctx) {
+      var W = SHARE_CARD_W, H = SHARE_CARD_H, P = 72, CW = W - P * 2;
+      var r = compute();
+      var isNet = state.tax === "net";
+      var hourly = fmtUnit(r.hourly);
+      var monthly = fmtBig(r.basisMonthly);
+      var memo = cleanMemo(shareMemo);
+      var rate = taxPctStr();
+
+      // 배경 (히어로 그라데이션)
+      var g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#0E1B16");
+      g.addColorStop(0.55, "#14523A");
+      g.addColorStop(1, "#1B7A50");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      var glow = ctx.createRadialGradient(W * 0.92, -H * 0.04, 0, W * 0.92, -H * 0.04, W * 0.72);
+      glow.addColorStop(0, "rgba(250,204,21,0.30)");
+      glow.addColorStop(1, "rgba(250,204,21,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.textBaseline = "alphabetic";
+
+      // 상단: 앱 이름 + 연 배당수익률 pill
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      shareFitFont(ctx, t("docTitle"), CW - 340, 38, "800", 24);
+      ctx.fillText(t("docTitle"), P, 126);
+
+      var yTxt = tpl("card.yield", { y: state.yieldPct.toFixed(1) });
+      ctx.font = "800 30px " + SHARE_FONT;
+      var yw = Math.min(CW * 0.42, ctx.measureText(yTxt).width + 48);
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      shareRrect(ctx, W - P - yw, 78, yw, 60, 30);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      shareFitFont(ctx, yTxt, yw - 28, 30, "800", 20);
+      ctx.fillText(yTxt, W - P - yw / 2, 119);
+      ctx.textAlign = "left";
+
+      // 후크: "잠자는 동안 시급 2,740원 · 월 200만원 배당 계획"
+      var hookT = t("card.hook");
+      var hi = hookT.indexOf("{h}");
+      var p1 = (hi >= 0 ? hookT.slice(0, hi) : "").replace("{m}", monthly).replace("{h}", hourly).trim();
+      var p2 = (hi >= 0 ? hookT.slice(hi + 3) : hookT).replace("{h}", hourly).replace("{m}", monthly).trim();
+      if (p1) {
+        ctx.fillStyle = "rgba(255,255,255,0.86)";
+        shareFitFont(ctx, p1, CW, 50, "700", 28);
+        ctx.fillText(p1, P, 262);
+      }
+      ctx.fillStyle = "#FACC15";
+      shareFitFont(ctx, hourly, CW, 118, "900", 56);
+      ctx.fillText(hourly, P, 400);
+      ctx.fillStyle = "#FFFFFF";
+      shareFitFont(ctx, p2, CW, 54, "800", 28);
+      ctx.fillText(p2, P, 502);
+
+      // 필요 원금 (숨김 ON이면 비공개) + 세전/세후 기준
+      var boxY = 556, boxH = 92, gap = 16;
+      var w1 = 470, w2 = CW - w1 - gap;
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      shareRrect(ctx, P, boxY, w1, boxH, 26);
+      ctx.fill();
+      shareRrect(ctx, P + w1 + gap, boxY, w2, boxH, 26);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      var pTxt = shareHide ? t("card.principalHidden") : tpl("card.principalShown", { p: fmtBig(r.principal) });
+      shareFitFont(ctx, pTxt, w1 - 40, 40, "800", 24);
+      ctx.fillText(pTxt, P + w1 / 2, boxY + 60);
+      var taxTxt = isNet ? tpl("card.taxNet", { r: rate }) : t("card.taxGross");
+      shareFitFont(ctx, taxTxt, w2 - 32, 36, "800", 20);
+      ctx.fillText(taxTxt, P + w1 + gap + w2 / 2, boxY + 60);
+
+      // 연/월/일/시급 4칸
+      var stY = 694, stH = 214, stGap = 16;
+      var stW = (CW - stGap * 3) / 4;
+      var stats = [
+        { lbl: t("card.annual"), val: fmtBig(r.basisAnnual) },
+        { lbl: t("card.monthly"), val: fmtBig(r.basisMonthly) },
+        { lbl: t("card.daily"), val: fmtUnit(r.daily) },
+        { lbl: t("card.hourly"), val: fmtUnit(r.hourly) }
+      ];
+      for (var i = 0; i < stats.length; i++) {
+        var sx = P + i * (stW + stGap);
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        shareRrect(ctx, sx, stY, stW, stH, 28);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.72)";
+        ctx.textAlign = "center";
+        ctx.font = "700 30px " + SHARE_FONT;
+        ctx.fillText(stats[i].lbl, sx + stW / 2, stY + 62);
+        ctx.fillStyle = "#FFFFFF";
+        shareFitFont(ctx, stats[i].val, stW - 24, 44, "800", 22);
+        ctx.fillText(stats[i].val, sx + stW / 2, stY + 152);
+      }
+      ctx.textAlign = "left";
+
+      // 한 줄 방법 메모
+      if (memo) {
+        var mY = 940, mH = 150;
+        ctx.fillStyle = "rgba(255,255,255,0.10)";
+        shareRrect(ctx, P, mY, CW, mH, 26);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.70)";
+        ctx.font = "700 27px " + SHARE_FONT;
+        ctx.fillText(t("card.memoLbl"), P + 32, mY + 50);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 36px " + SHARE_FONT;
+        var lines = shareWrapText(ctx, memo, CW - 64, 2);
+        for (var li = 0; li < lines.length; li++) {
+          ctx.fillText(lines[li], P + 32, mY + 100 + li * 44);
+        }
+      }
+
+      // 하단: azc.kr/dividend/ + 투자·수익 보장 아님 1줄
+      ctx.strokeStyle = "rgba(255,255,255,0.24)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(P, 1172);
+      ctx.lineTo(W - P, 1172);
+      ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      shareFitFont(ctx, "azc.kr/dividend/", CW, 38, "800", 26);
+      ctx.fillText("azc.kr/dividend/", P, 1244);
+      ctx.fillStyle = "rgba(255,255,255,0.78)";
+      shareFitFont(ctx, "※ " + t("card.disclaimer"), CW, 29, "600", 20);
+      ctx.fillText("※ " + t("card.disclaimer"), P, 1298);
+    }
+
+    function renderShareCard() {
+      var canvas = document.createElement("canvas");
+      canvas.width = SHARE_CARD_W;
+      canvas.height = SHARE_CARD_H;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      drawShareCard(ctx);
+      shareCardCanvas = canvas;
+      var img = el("shareCardImg");
+      var dataUrl = "";
+      try { dataUrl = canvas.toDataURL("image/png"); } catch (e) { dataUrl = ""; }
+      shareCardDataUrl = dataUrl;
+      if (img && dataUrl) {
+        img.src = dataUrl;
+        img.setAttribute("data-ready", "1");
+      }
+      return canvas;
     }
 
     // ===== 시트 열기/닫기 =====
@@ -3703,7 +4410,42 @@
       el("reinvestOn").addEventListener("click", function () { setReinvest(true); });
       el("reinvestOff").addEventListener("click", function () { setReinvest(false); });
 
-      el("btnCopy").addEventListener("click", copyResult);
+      el("btnShareOpen").addEventListener("click", openSharePlan);
+      el("btnCloseSharePlan").addEventListener("click", function () { closeBd("sharePlanBackdrop"); });
+      el("shareHideToggle").addEventListener("click", function () {
+        shareHide = !shareHide;
+        syncShareHideUi();
+        renderShareCard();
+      });
+      el("shareMemoInput").addEventListener("input", function () {
+        var v = this.value || "";
+        if (Array.from) {
+          var arr = Array.from(v);
+          if (arr.length > SHARE_MEMO_MAX) { v = arr.slice(0, SHARE_MEMO_MAX).join(""); this.value = v; }
+        } else if (v.length > SHARE_MEMO_MAX) {
+          v = v.slice(0, SHARE_MEMO_MAX); this.value = v;
+        }
+        shareMemo = v;
+        updateShareMemoCount();
+        renderShareCard();
+      });
+      el("btnShareCopyLink").addEventListener("click", copyShareLink);
+      el("btnShareCopyText").addEventListener("click", function () { copyResult(true); });
+      el("btnShareSaveImg").addEventListener("click", saveShareImage);
+      el("btnShareWeb").addEventListener("click", webShareCard);
+      el("btnShareApply").addEventListener("click", function () {
+        if (!pendingPlan) return;
+        applySharedPlan(pendingPlan);
+        pendingPlan = null;
+        clearSharedQuery();
+        renderShareApplyBanner();
+        showToast(t("apply.applied"));
+      });
+      el("btnShareApplyDismiss").addEventListener("click", function () {
+        pendingPlan = null;
+        clearSharedQuery();
+        renderShareApplyBanner();
+      });
 
       el("btnMenu").addEventListener("click", function () {
         openBd("menuBackdrop");
@@ -3722,7 +4464,7 @@
         try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
       });
 
-      var bdIds = ["menuBackdrop", "guideBackdrop", "shareBackdrop", "installGuideBackdrop", "helperBackdrop", "sexyBackdrop"];
+      var bdIds = ["menuBackdrop", "guideBackdrop", "shareBackdrop", "sharePlanBackdrop", "installGuideBackdrop", "helperBackdrop", "sexyBackdrop"];
       for (var k = 0; k < bdIds.length; k++) {
         (function (id) {
           var b = el(id);
@@ -3777,6 +4519,7 @@
 
     // ===== 시작 =====
     loadState();
+    pendingPlan = parseSharedPlan();
     bindEvents();
     applyLang(state.lang);
   })();
@@ -3865,7 +4608,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "dividend";
-  var APP_VERSION = "v1.4.2";
+  var APP_VERSION = "v1.5.0";
   var FEAT = {"refresh": true, "invite": true, "mic": true};
   var APP_URL = "https://www.azc.kr/dividend/";
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
@@ -4256,6 +4999,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="dividend" data-azc-version="v1.4.2" defer></script>
+<script src="/azc-updater.js" data-azc-app="dividend" data-azc-version="v1.5.0" defer></script>
 </body>
 </html>
