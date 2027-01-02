@@ -1422,7 +1422,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.7.2</span>
+            <span class="ver">v1.7.3</span>
           </div>
         </div>
       </div>
@@ -1834,6 +1834,11 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.7.3 — 💬 배지 툴팁을 배지 위쪽에 표시 (PATCH)
+       · 리그·SEXY 배지(🇰🇷 국대 · 1부 · 2부 · 일반 · 안전 금고/든든한 기둥/배당 월세형/공격수 성장형) 툴팁 기본 위치를 배지 아래 → 배지 위(8px 여백)로 이동
+         → 마우스 커서와 현재가·적정가 줄을 가리지 않는다 · 위쪽 공간이 부족하면(배지 top < 툴팁 높이+8) 아래로 자동 flip · 좌우 클램핑 유지
+       · PC(마우스 기기)에서는 클릭도 배지 위 툴팁 · 모바일(손가락 기기)은 기존 1줄 토스트 그대로
+       · sw haeba-v1.7.3 · versions.json chat v1.7.3 · 루트 index.html chat 라벨 5곳 · 피클 미니앱 해바주식 (내꺼) 동일
        해바주식 · v1.7.2 — 🌻 쉬운 말 전용 한글화 + 한글 초성 검색 + 하단 여백 1줄 (PATCH)
        · 쉬운 말 전용(토글 없음 · 원문 숫자·상세 근거는 AZC X Pro에서): AZC X Pro v3.18.4~v3.18.6 '쉬운 말'과 같은 한글 치환
          DPS→주당 배당 · DCA→나눠서 사기 · PER→이익 대비 주가 · PBR→순자산 대비 주가(티커 PBR.A 유지) · ROE→자기자본이익률 · EPS→주당순이익
@@ -4119,15 +4124,19 @@
       var vw = window.innerWidth || document.documentElement.clientWidth || 360;
       var vh = window.innerHeight || document.documentElement.clientHeight || 740;
       var left = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), Math.max(8, vw - tw - 8));
-      var top = r.bottom + 8;
-      if (top + th > vh - 8) top = Math.max(8, r.top - th - 8);
+      /* v1.7.3 — 툴팁 기본 위치를 배지 위쪽으로 (마우스 커서·현재가·적정가 줄을 가리지 않게) · 위 공간이 부족하면 아래로 자동 flip */
+      var top = r.top - th - 8;
+      if (top < 8) top = Math.min(r.bottom + 8, Math.max(8, vh - th - 8));
       tipEl.style.left = left + "px";
       tipEl.style.top = top + "px";
     }
     function badgeTap(el) {
       var txt = (el && el.getAttribute) ? (el.getAttribute("data-badge-tip") || "") : "";
       hideBadgeTip();
-      if (txt) showToast(txt);
+      if (!txt) return;
+      /* v1.7.3 — 마우스 기기(PC)는 클릭/탭도 배지 위 툴팁 · 손가락 기기(모바일)는 기존 1줄 토스트 그대로 */
+      if (window.matchMedia && window.matchMedia("(hover: none)").matches) showToast(txt);
+      else showBadgeTip(el);
     }
     function bindBadgeTipUi() {
       document.addEventListener("mouseover", function (ev) { var el = ev.target && ev.target.closest ? ev.target.closest("[data-badge-tip]") : null; if (el) showBadgeTip(el); });
@@ -7005,7 +7014,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.7.2";
+  var APP_VERSION = "v1.7.3";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -7345,6 +7354,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.7.2" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.7.3" defer></script>
 </body>
 </html>
