@@ -1294,6 +1294,98 @@
     .hc-links { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; min-width: 0; }
     .hc-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 11px; border-radius: 10px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 800; text-decoration: none; border: 1px solid rgba(128, 128, 128, .2); }
     .hc-note { margin: 0; font-size: 11px; line-height: 1.45; color: var(--faint); text-align: center; flex-shrink: 0; }
+
+    /* ===== v1.4.0: 📤 내 플랜 공유하기 (헤더 공유 버튼 · 공유 시트 · 공유받은 플랜 배너) ===== */
+    .hero-share-btn {
+      appearance: none;
+      border: 0;
+      margin-left: auto;
+      height: 40px;
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0E1B16;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out;
+    }
+    .hero-share-btn:hover { background: #FFFFFF; }
+    .hero-share-btn:active { transform: scale(0.96); }
+    .hero-share-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .hero-top #azcHdrGift { margin-left: 0; }
+    @media (max-width: 640px) {
+      .hero-share-btn { height: 38px; min-height: 38px; padding: 0 11px; font-size: 12.5px; }
+    }
+    /* 공유받은 플랜 1줄 배너 (적용 누를 때만 덮어쓰기) */
+    .share-incoming {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      background: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%);
+      border: 1px solid rgba(21, 128, 61, 0.32);
+      border-radius: 16px;
+      padding: 10px 12px;
+      color: #14532D;
+      box-shadow: 0 2px 10px rgba(21, 128, 61, 0.08);
+    }
+    .share-incoming[hidden] { display: none !important; }
+    .si-ico { flex: 0 0 auto; font-size: 17px; line-height: 1.2; }
+    .si-msg { flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .si-title { font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em; color: #14532D; }
+    .si-sub { font-size: 12px; font-weight: 600; line-height: 1.45; color: #166534; overflow-wrap: anywhere; }
+    .si-memo { flex: 1 1 100%; min-width: 0; font-size: 12px; font-weight: 600; line-height: 1.45; color: #166534; background: rgba(255, 255, 255, 0.62); border-radius: 10px; padding: 6px 10px; overflow-wrap: anywhere; }
+    .si-memo[hidden] { display: none !important; }
+    .si-btns { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+    .si-apply { appearance: none; border: 0; min-height: 40px; padding: 0 16px; border-radius: 999px; background: #15803D; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .si-apply:active { transform: scale(0.96); }
+    .si-apply:focus-visible { outline: 2px solid #14532D; outline-offset: 2px; }
+    .si-dismiss { appearance: none; border: 0; width: 40px; height: 40px; border-radius: 999px; background: transparent; color: #166534; font-family: inherit; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .si-dismiss:active { background: rgba(21, 128, 61, 0.12); }
+    @media (prefers-color-scheme: dark) {
+      .share-incoming { background: linear-gradient(180deg, rgba(74, 222, 128, 0.14) 0%, rgba(74, 222, 128, 0.08) 100%); border-color: rgba(74, 222, 128, 0.34); color: #DCFCE7; }
+      .si-title { color: #DCFCE7; }
+      .si-sub, .si-memo { color: #BBF7D0; }
+      .si-memo { background: rgba(0, 0, 0, 0.22); }
+      .si-apply { background: #22C55E; color: #052E16; }
+      .si-dismiss { color: #BBF7D0; }
+    }
+    /* 공유 시트 */
+    .share-sheet { max-height: 90vh; }
+    .share-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--fill); border-radius: 14px; padding: 10px 12px; min-height: 54px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .share-toggle-txt { font-size: 14px; font-weight: 700; line-height: 1.35; min-width: 0; }
+    .share-check { appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 50px; height: 30px; margin: 0; border: 0; border-radius: 999px; background: #CBD5E1; position: relative; cursor: pointer; transition: background 160ms ease-out; }
+    .share-check::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28); transition: transform 160ms ease-out; }
+    .share-check:checked { background: #15803D; }
+    .share-check:checked::after { transform: translateX(20px); }
+    .share-check:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    @media (prefers-color-scheme: dark) {
+      .share-check { background: #475569; }
+      .share-check:checked { background: #22C55E; }
+    }
+    .share-count { align-self: flex-end; font-size: 11.5px; font-weight: 600; color: var(--faint); margin-top: -2px; }
+    .share-preview-wrap { background: var(--fill); border-radius: 16px; padding: 8px; display: flex; justify-content: center; }
+    .share-preview-wrap canvas { display: block; width: 100%; max-width: 320px; height: auto; border-radius: 12px; }
+    .share-actions { display: flex; gap: 8px; }
+    .share-actions [hidden] { display: none !important; }
+    .share-btn { appearance: none; border: 1.5px solid rgba(128, 128, 128, 0.28); border-radius: 12px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; min-height: 46px; padding: 0 10px; flex: 1 1 0; min-width: 0; cursor: pointer; white-space: nowrap; transition: transform 120ms ease-out; }
+    .share-btn.primary { border-color: transparent; background: var(--key); color: var(--on-key); }
+    .share-btn:active { transform: scale(0.97); }
+    .share-link-input { font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; word-break: break-all; resize: none; }
+    .share-link-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .share-copy-btn { appearance: none; border: 0; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--key); color: var(--on-key); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: transform 120ms ease-out; }
+    .share-copy-btn:active { transform: scale(0.96); }
+    .share-copy-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -1312,11 +1404,26 @@
   </svg>
 
   <div class="wrap">
+    <!-- v1.4.0: 📤 공유받은 플랜 배너 (사용자가 적용을 눌렀을 때만 기존 목표 덮어쓰기) -->
+    <div class="share-incoming" id="shareIncoming" hidden role="region" aria-label="공유받은 플랜">
+      <span class="si-ico" aria-hidden="true">📤</span>
+      <span class="si-msg">
+        <strong class="si-title">공유받은 플랜으로 내 목표 적용하기</strong>
+        <span class="si-sub" id="shareIncomingSub"></span>
+      </span>
+      <span class="si-btns">
+        <button class="si-dismiss" id="shareIncomingDismiss" type="button" aria-label="공유받은 플랜 닫기" title="닫기">✕</button>
+        <button class="si-apply" id="shareIncomingApply" type="button">적용</button>
+      </span>
+      <span class="si-memo" id="shareIncomingMemo" hidden></span>
+    </div>
+
     <section class="card hero">
       <div class="hero-top">
         <a class="hero-logo-link" href="https://www.azc.kr/" target="_blank" rel="noopener noreferrer" aria-label="azc.kr 홈페이지로 이동">
           <img class="hero-logo" src="azc-logo.jpg" alt="AZC">
         </a>
+        <button class="hero-share-btn" id="btnShare" type="button" aria-label="내 플랜 공유하기" title="내 플랜 공유하기"><span aria-hidden="true">📤</span> 공유</button>
         <button class="hero-menu-btn" id="btnMenu" type="button" aria-label="메뉴 열기" aria-haspopup="dialog" aria-controls="menuBackdrop" aria-expanded="false">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-menu"></use></svg>
         </button>
@@ -1324,7 +1431,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title">월1천수익플래너</h1>
-          <span class="ver-badge">v1.3.3</span>
+          <span class="ver-badge">v1.4.0</span>
         </div>
         <p class="hero-sub">파이프라인별 월 수익 목표 · 실적 기록 · 실행 체크리스트</p>
       </div>
@@ -1379,11 +1486,11 @@
     </section>
 
     <!-- v1.2.0 상단 1줄 슬림 교대 광고 배너 (크림·골드 · azc.kr/sheet/ 스타일) · 5.5초 교대 4개 · AD 배지 · × 닫기 sessionStorage -->
-    <div class="azc-ad-bar" id="azcAdBar" data-slug="10m" role="complementary" aria-label="AD · 해바 · AZC 악보집 · 1인 사장님 비서 · 광고·제휴 문의">
+    <div class="azc-ad-bar" id="azcAdBar" data-slug="10m" role="complementary" aria-label="AD · 해바주식 · AZC 악보집 · 1인 사장님 비서 · 광고·제휴 문의">
       <div class="azc-ad-track" id="azcAdTrack">
         <a class="azc-ad-slide is-on" data-ad="chat" data-ga-source="10m" data-ga-target="chat_from_10m" href="https://www.azc.kr/chat/" target="_blank" rel="noopener noreferrer">
           <span class="azc-ad-badge" aria-hidden="true">AD</span>
-          <span class="azc-ad-text"><b>해바</b> · 로그인 없이 묻는 주식 AI</span>
+          <span class="azc-ad-text"><b>해바주식</b> · 로그인 없이 묻는 주식 AI</span>
           <span class="azc-ad-go" aria-hidden="true">›</span>
         </a>
         <a class="azc-ad-slide" data-ad="sheet" data-ga-source="10m" data-ga-target="sheet_from_10m" href="https://www.azc.kr/sheet/" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
@@ -1427,7 +1534,7 @@
           <a class="strategy-link" href="https://www.azc.kr/pro/" target="_blank" rel="noopener noreferrer">
             <svg class="glyph strategy-glyph" aria-hidden="true"><use href="#glyph-target"></use></svg>
             <span class="strategy-body">
-              <span class="strategy-title">실패하지 않는 투자: <span class="nowrap">AZC X pro 활용</span></span>
+              <span class="strategy-title">실패하지 않는 투자: <span class="nowrap">AZC X Pro 활용</span></span>
               <span class="strategy-sub">한·미·일 주식·ETF 나침반 · 종목 점수/비중 점검으로 손실 리스크 관리</span>
             </span>
             <span class="strategy-go" aria-hidden="true">↗</span>
@@ -1560,6 +1667,41 @@
     </div>
   </div>
 
+  <!-- 📤 내 플랜 공유하기 시트 (v1.4.0 · 서버 0원 · Canvas 카드 + 복제 링크) -->
+  <div class="backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="sheet share-sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="shareModalTitle">📤 내 플랜 공유하기</h3>
+        <button class="icon-btn" id="btnCloseShare" type="button" aria-label="닫기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+        </button>
+      </div>
+      <label class="share-toggle" for="shareHideAmt">
+        <span class="share-toggle-txt">금액 숨기고 비율(%)만 공유</span>
+        <input class="share-check" id="shareHideAmt" type="checkbox" checked aria-label="금액 숨기고 비율(%)만 공유">
+      </label>
+      <div class="field">
+        <label class="field-lbl" for="shareMemo">방법 메모 (선택)</label>
+        <input class="input" id="shareMemo" type="text" maxlength="80" autocomplete="off" placeholder="예: 주말 외주 + 배당 ETF + 템플릿 판매">
+        <span class="share-count" id="shareMemoCount">0/80</span>
+      </div>
+      <div class="share-preview-wrap">
+        <canvas id="shareCanvas" width="1080" height="1350" role="img" aria-label="공유 카드 미리보기"></canvas>
+      </div>
+      <div class="share-actions">
+        <button class="share-btn" id="btnShareSave" type="button">💾 이미지 저장</button>
+        <button class="share-btn primary" id="btnShareNative" type="button" hidden>📤 바로 공유</button>
+      </div>
+      <div class="field">
+        <div class="share-link-head">
+          <label class="field-lbl" for="shareLink">복제 링크</label>
+          <button class="share-copy-btn" id="btnShareCopy" type="button">🔗 복제 링크 복사</button>
+        </div>
+        <textarea class="input share-link-input" id="shareLink" readonly rows="2" spellcheck="false" aria-label="복제 링크"></textarea>
+      </div>
+    </div>
+  </div>
+
   <!-- 해바 도우미 -->
   <button id="btnPickleHelper" type="button" aria-label="해바 도우미" title="해바 도우미">
     <img src="haeba-helper.png" alt="" aria-hidden="true">
@@ -1601,6 +1743,13 @@
           <span class="menu-item-main">
             <span class="menu-item-title">📲 앱으로 설치하기</span>
             <span class="menu-item-sub">홈 화면·바탕화면에 아이콘 추가</span>
+          </span>
+          <span class="menu-item-chev" aria-hidden="true">›</span>
+        </button>
+        <button class="menu-item" id="menuShare" type="button">
+          <span class="menu-item-main">
+            <span class="menu-item-title">📤 내 플랜 공유하기</span>
+            <span class="menu-item-sub">비율만 카드 이미지 · 복제 링크</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2176,6 +2325,14 @@
           ]
         },
         {
+          t: "④ 내 플랜 공유하기",
+          steps: [
+            "맨 위 <b>📤 공유</b>를 눌러 <b>📤 내 플랜 공유하기</b>를 열어요.",
+            "<b>금액 숨기고 비율(%)만 공유</b>가 기본으로 켜져 있어 금액 없이 비율만 보여요.",
+            "<b>💾 이미지 저장</b> · <b>🔗 복제 링크 복사</b>로 카톡·스레드에 붙여 넣고, 받은 사람은 <b>적용</b>을 눌러 내 목표로 시작해요."
+          ]
+        },
+        {
           t: "📲 앱으로 설치하기 (Android Chrome · iPhone Safari · PC Chrome/Edge)",
           steps: [
             "<b>Android · Chrome</b>: 오른쪽 위 <b>⋮</b> → <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>) → <b>설치</b>",
@@ -2204,7 +2361,8 @@
         { t: "데이터는 어디에 저장되나요?", d: "이 기기의 이 앱 안에만 저장돼요. 서버로 보내지 않아요." },
         { t: "초기화하려면 어떻게 하나요?", d: "<b>목표 설정</b> 시트 맨 아래 <b>샘플 데이터로 되돌리기</b>를 두 번 누르면 목표·수익 기록·체크가 모두 처음 상태로 돌아가요." },
         { t: "백업은 어떻게 하나요?", d: "자동 백업은 없어요. 기기를 바꾸거나 앱을 지우기 전에 중요한 금액과 메모를 따로 적어 두거나 화면을 캡처해 두세요." },
-        { t: "목표를 잘못 바꿨을 때 되돌릴 수 있나요?", d: "<b>목표 설정</b>에서 숫자를 다시 입력하거나 <b>300만 · 500만 · 1,000만</b> 버튼으로 한 번에 바꿀 수 있어요." }
+        { t: "목표를 잘못 바꿨을 때 되돌릴 수 있나요?", d: "<b>목표 설정</b>에서 숫자를 다시 입력하거나 <b>300만 · 500만 · 1,000만</b> 버튼으로 한 번에 바꿀 수 있어요." },
+        { t: "내 플랜을 친구에게 공유할 수 있나요?", d: "맨 위 <b>📤 공유</b>를 누르면 <b>금액 숨기고 비율(%)만 공유</b>(기본 켜짐) 카드 이미지와 복제 링크를 만들어요. 받은 사람이 링크를 열고 <b>적용</b>을 누르면 그 비율·목표가 내 플랜에 들어와요. 공유만으로 내 기록이 바뀌지는 않아요." }
       ]
     };
 
@@ -2214,7 +2372,7 @@
     var HC_APP = "10m";
     var HC_LANG_AUTO = true;
     var HC_I18N = {"ko": {"welcome": "안녕하세요, 해바예요 🌻 월1천수익플래너의 목표 계산·수익 기록·저장 방식에 대해 바로 알려 드려요. 아래 질문을 눌러 보거나 직접 물어보세요.", "ph": "궁금한 걸 물어보세요 (예: 목표 계산, 수익 추가)", "send": "보내기", "logAria": "해바챗 대화", "chipsAria": "빠른 질문", "note": "※ 기록은 이 기기에만 저장돼요.", "fallback": "아직 이 질문은 잘 모르겠어요. 아래 추천 질문을 눌러 보시거나, 전체 해바 챗(azc.kr/chat/)에서 더 자세히 물어보세요.", "chips": ["목표 계산", "수익 기록 추가", "파이프라인 4개", "저장 위치", "초기화"], "altChips": ["목표 계산", "수익 기록 추가", "파이프라인 4개", "저장 위치"], "hello": "안녕하세요! 🌻 월1천수익플래너에 대해 궁금한 걸 편하게 물어보세요.", "thanks": "천만에요! 더 궁금한 게 있으면 언제든 물어보세요 🌻", "linkChat": "전체 해바 챗 열기 →"}, "en": {"welcome": "Hi, I'm Haeba 🌻 Ask me anything about the Monthly 10M Income Planner — goals, income records and storage.", "ph": "Ask me anything (e.g. goal, add income)", "send": "Send", "logAria": "Haeba chat conversation", "chipsAria": "Quick questions", "note": "※ Your records stay on this device only.", "fallback": "I don't have an answer for that yet. Try one of the suggested questions below, or ask more in the full Haeba chat (azc.kr/chat/).", "chips": ["Goal calculation", "Add income record", "The 4 pipelines", "Where data is stored", "Reset"], "altChips": ["Goal calculation", "Add income record", "The 4 pipelines", "Where data is stored"], "hello": "Hello! 🌻 Ask me anything about the Monthly 10M Income Planner.", "thanks": "You're welcome! Ask me anytime 🌻", "linkChat": "Open full Haeba chat →"}, "ja": {"welcome": "こんにちは、ヘバです 🌻 月1千万収益プランナーの目標計算・収益記録・保存方法をすぐにお答えします。", "ph": "知りたいことを入力（例: 目標計算、収益追加）", "send": "送信", "logAria": "ヘバチャットの会話", "chipsAria": "クイック質問", "note": "※ 記録はこの端末にのみ保存されます。", "fallback": "その質問にはまだお答えできません。下の候補を押すか、全体ヘバチャット(azc.kr/chat/)で聞いてみてください。", "chips": ["目標計算", "収益を記録", "4つのパイプライン", "保存場所", "初期化"], "altChips": ["目標計算", "収益を記録", "4つのパイプライン", "保存場所"], "hello": "こんにちは！ 🌻 月1千万収益プランナーについて何でも聞いてください。", "thanks": "どういたしまして！いつでも聞いてください 🌻", "linkChat": "全体ヘバチャットを開く →"}};
-    var HC_QA = [{"id": "goal", "k": ["목표", "목표계산", "월목표", "합계", "설정", "프리셋", "300만", "500만", "1000만", "1000", "역산", "달성률", "goal", "target", "preset", "total", "calculate", "目標", "設定", "プリセット", "合計", "計算"], "q": {"ko": "목표 금액은 어떻게 계산되나요?", "en": "How is the goal amount calculated?", "ja": "目標金額はどう計算しますか？"}, "a": {"ko": "파이프라인 4개(본업·프리랜서 / 배당·투자 수익 / 콘텐츠·디지털 상품 / 부업·기타)의 월 목표를 더한 합계가 이번 달 전체 목표예요. 화면 위 '목표 설정'에서 파이프라인별 금액을 적거나, 수익 파이프라인 카드의 300만·500만·1,000만 프리셋으로 한 번에 바꿀 수 있어요.", "en": "The sum of the four pipeline monthly targets (main job·freelance / dividends·investments / content·digital products / side jobs·other) is this month's overall target. Tap 'Set goal' at the top to enter each pipeline's amount, or use the 3M · 5M · 10M presets on the Revenue Pipelines card.", "ja": "4つのパイプライン（本業・フリーランス／配当・投資／コンテンツ・デジタル商品／副業・その他）の月目標の合計が、今月の全体目標です。画面上の「目標設定」でパイプライン別の金額を入れるか、収益パイプラインカードの300万・500万・1,000万プリセットで一括変更できます。"}}, {"id": "add", "k": ["추가", "수익 기록", "수익기록", "기록", "입력", "넣기", "수정", "편집", "삭제", "고치기", "내역", "add", "edit", "delete", "record", "income", "entry", "追加", "記録", "修正", "削除", "入力"], "q": {"ko": "수익 기록은 어떻게 추가하고 고치나요?", "en": "How do I add or edit an income record?", "ja": "収益記録はどう追加・修正しますか？"}, "a": {"ko": "맨 위 '＋ 수익 기록하기'를 눌러 날짜·파이프라인·금액·내용을 적고 저장하면, 이번 달 누적 수익과 달성률이 바로 바뀌어요. 수익 내역에서 항목을 누르면 금액 수정이나 삭제가 돼요.", "en": "Tap '＋ Add income record' at the top, fill in date · pipeline · amount · note and save — this month's total and achievement rate update at once. Tap an item in the list to edit the amount or delete it.", "ja": "一番上の「＋ 収益を記録」を押し、日付・パイプライン・金額・内容を入れて保存すると、今月の累計収益と達成率がすぐ変わります。収益一覧の項目を押すと金額の修正や削除ができます。"}}, {"id": "pipelines", "k": ["파이프라인", "수익원", "수익 구조", "수익구조", "종류", "4개", "본업", "배당", "콘텐츠", "부업", "5번째", "전략", "pipeline", "stream", "income source", "four", "strategy", "パイプライン", "収益源", "種類", "4つ", "本業", "配当", "コンテンツ", "副業"], "q": {"ko": "수익 파이프라인은 무엇이 있나요?", "en": "What are the income pipelines?", "ja": "収益パイプラインには何がありますか？"}, "a": {"ko": "4개 파이프라인이 있어요 — ① 본업·프리랜서 ② 배당·투자 수익 ③ 콘텐츠·디지털 상품 ④ 부업·기타 파이프라인. 파이프라인별 월 목표와 진행률을 따로 볼 수 있어요. 5번째 핵심 전략 카드는 AZC X pro(투자 점검)로 연결돼요.", "en": "There are four pipelines — ① main job·freelance ② dividends·investments ③ content·digital products ④ side jobs·other. Each shows its own monthly target and progress. The fifth strategy card links to AZC X pro for investment checks.", "ja": "4つのパイプラインがあります — ① 本業・フリーランス ② 配当・投資収益 ③ コンテンツ・デジタル商品 ④ 副業・その他。パイプライン別の月目標と進捗を別々に確認できます。5番目の戦略カードは AZC X pro（投資チェック）につながっています。"}}, {"id": "privacy", "k": ["저장", "저장 위치", "저장위치", "개인정보", "서버", "프라이버시", "안전", "유출", "기기", "데이터", "백업", "privacy", "storage", "server", "data", "where", "backup", "save", "保存", "保存場所", "個人情報", "サーバー", "データ", "バックアップ", "プライバシー"], "q": {"ko": "내 수익 기록은 어디에 저장되나요?", "en": "Where are my income records stored?", "ja": "収益記録はどこに保存されますか？"}, "a": {"ko": "이 기기의 이 앱 안(localStorage)에만 저장돼요. 서버로 보내지 않아요. 자동 백업은 없으니 기기를 바꾸거나 앱을 지우기 전에 중요한 금액과 메모는 따로 적어 두세요.", "en": "Only inside this app on this device (localStorage) — nothing is sent to a server. There is no automatic backup, so note down important amounts and memos before changing devices or deleting the app.", "ja": "この端末のこのアプリ内（localStorage）にのみ保存され、サーバーには送られません。自動バックアップはないので、機種変更やアプリ削除の前に大切な金額とメモを控えておいてください。"}}, {"id": "check", "k": ["체크", "체크리스트", "할 일", "할일", "실행", "todo", "checklist", "task", "チェック", "やること", "タスク", "実行"], "q": {"ko": "이번 달 실행 체크는 어떻게 쓰나요?", "en": "How does the monthly action checklist work?", "ja": "今月の実行チェックはどう使いますか？"}, "a": {"ko": "'이번 달 실행 체크'에서 할 일을 하나씩 체크하며 실행을 관리해요. '추가'로 이번 달 할 일을 더하고, 다 끝난 일은 ×로 지워요. 월말에 달성률을 확인하고 다음 달 목표를 다시 정해요.", "en": "Use 'This month's action check' to tick off tasks one by one. 'Add' puts more tasks in this month, and × removes finished ones. Check your achievement rate at month end and set next month's goal.", "ja": "「今月の実行チェック」でやることを1つずつチェックして実行を管理します。「追加」で今月のタスクを増やし、終わったものは × で消します。月末に達成率を確認し、来月の目標を決め直します。"}}, {"id": "reset", "k": ["초기화", "되돌리기", "리셋", "샘플", "지우기", "처음으로", "reset", "restore", "sample", "start over", "clear", "初期化", "リセット", "サンプル", "戻す"], "q": {"ko": "초기화하려면 어떻게 하나요?", "en": "How do I reset the app?", "ja": "初期化するにはどうしますか？"}, "a": {"ko": "'목표 설정' 시트 맨 아래 '샘플 데이터로 되돌리기'를 두 번 누르면 목표·수익 기록·체크가 모두 처음 상태로 돌아가요.", "en": "Tap 'Restore sample data' twice at the bottom of the 'Set goal' sheet — goals, income records and checks all return to the initial state.", "ja": "「目標設定」シートの一番下にある「サンプルデータに戻す」を2回押すと、目標・収益記録・チェックがすべて最初の状態に戻ります。"}}, {"id": "month", "k": ["다른 달", "이전 달", "다음 달", "지난달", "월 이동", "날짜", "other month", "previous month", "next month", "month", "他の月", "先月", "翌月", "月移動"], "q": {"ko": "다른 달 기록을 보려면 어떻게 하나요?", "en": "How do I see another month's records?", "ja": "他の月の記録を見るには？"}, "a": {"ko": "맨 위 날짜 옆 ‹ › 버튼으로 이전 달·다음 달을 오가며 그 달의 수익 기록과 체크리스트를 볼 수 있어요.", "en": "Use the ‹ › buttons next to the date at the top to move between months and see that month's income records and checklist.", "ja": "一番上の日付の横の ‹ › ボタンで前月・翌月に移動し、その月の収益記録とチェックリストを見られます。"}}];
+    var HC_QA = [{"id": "goal", "k": ["목표", "목표계산", "월목표", "합계", "설정", "프리셋", "300만", "500만", "1000만", "1000", "역산", "달성률", "goal", "target", "preset", "total", "calculate", "目標", "設定", "プリセット", "合計", "計算"], "q": {"ko": "목표 금액은 어떻게 계산되나요?", "en": "How is the goal amount calculated?", "ja": "目標金額はどう計算しますか？"}, "a": {"ko": "파이프라인 4개(본업·프리랜서 / 배당·투자 수익 / 콘텐츠·디지털 상품 / 부업·기타)의 월 목표를 더한 합계가 이번 달 전체 목표예요. 화면 위 '목표 설정'에서 파이프라인별 금액을 적거나, 수익 파이프라인 카드의 300만·500만·1,000만 프리셋으로 한 번에 바꿀 수 있어요.", "en": "The sum of the four pipeline monthly targets (main job·freelance / dividends·investments / content·digital products / side jobs·other) is this month's overall target. Tap 'Set goal' at the top to enter each pipeline's amount, or use the 3M · 5M · 10M presets on the Revenue Pipelines card.", "ja": "4つのパイプライン（本業・フリーランス／配当・投資／コンテンツ・デジタル商品／副業・その他）の月目標の合計が、今月の全体目標です。画面上の「目標設定」でパイプライン別の金額を入れるか、収益パイプラインカードの300万・500万・1,000万プリセットで一括変更できます。"}}, {"id": "add", "k": ["추가", "수익 기록", "수익기록", "기록", "입력", "넣기", "수정", "편집", "삭제", "고치기", "내역", "add", "edit", "delete", "record", "income", "entry", "追加", "記録", "修正", "削除", "入力"], "q": {"ko": "수익 기록은 어떻게 추가하고 고치나요?", "en": "How do I add or edit an income record?", "ja": "収益記録はどう追加・修正しますか？"}, "a": {"ko": "맨 위 '＋ 수익 기록하기'를 눌러 날짜·파이프라인·금액·내용을 적고 저장하면, 이번 달 누적 수익과 달성률이 바로 바뀌어요. 수익 내역에서 항목을 누르면 금액 수정이나 삭제가 돼요.", "en": "Tap '＋ Add income record' at the top, fill in date · pipeline · amount · note and save — this month's total and achievement rate update at once. Tap an item in the list to edit the amount or delete it.", "ja": "一番上の「＋ 収益を記録」を押し、日付・パイプライン・金額・内容を入れて保存すると、今月の累計収益と達成率がすぐ変わります。収益一覧の項目を押すと金額の修正や削除ができます。"}}, {"id": "pipelines", "k": ["파이프라인", "수익원", "수익 구조", "수익구조", "종류", "4개", "본업", "배당", "콘텐츠", "부업", "5번째", "전략", "pipeline", "stream", "income source", "four", "strategy", "パイプライン", "収益源", "種類", "4つ", "本業", "配当", "コンテンツ", "副業"], "q": {"ko": "수익 파이프라인은 무엇이 있나요?", "en": "What are the income pipelines?", "ja": "収益パイプラインには何がありますか？"}, "a": {"ko": "4개 파이프라인이 있어요 — ① 본업·프리랜서 ② 배당·투자 수익 ③ 콘텐츠·디지털 상품 ④ 부업·기타 파이프라인. 파이프라인별 월 목표와 진행률을 따로 볼 수 있어요. 5번째 핵심 전략 카드는 AZC X Pro(투자 점검)로 연결돼요.", "en": "There are four pipelines — ① main job·freelance ② dividends·investments ③ content·digital products ④ side jobs·other. Each shows its own monthly target and progress. The fifth strategy card links to AZC X Pro for investment checks.", "ja": "4つのパイプラインがあります — ① 本業・フリーランス ② 配当・投資収益 ③ コンテンツ・デジタル商品 ④ 副業・その他。パイプライン別の月目標と進捗を別々に確認できます。5番目の戦略カードは AZC X Pro（投資チェック）につながっています。"}}, {"id": "privacy", "k": ["저장", "저장 위치", "저장위치", "개인정보", "서버", "프라이버시", "안전", "유출", "기기", "데이터", "백업", "privacy", "storage", "server", "data", "where", "backup", "save", "保存", "保存場所", "個人情報", "サーバー", "データ", "バックアップ", "プライバシー"], "q": {"ko": "내 수익 기록은 어디에 저장되나요?", "en": "Where are my income records stored?", "ja": "収益記録はどこに保存されますか？"}, "a": {"ko": "이 기기의 이 앱 안(localStorage)에만 저장돼요. 서버로 보내지 않아요. 자동 백업은 없으니 기기를 바꾸거나 앱을 지우기 전에 중요한 금액과 메모는 따로 적어 두세요.", "en": "Only inside this app on this device (localStorage) — nothing is sent to a server. There is no automatic backup, so note down important amounts and memos before changing devices or deleting the app.", "ja": "この端末のこのアプリ内（localStorage）にのみ保存され、サーバーには送られません。自動バックアップはないので、機種変更やアプリ削除の前に大切な金額とメモを控えておいてください。"}}, {"id": "check", "k": ["체크", "체크리스트", "할 일", "할일", "실행", "todo", "checklist", "task", "チェック", "やること", "タスク", "実行"], "q": {"ko": "이번 달 실행 체크는 어떻게 쓰나요?", "en": "How does the monthly action checklist work?", "ja": "今月の実行チェックはどう使いますか？"}, "a": {"ko": "'이번 달 실행 체크'에서 할 일을 하나씩 체크하며 실행을 관리해요. '추가'로 이번 달 할 일을 더하고, 다 끝난 일은 ×로 지워요. 월말에 달성률을 확인하고 다음 달 목표를 다시 정해요.", "en": "Use 'This month's action check' to tick off tasks one by one. 'Add' puts more tasks in this month, and × removes finished ones. Check your achievement rate at month end and set next month's goal.", "ja": "「今月の実行チェック」でやることを1つずつチェックして実行を管理します。「追加」で今月のタスクを増やし、終わったものは × で消します。月末に達成率を確認し、来月の目標を決め直します。"}}, {"id": "reset", "k": ["초기화", "되돌리기", "리셋", "샘플", "지우기", "처음으로", "reset", "restore", "sample", "start over", "clear", "初期化", "リセット", "サンプル", "戻す"], "q": {"ko": "초기화하려면 어떻게 하나요?", "en": "How do I reset the app?", "ja": "初期化するにはどうしますか？"}, "a": {"ko": "'목표 설정' 시트 맨 아래 '샘플 데이터로 되돌리기'를 두 번 누르면 목표·수익 기록·체크가 모두 처음 상태로 돌아가요.", "en": "Tap 'Restore sample data' twice at the bottom of the 'Set goal' sheet — goals, income records and checks all return to the initial state.", "ja": "「目標設定」シートの一番下にある「サンプルデータに戻す」を2回押すと、目標・収益記録・チェックがすべて最初の状態に戻ります。"}}, {"id": "month", "k": ["다른 달", "이전 달", "다음 달", "지난달", "월 이동", "날짜", "other month", "previous month", "next month", "month", "他の月", "先月", "翌月", "月移動"], "q": {"ko": "다른 달 기록을 보려면 어떻게 하나요?", "en": "How do I see another month's records?", "ja": "他の月の記録を見るには？"}, "a": {"ko": "맨 위 날짜 옆 ‹ › 버튼으로 이전 달·다음 달을 오가며 그 달의 수익 기록과 체크리스트를 볼 수 있어요.", "en": "Use the ‹ › buttons next to the date at the top to move between months and see that month's income records and checklist.", "ja": "一番上の日付の横の ‹ › ボタンで前月・翌月に移動し、その月の収益記録とチェックリストを見られます。"}}];
     var hcMsgs = [];
     var hcLang = "ko";
     var hcDraft = "";
@@ -2516,6 +2674,458 @@
     });
 
     render();
+
+    // ===== v1.4.0: 📤 내 플랜 공유하기 (서버 0원 · Canvas 카드 + 복제 링크 ?goal=&r=&hide=&m= + 공유받은 플랜 적용) =====
+    (function initPlanShare() {
+      const SHARE_CANON = "https://www.azc.kr/10m/";
+      const SHARE_MAX_MEMO = 80;
+      const SHARE_FONT = "'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif";
+      const shareModal = document.getElementById("shareModal");
+      const shareHideEl = document.getElementById("shareHideAmt");
+      const shareMemoEl = document.getElementById("shareMemo");
+      const shareMemoCount = document.getElementById("shareMemoCount");
+      const shareLinkEl = document.getElementById("shareLink");
+      const shareCanvas = document.getElementById("shareCanvas");
+      const btnShareNative = document.getElementById("btnShareNative");
+      const banner = document.getElementById("shareIncoming");
+      const bannerSub = document.getElementById("shareIncomingSub");
+      const bannerMemo = document.getElementById("shareIncomingMemo");
+      let incomingShare = null;
+      let lastShareFocus = null;
+
+      function sTrack(name, params) {
+        try {
+          if (typeof window.gtag === "function") {
+            const p = { app: "10m" };
+            if (params) Object.keys(params).forEach(function (k) { p[k] = params[k]; });
+            window.gtag("event", name, p);
+          }
+        } catch (e) {}
+      }
+      // 메모는 항상 텍스트(textContent · canvas fillText)로만 그리고, 링크에는 encodeURIComponent 로 넣는다
+      function sCleanMemo(s, max) {
+        return String(s == null ? "" : s)
+          .replace(/[\u0000-\u001F\u007F\u2028\u2029]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, max || SHARE_MAX_MEMO);
+      }
+      function sTargets() {
+        const t = getTargets();
+        return PILLARS.map(function (p) { return Math.max(0, Math.round(Number(t[p.id]) || 0)); });
+      }
+      function sSum(arr) { return arr.reduce(function (a, b) { return a + b; }, 0); }
+      // 금액 배열 → 정수 비율(합 100, 최대잔여법)
+      function sRatioPcts(amounts) {
+        const sum = sSum(amounts);
+        if (sum <= 0) return [0, 0, 0, 0];
+        const raw = amounts.map(function (v) { return (v * 100) / sum; });
+        const out = raw.map(function (x) { return Math.floor(x); });
+        const rem = 100 - sSum(out);
+        const order = raw.map(function (x, i) { return { i: i, f: x - Math.floor(x) }; })
+          .sort(function (a, b) { return (b.f - a.f) || (a.i - b.i); });
+        for (let k = 0; k < rem; k++) out[order[k % 4].i] += 1;
+        return out;
+      }
+      function sGoalLabel(n) {
+        const v = Math.round(Number(n) || 0);
+        if (v <= 0) return "0원";
+        if (v >= 100000000 && v % 100000000 === 0) return (v / 100000000).toLocaleString("ko-KR") + "억원";
+        if (v >= 10000) {
+          if (v % 10000 === 0) return (v / 10000).toLocaleString("ko-KR") + "만원";
+          return (v / 10000).toFixed(1) + "만원";
+        }
+        return fmtWon(v) + "원";
+      }
+      function sBuildUrl(hide, memo) {
+        const amounts = sTargets();
+        const sum = sSum(amounts);
+        const r = hide ? sRatioPcts(amounts) : amounts;
+        const goal = hide ? 0 : sum;
+        return SHARE_CANON + "?goal=" + goal + "&r=" + r.join(",") + "&hide=" + (hide ? 1 : 0) + "&m=" + encodeURIComponent(memo || "");
+      }
+      function sRoundRect(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.lineTo(x + w - rr, y);
+        ctx.arcTo(x + w, y, x + w, y + rr, rr);
+        ctx.lineTo(x + w, y + h - rr);
+        ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+        ctx.lineTo(x + rr, y + h);
+        ctx.arcTo(x, y + h, x, y + h - rr, rr);
+        ctx.lineTo(x, y + rr);
+        ctx.arcTo(x, y, x + rr, y, rr);
+        ctx.closePath();
+      }
+      function sWrap(ctx, text, maxW, maxLines) {
+        const chars = Array.from(String(text || ""));
+        const lines = [];
+        let cur = "";
+        for (let i = 0; i < chars.length; i++) {
+          const ch = chars[i];
+          if (ctx.measureText(cur + ch).width <= maxW) { cur += ch; continue; }
+          if (!cur) { cur = ch; continue; }
+          const sp = cur.lastIndexOf(" ");
+          if (sp > 0 && ch !== " ") {
+            lines.push(cur.slice(0, sp));
+            cur = cur.slice(sp + 1) + ch;
+          } else {
+            lines.push(cur);
+            cur = (ch === " ") ? "" : ch;
+          }
+          if (lines.length === maxLines) break;
+        }
+        if (lines.length < maxLines && cur) lines.push(cur);
+        if (lines.length === maxLines) {
+          const consumed = lines.join("").replace(/\s/g, "").length;
+          const total = chars.join("").replace(/\s/g, "").length;
+          if (consumed < total) {
+            let last = lines[maxLines - 1];
+            while (last.length > 1 && ctx.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+            lines[maxLines - 1] = last.replace(/\s+$/, "") + "…";
+          }
+        }
+        return lines;
+      }
+      function sDrawCard(hide, memo) {
+        if (!shareCanvas || !shareCanvas.getContext) return;
+        const W = 1080, H = 1350;
+        const ctx = shareCanvas.getContext("2d");
+        ctx.clearRect(0, 0, W, H);
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, "#0E1B16");
+        g.addColorStop(0.55, "#14523A");
+        g.addColorStop(1, "#1B7A50");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+        const glow = ctx.createRadialGradient(W * 0.92, -H * 0.05, 0, W * 0.92, -H * 0.05, W * 0.6);
+        glow.addColorStop(0, "rgba(250,204,21,0.26)");
+        glow.addColorStop(1, "rgba(250,204,21,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.textBaseline = "alphabetic";
+        ctx.textAlign = "left";
+        ctx.fillStyle = "rgba(255,255,255,0.86)";
+        ctx.font = "700 30px " + SHARE_FONT;
+        ctx.fillText("월1천수익플래너", 72, 112);
+
+        const amounts = sTargets();
+        const sum = sSum(amounts);
+        const pcts = sRatioPcts(amounts);
+
+        ctx.font = "600 32px " + SHARE_FONT;
+        ctx.fillStyle = "rgba(255,255,255,0.72)";
+        ctx.fillText("이번 달 목표", 72, 208);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 68px " + SHARE_FONT;
+        if (hide) {
+          ctx.fillText("월 목표 비공개", 72, 292);
+          ctx.font = "700 38px " + SHARE_FONT;
+          ctx.fillStyle = "#FDE68A";
+          ctx.fillText("파이프라인 비율", 72, 352);
+        } else {
+          ctx.fillText("월 " + sGoalLabel(sum) + " 목표", 72, 292);
+        }
+
+        ctx.font = "600 30px " + SHARE_FONT;
+        ctx.fillStyle = "rgba(255,255,255,0.72)";
+        ctx.fillText("수익 파이프라인 4개", 72, 458);
+
+        let y = 522;
+        PILLARS.forEach(function (p, i) {
+          const amt = amounts[i];
+          const pct = pcts[i];
+          ctx.textAlign = "left";
+          ctx.font = "700 40px " + SHARE_FONT;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillText(p.name, 72, y);
+          ctx.textAlign = "right";
+          ctx.font = "800 40px " + SHARE_FONT;
+          ctx.fillStyle = "#FDE68A";
+          ctx.fillText(hide ? (pct + "%") : (sGoalLabel(amt) + " · " + pct + "%"), W - 72, y);
+          ctx.textAlign = "left";
+          const bx = 72, by = y + 26, bw = W - 144, bh = 22;
+          sRoundRect(ctx, bx, by, bw, bh, 11);
+          ctx.fillStyle = "rgba(255,255,255,0.18)";
+          ctx.fill();
+          if (amt > 0 && pct > 0) {
+            const fw = Math.max(14, Math.round((bw * pct) / 100));
+            sRoundRect(ctx, bx, by, Math.min(bw, fw), bh, 11);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fill();
+          }
+          y += 140;
+        });
+
+        if (memo) {
+          ctx.font = "600 30px " + SHARE_FONT;
+          ctx.fillStyle = "rgba(255,255,255,0.72)";
+          ctx.fillText("방법 메모", 72, 1060);
+          ctx.font = "600 36px " + SHARE_FONT;
+          ctx.fillStyle = "#FFFFFF";
+          const lines = sWrap(ctx, memo, W - 144, 3);
+          lines.forEach(function (ln, i) { ctx.fillText(ln, 72, 1112 + i * 50); });
+        } else {
+          ctx.font = "600 30px " + SHARE_FONT;
+          ctx.fillStyle = "rgba(255,255,255,0.6)";
+          ctx.fillText("💡 4개 수익 파이프라인으로 월 목표를 나눠 관리해요", 72, 1092);
+        }
+
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(72, 1258);
+        ctx.lineTo(W - 72, 1258);
+        ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.font = "800 34px " + SHARE_FONT;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText("azc.kr/10m/", 72, 1314);
+        ctx.textAlign = "right";
+        ctx.font = "600 30px " + SHARE_FONT;
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        ctx.fillText("투자·수익 보장 아님", W - 72, 1314);
+        ctx.textAlign = "left";
+      }
+      function sState() {
+        const hide = !!(shareHideEl && shareHideEl.checked);
+        const rawMemo = shareMemoEl ? shareMemoEl.value : "";
+        return { hide: hide, memo: sCleanMemo(rawMemo) };
+      }
+      function sRefreshPreview() {
+        const st = sState();
+        sDrawCard(st.hide, st.memo);
+        if (shareLinkEl) shareLinkEl.value = sBuildUrl(st.hide, st.memo);
+        if (shareMemoCount) shareMemoCount.textContent = String(shareMemoEl ? shareMemoEl.value.length : 0) + "/" + SHARE_MAX_MEMO;
+      }
+      function sCopyFallback(text) {
+        let ok = false;
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "0"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) { ok = false; }
+        return ok;
+      }
+      function sCopy(text, cb) {
+        let done = false;
+        const finish = function (ok) { if (!done) { done = true; cb(!!ok); } };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText && /^https?:$/.test(location.protocol)) {
+            navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(sCopyFallback(text)); });
+            return;
+          }
+        } catch (e) {}
+        finish(sCopyFallback(text));
+      }
+      function sDataUrlToBlob(dataUrl) {
+        const parts = String(dataUrl).split(",");
+        const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+        const bin = atob(parts[1] || "");
+        const len = bin.length;
+        const arr = new Uint8Array(len);
+        for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+      // toDataURL 이 더 빠르므로 우선 사용(toBlob 은 폴백) — 저장·공유 버튼 반응을 즉시로
+      function sBlob(cb) {
+        try {
+          if (shareCanvas && shareCanvas.toDataURL) {
+            const b = sDataUrlToBlob(shareCanvas.toDataURL("image/png"));
+            if (b) { cb(b); return; }
+          }
+        } catch (e) {}
+        try {
+          if (shareCanvas && shareCanvas.toBlob) {
+            shareCanvas.toBlob(function (b) { cb(b || null); }, "image/png");
+            return;
+          }
+        } catch (e) {}
+        cb(null);
+      }
+      function sOpen() {
+        const sum = sSum(sTargets());
+        if (sum <= 0) { showToast("월 목표를 먼저 설정해 주세요"); return; }
+        lastShareFocus = document.activeElement;
+        if (shareHideEl) shareHideEl.checked = true;
+        if (shareMemoEl) shareMemoEl.value = "";
+        sRefreshPreview();
+        if (btnShareNative) btnShareNative.hidden = !(typeof navigator.share === "function");
+        shareModal.classList.add("open");
+        sTrack("plan_share_open", { hide: "1" });
+        try { document.getElementById("btnCloseShare").focus(); } catch (e) {}
+      }
+      function sClose() {
+        shareModal.classList.remove("open");
+        try { if (lastShareFocus && lastShareFocus.focus) lastShareFocus.focus(); } catch (e) {}
+      }
+      function sSaveImage() {
+        const st = sState();
+        sBlob(function (blob) {
+          if (!blob) { showToast("이미지를 만들지 못했어요. 다시 한 번 눌러 주세요"); return; }
+          try {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "azc-10m-plan-" + (st.hide ? "ratio" : "goal") + ".png";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+            showToast("공유 카드 이미지를 저장했어요");
+            sTrack("plan_share_image", { hide: st.hide ? "1" : "0", has_memo: st.memo ? "1" : "0" });
+          } catch (e) { showToast("이미지를 저장하지 못했어요"); }
+        });
+      }
+      function sNativeShare() {
+        const st = sState();
+        const url = sBuildUrl(st.hide, st.memo);
+        const sum = sSum(sTargets());
+        const title = "월1천수익플래너 내 플랜";
+        const text = "📤 월1천수익플래너 내 플랜" + (st.memo ? " · " + st.memo : "") + "\n" + (st.hide ? "월 목표 비공개 · 파이프라인 비율 공유" : "월 " + sGoalLabel(sum) + " 목표") + "\n" + url;
+        sBlob(function (blob) {
+          let file = null;
+          try {
+            if (blob && typeof File === "function") file = new File([blob], "azc-10m-plan.png", { type: "image/png" });
+          } catch (e) { file = null; }
+          const data = { title: title, text: text };
+          try {
+            if (file && navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
+            else data.url = url;
+            const p = navigator.share(data);
+            if (p && p.then) {
+              p.then(function () {
+                showToast("공유했어요");
+                sTrack("plan_share_image", { hide: st.hide ? "1" : "0", via: "web_share" });
+              }, function (err) {
+                if (!err || err.name !== "AbortError") {
+                  sCopy(url, function (ok) { showToast(ok ? "바로 공유가 안 돼서 복제 링크를 복사했어요" : "공유를 열지 못했어요"); });
+                }
+              });
+            }
+          } catch (e) {
+            sCopy(url, function (ok) { showToast(ok ? "바로 공유가 안 돼서 복제 링크를 복사했어요" : "공유를 열지 못했어요"); });
+          }
+        });
+      }
+      function sParseIncoming(search) {
+        try {
+          const sp = new URLSearchParams(search || location.search);
+          if (!sp.has("r")) return null;
+          const parts = String(sp.get("r") || "").split(",");
+          if (parts.length !== 4) return null;
+          const r = parts.map(function (x) {
+            const s = String(x).trim();
+            if (!/^\d{1,13}$/.test(s)) return NaN;
+            return Number(s);
+          });
+          if (r.some(function (n) { return !isFinite(n) || n < 0; })) return null;
+          const sumR = sSum(r);
+          if (sumR <= 0) return null;
+          const hideRaw = sp.get("hide");
+          const hide = hideRaw === "0" ? 0 : (hideRaw === "1" ? 1 : (sumR === 100 ? 1 : 0));
+          let goal = Number(sp.get("goal") || 0);
+          if (!isFinite(goal) || goal < 0) goal = 0;
+          const memo = sCleanMemo(sp.get("m") || "", SHARE_MAX_MEMO);
+          return { hide: hide, r: r, goal: Math.round(goal), memo: memo, sumR: sumR };
+        } catch (e) { return null; }
+      }
+      function sIncomingBase() {
+        const sum = sSum(sTargets());
+        return sum > 0 ? { base: sum, isDefault: false } : { base: 10000000, isDefault: true };
+      }
+      function sShowIncoming(info) {
+        if (!banner || !info) return;
+        incomingShare = info;
+        const shortNames = PILLARS.map(function (p) { return p.name.split("·")[0]; });
+        let sub = "";
+        if (info.hide === 0) {
+          sub = "월 " + sGoalLabel(info.sumR) + " 목표 그대로 적용 · " + PILLARS.map(function (p, i) { return shortNames[i] + " " + sGoalLabel(info.r[i]); }).join(" · ");
+        } else {
+          const pcts = sRatioPcts(info.r);
+          const b = sIncomingBase();
+          sub = "비율 " + PILLARS.map(function (p, i) { return shortNames[i] + " " + pcts[i] + "%"; }).join(" · ") + " → " + (b.isDefault ? "기본 1,000만원 목표" : "내 월 목표(" + sGoalLabel(b.base) + ")") + "에 적용";
+        }
+        if (bannerSub) bannerSub.textContent = sub;
+        if (bannerMemo) {
+          if (info.memo) { bannerMemo.textContent = "방법 메모: " + info.memo; bannerMemo.hidden = false; }
+          else { bannerMemo.textContent = ""; bannerMemo.hidden = true; }
+        }
+        banner.hidden = false;
+      }
+      function sStripShareParams() {
+        try {
+          const u = new URL(location.href);
+          let touched = false;
+          ["goal", "r", "hide", "m"].forEach(function (k) { if (u.searchParams.has(k)) { u.searchParams.delete(k); touched = true; } });
+          if (touched) history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + (u.hash || ""));
+        } catch (e) {}
+      }
+      function sHideIncoming(strip) {
+        incomingShare = null;
+        if (banner) banner.hidden = true;
+        if (strip) sStripShareParams();
+      }
+      function sApplyIncoming() {
+        if (!incomingShare) return;
+        const info = incomingShare;
+        let next = null;
+        let base = 0, usedDefault = false;
+        if (info.hide === 0) {
+          next = { work: info.r[0], invest: info.r[1], content: info.r[2], side: info.r[3] };
+          base = info.sumR;
+        } else {
+          const b = sIncomingBase();
+          base = b.base; usedDefault = b.isDefault;
+          const raw = info.r.map(function (w) { return (w * base) / info.sumR; });
+          const amts = raw.map(function (x) { return Math.floor(x); });
+          const rem = base - sSum(amts);
+          const order = raw.map(function (x, i) { return { i: i, f: x - Math.floor(x) }; })
+            .sort(function (a, c) { return (c.f - a.f) || (a.i - c.i); });
+          for (let k = 0; k < rem && rem > 0; k++) amts[order[k % 4].i] += 1;
+          next = { work: amts[0], invest: amts[1], content: amts[2], side: amts[3] };
+        }
+        saveTargets(next);
+        render();
+        sHideIncoming(true);
+        showToast(info.hide === 0 ? "공유받은 플랜을 내 목표에 적용했어요" : (usedDefault ? "공유받은 비율을 기본 1,000만원 목표에 적용했어요" : "공유받은 비율을 내 월 목표(" + sGoalLabel(base) + ")에 적용했어요"));
+        sTrack("plan_share_apply", { hide: info.hide ? "1" : "0", has_memo: info.memo ? "1" : "0" });
+      }
+
+      if (shareHideEl) shareHideEl.addEventListener("change", function () { sRefreshPreview(); });
+      if (shareMemoEl) shareMemoEl.addEventListener("input", function () {
+        if (shareMemoEl.value.length > SHARE_MAX_MEMO) shareMemoEl.value = shareMemoEl.value.slice(0, SHARE_MAX_MEMO);
+        sRefreshPreview();
+      });
+      document.getElementById("btnShare").addEventListener("click", sOpen);
+      const menuShareBtn = document.getElementById("menuShare");
+      if (menuShareBtn) menuShareBtn.addEventListener("click", function () { closeMenu(); sOpen(); });
+      document.getElementById("btnCloseShare").addEventListener("click", sClose);
+      shareModal.addEventListener("click", function (e) { if (e.target === shareModal) sClose(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && shareModal.classList.contains("open")) sClose(); });
+      document.getElementById("btnShareSave").addEventListener("click", sSaveImage);
+      if (btnShareNative) btnShareNative.addEventListener("click", sNativeShare);
+      document.getElementById("btnShareCopy").addEventListener("click", function () {
+        const st = sState();
+        const url = shareLinkEl ? shareLinkEl.value : sBuildUrl(st.hide, st.memo);
+        sCopy(url, function (ok) {
+          showToast(ok ? "복제 링크를 복사했어요" : "복사가 안 되면 링크를 길게 눌러 직접 복사해 주세요");
+          if (ok) sTrack("plan_share_copy", { hide: st.hide ? "1" : "0", has_memo: st.memo ? "1" : "0" });
+        });
+      });
+      document.getElementById("shareIncomingApply").addEventListener("click", sApplyIncoming);
+      document.getElementById("shareIncomingDismiss").addEventListener("click", function () { sHideIncoming(true); });
+
+      const incoming = sParseIncoming(location.search);
+      if (incoming) sShowIncoming(incoming);
+    })();
   </script>
 
   <!-- 📲 앱으로 설치하기 안내 모달 (v1.1.3) — beforeinstallprompt 미지원 환경용, 기기별 안내 -->
@@ -2781,7 +3391,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "10m";
-  var APP_VERSION = "v1.3.3";
+  var APP_VERSION = "v1.4.0";
   var FEAT = {"refresh": true, "invite": true, "mic": true};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -3121,6 +3731,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="10m" data-azc-version="v1.3.3" defer></script>
+<script src="/azc-updater.js" data-azc-app="10m" data-azc-version="v1.4.0" defer></script>
 </body>
 </html>
