@@ -1381,11 +1381,6 @@
     .share-btn { appearance: none; border: 1.5px solid rgba(128, 128, 128, 0.28); border-radius: 12px; background: var(--fill); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; min-height: 46px; padding: 0 10px; flex: 1 1 0; min-width: 0; cursor: pointer; white-space: nowrap; transition: transform 120ms ease-out; }
     .share-btn.primary { border-color: transparent; background: var(--key); color: var(--on-key); }
     .share-btn:active { transform: scale(0.97); }
-    .share-link-input { font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; word-break: break-all; resize: none; }
-    .share-link-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .share-copy-btn { appearance: none; border: 0; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--key); color: var(--on-key); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: transform 120ms ease-out; }
-    .share-copy-btn:active { transform: scale(0.96); }
-    .share-copy-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -1431,7 +1426,7 @@
       <div class="hero-brand">
         <div class="hero-title-wrap">
           <h1 class="hero-title">월1천수익플래너</h1>
-          <span class="ver-badge">v1.4.0</span>
+          <span class="ver-badge">v1.4.1</span>
         </div>
         <p class="hero-sub">파이프라인별 월 수익 목표 · 실적 기록 · 실행 체크리스트</p>
       </div>
@@ -1667,7 +1662,7 @@
     </div>
   </div>
 
-  <!-- 📤 내 플랜 공유하기 시트 (v1.4.0 · 서버 0원 · Canvas 카드 + 복제 링크) -->
+  <!-- 📤 내 플랜 공유하기 시트 (v1.4.1 · 서버 0원 · Canvas 카드 + 링크 복사) -->
   <div class="backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
     <div class="sheet share-sheet">
       <div class="sheet-head">
@@ -1692,12 +1687,8 @@
         <button class="share-btn" id="btnShareSave" type="button">💾 이미지 저장</button>
         <button class="share-btn primary" id="btnShareNative" type="button" hidden>📤 바로 공유</button>
       </div>
-      <div class="field">
-        <div class="share-link-head">
-          <label class="field-lbl" for="shareLink">복제 링크</label>
-          <button class="share-copy-btn" id="btnShareCopy" type="button">🔗 복제 링크 복사</button>
-        </div>
-        <textarea class="input share-link-input" id="shareLink" readonly rows="2" spellcheck="false" aria-label="복제 링크"></textarea>
+      <div class="share-actions">
+        <button class="share-btn primary" id="btnShareCopy" type="button">🔗 링크 복사</button>
       </div>
     </div>
   </div>
@@ -1749,7 +1740,7 @@
         <button class="menu-item" id="menuShare" type="button">
           <span class="menu-item-main">
             <span class="menu-item-title">📤 내 플랜 공유하기</span>
-            <span class="menu-item-sub">비율만 카드 이미지 · 복제 링크</span>
+            <span class="menu-item-sub">비율만 카드 이미지 · 링크 복사</span>
           </span>
           <span class="menu-item-chev" aria-hidden="true">›</span>
         </button>
@@ -2329,7 +2320,7 @@
           steps: [
             "맨 위 <b>📤 공유</b>를 눌러 <b>📤 내 플랜 공유하기</b>를 열어요.",
             "<b>금액 숨기고 비율(%)만 공유</b>가 기본으로 켜져 있어 금액 없이 비율만 보여요.",
-            "<b>💾 이미지 저장</b> · <b>🔗 복제 링크 복사</b>로 카톡·스레드에 붙여 넣고, 받은 사람은 <b>적용</b>을 눌러 내 목표로 시작해요."
+            "<b>💾 이미지 저장</b> · <b>🔗 링크 복사</b>로 카톡·스레드에 붙여 넣고, 받은 사람은 <b>적용</b>을 눌러 내 목표로 시작해요."
           ]
         },
         {
@@ -2362,7 +2353,7 @@
         { t: "초기화하려면 어떻게 하나요?", d: "<b>목표 설정</b> 시트 맨 아래 <b>샘플 데이터로 되돌리기</b>를 두 번 누르면 목표·수익 기록·체크가 모두 처음 상태로 돌아가요." },
         { t: "백업은 어떻게 하나요?", d: "자동 백업은 없어요. 기기를 바꾸거나 앱을 지우기 전에 중요한 금액과 메모를 따로 적어 두거나 화면을 캡처해 두세요." },
         { t: "목표를 잘못 바꿨을 때 되돌릴 수 있나요?", d: "<b>목표 설정</b>에서 숫자를 다시 입력하거나 <b>300만 · 500만 · 1,000만</b> 버튼으로 한 번에 바꿀 수 있어요." },
-        { t: "내 플랜을 친구에게 공유할 수 있나요?", d: "맨 위 <b>📤 공유</b>를 누르면 <b>금액 숨기고 비율(%)만 공유</b>(기본 켜짐) 카드 이미지와 복제 링크를 만들어요. 받은 사람이 링크를 열고 <b>적용</b>을 누르면 그 비율·목표가 내 플랜에 들어와요. 공유만으로 내 기록이 바뀌지는 않아요." }
+        { t: "내 플랜을 친구에게 공유할 수 있나요?", d: "맨 위 <b>📤 공유</b>를 누르면 <b>금액 숨기고 비율(%)만 공유</b>(기본 켜짐) 카드 이미지와 공유 링크를 만들어요. 받은 사람이 링크를 열고 <b>적용</b>을 누르면 그 비율·목표가 내 플랜에 들어와요. 공유만으로 내 기록이 바뀌지는 않아요." }
       ]
     };
 
@@ -2675,7 +2666,7 @@
 
     render();
 
-    // ===== v1.4.0: 📤 내 플랜 공유하기 (서버 0원 · Canvas 카드 + 복제 링크 ?goal=&r=&hide=&m= + 공유받은 플랜 적용) =====
+    // ===== v1.4.0~v1.4.1: 📤 내 플랜 공유하기 (서버 0원 · Canvas 카드 + 링크 복사 ?goal=&r=&hide=&m= + 공유받은 플랜 적용) =====
     (function initPlanShare() {
       const SHARE_CANON = "https://www.azc.kr/10m/";
       const SHARE_MAX_MEMO = 80;
@@ -2684,7 +2675,6 @@
       const shareHideEl = document.getElementById("shareHideAmt");
       const shareMemoEl = document.getElementById("shareMemo");
       const shareMemoCount = document.getElementById("shareMemoCount");
-      const shareLinkEl = document.getElementById("shareLink");
       const shareCanvas = document.getElementById("shareCanvas");
       const btnShareNative = document.getElementById("btnShareNative");
       const banner = document.getElementById("shareIncoming");
@@ -2897,7 +2887,6 @@
       function sRefreshPreview() {
         const st = sState();
         sDrawCard(st.hide, st.memo);
-        if (shareLinkEl) shareLinkEl.value = sBuildUrl(st.hide, st.memo);
         if (shareMemoCount) shareMemoCount.textContent = String(shareMemoEl ? shareMemoEl.value.length : 0) + "/" + SHARE_MAX_MEMO;
       }
       function sCopyFallback(text) {
@@ -3006,12 +2995,12 @@
                 sTrack("plan_share_image", { hide: st.hide ? "1" : "0", via: "web_share" });
               }, function (err) {
                 if (!err || err.name !== "AbortError") {
-                  sCopy(url, function (ok) { showToast(ok ? "바로 공유가 안 돼서 복제 링크를 복사했어요" : "공유를 열지 못했어요"); });
+                  sCopy(url, function (ok) { showToast(ok ? "바로 공유가 안 돼서 링크를 복사했어요" : "공유를 열지 못했어요"); });
                 }
               });
             }
           } catch (e) {
-            sCopy(url, function (ok) { showToast(ok ? "바로 공유가 안 돼서 복제 링크를 복사했어요" : "공유를 열지 못했어요"); });
+            sCopy(url, function (ok) { showToast(ok ? "바로 공유가 안 돼서 링크를 복사했어요" : "공유를 열지 못했어요"); });
           }
         });
       }
@@ -3114,9 +3103,9 @@
       if (btnShareNative) btnShareNative.addEventListener("click", sNativeShare);
       document.getElementById("btnShareCopy").addEventListener("click", function () {
         const st = sState();
-        const url = shareLinkEl ? shareLinkEl.value : sBuildUrl(st.hide, st.memo);
+        const url = sBuildUrl(st.hide, st.memo);
         sCopy(url, function (ok) {
-          showToast(ok ? "복제 링크를 복사했어요" : "복사가 안 되면 링크를 길게 눌러 직접 복사해 주세요");
+          showToast(ok ? "링크를 복사했어요" : "복사가 안 됐어요. 한 번 더 눌러 주세요");
           if (ok) sTrack("plan_share_copy", { hide: st.hide ? "1" : "0", has_memo: st.memo ? "1" : "0" });
         });
       });
@@ -3391,7 +3380,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "10m";
-  var APP_VERSION = "v1.4.0";
+  var APP_VERSION = "v1.4.1";
   var FEAT = {"refresh": true, "invite": true, "mic": true};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -3731,6 +3720,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="10m" data-azc-version="v1.4.0" defer></script>
+<script src="/azc-updater.js" data-azc-app="10m" data-azc-version="v1.4.1" defer></script>
 </body>
 </html>
