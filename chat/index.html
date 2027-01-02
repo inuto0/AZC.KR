@@ -590,6 +590,9 @@
     .arrival-btn .chev { font-size: 16px; line-height: 1; }
     .faq-list { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
     .faq-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    /* v1.6.3 — 💰 수익 목표 3단계 도구 버튼 (🎯 목표·계획 → 💰 배당 원금 역산 → 📊 실행·점검) */
+    .goal-tools { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .goal-tools .goal-tool-btn { width: 100%; justify-content: flex-start; padding: 0 12px; border-color: var(--accent); background: var(--card); color: var(--accent); font-size: 13.5px; box-sizing: border-box; text-align: left; }
     .faq-share-btn, .faq-install-btn { color: var(--accent); border-color: var(--accent); background: var(--card); }
     /* ===== 해바 앱 아이콘 카드 (v1.2.8 — 설치 안내 답변 · 아이콘 우선 링크 카드) ===== */
     .haeba-app-card {
@@ -1394,7 +1397,7 @@
         <div class="brand-txt">
           <div class="brand-line">
             <h1 class="title">해바주식</h1>
-            <span class="ver">v1.6.2</span>
+            <span class="ver">v1.6.3</span>
           </div>
         </div>
       </div>
@@ -1794,6 +1797,7 @@
     "use strict";
 
     /* ============================================================
+       해바주식 · v1.6.3 — 💰 수익 목표 질문 → 3단계 도구 연결 답변 (KO/EN/JA · ① 목표 설정 → ② 현금흐름 계획 → ③ 주식 실행·점검) · 3개 버튼(🎯 목표·계획 세우기 → https://www.azc.kr/10m/ · 💰 배당 원금 역산 → https://www.azc.kr/dividend/ · 📊 실행·점검 (AZC X Pro) → https://www.azc.kr/pro/) · target="_blank" rel="noopener noreferrer" · GA4 house_promo_click(target goal_10m·goal_dividend·goal_pro) · MONEY_GOAL_RE 우선순위(종목 이름·문자 티커 매칭 우선 · 숫자 종목코드 100/200/500 무시) · 수익 보장 표현 금지·투자 판단 책임 안내 포함 · sw haeba-v1.6.3 · versions.json chat v1.6.3 · 루트 index.html chat 라벨 5곳
        해바주식 · v1.6.2 — 🌻 해바라기 이모지 아이콘 자리 → 실제 해바 아이콘 이미지(/chat/icon-192.png): 컨텍스트 칩(ctx-ico 18px) · 하단 빠른 칩 '오늘 브리핑'(15px) · 추천 칩 '오늘 브리핑'(15px) · sw haeba-v1.6.2 · versions.json chat v1.6.2
        해바주식 · v1.6.1 — 💬 카톡형 하단 밀착 레이아웃: ".chat" 스크롤 영역 display:flex · flex-direction:column · ".chat-inner" margin-top:auto(가로 margin:0 auto 유지) · flex:0 0 auto → 첫 화면(캐릭터·인사말)이 빠른 칩·입력창 바로 위에 밀착(위쪽 빈 여백 제거) · 대화가 쌓이면 auto 여백이 0이 되어 최상단 첫 메시지까지 잘림 없이 스크롤 (justify-content:flex-end 미사용) · 오늘 브리핑·고득점 TOP 5·종목 비교 3개 칩 그대로 · sw haeba-v1.6.1 · versions.json chat v1.6.1 · 루트 index.html chat 라벨 5곳
        해바주식 · v1.6.0 — 📚 주식 핵심 Q&A 100선 학습·내장: 입문·주문 · 재무·밸류 · 공시·차트 · 배당·ETF · 2026 세금·제도 · 거시·심리 6개 카테고리 100문(조현제님 전달 원문 충실 보존 · 오프라인 내장 STOCK_KB_100) · 자연어 질문 매칭(키워드 가중치 + 질문 문장 유사도 · 100문 원문 질문·자연어 질문 전수 매칭 테스트 100/100) · 답변 카드에 카테고리 배지 + Q번호 + 질문 제목 + 본문 + 관련 질문 칩 2~3개(탭하면 다음 질문 자동 전송) · "주식 공부"·"주식 가이드"·"100문"·"입문"·"FAQ" → 6개 카테고리 목록 카드(탭하면 즉시 조회) · 종목·티커 조회 최우선 유지(종목이 잡힌 질문은 강한 매칭일 때만 100선) · 기존 용어 FAQ(PER·PBR·ROE·공매도·배당락 등) 단독 질문 유지 · 7번 시간외 단일가에 NXT 애프터마켓(15:40~20:00) 안내 1줄 추가 · KO/EN 라벨 · sw haeba-v1.6.0 · versions.json chat v1.6.0 · 루트 index.html chat 라벨 5곳
@@ -4488,6 +4492,21 @@
     var FEEDBACK_ASK_RE = /개선|피드백|건의|제안|의견\s*(?:보내|남기|주)|버그|오류|에러|고장|안\s*돼|안\s*되|이상해|불편|신고|제보|문의/;
     var GENERAL_FAQ_RE = /^(per|pbr|roe|eps|payout|exdiv|etf|reits|coveredcall|bondmix|rate|fx|inflation|mcap|dca|averaging|cutprofit|diversify|leverage|inverse|divyield|activeetf|short|tenbagger)$/;
 
+    /* v1.6.3 — 💰 수익 목표 · 경제적 자유 · 부업 → 3단계 도구 연결 (① 목표 설정 → ② 현금흐름 계획 → ③ 주식 실행·점검)
+       · KO/EN/JA 패턴. 기존 종목·배당·ETF 질문("삼성전자 배당금", "월배당 ETF", "배당주 추천")은 잡지 않는다. */
+    var MONEY_GOAL_RE = /돈\s*많이|돈\s*(?:을\s*)?(?:벌|버|모으|굴리|불리)|돈\s*버는|부자(?!연|재|동|식|산)|경제적\s*자유|월\s*(?:1000|100|200|300|500|3백|5백|1천|천만|천)|파이프\s*라인|수익\s*목표|목표\s*수익|부업|수익\s*(?:을\s*)?(?:내|만들|창출|얻)|자산\s*(?:을\s*)?불리|make\s+(?:\w+\s+){0,2}money|get\s+rich|financial\s+freedom|monthly\s+income|passive\s+income|10\s*m\s*(?:planner|plan|goal)|income\s+goal|income\s+pipeline|お金を稼|お金持ち|経済的自由|月\s*1000\s*万|月\s*300|不労所得|収益\s*目標/i;
+    function moneyGoalRouteFor(low) { return MONEY_GOAL_RE.test(String(low || "")); }
+    /* 종목 이름·문자 티커가 직접 잡힌 질문인지 — 숫자만 된 종목코드 매칭("100"·"200"·"500")은 금액과 겹친 것으로 보고 무시 */
+    function stockNameMatched(m) {
+      if (!m || !m.spans || !m.spans.length) return false;
+      for (var i = 0; i < m.spans.length; i++) {
+        var sp = m.spans[i];
+        if (sp.kind === "name" || sp.kind === "alias") return true;
+        if (sp.kind === "ticker" && !/^\d+$/.test(baseTicker(sp.ticker))) return true;
+      }
+      return false;
+    }
+
     /* 해바 서비스 안내 (무료·회원가입·다국어·다크모드·글씨 크기·어제 종가·단타·수수료·배당 세금·코스피 지수·배당금) */
     function serviceFaqIdFor(low) {
       if (/배당\s*(?:세금|소득세|과세|원천)|배당세|배당소득세/.test(low)) return "taxdiv";
@@ -4851,7 +4870,11 @@
         if (ambPeek.candidates.length >= 2) matches = [];
       }
 
-      // 2) 인사 — 앞뒤 공백/문장부호만 허용하는 전체 일치일 때만, 그리고 종목이 안 잡혔을 때만
+      // 1-0) v1.6.3 — 💰 수익 목표 · 경제적 자유 · 부업 질문 → 3단계 도구 연결 (① 목표·계획 → ② 현금흐름 → ③ 실행·점검)
+      //   · 종목 이름·문자 티커가 직접 잡힌 질문(예: "삼성전자 배당금 얼마")은 종목 로직이 우선 → 이름/문자 티커 매칭이 있으면 건너뛴다.
+      //   · "월 100"·"월 500"처럼 숫자만 종목코드(100 → 유한양행, 200 선택 칩, 500 → 가온전선)로 잡힌 매칭은 무시하고 수익 목표 의도를 우선한다.
+      if (moneyGoalRouteFor(low) && !stockNameMatched(m)) { answerMoneyGoalTools(); return; }
+
       var GREET_RE = /^(?:(?:아이고|아이구|어머|어머나|오|우와|와|아)\s*)?(?:안녕(?:하세요|하십니까|하시어요|하시죠|하세용|하시게|하신가요|하십니까요|들)?|하이(?:요|용)?|헬로(?:우)?|hello|hi|hey|반가(?:워|와|웡|워요|와요|워용)?요?|반갑(?:습니다|네|네요|소|소서|사와요|아요|어요)?|오랜만(?:이야|이에요|이네|이다|요)?|처음\s*뵙(?:겠습니다|겠어요|어요|는다|는군요)?|잘\s*지내[가-힣]*|좋은\s*(?:아침|오후|저녁|하루)(?:이야|이에요|입니다|보내세요|보내)?|굿모닝|good\s*morning)[\s!.,~?]*$/i;
       if (!matches.length && GREET_RE.test(low)) {
         botText("반가워! 🌻 궁금한 종목이나 투자 질문 있으면 편하게 물어봐!");
@@ -5244,6 +5267,27 @@
     function answerPhilosophyAsk() {
       botRich(philosophyAskHtml(), "faq");
     }
+
+    /* v1.6.3 — 💰 수익 목표 3단계 도구 연결 답변 (KO/EN/JA · 수익 보장 표현 금지 · 투자 판단 책임 안내 포함 · GA4 house_promo_click) */
+    var GOAL_TOOLS = [
+      { key: "10m", href: "https://www.azc.kr/10m/", ko: "🎯 목표·계획 세우기", en: "🎯 Set a goal · plan", ja: "🎯 目標・計画を立てる" },
+      { key: "dividend", href: "https://www.azc.kr/dividend/", ko: "💰 배당 원금 역산", en: "💰 Back-solve the dividend principal", ja: "💰 配当の元本を逆算" },
+      { key: "pro", href: "https://www.azc.kr/pro/", ko: "📊 실행·점검 (AZC X Pro)", en: "📊 Execute · review (AZC X Pro)", ja: "📊 実行・点検（AZC X Pro）" }
+    ];
+    function moneyGoalToolsHtml() {
+      var body = haebaL(
+        '큰 수익은 한 번에 노리기보다 <b>① 목표 설정 → ② 현금흐름 계획 → ③ 주식 실행·점검</b> 순서가 가장 단단해요. 아래 3단계 도구로 바로 계산하고 계획해 보세요. <span class="faq-dim">(수익을 보장하지 않으며, 투자 판단의 책임은 본인에게 있어요.)</span>',
+        'Big returns rarely come all at once — <b>① set a goal → ② plan your cash flow → ③ execute &amp; review with stocks</b> is the most solid order. Use the 3-step tools below to calculate and plan right away. <span class="faq-dim">(Returns are not guaranteed, and investment decisions are your own responsibility.)</span>',
+        '大きなリターンは一度に狙うより、<b>① 目標設定 → ② キャッシュフロー計画 → ③ 株式で実行・点検</b> の順番が一番堅実です。下の3ステップのツールですぐに計算して計画してみてください。<span class="faq-dim">（収益は保証されません。投資の判断はご自身の責任でお願いします。）</span>'
+      );
+      var html = body + '<div class="goal-tools">';
+      for (var i = 0; i < GOAL_TOOLS.length; i++) {
+        var g = GOAL_TOOLS[i];
+        html += '<a class="btn-ghost goal-tool-btn" href="' + g.href + '" target="_blank" rel="noopener noreferrer" data-goal-tool="' + g.key + '">' + haebaL(g.ko, g.en, g.ja) + '</a>';
+      }
+      return html + '</div>';
+    }
+    function answerMoneyGoalTools() { botRich(moneyGoalToolsHtml(), "faq"); }
 
     function micUnsupportedText() { return "이 환경에선 키보드 마이크를 써 줘!"; }
 
@@ -6051,6 +6095,12 @@
           if (shareMsg) shareStockText(shareMsg);
           return;
         }
+        var goalToolBtn = t.closest("[data-goal-tool]");
+        if (goalToolBtn) {
+          /* v1.6.3 — 수익 목표 3단계 도구 버튼 클릭 → GA4 house_promo_click (새 탭 이동은 링크 기본 동작 유지) */
+          try { if (typeof gtag === "function") gtag("event", "house_promo_click", { target: "goal_" + (goalToolBtn.getAttribute("data-goal-tool") || ""), link_url: goalToolBtn.getAttribute("href") || "" }); } catch (e) {}
+          return;
+        }
         var dvCalcLink = t.closest("[data-haeba-dividend]");
         if (dvCalcLink) {
           /* v1.5.4 — 배당 답변 카드 → 배당금월급계산기(/dividend/) 역링크 클릭 */
@@ -6161,7 +6211,7 @@
   "use strict";
   var IS_MINI = false;
   var APP_KEY = "chat";
-  var APP_VERSION = "v1.6.2";
+  var APP_VERSION = "v1.6.3";
   var FEAT = {"refresh": true, "invite": true, "mic": false};
   var INVITE_URL = "https://www.azc.kr/beta100.html?ref=R-VRY4WU";
   var MULTI_LANG = false;
@@ -6501,6 +6551,6 @@
 </script>
 <!-- AZC_FAMILY_COMMON_JS_END -->
 
-<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.2" defer></script>
+<script src="/azc-updater.js" data-azc-app="chat" data-azc-version="v1.6.3" defer></script>
 </body>
 </html>
